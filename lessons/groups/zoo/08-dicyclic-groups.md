@@ -7,7 +7,9 @@ assumes:
   - id: grp.foundations.order-of-element
     reason: Every proof uses that a^k = e exactly when the order of a divides k.
   - id: grp.foundations.subgroups-of-cyclic
-    reason: The uniqueness proof uses that a cyclic group of order 2n has exactly one element of order 2; the solution of Exercise 16 uses the list of subgroups of a cyclic group.
+    reason: The proof on element orders uses that a cyclic group of order 2n has exactly phi(d) elements of order d for each divisor d of 2n; the proof on abelian subgroups uses that a subgroup of a cyclic group is cyclic; the data sheet of Dic_3 and the solution of Exercise 16 use the list of subgroups of a cyclic group.
+  - id: grp.foundations.finite-subgroup-test
+    reason: The matrix proof and the solution of Exercise 4 use that a finite non-empty subset of a group closed under multiplication is a subgroup.
   - id: grp.cosets.index-two-normal
     reason: The uniqueness proof uses that the cyclic subgroup of index 2 is normal, so that the square of every element lies in it.
   - id: grp.cosets.quotient-group
@@ -24,6 +26,10 @@ assumes:
     reason: In the odd case the element of order 2n is recovered as a product of commuting elements of orders n and 2.
   - id: grp.actions.cauchy
     reason: The proof that the even case does not split uses that a group of even order contains an element of order 2.
+  - id: grp.zoo.v4
+    reason: The existence proof identifies the centre of C_2n semidirect C_4, a group of order 4 whose non-identity elements have order 2, as a Klein four-group.
+  - id: grp.zoo.s3
+    reason: The data sheet of Dic_3 identifies its central quotient D_3 with S_3.
   - id: grp.zoo.q8
     reason: The case n = 2 is identified with the quaternion group, taken with its elements 1, i, j, k and their negatives.
   - id: grp.zoo.dn
@@ -31,13 +37,23 @@ assumes:
   - id: grp.zoo.a4
     reason: The data sheet of the group of order 12 compares its element orders with those of A_4.
   - id: grp.pgroups.unique-subgroup-of-order-p
-    reason: The statement on generalised quaternion groups says where they sit in that theorem; the theorem is quoted, not used in a proof.
+    reason: The statement on generalised quaternion groups says where they sit in that theorem, and the false statement on a unique involution applies it to a Sylow 2-subgroup; it is quoted, not used in a proof of this lesson's theorems.
   - id: grp.free.presentation
     reason: Exercise 9 reads the two relations a^n = b^2 and b a b^-1 = a^-1 as a presentation and finds the order of the group it defines.
   - id: grp.free.von-dyck
     reason: The solution of Exercise 9 maps the group given by the presentation onto the matrix group.
   - id: grp.classification.order-12
     reason: The data sheet of the group of order 12 places it among the three non-abelian groups of that order.
+  - id: grp.zoo.c7-c3
+    reason: The solution of Exercise 11 uses the non-abelian group of order 21 to build a non-abelian group of order 42 with one element of order 2.
+  - id: grp.sylow.existence
+    reason: The solution of Exercise 11(b) takes a subgroup of order 9 in a group of order 18, and the false statement on a unique involution takes a Sylow 2-subgroup.
+  - id: grp.pgroups.order-p-squared
+    reason: The solution of Exercise 11(b) uses that a group of order 9 is abelian.
+  - id: grp.actions.orbit-stabiliser
+    reason: The solution of Exercise 13 gives the size of each orbit of Dic_3 acting on m points as 12 divided by the order of a stabiliser.
+  - id: grp.actions.stabilisers-conjugate
+    reason: The solution of Exercise 13 uses that the stabilisers of the points of one orbit are conjugate, so that a normal subgroup inside one stabiliser fixes the whole orbit.
 techniques: [tech.rewrite-to-a-normal-form, tech.separate-existence-completeness-distinctness, tech.build-a-semidirect-product, tech.work-in-a-quotient, tech.detect-in-a-concrete-model, tech.define-on-generators-and-check-relations, tech.rule-out-a-complement-by-element-orders, tech.count-elements-by-order, tech.recognise-a-product-from-inside, tech.check-on-generators, tech.distinguish-by-an-invariant, tech.pin-down-a-map-by-generator-images, tech.compare-sizes-to-force-equality, tech.let-the-group-act, tech.take-an-outside-element-and-find-its-relations, tech.squeeze-by-coprime-divisibility]
 connections:
   - from: grp.zoo.dicn
@@ -47,7 +63,7 @@ connections:
   - from: grp.zoo.dicn
     rel: contrasts-with
     to: grp.zoo.dn
-    reason: The dihedral group of order 4n and the dicyclic group of order 4n both have a cyclic subgroup of order 2n inverted by an outside element b; in the first b^2 = e, in the second b^2 = a^n. They have the same class sizes and the same central quotient and are never isomorphic.
+    reason: The dihedral group of order 4n and the dicyclic group of order 4n both have a cyclic subgroup of order 2n inverted by an outside element b; in the first b^2 = e, in the second b^2 = a^n. For n >= 2 they have the same class sizes and the same central quotient D_n (D_2 being the Klein four-group); they are never isomorphic.
   - from: grp.zoo.dicn-existence
     rel: uses
     to: grp.products.semidirect-product
@@ -70,7 +86,7 @@ connections:
     reason: Without the relation a^n = b^2 the same generators and relations give a group of order 8n, the full semidirect product, which is the count that statement makes for two cyclic groups.
 checks:
   scripts: [checks/dicyclic.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 14, open: 0, note: "round 1, one attacker who read the whole lesson: 1 error, 2 gap, 3 unclear, 8 nit; the error (an overclaim about groups with one involution) and all other objections fixed, with one part of objection 10 answered (grp.homs.aut-of-cyclic is only a Where-else pointer); none disputed; round 2 pending"}
 ---
 
 # The dicyclic groups and the generalised quaternion groups
@@ -81,7 +97,7 @@ Throughout, $n \ge 1$ is an integer, $D_m$ is the dihedral group of order $2m$, 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-eight-and-twelve-matrices check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-eight-and-twelve-matrices check=attacked,script -->
 **Eight matrices and twelve matrices.**
 
 In both cases $B$ is the matrix
@@ -113,7 +129,7 @@ A direct multiplication gives $BA = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.dicn check=none -->
+<!-- unit: kind=definition id=grp.zoo.dicn check=attacked -->
 **Definition (dicyclic group; generalised quaternion group).** Let $n \ge 1$. A group $G$ is *dicyclic of order $4n$* if it has $4n$ elements and is generated by two elements $a$ and $b$ such that
 
 $$|a| = 2n, \qquad |b| = 4, \qquad b a b^{-1} = a^{-1} .$$
@@ -130,10 +146,10 @@ By [[grp.zoo.dicn-uniqueness]] and [[grp.zoo.dicn-existence]] there is, for each
 
 The case $n = 1$ is allowed here and gives the cyclic group of order $4$; many books require $n \ge 2$. Statements that need $n \ge 2$ say so.
 
-<!-- unit: kind=definition id=grp.zoo.dic3 check=script -->
+<!-- unit: kind=definition id=grp.zoo.dic3 check=attacked,script -->
 **Definition (the dicyclic group of order 12).** $\mathrm{Dic}_3$ is the dicyclic group of order $12$: it is generated by $a$ of order $6$ and $b$ of order $4$ with $bab^{-1} = a^{-1}$, and then $a^3 = b^2$. With $c = a^2$ it is also the group of order $12$ generated by an element $c$ of order $3$ and an element $b$ of order $4$ with $bcb^{-1} = c^{-1}$, that is, $bc = c^2 b$ (part 3 of [[grp.zoo.dicn-small-and-odd-cases]]). Its data are collected in [[grp.zoo.dic3-data-sheet]].
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-uniqueness check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-uniqueness check=attacked -->
 **Theorem (normal form; uniqueness).** Let $G$ be dicyclic of order $4n$ with standard pair of generators $(a, b)$.
 
 1. The subgroup $\langle a \rangle$ has index $2$ and is normal, $b \notin \langle a \rangle$, and $\langle a \rangle \cap \langle b \rangle = \lbrace e, b^2 \rbrace$ has order $2$. Consequently $a^n = b^2$.
@@ -148,7 +164,7 @@ where, if $j = l = 1$, the factor $b^2$ is replaced by $a^n$: $(a^i b)(a^k b) = 
 
 The relation $bab^{-1} = a^{-1}$ is not used in parts 1 and 2; it is used in part 3.
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-existence check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-existence check=attacked -->
 **Theorem (existence, as a quotient of a semidirect product).** Let $n \ge 1$ and let $K = C_{2n} \rtimes C_4$ be the semidirect product in which a generator $b$ of $C_4$ acts on $C_{2n} = \langle a \rangle$ by inversion. So $K$ has order $8n$, every element is $a^i b^j$ for exactly one pair $0 \le i < 2n$, $0 \le j < 4$, and $bab^{-1} = a^{-1}$.
 
 1. If $n \ge 2$, the centre of $K$ is $Z(K) = \lbrace e,\ a^n,\ b^2,\ a^n b^2 \rbrace$, a Klein four-group. If $n = 1$, $K$ is abelian of order $8$, so the statement fails for $n = 1$.
@@ -156,14 +172,14 @@ The relation $bab^{-1} = a^{-1}$ is not used in parts 1 and 2; it is used in par
 
 So a dicyclic group of order $4n$ exists for every $n \ge 1$.
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-matrix-model check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-matrix-model check=attacked -->
 **Theorem (existence, by matrices).** Let $n \ge 1$, let $\zeta = e^{\pi i / n}$, a complex number of multiplicative order $2n$ with $\zeta^n = -1$, and let
 
 $$A = \begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.$$
 
 The subgroup of $SL_2(\mathbb{C})$ generated by $A$ and $B$ is dicyclic of order $4n$ with standard pair $(A, B)$. It consists of the $2n$ diagonal matrices $A^k$ and the $2n$ matrices $A^k B$, which have zero diagonal. The same holds with $B^{-1}$ in place of $B$.
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-element-orders check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-element-orders check=attacked -->
 **Theorem (element orders, centre, central quotient).** Let $G$ be dicyclic of order $4n$ with standard pair $(a, b)$.
 
 1. $(a^i b)^2 = a^n$ for every $i$, and $(a^i b)^{-1} = a^{i+n} b$. So each of the $2n$ elements outside $\langle a \rangle$ has order $4$.
@@ -171,7 +187,7 @@ The subgroup of $SL_2(\mathbb{C})$ generated by $A$ and $B$ is dicyclic of order
 3. For a divisor $d$ of $2n$ with $d \ne 4$, $G$ has exactly $\varphi(d)$ elements of order $d$, where $\varphi$ is Euler's function. It has $2n + 2$ elements of order $4$ if $n$ is even and $2n$ if $n$ is odd. No other orders occur.
 4. If $n \ge 2$, then $G$ is not abelian, $Z(G) = \lbrace e, a^n \rbrace$, and $G/Z(G)$ is the dihedral group $D_n$ of order $2n$ when $n \ge 3$ and the Klein four-group when $n = 2$.
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-classes check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-classes check=attacked -->
 **Theorem (conjugacy classes).** Let $n \ge 2$ and let $G$ be dicyclic of order $4n$ with standard pair $(a, b)$. The conjugacy classes of $G$ are:
 
 - $\lbrace e \rbrace$ and $\lbrace a^n \rbrace$;
@@ -180,15 +196,15 @@ The subgroup of $SL_2(\mathbb{C})$ generated by $A$ and $B$ is dicyclic of order
 
 So $G$ has $n + 3$ classes, and the class equation reads $4n = 1 + 1 + 2(n-1) + n + n$.
 
-<!-- unit: kind=theorem id=grp.zoo.dicn-small-and-odd-cases check=none -->
+<!-- unit: kind=theorem id=grp.zoo.dicn-small-and-odd-cases check=attacked -->
 **Theorem (small cases; odd and even $n$).** Let $G$ be dicyclic of order $4n$ with standard pair $(a, b)$.
 
 1. If $n = 1$, then $G$ is cyclic of order $4$, generated by $b$, and $a = b^2$.
 2. If $n = 2$, then $G \cong Q_8$; an isomorphism sends $a$ to $i$ and $b$ to $j$.
-3. If $n$ is odd, put $c = a^2$. Then $c$ has order $n$, $\langle c \rangle$ is normal, $\langle c \rangle \cap \langle b \rangle = \lbrace e \rbrace$ and $G = \langle c \rangle \rtimes \langle b \rangle \cong C_n \rtimes C_4$, with $bcb^{-1} = c^{-1}$. Conversely, if $n$ is odd, every group of order $4n$ generated by an element $c$ of order $n$ and an element $b$ of order $4$ with $bcb^{-1} = c^{-1}$ is dicyclic, with standard pair $(cb^2, b)$.
-4. If $n$ is even, $G$ has no normal subgroup $N$ and subgroup $H$, both of even order, with $N \cap H = \lbrace e \rbrace$. In particular $G$ is not a semidirect product of a group of order $n$ by a group of order $4$, and a generalised quaternion group is not a semidirect product of two proper subgroups at all.
+3. If $n$ is odd, put $c = a^2$. Then $c$ has order $n$, $\langle c \rangle$ is normal, $\langle c \rangle \cap \langle b \rangle = \lbrace e \rbrace$ and $G = \langle c \rangle \rtimes \langle b \rangle \cong C_n \rtimes C_4$, with $bcb^{-1} = c^{-1}$. Conversely, if $n$ is odd, every group of order $4n$ generated by an element $c$ of order $n$ and an element $b$ of order $4$ with $bcb^{-1} = c^{-1}$ is dicyclic, with standard pair $(c^{(n+1)/2}\, b^2, b)$; for this pair $a^2 = c$, so the two directions use the same $c$. For $n = 3$ the pair is $(c^2b^2, b) = (c^{-1}b^2, b)$.
+4. For every $n$, $G$ has no two subgroups $N$ and $H$, both of even order, with $N \cap H = \lbrace e \rbrace$, whether or not $N$ is normal. In particular, if $n$ is even, $G$ is not a semidirect product of a group of order $n$ by a group of order $4$; and a generalised quaternion group is not a semidirect product of two proper subgroups at all.
 
-<!-- unit: kind=theorem id=grp.zoo.dic3-data-sheet check=script -->
+<!-- unit: kind=theorem id=grp.zoo.dic3-data-sheet check=attacked,script -->
 **Theorem (data sheet of $\mathrm{Dic}_3$).** Let $G$ be dicyclic of order $12$ with standard pair $(a, b)$, so $|a| = 6$, $|b| = 4$, $ba = a^5 b$ and $b^2 = a^3$.
 
 | | |
@@ -204,7 +220,7 @@ So $G$ has $n + 3$ classes, and the class equation reads $4n = 1 + 1 + 2(n-1) + 
 
 The three subgroups of order $4$ are conjugate to one another. $G$ is not isomorphic to $D_6$ or to $A_4$, the other two non-abelian groups of order $12$ ([[grp.classification.order-12]]).
 
-<!-- unit: kind=theorem id=grp.zoo.dic3-power-formula check=script -->
+<!-- unit: kind=theorem id=grp.zoo.dic3-power-formula check=attacked,script -->
 **Theorem (powers in $\mathrm{Dic}_3$).** Let $G$ be a group of order $12$ generated by an element $c$ of order $3$ and an element $b$ of order $4$ with $bc = c^2 b$. Every element of $G$ is $c^i b^j$ for exactly one pair $0 \le i < 3$, $0 \le j < 4$, and for every integer $m \ge 1$
 
 $$(c^i b^j)^m = c^{\,i\,(1 + 2^j + 2^{2j} + \dots + 2^{(m-1)j})}\; b^{\,mj},$$
@@ -213,7 +229,7 @@ with the exponent of $c$ read modulo $3$ and the exponent of $b$ read modulo $4$
 
 In terms of a standard pair $(a, b)$ of $\mathrm{Dic}_3$, with $|a| = 6$: $(a^i)^m = a^{im}$, $(a^ib)^{2k} = a^{3k}$ and $(a^ib)^{2k+1} = a^{i + 3k} b$ for $k \ge 0$.
 
-<!-- unit: kind=theorem id=grp.zoo.generalised-quaternion-groups check=none -->
+<!-- unit: kind=theorem id=grp.zoo.generalised-quaternion-groups check=attacked -->
 **Theorem (abelian subgroups; the generalised quaternion groups).** Let $G$ be dicyclic of order $4n$ with standard pair $(a, b)$.
 
 1. $G$ has exactly one element of order $2$.
@@ -224,7 +240,7 @@ The theorem [[grp.pgroups.unique-subgroup-of-order-p]] is the converse of part 3
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products of=grp.zoo.dicn-uniqueness check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products of=grp.zoo.dicn-uniqueness check=attacked -->
 **Proof of the normal form and of uniqueness.**
 
 *Idea.* The cyclic subgroup $\langle a \rangle$ is half of the group, so the group is $\langle a \rangle$ together with one more coset, and every element is $a^i$ or $a^i b$. The relations say how to bring any product back to that shape, so the whole multiplication table is forced.
@@ -246,10 +262,10 @@ which is the displayed formula for $j = 0$ and for $j = 1$. If $j = l = 1$ the r
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]]. Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements from the two cosets of $\langle a \rangle$, not from the relations.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product of=grp.zoo.dicn-existence check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product of=grp.zoo.dicn-existence check=attacked -->
 **Proof of existence as a quotient.**
 
-*Idea.* A group of order $8n$ in which $b$ inverts $a$ is supplied by the semidirect product. It is twice too large, because in it $a^n$ and $b^2$ are different elements. Dividing by the central subgroup generated by $a^n b^2$ makes them equal and does nothing else.
+*Idea.* A group of order $8n$ in which $b$ inverts $a$ is supplied by the semidirect product. It is twice too large, because in it $a^n$ and $b^2$ are different elements. Dividing by the central subgroup generated by $a^n b^2$ makes them equal, and keeps the orders $2n$ of $a$ and $4$ of $b$.
 
 *The group $K$.* Inversion $x \mapsto x^{-1}$ is an automorphism of the abelian group $C_{2n} = \langle a \rangle$, and applying it twice gives the identity map. So $b^j \mapsto (x \mapsto x^{(-1)^j})$ is a well-defined homomorphism from $C_4 = \langle b \rangle$ to $\mathrm{Aut}(C_{2n})$: the value depends only on $j$ modulo $2$, hence only on $j$ modulo $4$. By [[grp.products.semidirect-product]] the semidirect product $K$ for this homomorphism has order $2n \cdot 4 = 8n$, contains $\langle a \rangle$ as a normal subgroup and $\langle b \rangle$ as a subgroup with $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, every element of $K$ is $a^i b^j$ for exactly one pair $0 \le i < 2n$, $0 \le j < 4$, and $b^j a^k b^{-j} = a^{(-1)^j k}$. Hence
 
@@ -272,7 +288,7 @@ So $K/N$ is dicyclic of order $4n$ with standard pair $(\bar a, \bar b)$. $\blac
 *Uses.* [[grp.products.semidirect-product]], [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]]. Techniques: [[tech.build-a-semidirect-product]], [[tech.check-on-generators]], [[tech.work-in-a-quotient]].
 *Packaging.* Direct construction.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices of=grp.zoo.dicn-matrix-model check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices of=grp.zoo.dicn-matrix-model check=attacked -->
 **Proof of existence by matrices.**
 
 *Idea.* Write down two matrices, verify the three conditions of the definition by multiplying, and count the group they generate by separating diagonal matrices from matrices with zero diagonal.
@@ -281,16 +297,16 @@ For every integer $k$, $A^k = \begin{pmatrix} \zeta^k & 0 \\ 0 & \zeta^{-k} \end
 
 $$BA = \begin{pmatrix} 0 & -\zeta^{-1} \\ \zeta & 0 \end{pmatrix} = A^{-1}B, \qquad\text{so}\qquad BAB^{-1} = A^{-1} .$$
 
-Let $S$ be the set of the matrices $A^k$ and $A^kB = \begin{pmatrix} 0 & -\zeta^k \\ \zeta^{-k} & 0 \end{pmatrix}$ for $0 \le k < 2n$. The $2n$ matrices $A^k$ are distinct because $|A| = 2n$; the $2n$ matrices $A^kB$ are distinct because their lower left entries $\zeta^{-k}$ are; and no $A^k$ equals an $A^lB$, since the first has non-zero diagonal entries and the second has zero diagonal. So $S$ has $4n$ elements. From $BA^k = A^{-k}B$ and $B^2 = A^n$ we get $A^i \cdot A^kB^l = A^{i+k}B^l$, $A^iB \cdot A^k = A^{i-k}B$ and $A^iB \cdot A^kB = A^{i-k+n}$, so $S$ is closed under multiplication. A finite non-empty subset of a group that is closed under multiplication is a subgroup, because the inverse of an element of finite order is one of its positive powers. So $S$ is a subgroup; it contains $A$ and $B$ and every element of it is a product of powers of $A$ and $B$, so $S = \langle A, B \rangle$. It has order $4n$, and $(A, B)$ satisfies the three conditions of the definition. Both generators have determinant $1$, so $S \le SL_2(\mathbb{C})$.
+Let $S$ be the set of the matrices $A^k$ and $A^kB = \begin{pmatrix} 0 & -\zeta^k \\ \zeta^{-k} & 0 \end{pmatrix}$ for $0 \le k < 2n$. The $2n$ matrices $A^k$ are distinct because $|A| = 2n$; the $2n$ matrices $A^kB$ are distinct because their lower left entries $\zeta^{-k}$ are; and no $A^k$ equals an $A^lB$, since the first has non-zero diagonal entries and the second has zero diagonal. So $S$ has $4n$ elements. From $BA^k = A^{-k}B$ and $B^2 = A^n$ we get $A^i \cdot A^kB^l = A^{i+k}B^l$, $A^iB \cdot A^k = A^{i-k}B$ and $A^iB \cdot A^kB = A^{i-k+n}$, so $S$ is closed under multiplication. A finite non-empty subset of a group that is closed under multiplication is a subgroup ([[grp.foundations.finite-subgroup-test]]). In $GL_2(\mathbb{C})$ this needs a word, since matrices can have infinite order: for $x \in S$ the positive powers $x, x^2, x^3, \dots$ all lie in the finite set $S$, so $x^r = x^s$ for some $r < s$, hence $x^{s-r} = I$ and $x$ has finite order $t$; then $x^{-1} = x^{t-1}$ if $t \ge 2$, and $x^{-1} = x$ if $t = 1$, and in both cases $x^{-1}$ is a positive power of $x$ and lies in $S$. So $S$ is a subgroup; it contains $A$ and $B$ and every element of it is a product of powers of $A$ and $B$, so $S = \langle A, B \rangle$. It has order $4n$, and $(A, B)$ satisfies the three conditions of the definition. Both generators have determinant $1$, so $S \le SL_2(\mathbb{C})$.
 
 Finally $B^{-1} = -B = A^nB$ lies in $S$, has order $4$, and $B^{-1}A(B^{-1})^{-1} = B^{-1}AB = B^{-2}(BAB^{-1})B^2 = A^{-1}$ because $B^2 = -I$ commutes with everything; and $\langle A, B^{-1} \rangle = \langle A, B \rangle$. So $(A, B^{-1})$ is a standard pair too. $\blacksquare$
 
-*Uses.* Matrix multiplication and [[grp.foundations.order-of-element]]. Techniques: [[tech.detect-in-a-concrete-model]].
+*Uses.* Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]]. Techniques: [[tech.detect-in-a-concrete-model]].
 *Packaging.* Direct construction.
 
-**The two existence proofs compared.** The quotient proof uses the semidirect product and the quotient group, and no numbers beyond integers; it shows where the relation $a^n = b^2$ comes from (two elements of a larger group are identified), and its method applies to other lists of relations: start from a known group that is too large but has the right conjugation relation, and divide by a central subgroup chosen so that the generators keep their orders. The matrix proof needs the complex numbers and a guess, but then every element can be written down and multiplied, and it shows more: the dicyclic groups are subgroups of $SL_2(\mathbb{C})$, in fact of the group of unitary matrices of determinant $1$. What the matrix proof hides is why there is exactly one involution: in the matrix group it is $-I$, the only matrix of order $2$ in $SL_2(\mathbb{C})$. The quotient proof generalises to presentations for which no matrix model is known; the matrix proof is the quicker check that a normal form does not collapse.
+**The two existence proofs compared.** The quotient proof uses the semidirect product and the quotient group, and no numbers beyond integers; it shows where the relation $a^n = b^2$ comes from (two elements of a larger group are identified), and its method applies to other lists of relations: start from a known group that is too large but has the right conjugation relation, and divide by a central subgroup chosen so that the generators keep their orders. The matrix proof needs the complex numbers and a guess, but then every element can be written down and multiplied, and it shows more: the dicyclic groups are subgroups of $SL_2(\mathbb{C})$, in fact of the group of unitary matrices of determinant $1$. What the matrix proof hides is the reason inside the group for there being exactly one involution, namely that every element outside $\langle a \rangle$ squares to $a^n$ (part 1 of [[grp.zoo.dicn-element-orders]]). In the matrix model the same fact has an outside reason: $-I$ is the only matrix of order $2$ in $SL_2(\mathbb{C})$. Indeed, if $M^2 = I$ then $M$ is a root of $x^2 - 1 = (x - 1)(x + 1)$, which has two different roots, so $M$ is diagonalisable with eigenvalues in $\lbrace 1, -1 \rbrace$; their product is $\det M = 1$, so both are $1$ or both are $-1$, and $M = I$ or $M = -I$. The quotient proof generalises to presentations for which no matrix model is known; the matrix proof is the quicker check that a normal form does not collapse.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-element-orders.proof-square-an-element-outside-the-cyclic-part of=grp.zoo.dicn-element-orders check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-element-orders.proof-square-an-element-outside-the-cyclic-part of=grp.zoo.dicn-element-orders check=attacked -->
 **Proof of the statement on element orders, centre and central quotient.**
 
 *Idea.* Squaring $a^ib$ moves the second $a^i$ past $b$, where it becomes $a^{-i}$ and cancels the first; what is left is $b^2 = a^n$.
@@ -308,7 +324,7 @@ Put $Z = Z(G)$, $r = aZ$ and $s = bZ$. The quotient $G/Z$ has order $2n$ and is 
 *Uses.* [[grp.zoo.dicn-uniqueness]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.zoo.dn]]. Techniques: [[tech.count-elements-by-order]], [[tech.check-on-generators]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-classes.proof-conjugate-the-normal-forms of=grp.zoo.dicn-classes check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-classes.proof-conjugate-the-normal-forms of=grp.zoo.dicn-classes check=attacked -->
 **Proof of the list of conjugacy classes.**
 
 *Idea.* Conjugate each normal form by the generators $a$ and $b$ and see which normal forms are reached.
@@ -322,7 +338,7 @@ Conjugation by $b^{-1} = b^3$ is conjugation by $b$ three times and gives $a^{-i
 *Uses.* [[grp.zoo.dicn-uniqueness]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-small-and-odd-cases.proof-split-off-the-odd-part of=grp.zoo.dicn-small-and-odd-cases check=none -->
+<!-- unit: kind=proof id=grp.zoo.dicn-small-and-odd-cases.proof-split-off-the-odd-part of=grp.zoo.dicn-small-and-odd-cases check=attacked -->
 **Proof of parts 1, 2 and 3 (small cases and odd $n$).**
 
 *Idea.* For odd $n$ the cyclic group of order $2n$ is a product of a group of order $n$ and a group of order $2$. The part of order $2$ is $\langle b^2 \rangle$ and can be handed over to $\langle b \rangle$; what is left of $\langle a \rangle$ is $\langle a^2 \rangle$, which meets $\langle b \rangle$ only in $e$.
@@ -333,17 +349,17 @@ Conjugation by $b^{-1} = b^3$ is conjugation by $b$ three times and gives $a^{-i
 
 *Part 3.* Let $n$ be odd and $c = a^2$. Since $|a| = 2n$, $|c| = n$. The subgroup $\langle c \rangle$ is normal: $aca^{-1} = c$ and $bcb^{-1} = a^{-2} = c^{-1}$, so both generators of $G$ normalise it. The order of $\langle c \rangle \cap \langle b \rangle$ divides $n$ and $4$, which are coprime because $n$ is odd; so the intersection is $\lbrace e \rbrace$. By [[grp.cosets.product-formula]] the set $\langle c \rangle \langle b \rangle$ has $n \cdot 4 / 1 = 4n$ elements, so it is all of $G$. By [[grp.products.internal-semidirect-product]], $G = \langle c \rangle \rtimes \langle b \rangle$, and $b$ acts on $\langle c \rangle$ by inversion.
 
-Conversely, let $n$ be odd and let $H$ be a group of order $4n$ generated by $c$ of order $n$ and $b$ of order $4$ with $bcb^{-1} = c^{-1}$. Then $b^2 c b^{-2} = (c^{-1})^{-1} = c$, so $b^2$ and $c$ commute; their orders $2$ and $n$ are coprime, so $a = cb^2$ has order $2n$ ([[grp.foundations.commuting-coprime-orders]]). Also $bab^{-1} = (bcb^{-1})b^2 = c^{-1}b^2$, and $a^{-1} = b^{-2}c^{-1} = c^{-1}b^2$, using $b^{-2} = b^2$ and that $b^2$ commutes with $c$. So $bab^{-1} = a^{-1}$. Finally $c = ab^{-2}$ lies in $\langle a, b \rangle$, so $a$ and $b$ generate $H$. Hence $H$ is dicyclic with standard pair $(cb^2, b)$. $\blacksquare$
+Conversely, let $n$ be odd and let $H$ be a group of order $4n$ generated by $c$ of order $n$ and $b$ of order $4$ with $bcb^{-1} = c^{-1}$. Put $d = c^{(n+1)/2}$, which makes sense because $n + 1$ is even. Since $2 \cdot \tfrac{n+1}{2} = n + 1$ and $c^n = e$, we have $d^2 = c$; so $c \in \langle d \rangle \le \langle c \rangle$, and $\langle d \rangle = \langle c \rangle$ has order $n$, that is, $|d| = n$. Conjugation by $b$ is a homomorphism, so $bdb^{-1} = (bcb^{-1})^{(n+1)/2} = d^{-1}$. Then $b^2 d b^{-2} = (d^{-1})^{-1} = d$, so $b^2$ and $d$ commute; their orders $2$ and $n$ are coprime, so $a = db^2$ has order $2n$ ([[grp.foundations.commuting-coprime-orders]]). Also $bab^{-1} = (bdb^{-1})b^2 = d^{-1}b^2$, and $a^{-1} = b^{-2}d^{-1} = d^{-1}b^2$, using $b^{-2} = b^2$ and that $b^2$ commutes with $d$. So $bab^{-1} = a^{-1}$. Next $a^2 = d^2 b^4 = c$, again because $b^2$ and $d$ commute. Finally $c = a^2$ lies in $\langle a, b \rangle$, so $a$ and $b$ generate $H$. Hence $H$ is dicyclic with standard pair $(c^{(n+1)/2} b^2, b)$, and $a^2 = c$. $\blacksquare$
 
 *Uses.* [[grp.zoo.dicn-uniqueness]], [[grp.zoo.q8]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]], [[grp.foundations.commuting-coprime-orders]]. Techniques: [[tech.recognise-a-product-from-inside]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.dicn-small-and-odd-cases.proof-two-involutions-would-be-needed of=grp.zoo.dicn-small-and-odd-cases check=none -->
-**Proof of part 4 (even $n$ does not split).**
+<!-- unit: kind=proof id=grp.zoo.dicn-small-and-odd-cases.proof-two-involutions-would-be-needed of=grp.zoo.dicn-small-and-odd-cases check=attacked -->
+**Proof of part 4 (two subgroups of even order always meet in more than $e$; even $n$ does not split).**
 
 *Idea.* Two subgroups of even order that meet only in $e$ contain two different elements of order $2$, and a dicyclic group has only one.
 
-Suppose $N$ and $H$ are subgroups of $G$ of even order with $N \cap H = \lbrace e \rbrace$. A group of even order contains an element of order $2$ ([[grp.actions.cauchy]] for the prime $2$). So there are $u \in N$ and $v \in H$ of order $2$, and $u \ne v$ because $N \cap H = \lbrace e \rbrace$. This contradicts part 2 of [[grp.zoo.dicn-element-orders]]. Normality of $N$ and the parity of $n$ were not used: the statement holds for every $n$.
+Suppose $N$ and $H$ are subgroups of $G$ of even order with $N \cap H = \lbrace e \rbrace$. A group of even order contains an element of order $2$ ([[grp.actions.cauchy]] for the prime $2$). So there are $u \in N$ and $v \in H$ of order $2$, and $u \ne v$ because $N \cap H = \lbrace e \rbrace$. This contradicts part 2 of [[grp.zoo.dicn-element-orders]]. Neither normality of $N$ nor the parity of $n$ was used, which is why the statement is made for every $n$ and for any two subgroups.
 
 If $n$ is even and $G$ were a semidirect product of a subgroup $N$ of order $n$ by a subgroup $H$ of order $4$, then $N \cap H = \lbrace e \rbrace$ with both orders even, which has just been excluded. If $G$ is generalised quaternion of order $2^k$ and $G = N \rtimes H$ with both subgroups proper, then $|N| \cdot |H| = 2^k$ with neither factor equal to $1$, so both orders are even, which is excluded again. $\blacksquare$
 
@@ -352,12 +368,12 @@ If $n$ is even and $G$ were a semidirect product of a subgroup $N$ of order $n$ 
 
 **The two proofs compared.** They prove different parts of the theorem and do not replace one another: the first finds a complement when $n$ is odd, the second shows none can exist when $n$ is even. Together they show that the single fact deciding the matter is whether $b^2 = a^n$ lies in $\langle a^2 \rangle$. For odd $n$ it does not, and $\langle a^2 \rangle$ avoids $\langle b \rangle$. For even $n$ it does, and then every subgroup of even order contains it.
 
-<!-- unit: kind=proof id=grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form of=grp.zoo.dic3-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form of=grp.zoo.dic3-data-sheet check=attacked,script -->
 **Proof of the data sheet of $\mathrm{Dic}_3$.**
 
 *Idea.* Everything is read off the normal form $a^ib^j$ and the general statements with $n = 3$; only the list of subgroups needs an argument.
 
-*Elements, orders, classes, centre.* These are parts 2 of [[grp.zoo.dicn-uniqueness]], parts 1 to 4 of [[grp.zoo.dicn-element-orders]] and [[grp.zoo.dicn-classes]] with $n = 3$; the order of $a^k$ is $6/\gcd(6, k)$. The central quotient is $D_3$, which is isomorphic to $S_3$ ([[grp.zoo.s3]]).
+*Elements, orders, classes, centre.* These are part 2 of [[grp.zoo.dicn-uniqueness]], parts 1 to 4 of [[grp.zoo.dicn-element-orders]] and [[grp.zoo.dicn-classes]] with $n = 3$; the order of $a^k$ is $6/\gcd(6, k)$. The central quotient is $D_3$, which is isomorphic to $S_3$ ([[grp.zoo.s3]]).
 
 *Derived subgroup.* The commutator $bab^{-1}a^{-1} = a^{-2}$ generates $\langle a^2 \rangle$, so the derived subgroup contains $\langle a^2 \rangle$. Conversely $\langle a^2 \rangle$ is normal (a union of classes: $\lbrace e \rbrace$ and $\lbrace a^2, a^4 \rbrace$) and the quotient $G/\langle a^2 \rangle$ has order $4$, so it is abelian and the derived subgroup is contained in $\langle a^2 \rangle$. In the quotient the image of $b$ has order $4$, because $b^2 = a^3 \notin \langle a^2 \rangle$; so the quotient is cyclic of order $4$.
 
@@ -367,10 +383,10 @@ If $n$ is even and $G$ were a semidirect product of a subgroup $N$ of order $n$ 
 
 *Not $D_6$, not $A_4$.* $G$ has one element of order $2$; $D_6$ has seven (six reflections and the half turn, [[grp.zoo.dn]]) and $A_4$ has three ([[grp.zoo.a4]]). Isomorphic groups have the same number of elements of each order. $\blacksquare$
 
-*Uses.* [[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]]. Techniques: [[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].
+*Uses.* [[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.dic3-power-formula.proof-induct-on-the-exponent of=grp.zoo.dic3-power-formula check=none -->
+<!-- unit: kind=proof id=grp.zoo.dic3-power-formula.proof-induct-on-the-exponent of=grp.zoo.dic3-power-formula check=attacked -->
 **Proof of the power formula.**
 
 *Idea.* Moving $b^j$ past a power of $c$ raises that power to the exponent $2^j$. In $(c^ib^j)^m$ the $t$-th copy of $c^i$ has $t - 1$ copies of $b^j$ to its left, so it contributes $c^{\,i \cdot 2^{(t-1)j}}$; the exponents add up to a geometric sum.
@@ -389,12 +405,12 @@ and $S_m + 2^{mj} = S_{m+1}$. Exponents of $c$ may be reduced modulo $3$ and exp
 
 *The reduced form.* Modulo $3$, $2^j \equiv (-1)^j$. If $j$ is even, every term of $S_m$ is $\equiv 1$ and $S_m \equiv m$. If $j$ is odd, the terms alternate $1, -1, 1, \dots$, so $S_m \equiv 0$ for even $m$ and $S_m \equiv 1$ for odd $m$.
 
-*In terms of $(a, b)$.* Let $(a, b)$ be a standard pair of a dicyclic group of order $4n$. Then $(a^i)^m = a^{im}$; by part 1 of [[grp.zoo.dicn-element-orders]], $(a^ib)^2 = a^n$, so $(a^ib)^{2k} = a^{nk}$ and $(a^ib)^{2k+1} = a^{nk}a^ib = a^{i+nk}b$. With $n = 3$ this is the last statement. The group of the theorem is dicyclic of order $12$, with $a = cb^2$, by part 3 of [[grp.zoo.dicn-small-and-odd-cases]]. $\blacksquare$
+*In terms of $(a, b)$.* Let $(a, b)$ be a standard pair of a dicyclic group of order $4n$. Then $(a^i)^m = a^{im}$; by part 1 of [[grp.zoo.dicn-element-orders]], $(a^ib)^2 = a^n$, so $(a^ib)^{2k} = a^{nk}$ and $(a^ib)^{2k+1} = a^{nk}a^ib = a^{i+nk}b$. With $n = 3$ this is the last statement. The group of the theorem is dicyclic of order $12$, with standard pair $(a, b) = (c^2b^2, b)$ and $a^2 = c$, by part 3 of [[grp.zoo.dicn-small-and-odd-cases]] with $n = 3$; this is the dictionary $c = a^2$ of [[grp.zoo.dic3]]. $\blacksquare$
 
 *Uses.* [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].
 *Packaging.* Induction on the exponent $m$, with an inner induction on $j$ for (2).
 
-<!-- unit: kind=proof id=grp.zoo.generalised-quaternion-groups.proof-an-abelian-subgroup-meets-the-cyclic-part-in-the-centre of=grp.zoo.generalised-quaternion-groups check=none -->
+<!-- unit: kind=proof id=grp.zoo.generalised-quaternion-groups.proof-an-abelian-subgroup-meets-the-cyclic-part-in-the-centre of=grp.zoo.generalised-quaternion-groups check=attacked -->
 **Proof of the statement on abelian subgroups and generalised quaternion groups.**
 
 *Idea.* An element outside $\langle a \rangle$ inverts every power of $a$, so it commutes only with the powers of $a$ that are their own inverses. An abelian subgroup that leaves $\langle a \rangle$ therefore has at most two elements inside it.
@@ -410,18 +426,18 @@ and $S_m + 2^{mj} = S_{m+1}$. Exponents of $c$ may be reduced modulo $3$ and exp
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-quaternion-group-is-dicyclic check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-quaternion-group-is-dicyclic check=attacked,script -->
 **Example (the quaternion relations from the dicyclic ones).** Let $G$ be dicyclic of order $8$ with standard pair $(a, b)$, so $ba = a^3b$ and $a^2 = b^2$. Then
 
 $$abab = a\,(ba)\,b = a \cdot a^3 b \cdot b = a^4 b^2 = b^2 = a^2 .$$
 
-So $a^2 = b^2 = (ab)^2$, and this common value is the element of order $2$. Writing $i = a$, $j = b$, $k = ab$ and $-1 = a^2$, these are the relations $i^2 = j^2 = k^2 = ijk = -1$ of the quaternion group (here $ijk = (ab)(ab)$). In the other direction, the matrices
+So $a^2 = b^2 = (ab)^2$, and this common value is the element of order $2$. Writing $i = a$, $j = b$, $k = ab$ and $-1 = a^2$, these are the relations $i^2 = j^2 = k^2 = ijk = -1$ of the quaternion group (here $ijk = (ab)(ab)$). Conversely, a concrete model: with $\sqrt{-1}$ the complex number written $i$ in Case 1 (not the quaternion $i$ just named), the matrices
 
-$$A = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$$
+$$A = \begin{pmatrix} \sqrt{-1} & 0 \\ 0 & -\sqrt{-1} \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$$
 
 satisfy $A^4 = I$, $(B^{-1})^2 = A^2 = -I$ and $B^{-1}A = A^3B^{-1}$, and they generate the eight matrices of Case 1 above. So the dicyclic group of order $8$ exists, and by part 2 of [[grp.zoo.dicn-small-and-odd-cases]] it is $Q_8$.
 
-<!-- unit: kind=example id=grp.zoo.eg-three-quotients-of-a-group-of-order-16 check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-three-quotients-of-a-group-of-order-16 check=attacked,script -->
 **Example (choosing the central subgroup to divide by).** To show that a list of relations is realised by a group of order $4n$, one can start from a known group of order $8n$ in which the conjugation relation already holds, and divide by a central subgroup $N$ of order $2$. The subgroup must be chosen so that $aN$ still has order $2n$ and $bN$ still has order $4$. Take $n = 2$: $K = C_4 \rtimes C_4$ has order $16$, with $a$ and $b$ of order $4$ and $bab^{-1} = a^{-1}$, and its centre $\lbrace e, a^2, b^2, a^2b^2 \rbrace$ contains three subgroups of order $2$.
 
 | $N$ | order of $aN$ | order of $bN$ | $K/N$ |
@@ -432,25 +448,25 @@ satisfy $A^4 = I$, $(B^{-1})^2 = A^2 = -I$ and $B^{-1}A = A^3B^{-1}$, and they g
 
 Only the first choice keeps both orders. The second makes $b$ an involution and gives the dihedral group; the third halves the order of $a$ and gives an abelian group. One group of order $16$ has three different groups of order $8$ as central quotients. Exercise 15 does this for every $n$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral check=attacked,script -->
 **False: "a group with a cyclic subgroup of index $2$ and an element outside it that inverts it is dihedral."**
 
 *Why it is tempting.* That is what a dihedral group looks like: rotations, and a reflection $s$ with $srs^{-1} = r^{-1}$.
 
 *Witness.* $\mathrm{Dic}_3$: the subgroup $\langle a \rangle$ is cyclic of index $2$ and $bab^{-1} = a^{-1}$, but $\mathrm{Dic}_3$ has one element of order $2$ and $D_6$ has seven.
 
-*Where the argument fails.* The description of $D_m$ needs the outside element to have order $2$. From $bab^{-1} = a^{-1}$ one gets only that $b^2$ commutes with $b$ and is inverted by $b$, so $b^2$ is a power of $a$ equal to its own inverse: $b^2 = e$ or $b^2 = a^n$. The second case is the dicyclic group.
+*Where the argument fails.* The description of $D_m$ needs the outside element to have order $2$, and the hypotheses do not give it. Since $\langle a \rangle$ has index $2$, it is normal with a quotient of order $2$, so $b^2$ lies in $\langle a \rangle$; as $b$ inverts every power of $a$, $b\,b^2\,b^{-1} = b^{-2}$. But $b$ also commutes with $b^2$, so $b^2 = b^{-2}$: the square $b^2$ is a power of $a$ of order $1$ or $2$. If $|a| = 2n$ is even, this gives $b^2 = e$ or $b^2 = a^n$; the first case is the dihedral group $D_{2n}$ and the second the dicyclic group $\mathrm{Dic}_n$. If $|a| = m$ is odd, the only such power is $e$, so $b$ has order $2$ and the group is $D_m$: the statement is true when the cyclic subgroup has odd order.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-dropping-a-relation-keeps-the-order check=none -->
+<!-- unit: kind=false-statement id=grp.zoo.false-dropping-a-relation-keeps-the-order check=attacked,script -->
 **False: "a group generated by $a$ of order $2n$ and $b$ of order $4$ with $bab^{-1} = a^{-1}$ has order $4n$."**
 
 *Why it is tempting.* The definition of a dicyclic group lists these three conditions, and the relation $a^n = b^2$ was derived from them.
 
-*Witness.* For $n \ge 2$, the semidirect product $K = C_{2n} \rtimes C_4$ of [[grp.zoo.dicn-existence]] satisfies all three conditions and has order $8n$. In it $a^n \ne b^2$.
+*Witness.* For every $n \ge 1$, the semidirect product $K = C_{2n} \rtimes C_4$ of [[grp.zoo.dicn-existence]] satisfies all three conditions and has order $8n$. In it $a^n \ne b^2$. The smallest case is $n = 1$: $K = C_2 \times C_4$, with $a$ of order $2$, $b$ of order $4$ and $bab^{-1} = a = a^{-1}$, has order $8$, not $4$.
 
 *Where the argument fails.* The derivation of $a^n = b^2$ in [[grp.zoo.dicn-uniqueness]] starts from $|G| = 4n$, which makes $\langle a \rangle$ of index $2$. Without the order, $\langle a \rangle \cap \langle b \rangle$ may be $\lbrace e \rbrace$ instead of $\lbrace e, b^2 \rbrace$. The definition needs either the order $4n$ or the relation $a^n = b^2$; the relation is what halves the order from $8n$ to $4n$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-dicyclic-is-always-cn-by-c4 check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-dicyclic-is-always-cn-by-c4 check=attacked,script -->
 **False: "every dicyclic group of order $4n$ is a semidirect product $C_n \rtimes C_4$."**
 
 *Why it is tempting.* It is true for odd $n$, and for $n = 3$ it is the usual description of the group. The subgroup $\langle a^2 \rangle$ of order $n$ is normal for every $n$, and $\langle b \rangle$ has order $4$.
@@ -459,16 +475,16 @@ Only the first choice keeps both orders. The second makes $b$ an involution and 
 
 *Where the argument fails.* For even $n$, $\langle a^2 \rangle \cap \langle b \rangle$ contains $b^2 = a^n = (a^2)^{n/2}$, so the two subgroups do not meet in $\lbrace e \rbrace$. Exercise 7 puts a finger on the step.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-unique-involution-means-cyclic-or-two-group check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-unique-involution-means-cyclic-or-two-group check=attacked,script -->
 **False: "a finite group with exactly one element of order $2$ is cyclic or a $2$-group."**
 
 *Why it is tempting.* For $2$-groups, exactly one element of order $2$ forces the group to be cyclic or generalised quaternion ([[grp.pgroups.unique-subgroup-of-order-p]]), and the familiar examples are $C_{2m}$ and $Q_8$.
 
-*Witness.* $\mathrm{Dic}_3$ has order $12$, is not abelian, and has exactly one element of order $2$. So does $\mathrm{Dic}_n$ for every $n \ge 2$.
+*Witness.* $\mathrm{Dic}_3$ has order $12$, is not abelian, and has exactly one element of order $2$. So does every $\mathrm{Dic}_n$ with $n \ge 2$ not a power of $2$: it is not abelian and has one element of order $2$ ([[grp.zoo.dicn-element-orders]]), and its order $4n$ is not a power of $2$. (When $n$ is a power of $2$, $\mathrm{Dic}_n$ is a $2$-group and is not a witness.)
 
-*Where the argument fails.* The theorem is about $p$-groups. In general, exactly one element of order $2$ says only that a Sylow $2$-subgroup is cyclic or generalised quaternion; the rest of the group is not restricted.
+*Where the argument fails.* The theorem is about $2$-groups. For a general finite group $G$, exactly one element $z$ of order $2$ does not force $G$ to be a $2$-group or cyclic. It does force two things. First, $z$ is central, because each conjugate $gzg^{-1}$ has order $2$ and so equals $z$. Second, a Sylow $2$-subgroup $P$ of $G$ ([[grp.sylow.existence]]) has exactly one element of order $2$ (it has at least one when $G$ has even order, by [[grp.actions.cauchy]], and $z$ is the only candidate), so $P$ is cyclic or generalised quaternion by [[grp.pgroups.unique-subgroup-of-order-p]]. In $\mathrm{Dic}_3$, $P = \langle b \rangle$ is cyclic of order $4$; in $\mathrm{Dic}_6$, $P = \langle a^3, b \rangle$ is $Q_8$ (Exercise 10). The rest of the group is restricted too: when $P$ has order $2$ and $G$ has a subgroup $M$ of index $2$, Exercise 11 shows that $G = M \times P$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-same-class-sizes-means-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-same-class-sizes-means-isomorphic check=attacked,script -->
 **False: "two groups of the same order whose conjugacy classes have the same sizes are isomorphic."**
 
 *Why it is tempting.* The class sizes determine the order of the centre and the possible orders of normal subgroups, which looks like a lot of information.
@@ -481,7 +497,7 @@ Only the first choice keeps both orders. The second makes $b$ an involution and 
 
 In these exercises $\mathrm{Dic}_n$ is a dicyclic group of order $4n$ with standard pair of generators $(a, b)$, unless something else is said.
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $\mathrm{Dic}_3$, find the order of each of the twelve elements $a^i b^j$ ($0 \le i \le 5$, $j \in \lbrace 0, 1 \rbrace$). How many elements of order $2$ are there?
 
 <details>
@@ -497,7 +513,7 @@ The order of $a^k$ in the cyclic group $\langle a \rangle$ of order $6$ is $6/\g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $\mathrm{Dic}_5$ (order $20$, $|a| = 10$), write each of the following as $a^i b^j$ with $0 \le i \le 9$ and $j \in \lbrace 0, 1 \rbrace$:
 
 (a) $(a^3b)(a^7b)$; (b) $(a^7b)^{-1}$; (c) $b\,a^4\,b^{-1}$; (d) $a^4\,b\,a^7\,b^3$.
@@ -515,7 +531,7 @@ Use $ba^k = a^{-k}b$ and $b^2 = a^5$. (a) $a^3\,(b a^7)\,b = a^3a^{-7}b^2 = a^{-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false: for every $n \ge 2$, the group $\mathrm{Dic}_n$ has exactly $2n$ elements of order $4$.
 
 <details>
@@ -531,7 +547,7 @@ The $2n$ elements outside $\langle a \rangle$ have order $4$. But $\langle a \ra
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.04 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.04 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 4.** Let $n$ be even. The following argument shows that the subgroup $H = \langle a^2, b \rangle$ of $\mathrm{Dic}_n$ is dicyclic of order $2n = 4 \cdot \tfrac{n}{2}$. Supply step 3.
 
 1. $x = a^2$ has order $n = 2 \cdot \tfrac{n}{2}$, because $|a| = 2n$.
@@ -544,7 +560,7 @@ The $2n$ elements outside $\langle a \rangle$ have order $4$. But $\langle a \ra
 
 **Step 3.** Let $T$ be the set of elements $a^{2i}b^j$ with $0 \le i < n$ and $j \in \lbrace 0, 1 \rbrace$. By part 2 of [[grp.zoo.dicn-uniqueness]] these are $2n$ different elements of $\mathrm{Dic}_n$. The set $T$ is closed under multiplication: by part 3 of the same theorem, $(a^{2i}b^j)(a^{2k}b^l)$ is $a^{2i \pm 2k}b^{j+l}$, or $a^{2i - 2k + n}$ when $j = l = 1$, and all these exponents of $a$ are even because $n$ is even. A finite non-empty set closed under multiplication is a subgroup. $T$ contains $a^2$ and $b$, and each of its elements is a product of powers of $a^2$ and $b$, so $T = H$.
 
-The evenness of $n$ is used exactly once, to keep the exponent $2i - 2k + n$ even. For odd $n$ the subgroup $\langle a^2, b \rangle$ contains $b^2a^{-(n-1)} = a$ and is the whole group.
+Beyond making $\tfrac n2$ an integer in steps 1 and 4, the evenness of $n$ is used once, in step 3, to keep the exponent $2i - 2k + n$ even. For odd $n$ the subgroup $\langle a^2, b \rangle$ contains $b^2a^{-(n-1)} = a$ and is the whole group.
 
 **Techniques.** [[tech.rewrite-to-a-normal-form]].
 
@@ -552,7 +568,7 @@ The evenness of $n$ is used exactly once, to keep the exponent $2i - 2k + n$ eve
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $K$ be a group of order $8n$ generated by an element $a$ of order $2n$ and an element $b$ of order $4$ with $bab^{-1} = a^{-1}$ and $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$. True or false: for every $n \ge 1$, the centre of $K$ is $\lbrace e, a^n, a^nb^2, b^2 \rbrace$ and has order $4$.
 
 <details>
@@ -570,7 +586,7 @@ For $n \ge 2$: since $\langle a \rangle$ is normalised by $a$ and $b$ it is norm
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a group of order $4n$ and let $a, b \in G$ with $|a| = 2n$ and $|b| = 4$. Five of the seven lines below, put in the right order, prove that $b^2 = a^n$. Give the order, and say which two lines do not belong.
 
 - **P.** So $2n$ divides $2k$ and does not divide $k$; hence $k = nt$ with $t$ odd.
@@ -596,7 +612,7 @@ Line R is false: the proof shows $b^2 \in \langle a \rangle \cap \langle b \rang
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.07 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.07 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 7.** The following argument claims to show that for every $n \ge 2$ the group $\mathrm{Dic}_n$ is the internal semidirect product of $\langle a^2 \rangle$ by $\langle b \rangle$. Exactly one step is wrong. Which, and for which $n$ is that step correct?
 
 1. $a\,a^2\,a^{-1} = a^2$ and $b\,a^2\,b^{-1} = a^{-2}$, so both generators normalise $\langle a^2 \rangle$, and $\langle a^2 \rangle$ is normal.
@@ -618,7 +634,7 @@ The powers of $a^2$ are the $a^m$ with $m$ even modulo $2n$. If $n$ is even, $a^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For the generalised quaternion group $Q_{16} = \mathrm{Dic}_4$ (so $|a| = 8$), list the conjugacy classes, give the class equation, and give the orders of the centre and of the derived subgroup.
 
 <details>
@@ -634,7 +650,7 @@ The classes are those of [[grp.zoo.dicn-classes]] with $n = 4$: conjugation by $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $n \ge 1$, let $H$ be any group, and let $a, b \in H$ satisfy $a^n = b^2$ and $bab^{-1} = a^{-1}$. No orders are assumed.
 
 (a) Show that $a^{2n} = e$.
@@ -661,7 +677,7 @@ Parts (a) to (c) show that the second formulation in [[grp.zoo.dicn]] implies th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Write $n = 2^s m$ with $m$ odd and $s \ge 0$. Show that $\mathrm{Dic}_n$ has a normal cyclic subgroup $C$ of order $m$ and a subgroup $Q$ of order $2^{s+2}$ that is itself dicyclic, with $C \cap Q = \lbrace e \rbrace$ and $CQ = \mathrm{Dic}_n$. Describe how each of the two generators of $Q$ that you use acts on $C$ by conjugation. What does this say about $\mathrm{Dic}_6$?
 
 <details>
@@ -685,7 +701,7 @@ For $n = 6$: $\mathrm{Dic}_6 = C_3 \rtimes Q_8$, where the subgroup $\langle a^3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.11 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.11 form=example-hunt marking=rule level=3 check=attacked -->
 **Exercise 11.** For each order, give a non-abelian group of that order with exactly one element of order $2$, or show that none exists: (a) order $20$; (b) order $18$.
 
 <details>
@@ -705,7 +721,7 @@ The same argument shows more. Let $G$ have order $2m$ with $m$ odd and exactly o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.12 form=compute marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.12 form=compute marking=rule level=3 check=attacked -->
 **Exercise 12.** (a) How many automorphisms does $\mathrm{Dic}_3$ have? (b) How many does $\mathrm{Dic}_n$ have, for $n \ge 3$? (c) Your count in (b), evaluated at $n = 2$, gives $8$, but $Q_8$ has $24$ automorphisms. Which step of the count fails for $n = 2$?
 
 <details>
@@ -727,7 +743,7 @@ Each choice occurs. Let $x = a^k$ with $\gcd(k, 2n) = 1$ and $y = a^ib$. Then $|
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Find the smallest $m$ such that the symmetric group $S_m$ has a subgroup isomorphic to $\mathrm{Dic}_3$.
 
 <details>
@@ -751,7 +767,7 @@ If $O_1 = O_2$, its size is in both lists, so it is $12$ and $m \ge 12$. Otherwi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.14 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.14 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 14.** True or false: a finite group that is not cyclic, has a cyclic subgroup of index $2$ and has exactly one element of order $2$ is dicyclic.
 
 <details>
@@ -769,7 +785,7 @@ What fails: in a dicyclic group the elements outside the cyclic subgroup invert 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $n \ge 1$ and let $K = C_{2n} \rtimes C_4$ be the group of order $8n$ of [[grp.zoo.dicn-existence]], with $a$ of order $2n$, $b$ of order $4$ and $bab^{-1} = a^{-1}$. The elements $a^n$, $b^2$ and $a^nb^2$ are central of order $2$. Identify the three quotients of $K$ by the subgroups they generate. For which $n$ are two of the three quotients isomorphic to each other?
 
 <details>
@@ -797,7 +813,7 @@ A reader might also find: for odd $n$ the isomorphism of the first and third quo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.dicyclic-groups.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $G = \mathrm{Dic}_n$. For a positive integer $m$ let $\tau(m)$ be the number of positive divisors of $m$ and $\sigma(m)$ their sum.
 
 (a) Show that the subgroups of $G$ not contained in $\langle a \rangle$ are exactly the subgroups $H_{d,i} = \langle a^d, a^ib \rangle$ with $d$ a positive divisor of $n$ and $0 \le i < d$, that these are all different, and that $H_{d,i}$ is dicyclic of order $4n/d$.
@@ -848,7 +864,7 @@ Checks against known cases: $\mathrm{Dic}_3$ has $\tau(6) + \sigma(3) = 4 + 4 = 
 
 ## Connections
 
-The dicyclic groups sit beside the dihedral groups. Both $D_{2n}$ and $\mathrm{Dic}_n$ have order $4n$, a cyclic subgroup of order $2n$ and an element $b$ outside it that inverts it; in $D_{2n}$ the element $b$ has order $2$, in $\mathrm{Dic}_n$ it squares to the element $a^n$ of order $2$. The two have the same class sizes and the same central quotient $D_n$ and are never isomorphic, because one has $2n + 1$ elements of order $2$ and the other has one ([[grp.zoo.dn]], [[grp.zoo.false-same-class-sizes-means-isomorphic]]).
+The dicyclic groups sit beside the dihedral groups. Both $D_{2n}$ and $\mathrm{Dic}_n$ have order $4n$, a cyclic subgroup of order $2n$ and an element $b$ outside it that inverts it; in $D_{2n}$ the element $b$ has order $2$, in $\mathrm{Dic}_n$ it squares to the element $a^n$ of order $2$. For $n \ge 2$ the two have the same class sizes and the same central quotient $D_n$ (for $n = 2$ this is $D_2$, the Klein four-group); for $n = 1$ the groups are $C_4$ and $V_4$, both abelian, with trivial central quotients. For every $n$ they are not isomorphic, because one has $2n + 1$ elements of order $2$ and the other has one ([[grp.zoo.dn]], [[grp.zoo.false-same-class-sizes-means-isomorphic]]).
 
 The quaternion group is the case $n = 2$ ([[grp.zoo.q8]]), and the generalised quaternion groups are the cases where $n$ is a power of $2$. These are the non-cyclic $2$-groups with exactly one subgroup of order $2$; the theorem [[grp.pgroups.unique-subgroup-of-order-p]] says there are no others, and the lesson quotes it without using it.
 
@@ -858,10 +874,29 @@ $\mathrm{Dic}_3$ is one of the three non-abelian groups of order $12$, the one w
 
 ## Check record
 
-The script `checks/dicyclic.py` builds the dicyclic group from the product rule of [[grp.zoo.dicn-uniqueness]], the matrix group of [[grp.zoo.dicn-matrix-model]] with exact arithmetic on powers of $\zeta$ (compared with floating-point products), the semidirect products $C_m \rtimes C_4$, the dihedral groups, $Q_8$ from its multiplication table, $A_4$ and permutations of up to seven points (composed right to left, as in the lesson). It prints one line per unit.
+### Round 1 (5 December 2026)
 
-- Units marked `script` have every specific claim asserted: the pair, $\mathrm{Dic}_3$ and its data sheet (orders, classes, centre and central quotient, derived subgroup, all eight subgroups and the five normal ones), the power formula (for every $c^ib^j$ and every exponent $m$ from $1$ to $24$), the two examples, the false statements with their witnesses, and Exercises 1, 2, 3, 5, 8, 13 and 14. In Exercise 13 the script also searches $S_6$ and finds no pair $x, y$ with $|x| = 6$, $|y| = 4$, $x^3 = y^2$ and $yxy^{-1} = x^{-1}$.
-- The general statements ([[grp.zoo.dicn]], [[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-existence]], [[grp.zoo.dicn-matrix-model]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.zoo.dicn-small-and-odd-cases]], [[grp.zoo.generalised-quaternion-groups]]) and the general exercises are asserted only for instances: $n = 1, \dots, 12$ for most claims (including the centre of $C_{2n} \rtimes C_4$, the quotient by $\langle a^nb^2 \rangle$, the classes, the subgroup counts $\tau(2n) + \sigma(n)$ and the normal subgroups), $n \le 10$ for the automorphism count of Exercise 12, and orders $8$ to $64$ for the generalised quaternion counts. An instance check is not a proof, so these units are marked `none`.
-- Exercise 11(b) is checked only on the three non-abelian groups of order $18$. The claim of Exercise 7 (the two subgroups meet in $e$ exactly when $n$ is odd) is checked for $n \le 12$; Exercise 6 is not checked by the script beyond the instances of $b^2 = a^n$ in the groups $\mathrm{Dic}_n$.
+**Attack.** One attacker, given only the lesson file, read every unit, so every unit is marked `attacked`. By hand the attacker re-derived every proof and solution: the normal form, the product rule and the map of the uniqueness proof; the centre of $C_{2n} \rtimes C_4$ for $n = 1$ and $n \ge 2$ and the quotient by $\langle a^nb^2 \rangle$, including $n = 1$; the matrix model, including $n = 1$ and the variant with $B^{-1}$; element orders, centre and central quotient; the conjugacy classes; the splitting for odd $n$ and its converse; the non-splitting argument through the unique involution and the clause on generalised quaternion groups; the data sheet of $\mathrm{Dic}_3$; the power formula; the argument on abelian subgroups and the counts for $Q_{2^k}$; and Exercises 1 to 16 in full. By its own script the attacker recomputed, for $n = 1, \dots, 12$, the numbers of elements of each order, the $n + 3$ classes, $|Z| = 2$, the subgroup count $\tau(2n) + \sigma(n)$ and the number of normal subgroups; $|\mathrm{Aut}(\mathrm{Dic}_n)| = 2n\varphi(2n)$ for $n = 3, \dots, 8$, with $24$ for $n = 2$ and $2$ for $n = 1$; for $n = 1, \dots, 8$ the centre of $K$ and the three quotients of $K$ by $\langle a^nb^2 \rangle$, $\langle b^2 \rangle$ and $\langle a^n \rangle$ against $\mathrm{Dic}_n$, $D_{2n}$ and $C_n \rtimes C_4$ (which covers the table of order $16$ and Exercise 15); the matrices of Cases 1 and 2 and the matrix model for $n = 1, \dots, 6$; the power formula for all $12$ elements and $m = 1, \dots, 29$; the witness in $S_7$ of Exercise 13, with an exhaustive search of $S_6$ that finds no copy of $\mathrm{Dic}_3$; and Exercise 14 ($C_3 \times Q_8$). No false computation was found. Fourteen objections were raised: 1 error, 2 gap, 3 unclear, 8 nit. All are resolved; none is open.
 
-No attacker has read this lesson yet. Front matter: `objections: 0, open: 0`.
+1. **grp.zoo.false-unique-involution-means-cyclic-or-two-group**, `error`. *Where the argument fails* said that exactly one involution restricts only a Sylow $2$-subgroup and "the rest of the group is not restricted", which is an overclaim: the involution is always central (the solution of Exercise 11), and Exercise 11 shows $G = M \times C_2$ when the Sylow $2$-subgroup has order $2$. Also "so does $\mathrm{Dic}_n$ for every $n \ge 2$" counted the $2$-groups $\mathrm{Dic}_{2^r}$ as witnesses. *Fixed:* the witness family is now every $\mathrm{Dic}_n$ with $n \ge 2$ not a power of $2$, with a note that powers of $2$ are not witnesses. The paragraph now says that the condition does not force a $2$-group or a cyclic group, but does force the involution to be central (with the one-line reason) and a Sylow $2$-subgroup to be cyclic or generalised quaternion (with the reason, through [[grp.sylow.existence]], [[grp.actions.cauchy]] and [[grp.pgroups.unique-subgroup-of-order-p]]), names the Sylow $2$-subgroups of $\mathrm{Dic}_3$ and $\mathrm{Dic}_6$, and points to Exercise 11 for a further restriction. The script asserts that the involution is central for the listed $n$, that $4n$ is not a power of $2$ for them, and the two Sylow $2$-subgroups.
+2. **grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral**, `gap`. The argument did not say that $b^2 \in \langle a \rangle$ (because $\langle a \rangle$ has index $2$), which is why $b$ inverts $b^2$; it used $n$ without defining it; and it did not say that the statement is true when $|a|$ is odd. *Fixed:* the paragraph now gets $b^2 \in \langle a \rangle$ from the index, derives $b^2 = b^{-2}$, writes $|a| = 2n$ for the even case ($b^2 = e$ or $a^n$, giving $D_{2n}$ or $\mathrm{Dic}_n$) and says that for $|a| = m$ odd only $b^2 = e$ is possible and the group is $D_m$. The script asserts both cases on every such pair in $\mathrm{Dic}_n$ and $D_{2n}$ for $n \le 8$ and in $D_m$ for odd $m \le 9$.
+3. **grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices** (the comparison of the two existence proofs), `unclear`. The sentence "what the matrix proof hides is why there is exactly one involution: in the matrix group it is $-I$, the only matrix of order $2$ in $SL_2(\mathbb{C})$" gave the reason it said was hidden, and the fact about $SL_2(\mathbb{C})$ was not proved. *Fixed:* the paragraph now says that what is hidden is the reason inside the group (every element outside $\langle a \rangle$ squares to $a^n$), that the matrix model has an outside reason instead, and proves it: $M^2 = I$ makes $M$ diagonalisable with eigenvalues $\pm 1$, whose product is $\det M = 1$, so $M = \pm I$. The script asserts that $-I$ is the only involution of the matrix group for $n = 1, \dots, 12$.
+4. **grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices**, `gap`. "The inverse of an element of finite order is one of its positive powers" did not say why the matrices of $S$ have finite order, which matters in $GL_2(\mathbb{C})$. *Fixed:* the proof cites [[grp.foundations.finite-subgroup-test]] and adds the argument: the positive powers of $x \in S$ lie in the finite set $S$, so two coincide, $x$ has finite order $t$, and $x^{-1}$ is a positive power of $x$. The test is added to `assumes` and to the proof's *Uses*.
+5. **grp.zoo.dicn-small-and-odd-cases**, part 4, `unclear`. The statement was restricted to even $n$ though the proof shows it for every $n$, which invites the false inference that it fails for odd $n$. *Fixed:* part 4 now reads "for every $n$, $G$ has no two subgroups $N$ and $H$, both of even order, with $N \cap H = \lbrace e \rbrace$, whether or not $N$ is normal", followed by "in particular, if $n$ is even, $G$ is not $C_n \rtimes C_4$ …". The proof's heading and last sentence were adjusted to match. The script now asserts the statement for all pairs of subgroups and every $n \le 12$.
+6. **grp.zoo.dic3**, **grp.zoo.dicn-small-and-odd-cases** (part 3) and **grp.zoo.dic3-power-formula.proof-induct-on-the-exponent**, `nit`. The definition of $\mathrm{Dic}_3$ sets $c = a^2$, but the converse of part 3 used $a = cb^2$, for which $a^2 = c^2 = c^{-1}$ when $n = 3$, so $c = a^{-2}$: the two dictionaries disagreed. *Fixed:* the converse now uses $a = c^{(n+1)/2}b^2$, for which $a^2 = c$ for every odd $n$, so both directions of part 3 use the same $c$; for $n = 3$ the pair is $(c^2b^2, b) = (c^{-1}b^2, b)$. The proof of the converse is rewritten for this $a$ (with $d = c^{(n+1)/2}$, $d^2 = c$, $|d| = n$), and the last paragraph of the power-formula proof now names the pair $(c^2b^2, b)$ and the dictionary $c = a^2$. The definition of $\mathrm{Dic}_3$ was already right and is unchanged. The script asserts $d^2 = c$, that $(db^2, b)$ is a standard pair with $(db^2)^2 = c$ in $C_n \rtimes C_4$ for odd $n \le 11$, and $a = c^2b^2 = c^{-1}b^2$ in $\mathrm{Dic}_3$.
+7. **grp.zoo.false-dropping-a-relation-keeps-the-order**, `nit`. "For $n \ge 2$" was needless: for $n = 1$, $K = C_2 \times C_4$ is already a witness. *Fixed:* "for every $n \ge 1$", with the case $n = 1$ written out. As the unit now has a concrete witness, it is marked `script`; the script asserts $n = 1$ and $n = 2, \dots, 12$.
+8. **grp.zoo.eg-quaternion-group-is-dicyclic**, `unclear`. The letter $i$ named the quaternion $a$ and, two lines later, the complex unit in $A$; and "in the other direction" suggested a derivation where the matrices only give a model. *Fixed:* the complex unit is now written $\sqrt{-1}$, with a note that it is not the quaternion $i$, and the sentence starts "Conversely, a concrete model:".
+9. **Connections** (prose and the matching front-matter connection), `nit`. "The same class sizes and the same central quotient $D_n$" fails for $n = 1$, where both groups are abelian of order $4$ with trivial central quotient. *Fixed:* the claim is now made for $n \ge 2$ (with $D_2$ the Klein four-group, which covers $Q_8$ and $D_4$), and $n = 1$ is described separately; non-isomorphism is kept for every $n$. The script asserts the central quotients and the involution counts $2n + 1$ and $1$ for $n = 1, \dots, 12$.
+10. **Front matter `assumes`**, `nit`. Units cited in proofs and solutions were missing, and the reason given for [[grp.foundations.subgroups-of-cyclic]] named the uniqueness proof, which derives what it needs from [[grp.foundations.order-of-element]]. *Fixed:* added [[grp.zoo.v4]] (existence proof), [[grp.zoo.s3]] (data sheet), [[grp.foundations.finite-subgroup-test]] (matrix proof, Exercise 4), [[grp.sylow.existence]] and [[grp.pgroups.order-p-squared]] (Exercise 11(b), and the Sylow step of objection 1), [[grp.zoo.c7-c3]] (Exercise 11), [[grp.actions.orbit-stabiliser]] and [[grp.actions.stabilisers-conjugate]] (Exercise 13), each with its reason; the reason for [[grp.foundations.subgroups-of-cyclic]] now names the proofs that use it (element orders, abelian subgroups, the data sheet, Exercise 16). The data-sheet proof's *Uses* now lists [[grp.zoo.s3]], [[grp.zoo.dn]] and [[grp.zoo.a4]]. *Answered:* [[grp.homs.aut-of-cyclic]] is not added. It appears only under **Where else** in Exercise 12 and in the techniques section, as a pointer to a similar count; the solution of Exercise 12 uses only that the elements of order $2n$ of $\langle a \rangle$ are its generators, which is in [[grp.foundations.order-of-element]] and [[grp.foundations.subgroups-of-cyclic]].
+11. **x.grp.zoo.dicyclic-groups.04**, `nit`. "The evenness of $n$ is used exactly once" overlooked that $n/2$ must be an integer in steps 1 and 4. *Fixed:* "Beyond making $\tfrac n2$ an integer in steps 1 and 4, the evenness of $n$ is used once, in step 3, …".
+12. **x.grp.zoo.dicyclic-groups.05**, **x.grp.zoo.dicyclic-groups.03** and the false statements, `nit`. These carry `script` but also make claims about every $n$ ("for every $n \ge 2$" in Exercise 5, the general counts of Exercise 3, the witness families and the remark on how the $a^ib$ are conjugated in $\mathrm{Dic}_n$ and $D_{2n}$), while the old record said every specific claim of a `script` unit was asserted. *Fixed and answered:* the marks are kept for the concrete claims, and the **Script** paragraph below now says, as in [[lesson.grp.zoo.klein-four-and-elementary-abelian]], that `script` covers concrete claims only and that a claim about every $n$ is only tested at the instances named.
+13. **grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form**, `nit`. "These are parts 2 of …". *Fixed:* "part 2 of".
+14. **grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product**, *Idea*, `nit`. "Makes them equal and does nothing else" was vague. *Fixed:* "makes them equal, and keeps the orders $2n$ of $a$ and $4$ of $b$", which is what the proof then checks.
+
+**Changed in round 1, for round 2.** grp.zoo.dicn-small-and-odd-cases; grp.zoo.dicn-existence.proof-quotient-of-a-semidirect-product; grp.zoo.dicn-matrix-model.proof-check-the-relations-on-matrices; grp.zoo.dicn-small-and-odd-cases.proof-split-off-the-odd-part; grp.zoo.dicn-small-and-odd-cases.proof-two-involutions-would-be-needed; grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form; grp.zoo.dic3-power-formula.proof-induct-on-the-exponent; grp.zoo.eg-quaternion-group-is-dicyclic; grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral; grp.zoo.false-dropping-a-relation-keeps-the-order; grp.zoo.false-unique-involution-means-cyclic-or-two-group; x.grp.zoo.dicyclic-groups.04; the Connections section; the front matter (`assumes`, the connection to [[grp.zoo.dn]]).
+
+**Script.** `checks/dicyclic.py` builds the dicyclic group from the product rule of [[grp.zoo.dicn-uniqueness]], the matrix group of [[grp.zoo.dicn-matrix-model]] with exact arithmetic on powers of $\zeta$ (compared with floating-point products), the semidirect products $C_m \rtimes C_4$, the dihedral groups, $Q_8$ from its multiplication table, $A_4$ and permutations of up to seven points (composed right to left, as in the lesson). It prints one line per unit checked.
+
+What `script` covers here: concrete claims only (numbers, lists, witnesses, finite tables). A claim about every $n$, and every proof, is never covered by the mark; the script only tests it at instances. The units marked `script` are the pair, [[grp.zoo.dic3]] and its data sheet with its proof (orders, classes, centre and central quotient, derived subgroup, all eight subgroups and the five normal ones), the power formula (for every $c^ib^j$ and every exponent $m$ from $1$ to $24$, and the dictionary $a = c^2b^2$), the two examples, the five false statements (their witnesses), and Exercises 1, 2, 3, 5, 8, 13 and 14 (their concrete answers; in Exercise 13 the script also searches $S_6$ and finds no pair $x, y$ with $|x| = 6$, $|y| = 4$, $x^3 = y^2$ and $yxy^{-1} = x^{-1}$). Their general parts are tested only at the instances below.
+
+The instances: the general statements [[grp.zoo.dicn]], [[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-existence]], [[grp.zoo.dicn-matrix-model]] (including that $-I$ is its only involution), [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.zoo.dicn-small-and-odd-cases]] (including part 4 for all pairs of subgroups and the converse of part 3 with $a^2 = c$), [[grp.zoo.generalised-quaternion-groups]], the general parts of the false statements, the Connections claims, and Exercises 4, 5, 7, 10, 15 and 16 are asserted for $n = 1, \dots, 12$; Exercise 12 for $n \le 10$; the generalised quaternion counts for orders $8$ to $64$; the claim $b^2 \in \lbrace e, a^n \rbrace$ of [[grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral]] on every pair in $\mathrm{Dic}_n$ and $D_{2n}$ for $n \le 8$ and in $D_m$ for odd $m \le 9$. Exercise 11(b) is checked only on the three non-abelian groups of order $18$; Exercise 6 only through the instances of $b^2 = a^n$; Exercise 9 on all pairs in six small groups. The general theorems and Exercises 4, 6, 7, 9, 10, 11, 12, 15 and 16 are therefore not marked `script`.

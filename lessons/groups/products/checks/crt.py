@@ -1,14 +1,14 @@
 """Checks of the concrete claims in 03-crt.md.
 
 Run from the cluster directory: python3 checks/crt.py
-Plain Python; sympy is used only for the totient and for permutations of S_3.
+Plain Python; sympy is used only for the totient, for factorint and for permutations of S_3.
 Groups Z/n are written additively, as in the lesson.
 """
 from functools import reduce
 from itertools import product
 from math import gcd, lcm, prod
 
-from sympy import totient
+from sympy import factorint, totient
 from sympy.combinatorics import Permutation, PermutationGroup
 
 
@@ -116,6 +116,22 @@ for m in range(1, 16):
             p = min(q for q in range(2, gcd(m, n) + 1) if gcd(m, n) % q == 0)
             assert order_counts((m, n)).get(p, 0) == p * p - 1
 done("grp.products.crt (instances m, n <= 15 only)")
+
+# --- grp.products.crt-prime-powers.proof-split-inside (instances) -------------------
+# reduction mod the d_i equals (beta_1 x ... x beta_r) o mu^{-1}, where x = sum x_i with x_i in <n/d_i>
+for n in range(2, 250):
+    ds = [p ** a for p, a in factorint(n).items()]
+    es = [n // d for d in ds]
+    for e, d in zip(es, ds):
+        assert gcd(e, d) == 1 and len({(k * e) % n % d for k in range(d)}) == d
+    seen = set()
+    for ks in product(*[range(d) for d in ds]):
+        x = sum(k * e for k, e in zip(ks, es)) % n
+        seen.add(x)
+        assert crt_map(x, ds) == tuple(((k * e) % n) % d for k, e, d in zip(ks, es, ds))
+    assert len(seen) == n
+assert [((3 * s_ + 2 * t) % 2, (3 * s_ + 2 * t) % 3) for s_, t in ((0, 1), (1, 1))] == [(0, 2), (1, 2)]
+done("grp.products.crt-prime-powers.proof-split-inside (instances n < 250 only)")
 
 # --- grp.products.eg-solve-by-idempotents -------------------------------------------
 for e, i in ((70, 0), (21, 1), (15, 2)):
@@ -374,6 +390,13 @@ done("x.grp.products.crt.12")
 shapes = {21: (2, 6), 35: (4, 6), 45: (6, 4), 50: (20,), 60: (2, 2, 4)}
 for n, shape in shapes.items():
     assert unit_order_counts(n) == order_counts(shape), n
+# the prime-power forms of the answer
+pp_shapes = {21: (2, 2, 3), 35: (2, 4, 3), 45: (2, 4, 3), 50: (4, 5), 60: (2, 2, 4)}
+for n, shape in pp_shapes.items():
+    assert all(len(factorint(q)) == 1 for q in shape), n
+    assert unit_order_counts(n) == order_counts(shape), n
+    assert order_counts(shape) == order_counts(shapes[n]), n
+assert order_counts((6,)) == order_counts((2, 3)) and order_counts((20,)) == order_counts((4, 5))
 assert order_counts((4, 6)) == order_counts((2, 12)) and order_counts((6, 4)) == order_counts((2, 12))
 assert [n for n in shapes if max(unit_order_counts(n)) == len(units(n))] == [50]
 assert mult_order(2, 9) == 6 and mult_order(2, 25) == 20 and mult_order(3, 4) == 2

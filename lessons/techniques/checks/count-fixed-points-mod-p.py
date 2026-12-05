@@ -523,6 +523,15 @@ for p in (2, 3, 5, 7, 11, 13):
         subsets = [frozenset(S) for S in __import__("itertools").combinations(range(p), k)]
         assert all(frozenset((x + 1) % p for x in S) != S for S in subsets)
 
+# The subset move (second attack, item 3): G acting by left translation on its subsets of size
+# p^a fixes such a subset exactly when m = 1, where the only one is G itself.
+from itertools import combinations as _comb
+for G, p in [(cyclic(3), 3), (cyclic(4), 2), (S3, 2), (S3, 3), (cyclic(6), 2), (cyclic(6), 3), (D4, 2), (A4, 3)]:
+    pa = p_part(len(G), p)
+    fixed = [S for S in map(frozenset, _comb(G.elements, pa))
+             if all(frozenset(G.mul(g, x) for x in S) == S for g in G.elements)]
+    assert fixed == ([G.set] if pa == len(G) else [])
+
 
 def sums_without_one(n, sizes):
     """Can n be written as a sum of the given sizes (each > 1)?"""
@@ -546,6 +555,13 @@ for s in cycle_type_reps(7):
         assert all(ppow(s, k)[i] in F for i in F for k in range(15))
         pts_ = [i for i in F if ppow(s, 5)[i] == i]
         assert pts_ and all(s[i] == i for i in pts_)
+        # The other order of restriction (second attack, item 7): the subgroup R of order 3 is
+        # normal too (C15 is abelian); it fixes 1, 4 or 7 points, a set carried to itself by the
+        # group, and the subgroup of order 5 fixes one of them, since none of 1, 4, 7 is 0 mod 5.
+        FR = [i for i in range(7) if ppow(s, 5)[i] == i]
+        assert len(FR) in (1, 4, 7) and len(FR) % 5 != 0
+        assert all(ppow(s, k)[i] in FR for i in FR for k in range(15))
+        assert any(ppow(s, 3)[i] == i and s[i] == i for i in FR)
 
 
 def necklaces(n, colours=2):

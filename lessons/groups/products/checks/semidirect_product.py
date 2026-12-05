@@ -241,6 +241,7 @@ done("grp.products.pair-triangle-and-affine-maps")
 # --- grp.products.semidirect-product-is-a-group, -inverse-and-powers, -structure (instances)
 examples = [mult_action(3, 2, 2), mult_action(7, 3, 2), mult_action(5, 4, 2), mult_action(4, 4, 3),
             mult_action(8, 2, 3), mult_action(9, 3, 4), mult_action(5, 2, 4)]
+examples = examples + [mult_action(7, 3, 1), mult_action(4, 2, 1), mult_action(2, 2, 1)]
 for G in examples:
     N, H = G.N, G.H
     assert G.is_group() and len(G) == len(N) * len(H)
@@ -284,7 +285,7 @@ for G in examples:
 done("grp.products.semidirect-product-is-a-group.proof-realise-as-permutations (instances)")
 
 # --- direct iff the action is trivial; abelian iff; centre (instances, including trivial ones)
-cases = examples + [mult_action(7, 3, 1), mult_action(4, 2, 1), mult_action(2, 2, 1)]
+cases = examples
 for G in cases:
     N, H = G.N, G.H
     trivial = all(G.table[h][n] == n for h in H.elements for n in N.elements)
@@ -393,12 +394,16 @@ done("grp.products.eg-only-the-trivial-action")
 G = mult_action(4, 4, 3)
 assert len(G) == 16 and G.order_counts() == {1: 1, 2: 3, 4: 12}
 assert sorted(x for x in G.elements if G.order(x) == 2) == [(0, 2), (2, 0), (2, 2)]
+assert G.mul((0, 1), (1, 0)) == (3, 1) and G.mul((1, 0), (0, 1)) == (1, 1)
+for (x, j) in G.elements:
+    assert G.mul((x, j), (x, j)) == (((x + (-1) ** j * x) % 4), (2 * j) % 4)
 assert not G.is_abelian()
 done("grp.products.eg-c4-by-c4")
 
 # --- false statements ---------------------------------------------------------------
 G = mult_action(3, 2, 2)
 assert not G.is_abelian() and len(G) == 6
+assert G.mul((1, 0), (0, 1)) == (1, 1) and G.mul((0, 1), (1, 0)) == (2, 1)
 done("grp.products.false-semidirect-of-abelian-is-abelian")
 assert G.mul((1, 1), (1, 1)) == (0, 0) and G.order((1, 1)) == 2
 done("grp.products.false-semidirect-powers-coordinatewise")
@@ -419,6 +424,13 @@ x, y, z = (0, 1), (0, 2), (1, 0)
 assert B.mul(x, y) == (0, 0) and B.mul(B.mul(x, y), z) == (1, 0)
 assert B.mul(y, z) == (1, 2) and B.mul(x, B.mul(y, z)) == (2, 0)
 done("grp.products.false-semidirect-needs-only-a-map")
+# phi_1 = the bijection of Z/3 swapping 0 and 1: a homomorphism C_2 -> Sym(Z/3), but no identity
+sw = {0: 1, 1: 0, 2: 2}
+assert all(sw[sw[x]] == x for x in range(3)) and sw[(1 + 1) % 3] != (sw[1] + sw[1]) % 3
+B = semidirect(cyclic(3), cyclic(2), lambda h: (sw if h else {0: 0, 1: 1, 2: 2}))
+assert B.mul((0, 1), (0, 0)) == (1, 1)
+assert not any(all(B.mul(x, y) == y and B.mul(y, x) == y for y in B.elements) for x in B.elements)
+done("grp.products.false-semidirect-twist-by-bijections")
 
 # --- Exercise 1 ---------------------------------------------------------------------
 G = mult_action(7, 3, 2)
@@ -558,36 +570,18 @@ assert mult_action(7, 3, 2).centre() == {(0, 0)}
 assert mult_action(4, 4, 3).centre() == {(0, 0), (2, 0), (0, 2), (2, 2)}
 done("x.grp.products.semidirect-product.08 (instances)")
 
-# --- Exercise 9: the distractor lines are false in a non-abelian example --------------------
-G = semidirect(S3, C3, lambda h: (lambda x: x))  # placeholder check of shapes below
+# --- Exercise 9: line (e) is false in C_7 x|_2 C_3 (additively: phi_k(phi_{k^-1}(-m)) = -m) -------
 Sx = mult_action(7, 3, 2)
 T = Sx.table
-bad_found = False
-for (n1, h1), (n2, h2), (n3, h3) in product(Sx.elements, repeat=3):
-    true_first = (n1 + T[h1][n2] + T[(h1 + h2) % 3][n3]) % 7
-    wrong = (n1 + T[h1][n2] + T[h2][T[h1][n3]]) % 7      # phi_{h1 h2} replaced by phi_{h2} after phi_{h1}
-    assert true_first == Sx.mul(Sx.mul((n1, h1), (n2, h2)), (n3, h3))[0]
-    # in this abelian acting group the composite order does not matter, so test a non-abelian H too
-D3 = S3
-idx3 = {x: i for i, x in enumerate(S3.elements)}
-# H = S_3 acting on N = C_3 through the sign: composition order is irrelevant there too; use N = V_4, H = S_3 = Aut(V_4)
-autV_list = autV
-Hs = Group(list(range(6)), None, None)
-keys = [tuple(f[x] for x in Vk.elements) for f in autV_list]
-vidx = {x: i for i, x in enumerate(Vk.elements)}
-
-
-def kc(k1, k2):  # k1 after k2
-    return tuple(k1[vidx[k2[i]]] for i in range(4))
-
-
-found = False
-for k1, k2 in product(keys, repeat=2):
-    for v in range(4):
-        if kc(k1, k2)[v] != kc(k2, k1)[v]:
-            found = True
-assert found  # phi_{h1 h2} = phi_{h1} o phi_{h2} differs from phi_{h2} o phi_{h1} for some h1, h2, n3
-done("x.grp.products.semidirect-product.09")
+m_, k_ = 1, 1
+lhs = T[k_][T[(-k_) % 3][(-m_) % 7]]
+rhs = (T[k_][(-m_) % 7] + T[(-k_) % 3][(-m_) % 7]) % 7
+assert lhs == (-m_) % 7 and lhs != rhs
+# the conclusion (m phi_k(n) m^-1, e): in this abelian N it is (phi_k(n), 0)
+for (m1, k1) in Sx.elements:
+    for n1 in range(7):
+        assert Sx.conj((m1, k1), (n1, 0)) == (T[k1][n1], 0)
+done("x.grp.products.semidirect-product.09 (line (e) instance)")
 
 # --- Exercise 10 --------------------------------------------------------------------
 G = semidirect(S3, C2, lambda h: (lambda x: S3.conj(t12, x) if h else x))
@@ -599,6 +593,10 @@ psi = {0: e3, 1: t12}
 theta = {(n, h): (compose(n, psi[h]), h) for (n, h) in G.elements}
 assert isomorphic_by_map(G, Dp, theta)
 # the agreeing pairs are those with phi_{h1}(n2) = n2
+comp = {(e3, 0), (t12, 1)}
+assert all(G.mul(c_, (n, 0)) == G.mul((n, 0), c_) for c_ in comp for n in S3.elements)
+assert {x for x in G.elements if theta[x][0] == e3} == comp
+assert theta[(t12, 1)] == (e3, 1)
 agree = {(x, y) for x in G.elements for y in G.elements if G.mul(x, y) == Dp.mul(x, y)}
 assert agree == {(x, y) for x in G.elements for y in G.elements if G.table[x[1]][y[0]] == y[0]}
 done("x.grp.products.semidirect-product.10")
@@ -612,6 +610,7 @@ assert (5 - 1) % 3 != 0 and (3 - 1) % 5 != 0
 assert sum(1 for u in range(1, 5) if pow(u, 3, 5) == 1) == 1
 assert sum(1 for u in range(1, 3) if pow(u, 5, 3) == 1) == 1
 assert direct(cyclic(5), cyclic(3)).order((1, 1)) == 15
+assert direct(cyclic(3), cyclic(5)).order((1, 1)) == 15
 done("x.grp.products.semidirect-product.11")
 
 # --- Exercise 12 --------------------------------------------------------------------
@@ -644,6 +643,7 @@ assert all(len(set(f.values())) == 1 for f in homs_from_G(G, gens, cyclic(7)))
 proj = {(n, h): h for (n, h) in G.elements}
 assert is_hom(G, cyclic(3), proj) and len(set(proj.values())) == 3
 assert len(homs_from_G(G, gens, cyclic(3))) == 3
+assert G.derived() == {(x, 0) for x in range(7)}
 done("x.grp.products.semidirect-product.12")
 
 # --- Exercise 13 --------------------------------------------------------------------
@@ -679,7 +679,6 @@ for n in range(3, 13):
 G = mult_action(5, 4, 2)
 assert G.derived() == {(k, 0) for k in range(5)}
 G = semidirect(S3, C2, lambda h: (lambda x: S3.conj(t12, x) if h else x))
-Hder = {e3}  # derived subgroup of C_2 is trivial
 assert all(x[1] == 0 for x in G.derived())
 done("x.grp.products.semidirect-product.15 (instances)")
 
@@ -748,6 +747,10 @@ G = dihedral_like(15, 11)
 P = direct(S, cyclic(5))
 f = {(x, j): ((x % 3, j), x % 5) for (x, j) in G.elements}
 assert isomorphic_by_map(G, P, f)
+centres = {(n, t): len(dihedral_like(n, t).centre()) for n in (12, 15) for t in roots(n)}
+assert centres == {(12, 1): 24, (12, 5): 4, (12, 7): 6, (12, 11): 2,
+                   (15, 1): 30, (15, 4): 3, (15, 11): 5, (15, 14): 1}
+assert [n for n in range(3, 31) if [t for t in roots(n) if t not in (1, n - 1)]] == [8, 12, 15, 16, 20, 21, 24, 28, 30]
 for n, t in [(12, 5), (12, 7), (15, 4), (15, 11)]:
     G = dihedral_like(n, t)
     assert not G.is_abelian() and any(G.order((a, 1)) > 2 for a in range(n))

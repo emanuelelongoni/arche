@@ -28,7 +28,7 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 | 03-order-8 | not yet written | | | |
 | 04-orders-2p-pq-and-p-squared | 16 | 16 | 0 | 0 |
 | 05-five-groups-of-order-12 | not yet written | | | |
-| 06-order-12-completeness | 16 | 5 | 0 | 0 |
+| 06-order-12-completeness | 16 | 14 (two rounds) | 0 | 0 |
 | 07-list-up-to-15 | 16 | not yet attacked | | |
 | 08-orders-4p-and-p-squared-q | not yet written | | | |
 | 09-order-30 | not yet written | | | |

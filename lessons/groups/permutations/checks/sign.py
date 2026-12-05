@@ -344,6 +344,49 @@ for n in (2, 3):
     assert any(all(f[p] == sgn(p) for p in G) for f in homs)
 instances(U, "exactly two homomorphisms S_n -> {1,-1} for n = 2, 3 by brute force")
 
+U = "grp.permutations.sign-on-a-finite-set"
+# X is a set of five labels that are not numbers; every numbering beta of X gives the same sign
+Xs = ["p", "q", "r", "s", "t"]
+N = len(Xs)
+
+
+def transport(beta, pi):
+    """beta pi beta^-1, as a permutation of {1, ..., N}; beta and pi are dicts."""
+    binv = {v: k for k, v in beta.items()}
+    return (0,) + tuple(beta[pi[binv[i]]] for i in range(1, N + 1))
+
+
+def cycles_on(pi):
+    seen, c = set(), 0
+    for x in pi:
+        if x not in seen:
+            c += 1
+            y = x
+            while y not in seen:
+                seen.add(y)
+                y = pi[y]
+    return c
+
+
+numberings = [dict(zip(Xs, img)) for img in permutations(range(1, N + 1))]
+perms_X = [dict(zip(Xs, img)) for img in permutations(Xs)]
+sign_X = {}
+for pi in perms_X:
+    values = {sgn(transport(b, pi)) for b in numberings}
+    assert len(values) == 1                                       # part 2: independent of beta
+    v = values.pop()
+    assert v == (-1) ** (N - cycles_on(pi))                       # part 4
+    sign_X[tuple(sorted(pi.items()))] = v
+for x_, y_ in combinations(Xs, 2):                                # part 3: transpositions of X are odd
+    t = {z: z for z in Xs}
+    t[x_], t[y_] = y_, x_
+    assert sign_X[tuple(sorted(t.items()))] == -1
+for pi in perms_X[::7]:                                           # part 3: multiplicative
+    for rho in perms_X[::5]:
+        prod_ = {z: pi[rho[z]] for z in Xs}
+        assert sign_X[tuple(sorted(prod_.items()))] == sign_X[tuple(sorted(pi.items()))] * sign_X[tuple(sorted(rho.items()))]
+instances(U, "a set of 5 labels: all 120 numberings give one sign, equal to (-1)^(N-c); transpositions odd; multiplicative")
+
 # ---------------------------------------------------------------- examples
 U = "grp.permutations.eg-sign-s3-by-inversions"
 table = {(1, 2, 3): (0, ident(3)), (2, 1, 3): (1, tr(3, 1, 2)), (1, 3, 2): (1, tr(3, 2, 3)),
@@ -459,6 +502,11 @@ assert mul(3, cyc(3, (1, 3, 2)), cyc(3, (1, 3, 2))) == cyc(3, (1, 2, 3))
 assert order(cyc(3, (1, 2, 3))) == 3
 assert mul(3, cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))) == ident(3)
 assert mul(3, cyc(3, (1, 2, 3)), cyc(3, (1, 2, 3)), cyc(3, (1, 2, 3))) == ident(3)
+# the subgroup {e, (1 2 3), (1 3 2)} of S_3 is closed under products, so its two 3-cycles generate it
+C3 = {ident(3), cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))}
+assert all(compose(p, q) in C3 for p in C3 for q in C3)
+# with the single generator (1 2 3): (1 2 3) = (1 2 3)^4 and e = (1 2 3)^3
+assert mul(3, *[cyc(3, (1, 2, 3))] * 4) == cyc(3, (1, 2, 3))
 done(U)
 
 U = "grp.permutations.false-every-hom-from-sn-factors-through-the-sign"
@@ -499,6 +547,10 @@ for n in range(1, 7):
         if sgn(compose(p, compose(p, p))) == -1:
             assert sgn(p) == -1                                 # (d)
 assert sgn(compose(tr(3, 1, 2), tr(3, 2, 3))) == 1              # (c) witness
+assert compose(tr(2, 1, 2), tr(2, 1, 2)) == ident(2) and sgn(tr(2, 1, 2)) == -1   # (c) fails in S_2 too
+for n in range(2, 7):                                           # (c) fails for every n >= 2 checked
+    assert any(sgn(p) == -1 for p in perms(n))
+    assert all(sgn(compose(p, q_)) == 1 for p in perms(n) if sgn(p) == -1 for q_ in perms(n) if sgn(q_) == -1)
 assert mul(3, tr(3, 1, 2), tr(3, 2, 3)) == cyc(3, (1, 2, 3))
 for p in perms(4):                                              # (e)
     for g in perms(4):
@@ -516,6 +568,9 @@ done(U)
 U = "x.grp.permutations.sign.06"
 e3c = [cyc(3, (1, 2, 3)), cyc(3, (1, 3, 2))]
 assert mul(3, e3c[0], e3c[1]) == ident(3) and mul(3, e3c[0], e3c[0], e3c[0]) == ident(3)
+for n in range(3, 8):                                           # (b) fails for every n >= 3 checked
+    c, ci = cyc(n, (1, 2, 3)), cyc(n, (1, 3, 2))
+    assert mul(n, c, ci) == ident(n) == mul(n, c, c, c)
 assert sgn(cyc(5, (1, 2, 3, 4))) == -1
 assert sgn(cyc(3, (1, 2, 3))) == 1
 done(U)

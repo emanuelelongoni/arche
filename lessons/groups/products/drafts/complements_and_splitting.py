@@ -1,7 +1,7 @@
 """Checks of the concrete claims in 09-complements-and-splitting.md.
 
 Run from the cluster directory: python3 checks/complements_and_splitting.py
-Plain Python; no extra packages.
+Needs sympy only for the symbolic check of Exercise 11 (pip install sympy).
 
 A finite group is a list of hashable elements with a multiplication. Subgroups are frozensets.
 Permutations are tuples on 0..n-1 (points are numbered from 0 here, from 1 in the lesson) and
@@ -471,13 +471,13 @@ def check_examples():
             rj = (-1, m)
             assert compose(compose(rj, rho), rj) == (-1, 2 * m - k)
         assert compose((-1, k), (-1, k)) == (1, 0)
-    done("grp.products.eg-infinite-dihedral-complements")
+    done("grp.products.eg-infinite-dihedral-complements", "(instances only)")
 
     # n Z in Z: two non-zero subgroups aZ, bZ of Z meet in lcm(a, b) Z, which is not zero
     for a in range(1, 30):
         for b in range(1, 30):
             assert (a * b) % a == 0 and (a * b) % b == 0 and a * b != 0
-    done("grp.products.eg-integers-do-not-split")
+    done("grp.products.eg-integers-do-not-split", "(instances only)")
 
 
 # ---------------------------------------------------------------------------
@@ -557,6 +557,8 @@ def check_false_statements():
     r = {p: (S3.e if sign(p) == 1 else t) for p in S3.elements}
     assert S3.is_hom_to(S3, r) and r[t] == t and r[S3.e] == S3.e
     assert not S3.is_normal(T)
+    t13 = perm([(1, 3)], 3)
+    assert S3.conj(t13, t) == perm([(2, 3)], 3)
     ker = frozenset(p for p in S3.elements if r[p] == S3.e)
     assert ker == A3
     done("grp.products.false-retraction-without-normality")
@@ -607,6 +609,25 @@ def check_exercises():
     assert D.order(a) == 6 and D.power(b, 2) == D.power(a, 3) and D.conj(b, a) == D.inv(a)
     assert [x for x in D.elements if D.order(x) == 2] == [(0, 2)]
     assert summary(D) == [(2, 0, []), (3, 3, [3]), (6, 0, [])]
+    # the named complements in the table
+    r2 = D6.gen([(2, 0)])
+    assert sorted(D6.complements(r2), key=sorted) == sorted(
+        [frozenset({(0, 0), (3, 0), (i, 1), (i + 3, 1)}) for i in range(3)], key=sorted)
+    Nrs = D6.gen([(2, 0), (1, 1)])
+    assert sorted(D6.complements(Nrs), key=sorted) == sorted([D6.gen([x]) for x in [(3, 0), (0, 1), (2, 1), (4, 1)]], key=sorted)
+    clsR = D6.classes_of_subgroups(D6.complements(D6.gen([(1, 0)])))
+    assert sorted(sorted(min(K - {(0, 0)})[0] % 2 for K in c) for c in clsR) == [[0, 0, 0], [1, 1, 1]]
+    assert [len(c) for c in D6.classes_of_subgroups(cs) if D6.gen([(3, 0)]) in c] == [1]
+    for i in range(6):
+        assert D6.conj((1, 0), (i, 1)) == ((i + 2) % 6, 1) and D6.conj((0, 1), (i, 0)) == ((-i) % 6, 0)
+    classes = {frozenset(D6.conj(g, x) for g in D6.elements) for x in D6.elements}
+    assert classes == {frozenset({(0, 0)}), frozenset({(3, 0)}), frozenset({(1, 0), (5, 0)}), frozenset({(2, 0), (4, 0)}),
+                       frozenset({(0, 1), (2, 1), (4, 1)}), frozenset({(1, 1), (3, 1), (5, 1)})}
+    a2 = D.gen([D.power(a, 2)])
+    assert sorted(D.complements(a2), key=sorted) == sorted([D.gen([D.mul(D.power(a, i), b)]) for i in range(3)], key=sorted)
+    for i in range(6):
+        x = D.mul(D.power(a, i), b)
+        assert D.power(x, 2) == D.power(a, 3) and D.conj(a, x) == D.mul(D.power(a, i + 2), b)
     done("x.grp.products.complements-and-splitting.02")
 
     # 03: the seven sequences
@@ -668,6 +689,17 @@ def check_exercises():
     Dg = subgroup_of(S4, D)
     assert sorted(Dg.complements(V4s), key=sorted) == sorted([S4.gen([perm([(1, 3)], 4)]), S4.gen([perm([(2, 4)], 4)])], key=sorted)
     assert S4.conj(perm([(1, 2, 3, 4)], 4), perm([(1, 3)], 4)) == perm([(2, 4)], 4)
+    named = {S4.gen([perm([(1, 2, 3, 4)], 4), perm([(1, 3)], 4)]): perm([(1, 3)], 4),
+             S4.gen([perm([(1, 2, 4, 3)], 4), perm([(1, 4)], 4)]): perm([(1, 4)], 4),
+             S4.gen([perm([(1, 3, 2, 4)], 4), perm([(1, 2)], 4)]): perm([(1, 2)], 4)}
+    assert sorted(named, key=sorted) == sorted([K for K in over if len(K) == 8], key=sorted)
+    for K, t in named.items():
+        assert S4.gen([t]) in subgroup_of(S4, K).complements(V4s)
+        outside = [p for p in K if p not in V4s]
+        assert sorted(cycle_type(p) for p in outside) == [(2, 1, 1), (2, 1, 1), (4,), (4,)]
+    A4s = frozenset(p for p in S4.elements if sign(p) == 1)
+    assert S4.gen([perm([(1, 2, 3)], 4)]) in subgroup_of(S4, A4s).complements(V4s)
+    assert [p for p in D if p[3] == 3] == sorted([S4.e, perm([(1, 3)], 4)])
     done("x.grp.products.complements-and-splitting.05")
 
     # 06: D_n over <r>: n complements, one class for n odd, two classes of n/2 for n even
@@ -679,7 +711,7 @@ def check_exercises():
         sizes = sorted(len(c) for c in G.classes_of_subgroups(comps))
         assert sizes == ([n] if n % 2 else [n // 2, n // 2])
         assert len({(2 * j) % n for j in range(n)}) == (n if n % 2 else n // 2)
-    done("x.grp.products.complements-and-splitting.06")
+    done("x.grp.products.complements-and-splitting.06", "(instances only)")
 
     # 07: A_n in S_n for n = 6, 7, 8: odd involutions and their classes (cycle types 2^k 1^(n-2k), k odd)
     expected = {6: (30, 2), 7: (126, 2), 8: (448, 2), 3: (3, 1), 4: (6, 1), 5: (10, 1)}
@@ -708,6 +740,8 @@ def check_exercises():
     assert D4.gen([(1, 1)]) in D4.complements(Nn)
     assert D4.gen([(0, 1)]) in subgroup_of(D4, Nn).complements(M)
     assert not D4.complements(M)
+    prod = D4.product_set(D4.gen([(0, 1)]), D4.gen([(1, 1)]))
+    assert prod == {(0, 0), (0, 1), (1, 1), (3, 0)} and D4.gen(list(prod)) != prod
     # (b) C_3 x| Z with inversion: x = (0, 1) and a = (1, 0) do not commute (check in C_3 x|_{-1} C_2 image)
     def zmul(a, b):  # Z/3 x| Z, the generator of Z acting by inversion
         return ((a[0] + (-1) ** (a[1] % 2) * b[0]) % 3, a[1] + b[1])
@@ -761,7 +795,7 @@ def check_exercises():
         x, y = Fraction(a, b), Fraction(c, d)
         common = a * c
         assert common == (b * c) * x == (a * d) * y and common != 0
-    done("x.grp.products.complements-and-splitting.10")
+    done("x.grp.products.complements-and-splitting.10", "(instances only)")
 
     # 19: instance: in D_6 the centre <r^3> has the complements found in 02, both normal
     assert all(D6.is_normal(K) for K in D6.complements(D6.centre()))
@@ -784,7 +818,7 @@ def check_exercises():
         CNH = [n for n in N if all(G.mul(n, h) == G.mul(h, n) for h in H)]
         conjugates = {G.conj_set(g, H) for g in G.elements}
         assert len(conjugates) * len(CNH) == len(N)
-    done("x.grp.products.complements-and-splitting.12")
+    done("x.grp.products.complements-and-splitting.12", "(instances only)")
 
     # 13: C_p x C_p: each subgroup of order p has p complements; C_2^3 instances
     for p in (2, 3, 5, 7):
@@ -797,7 +831,7 @@ def check_exercises():
         assert E.complements(L)
         if len(L) in (2, 4):
             assert len(E.complements(L)) == 4
-    done("x.grp.products.complements-and-splitting.13")
+    done("x.grp.products.complements-and-splitting.13", "(instances only)")
 
     # 14: finite abelian groups: every subgroup complemented iff exponent squarefree (instances)
     def squarefree(m):
@@ -809,7 +843,7 @@ def check_exercises():
             exp = exp * n // gcd(exp, n)
         all_comp = all(G.complements(L) for L in G.subgroups())
         assert all_comp == squarefree(exp), ns
-    done("x.grp.products.complements-and-splitting.14")
+    done("x.grp.products.complements-and-splitting.14", "(instances only)")
 
     # 15: G/N cyclic of order m coprime to |N|: instances Dic_3 over C_3 and C_7 x|_2 C_3 over C_7,
     # and the construction y = x^b in C_12 over N = <4>
@@ -825,7 +859,7 @@ def check_exercises():
     assert min(k for k in range(1, 13) if (k * x) % 12 in N12) == 4  # xN has order m = 4, so b = 12/4 = 3
     y = C12.power(x, 3)
     assert y == 3 and C12.order(y) == 4 and C12.gen([y]) & N12 == {0} and C12.gen([y]) in C12.complements(N12)
-    done("x.grp.products.complements-and-splitting.15")
+    done("x.grp.products.complements-and-splitting.15", "(instances only)")
 
     # 16: the dyadic affine maps x -> 2^k x + b
     def comp(f, g):  # (a, b) is x -> a x + b; (f g)(x) = f(g(x))
@@ -837,7 +871,7 @@ def check_exercises():
         f = (Fraction(2), b)
         assert f[0] * (-b) + f[1] == -b  # fixed point -b
         assert comp(f, (Fraction(1, 2), -b / 2)) == (Fraction(1), Fraction(0))
-    done("x.grp.products.complements-and-splitting.16")
+    done("x.grp.products.complements-and-splitting.16", "(instances only)")
 
     # 17 and 19: proofs; 18: the witness S_3 for the flawed step
     S3 = sym(3)

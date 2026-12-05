@@ -23,13 +23,13 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01-what-classifying-means | not yet written | | | |
-| 02-orders-up-to-7 | not yet written | | | |
+| 01-what-classifying-means | 16 | 17 | 0 | 0 |
+| 02-orders-up-to-7 | 14 | 13 | 0 | 0 |
 | 03-order-8 | not yet written | | | |
-| 04-orders-2p-pq-and-p-squared | not yet written | | | |
+| 04-orders-2p-pq-and-p-squared | 16 | 16 | 0 | 0 |
 | 05-five-groups-of-order-12 | not yet written | | | |
-| 06-order-12-completeness | not yet written | | | |
-| 07-list-up-to-15 | not yet written | | | |
+| 06-order-12-completeness | 16 | 5 | 0 | 0 |
+| 07-list-up-to-15 | 16 | not yet attacked | | |
 | 08-orders-4p-and-p-squared-q | not yet written | | | |
 | 09-order-30 | not yet written | | | |
 | 10-orders-16-to-31-and-counting | not yet written | | | |
@@ -42,3 +42,9 @@ The blueprint `lessons/blueprint/grp.classification.yaml` was not on the shared 
 - Time is limited to one evening. All twelve lessons of the route are written; a lesson is counted done only after write, attack, fix, second attack and gate.
 - References to lessons of this cluster that are not yet written cannot be resolved by the gate, so early lessons name later ones in plain words.
 - The stronger model named for hard lessons and for every attacker hit its usage limit at about 18:15 UTC and does not reset before this session's end. From then on, hard-lesson writers and all attackers run on the session's own model, each attacker still a fresh subagent that reads only the lesson file. The Check record of each lesson is true to this.
+
+### Second run (from 5 December 2026)
+
+- Every subagent of this run (writers, attackers, fixers) runs on one model, the one named for the run; there is no separate stronger writer for `hard` lessons.
+- Order of work: the attack of `07-list-up-to-15` runs alongside the writing of `03-order-8`; then the unwritten lessons in route order (05, 08, 09, 10, 11, 12), two at a time; second rounds on `02` and `06` once the unattacked lesson is under way.
+- `coverage.yaml` records, for each must-cover item, the units that cover it, and is updated with every lesson.

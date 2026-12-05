@@ -10,7 +10,7 @@ Prototype lessons, written to test an approach, not to be studied yet. On 4 Dece
 |---|---|
 | [`FORMAT.md`](FORMAT.md) | The format of a lesson: units, ids, sections, exercises, and what may be claimed about checking. Every choice in it is assumed, not ruled. |
 | [`blueprint/clusters.yaml`](blueprint/clusters.yaml) | The clusters of the group theory library, with their scope and principal statements. |
-| `blueprint/<cluster>.yaml` | The plan of each cluster: its lessons in the order of the default route. |
+| `blueprint/<cluster>.yaml`, or `groups/<cluster>/plan.yaml` for seven clusters | The plan of each cluster: its lessons in the order of the default route. |
 | [`techniques/registry.yaml`](techniques/registry.yaml) | Every technique, with the move in one line and where it is used. |
 | `groups/<cluster>/` | The lessons of one cluster, with their check scripts. |
 | [`briefs/cluster-session.md`](briefs/cluster-session.md) | The brief each writing session was started with. |
@@ -30,7 +30,7 @@ One session per cluster wrote the lessons. Each lesson was meant to pass through
 
 ## State of the library
 
-As of 5 December 2026. The writing sessions ran on 4 December 2026 from about 17:45 to 18:33 UTC, when the usage allowance ran out and every session stopped in the middle of its work. What they had pushed by then is merged here; nothing was written after that.
+As of 5 December 2026. The writing sessions ran on 4 December 2026 from about 17:45 to 18:33 UTC, when the run was cut short and every session stopped in the middle of its work. What they had pushed by then is merged here; nothing was written after that.
 
 | Cluster | Lessons written | Lessons planned |
 |---|---:|---:|
@@ -57,8 +57,8 @@ In all, **76 of the 254 planned lessons**. Between them they hold 3,314 units, a
 
 How far the lessons were checked:
 
-- 45 of the 76 lessons have had at least one attack by an agent that saw only the finished lesson, with every objection answered; 12 of them had a second attack. Each lesson's front matter (`checks.attack`) gives its count.
-- 31 lessons record no attack. None of their units claims the `attacked` mark: `foundations/01`, `foundations/02`, `cosets/01`, `cosets/06`, `cosets/07`, `homomorphisms/05`, `homomorphisms/06`, `homomorphisms/09`, `products/01`, `products/02`, `permutations/01`, `permutations/02`, `permutations/03`, `permutations/04`, `permutations/06`, `permutations/07`, `actions/05`, `actions/07`, `actions/08`, `sylow/03`, `sylow/07`, `nilpotent/01`, `nilpotent/02`, `nilpotent/03`, `nilpotent/04`, `zoo/04`, `zoo/05`, `zoo/06`, `zoo/08`, `zoo/09`, `zoo/10`.
+- 41 of the 76 lessons have had at least one attack by an agent that saw only the finished lesson, and the front matter of every one records no objection left open; 19 of them record a second round. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
+- 35 lessons have not been attacked; their Check records say so, and none of their units claims the `attacked` mark. Some of them carry an attack date with zero objections because the format asks for the field. They are `foundations/01`, `foundations/02`, `cosets/01`, `cosets/06`, `cosets/07`, `homomorphisms/05`, `homomorphisms/06`, `homomorphisms/09`, `products/01`, `products/02`, `permutations/01`, `permutations/02`, `permutations/03`, `permutations/04`, `permutations/06`, `permutations/07`, `actions/05`, `actions/07`, `actions/08`, `pgroups/03`, `sylow/03`, `sylow/07`, `nilpotent/01`, `nilpotent/02`, `nilpotent/03`, `nilpotent/04`, `classification/07`, `linear/01`, `linear/13`, `zoo/04`, `zoo/05`, `zoo/06`, `zoo/08`, `zoo/09`, `zoo/10`.
 - No unit is marked disputed.
 
 What is missing or unfinished:

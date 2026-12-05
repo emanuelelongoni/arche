@@ -5,7 +5,7 @@ Plain Python; no package is needed. Every group is built as a finite set of hash
 multiplication, and automorphisms are found by trying all images of a generating set.
 Composition of maps is right to left, as in the lesson: (a b)(x) = a(b(x)).
 """
-from itertools import product
+from itertools import permutations, product
 from math import gcd
 
 
@@ -105,6 +105,29 @@ class Group:
             if ok and len(set(phi.values())) == self.n:
                 out.append(tuple(phi[x] for x in range(self.n)))
         return out
+
+
+def homs(G, H, target=None):
+    """All homomorphisms G -> H with image in `target` (a subgroup of H), found from generator images."""
+    target = range(H.n) if target is None else target
+    out = []
+    for imgs in product(sorted(target), repeat=len(G.gens)):
+        f = {0: 0}
+        frontier, ok = [0], True
+        while frontier and ok:
+            new = []
+            for x in frontier:
+                for g, h in zip(G.gens, imgs):
+                    y, v = G.T[g][x], H.T[h][f[x]]
+                    if y in f:
+                        ok = ok and f[y] == v
+                    else:
+                        f[y] = v
+                        new.append(y)
+            frontier = new
+        if ok:
+            out.append(tuple(f[x] for x in range(G.n)))
+    return out
 
 
 def compose(a, b):
@@ -381,9 +404,39 @@ assert len(st) == 4 and set(st) == {inner(A4, g) for g in V4}
 # Q_8 > Z > 1: four, = Hom(V_4, C_2) = Inn(Q_8)
 st = check_two_steps(Q8, Z_Q8, AUT_Q8)
 assert len(st) == 4 and set(st) == {inner(Q8, g) for g in range(8)}
+# grp.nilpotent.eg-two-step-stability-groups, D_4 > Z: D_4/Z has order 4 and exponent 2, so it is V_4; Hom(V_4, C_2) has 4 elements
+assert len(set(frozenset(D4.m(g, z) for z in Z_D4) for g in range(8))) == 4 and all(D4.m(g, g) in Z_D4 for g in range(8))
+assert len(homs(abelian(2, 2), abelian(2))) == 4
+# grp.nilpotent.eg-two-step-stability-groups, A_4 > V_4: A_4/V_4 = C_3 permutes the three involutions of V_4 in a 3-cycle
+g3 = A4.i(cyc(4, [0, 1, 2]))
+invols = [v for v in V4 if v != 0]
+conj3 = {v: A4.m(g3, v, A4.inv[g3]) for v in invols}
+assert set(conj3.values()) == set(invols) and all(conj3[v] != v for v in invols)
+# of the 4^3 = 64 maps A_4/V_4 -> V_4, exactly 4 are crossed homomorphisms, the maps gV_4 -> v g v^-1 g^-1
+Zc, rep_a4 = crossed_homs(A4, V4)
+reps_a4 = sorted(set(rep_a4.values()))
+assert len(reps_a4) == 3 and len(V4) ** len(reps_a4) == 64 and len(Zc) == 4
+assert sorted(sorted(d.items()) for d in Zc) == sorted(
+    sorted({g: A4.m(v, g, A4.inv[v], A4.inv[g]) for g in reps_a4}.items()) for v in V4)
+# Hom(C_3, V_4) is trivial
+assert len(homs(abelian(3), A4, V4)) == 1
+# grp.nilpotent.false-two-steps-are-homomorphisms: Hom(C_2, C_3) is trivial, while the stability group has order 3
+assert len(homs(abelian(2), abelian(3))) == 1
 done("grp.nilpotent.stability-group-of-two-steps (instances D_4 > Z, D_4 > <r>, S_3 > A_3, A_4 > V_4, Q_8 > Z only)")
 done("grp.nilpotent.eg-two-step-stability-groups")
 done("grp.nilpotent.false-two-steps-are-homomorphisms")
+
+# --- grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset (comparison paragraph) ----------
+# in F_3^4 with the complete flag, a = 1 + N, N e_j = e_{j-1}: a^2(e_4) = e_4 + 2 e_3 + e_2, not e_4 + 2 e_3
+def a_shift(v):
+    return tuple((v[t] + (v[t + 1] if t < 3 else 0)) % 3 for t in range(4))
+e4 = (0, 0, 0, 1)
+z_ = tuple((u - w) % 3 for u, w in zip(a_shift(e4), e4))
+assert z_ == (0, 0, 1, 0) and a_shift(a_shift(e4)) == (0, 1, 2, 1)
+assert a_shift(a_shift(e4)) != tuple((u + 2 * w) % 3 for u, w in zip(e4, z_))
+flag4 = [set(v for v in product(range(3), repeat=4) if all(v[t] == 0 for t in range(4 - k, 4))) for k in range(5)]
+assert all(tuple((u - w) % 3 for u, w in zip(a_shift(v), v)) in flag4[k + 1] for k in range(4) for v in flag4[k])
+done("grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset (the instance in the comparison only)")
 
 # --- grp.nilpotent.central-automorphisms: instances -------------------------------------------------
 
@@ -439,6 +492,9 @@ for p in (2, 3):
     assert len(cent) == len(auts) == gl_order(2, p) and len(homs) == p ** 4
 cent, homs, inn = check_central(S3, AUT_S3)
 assert cent == [identity(6)] and len(AUT_S3) == 6 and set(AUT_S3) == inn
+# grp.nilpotent.eg-central-automorphisms-of-small-groups: for D_4 and Q_8, G' = Z(G) of order 2 and G/G' has exponent 2
+for G0_, Z0_ in ((D4, Z_D4), (Q8, Z_Q8)):
+    assert G0_.derived() == Z0_ and len(Z0_) == 2 and all(G0_.m(g, g) in Z0_ for g in range(8))
 done("grp.nilpotent.central-automorphisms (instances Q_8, D_4, C_2 x C_2, C_3 x C_3, S_3 only)")
 done("grp.nilpotent.eg-central-automorphisms-of-small-groups")
 
@@ -482,6 +538,15 @@ chain = [G0, Omega1, Phi, frozenset([0])]
 assert all(frozenset(a[x] for x in H) == H for a in AUT for H in chain)
 assert len(stability_group(C4C2, AUT, chain)) == 8
 assert map_group_class(C4C2, AUT) == 2 and not is_abelian_maps(AUT)
+xa, ya = C4C2.i((1, 0)), C4C2.i((0, 1))
+a_ = next(al for al in AUT if al[xa] == C4C2.m(xa, ya) and al[ya] == ya)
+b_ = next(al for al in AUT if al[xa] == xa and al[ya] == C4C2.m(ya, xa, xa))
+assert compose(a_, b_)[xa] == C4C2.i((1, 1)) and compose(b_, a_)[xa] == C4C2.i((3, 1))
+order4 = [g for g in range(8) if C4C2.order(g) == 4]
+assert len(order4) == 4 and {al[xa] for al in AUT} == set(order4)
+for g in order4:
+    outside = [h for h in range(8) if C4C2.order(h) == 2 and h not in C4C2.generated([g])]
+    assert len(outside) == 2 and {al[ya] for al in AUT if al[xa] == g} == set(outside)
 done("grp.nilpotent.eg-aut-of-c2-x-c4")
 
 # --- grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial -------------------------------------------
@@ -518,6 +583,16 @@ assert len(st) == 8 and not is_abelian_maps(st) and map_group_class(E3, st) == 2
 # isomorphic to D_4: exactly two elements of order 4 and five of order 2
 orders = sorted(map_order(a) for a in st)
 assert orders == [1, 2, 2, 2, 2, 2, 4, 4]
+terms3 = [frozenset(range(8)), e12, e1, frozenset([0])]
+def depth_at_least(a, j):
+    return all(E3.m(E3.inv[x], a[x]) in terms3[min(i + j, 3)] for i in range(3) for x in terms3[i])
+A2 = [a for a in st if depth_at_least(a, 2)]
+assert len(A2) == 2
+v1, v2, v3 = E3.i((1, 0, 0)), E3.i((0, 1, 0)), E3.i((0, 0, 1))
+a13 = next(a for a in A2 if a != identity(8))
+assert a13[v1] == v1 and a13[v2] == v2 and a13[v3] == E3.m(v3, v1)  # the matrix 1 + E_13
+commutators = {compose(compose(inverse_map(a), inverse_map(b)), compose(a, b)) for a in st for b in st}
+assert commutators == set(A2)
 done("grp.nilpotent.false-stability-group-abelian")
 
 # --- grp.nilpotent.false-trivial-on-frattini-quotient --------------------------------------------------
@@ -663,6 +738,34 @@ for dims in [(4, 2, 0), (4, 3, 1, 0), (4, 1, 0), (4, 3, 0), (4, 2, 1, 0)]:
     expo = sum(ds[i] * ds[j] for i in range(len(ds)) for j in range(i + 1, len(ds)))
     assert len(st) == p ** expo
 done("x.grp.nilpotent.stability-groups.09 (instances in F_2^4 only)")
+
+# x.grp.nilpotent.stability-groups.09 (Where else): stability groups of chains of subspaces of F_2^3 have orders 1, 4, 8
+vecs_3 = list(product(range(2), repeat=3))
+def app3(m, v):
+    return tuple(sum(m[3 * r + c] * v[c] for c in range(3)) % 2 for r in range(3))
+mats_3 = [m for m in product(range(2), repeat=9) if len({app3(m, v) for v in vecs_3}) == 8]
+assert len(mats_3) == 168
+subspaces = {frozenset(tuple(sum(c * w[t] for c, w in zip(cs, ws)) % 2 for t in range(3))
+                       for cs in product(range(2), repeat=len(ws)))
+             for k in range(4) for ws in product(vecs_3, repeat=k)}
+assert len(subspaces) == 16
+def chains_from(top):
+    if len(top) == 1:
+        return [[top]]
+    return [[top] + c for W in subspaces if W < top for c in chains_from(W)]
+stab_orders = set()
+for ch in chains_from(frozenset(vecs_3)):
+    stab_orders.add(sum(1 for m in mats_3 if all(tuple((a - b) % 2 for a, b in zip(app3(m, v), v)) in ch[k + 1]
+                                                 for k in range(len(ch) - 1) for v in ch[k])))
+assert stab_orders == {1, 4, 8}
+done("x.grp.nilpotent.stability-groups.09 (Where else: the orders 1, 4, 8 in F_2^3 only)")
+
+# --- x.grp.nilpotent.stability-groups.10: the orders allowed by the dependencies stated in the solution --------
+deps = {"B": set(), "E": {"B"}, "F": {"E"}, "A": {"B", "E"}, "C": {"A", "B", "F"}}
+allowed = sorted("".join(o) for o in permutations("ABCEF")
+                 if all(o.index(d) < o.index(x) for x in deps for d in deps[x]))
+assert allowed == ["BEAFC", "BEFAC"]
+done("x.grp.nilpotent.stability-groups.10 (the count of orders allowed by the stated dependencies only)")
 
 # --- x.grp.nilpotent.stability-groups.11: the witness C_7 x| C_3 --------------------------------------------
 F21 = semidirect_cyclic(7, 3, 2)

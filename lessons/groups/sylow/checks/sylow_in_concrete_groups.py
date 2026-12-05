@@ -826,13 +826,22 @@ for n in range(6, 3000):
     else:
         assert n in (6, 7) and e == 4, U
     assert 2 ** (e - 1) > n, U
+    # "Where the argument fails": two blocks with >= 2 points (4 and 2 for n = 6, 7) or a block 2^r, r >= 3 (n >= 8)
+    d = digits(n, 2)
+    if n in (6, 7):
+        assert d[1] == 1 and d[2] == 1 and len(d) == 3, U
+    else:
+        assert n >= 8 and r >= 3 and d[r] == 1, U
+for n in (4, 5):
+    d = digits(n, 2)
+    assert sum(d[1:]) == 1 and len(d) == 3, U  # only one block with >= 2 points, two levels
 # an element of 2-power order in S_n has order equal to its longest cycle, at most n (n <= 8)
 for n in range(2, 9):
     for g in sym(n):
         o = order(g)
         if p_part(o, 2) == o:
             assert o == max(len(c) for c in cycles_of(g)) <= n, U
-say(U, "S_4, S_5: D_4; S_6: order 16, exponent 4, centre of order 4, no element of order 8, unlike D_8; S_8: 128 > 2*8; 6 <= n < 3000: 2^(e-1) > n")
+say(U, "S_4, S_5: D_4; S_6: order 16, exponent 4, centre of order 4, no element of order 8, unlike D_8; S_8: 128 > 2*8; 6 <= n < 3000: 2^(e-1) > n and the blocks are 4 + 2 or include 2^r, r >= 3")
 
 U = "grp.sylow.false-disjoint-cycles-give-sylow-of-sn"
 E = closure([perm([(1, 2)], 4), perm([(3, 4)], 4)], 4)
@@ -1041,6 +1050,10 @@ for n in range(2, 9):
     assert len(Nn) == len(Pn), U
     table[n] = factorial(n) // len(Nn)
 assert table == {2: 1, 3: 3, 4: 3, 5: 15, 6: 45, 7: 315, 8: 315}, U
+# (a), S_6: P = W x <(5 6)> (P6, built above) has orbits {1,2,3,4} and {5,6}; W contains (1 3 2 4)
+assert len(P6) == 16 and perm([(1, 3, 2, 4)], 4) in Wcache[(2, 2)], U
+assert {frozenset(g[x] for g in P6) for x in range(6)} == {frozenset({0, 1, 2, 3}), frozenset({4, 5})}, U
+assert len(normaliser(sym(6), P6)) == 16, U
 for p in [3, 5, 7]:
     for n in range(p, 8):
         Sn = sym(n)
@@ -1072,7 +1085,7 @@ for p, k in [(2, 1), (2, 2), (2, 3), (2, 4), (3, 2)]:
             assert sizes == sorted([1] + [p ** (k - i) for i in range(1, k + 1) for _ in range(p - 1)]), U
     # W_k is transitive on its points
     assert {g[0] for g in Wk} == set(range(n)), U
-say(U, "point stabilisers in W_k (p = 2, k <= 4; p = 3, k = 2) have the orbits O_i(x); p = 2, n = 2..8: Sylow self-normalising, n_2 = 1,3,3,15,45,315,315; odd p <= 7: multiplication map normalises and lies outside")
+say(U, "point stabilisers in W_k (p = 2, k <= 4; p = 3, k = 2) have the orbits O_i(x); S_6: P has orbits 1234 | 56; p = 2, n = 2..8: Sylow self-normalising, n_2 = 1,3,3,15,45,315,315; odd p <= 7: multiplication map normalises and lies outside")
 
 U = "x.grp.sylow.sylow-in-concrete-groups.18"
 

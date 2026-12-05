@@ -223,6 +223,7 @@ for n in range(2, 8):
                 p0 = next(c for c in pieces if x in c)
                 p1 = next(c for c in pieces if c != p0)
                 assert frozenset(conj(tt, y) for y in p0) == p1
+                assert frozenset(conj(tt, y) for y in p1) == p0             # part 2: each onto the other
         assert (len(pieces) == 2) == distinct_odd(t)                # class-splitting-in-an
         if distinct_odd(t):
             assert len(pieces[0]) == factorial(n) // (2 * prod(t))
@@ -239,8 +240,11 @@ for n in range(2, 8):
 done("grp.permutations.at-most-two-classes")
 done("grp.permutations.splitting-by-centraliser")
 done("grp.permutations.class-splitting-in-an")
-# n = 1: nothing splits
+# grp.permutations.splitting-by-centraliser and grp.permutations.class-splitting-in-an at the edges:
+# n = 1: nothing splits; n = 2: A_2 = {e}, type 1,1 repeats the part 1, one class
 assert len(CL_A[1]) == 1 and A[1] == S[1]
+assert A[2] == [ident(2)] and len(CL_A[2]) == 1 and not distinct_odd((1, 1))
+assert mul(cyc(2, (1, 2)), ident(2)) == mul(ident(2), cyc(2, (1, 2))) and sign(cyc(2, (1, 2))) == -1
 
 # --- grp.permutations.classes-of-a5 ------------------------------------------------
 assert sorted(len(c) for c in CL_A[5]) == [1, 12, 12, 15, 20]
@@ -390,6 +394,16 @@ done("grp.permutations.false-every-class-splits")
 
 assert len(next(c for c in CL_A[5] if x5 in c)) == 20
 assert frozenset(p for p in S[6] if ctype(p) == (3, 3)) in CL_A[6]
+# "why it is tempting": the false criterion holds for every non-identity element of A_3 and A_4,
+# and the identity (of any A_n, n >= 2) is a witness
+for n in (3, 4):
+    for c in CL_A[n]:
+        xx = min(c)
+        splits = len([d for d in CL_A[n] if ctype(min(d)) == ctype(xx)]) == 2
+        all_odd = all(k % 2 == 1 for k in ctype(xx))
+        assert (all_odd == splits) == (xx != ident(n))
+for n in range(2, 8):
+    assert frozenset([ident(n)]) in CL_A[n] and all(k % 2 == 1 for k in ctype(ident(n)))
 done("grp.permutations.false-splits-iff-all-cycles-odd")
 
 assert all(sign(g) == -1 for g in conjugators(x, power(x, 2), S[5]))
@@ -474,6 +488,7 @@ C8 = [mul(power(cyc(8, (1, 2, 3)), a), power(cyc(8, (4, 5, 6, 7, 8)), b)) for a 
 for g in C8:
     assert mul(g, x8) == mul(x8, g) and even(g)
 assert type_size((5, 3)) * len(set(C8)) == factorial(8)   # so C8 is the whole centraliser
+assert sorted(centraliser(a6, S[6])) == sorted(power(a6, k) for k in range(5))              # (a), centraliser in the solution
 done("x.grp.permutations.class-splitting.06")
 
 # 7
@@ -498,6 +513,8 @@ done("x.grp.permutations.class-splitting.08")
 
 # 9
 assert cyc(5, (4, 5)) in centraliser(x5, S[5]) and len(centraliser(x5, S[5])) == 6
+# Where else: in S_4 the conclusion of step 2 holds (lengths 3 and 1 distinct): C = powers of (1 2 3), all even
+assert sorted(centraliser(x4, S[4])) == sorted(power(x4, k) for k in range(3)) and all(even(g) for g in centraliser(x4, S[4]))
 assert len(next(c for c in CL_A[5] if x5 in c)) == 20
 done("x.grp.permutations.class-splitting.09")
 
@@ -647,6 +664,13 @@ for p in [q for q in range(3, 24) if is_prime(q)]:
         N = [g for g in Sp if {pmul(pmul(g, q), tuple(sorted(range(p), key=lambda i: g[i]))) for q in Pset} == Pset]
         assert set(N) == aff and len(N) == p * (p - 1)
         assert sum(1 for g in N if psign(g) == 1) == p * (p - 1) // 2
+# The statement's x = (1 2 ... p) on the points 1..p, with p renamed 0: m_k fixes p and has the same cycles.
+for p in (5, 7):
+    xp1 = cyc(p, tuple(range(1, p + 1)))
+    for k in range(1, p):
+        mk1 = tuple(((k * i) % p) or p for i in range(1, p + 1))
+        assert conj(mk1, xp1) == power(xp1, k) and mk1[p - 1] == p
+        assert [c for c in cycles(mk1) if len(c) > 1] == pcycles(tuple((k * i) % p for i in range(p)))
 m5 = {k: pcycles(tuple((k * i) % 5 for i in range(5))) for k in range(2, 5)}
 assert m5 == {2: [(1, 2, 4, 3)], 3: [(1, 3, 4, 2)], 4: [(1, 4), (2, 3)]}
 m7 = {k: pcycles(tuple((k * i) % 7 for i in range(7))) for k in range(2, 7)}
@@ -685,6 +709,11 @@ for n in range(1, 15):
     assert image == sorted(t for t in partitions(n) if distinct_odd(t))
     for lam in selft[n]:
         assert from_hooks(hooks(lam)) == lam
+    for h in partitions(n):
+        if distinct_odd(h):
+            lam = from_hooks(h)
+            assert sum(lam) == n and list(lam) == sorted(lam, reverse=True)   # a partition of n
+            assert transpose(lam) == lam and hooks(lam) == h               # self-transposed, hooks h
 assert e_(8) + len(selft[8]) == 14
 done("x.grp.permutations.class-splitting.19")
 

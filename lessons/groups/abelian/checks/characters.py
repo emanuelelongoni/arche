@@ -296,6 +296,31 @@ f1 = next(f for f in isos if f[(1,)] == table[1])
 assert {g: f1[inv[g]] for g in C4.elems}[(1,)] == table[3]
 # double dual: ev(g)(chi_j) = i^j
 assert all(val(C4, table[j], (1,)) == Fr(j, 4) for j in range(4))
+# phi sends each generator u (g and g^-1 = g^3) to the character with value i at u; phi' gives -i
+# (these also check the closing remark of grp.abelian.pair-characters-of-c4-and-v4: the choice is i or -i)
+f3 = next(f for f in isos if f[(1,)] == table[3])
+gens4 = [(1,), (3,)]
+assert f1[(3,)] == table[3] and val(C4, table[3], (3,)) == Fr(1, 4)          # chi_3(g^3) = i^9 = i
+assert all(val(C4, f1[u], u) == Fr(1, 4) for u in gens4)
+assert all(val(C4, f3[u], u) == Fr(3, 4) for u in gens4)
+# phi o alpha = phi', and phi'(x) is phi(x) with every value conjugated
+assert all(f1[inv[x]] == f3[x] for x in C4.elems)
+assert all(val(C4, f3[x], y) == (-val(C4, f1[x], y)) % 1 for x in C4.elems for y in C4.elems)
+# both are compatible with both automorphisms: phi(alpha(x)) = phi(x) o alpha^-1
+autC4 = [f for f in homs(C4, C4) if len(set(f.values())) == 4]
+assert len(autC4) == 2
+for f in (f1, f3):
+    for al in autC4:
+        alinv = {v: k for k, v in al.items()}
+        assert all(f[al[x]] == tuple(val(C4, f[x], alinv[y]) for y in C4.elems) for x in C4.elems)
+# C_5: no single value z at every generator defines a homomorphism C_5 -> dual(C_5)
+C5 = cyclic_product(5)
+chars5 = characters(C5)
+for z in (Fr(k, 5) for k in range(1, 5)):
+    rule = {u: next(c for c in chars5 if val(C5, c, u) == z) for u in C5.elems if u != (0,)}
+    rule[(0,)] = tuple(Fr(0) for _ in C5.elems)
+    assert not all(rule[C5.mul(x, y)] == tuple((p + q) % 1 for p, q in zip(rule[x], rule[y]))
+                   for x in C5.elems for y in C5.elems)
 done("grp.abelian.eg-characters-of-c4")
 
 # Example: V_4 = {e, a, b, c}, a = (1, 0), b = (0, 1), c = (1, 1).
@@ -502,6 +527,25 @@ listed9 = {C3C9.killed(3), C3C9.closure([b9]), C3C9.closure([C3C9.mul(a9, b9)]),
 assert listed3 == {H for H in subs39 if len(H) == 3} and listed9 == {H for H in subs39 if len(H) == 9}
 done("x.grp.abelian.characters.09")
 
+# 12(b). A_4: at most one subgroup of each prime index, not cyclic
+def sgn(p):
+    return (-1) ** sum(1 for i in range(len(p)) for j in range(i + 1, len(p)) if p[i] > p[j])
+
+
+A4 = Group([p for p in __import__("itertools").permutations(range(4)) if sgn(p) == 1], pmul, (0, 1, 2, 3))
+assert len(A4) == 12 and A4.order_stats() == Counter({1: 1, 2: 3, 3: 8})
+subsA4 = A4.subgroups()
+V = frozenset(g for g in A4.elems if A4.order(g) <= 2)
+assert len(V) == 4 and [H for H in subsA4 if len(H) == 4] == [V]                  # index 3: exactly one
+assert not any(len(H) == 6 for H in subsA4)                                        # index 2: none
+assert sum(1 for H in subsA4 if len(H) == 2) == 3
+# (1 2)(3 4) . (1 3)(2 4) = (1 4)(2 3), on the points 0, 1, 2, 3
+assert A4.mul((1, 0, 3, 2), (2, 3, 0, 1)) == (3, 2, 1, 0)
+# every 3-cycle s is the square of s^2
+assert all(A4.power(A4.power(g, 2), 2) == g for g in A4.elems if A4.order(g) == 3)
+assert 12 not in A4.order_stats()
+done("x.grp.abelian.characters.12")
+
 # 13. smallest witnesses: S_3 (subgroup C_3, no quotient of order 3); Q_8 (quotient V_4, no subgroup V_4)
 A3 = S3.closure([(1, 2, 0)])
 assert len(A3) == 3 and S3.is_normal(A3)
@@ -534,13 +578,20 @@ for G in (C2C4, C3C9, C4C6, U13, U9):
 done("x.grp.abelian.characters.14")
 
 # 15. counting solutions of x^3 = a in (Z/13)*
+assert [pow(2, k, 13) for k in range(1, 13)] == [2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1]
 assert pow(2, 9, 13) == 5 and sorted(x for x in U13.elems if pow(x, 3, 13) == 5) == [7, 8, 11]
 assert [pow(2, k, 13) for k in (3, 7, 11)] == [8, 11, 7] and 8 ** 3 == 512 == 39 * 13 + 5
 assert not any(pow(x, 3, 13) == 2 for x in U13.elems)
+# (b) the list: x = 2^s has x^3 = 5 = 2^9 iff 3s = 9 mod 12 iff s = 3 mod 4
+assert [s for s in range(12) if (3 * s - 9) % 12 == 0] == [s for s in range(12) if s % 4 == 3] == [3, 7, 11]
+assert all(pow(2, 3 * s, 13) == pow(pow(2, s, 13), 3, 13) for s in range(12))
 cube_killed = [c for c in charsU13 if all((3 * v) % 1 == 0 for v in c)]
 assert len(cube_killed) == 3
 assert root_sum_is([val(U13, c, 5) for c in cube_killed], 3)
 assert root_sum_is([val(U13, c, 2) for c in cube_killed], 0)
+# (b) the sum for a = 2^t is 3 if 3 divides t and 0 otherwise
+for t in range(12):
+    assert root_sum_is([val(U13, c, pow(2, t, 13)) for c in cube_killed], 3 if t % 3 == 0 else 0)
 # (a) on instances
 for G in (C2C4, C4C6, U13):
     cs = characters(G)

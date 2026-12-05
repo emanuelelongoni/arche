@@ -682,3 +682,79 @@ from itertools import permutations as _perms
 cnt8 = Counter(ctype(tuple(p)) for p in _perms(range(1, 9)))
 assert cnt8[(2, 2, 2, 1, 1)] == 420 and cnt8[(4, 4)] == 1260
 done("x.grp.permutations.conjugacy.22")
+
+
+# --- added after attack round 2 (2026-12-05) -------------------------------------------------
+# Objection 1, x.grp.permutations.conjugacy.06: in A_3, which is abelian, the two 3-cycles are not
+# conjugate; A_4 is the first non-abelian A_n, where part (d) shows the same.
+A3 = [g for g in S[3] if sign(g) == 1]
+assert set(A3) == {identity(3), perm([(1, 2, 3)], 3), perm([(1, 3, 2)], 3)}
+assert all(compose(g, h) == compose(h, g) for g in A3 for h in A3)
+assert not any(conj(g, perm([(1, 2, 3)], 3)) == perm([(1, 3, 2)], 3) for g in A3)
+assert set(A4) == {g for g in S4 if sign(g) == 1}
+assert not all(compose(g, h) == compose(h, g) for g in A4 for h in A4)
+done("x.grp.permutations.conjugacy.06 (the smallest split class is in A_3; A_4 is the first non-abelian case)")
+
+# Objections 2 and 3, grp.permutations.centre-of-sn.proof-classes-of-size-one: the class of sigma has
+# at least n!/prod (i m_i)! elements; for a transposition this is C(n, 2), the exact size;
+# for n <= 2 every element is central.
+for n in range(1, 9):
+    for lam in partitions(n):
+        m = Counter(lam)
+        bound = factorial(n) // prod(factorial(i * mi) for i, mi in m.items())
+        assert factorial(n) // z(lam) >= bound
+        assert (factorial(n) // z(lam) == bound) == (lam == (1,) * n or lam == (2,) + (1,) * (n - 2))
+    if n >= 2:
+        tr = (2,) + (1,) * (n - 2)
+        assert factorial(n) // z(tr) == factorial(n) // (factorial(2) * factorial(n - 2)) == n * (n - 1) // 2
+for n in (1, 2):
+    assert all(compose(g, h) == compose(h, g) for g in S[n] for h in S[n])
+done("grp.permutations.centre-of-sn.proof-classes-of-size-one (the lower bound for n <= 8, exact for transpositions; Z(S_n) = S_n for n <= 2)")
+
+# Objection 11, grp.permutations.centraliser-distinct-cycle-lengths: for n = 1, A_1 = S_1.
+assert [g for g in S[1] if sign(g) == 1] == S[1]
+done("grp.permutations.centraliser-distinct-cycle-lengths (the remark: A_1 = S_1)")
+
+# Objection 10, x.grp.permutations.conjugacy.16: for 2 <= n <= 6, if C(sigma) = <sigma> and sigma is
+# even, no odd permutation commutes with sigma, and the S_n-class of sigma is two A_n-classes.
+for n in range(2, 7):
+    An = [g for g in S[n] if sign(g) == 1]
+    for lam in partitions(n):
+        sg = next(t for t in S[n] if ctype(t) == lam)
+        if sign(sg) == 1 and self_centralising(sg, S[n]):
+            assert all(sign(c) == 1 for c in centraliser(sg, S[n]))
+            cls = {conj(g, sg) for g in S[n]}
+            an_cls = {conj(g, sg) for g in An}
+            assert len(an_cls) * 2 == len(cls)
+done("x.grp.permutations.conjugacy.16 (the Where else remark, 2 <= n <= 6)")
+
+# Objection 7, x.grp.permutations.conjugacy.17 (a): the full lists for n = 3, 6, 7, by brute force.
+lists = {
+    3: {(1, 1, 1): 1, (2, 1): 3, (3,): 2},
+    6: {(1,) * 6: 1, (2, 1, 1, 1, 1): 15, (2, 2, 1, 1): 45, (2, 2, 2): 15, (3, 1, 1, 1): 40,
+        (3, 2, 1): 120, (3, 3): 40, (4, 1, 1): 90, (4, 2): 90, (5, 1): 144, (6,): 120},
+    7: {(1,) * 7: 1, (2,) + (1,) * 5: 21, (2, 2, 1, 1, 1): 105, (2, 2, 2, 1): 105, (3, 1, 1, 1, 1): 70,
+        (3, 2, 1, 1): 420, (3, 2, 2): 210, (3, 3, 1): 280, (4, 1, 1, 1): 210, (4, 2, 1): 630,
+        (4, 3): 420, (5, 1, 1): 504, (5, 2): 504, (6, 1): 840, (7,): 720},
+}
+for n, L in lists.items():
+    assert dict(Counter(ctype(g) for g in S[n])) == L and sum(L.values()) == factorial(n)
+assert len(lists[6]) == 11 and len(lists[7]) == 15
+done("x.grp.permutations.conjugacy.17 ((a): the full lists for n = 3, 6, 7)")
+
+# Objection 6, x.grp.permutations.conjugacy.18: for each g, "g is a product of two elements of order
+# at most 2" is equivalent to "some element of order at most 2 conjugates g to g^-1" (n <= 5); the
+# dihedral group <(1 2 ... n), reversal> has the property, for 3 <= n <= 7.
+for n in range(1, 6):
+    low = [g for g in S[n] if compose(g, g) == identity(n)]
+    for g in S[n]:
+        a = any(compose(t, s) == g for s in low for t in low)
+        b = any(conj(s, g) == inverse(g) for s in low)
+        assert a == b == True
+for n in range(3, 8):
+    rot = perm([tuple(range(1, n + 1))], n)
+    refl = tuple(n + 1 - i for i in range(1, n + 1))
+    Dn = generated([rot, refl], n)
+    low = [g for g in Dn if compose(g, g) == identity(n)]
+    assert len(Dn) == 2 * n and all(any(compose(t, s) == g for s in low for t in low) for g in Dn)
+done("x.grp.permutations.conjugacy.18 (Where else: the equivalence for n <= 5; dihedral groups for 3 <= n <= 7)")

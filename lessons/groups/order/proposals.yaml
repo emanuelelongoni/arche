@@ -191,8 +191,35 @@ techniques:
   - x.grp.order.lattice.13
   near:
   - tech.fixed-point-of-an-inflationary-map
+- id: tech.apply-a-galois-map-three-times
+  name: Apply a Galois map three times
+  move: From x <= g(f(x)), apply the order-reversing map f and compare with the same inequality on the other side, to get fgf = f and gfg = g.
+  instances:
+  - grp.order.galois-closure.proof-apply-the-maps-three-times
+  - x.grp.order.closure-operator.05
+  - x.grp.order.closure-operator.10
+  - x.grp.order.closure-operator.13
+  near: []
+- id: tech.compare-the-upper-bounds
+  name: Compare the upper bounds
+  move: Show that a lower adjoint preserves a join by proving that f of the join and the set of values f(s) have the same upper bounds.
+  instances:
+  - grp.order.galois-closure.proof-compare-the-upper-bounds
+  - x.grp.order.closure-operator.14
+  - grp.order.eg-adjoint-pairs-of-subgroups
+  near:
+  - tech.test-against-the-bound
 cross_cluster_proofs: []
 cross_links:
+- from: x.grp.order.subgroup-lattice.17
+  to: grp.zoo.s4-subgroups
+  note: The solution derives the 30 subgroups of S_4 in 11 conjugacy classes by counting elements by order; the zoo may cite it.
+- from: x.grp.order.subgroup-lattice.18
+  to: grp.zoo.dn-subgroups
+  note: The solution derives the subgroups, normal subgroups and conjugacy classes of subgroups of D_n from the divisors of n (d(n) + sigma(n) subgroups); also relevant to grp.zoo.dn-normal-subgroups.
+- from: x.grp.order.subgroup-lattice.12
+  to: grp.pgroups.counting-subgroups
+  note: The solution proves that a p-group has as many subgroups as normal subgroups modulo p, by fixed points of the conjugation action.
 - from: x.grp.order.zorn.12
   to: grp.abelian.divisible-group
   note: The exercise proves that a divisible subgroup of an abelian group is a direct summand, using a subgroup maximal with respect to meeting it trivially (planned here by the blueprint); the abelian cluster may cite it.

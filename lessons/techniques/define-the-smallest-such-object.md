@@ -10,7 +10,7 @@ near:
   - tech.choose-an-extremal-object
 checks:
   scripts: [checks/define-the-smallest-such-object.py]
-  attack: {date: 2026-12-05, objections: 17, open: 0}
+  attack: {date: 2026-12-05, objections: 22, open: 0}
 ---
 
 # Define the smallest (or largest) object with a property
@@ -284,13 +284,13 @@ Let $E = \lbrace g \in G : \varphi(g) = \psi(g) \rbrace$. It contains $e$, since
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** Let $G$ be a finite group and $p$ a prime. Show that among the normal subgroups of $G$ whose order is not divisible by $p$ there is one that contains all the others. Find it for $G = D_6$, the symmetry group of a regular hexagon, and for $G = A_4$, each with $p = 2$ and with $p = 3$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors.
+*How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors. The existence part is the closure argument of Problem 3 for a condition that is not "of prime-power order": what it practises is noticing that "order prime to $p$" also survives products of normal subgroups. The new work is the computation, where the move gives no description and the obvious description from the inside fails.
 
 **Answer.** Write $O_{p'}(G)$ for the subgroup. For $D_6$: $O_{2'} = \lbrace e, r^2, r^4 \rbrace$ and $O_{3'} = \lbrace e, r^3 \rbrace$. For $A_4$: $O_{2'} = \lbrace e \rbrace$ and $O_{3'} = V$.
 
@@ -306,7 +306,7 @@ For $p = 3$ the candidates have order $1$, $2$ or $4$. The half turn $r^3$ commu
 
 **Techniques.** [[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for the subgroup of order $3$.
 
-**Where else.** Problem 3, the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]], a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p'}(G)$; [[grp.nilpotent.p-core-self-centralising]], whose hypothesis is that $O_{p'}(G)$ is trivial.
+**Where else.** Problem 3, the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]], a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p'}(G)$; [[grp.nilpotent.p-core-self-centralising]], whose hypotheses are that $G$ is solvable and $O_{p'}(G)$ is trivial.
 
 </details>
 
@@ -422,7 +422,7 @@ C is false: a union of subgroups is in general not a subgroup (in $V_4$ the unio
 </details>
 
 <!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.10 form=find-flaw marking=rule level=2 check=attacked,script -->
-**Exercise 10.** The following argument claims to show that in every group $G$ the set $C = \lbrace [a,b] : a, b \in G \rbrace$ of commutators is itself a normal subgroup with $G/C$ abelian. Exactly one step is wrong. Which one, and why? How should the argument be repaired?
+**Exercise 10.** The following argument claims to show that in every group $G$ the set $C = \lbrace [a,b] : a, b \in G \rbrace$ of commutators is itself a normal subgroup with $G/C$ abelian. Exactly one step is wrong. Which one, and why? (Only the step and the reason are asked for.)
 
 1. $e = [e,e]$ lies in $C$.
 2. $[a,b]^{-1} = (aba^{-1}b^{-1})^{-1} = bab^{-1}a^{-1} = [b,a]$, so $C$ is closed under inverses.
@@ -441,7 +441,7 @@ Steps 1, 2 and 3 are correct; step 5 is correct once $C$ is replaced by a normal
 
 *The repair.* Replace $C$ by $\langle C \rangle$, the smallest subgroup containing $C$. By step 3, conjugation by $g$ maps $C$ into $C$, so it maps $\langle C \rangle$ into $\langle C \rangle$: the image is a subgroup containing $C$. So $\langle C \rangle$ is normal, step 5 applies to it, and Problem 2 shows that it is the smallest normal subgroup with abelian quotient. In general $\langle C \rangle$ is larger than $C$, so step 4 cannot be repaired by a better identity ([[grp.solvable.false-derived-subgroup-is-set-of-commutators]]); in $S_3$ itself the two coincide, so the error there is in the step and not in the conclusion.
 
-**Techniques.** [[tech.check-on-generators]] for the repair: the image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle C \rangle$. That a smallest normal subgroup with abelian quotient exists was settled in Problem 2 and is only used here.
+**Techniques.** [[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle C \rangle$. That a smallest normal subgroup with abelian quotient exists was settled in Problem 2 and is only used here.
 
 **Where else.** [[grp.solvable.derived-subgroup]]; [[grp.cosets.false-normal-closure-is-union-of-conjugates]], the same mistake for normal closures; [[grp.foundations.false-join-is-product-set]], the same mistake for joins.
 
@@ -554,7 +554,7 @@ So in $S_4$ all four smallest kernels exist.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** A subgroup $K$ of a group $G$ is *characteristic* if $\alpha(K) = K$ for every automorphism $\alpha$ of $G$. (a) Show that for every subset $S$ of $G$ there is a characteristic subgroup of $G$ that contains $S$ and lies in every characteristic subgroup containing $S$, and describe its elements. (b) Find it in $D_4$ for $S = \lbrace s \rbrace$, and compare it with the smallest normal subgroup of $D_4$ containing $s$.
 
 <details>
@@ -590,11 +590,11 @@ The move is [[tech.define-the-smallest-such-object]] in the registry. Places whe
 
 ## Check record
 
-**State.** This lesson has been written, scripted and attacked once (round 1, 2026-12-05). The attacker re-derived every worked instance, every false statement and Exercises 1 to 14 independently, with its own computations, and raised 17 objections; all are resolved below, and none is open. Exercise 4 was rewritten and Exercise 15 added in answer to objection 4, after the attack, so those two units are marked `script` and not `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked twice (rounds 1 and 2, both 2026-12-05), by two different agents. In round 1 the attacker re-derived every worked instance, every false statement and Exercises 1 to 14 independently, with its own computations, and raised 17 objections. The fixes for round 1 changed several units after that attack: Exercise 4 was rewritten and Exercise 15 added (objection 4), and Exercises 1, 6, 9 and 10 were also changed (objections 3, 4 and 9). In round 2 a second attacker re-examined every unit, including all six of these, re-derived them with its own computations, and raised 5 more objections. All 22 are resolved below, and none is open. The changes made after round 2, which no attacker has seen, are small and were the attacker's own proposals: one sentence added to Exercise 4's "How the choice could be made" and one word of its "Where else" (objections 21 and 20), the repair question dropped from the statement of Exercise 10 (objection 22), and assertions added to the script (objection 18). Nothing here has been read by a mathematician.
 
 **Script.** `checks/define-the-smallest-such-object.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group as a group of permutations ($Q_8$ by its regular representation), lists every subgroup or every normal subgroup by brute force, picks out the members of each family, and tests directly that the claimed member is contained in every member (or contains every member). It then computes each description from the inside separately (words, conjugates, commutators, $n$-th powers, intersections of conjugates and of Sylow subgroups, images under all automorphisms) and compares. It does not assume the move.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: the six worked instances; the first two false statements, including the smallest-witness claims, tested over the groups of order at most $7$ listed in [[grp.classification.order-up-to-7]]; and Exercises 1, 2, 4, 5, 8, 10, 12, 13, 14 and 15. For Exercise 4 the script asserts the orders of the elements of $D_6$, its subgroup of order $3$, its centre, the conjugation formulas used, its normal subgroups of orders $2$ and $4$, its seven elements of order $2$, the four answers, and that the eight elements of order prime to $3$ do not form a subgroup; it also tests the closure step on seven small groups. For Exercise 12 the script also tests (a), (b) and (c) for every subgroup of $S_4$ in place of $A$. For Exercise 14 it computes the four smallest kernels of $S_4$, $A_4$, $A_5$, $D_6$, $S_3$, $D_4$ and $Q_8$ where they exist, and that $V_4$ and $D_4$ have no smallest cyclic-kernel. For Exercise 15 it builds $D_8$, checks that conjugation by $\rho$ on $\langle \rho^2, \sigma \rangle$ is carried to the automorphism $r \mapsto r$, $s \mapsto rs$ of $D_4$, lists all eight automorphisms and the characteristic subgroups of $D_4$, and tests (a) for every subgroup of $D_4$ and of $S_4$ in place of $S$. The three opening problems, the witness under "The cue" and the two comparisons under "Near techniques" that make concrete claims are not units; their concrete claims are asserted as well (Problem 1 over all $203$ equivalence relations on six points).
+**Units marked `script`.** Every concrete claim in the unit is asserted: the six worked instances; the first two false statements, including the smallest-witness claims, tested over the groups of order at most $7$ listed in [[grp.classification.order-up-to-7]]; and Exercises 1, 2, 4, 5, 8, 10, 12, 13, 14 and 15. For Exercise 4 the script asserts the orders of the elements of $D_6$, its subgroup of order $3$, its centre, the conjugation formulas used, its normal subgroups of orders $2$ and $4$, its seven elements of order $2$, the four answers, and that the eight elements of order prime to $3$ do not form a subgroup; it also tests the closure step on seven small groups. For Exercise 1 it asserts the eight elements, $tct = c^{-1}$, the smallest subgroup and normal subgroup by brute force, that the conjugates of $(1\,3)$ are exactly the six transpositions and that these generate $S_4$. For Exercise 2 it asserts the three conjugates of $\langle (1\,2) \rangle$, their union, and that the union generates $S_3$. For Exercise 8 it asserts each set of squares named in (b) ($S_3$, the squares of the $3$-cycles and $4$-cycles of $S_4$, $Q_8$), what they generate, and that $Q_8/P$ has order $4$ and exponent $2$. For Exercise 12 the script also tests (a), (b) and (c) for every subgroup of $S_4$ in place of $A$. For Exercise 14 it asserts that the quotients of $S_4$ are isomorphic to $S_4$, $S_3$, $C_2$ and the trivial group, the full list of kernels of $S_4$ for each of the four classes, the two abelian series of (a), the trivial centres of $S_4$ and $S_3$, the cyclic-kernels of $V_4$ and of $D_4$ in (b), and the normal subgroups of $A_5$; and it pins, for each of $S_4$, $A_4$, $A_5$, $D_6$, $S_3$, $D_4$ and $Q_8$ and each of the four classes, the smallest kernel or that there is none (there is no smallest cyclic-kernel for $D_6$, $D_4$ and $Q_8$), checks that the smallest abelian-kernel is the derived subgroup and the smallest solvable-kernel the last term of the derived series, and checks that for the abelian, solvable and nilpotent classes the kernels are closed under intersection. For Exercise 15 it builds $D_8$, checks that conjugation by $\rho$ on $\langle \rho^2, \sigma \rangle$ is carried to the automorphism $r \mapsto r$, $s \mapsto rs$ of $D_4$, lists all eight automorphisms and the characteristic subgroups of $D_4$, and tests (a) for every subgroup of $D_4$ and of $S_4$ in place of $S$. The three opening problems, the witness under "The cue" and the two comparisons under "Near techniques" that make concrete claims are not units; their concrete claims are asserted as well (Problem 1 over all $203$ equivalence relations on six points).
 
 **Units not marked `script` for which the script checks instances only.** [[tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index]]: the subgroups $m\mathbb{Z}$ for $m < 50$, on the integers from $-2000$ to $2000$. Exercise 6: joins of two normal subgroups in $S_4$, $D_4$, $Q_8$ and $D_6$. Exercise 7: minimal normal subgroups of six small groups. Exercise 9: the formula for $st$ on the integers from $-20$ to $20$. Exercise 11: the core of every subgroup of $S_4$ and its index.
 
@@ -603,6 +603,8 @@ The move is [[tech.define-the-smallest-such-object]] in the registry. Places whe
 **Exercises solved by the move.** Exercises 1, 4, 8, 12, 14 and 15 make the registry's move (define the object as a smallest or largest member, prove that it exists by a closure property, then describe it): six of fifteen. Exercises 3, 6 and 10 use a smallest object that is already given ([[tech.check-on-generators]]); Exercises 7 and 13 need a minimal or maximal member where no smallest or largest exists; Exercises 2, 5, 9 and 11 need other ideas.
 
 ### Round 1 (2026-12-05): 17 objections, 0 open
+
+The units changed in answer to these objections (Exercises 1, 4, 6, 9, 10 and the new Exercise 15) were all examined again in round 2.
 
 1. *Notation paragraph, used by Problem 2, the last worked instance and Exercises 1 and 14; error.* The list of normal subgroups of $S_4$ cited [[grp.permutations.normal-subgroups-of-sn]], whose gist is about $n \ge 5$. **Fixed:** it now cites [[grp.permutations.normal-subgroups-of-s4]], whose gist is exactly the list used.
 2. *eg-fitting-subgroup and Exercise 14(a); gap.* "A non-trivial nilpotent group has non-trivial centre" cited the definition of nilpotent. **Fixed:** both places now cite [[grp.nilpotent.normal-meets-centre]].
@@ -621,3 +623,11 @@ The move is [[tech.define-the-smallest-such-object]] in the registry. Places whe
 15. *Exercise 14(c); nit.* The closure of solvable groups under direct products, and the closure of abelian groups, were given without reason. **Fixed:** one sentence on each: abelian by componentwise products; solvable because $A \times B$ is an extension of $A$ by $B$ and [[grp.solvable.closure-properties]] covers subgroups and extensions.
 16. *Exercise 5, "Where else"; nit.* The gist of [[grp.homs.homs-from-simple]] does not itself state the fact attributed to it. **Fixed:** the entry now adds that a homomorphism from a non-abelian simple group to an abelian group is therefore trivial.
 17. *Exercise 7, "Where else"; nit.* The attacker held that [[grp.nilpotent.fitting-centralises-chief-factors]] does not use the commutator-trapping move. **Answered, and clarified:** the blueprint's proof of that unit treats the case $N \cap F(G) = \lbrace e \rbrace$ by concluding $[N, F(G)] = \lbrace e \rbrace$, which is the same move, so the link is kept; the entry now says how the two are linked, and was moved after [[grp.products.internal-direct-product]], an instance listed in the registry.
+
+### Round 2 (2026-12-05): 5 objections, 0 open
+
+18. *Exercises 1, 2, 8 and 14, and the paragraph "Units marked `script`"; gap (check honesty).* Some concrete claims in these `script` units were not asserted: in Exercise 1 the conjugates of $(1\,3)$ and that the transpositions generate $S_4$; in Exercise 2 what the union generates; in Exercise 8(b) the sets of squares; in Exercise 14 the full lists of kernels in (a) and (b) and the quotients of $S_4$. The paragraph on Exercise 14 also claimed computations the script did not make. The attacker recomputed every one of these claims and found them true. **Fixed:** verified by recomputation, then asserted. The script now asserts each claim named, and also the trivial centres of $S_4$ and $S_3$, the normal subgroups of $A_5$, that $V_4$ is not cyclic, and that $Q_8/P$ has exponent $2$. For Exercise 14 it now pins the smallest kernel of each class in all seven groups, or that none exists. The paragraph "Units marked `script`" now says what is asserted for Exercises 1, 2, 8 and 14. The values for $D_6$, $Q_8$ and $A_4$ that the attacker computed agree with the script's; the lesson text makes no new claim about them.
+19. *State paragraph; Exercises 1, 6, 9 and 10; nit (check honesty).* The record said that only Exercises 4 and 15 changed after round 1, yet Exercises 1, 6, 9 and 10 also changed and kept `attacked`. **Fixed:** the State paragraph now names every unit changed after round 1, and says that all of them were re-examined in round 2, which found them sound. So their `attacked` labels now rest on round 2. Exercises 4 and 15, examined in round 2, are now marked `attacked,script`.
+20. *Exercise 4, "Where else"; nit.* [[grp.nilpotent.p-core-self-centralising]] was described as having the single hypothesis $O_{p'}(G) = 1$, but its blueprint gist also assumes $G$ finite and solvable. Verified against the blueprint. **Fixed** as proposed: "whose hypotheses are that $G$ is solvable and $O_{p'}(G)$ is trivial".
+21. *Exercise 4; nit (choose the technique).* The existence part nearly repeats Problem 3, so the choice is made by analogy. **Fixed** by the attacker's first proposal: the exercise is kept, and "How the choice could be made" now names the difference from Problem 3 (a condition that is not "of prime-power order" but also survives products) and says that the new work is the computation. The count of six exercises solved by the move is kept, with this caveat recorded here: Exercise 4's existence part is a close variant of Problem 3.
+22. *Exercise 10; nit (marking).* A `find-flaw` exercise is marked by the step and the reason (FORMAT section 5), but the statement also asked for a repair, which needs a reader. **Fixed** as proposed: the statement now asks only for the step and the reason, and says so; "The repair" stays in the solution as commentary.

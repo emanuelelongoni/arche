@@ -25,7 +25,7 @@ assumes:
   - id: grp.cosets.product-is-subgroup
     reason: The complement theorem uses that MN is a subgroup because N is normal.
   - id: grp.cosets.core
-    reason: Proof B of the index theorem and Exercises 9 and 15 pass to the quotient by the core of a maximal subgroup, the largest normal subgroup inside it.
+    reason: Proof B of the index theorem passes to the quotient by the core of a maximal subgroup, the largest normal subgroup inside it; Exercise 9 assumes a core-free maximal subgroup, and Exercise 15 shows that the stabiliser of a point of a faithful action is core-free.
   - id: grp.actions.cauchy
     reason: Exercise 16 uses an element of order 2 in a subgroup of even order.
   - id: grp.pgroups.elementary-abelian
@@ -68,12 +68,12 @@ connections:
     reason: The conjugation action of G on N has kernel C_G(N), so G/C_G(N) is a group of invertible linear maps of N.
 checks:
   scripts: [checks/minimal_normal_and_maximal_subgroups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 7, open: 0, note: "one round so far. Round 1 (5 December), by a fresh attacker given only this file, read the whole lesson, every unit, and recomputed its concrete claims by brute force; it raised 7 objections (2 errors, 0 gaps, 1 unclear, 4 nits), all accepted and fixed, none rejected or disputed. Neither error was in a theorem, proof or solution: one was a wrong cross-reference in a false statement, the other a false remark (D_4) in the Connections section. A second round will examine the three units whose text changed and the changed passages outside units"}
 ---
 
 # Minimal normal subgroups and maximal subgroups of solvable groups
 
-Throughout, $G$ is a group with identity $e$, the trivial subgroup is written $1$, the commutator of $x, y \in G$ is $[x,y] = xyx^{-1}y^{-1}$ ([[grp.solvable.commutator]]), $G' = [G,G]$, and $G^{(i)}$ is the $i$-th term of the derived series ([[grp.solvable.derived-series]]). Conjugation is written out as $gxg^{-1}$ and $gHg^{-1}$.
+Throughout, $G$ is a group with identity $e$, the trivial subgroup is written $1$, the commutator of $x, y \in G$ is $[x,y] = xyx^{-1}y^{-1}$ ([[grp.solvable.commutator]]), $G' = [G,G]$, and $G^{(i)}$ is the $i$-th term of the derived series ([[grp.solvable.derived-series]]). Conjugation is written out as $gxg^{-1}$ and $gHg^{-1}$. Permutations are composed as functions, right to left: $(\sigma\tau)(i) = \sigma(\tau(i))$. So for permutations $g$ and $x$, $gxg^{-1}$ is $x$ with every point $i$ relabelled $g(i)$: if $x$ sends $i$ to $j$, then $gxg^{-1}$ sends $g(i)$ to $g(j)$.
 
 The words this lesson is about:
 
@@ -89,7 +89,7 @@ Three facts from the earlier lessons of the cluster are used throughout. Subgrou
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-v4-in-s4-and-c7-in-affine-group check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-v4-in-s4-and-c7-in-affine-group check=attacked,script -->
 **A minimal normal subgroup and a maximal subgroup that misses it, twice.**
 
 *Case 1: $V_4$ in $S_4$.* Let
@@ -123,17 +123,17 @@ In both cases a maximal subgroup $M$ that does not contain $N$ meets it only in 
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.solvable.abelian-minimal-normal-prime-exponent check=none -->
+<!-- unit: kind=theorem id=grp.solvable.abelian-minimal-normal-prime-exponent check=attacked -->
 **Theorem (abelian minimal normal subgroups).** Let $G$ be a group and let $A$ be a minimal normal subgroup of $G$ that is abelian and finite; for instance, $G$ finite and $A$ abelian. Then there is a prime $p$ with $a^p = e$ for every $a \in A$. So every non-identity element of $A$ has order $p$, $A$ is an elementary abelian $p$-group, and $|A| = p^d$ for some $d \ge 1$.
 
 No solvability is assumed: $G$ is arbitrary, and only $A$ is required to be abelian. Finiteness of $A$ is used, to find an element of prime order; without it the statement is false ([[grp.solvable.false-infinite-abelian-minimal-normal-is-elementary]]).
 
-<!-- unit: kind=theorem id=grp.solvable.minimal-normal-elementary-abelian check=none -->
+<!-- unit: kind=theorem id=grp.solvable.minimal-normal-elementary-abelian check=attacked -->
 **Theorem (minimal normal subgroups of solvable groups).** Let $G$ be a finite solvable group and $N$ a minimal normal subgroup of $G$. Then $N$ is an elementary abelian $p$-group for some prime $p$: $N$ is abelian, every non-identity element of $N$ has order $p$, and $|N| = p^d$ with $d \ge 1$.
 
 Solvability is used only to know that $N$ is solvable; Proof A below shows that the conclusion holds for any minimal normal subgroup that is finite and solvable, in any group.
 
-<!-- unit: kind=theorem id=grp.solvable.nontrivial-normal-p-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.solvable.nontrivial-normal-p-subgroup check=attacked -->
 **Theorem (normal $p$-subgroups and abelian characteristic subgroups).** Let $G$ be a non-trivial finite solvable group.
 
 1. For some prime $p$, $G$ has a non-trivial normal $p$-subgroup; indeed every minimal normal subgroup of $G$ is one, and is elementary abelian.
@@ -142,7 +142,7 @@ Solvability is used only to know that $N$ is solvable; Proof A below shows that 
 
 A normal Sylow subgroup need not exist ([[grp.solvable.false-solvable-has-normal-sylow-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.solvable.minimal-normal-irreducible-action check=none -->
+<!-- unit: kind=theorem id=grp.solvable.minimal-normal-irreducible-action check=attacked -->
 **Theorem (the action on a minimal normal subgroup).** Let $G$ be a group and $N \trianglelefteq G$ a finite elementary abelian $p$-group, regarded as a vector space over $\mathbb{F}_p$. For $g \in G$ let $c_g : N \to N$ be $x \mapsto gxg^{-1}$.
 
 1. Each $c_g$ is an invertible $\mathbb{F}_p$-linear map of $N$, and $g \mapsto c_g$ is a homomorphism $G \to GL(N)$ with kernel the centraliser $C_G(N)$. Since $N$ is abelian, $N \le C_G(N)$; so $G/N$ acts on $N$, and $G/C_G(N)$ is isomorphic to a subgroup of $GL(N) \cong GL_d(\mathbb{F}_p)$, where $p^d = |N|$.
@@ -151,7 +151,7 @@ A normal Sylow subgroup need not exist ([[grp.solvable.false-solvable-has-normal
 
 By [[grp.solvable.minimal-normal-elementary-abelian]], this applies to every minimal normal subgroup of a finite solvable group.
 
-<!-- unit: kind=theorem id=grp.solvable.chief-factors-elementary-abelian check=none -->
+<!-- unit: kind=theorem id=grp.solvable.chief-factors-elementary-abelian check=attacked -->
 **Theorem (chief factors).** For a finite group $G$ the following are equivalent.
 
 1. $G$ is solvable.
@@ -160,7 +160,7 @@ By [[grp.solvable.minimal-normal-elementary-abelian]], this applies to every min
 
 Here a chief series is a series $G = G_0 > G_1 > \dots > G_n = 1$ of normal subgroups of $G$ that cannot be refined by inserting further normal subgroups of $G$, and its chief factors are the groups $G_i/G_{i+1}$ ([[grp.series.chief-series]]). By the previous theorem applied to $G/G_{i+1}$, $G$ acts irreducibly by conjugation on each chief factor of a solvable group.
 
-<!-- unit: kind=theorem id=grp.solvable.maximal-normal-prime-index check=none -->
+<!-- unit: kind=theorem id=grp.solvable.maximal-normal-prime-index check=attacked -->
 **Theorem (maximal normal subgroups).**
 
 1. Let $G$ be a solvable group, not necessarily finite. Every maximal normal subgroup of $G$ has prime index.
@@ -168,19 +168,19 @@ Here a chief series is a series $G = G_0 > G_1 > \dots > G_n = 1$ of normal subg
 
 Part 2 needs finiteness: the additive group $\mathbb{Q}$ is abelian and has no subgroup of prime index ([[grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index]]).
 
-<!-- unit: kind=theorem id=grp.solvable.maximal-subgroup-complements-minimal-normal check=none -->
+<!-- unit: kind=theorem id=grp.solvable.maximal-subgroup-complements-minimal-normal check=attacked -->
 **Theorem (a maximal subgroup that misses an abelian minimal normal subgroup).** Let $G$ be a group, $N$ a minimal normal subgroup of $G$ that is abelian, and $M$ a maximal subgroup of $G$ that does not contain $N$. Then $G = MN$ and $M \cap N = 1$: $M$ is a complement of $N$. If $G$ is finite, $[G:M] = |N|$.
 
 No finiteness and no solvability are assumed. "Abelian" cannot be dropped ([[grp.solvable.false-complement-theorem-without-abelian]]).
 
-<!-- unit: kind=theorem id=grp.solvable.maximal-subgroup-prime-power-index check=none -->
+<!-- unit: kind=theorem id=grp.solvable.maximal-subgroup-prime-power-index check=attacked -->
 **Theorem (maximal subgroups of solvable groups).** Let $G$ be a finite solvable group and $M$ a maximal subgroup of $G$. Then $[G:M] = p^k$ for some prime $p$ and some $k \ge 1$. More precisely, $[G:M]$ is the order of a chief factor of $G$: if $K$ is the core of $M$, then every minimal normal subgroup of $G/K$ has order $[G:M]$.
 
 The index need not be prime ([[grp.solvable.false-maximal-subgroup-has-prime-index]]), and the converse fails: a finite group all of whose maximal subgroups have prime power index need not be solvable ([[grp.solvable.false-prime-power-indices-imply-solvable]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.abelian-minimal-normal-prime-exponent.proof-elements-of-order-dividing-p of=grp.solvable.abelian-minimal-normal-prime-exponent check=none -->
+<!-- unit: kind=proof id=grp.solvable.abelian-minimal-normal-prime-exponent.proof-elements-of-order-dividing-p of=grp.solvable.abelian-minimal-normal-prime-exponent check=attacked -->
 **Proof A of the theorem on abelian minimal normal subgroups: the elements of order dividing $p$.**
 
 *Idea.* In an abelian group the elements with $x^p = e$ form a subgroup, and every automorphism keeps it. Inside a minimal normal subgroup such a subgroup, once it is not trivial, must be everything.
@@ -196,7 +196,7 @@ Then every non-identity element of $A$ has order dividing $p$ and not $1$, so or
 *Uses.* [[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.abelian-minimal-normal-prime-exponent.proof-pth-powers-form-a-proper-subgroup of=grp.solvable.abelian-minimal-normal-prime-exponent check=none -->
+<!-- unit: kind=proof id=grp.solvable.abelian-minimal-normal-prime-exponent.proof-pth-powers-form-a-proper-subgroup of=grp.solvable.abelian-minimal-normal-prime-exponent check=attacked -->
 **Proof B of the theorem on abelian minimal normal subgroups: the $p$-th powers.**
 
 *Idea.* Raising to the $p$-th power is a homomorphism of the abelian group $A$ with a non-trivial kernel, so its image is a proper subgroup. The image is normal in $G$, so it is trivial.
@@ -210,7 +210,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 
 *Comparing the two proofs.* Both look at the same map, $x \mapsto x^p$, which is an endomorphism of $A$ that commutes with conjugation by every $g \in G$; for such a map both the kernel and the image are normal in $G$. Proof A uses the kernel and Proof B the image, so they are one idea in two packagings. They use finiteness differently. Proof A needs only one element of prime order in $A$: it shows that an abelian minimal normal subgroup containing an element of prime order $p$ has exponent $p$, finite or not. Proof B needs, in addition, that a homomorphism of $A$ with non-trivial kernel is not onto, which is a counting argument and fails for infinite groups: on $\mathbb{Q}/\mathbb{Z}$ the map $x \mapsto 2x$ has kernel of order $2$ and is onto. The same shape of argument, "a map that commutes with the action has invariant kernel and image", is Schur's lemma in the theory of representations.
 
-<!-- unit: kind=proof id=grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal of=grp.solvable.minimal-normal-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal of=grp.solvable.minimal-normal-elementary-abelian check=attacked -->
 **Proof A of the anchor: characteristic subgroups of $N$.**
 
 *Idea.* The derived subgroup $N'$ is characteristic in $N$, so normal in $G$, and it is strictly smaller than $N$ because $N$ is solvable. Minimality makes it trivial, so $N$ is abelian, and the previous theorem finishes.
@@ -220,7 +220,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 *Uses.* [[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.minimal-normal-elementary-abelian.proof-product-of-simple-groups of=grp.solvable.minimal-normal-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.solvable.minimal-normal-elementary-abelian.proof-product-of-simple-groups of=grp.solvable.minimal-normal-elementary-abelian check=attacked -->
 **Proof B of the anchor: a minimal normal subgroup is a product of simple groups.**
 
 *Idea.* A minimal normal subgroup of a finite group is a direct product of copies of one simple group. In a solvable group that simple group is solvable, so it has prime order.
@@ -232,7 +232,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 
 *Comparing the two proofs.* Proof A uses two light facts: a characteristic subgroup of a normal subgroup is normal, and the theorem on abelian minimal normal subgroups. Proof B rests on the structure theorem for minimal normal subgroups, a deeper result whose proof needs a careful argument with conjugates of a simple subgroup, and it gives more: in any finite group a minimal normal subgroup is either elementary abelian or a product of non-abelian simple groups ([[grp.series.abelian-or-centreless-minimal-normal]]), and solvability only rules out the second case. Proof A shows something Proof B hides: $G$ itself need not be solvable or finite; what is used is that $N$ is finite and solvable. Proof A is also the one that adapts to other settings, since it needs only one characteristic subgroup that solvability forces to be proper; Proof B needs the full structure theorem.
 
-<!-- unit: kind=proof id=grp.solvable.nontrivial-normal-p-subgroup.proof-smallest-normal-subgroup-and-last-derived-term of=grp.solvable.nontrivial-normal-p-subgroup check=none -->
+<!-- unit: kind=proof id=grp.solvable.nontrivial-normal-p-subgroup.proof-smallest-normal-subgroup-and-last-derived-term of=grp.solvable.nontrivial-normal-p-subgroup check=attacked -->
 **Proof of the theorem on normal $p$-subgroups: the smallest normal subgroup and the last derived term.**
 
 *Idea.* A non-trivial normal subgroup of least order is minimal normal, hence elementary abelian. The last non-trivial term of the derived series is abelian, and its elements of order dividing $p$ form a characteristic subgroup.
@@ -246,7 +246,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 *Uses.* [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].
 *Packaging.* Direct; (1) chooses an extremal object.
 
-<!-- unit: kind=proof id=grp.solvable.minimal-normal-irreducible-action.proof-invariant-subspaces-are-normal-subgroups of=grp.solvable.minimal-normal-irreducible-action check=none -->
+<!-- unit: kind=proof id=grp.solvable.minimal-normal-irreducible-action.proof-invariant-subspaces-are-normal-subgroups of=grp.solvable.minimal-normal-irreducible-action check=attacked -->
 **Proof of the theorem on the action: invariant subspaces are normal subgroups.**
 
 *Idea.* Conjugation is an automorphism of $N$, and automorphisms of an elementary abelian group are linear. A subgroup of $N$ is a subspace, and it is normal in $G$ exactly when every conjugation keeps it.
@@ -260,7 +260,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 *Uses.* [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].
 *Packaging.* Direct; a translation of definitions.
 
-<!-- unit: kind=proof id=grp.solvable.chief-factors-elementary-abelian.proof-chief-factors-are-minimal-normal of=grp.solvable.chief-factors-elementary-abelian check=none -->
+<!-- unit: kind=proof id=grp.solvable.chief-factors-elementary-abelian.proof-chief-factors-are-minimal-normal of=grp.solvable.chief-factors-elementary-abelian check=attacked -->
 **Proof of the theorem on chief factors: chief factors are minimal normal subgroups of quotients.**
 
 *Idea.* A chief factor $G_i/G_{i+1}$ is a minimal normal subgroup of $G/G_{i+1}$, a solvable group when $G$ is; the anchor applies to it. Conversely a chief series with abelian factors is an abelian series.
@@ -274,7 +274,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 *Uses.* [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].
 *Packaging.* A cycle of three implications.
 
-<!-- unit: kind=proof id=grp.solvable.maximal-normal-prime-index.proof-simple-solvable-quotient of=grp.solvable.maximal-normal-prime-index check=none -->
+<!-- unit: kind=proof id=grp.solvable.maximal-normal-prime-index.proof-simple-solvable-quotient of=grp.solvable.maximal-normal-prime-index check=attacked -->
 **Proof of the theorem on maximal normal subgroups: the quotient is simple and solvable.**
 
 *Idea.* $G/M$ is simple because $M$ is maximal normal, and solvable because $G$ is; a simple solvable group has prime order.
@@ -288,7 +288,7 @@ $A^p$ is normal in $G$: for $g \in G$ and $x \in A$, $g x^p g^{-1} = (gxg^{-1})^
 
 A second route to part 2: $G/G'$ is a non-trivial finite abelian group, since $G' \ne G$; it has a subgroup of prime index (take a quotient of prime order of a cyclic factor), and the preimage in $G$ is normal of the same index. That route needs the structure of finite abelian groups, or at least the existence of a subgroup of prime index in one; the proof above needs nothing beyond the earlier lessons of the cluster.
 
-<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-complements-minimal-normal.proof-intersection-is-normal of=grp.solvable.maximal-subgroup-complements-minimal-normal check=none -->
+<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-complements-minimal-normal.proof-intersection-is-normal of=grp.solvable.maximal-subgroup-complements-minimal-normal check=attacked -->
 **Proof of the complement theorem: $M \cap N$ is normal in $G$.**
 
 *Idea.* Maximality gives $MN = G$. The intersection $M \cap N$ is normalised by $M$, because $M$ normalises both $M$ and $N$, and by $N$, because $N$ is abelian. So it is normalised by $MN = G$, and minimality makes it trivial.
@@ -304,7 +304,7 @@ If $G$ is finite, the product formula ([[grp.cosets.product-formula]]) gives $|G
 
 The step to watch is "$N$ normalises $D$". It holds because $N$ is abelian, so that conjugation by elements of $N$ fixes $D$ pointwise. A subgroup of $N$ need not be normalised by $N$ when $N$ is not abelian, and then the conclusion fails ([[grp.solvable.false-complement-theorem-without-abelian]]).
 
-<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup of=grp.solvable.maximal-subgroup-prime-power-index check=none -->
+<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup of=grp.solvable.maximal-subgroup-prime-power-index check=attacked -->
 **Proof A of the index theorem: induction through a minimal normal subgroup.**
 
 *Idea.* Take a minimal normal subgroup $N$. If $N$ lies in $M$, pass to $G/N$, which is smaller. If it does not, $M$ is a complement of $N$ and the index is $|N|$, a prime power.
@@ -318,7 +318,7 @@ The step to watch is "$N$ normalises $D$". It holds because $N$ is abelian, so t
 *Uses.* [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.maximal-subgroup-complements-minimal-normal]], [[grp.homs.correspondence]], [[grp.solvable.closure-properties]].
 *Packaging.* Strong induction on the order of $G$. Written as a minimal counterexample (a solvable group of least order with a maximal subgroup of non-prime-power index; its minimal normal subgroups cannot lie in $M$, by minimality, so one of them is complemented), it is the same idea.
 
-<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core of=grp.solvable.maximal-subgroup-prime-power-index check=none -->
+<!-- unit: kind=proof id=grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core of=grp.solvable.maximal-subgroup-prime-power-index check=attacked -->
 **Proof B of the index theorem: pass to the quotient by the core.**
 
 *Idea.* Divide out the core $K$ of $M$ in one step. In $G/K$ the image of $M$ contains no non-trivial normal subgroup, so every minimal normal subgroup of $G/K$ escapes it and is complemented by it.
@@ -338,7 +338,7 @@ For the last sentence of the theorem: $\bar N = N/K$ with $N \trianglelefteq G$,
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4 check=attacked,script -->
 **Example: the minimal normal subgroups of $S_4$ and $A_4$, and the action on $V_4$.**
 
 *$A_4$.* Let $N$ be a normal subgroup of $A_4$. The three non-identity elements $u, v, w$ of $V_4$ are conjugate in $A_4$: conjugation by $(1\,2\,3)$ relabels the points by $1 \mapsto 2 \mapsto 3 \mapsto 1$, $4 \mapsto 4$, and so sends $u = (1\,2)(3\,4)$ to $(2\,3)(1\,4) = w$, $w = (1\,4)(2\,3)$ to $(2\,4)(3\,1) = v$, and $v = (1\,3)(2\,4)$ to $(2\,1)(3\,4) = u$. So $N \cap V_4$, a normal subgroup of $A_4$ inside $V_4$, is $1$ or $V_4$.
@@ -349,7 +349,7 @@ If $N$ contains an element of order $3$, it is a $3$-cycle, say fixing the point
 
 *The action.* $C_{S_4}(V_4)$ is a normal subgroup containing $V_4$ (it is the kernel of the conjugation action on $V_4$), so it is $V_4$, $A_4$ or $S_4$; it is not $A_4$, since $(1\,2\,3)$ does not commute with $u$. So $C_{S_4}(V_4) = V_4$, and $S_4/V_4$, of order $6$, acts faithfully on the plane $V_4$ over $\mathbb{F}_2$ ([[grp.solvable.minimal-normal-irreducible-action]]). It is a subgroup of order $6$ of $GL_2(\mathbb{F}_2)$, which has order $(4-1)(4-2) = 6$, so it is all of $GL_2(\mathbb{F}_2)$: every permutation of the three non-zero vectors $u, v, w$ occurs. For $A_4$ the image is the subgroup of order $3$ of $GL_2(\mathbb{F}_2)$, permuting $u, v, w$ cyclically; it fixes no line, since each line contains exactly one of $u, v, w$, and the action is still irreducible.
 
-<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-s4 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-s4 check=attacked,script -->
 **Example: the maximal subgroups of $S_4$.** They are $A_4$, the three Sylow $2$-subgroups (copies of $D_4$, of order $8$), and the four point stabilisers (copies of $S_3$); the indices are $2$, $3$ and $4$, all prime powers, and $4$ is not a prime.
 
 *Each is maximal.* $A_4$ has index $2$ and each $D_4$ has index $3$; a subgroup of prime index is maximal ([[grp.cosets.prime-index-maximal]]). A point stabiliser $S_3$ has index $4$; a subgroup strictly containing it has order $12$ or $24$, and the only subgroup of order $12$ is $A_4$ (a subgroup $H$ of order $12$ has index $2$, so it is normal and contains the square of every element; squares of $3$-cycles are all the $3$-cycles, eight of them, and with $e$ and the three products of two transpositions, which are squares of $4$-cycles, that is already $12$ elements of $A_4$), which contains no transposition.
@@ -358,7 +358,7 @@ If $N$ contains an element of order $3$, it is a $3$-cycle, say fixing the point
 
 *Against the theorems.* The minimal normal subgroup $V_4$ lies in $A_4$ and in each $D_4$, and the four copies of $S_3$ are exactly the maximal subgroups that miss it; their index is $|V_4| = 4$, as [[grp.solvable.maximal-subgroup-complements-minimal-normal]] says. The indices $2, 3, 4$ are the orders of the three chief factors $S_4/A_4$, $A_4/V_4$ and $V_4$.
 
-<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42 check=attacked,script -->
 **Example: the maximal subgroups of the affine group of $\mathbb{F}_7$.** Let $G$, $T$, $t_b$ and $m_a$ be as in Case 2 of the pair. $G$ has nine maximal subgroups: one of index $2$ and one of index $3$, both normal and containing $T$, and the seven point stabilisers $G_c$, of index $7$.
 
 *Those containing $T$.* By the correspondence theorem they correspond to the maximal subgroups of $G/T \cong \mathbb{F}_7^\times$, which is cyclic of order $6$. Its maximal subgroups are the subgroups of order $3$ and of order $2$, one each. Their preimages are $\lbrace x \mapsto ax + b : a \in \lbrace 1, 2, 4 \rbrace \rbrace$, of order $21$ and index $2$, and $\lbrace x \mapsto \pm x + b \rbrace$, of order $14$ and index $3$. Both are normal in $G$, as preimages of subgroups of an abelian quotient.
@@ -367,7 +367,7 @@ If $N$ contains an element of order $3$, it is a $3$-cycle, say fixing the point
 
 All indices are primes here. That fits lesson 9: $G$ is supersolvable, having the normal series $G > G_{21} > T > 1$ (with $G_{21}$ the subgroup of order $21$) whose factors are cyclic, and in a finite supersolvable group every maximal subgroup has prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]).
 
-<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-a5 check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-maximal-subgroups-of-a5 check=attacked,script -->
 **Example: the maximal subgroups of $A_5$.** $A_5$ has $59$ subgroups and $21$ maximal ones, in three conjugacy classes:
 
 - the five point stabilisers, each isomorphic to $A_4$, of index $5$;
@@ -376,16 +376,16 @@ All indices are primes here. That fits lesson 9: $G$ is supersolvable, having th
 
 The indices $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$ are not prime powers. This is consistent with the index theorem, because $A_5$ is not solvable ([[grp.solvable.sn-not-solvable]]); it also shows where the proofs stop. The only minimal normal subgroup of $A_5$ is $A_5$ itself, which is not abelian, and for a maximal subgroup $M$ the intersection $M \cap A_5 = M$ is far from trivial. The script lists all subgroups and checks the three families.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-subgroup-is-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-subgroup-is-cyclic check=attacked,script -->
 **False: "a minimal normal subgroup of a finite solvable group has prime order."**
 
 *Why it is tempting.* A minimal normal subgroup is elementary abelian, and in an abelian group every minimal normal subgroup has prime order (Exercise 3). In the first examples one meets ($C_n$, $S_3$, $D_n$, the affine groups) the minimal normal subgroups are cyclic of prime order.
 
-*Witness.* $V_4$ in $A_4$, of order $4$. $A_4$ is solvable ($A_4 > V_4 > 1$ has abelian factors), $V_4$ is its only minimal normal subgroup ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]), and $V_4$ is not cyclic. It is a smallest witness. Let $N$ be a minimal normal subgroup of a solvable group $G$ with $|N|$ not prime. If $G$ were abelian, every subgroup of $N$ would be normal and $N$ would have prime order; so $N \ne G$ and $|G| \ge 2|N|$. If $|N| \ge 8$ then $|G| \ge 16$. If $|N| = 4$, then $G$ acts on the plane $N$ over $\mathbb{F}_2$ with no invariant line ([[grp.solvable.minimal-normal-irreducible-action]]); the subgroups of $GL_2(\mathbb{F}_2)$ that fix none of the three non-zero vectors have order $3$ or $6$, so $3$ divides $[G : C_G(N)]$ and $4$ divides $|C_G(N)|$, and $12$ divides $|G|$.
+*Witness.* $V_4$ in $A_4$, of order $4$. $A_4$ is solvable ($A_4 > V_4 > 1$ has abelian factors), $V_4$ is its only minimal normal subgroup ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]), and $V_4$ is not cyclic. It is a smallest witness. Let $N$ be a minimal normal subgroup of a solvable group $G$ with $|N|$ not prime. $N$ is abelian by [[grp.solvable.minimal-normal-elementary-abelian]], so $N = G$ would make $G$ abelian; then every subgroup of $N$ would be normal in $G$, and $N$ would have prime order. So $N \ne G$ and $|G| \ge 2|N|$. If $|N| \ge 8$ then $|G| \ge 16$. If $|N| = 4$, then $G$ acts on the plane $N$ over $\mathbb{F}_2$ with no invariant line ([[grp.solvable.minimal-normal-irreducible-action]]); the subgroups of $GL_2(\mathbb{F}_2)$ that fix none of the three non-zero vectors have order $3$ or $6$, so $3$ divides $[G : C_G(N)]$ and $4$ divides $|C_G(N)|$, and $12$ divides $|G|$.
 
 *Where the argument fails.* The proof that $N$ is elementary abelian says nothing about its dimension. Prime order would need every subgroup of $N$ to be normal in $G$, which holds when every element of $G$ acts on $N$ as the identity, that is when $N$ is central. In general $G$ may act irreducibly on a space of any dimension. Groups in which every minimal normal subgroup of every quotient has prime order are the supersolvable groups of lesson 9 ([[grp.solvable.supersolvable-chief-factors]]).
 
-<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-subgroup-is-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-subgroup-is-abelian check=attacked,script -->
 **False: "a minimal normal subgroup of a finite group is abelian."**
 
 *Why it is tempting.* Drop "solvable" from the anchor. In every group of order below $60$ the minimal normal subgroups are abelian, because every such group is solvable ([[grp.solvable.order-below-60-solvable]]).
@@ -394,16 +394,16 @@ The indices $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$ are not prime powers. This is c
 
 *Where the argument fails.* Proof A of the anchor needs $N' \ne N$, which comes from the solvability of $N$. Here $A_5' = A_5$ ([[grp.solvable.an-perfect]]), so the characteristic subgroup $N'$ is all of $N$ and minimality says nothing.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-maximal-subgroup-has-prime-index check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-maximal-subgroup-has-prime-index check=attacked,script -->
 **False: "a maximal subgroup of a finite solvable group has prime index."**
 
 *Why it is tempting.* A maximal normal subgroup of a solvable group has prime index ([[grp.solvable.maximal-normal-prime-index]]), and in abelian groups, $p$-groups and dihedral groups every maximal subgroup has prime index.
 
-*Witness.* $S_3 = \lbrace g \in S_4 : g(4) = 4 \rbrace$ in $S_4$, of index $4$ ([[grp.solvable.eg-maximal-subgroups-of-s4]]). A smaller one is $\langle (1\,2\,3) \rangle$ in $A_4$, also of index $4$: a subgroup strictly between it and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). The maximal subgroups of $A_4$ are $V_4$, of index $3$, and the four subgroups of order $3$, of index $4$. $A_4$ is a smallest witness: the index of a maximal subgroup $M$ of a solvable group is the order of a minimal normal subgroup of $G/K$, $K$ the core of $M$ ([[grp.solvable.maximal-subgroup-prime-power-index]]), so a non-prime index forces a minimal normal subgroup of non-prime order in $G/K$, and by the previous false statement $|G/K| \ge 12$.
+*Witness.* $S_3 = \lbrace g \in S_4 : g(4) = 4 \rbrace$ in $S_4$, of index $4$ ([[grp.solvable.eg-maximal-subgroups-of-s4]]). A smaller one is $\langle (1\,2\,3) \rangle$ in $A_4$, also of index $4$: a subgroup strictly between it and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). The maximal subgroups of $A_4$ are $V_4$, of index $3$, and the four subgroups of order $3$, of index $4$. $A_4$ is a smallest witness: the index of a maximal subgroup $M$ of a solvable group is the order of a minimal normal subgroup of $G/K$, $K$ the core of $M$ ([[grp.solvable.maximal-subgroup-prime-power-index]]), so a non-prime index forces a minimal normal subgroup of non-prime order in $G/K$, and by the smallest-witness argument of [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]], applied to the solvable group $G/K$, $|G| \ge |G/K| \ge 12$.
 
 *Where the argument fails.* The proofs give $[G:M] = |N|$ for an elementary abelian $N$ of order $p^d$, and nothing forces $d = 1$. Here $N = V_4$ (in $A_4$ and in $S_4$) has $d = 2$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-prime-power-indices-imply-solvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-prime-power-indices-imply-solvable check=attacked,script -->
 **False: "a finite group all of whose maximal subgroups have prime power index is solvable."**
 
 *Why it is tempting.* It is the converse of the index theorem, and $A_5$, the first non-solvable group, does have maximal subgroups of index $6$ and $10$.
@@ -420,7 +420,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 *Where the argument fails.* The index theorem goes from solvable to prime power index through an abelian minimal normal subgroup. In the converse direction there is no such subgroup to start from: a simple group's only minimal normal subgroup is itself. Prime power indices are compatible with simplicity; the solvability of a group is not determined by the indices of its maximal subgroups alone.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-complement-theorem-without-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-complement-theorem-without-abelian check=attacked,script -->
 **False: "if $N$ is a minimal normal subgroup of a finite group $G$ and $M$ is a maximal subgroup not containing $N$, then $M \cap N = 1$ and $[G:M] = |N|$."**
 
 *Why it is tempting.* It is the complement theorem without the word "abelian", and its proof seems to use only that $N$ is minimal normal and $M$ maximal.
@@ -429,7 +429,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 *Where the argument fails.* At "$N$ normalises $M \cap N$". With $N$ abelian, conjugation by an element of $N$ fixes $M \cap N$ pointwise. Here $M \cap N = A_4$ is not normal in $A_5$, which is simple: conjugation by $(1\,2\,3\,4\,5) \in N$ carries $A_4$, the stabiliser of $5$ in $A_5$, to the stabiliser of $1$. So $M \cap N$ is not normal in $G$, and minimality cannot be applied.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-infinite-abelian-minimal-normal-is-elementary check=none -->
+<!-- unit: kind=false-statement id=grp.solvable.false-infinite-abelian-minimal-normal-is-elementary check=attacked -->
 **False: "an abelian minimal normal subgroup of any group, finite or not, is elementary abelian."**
 
 *Why it is tempting.* Neither proof of [[grp.solvable.abelian-minimal-normal-prime-exponent]] mentions the order of $G$.
@@ -438,7 +438,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 *Where the argument fails.* Proof A starts by choosing a non-identity element of finite order, and there is none. Proof B needs the $p$-th power map to have a non-trivial kernel; here $x \mapsto px$ is a bijection of $\mathbb{Q}$, so its image is all of $T$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-normal-sylow-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-has-normal-sylow-subgroup check=attacked,script -->
 **False: "a non-trivial finite solvable group has a normal Sylow subgroup."**
 
 *Why it is tempting.* [[grp.solvable.nontrivial-normal-p-subgroup]] gives a non-trivial normal $p$-subgroup, and every group of order $pq$ or $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]).
@@ -447,7 +447,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 *Where the argument fails.* A minimal normal subgroup is a $p$-group, but it can be smaller than a Sylow $p$-subgroup, and the quotient need not have a normal Sylow $p$-subgroup to lift: $S_4/V_4 \cong S_3$ has a normal Sylow $3$-subgroup, whose preimage $A_4$ is not a $p$-group.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index check=none -->
+<!-- unit: kind=false-statement id=grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index check=attacked -->
 **False: "every non-trivial solvable group has a normal subgroup of prime index."**
 
 *Why it is tempting.* It is part 2 of [[grp.solvable.maximal-normal-prime-index]] without "finite"; part 1 needs no finiteness.
@@ -458,7 +458,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find every minimal normal subgroup of each of the groups $D_4$ (order $8$), $Q_8$, $C_6$ and $D_6$ (order $12$). For each, give its order and the prime $p$ for which it is a vector space over $\mathbb{F}_p$.
 
 <details>
@@ -478,7 +478,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List the maximal subgroups of $D_5$ (order $10$) and of $D_6$ (order $12$), with their indices.
 
 <details>
@@ -488,7 +488,7 @@ The orbit-stabiliser theorem gives the orders: $GL_3(\mathbb{F}_2)$ is transitiv
 
 *$D_5$.* By Lagrange a subgroup has order $1$, $2$, $5$ or $10$. The only subgroup of order $5$ is $\langle r \rangle$ (the five elements of order $5$ are $r, \dots, r^4$, and with $e$ they fill it). The subgroups of order $2$ are generated by the five reflections, the only involutions. All of these have prime index, $2$ or $5$, so they are maximal ([[grp.cosets.prime-index-maximal]]), and every proper subgroup is among them or trivial.
 
-*$D_6$.* The six listed subgroups have prime index $2$ or $3$, so they are maximal. Every proper subgroup $H$ lies in one of them. If $H \le \langle r \rangle$, done. Otherwise $H$ contains a reflection $r^i s$, and $H \cap \langle r \rangle = \langle r^k \rangle$ with $k \in \lbrace 1, 2, 3, 6 \rbrace$. If $k = 1$, $H = D_6$. If $k = 2$, $H = \langle r^2, r^i s \rangle$, which is $\langle r^2, s \rangle$ or $\langle r^2, rs \rangle$ according to the parity of $i$. If $k \in \lbrace 3, 6 \rbrace$, $H \le \langle r^3, r^i s \rangle$, one of the Klein four-groups (it contains $r^3$, $r^i s$ and $r^{i+3} s$, and $(r^i s)^2 = e$, $r^3$ is central).
+*$D_6$.* The six listed subgroups have prime index $2$ or $3$, so they are maximal. Every proper subgroup $H$ lies in one of them. If $H \le \langle r \rangle$, done. Otherwise $H$ contains a reflection $r^i s$, and $H \cap \langle r \rangle = \langle r^k \rangle$ with $k \in \lbrace 1, 2, 3, 6 \rbrace$. The subgroup $H \cap \langle r \rangle$ has index $2$ in $H$: it is the kernel of the homomorphism $H \to D_6/\langle r \rangle$, a group of order $2$, and $r^i s$ is not in it. So $H = (H \cap \langle r \rangle) \cup (H \cap \langle r \rangle)\, r^i s = \langle r^k \rangle \cup \langle r^k \rangle\, r^i s$. If $k = 1$, $H = D_6$. If $k = 2$, $H = \langle r^2, r^i s \rangle$, which is $\langle r^2, s \rangle$ or $\langle r^2, rs \rangle$ according to the parity of $i$. If $k \in \lbrace 3, 6 \rbrace$, then $\langle r^k \rangle \le \lbrace e, r^3 \rbrace$ and $H \subseteq \lbrace e, r^3, r^i s, r^{i+3} s \rbrace = \langle r^3, r^i s \rangle$, one of the Klein four-groups (this set is a subgroup: $(r^i s)^2 = e$, $r^3$ is central, and $r^3 \cdot r^i s = r^{i+3} s$).
 
 All indices are primes; the dihedral groups are supersolvable ([[grp.solvable.eg-dihedral-groups-supersolvable]]).
 
@@ -498,7 +498,7 @@ All indices are primes; the dihedral groups are supersolvable ([[grp.solvable.eg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false?
 
 (a) Every minimal normal subgroup of a finite abelian group has prime order.
@@ -525,7 +525,7 @@ All indices are primes; the dihedral groups are supersolvable ([[grp.solvable.eg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** (a) Let $G$ be a finite group and $A$ an abelian normal subgroup of $G$ with $A \ne 1$, such that the only normal subgroups of $G$ contained in $A$ are $1$ and $A$. Prove that there is a prime $p$ such that every non-identity element of $A$ has order $p$. (For a suitable prime $p$, look at the set of $a \in A$ with $a^p = e$.)
 
 (b) Which property of the maps $a \mapsto gag^{-1}$ did your proof use? Let $A$ be a finite abelian group and $\Gamma$ a set of automorphisms of $A$ such that the only subgroups $B$ of $A$ with $\gamma(B) = B$ for all $\gamma \in \Gamma$ are $1$ and $A$. Prove that all non-identity elements of $A$ have the same prime order.
@@ -553,7 +553,7 @@ So $\Omega$ is a normal subgroup of $G$ with $1 \ne \Omega \le A$, and by hypoth
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a finite group, $p$ the smallest prime dividing $|G|$, and $N$ a normal subgroup of $G$ of order $p$. Prove that $N \le Z(G)$. Show by an example that the hypothesis on $p$ cannot be dropped.
 
 <details>
@@ -573,7 +573,7 @@ So $|G/C_G(N)|$ divides both $|G|$ and $p - 1$. Every prime factor of $|G|$ is a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.06 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.06 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Here is a "proof" of a false claim. Find the one wrong step and say why it is wrong.
 
 *Claim.* Let $G$ be a finite group, $N$ a minimal normal subgroup of $G$ and $M$ a maximal subgroup of $G$ with $N \not\le M$. Then $[G:M] = |N|$.
@@ -600,7 +600,7 @@ The claim is false: take $G = S_5$, $N = A_5$ (a minimal normal subgroup of $S_5
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Put the lines in order to prove: *a non-trivial finite solvable group $G$ has a normal subgroup of prime index.* Two lines do not belong.
 
 - A. The simple group $G/M$ is a quotient of the solvable group $G$, so it is a simple solvable group.
@@ -626,7 +626,7 @@ D is false: $G'$ need not be a maximal normal subgroup. In $C_6$, $G' = 1$ lies 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** In this proof that a maximal subgroup $M$ of a finite solvable group $G$ has prime power index, one step is missing. Supply it, with its reason.
 
 *By strong induction on $|G|$. Let $N$ be a minimal normal subgroup of $G$; it is an elementary abelian $p$-group.*
@@ -648,7 +648,7 @@ D is false: $G'$ need not be a maximal normal subgroup. In $C_6$, $G' = 1$ lies 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.09 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.09 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 9.** Let $G$ be a finite solvable group and $M$ a maximal subgroup of $G$ that contains no non-trivial normal subgroup of $G$. Prove:
 
 (a) $G$ has a minimal normal subgroup $N$ with $G = MN$ and $M \cap N = 1$;
@@ -678,7 +678,7 @@ The subgroup $C \cap M$ is normalised by $M$, because $M$ normalises $C$ (which 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** (a) A finite solvable group $G$ acts transitively and primitively on a finite set $X$ with $|X| \ge 2$. Prove that $|X|$ is a power of a prime.
 
 (b) Deduce that $S_6$ and $A_6$ are not solvable, without using the simplicity of any alternating group.
@@ -700,7 +700,7 @@ The subgroup $C \cap M$ is normalised by $M$, because $M$ normalises $C$ (which 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find a finite solvable group with a minimal normal subgroup of order $8$.
 
 <details>
@@ -726,7 +726,7 @@ Any group of invertible linear maps of $\mathbb{F}_2^3$ with no invariant subspa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find all chief series, and the chief factors, of (a) $S_4$, (b) the affine group $G$ of $\mathbb{F}_7$ (order $42$), (c) $SL_2(\mathbb{F}_3)$ (order $24$).
 
 <details>
@@ -748,7 +748,7 @@ A chief series is a maximal chain in the set of normal subgroups ordered by incl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.13 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.13 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be a finite solvable group. True or false?
 
 (a) A maximal subgroup of $G$ that is normal has prime index.
@@ -782,7 +782,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For a prime $p$, let $G_p$ be the group of affine maps $x \mapsto ax + b$ of $\mathbb{F}_p$ (with $a \ne 0$), of order $p(p-1)$. Find all maximal subgroups of $G_p$ for $p = 3, 5, 7$, tabulate their number and indices, state a conjecture for every odd prime $p$, and prove it.
 
 <details>
@@ -812,7 +812,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $G$ be a finite solvable group acting faithfully and primitively on a finite set $X$ with $|X| \ge 2$. Fix $x \in X$ and let $M = G_x$.
 
 (a) Prove that $G$ has a unique minimal normal subgroup $N$, that $N$ is an elementary abelian $p$-group, and that $N$ acts regularly on $X$ (transitively, with every stabiliser $N \cap G_y$ trivial).
@@ -836,7 +836,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.16 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.16 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 16.** Find all maximal subgroups of $SL_2(\mathbb{F}_3)$, with their indices.
 
 <details>
@@ -860,7 +860,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group and $N$ a minimal normal subgroup of $G$ that is an elementary abelian $p$-group.
 
 (a) Let $P$ be a normal $p$-subgroup of $G$. Prove that every element of $P$ commutes with every element of $N$.
@@ -884,7 +884,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.18 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.minimal-normal-and-maximal-subgroups.18 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 18.** Let $N$ be a minimal normal subgroup of a finite solvable group $G$. Prove that exactly one of the following holds: $N$ lies in every maximal subgroup of $G$; or $N$ has a complement in $G$, which can be chosen to be a maximal subgroup. Decide which holds for $N = \lbrace \pm 1 \rbrace$ in $Q_8$ and for $N = V_4$ in $S_4$.
 
 <details>
@@ -924,7 +924,7 @@ So the set $M_1 M_2$ is all of $G$. Solvability is not used. In $S_4$: $A_4 \cdo
 
 **[[tech.take-a-maximal-normal-subgroup]] and [[tech.choose-an-extremal-object]]: a proper normal subgroup of largest order has simple quotient; a non-trivial normal subgroup of least order is minimal normal.** The theorem on maximal normal subgroups, the theorem on normal $p$-subgroups, and Exercise 7. Where else: [[grp.solvable.solvable-radical]]; [[grp.series.composition-series]].
 
-**[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]] and [[tech.test-against-infinite-groups]].** Every false statement of this lesson drops one hypothesis of a theorem: solvability ($A_5$ in $S_5$), "abelian" in the complement theorem ($S_5$), finiteness ($\mathbb{Q}$ and the affine group of $\mathbb{Q}$), and the direction of an implication ($GL_3(\mathbb{F}_2)$). Exercises 3, 6 and 13 do the same. Where else: the false statements of every lesson.
+**[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]] and [[tech.test-against-infinite-groups]].** Every false statement of this lesson either drops a hypothesis of a theorem or strengthens its conclusion. Five drop or reverse something: solvability ($A_5$ in $S_5$), "abelian" in the complement theorem ($S_5$), finiteness ($\mathbb{Q}$ and the affine group of $\mathbb{Q}$), and the direction of an implication ($GL_3(\mathbb{F}_2)$). Three strengthen a conclusion: prime order in place of elementary abelian ($V_4$ in $A_4$), prime index in place of prime power index ($A_4$ and $S_4$), and a normal Sylow subgroup in place of a normal $p$-subgroup ($S_4$). Exercises 3, 6 and 13 do the same. Where else: the false statements of every lesson.
 
 **Moves from other clusters.** [[tech.apply-dedekind-modular-law]] ($C = N(C \cap M)$; $L = (L \cap T)H$): Exercises 9 and 15; elsewhere [[grp.cosets.dedekind-law]]. [[tech.trap-a-commutator-in-two-normal-subgroups]] (two minimal normal subgroups commute; a normal subgroup meeting $T$ only in the identity centralises it): Exercises 9 and 12; elsewhere [[grp.series.minimal-normal-subgroups-commute]]. [[tech.count-fixed-points-mod-p]] (a $p$-group acting on an elementary abelian $p$-group fixes a non-trivial element): Exercise 17; elsewhere [[grp.pgroups.centre-nontrivial]]. [[tech.use-the-smallest-prime-divisor]]: Exercise 5; elsewhere [[grp.actions.n-factorial]]. [[tech.count-elements-by-order]]: Exercise 16; elsewhere [[grp.sylow.counting]]. [[tech.realise-inside-a-concrete-group]] and [[tech.build-a-semidirect-product]] (affine maps of $\mathbb{F}_2^3$): Exercise 11; elsewhere [[grp.solvable.eg-affine-group-f20]]. [[tech.tabulate-and-guess]]: Exercise 14. [[tech.bound-the-index-of-an-intersection]]: Exercise 13 (d); elsewhere [[grp.cosets.product-formula]].
 
@@ -936,11 +936,21 @@ Exercises 1, 2 and 10 use none of these techniques. Each says so in its solution
 - **What uses them.** Every later lesson of the cluster that inducts on the order: Hall's theorem ([[grp.solvable.hall-existence]]) and the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) start from an elementary abelian minimal normal subgroup. The statement that a finite solvable group has a subgroup of every order dividing its order is false ([[grp.solvable.false-solvable-has-subgroup-of-every-order]]); the index theorem is a true statement nearby, about the orders of the largest proper subgroups.
 - **What they specialise.** The anchor specialises the dichotomy for minimal normal subgroups of finite groups, elementary abelian or a product of non-abelian simple groups ([[grp.series.abelian-or-centreless-minimal-normal]]), to the solvable case, where the second branch cannot occur.
 - **What they generalise, and what is generalised.** Supersolvable groups (lesson 9) sharpen each statement: chief factors of prime order instead of elementary abelian ([[grp.solvable.supersolvable-chief-factors]]), maximal subgroups of prime index instead of prime power index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]). $S_4$ separates the two classes.
-- **What they are easily confused with.** Minimal normal (smallest non-trivial normal subgroup) against minimal subgroup (prime order); maximal normal (simple quotient) against maximal (no subgroup in between), which differ already in $D_4$ ([[grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup]]); prime power index against prime index. The converse of the index theorem is false ($GL_3(\mathbb{F}_2)$), and the complement theorem needs "abelian" ($S_5$).
+- **What they are easily confused with.** Minimal normal (smallest non-trivial normal subgroup) against minimal subgroup (prime order); maximal normal (simple quotient) against maximal (no subgroup in between): a maximal subgroup need not be normal, already in $S_3$ ($\langle (1\,2) \rangle$, Exercise 13 (b)), while a maximal normal subgroup that is not a maximal subgroup needs a non-abelian simple quotient, so a group that is not solvable, such as $A_5$ with its trivial subgroup ([[grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup]]); in a solvable group a maximal normal subgroup has prime index and so is maximal; prime power index against prime index. The converse of the index theorem is false ($GL_3(\mathbb{F}_2)$), and the complement theorem needs "abelian" ($S_5$).
 - **Outside group theory.** The theorem on the action translates minimal normal subgroups into irreducible representations over $\mathbb{F}_p$, and Proofs A and B of the theorem on abelian minimal normal subgroups are a case of Schur's lemma: a map commuting with an action has invariant kernel and image. No other connection outside group theory was looked for.
 
 ## Check record
 
-**Attack.** Not yet attacked. No second agent has re-derived any proof or solution of this lesson, and no unit is marked `attacked`.
+**Attack, round 1.** On 5 December 2026 a fresh attacker, given only this file, examined the whole lesson: the pair, the eight theorems, every proof, the four examples, the eight false statements, the eighteen exercises, the front matter, the techniques section and the connections. It re-derived every proof and solution by hand, and recomputed the concrete claims by brute force in its own code (subgroup lattices of $S_4$, $A_5$, $GL_3(\mathbb{F}_2)$, $SL_2(\mathbb{F}_3)$, $D_4$, $D_5$, $D_6$ and the affine groups of $\mathbb{F}_p$ for $p = 3, 5, 7, 11, 13$, with permutations composed right to left), and checked the three smallest-witness arguments line by line. Every recomputed claim agreed with the lesson. It raised 7 objections: 2 errors, 0 gaps, 1 unclear, 4 nits. All 7 were accepted and fixed; none was rejected, none is open, and no unit is disputed. Neither error is in a theorem, a proof or a solution.
 
-**Script.** `checks/minimal_normal_and_maximal_subgroups.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group by closing under one more generator. For the pair: that $V_4$ is normal and minimal normal in $S_4$, the conjugation $(1\,3)\,u\,(1\,3)^{-1} = w$, that the three involutions are conjugate, the products $uv = w$ and so on, that the stabiliser of $4$ complements $V_4$ and is maximal of index $4$; for the affine group of $\mathbb{F}_7$, its order, that $T$ is normal and the only minimal normal subgroup, that $G_0$ is cyclic of order $6$ ($3$ has order $6$ modulo $7$), complements $T$, is maximal of index $7$, and that the seven point stabilisers are distinct. For the examples: the normal subgroups of $S_4$ and $A_4$, $C_{S_4}(V_4) = V_4$, that $S_4$ induces all six permutations of $u, v, w$ and $A_4$ the three cyclic ones, $|GL_2(\mathbb{F}_2)| = 6$; the $30$ subgroups and eight maximal subgroups of $S_4$, with the subgroups of order $6$ the point stabilisers and the only subgroup of order $12$ equal to $A_4$; the nine maximal subgroups of the affine group of order $42$ and the subgroups containing $T$; the $21$ maximal subgroups of $A_5$ as point stabilisers, normalisers of subgroups of order $5$ and stabilisers of pairs. For the false statements: $V_4$ in $A_4$ and the orders of the subgroups of $GL_2(\mathbb{F}_2)$ fixing no non-zero vector; the normal subgroups of $S_5$ and $A_5$; the maximal subgroups of $A_4$ and that $A_4$ has no subgroup of order $6$; for $GL_3(\mathbb{F}_2)$, its order $168$, its simplicity, $G' = G$, its $22$ maximal subgroups with indices $7$ (fourteen, the stabilisers of non-zero vectors and of planes, two conjugacy classes) and $8$ (eight, the normalisers of the subgroups of order $7$), and that every maximal subgroup is solvable; $S_4 \cap A_5 = A_4$ in $S_5$ and that it is not normalised by $A_5$; the Sylow counts of $S_4$. For the exercises: the minimal normal subgroups of $D_4$, $Q_8$, $C_6$ and $D_6$ (Exercise 1); the maximal subgroups of $D_5$ and $D_6$ (Exercise 2); $C_6$ and $Z(S_3)$ (Exercise 3); the element orders of $A_5$ (Exercise 4); $A_3$ in $S_3$ (Exercise 5); the witness of Exercise 6; the core-free examples of Exercise 9; the group of order $56$, the $7$-cycle of $C$ and the minimality of $T$ (Exercise 11); the chief series of $S_4$, the affine group of order $42$ and $SL_2(\mathbb{F}_3)$ (Exercise 12); the witnesses of Exercise 13; the count $p + \omega(p-1)$ of maximal subgroups of the affine groups for $p = 3, 5, 7, 11, 13$ and the case $p = 2$ (Exercise 14); the element orders, the minimal normal subgroup and the five maximal subgroups of $SL_2(\mathbb{F}_3)$ (Exercise 16); the maximal subgroups of $Q_8$ (Exercise 18). The theorems and proofs are general arguments with no concrete claim to compute and are marked `none`, as are Exercises 7, 8, 10, 15 and 17, and the two false statements whose witnesses are infinite.
+1. [[grp.solvable.false-maximal-subgroup-has-prime-index]], error (wrong citation). The smallest-witness argument for $A_4$ ended "by the previous false statement $|G/K| \ge 12$", but the false statement just before it is the one on non-abelian minimal normal subgroups; the bound $12$ comes from [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]]. Accepted: the sentence now cites that unit's smallest-witness argument, applied to the solvable group $G/K$, and concludes $|G| \ge |G/K| \ge 12$.
+2. Connections section, error. It said that maximal normal and maximal subgroups "differ already in $D_4$". That is false: in the $2$-group $D_4$ every maximal subgroup is normal of index $2$, and a maximal normal subgroup has a simple quotient of $2$-power order, so of order $2$; the two notions pick out the same three subgroups. Accepted: the sentence now says that a maximal subgroup need not be normal ($\langle (1\,2) \rangle$ in $S_3$), that a maximal normal subgroup which is not maximal needs a non-abelian simple quotient, as for the trivial subgroup of $A_5$ (the witness the blueprint gives for [[grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup]]), and that in a solvable group a maximal normal subgroup has prime index and so is maximal.
+3. Techniques section, paragraph on [[tech.drop-a-hypothesis]], unclear. It said that every false statement drops a hypothesis; three of them strengthen a conclusion instead (prime order for elementary abelian, prime index for prime power index, a normal Sylow subgroup for a normal $p$-subgroup). Accepted: the paragraph now sorts the eight false statements into the five that drop or reverse something and the three that strengthen a conclusion.
+4. [[x.grp.solvable.minimal-normal-and-maximal-subgroups.02]], nit. In the case $k \in \lbrace 3, 6 \rbrace$ the solution showed that the Klein four-group is closed but not that $H$ lies in it. Accepted: the solution now first shows that $H \cap \langle r \rangle$ has index $2$ in $H$ (the kernel of $H \to D_6/\langle r \rangle$), so $H = \langle r^k \rangle \cup \langle r^k \rangle\, r^i s$, which settles the cases $k = 2$ and $k \in \lbrace 3, 6 \rbrace$.
+5. [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]], nit. The step from "$G$ not abelian" to "$N \ne G$" used, without saying so, that $N$ is abelian. Accepted: the sentence now cites the anchor for "$N$ is abelian" and argues that $N = G$ would make $G$ abelian.
+6. The whole lesson, nit. The order of composition of permutations was never stated, though Exercise 4 (c), the pair, the example on $A_4$, the false statement on the complement theorem and Exercise 10 (b) rely on it. Accepted: the opening paragraph now says that permutations compose right to left, so that $gxg^{-1}$ is $x$ with each point $i$ relabelled $g(i)$, as the cluster's conventions fix.
+7. Front matter, the `assumes` entry [[grp.cosets.core]], nit. Its reason said that Exercises 9 and 15 pass to the quotient by the core; neither does. Accepted: the reason now says that Proof B of the index theorem passes to that quotient, that Exercise 9 assumes a core-free maximal subgroup, and that Exercise 15 shows that a point stabiliser of a faithful action is core-free.
+
+**Changed after round 1.** The text of three units changed: [[grp.solvable.false-maximal-subgroup-has-prime-index]], [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]] and [[x.grp.solvable.minimal-normal-and-maximal-subgroups.02]]. Outside the units, the opening paragraph (objection 6), the techniques section (objection 3), the Connections section (objection 2) and the front matter (objection 7 and `checks.attack`) changed. No concrete claim of a unit changed, so the script is unchanged. Since round 1 examined every unit, every unit is marked `attacked`, together with `script` where the script asserts its concrete claims. A second round of attack will examine the three changed units, the changed passages outside units, and the units of objections 1 and 2 (the only ones with an error; the error of objection 2 lies outside any unit); round 1 found no gap.
+
+**Script.** `checks/minimal_normal_and_maximal_subgroups.py` asserts the concrete claims of the units marked `script`, by brute force over multiplication tables, listing every subgroup of each group by closing under one more generator. For the pair: that $V_4$ is normal and minimal normal in $S_4$, the conjugation $(1\,3)\,u\,(1\,3)^{-1} = w$, that the three involutions are conjugate, the products $uv = w$ and so on, that the stabiliser of $4$ complements $V_4$ and is maximal of index $4$; for the affine group of $\mathbb{F}_7$, its order, that $T$ is normal and the only minimal normal subgroup, that $G_0$ is cyclic of order $6$ ($3$ has order $6$ modulo $7$), complements $T$, is maximal of index $7$, and that the seven point stabilisers are distinct. For the examples: the normal subgroups of $S_4$ and $A_4$, $C_{S_4}(V_4) = V_4$, that $S_4$ induces all six permutations of $u, v, w$ and $A_4$ the three cyclic ones, $|GL_2(\mathbb{F}_2)| = 6$; the $30$ subgroups and eight maximal subgroups of $S_4$, with the subgroups of order $6$ the point stabilisers and the only subgroup of order $12$ equal to $A_4$; the nine maximal subgroups of the affine group of order $42$ and the subgroups containing $T$; the $21$ maximal subgroups of $A_5$ as point stabilisers, normalisers of subgroups of order $5$ and stabilisers of pairs. For the false statements: $V_4$ in $A_4$ and the orders of the subgroups of $GL_2(\mathbb{F}_2)$ fixing no non-zero vector; the normal subgroups of $S_5$ and $A_5$; the maximal subgroups of $A_4$ and that $A_4$ has no subgroup of order $6$; for $GL_3(\mathbb{F}_2)$, its order $168$, its simplicity, $G' = G$, its $22$ maximal subgroups with indices $7$ (fourteen, the stabilisers of non-zero vectors and of planes, two conjugacy classes) and $8$ (eight, the normalisers of the subgroups of order $7$), and that every maximal subgroup is solvable; $S_4 \cap A_5 = A_4$ in $S_5$ and that it is not normalised by $A_5$; the Sylow counts of $S_4$. For the exercises: the minimal normal subgroups of $D_4$, $Q_8$, $C_6$ and $D_6$ (Exercise 1); the maximal subgroups of $D_5$ and $D_6$ (Exercise 2); $C_6$ and $Z(S_3)$ (Exercise 3); the element orders of $A_5$ (Exercise 4); $A_3$ in $S_3$ (Exercise 5); the witness of Exercise 6; the core-free examples of Exercise 9; the group of order $56$, the $7$-cycle of $C$ and the minimality of $T$ (Exercise 11); the chief series of $S_4$, the affine group of order $42$ and $SL_2(\mathbb{F}_3)$ (Exercise 12); the witnesses of Exercise 13; the count $p + \omega(p-1)$ of maximal subgroups of the affine groups for $p = 3, 5, 7, 11, 13$ and the case $p = 2$ (Exercise 14); the element orders, the minimal normal subgroup and the five maximal subgroups of $SL_2(\mathbb{F}_3)$ (Exercise 16); the maximal subgroups of $Q_8$ (Exercise 18). The theorems and proofs are general arguments with no concrete claim to compute and are marked `attacked` only, as are Exercises 7, 8, 10, 15 and 17, and the two false statements whose witnesses are infinite.

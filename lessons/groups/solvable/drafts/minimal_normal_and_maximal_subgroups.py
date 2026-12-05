@@ -466,7 +466,7 @@ def check_false_prime_power_indices():
 
 
 def check_false_meets_trivially():
-    u = "grp.solvable.false-maximal-subgroup-meets-minimal-normal-trivially"
+    u = "grp.solvable.false-complement-theorem-without-abelian"
     assert S4_in_S5 in S5.maximal()
     assert not A5_in_S5 <= S4_in_S5
     meet = S4_in_S5 & A5_in_S5
@@ -551,6 +551,9 @@ def check_x03():
 def check_x04():
     u = "x.grp.solvable.minimal-normal-and-maximal-subgroups.04"
     assert {A5.order(x) for x in A5.G} == {1, 2, 3, 5}
+    x, y = cyc(5, (1, 2), (3, 4)), cyc(5, (2, 3), (4, 5))
+    assert pmul(x, x) == cyc(5) and pmul(y, y) == cyc(5)
+    assert pmul(x, y) == cyc(5, (1, 2, 4, 5, 3)) and A5.order(A5.idx(pmul(x, y))) == 5
     done(u)
 
 
@@ -628,6 +631,11 @@ def check_x12():
     # the factor Q8/{1,-1}: every element of Q8 squares into {1,-1}, and Q8/{1,-1} is abelian
     assert all(SL23.T[x][x] in (SL23.e, MINUS_I) for x in SL23_Q8)
     assert all(SL23.comm(x, y) in (SL23.e, MINUS_I) for x in SL23_Q8 for y in SL23_Q8)
+    i0, c = SL23.idx(((0, 2), (1, 0))), SL23.idx(((1, 1), (0, 1)))
+    assert SL23.order(i0) == 4 and SL23.order(c) == 3
+    assert SL23.conj(c, i0) == SL23.idx(((1, 1), (1, 2))) and SL23.conj(c, i0) not in SL23.gen([i0])
+    threes = [H for H in SL23.subgroups() if len(H) == 3]
+    assert len(threes) == 4
     done(u)
 
 
@@ -637,6 +645,15 @@ def check_x13():
     H = frozenset([S3.e, S3.idx(cyc(3, (1, 2)))])
     assert H in S3.maximal() and not S3.is_normal(H) and S3.n // len(H) == 3
     assert S4.derived(S4.G) == A4_set and not A4_set <= S3_in_S4
+    D4s = [H for H in S4.maximal() if len(H) == 8]
+    assert S4.product(A4_set, S3_in_S4) == S4.G and all(S4.product(D, S3_in_S4) == S4.G for D in D4s)
+    # coprime indices: M1 M2 = G for every pair of maximal subgroups with coprime indices, in S4 and AFF7
+    for F in (S4, AFF7):
+        for M1 in F.maximal():
+            for M2 in F.maximal():
+                a, b = F.n // len(M1), F.n // len(M2)
+                if all(a % d or b % d for d in range(2, min(a, b) + 1)):
+                    assert F.product(M1, M2) == F.G
     done(u)
 
 

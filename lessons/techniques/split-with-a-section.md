@@ -13,7 +13,7 @@ near:
   - tech.extend-a-homomorphism-one-element-at-a-time
 checks:
   scripts: [checks/split-with-a-section.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 15, open: 0}
 ---
 
 # Split with a section
@@ -80,7 +80,7 @@ This is the case of the Schur–Zassenhaus theorem in which the quotient is cycl
 
 In each, there was a surjective homomorphism $\pi$ from the group onto a group $Q$ with a very short presentation: $\mathbb{Z}$, with one generator and no relation; $C_2$, with the relation $x^2 = e$; $C_m$, with $x^m = e$. A generator of $Q$ was lifted to an element of the group. The lift was then *adjusted inside its coset of $N$* until it satisfied, in the group itself, the relation that the generator satisfies in $Q$: in Problem 1 no relation had to hold, so the first lift did; in Problem 2 the lift $3$ was replaced by $-1$; in Problem 3 the lift $g$ was replaced by its power $g^{vn}$. Once the relation held, the lift defined a homomorphism $s$ back from $Q$ with $\pi \circ s = \mathrm{id}$. Its image was a complement of the kernel, and the group was the internal semidirect product of the kernel and that image; in Problem 2 it was direct because the group was abelian.
 
-No candidate complement was in sight at the start of any of the three. The move produced one.
+In Problem 1 the candidate $\langle x \rangle$ was named in the statement, and the move proved that it is a complement. In Problems 2 and 3 no candidate was in sight at the start, and the move produced one.
 
 </details>
 
@@ -117,14 +117,14 @@ What looks like the cue and is not:
 
 The four instances are in order of increasing disguise. In the first the lift is a familiar element. In the second the lifts have to commute, and do because the group is abelian. In the third the first lifts that come to mind fail and have to be corrected. In the last no quotient is visible: the section is the inclusion of a subgroup.
 
-<!-- unit: kind=example id=tech.split-with-a-section.eg-sign check=none -->
+<!-- unit: kind=example id=tech.split-with-a-section.eg-sign check=attacked -->
 **The sign of a permutation.** *Serves* [[grp.products.sn-as-semidirect]].
 
 Let $n \ge 2$ and let $\mathrm{sgn} \colon S_n \to \lbrace 1, -1 \rbrace$ be the sign ([[grp.permutations.sign]]), a surjective homomorphism with kernel $A_n$. The quotient is $\langle -1 \mid (-1)^2 = 1 \rangle$, so a homomorphic section is the same as an odd permutation $t$ with $t^2 = e$, and the complement is $\langle t \rangle$. Any transposition will do, so $S_n = A_n \rtimes \langle (1\,2) \rangle$. Not every lift works: for $n \ge 4$ the $4$-cycle $(1\,2\,3\,4)$ is odd but has order $4$. The complements of $A_n$ are exactly the subgroups $\langle t \rangle$ with $t$ an odd permutation of order $2$, one for each such $t$.
 
 Here the move and [[tech.recognise-a-product-from-inside]] are equally quick: the transposition is in plain view. The move earns its place when the lift has to be found.
 
-<!-- unit: kind=example id=tech.split-with-a-section.eg-torsion-splits-off check=none -->
+<!-- unit: kind=example id=tech.split-with-a-section.eg-torsion-splits-off check=attacked -->
 **The torsion subgroup of a finitely generated abelian group.** *Serves* [[grp.abelian.torsion-subgroup]] and [[grp.abelian.finitely-generated-structure]], through [[grp.abelian.surjection-onto-free-splits]].
 
 Let $A$ be a finitely generated abelian group, written additively, and $T$ its torsion subgroup, the elements of finite order. *Then $A = T \oplus F$ with $F$ free abelian of finite rank, and $T$ is finite.*
@@ -133,7 +133,7 @@ The quotient $A/T$ is torsion-free: if $k(a + T) = T$ with $k \ge 1$, then $ka \
 
 What was hidden: the lifts commuted only because $A$ is abelian. The complement is not unique: in $\mathbb{Z} \times \mathbb{Z}/2$ both $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ complement $T = \lbrace 0 \rbrace \times \mathbb{Z}/2$, one for each lift of the basis element $1$ of the quotient $\mathbb{Z}$ ([[grp.abelian.false-complement-of-torsion-unique]]). And finite generation was used: for an abelian group that is not finitely generated, $A/T$ need not be free and $T$ need not split off ([[grp.abelian.torsion-need-not-split]]).
 
-<!-- unit: kind=example id=tech.split-with-a-section.eg-cube-rotations-over-the-axes check=script -->
+<!-- unit: kind=example id=tech.split-with-a-section.eg-cube-rotations-over-the-axes check=attacked,script -->
 **The rotations of a cube, over the permutations of its axes.** *Serves* [[grp.linear.rotation-groups-of-the-solids]] and [[grp.products.hyperoctahedral]].
 
 Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$; then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group ([[grp.linear.false-cube-rotations-faithful-on-face-pairs]]).
@@ -142,9 +142,9 @@ Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consi
 
 *Corrected lifts.* Put $s(\sigma) = \mathrm{sgn}(\sigma) P_\sigma$. Its determinant is $\mathrm{sgn}(\sigma)^3 \det P_\sigma = \mathrm{sgn}(\sigma)^4 = 1$, so $s(\sigma) \in G$, and $\pi(s(\sigma)) = \sigma$. It is a homomorphism, because the scalar matrices $\pm I$ commute with everything: $s(\sigma) s(\tau) = \mathrm{sgn}(\sigma)\mathrm{sgn}(\tau) P_\sigma P_\tau = \mathrm{sgn}(\sigma\tau) P_{\sigma\tau}$. In the language of presentations: with $S_3 = \langle \rho, t \mid \rho^3, t^2, (t\rho)^2 \rangle$, $\rho = (1\,2\,3)$ and $t = (1\,2)$ ([[grp.free.dihedral-presentation]]), the lifts $P_\rho$ and $-P_t$ have orders $3$ and $2$, and $-P_t P_\rho = -P_{t\rho} = -P_{(2\,3)}$ is a half turn, of order $2$.
 
-So $H = s(S_3)$ is a complement of $K$ and $G = K \rtimes H$. Every element of $H$ sends $(1, 1, 1)$ to $\pm(1, 1, 1)$, so $H$ is the group of rotations that carry the diagonal through $(1, 1, 1)$ to itself: three rotations about it and three half turns about axes through midpoints of opposite edges. Since the rotations act faithfully on the four diagonals ([[grp.actions.cube-is-s4]]), this is the splitting $S_4 = V \rtimes S_3$ with $S_3$ the stabiliser of one of four points, which [[tech.recognise-a-product-from-inside]] reaches from inside in its first problem. From inside the stabiliser was in view; here it was produced from the quotient, by correcting the obvious lift with a sign.
+So $H = s(S_3)$ is a complement of $K$ and $G = K \rtimes H$. Every element of $H$ sends $(1, 1, 1)$ to $\pm(1, 1, 1)$, so $H$ is the group of rotations that carry the diagonal through $(1, 1, 1)$ to itself: three rotations about it (the even $\sigma$, for which $s(\sigma) = P_\sigma$ fixes $(1, 1, 1)$) and three half turns about axes through midpoints of opposite edges (the odd $\sigma$; for instance $-P_{(1\,2)}$ sends $(x, y, z)$ to $(-y, -x, -z)$ and fixes the line through $(1, -1, 0)$, the midpoint of the edge from $(1, -1, 1)$ to $(1, -1, -1)$). The rotations act faithfully on the four diagonals ([[grp.actions.cube-is-s4]]), and each half turn about a coordinate axis exchanges the diagonals in two pairs, so $K$ becomes the normal Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ of $S_4$, and $H$ the stabiliser of one diagonal. So this is the splitting $S_4 = V \rtimes S_3$ with $S_3$ the stabiliser of one of four points, which [[tech.recognise-a-product-from-inside]] reaches from inside in its first problem. From inside the stabiliser was in view; here it was produced from the quotient, by correcting the obvious lift with a sign.
 
-<!-- unit: kind=example id=tech.split-with-a-section.eg-retraction-of-a-free-product check=none -->
+<!-- unit: kind=example id=tech.split-with-a-section.eg-retraction-of-a-free-product check=attacked -->
 **A free product retracts onto a factor.** *Serves* [[grp.products.semidirect-by-retraction]] and [[grp.free.free-product]].
 
 Let $G = A \ast B$ be the free product of two groups. By its universal property there is a homomorphism $\rho \colon G \to A$ that is the identity on $A$ and sends every element of $B$ to $e$. Let $\iota \colon A \to G$ be the inclusion. Then $\rho \circ \iota = \mathrm{id}_A$: **the inclusion is a homomorphic section of $\rho$**. So $A$ is a complement of $\ker \rho$ and $G = \ker \rho \rtimes A$.
@@ -157,7 +157,7 @@ What was hidden: no quotient was given and nothing was lifted. The surjection wa
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.split-with-a-section.false-generators-lift-to-their-orders check=script -->
+<!-- unit: kind=false-statement id=tech.split-with-a-section.false-generators-lift-to-their-orders check=attacked,script -->
 **False: "if each element of a generating set of $Q$ has a lift of the same order, then $\pi \colon G \to Q$ splits."**
 
 *The claim.* Let $\pi \colon G \to Q$ be surjective and let $S$ generate $Q$. If for each $x \in S$ there is $g_x \in G$ with $\pi(g_x) = x$ and $|g_x| = |x|$, then $\pi$ has a homomorphic section.
@@ -170,11 +170,11 @@ $$s' t' = r^{2a} s\, r^{2b+1} s = r^{2a - 2b - 1},$$
 
 an odd power of $r$, of order $4$; so $(s' t')^2 = r^2 \ne e$. No choice of lifts satisfies the third relation, so there is no homomorphic section, and $Z$ has no complement.
 
-*No smaller witness.* The groups of order at most $7$ are $C_1, \dots, C_7$, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]), and in them the only normal subgroup without a complement is the subgroup of order $2$ of $C_4$ ([[grp.extensions.false-every-extension-splits]]). Its quotient $C_2$ has one non-identity element, which lies in every generating set, and its two lifts have order $4$. So order $8$ is the least.
+*No smaller witness.* The groups of order at most $7$ are $C_1, \dots, C_7$, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]), and in them the only normal subgroup without a complement is the subgroup of order $2$ of $C_4$. For orders $1$ to $3$ and for $C_4$ see [[grp.extensions.false-every-extension-splits]]; in every group $\lbrace e \rbrace$ and the whole group complement each other. $C_5$ and $C_7$ have no other normal subgroups. In $C_6$ the subgroups of orders $2$ and $3$ complement each other. In $V_4$ each subgroup of order $2$ is complemented by either of the other two. In $S_3$ the normal subgroup $A_3$ is complemented by the subgroup generated by any transposition. Its quotient $C_2$ has one non-identity element, which lies in every generating set, and its two lifts have order $4$. So order $8$ is the least.
 
-*The step that breaks.* A presentation of $Q$ has relations among the generators as well as their orders. The order test checks only the second kind. Testing every element of $Q$ would have caught this witness, since the lifts of $xy = rZ$ are $r$ and $r^3$, of order $4$; but that is not enough either. In the Heisenberg group of order $27$ every element of the quotient by the centre has a lift of the same order and still there is no section (Exercise 12). We have not determined the smallest witness to that stronger claim; the script finds none of order at most $15$.
+*The step that breaks.* A presentation of $Q$ has relations among the generators as well as their orders. The order test checks only the second kind. Testing every element of $Q$ would have caught this witness, since the lifts of $xy = rZ$ are $r$ and $r^3$, of order $4$; but that is not enough either. The smallest witness to the stronger claim has order $16$. Let $G = \langle a, b \mid a^4, b^4, b a b^{-1} = a^{-1} \rangle$, whose elements are $a^i b^j$ with $0 \le i, j < 4$, and let $N = \lbrace e, a^2 b^2 \rbrace$. Conjugation by $b$ sends $a^2$ to $a^{-2} = a^2$, and conjugation by $b^2$ inverts $a$ twice, so $a^2$ and $b^2$ are central, and $N$ is a central subgroup of order $2$. Using $b^j a^i b^{-j} = a^{(-1)^j i}$, the square of $a^i b^j$ is $a^{2i}$ when $j$ is even and $b^{2j} = b^2$ when $j$ is odd. So the squares in $G$ are $e$, $a^2$ and $b^2$, and the twelve elements outside $\lbrace e, a^2, b^2, a^2 b^2 \rbrace$ have order $4$, with squares outside $N$. In $Q = G/N$, of order $8$, the coset $\lbrace a^2, b^2 \rbrace$ has order $2$ and both its lifts have order $2$, and each of the remaining six cosets has order $4$ and both its lifts have order $4$ (so $Q$ has one element of order $2$ and six of order $4$, and is $Q_8$). Every element of $Q$ has a lift of the same order. Yet a complement of $N$ would have index $2$, so it would contain every square ([[grp.cosets.index-two-contains-squares]]), hence $a^2$ and $b^2$, hence $a^2 b^2 \in N$: there is none. No smaller witness exists: the script checks the $28$ groups of order at most $15$ and finds none, and that list of $28$ groups is taken from [[grp.classification.order-up-to-15]] and not checked. For every odd prime $p$ the Heisenberg group of order $p^3$ over its centre is another witness (Exercise 12).
 
-<!-- unit: kind=false-statement id=tech.split-with-a-section.false-elementwise-coprime-kernel-splits check=none -->
+<!-- unit: kind=false-statement id=tech.split-with-a-section.false-elementwise-coprime-kernel-splits check=attacked -->
 **False: "if $G/N$ is cyclic of order $m$ and no element of $N$ other than $e$ has order dividing $m$, then $N$ has a complement."**
 
 *Why it is tempting.* For finite $N$ it is true, and it is Problem 3 in other words: if a prime $p$ divided both $|N|$ and $m$, then $N$ would contain an element of order $p$ by Cauchy's theorem ([[grp.actions.cauchy]]), which divides $m$; so the hypothesis says $\gcd(|N|, m) = 1$. Stated through elements, it no longer mentions $|N|$ and looks as though it should hold for every $N$.
@@ -185,12 +185,12 @@ an odd power of $r$, of order $4$; so $(s' t')^2 = r^2 \ne e$. No choice of lift
 
 *The step that breaks.* Problem 3 killed $g^m \in N$ by raising it to the power $|N|$. In $\mathbb{Z}$, written additively, the lift $g = 1$ has $2g = 2 \in N$, of infinite order, so no multiple kills it, and there is nothing to correct the lift with: every lift of the generator is odd, hence of infinite order.
 
-<!-- unit: kind=false-statement id=tech.split-with-a-section.false-abstractly-split-means-split check=script -->
+<!-- unit: kind=false-statement id=tech.split-with-a-section.false-abstractly-split-means-split check=attacked,script -->
 **False: "if $G$ is isomorphic to a semidirect product $N \rtimes (G/N)$ for some action, then the quotient map $G \to G/N$ splits."**
 
 *Why it is tempting.* A semidirect product $N \rtimes Q$ splits over its copy of $N$, and an isomorphism seems to carry that splitting over to $G$.
 
-*Witness.* Let $G = C_2 \times D_4$, with $C_2 = \lbrace 0, 1 \rbrace$ written additively and $D_4 = \langle r, s \rangle$ as in the first false statement, and let $N = Z(G) = C_2 \times \lbrace e, r^2 \rbrace$, the centre ([[grp.products.centre-of-product]]), a Klein four-group. The map $(a, g) \mapsto g \lbrace e, r^2 \rbrace$ is onto $D_4/\lbrace e, r^2 \rbrace \cong V_4$ with kernel $N$, so $G/N \cong V_4$.
+*Witness.* Let $G = C_2 \times D_4$, with $C_2 = \lbrace 0, 1 \rbrace$ written additively and $D_4 = \langle r, s \rangle$ the symmetries of a square, with $r$ a quarter turn, $s$ a reflection and $s r s^{-1} = r^{-1}$, and let $N = Z(G) = C_2 \times \lbrace e, r^2 \rbrace$, the centre ([[grp.products.centre-of-product]]), a Klein four-group. The map $(a, g) \mapsto g \lbrace e, r^2 \rbrace$ is onto $D_4/\lbrace e, r^2 \rbrace \cong V_4$ with kernel $N$, so $G/N \cong V_4$.
 
 *$N$ has no complement.* A complement would have order $4$ and map isomorphically onto $G/N \cong V_4$, so it would consist of $e$ and three elements of order $2$ outside $N$ that commute, the product of any two being the third. The elements of order $2$ outside $N$ are the eight $(a, r^i s)$. Two of them commute exactly when $r^i s\, r^j s = r^j s\, r^i s$, that is $r^{i - j} = r^{j - i}$, that is $i \equiv j \pmod 2$; and then their product $(a + b, r^{i - j})$ lies in $N$. So no complement exists.
 
@@ -202,7 +202,7 @@ an odd power of $r$, of order $4$; so $(s' t')^2 = r^2 \ne e$. No choice of lift
 
 ## Near techniques
 
-**[[tech.recognise-a-product-from-inside]].** Both describe the rotation group of the cube ([[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]). From inside: the half turns about the axes form a normal Klein group $K$, the stabiliser of a diagonal is a subgroup of order $6$ meeting it only in the identity, and $4 \cdot 6 = 24$. By a section: the quotient is $S_3$, the obvious lifts $P_\sigma$ are reflections when $\sigma$ is odd, and multiplying them by $-1$ corrects them. Recognising needs the second subgroup to be found first; the section technique finds it, and explains why it is the stabiliser of a diagonal. In the other direction, when two subgroups of coprime orders are given, as with the Sylow subgroups of a group of order $45$ in the first problem of [[tech.recognise-a-product-from-inside]], recognising is immediate and there is no quotient map to lift through until one is made. In Problem 3 above there is no candidate at all: $N$ need not be a Sylow subgroup, and the existence of a subgroup of order $m$ is what is in question. The section technique manufactured it.
+**[[tech.recognise-a-product-from-inside]].** Both describe the rotation group of the cube ([[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]). From inside: the half turns about the axes form a normal Klein group $K$, the stabiliser of a diagonal is a subgroup of order $6$ meeting it only in the identity, and $4 \cdot 6 = 24$. By a section: the quotient is $S_3$, the obvious lifts $P_\sigma$ are reflections when $\sigma$ is odd, and multiplying them by $-1$ corrects them. Recognising needs the second subgroup to be found first; the section technique finds it, and explains why it is the stabiliser of a diagonal. In the other direction, when two subgroups of coprime orders are given, as with the Sylow subgroups of a group of order $45$ in the second problem of [[tech.recognise-a-product-from-inside]], recognising is immediate and there is no quotient map to lift through until one is made. In Problem 3 above there is no candidate at all: when $m$ is a power of a prime, a Sylow subgroup of order $m$ would be a complement at once, but $m$ need not be a prime power, so no Sylow subgroup need have order $m$, and the existence of a subgroup of order $m$ is what is in question. The section technique manufactured it.
 
 **[[tech.rule-out-a-complement-by-element-orders]].** Compare $Q_8$ and $D_4$, each over its centre, with quotient $V_4$. In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ every element outside the centre $\lbrace \pm 1 \rbrace$ has order $4$, so no element of $V_4$ other than $e$ has a lift of order $2$: element orders settle it in one line. In $D_4$ the lifts of the generators $sZ$ and $rsZ$ have order $2$, and element orders of those lifts say nothing; the relation $(xy)^2 = e$ fails for every choice ([[tech.split-with-a-section.false-generators-lift-to-their-orders]]). Element orders give a quick proof that a surjection does not split, when they work. The relation check of the move is the complete test, because a homomorphism must respect all the relations, but to use it to refute splitting it must be run against every choice of lifts.
 
@@ -214,19 +214,19 @@ an odd power of $r$, of order $4$; so $(s' t')^2 = r^2 \ne e$. No choice of lift
 
 **[[tech.split-off-an-element-of-maximal-order]].** In $A = \mathbb{Z}/4 \times \mathbb{Z}/2$, written additively, $u = (1, 0)$ has the largest order, $4$, and the near technique says at once that $\langle u \rangle$ has a complement, here $\langle (0, 1) \rangle$. For $u' = (2, 1)$, of order $2$, the near technique says nothing, and the move decides: $A/\langle u' \rangle$ has order $4$ and $(1, 0)$ has order $4$ in it, because $2 \cdot (1, 0) = (2, 0) \notin \langle u' \rangle$; so the quotient is cyclic of order $4$, and its generator has the lifts $(1, 0)$ and $(3, 1)$. A lift of order $4$ is what is needed, and $(1, 0)$ has order $4$, so $\langle (1, 0) \rangle$ is a complement of $\langle u' \rangle$. The near technique is the move made safe by maximality: in its proof ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient]]) the generators of the quotient are lifted, and the maximal order is what guarantees lifts of the same order. Without maximality the move may still succeed, as for $u'$, or fail: in $\mathbb{Z}/8 \times \mathbb{Z}/2$ the subgroup $\langle (2, 1) \rangle$, of order $4$, has quotient cyclic of order $4$ generated by $(1, 0)$, whose four lifts $(1, 0), (3, 1), (5, 0), (7, 1)$ all have order $8$.
 
-**[[tech.extend-a-homomorphism-one-element-at-a-time]].** Both produce complements in abelian groups, from opposite ends. The move builds a section $A/D \to A$, and needs a quotient it can present. The near technique builds a retraction $A \to D$, extending the identity of $D$ one element at a time, and needs $D$ to have the roots that the extension asks for, as when $D$ is divisible ([[grp.abelian.divisible-group]]). In $\mathbb{R}$ with $D = \mathbb{Q}$ only the near technique works: $\mathbb{R}/\mathbb{Q}$ has no generating set one could lift and check, but $\mathbb{Q}$ is divisible, so a retraction $\mathbb{R} \to \mathbb{Q}$ exists, by Zorn's lemma ([[grp.order.zorn]]). In $\mathbb{Z}^2$ with $D = \langle (1, 1) \rangle$ only the move applies directly: $D \cong \mathbb{Z}$ is not divisible, but the quotient is infinite cyclic, generated by the coset of $(1, 0)$, so $\langle (1, 0) \rangle$ is a complement. Exercise 11 lies between the two.
+**[[tech.extend-a-homomorphism-one-element-at-a-time]].** Both produce complements in abelian groups, from opposite ends. The move builds a section $A/D \to A$, and needs a quotient it can present. The near technique builds a retraction $A \to D$, extending the identity of $D$ one element at a time, and needs $D$ to have the roots that the extension asks for, as when $D$ is divisible ([[grp.abelian.divisible-group]]). In $\mathbb{R}$ with $D = \mathbb{Q}$ both work, and both need Zorn's lemma ([[grp.order.zorn]]). The move: $\mathbb{R}/\mathbb{Q}$ is a vector space over $\mathbb{Q}$, so by Zorn's lemma it has a basis over $\mathbb{Q}$; lifting each basis element to $\mathbb{R}$ and extending $\mathbb{Q}$-linearly gives an additive section with nothing to check, the free case of the move over $\mathbb{Q}$. The near technique uses only that $\mathbb{Q}$ is divisible, and Zorn's lemma to extend the retraction through all of $\mathbb{R}$. It is the near technique that generalises: for any abelian $A$ and divisible $D$ it gives a complement, whatever $A/D$ is, while the move needs a presentation of $A/D$ whose relations the lifts can be made to meet. In $\mathbb{Z}^2$ with $D = \langle (1, 1) \rangle$ only the move applies directly: $D \cong \mathbb{Z}$ is not divisible, but the quotient is infinite cyclic, generated by the coset of $(1, 0)$, so $\langle (1, 0) \rangle$ is a complement. Exercise 11 lies between the two.
 
 ## Choose the technique
 
 Fifteen exercises. Some are solved by the move of this lesson, some by a near technique, some need both; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.01 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.01 form=compute marking=rule level=1 check=attacked -->
 **Exercise 1.** Let $A = \mathbb{Z}^2 / \langle (6, 4) \rangle$. Find the torsion subgroup $T$ of $A$, show that $A \cong T \times \mathbb{Z}$, and find every complement of $T$ in $A$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The isomorphism type alone could be read off by row and column operations on the relation $(6, 4)$ ([[tech.diagonalise-the-relation-matrix]]): the row $(6, 4)$ reduces to $(2, 0)$, so $A \cong \mathbb{Z}/2 \times \mathbb{Z}$. That method gives the type and no complements. The question asks for all complements, which correspond to homomorphic sections of the map $A \to A/T$, so it asks for the move: find a map onto $\mathbb{Z}$, then count the lifts of $1$.
+*How the choice could be made.* The isomorphism type alone could be read off by row and column operations on the relation $(6, 4)$ ([[tech.diagonalise-the-relation-matrix]]): the row $(6, 4)$ reduces to $(2, 0)$, so $A \cong \mathbb{Z}/2 \times \mathbb{Z}$. That method gives the type and one complement, not all of them: keeping the change of basis, $(3, 2), (1, 1)$ is a basis of $\mathbb{Z}^2$ (the determinant is $3 - 2 = 1$) with $(6, 4) = 2 \cdot (3, 2)$, so $\langle [(1, 1)] \rangle$ is a complement; it is $\langle [(5, 3)] \rangle$ below, since $(5, 3) + (1, 1) = (6, 4)$. The question asks for all complements, which correspond to homomorphic sections of the map $A \to A/T$, so it asks for the move: find a map onto $\mathbb{Z}$, then count the lifts of $1$.
 
 **Answer.** $T = \lbrace 0, [(3, 2)] \rbrace \cong C_2$, and $T$ has exactly two complements, $\langle [(2, 1)] \rangle$ and $\langle [(5, 3)] \rangle$. Here $[v]$ is the class of $v \in \mathbb{Z}^2$ in $A$.
 
@@ -242,7 +242,7 @@ Fifteen exercises. Some are solved by the move of this lesson, some by a near te
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.02 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.02 form=prove marking=judged level=1 check=attacked -->
 **Exercise 2.** Show that every group of order $20$ is a semidirect product $P \rtimes H$ with $P$ a normal subgroup of order $5$ and $H$ a subgroup of order $4$.
 
 <details>
@@ -258,7 +258,7 @@ Let $|G| = 20 = 2^2 \cdot 5$. The number $n_5$ of subgroups of order $5$ divides
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.03 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.03 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 3.** The following argument claims that $U(16)$, the group of units of $\mathbb{Z}/16$, is isomorphic to $C_2 \times C_2 \times C_2$. Exactly one step is wrong. Which one, and why?
 
 1. Reduction modulo $8$ is a surjective homomorphism $\rho \colon U(16) \to U(8)$, with kernel $K = \lbrace 1, 9 \rbrace$.
@@ -272,15 +272,15 @@ Let $|G| = 20 = 2^2 \cdot 5$. The number $n_5$ of subgroups of order $5$ divides
 
 *How the choice could be made.* Steps 1 to 3 set up the move, and step 5 draws its conclusion. Step 4 is the check, and the check must be made in the group that the lifts live in.
 
-**Answer.** Step 4. The relations must hold in $U(16)$, not modulo $8$. In $U(16)$, $3^2 = 9 \ne 1$. Nor can the lift be repaired: the lifts of $3 \in U(8)$ are $3$ and $11$, and $11^2 = 121 = 7 \cdot 16 + 9$, so both square to $9$. So no homomorphic section exists and $K$ has no complement. Indeed the conclusion is false: $3$ has order $4$ in $U(16)$ ($3, 9, 27 \equiv 11, 33 \equiv 1$), so $U(16) \cong C_4 \times C_2$, with $C_2 = \langle 15 \rangle$ ([[grp.zoo.units-mod-power-of-two]]), and $C_2^3$ has no element of order $4$.
+**Answer.** Step 4. The relations must hold in $U(16)$, not modulo $8$. In $U(16)$, $3^2 = 9 \ne 1$, while the other lift does satisfy its relation, $7^2 = 49 = 3 \cdot 16 + 1$. The other steps are correct: in step 1 reduction modulo $8$ respects products and is onto, since $1, 3, 5, 7$ are units modulo $16$ that reduce to themselves, and its kernel is the units $\equiv 1 \pmod 8$; in step 2, $3^2 \equiv 7^2 \equiv 1 \pmod 8$ and $3 \cdot 7 = 21 \equiv 5$, so $\langle 3 \rangle \langle 7 \rangle = \lbrace 1, 3, 7, 5 \rbrace$ and the product of the two subgroups of order $2$ is direct, $U(8)$ being abelian. Nor can the lift be repaired: the lifts of $3 \in U(8)$ are $3$ and $11$, and $11^2 = 121 = 7 \cdot 16 + 9$, so both square to $9$. So no homomorphic section exists and $K$ has no complement. Indeed the conclusion is false: $3$ has order $4$ in $U(16)$ ($3, 9, 27 \equiv 11, 33 \equiv 1$), so $U(16) \cong C_4 \times C_2$, with $C_2 = \langle 15 \rangle$ ([[grp.zoo.units-mod-power-of-two]]), and $C_2^3$ has no element of order $4$.
 
 **Techniques.** [[tech.split-with-a-section]], whose relation check is the step that was done in the wrong group; [[tech.rule-out-a-complement-by-element-orders]] to see that no lift of $3$ works.
 
-**Where else.** Problem 2, where reduction modulo $4$ does split; [[grp.pgroups.false-units-mod-2-power-cyclic]]; [[x.grp.extensions.split-extensions.07]], the same mistake for $Q_8$ over its centre.
+**Where else.** Problem 2, where reduction modulo $4$ does split; [[grp.pgroups.false-units-mod-2-power-cyclic]]; [[x.grp.extensions.split-extensions.07]], a related mistake for $Q_8$ over its centre, where a map is defined on generators and the relations are not checked at all.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $G = \langle a, b, c, d \mid a b a^{-1} b^{-1} c d c^{-1} d^{-1} \rangle$. Show that the subgroup $\langle a, c \rangle$ is free on $a$ and $c$, and that it is a complement of a normal subgroup of $G$.
 
 <details>
@@ -298,7 +298,7 @@ As in Problem 1, $\ker \varphi$ is the normal subgroup generated by $b$ and $d$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $\mathrm{Dic}_3 = \langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \rangle$, a group of order $12$ whose elements are $a^i$ and $a^i b$ for $0 \le i < 6$. True or false?
 
 (a) $\langle a^2 \rangle$ has a complement in $\mathrm{Dic}_3$.
@@ -326,13 +326,13 @@ As in Problem 1, $\ker \varphi$ is the normal subgroup generated by $b$ and $d$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $A = \lbrace (x, y) \in \mathbb{Z}^2 : y \equiv 3x \pmod 5 \rbrace$. Find a basis of $A$, and its index in $\mathbb{Z}^2$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* $A$ is a subgroup of a direct product, not visibly a product. Projecting onto the first coordinate gives a surjection onto a free group, which splits by lifting $1$; the kernel is easy to see.
+*How the choice could be made.* $A$ is a subgroup of a direct product, not visibly a product. Projecting onto the first coordinate gives a surjection onto a free group, which splits by lifting $1$; the kernel is the multiples of $(0, 5)$.
 
 **Answer.** The basis $(1, 3)$, $(0, 5)$; index $5$.
 
@@ -344,7 +344,7 @@ $A$ is a subgroup: it is the kernel of $(x, y) \mapsto (y - 3x) \bmod 5$, a homo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.07 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.07 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $SL_2(\mathbb{Z})$ be the group of $2 \times 2$ integer matrices of determinant $1$. Reduction of the entries modulo $2$ is a homomorphism onto $SL_2(\mathbb{F}_2)$. True or false: it splits.
 
 <details>
@@ -366,7 +366,7 @@ $A$ is a subgroup: it is the kernel of $(x, y) \mapsto (y - 3x) \bmod 5$, a homo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** For integers $x, y, z$ let $h(x, y, z) = \begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}$, and let $H$ be the group of all these matrices. Show that $H \cong \mathbb{Z}^2 \rtimes \mathbb{Z}$, and find the action.
 
 <details>
@@ -386,7 +386,7 @@ $A$ is a subgroup: it is the kernel of $(x, y) \mapsto (y - 3x) \bmod 5$, a homo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.09 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.09 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $A = \mathbb{Z}/4 \times \mathbb{Z}/4$, written additively. True or false?
 
 (a) Every cyclic subgroup of $A$ of order $4$ has a complement.
@@ -409,7 +409,7 @@ $A$ is a subgroup: it is the kernel of $(x, y) \mapsto (y - 3x) \bmod 5$, a homo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.10 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.10 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $F$ be the free group on two letters $a$ and $b$. Find a normal subgroup $N$ of $F$ with $F/N \cong S_3$. Does $N$ have a complement in $F$?
 
 <details>
@@ -427,13 +427,13 @@ By the universal property of $F$ ([[grp.free.free-group]]), $\varphi$ is a homom
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $A$ be an abelian group and $D$ a subgroup such that $D$ is divisible (for every $d \in D$ and $n \ge 1$ there is $d' \in D$ with $n d' = d$) and $A/D$ is finitely generated. Show that $A = D \oplus K$ for some subgroup $K$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The quotient is finitely generated abelian, so it has a short presentation: some free generators and some generators of finite order, all commuting. Lifts of the free generators need no check, lifts commute because $A$ is abelian, and a lift of a generator of order $n$ must be killed by $n$, which divisibility of $D$ allows to arrange.
+*How the choice could be made.* The quotient is finitely generated abelian, so it has a short presentation: some free generators and some generators of finite order, all commuting. Lifts of the free generators need no check, lifts commute because $A$ is abelian, and a lift of a generator of order $n$ must be killed by $n$, which divisibility of $D$ allows to arrange. The near technique, extending the identity of $D$ to a retraction $A \to D$, works as well; the solution below uses the move.
 
 Write the group additively. By [[grp.abelian.finitely-generated-structure]], $A/D$ is the internal direct sum of cyclic subgroups $\langle \bar x_1 \rangle, \dots, \langle \bar x_r \rangle$, each infinite, and $\langle \bar y_1 \rangle, \dots, \langle \bar y_t \rangle$ with $\bar y_j$ of order $n_j$.
 
@@ -441,15 +441,15 @@ Write the group additively. By [[grp.abelian.finitely-generated-structure]], $A/
 
 *The section.* Define $s \colon A/D \to A$ by $s\big(\sum_i a_i \bar x_i + \sum_j b_j \bar y_j\big) = \sum_i a_i x_i + \sum_j b_j y_j$. It is well defined: the coefficients $a_i$ are determined, and each $b_j$ is determined modulo $n_j$, which does not change $b_j y_j$ since $n_j y_j = 0$. It is a homomorphism because $A$ is abelian, and it sends each element to an element over it. So $K = s(A/D)$ is a complement of $D$, and $A = D \oplus K$. $\blacksquare$
 
-Finite generation was used to have generators to lift. Without it the statement is still true, but the proof extends the identity of $D$ to a retraction $A \to D$ one element at a time, using divisibility at each step and Zorn's lemma to finish ([[grp.abelian.divisible-group]]).
+Finite generation was used to have finitely many generators to lift. The near technique also proves this case without Zorn's lemma: if $A = D + \langle a_1, \dots, a_k \rangle$, extending the identity of $D$ to $D + \langle a_1 \rangle$, then to $D + \langle a_1, a_2 \rangle$, and so on, takes $k$ steps, each using divisibility. Without finite generation the statement is still true, and the proof extends the identity of $D$ one element at a time in the same way, with Zorn's lemma to finish ([[grp.abelian.divisible-group]]).
 
-**Techniques.** [[tech.split-with-a-section]].
+**Techniques.** [[tech.split-with-a-section]]; [[tech.extend-a-homomorphism-one-element-at-a-time]] would also do.
 
 **Where else.** [[tech.extend-a-homomorphism-one-element-at-a-time]], for the general case; Problem 3, where the correction of a lift came from coprimality instead of divisibility; [[grp.abelian.divisible-and-reduced-parts]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $p$ be a prime and $H$ the group of matrices $h(x, y, z) = \begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}$ with $x, y, z \in \mathbb{F}_p$, and let $Z = \lbrace h(0, 0, z) \rbrace$. Show that $Z$ is a normal subgroup with $H/Z \cong C_p \times C_p$ and that $Z$ has no complement in $H$. Show also that, when $p$ is odd, every element of $H/Z$ has a lift in $H$ of the same order.
 
 <details>
@@ -459,11 +459,11 @@ Finite generation was used to have generators to lift. Without it the statement 
 
 *The product.* Multiplying out, $h(x, y, z)\, h(x', y', z') = h(x + x', y + y', z + z' + x y')$. So $\varphi(h(x, y, z)) = (x, y)$ is a homomorphism onto $\mathbb{F}_p^2 \cong C_p \times C_p$, with kernel $Z$; hence $Z$ is normal and $H/Z \cong C_p \times C_p$. Each $h(0, 0, z)$ commutes with every $h(x, y, w)$, since both products equal $h(x, y, z + w)$; so $Z$ is central.
 
-*No complement.* A complement would be the image of a homomorphic section $s$, and $s(1, 0)$ and $s(0, 1)$ would commute, as $(1, 0)$ and $(0, 1)$ do. The lifts of $(1, 0)$ are the $h(1, 0, a)$, those of $(0, 1)$ the $h(0, 1, b)$. By the product formula
+*No complement.* A complement would be the image of a homomorphic section $s$, and $s(1, 0)$ and $s(0, 1)$ would commute, as $(1, 0)$ and $(0, 1)$ do. For any section $s$, write $[g, g'] = g g' g^{-1} g'^{-1}$ for the commutator; it measures the failure of the relation $xy = yx$ in the lifts, and with the factor set $f(x, y) = s(x) s(y) s(xy)^{-1}$ it is $[s(x), s(y)] = f(x, y) f(y, x)^{-1}$, because $s(xy) = s(yx)$. Compute it once, for the lifts $X = h(1, 0, 0)$ and $Y = h(0, 1, 0)$. By the product formula $XY = h(1, 1, 1)$ and $YX = h(1, 1, 0)$, and the inverse of $h(1, 1, 0)$ is $h(-1, -1, 1)$, since the product of the two is $h(0, 0, 0 + 1 + 1 \cdot (-1)) = I$. So
 
-$$h(1, 0, a)\, h(0, 1, b) = h(1, 1, a + b + 1), \qquad h(0, 1, b)\, h(1, 0, a) = h(1, 1, a + b),$$
+$$[X, Y] = (XY)(YX)^{-1} = h(1, 1, 1)\, h(-1, -1, 1) = h(0, 0, 1) \ne I .$$
 
-which differ for every $a$ and $b$. So no section exists.
+Every other lift of $(1, 0)$ is $Xz$ and every other lift of $(0, 1)$ is $Yz'$ with $z, z' \in Z$, and $Z$ is central, so $[Xz, Yz'] = Xz\, Yz'\, z^{-1} X^{-1}\, z'^{-1} Y^{-1} = [X, Y]$ ([[grp.extensions.commutators-depend-on-cosets]]). So the failure is the same element $h(0, 0, 1) \ne I$ for every section, no section is a homomorphism, and $Z$ has no complement.
 
 *Orders, for odd $p$.* By induction on $n$, $h(x, y, z)^n = h\big(nx, ny, nz + \tfrac{n(n-1)}{2} x y\big)$: multiplying by $h(x, y, z)$ adds $x$, $y$ and $z + (n x) y$, and $\tfrac{n(n-1)}{2} + n = \tfrac{(n+1)n}{2}$. For $n = p$ odd, $\tfrac{p(p-1)}{2}$ is a multiple of $p$, so $h(x, y, z)^p = I$. So every element of $H$ has order $1$ or $p$, and every non-identity element of $H/Z$, of order $p$, has all its lifts of order $p$.
 
@@ -475,7 +475,7 @@ which differ for every $a$ and $b$. So no section exists.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.13 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.13 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 13.** Let $\mathbb{Q}/\mathbb{Z}$ be the additive group of rationals modulo the integers, and let $P$ be its subgroup of elements whose order is a power of $2$. True or false?
 
 (a) The homomorphism $d \colon \mathbb{Q}/\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}$, $d(x) = 2x$, which is onto with kernel $\lbrace 0, \tfrac12 \rbrace$, splits.
@@ -498,7 +498,7 @@ which differ for every $a$ and $b$. So no section exists.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.14 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.14 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 14.** Let $GL_2(\mathbb{Z})$ be the group of $2 \times 2$ integer matrices of determinant $\pm 1$, and let $\pi \colon GL_2(\mathbb{Z}) \to GL_2(\mathbb{F}_2)$ reduce the entries modulo $2$. Find a subgroup of $GL_2(\mathbb{Z})$ that $\pi$ maps isomorphically onto $GL_2(\mathbb{F}_2)$, or show that there is none.
 
 <details>
@@ -524,7 +524,7 @@ So $\rho \mapsto A$, $\tau \mapsto B$ defines a homomorphism from the presentati
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.split-with-a-section.15 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.tech.split-with-a-section.15 form=explore marking=judged level=4 check=attacked -->
 **Exercise 15.** For $n \ge 2$ let $W_n^+$ be the group of $n \times n$ signed permutation matrices of determinant $1$: the matrices $D P_\sigma$, where $\sigma \in S_n$, $P_\sigma$ is the permutation matrix with $P_\sigma e_j = e_{\sigma(j)}$, and $D$ is diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. Let $\pi \colon W_n^+ \to S_n$ send $D P_\sigma$ to $\sigma$. For which $n$ does $\pi$ split? Experiment, conjecture, prove.
 
 <details>
@@ -565,24 +565,42 @@ The move is [[tech.split-with-a-section]] in the registry. Places where it is us
 - **Solvable groups and extensions.** [[grp.solvable.schur-zassenhaus]], whose cyclic case is Problem 3; [[grp.extensions.extension]]; the pair [[grp.extensions.pair-d4-and-q8-over-c4]] and [[x.grp.extensions.split-extensions.01]].
 - **Matrices.** [[grp.linear.sl-normal-in-gl]], where $d \mapsto \mathrm{diag}(d, 1, \dots, 1)$ splits the determinant; [[grp.linear.rotation-groups-of-the-solids]] and [[grp.linear.heisenberg-over-the-integers]].
 - **Standard groups.** [[grp.zoo.units-mod-power-of-two]] (Problem 2), [[grp.products.sn-as-semidirect]], [[grp.free.free-product]] and [[grp.zoo.infinite-dihedral]].
-- **In this lesson.** The three problems and the four worked instances; Exercises 1, 4, 6, 8, 11 and 14 turn on it; in Exercises 5(a) and 15 it decides one part; in Exercise 3 its check is the step done wrongly; Exercises 2, 7, 9, 10, 12 and 13 are cases where a near technique is the one that works.
+- **In this lesson.** The three problems and the four worked instances; Exercises 1, 4, 6, 8, 11, 14 and 15 turn on it (Exercise 15 for odd $n$ by correcting the lifts, and for even $n$ by running its relation check against every choice of lifts); in Exercise 5 it decides part (a); in Exercise 3 its check is the step done wrongly; Exercises 2, 7, 9, 10, 12 and 13 are cases where a near technique is the one that works.
 
 ## Check record
 
-**State.** Written and scripted; not attacked. No second agent has read this lesson, and nothing in it has been read by a mathematician. No unit is marked `attacked`.
+**State.** This lesson has been written, scripted and attacked once. Every unit was examined. Every objection below is resolved (fixed or answered), and every unit is marked `attacked`; those whose concrete claims are all asserted by the script are marked `attacked,script`. No objection is open and no unit is disputed. The fixes below have not yet been attacked again. Nothing here has been read by a mathematician.
 
-**Script.** `checks/split-with-a-section.py` uses plain Python. It builds each finite group concretely (permutations, residues, pairs with a twisted product, integer and $\mathbb{F}_p$ matrices, signed permutation matrices) and finds subgroups, normal subgroups, complements, lifts and element orders by brute force. It prints one line for each unit or problem it checks.
+**Attack (2026-12-05).** A second agent, given only the path of the lesson, examined every unit. It worked partly blind: it removed every `<details>` block and solved Problems 1 to 3 and Exercises 1 to 15 before opening any solution; it re-derived the worked instances, the false statements and the near-technique comparisons while reading them, and checked its own computations by script. It found nothing false in the mathematics of any unit. It raised fifteen objections.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted by the script.
+1. *error*, the comparison with [[tech.recognise-a-product-from-inside]] (not a unit). It placed the group of order $45$ in the first problem of that lesson; it is the second (the first is $S_4 = V \rtimes S_3$). Fixed: "the second problem".
+2. *gap*, [[tech.split-with-a-section.false-generators-lift-to-their-orders]], "No smaller witness". The claim that the only non-split normal subgroup below order $8$ is the one in $C_4$ cited a unit that argues only orders $1$ to $4$; no reason was given for orders $5$ to $7$. Fixed: the unit now says that $C_5$ and $C_7$ have only the two trivial normal subgroups, that in $C_6$ the subgroups of orders $2$ and $3$ complement each other, that in $V_4$ each subgroup of order $2$ is complemented by another, and that in $S_3$ the subgroup $A_3$ is complemented by any transposition. The script asserts each of these.
+3. *nit*, the same unit, "The step that breaks". The smallest witness to the stronger claim (every element of $Q$ has a lift of the same order) was left undetermined. Fixed as proposed: the unit now gives $G = \langle a, b \mid a^4, b^4, b a b^{-1} = a^{-1} \rangle$ of order $16$ with $N = \lbrace e, a^2 b^2 \rbrace$, $G/N \cong Q_8$, shows that every element of $Q$ lifts to its order and that no complement exists (a complement has index $2$, so contains the squares $a^2$ and $b^2$, hence $a^2 b^2$), and states that $16$ is the least order, the groups of order at most $15$ being checked by the script from a cited list. The Heisenberg groups remain as further witnesses. The script builds this group of order $16$ and asserts the relation, that $a^2 b^2$ is central of order $2$, that $G/N \cong Q_8$, the squares, the orders of all lifts, and that $N$ has no complement. The attacker's search also found witnesses in two other groups of order $16$; the lesson does not need them.
+4. *unclear*, [[x.tech.split-with-a-section.12]]. The solution was tagged [[tech.choose-a-section-and-measure-its-failure]] but checked the relation against every choice of lifts, which elsewhere in the lesson is credited to the move itself. Fixed by the first option proposed: the solution now computes the commutator once, for the lifts $h(1, 0, 0)$ and $h(0, 1, 0)$, gets $h(0, 0, 1) \ne I$, relates it to the factor set by $[s(x), s(y)] = f(x, y) f(y, x)^{-1}$, and shows that changing the lifts by central elements does not change it ([[grp.extensions.commutators-depend-on-cosets]]). The tag and the place of Exercise 12 under "Where it lives" are unchanged. The script asserts the commutator for every pair of lifts, and that commutators depend only on cosets of $Z$, for $p = 2, 3, 5$.
+5. *nit*, "Where it lives" (not a unit). It said the move decides one part of Exercise 15, whose own Techniques line credits the move for both odd and even $n$. Fixed: Exercise 15 is now listed with the exercises that turn on the move, with both parities named.
+6. *unclear*, "What did the three solutions share?" (not a unit). "No candidate complement was in sight at the start of any of the three" was false for Problem 1, whose statement names $\langle x \rangle$. Fixed: in Problem 1 the candidate was given and the move proved that it is a complement; in Problems 2 and 3 the move produced the candidate.
+7. *unclear*, the comparison with [[tech.extend-a-homomorphism-one-element-at-a-time]] (not a unit). "In $\mathbb{R}$ with $D = \mathbb{Q}$ only the near technique works" overstated: a basis of $\mathbb{R}/\mathbb{Q}$ over $\mathbb{Q}$, which exists by Zorn's lemma, can be lifted and extended $\mathbb{Q}$-linearly to a section with nothing to check. Fixed: the paragraph now says that both work there and both need Zorn's lemma, that the move does it through a basis over $\mathbb{Q}$, and that the near technique is the one that generalises, since it needs only that $D$ is divisible.
+8. *nit*, [[x.tech.split-with-a-section.11]], closing remark. It implied that the near technique needs Zorn's lemma, but when $A/D$ is finitely generated it takes finitely many steps. Fixed: the remark now says so; the choice paragraph says that both techniques work and that the solution uses the move; the Techniques line names the near technique as an alternative.
+9. *nit*, [[x.tech.split-with-a-section.01]], "How the choice could be made". "That method gives the type and no complements" was too strong: with the change of basis kept, $\mathbb{Z}^2 = \langle (3, 2) \rangle \oplus \langle (1, 1) \rangle$ and $\langle [(1, 1)] \rangle = \langle [(5, 3)] \rangle$ is a complement. Fixed: "the type and one complement, not all of them", with this complement. The script asserts the basis and $[(5, 3)] = -[(1, 1)]$.
+10. *unclear*, the comparison with [[tech.recognise-a-product-from-inside]] (not a unit). "$N$ need not be a Sylow subgroup" pointed at the wrong subgroup; what matters is the order $m$ of the complement. Fixed: when $m$ is a prime power a Sylow subgroup of order $m$ is a complement at once, but $m$ need not be a prime power.
+11. *nit*, this record, the line on [[tech.split-with-a-section.eg-sign]]. It said the script checks, for $n = 2, \dots, 6$, that the complements of $A_n$ are exactly the subgroups generated by odd involutions; the script checks "exactly" only for $n \le 5$. Fixed: the line below now says so.
+12. *nit*, [[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]. (a) That the three odd elements of $H$ are half turns about axes through midpoints of opposite edges was not asserted by the script. (b) $V$ in "$S_4 = V \rtimes S_3$" was not defined in the unit. Fixed: the unit now gives the axis of $-P_{(1\,2)}$, says that the even elements fix $(1, 1, 1)$, and defines $V$ as the double transpositions, the image of $K$ in the action on the diagonals. The script asserts the axes of the three odd elements, that the even ones fix $(1, 1, 1)$, that $G$ acts faithfully on the four diagonals, that each non-identity element of $K$ exchanges them in two pairs, and that $H$ fixes the diagonal through $(1, 1, 1)$.
+13. *nit*, [[x.tech.split-with-a-section.03]]. "Exactly one step is wrong" rested on facts the script did not assert (the surjectivity in step 1, $U(8) = \langle 3 \rangle \times \langle 7 \rangle$ in step 2, $7^2 \equiv 1 \pmod{16}$); and "Where else" called [[x.grp.extensions.split-extensions.07]] "the same mistake", though there the relations are not checked at all. Fixed: the solution now says why steps 1 and 2 are correct and that $7^2 \equiv 1 \pmod{16}$; the script asserts these; "Where else" says "a related mistake" and what it is.
+14. *nit*, [[tech.split-with-a-section.false-abstractly-split-means-split]]. $D_4 = \langle r, s \rangle$ was introduced only "as in the first false statement", with no relation stated. Fixed: the unit now states $s r s^{-1} = r^{-1}$.
+15. *nit*, [[x.tech.split-with-a-section.06]], choice paragraph. "The kernel is easy to see" is a phrase the format excludes. Fixed: "the kernel is the multiples of $(0, 5)$".
 
-- [[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]: the $24$ matrices, the kernel of four diagonal matrices, that $P_\sigma$ has determinant $-1$ for odd $\sigma$, that $\sigma \mapsto \mathrm{sgn}(\sigma) P_\sigma$ is a homomorphic section into the group, the orders of the lifts and of $-P_t P_\rho$, that the image fixes the line through $(1, 1, 1)$, and that the image is a complement.
-- [[tech.split-with-a-section.false-generators-lift-to-their-orders]]: in $D_4$, the centre, the quotient of exponent $2$, the orders of the four lifts, and that $(s' t')^2 = r^2$ for all four choices; no complement of the centre; for each of the nine groups of order at most $7$ and each normal subgroup without a complement, that some element of every generating set of the quotient has no lift of the same order. The list of those nine groups is taken from [[grp.classification.order-up-to-7]], not checked. The script also checks the remark on the stronger claim: in the Heisenberg group of order $27$, every element of the quotient by the centre has a lift of the same order and the centre has no complement, and none of the $28$ groups of order at most $15$ is a witness to the stronger claim.
+**Script.** `checks/split-with-a-section.py` uses plain Python and runs in about five seconds. It builds each finite group concretely (permutations, residues, pairs with a twisted product, integer and $\mathbb{F}_p$ matrices, signed permutation matrices) and finds subgroups, normal subgroups, complements, lifts and element orders by brute force. It prints one line for each unit or problem it checks.
+
+**Units marked `attacked,script`.** Every concrete claim in the unit is asserted by the script.
+
+- [[tech.split-with-a-section.eg-cube-rotations-over-the-axes]]: the $24$ matrices, the kernel of four diagonal matrices, that $P_\sigma$ has determinant $-1$ for odd $\sigma$, that $\sigma \mapsto \mathrm{sgn}(\sigma) P_\sigma$ is a homomorphic section into the group, the orders of the lifts and of $-P_t P_\rho$, that the image fixes the line through $(1, 1, 1)$ and is a complement, that its even elements fix $(1, 1, 1)$ and its odd elements are half turns about the three edge axes, and, in the action on the four diagonals, that it is faithful, that $K$ acts by the double transpositions, and that the image fixes one diagonal.
+- [[tech.split-with-a-section.false-generators-lift-to-their-orders]]: in $D_4$, the centre, the quotient of exponent $2$, the orders of the four lifts, and that $(s' t')^2 = r^2$ for all four choices; no complement of the centre; for each of the nine groups of order at most $7$ and each normal subgroup without a complement, that some element of every generating set of the quotient has no lift of the same order, and that this happens only in $C_4$; the reasons given for $C_5$, $C_6$, $C_7$, $V_4$ and $S_3$. The list of those nine groups is taken from [[grp.classification.order-up-to-7]], not checked. For the stronger claim: the group of order $16$ (the relation, the central subgroup $N$, $G/N \cong Q_8$, the squares, the orders of all lifts, that every subgroup of index $2$ contains $a^2$, $b^2$ and $a^2 b^2$, and that $N$ has no complement); the Heisenberg group of order $27$; and that none of the $28$ groups of order at most $15$ is a witness, from the list of [[grp.classification.order-up-to-15]], not checked.
 - [[tech.split-with-a-section.false-abstractly-split-means-split]]: in $C_2 \times D_4$, the centre, the quotient, the eight involutions outside the centre and which pairs commute, no complement of the centre, the subgroups $M$ and $K$, that $M$ is normal and $G = MK$ with $M \cap K$ trivial, that $(0, rs)$ conjugates $(0, s)$ to $(0, r^2 s)$; and, for all $28$ groups of order at most $15$, that no normal subgroup without a complement has a normal subgroup isomorphic to it with a complement isomorphic to the quotient. Isomorphism is tested by a brute-force search for an isomorphism. The list of $28$ groups is taken from [[grp.classification.order-up-to-15]], not checked.
-- Exercise 3: the kernel of reduction, the squares of $3$ and $11$ modulo $16$, the order of $3$, and that $U(16) = \langle 3 \rangle \times \langle 15 \rangle$.
+- Exercise 3: the kernel of reduction, that reduction modulo $8$ is a homomorphism onto $U(8)$, that $U(8) = \langle 3 \rangle \times \langle 7 \rangle$, that $7^2 \equiv 1 \pmod{16}$, the squares of $3$ and $11$ modulo $16$, the order of $3$, and that $U(16) = \langle 3 \rangle \times \langle 15 \rangle$.
 - Exercise 5: the orders of all elements of $\mathrm{Dic}_3$, normality of the three subgroups, the quotients, and which of them have complements.
 - Exercise 9: by listing all subgroups of $\mathbb{Z}/4 \times \mathbb{Z}/4$, that every cyclic subgroup of order $4$ has a complement and no subgroup of order $2$ has one, and the example given.
 - Exercise 14: the matrix identities, the reductions, the order $6$ of $GL_2(\mathbb{F}_2)$ and of $\langle A, B \rangle$, that $\langle A, B \rangle$ meets the kernel only in $I$, and the cube and square of the two failed lifts.
 
-**Units marked `none`, for which the script checks instances only.** Each makes a claim for all $n$, all primes or an infinite group. [[tech.split-with-a-section.eg-sign]]: for $n = 2, \dots, 6$, that the complements of $A_n$ are the subgroups generated by odd involutions, and that $(1\,2\,3\,4)$ is odd of order $4$. [[tech.split-with-a-section.eg-torsion-splits-off]]: in $\mathbb{Z} \times \mathbb{Z}/2$, on a finite window, that both subgroups named meet the torsion subgroup only in $0$ and together with it give every element of the window. [[tech.split-with-a-section.eg-retraction-of-a-free-product]]: in the model on the line, the formulas for $ab$, $b$ and $a b a^{-1}$ at sample points. [[tech.split-with-a-section.false-elementwise-coprime-kernel-splits]]: that no element of $\mathbb{Z}$ in a window maps to $1$ modulo $2$ and has order $2$ (only $0$ has finite order there). Exercise 1: that $f$ kills $(6, 4)$, $f(2, 1) = 1$, and on a window, the kernel of $\bar f$ and the two lifts of $1$. Exercise 6: on a window, that the two vectors give every element of $A$ with integer coefficients. Exercise 7: the elements of order $2$ in $SL_2(\mathbb{Z})$ with entries of absolute value at most $6$, and the surjectivity computation. Exercise 8: the product formula and the action on a window. Exercise 12: for $p = 2, 3, 5$, the two products of lifts for all $a, b$, that $Z$ is central and $H/Z$ is abelian of order $p^2$, and for odd $p$ that every element of $H$ has order $1$ or $p$ and every element of $H/Z$ lifts to its order; that $Z$ has no complement, by listing all subgroups, for $p = 2$ and $3$ only; and that $H$ is isomorphic to $D_4$ for $p = 2$. Exercise 13: on the elements of $\mathbb{Q}/\mathbb{Z}$ with denominator dividing $2^4 \cdot 3^2 \cdot 5$. Exercise 15: the number of homomorphic sections for $n = 2, 3, 4, 5$, found by searching the lifts of the Coxeter generators, and, for $n = 6$, that a search with the same relations finds none; and that $\mathrm{sgn}(\sigma) P_\sigma$ is a section for $n = 3$ and $5$. The three opening problems are not units; the script checks Problem 1's model, Problem 2 for $k = 3, \dots, 12$ (including the two lifts and the failure of $3$ for $k \ge 4$), and Problem 3's correction $h = g^{vn}$ for every lift of a generator, in each of the $33$ cases among the $28$ groups of order at most $15$ and $S_3 \times C_5$ where the quotient is cyclic and of order coprime to the kernel.
+**Units marked `attacked` only, for which the script checks instances only.** Each makes a claim for all $n$, all primes or an infinite group, or is a general argument. [[tech.split-with-a-section.eg-sign]]: for $n = 2, \dots, 6$, that each subgroup generated by an odd involution is a complement of $A_n$; for $n \le 5$ only, by listing the subgroups, that these are all the complements; and that $(1\,2\,3\,4)$ is odd of order $4$. [[tech.split-with-a-section.eg-torsion-splits-off]]: in $\mathbb{Z} \times \mathbb{Z}/2$, on a finite window, that both subgroups named meet the torsion subgroup only in $0$ and together with it give every element of the window. [[tech.split-with-a-section.eg-retraction-of-a-free-product]]: in the model on the line, the formulas for $ab$, $b$ and $a b a^{-1}$ at sample points. [[tech.split-with-a-section.false-elementwise-coprime-kernel-splits]]: that no element of $\mathbb{Z}$ in a window maps to $1$ modulo $2$ and has order $2$ (only $0$ has finite order there). Exercise 1: that $f$ kills $(6, 4)$, $f(2, 1) = 1$, on a window the kernel of $\bar f$ and the two lifts of $1$, and that $(3, 2), (1, 1)$ is a basis with $[(5, 3)] = -[(1, 1)]$. Exercise 6: on a window, that the two vectors give every element of $A$ with integer coefficients. Exercise 7: the elements of order $2$ in $SL_2(\mathbb{Z})$ with entries of absolute value at most $6$, and the surjectivity computation. Exercise 8: the product formula and the action on a window. Exercise 12: for $p = 2, 3, 5$, the commutator $h(0, 0, 1)$ of every pair of lifts of $(1, 0)$ and $(0, 1)$, that commutators depend only on cosets of $Z$, the two products of lifts for all $a, b$, that $Z$ is central and $H/Z$ is abelian of order $p^2$, and for odd $p$ that every element of $H$ has order $1$ or $p$ and every element of $H/Z$ lifts to its order; that $Z$ has no complement, by listing all subgroups, for $p = 2$ and $3$ only; and that $H$ is isomorphic to $D_4$ for $p = 2$. Exercise 13: on the elements of $\mathbb{Q}/\mathbb{Z}$ with denominator dividing $2^4 \cdot 3^2 \cdot 5$. Exercise 15: the number of homomorphic sections for $n = 2, 3, 4, 5$, found by searching the lifts of the Coxeter generators, and, for $n = 6$, that a search with the same relations finds none; and that $\mathrm{sgn}(\sigma) P_\sigma$ is a section for $n = 3$ and $5$. Exercises 2, 4, 10 and 11 are general arguments and are not checked by the script. The three opening problems are not units; the script checks Problem 1's model, Problem 2 for $k = 3, \dots, 12$ (including the two lifts and the failure of $3$ for $k \ge 4$), and Problem 3's correction $h = g^{vn}$ for every lift of a generator, in each of the $33$ cases among the $28$ groups of order at most $15$ and $S_3 \times C_5$ where the quotient is cyclic and of order coprime to the kernel.
 
-**Not checked by the script.** Exercises 2, 4, 10 and 11, which are general arguments; the near-technique comparisons other than their finite computations, which the script asserts where they are concrete (the groups $\mathbb{Z}/4 \times \mathbb{Z}/2$, $\mathbb{Z}/8 \times \mathbb{Z}/2$ and $\mathbb{Z}/9$, and $Q_8$ over its centre). The statements cited from other clusters are taken from the units named, some of them planned and not yet written.
+**Not checked by the script.** The near-technique comparisons other than their finite computations, which the script asserts where they are concrete (the groups $\mathbb{Z}/4 \times \mathbb{Z}/2$, $\mathbb{Z}/8 \times \mathbb{Z}/2$ and $\mathbb{Z}/9$, $Q_8$ over its centre, and the subgroup of $\mathbb{Z}^2$ of even coordinate sum); the argument for $\mathbb{R}$ over $\mathbb{Q}$. The statements cited from other clusters are taken from the units named, some of them planned and not yet written.

@@ -454,7 +454,49 @@ for Mx in H:
     assert v in ((1, 1, 1), (-1, -1, -1)), "eg-cube: the image fixes the line through (1,1,1)"
 assert len([Mx for Mx in cube if tuple(sum(Mx[i][j] for j in range(3)) for i in range(3)) in ((1, 1, 1), (-1, -1, -1))]) == 6, \
     "eg-cube: the stabiliser of the diagonal has order 6"
-report("tech.split-with-a-section.eg-cube-rotations-over-the-axes", "24 rotations, kernel V_4, corrected lifts form a complement fixing the diagonal")
+
+
+def matvec(Mx, v):
+    return tuple(sum(Mx[i][j] * v[j] for j in range(len(v))) for i in range(len(Mx)))
+
+
+for s in sec:
+    if sign(s) == 1:
+        # the three even elements are rotations about the diagonal: they fix (1, 1, 1)
+        assert matvec(sec[s], (1, 1, 1)) == (1, 1, 1), "eg-cube: even elements of H fix (1,1,1)"
+    else:
+        # the three odd elements are half turns about axes through midpoints of opposite edges
+        Mx = sec[s]
+        assert Gc.order(Mx) == 2, "eg-cube: odd elements of H are half turns"
+        fixed = [v for v in product((-1, 0, 1), repeat=3) if any(v) and matvec(Mx, v) == v]
+        assert len(fixed) == 2 and all(sorted(map(abs, v)) == [0, 1, 1] for v in fixed), \
+            "eg-cube: the axis of an odd element of H joins midpoints of opposite edges"
+assert sorted(fv for s in sec if sign(s) == -1
+              for fv in [v for v in product((-1, 0, 1), repeat=3) if any(v) and matvec(sec[s], v) == v][:1]) == \
+    sorted([(-1, 0, 1), (-1, 1, 0), (0, -1, 1)]), "eg-cube: the three edge axes, e.g. (1, -1, 0)"
+# the four diagonals, as the vertices modulo sign, and the action of G on them
+diags = [d for d in product((1, -1), repeat=3) if d[0] == 1]
+
+
+def on_diagonals(Mx):
+    out = []
+    for d in diags:
+        w = matvec(Mx, d)
+        w = w if w[0] == 1 else tuple(-x for x in w)
+        out.append(diags.index(w))
+    return tuple(out)
+
+
+assert len(set(on_diagonals(Mx) for Mx in cube)) == 24, "eg-cube: G acts faithfully on the four diagonals"
+for Mx in K:
+    pk = on_diagonals(Mx)
+    if Mx != ident(3):
+        assert all(pk[i] != i for i in range(4)) and all(pk[pk[i]] == i for i in range(4)), \
+            "eg-cube: K acts on the diagonals as the double transpositions V"
+for Mx in H:
+    assert on_diagonals(Mx)[diags.index((1, 1, 1))] == diags.index((1, 1, 1)), "eg-cube: H fixes the diagonal (1,1,1)"
+report("tech.split-with-a-section.eg-cube-rotations-over-the-axes",
+       "24 rotations, kernel V_4, corrected lifts form a complement fixing the diagonal; axes of H; K is V on the diagonals")
 
 # ---------------------------------------------------------------------------
 # tech.split-with-a-section.eg-retraction-of-a-free-product: the line model
@@ -506,6 +548,21 @@ for G in SMALL:
         good = good_elements(G, N, Qn)
         assert Qn.gen(good) != frozenset(Qn.E), "false-generators: no witness below order 8"
         assert G.n == 4 and len(N) == 2 and G.name == "C4", "false-generators: the only non-split case below 8 is C_4"
+# the reasons given in the text for orders 5 to 7
+for G in SMALL:
+    if G.name in ("C5", "C7"):
+        assert len(G.normal_subgroups()) == 2, "false-generators: C_5, C_7 have only the trivial normal subgroups"
+C6 = next(G for G in SMALL if G.name == "C6")
+assert len(C6.complements(C6.gen([3]))) == 1 and C6.complements(C6.gen([3]))[0] == C6.gen([2]), \
+    "false-generators: in C_6 the subgroups of orders 2 and 3 complement each other"
+V4g = next(G for G in SMALL if G.name == "C2xC2")
+for x in V4g.E:
+    if x != V4g.e:
+        assert V4g.complements(V4g.gen([x])), "false-generators: in V_4 each subgroup of order 2 has a complement"
+S3g = next(G for G in SMALL if G.name == "D3")
+A3g = S3g.gen([(1, 0)])
+assert set(S3g.complements(A3g)) == set(S3g.gen([(i, 1)]) for i in range(3)), \
+    "false-generators: in S_3, A_3 is complemented by each reflection (transposition)"
 # The stronger claim: every element of Q lifts to its order.
 H3 = heis(3)
 ZH = frozenset((0, 0, z) for z in range(3))
@@ -519,8 +576,33 @@ for G in SMALL:
             continue
         Qn = quotient(G, N)
         assert len(good_elements(G, N, Qn)) < Qn.n, "false-generators: no witness to the stronger claim up to 15"
+# The smallest witness to the stronger claim: C_4 x| C_4 over <a^2 b^2>, quotient Q_8.
+# (i, j) stands for a^i b^j, with a^4 = b^4 = e and b a b^-1 = a^-1.
+C4C4 = Grp([(i, j) for i in range(4) for j in range(4)],
+           lambda x, y: ((x[0] + (-1) ** x[1] * y[0]) % 4, (x[1] + y[1]) % 4), "C4:C4")
+a4, b4 = (1, 0), (0, 1)
+assert C4C4.n == 16 and C4C4.order(a4) == 4 and C4C4.order(b4) == 4, "false-generators: a, b of order 4"
+assert C4C4.conj(b4, a4) == C4C4.inv[a4] and C4C4.gen([a4, b4]) == frozenset(C4C4.E), \
+    "false-generators: b a b^-1 = a^-1, and a, b generate"
+z16 = C4C4.m(a4, a4, b4, b4)
+assert z16 == (2, 2) and C4C4.order(z16) == 2 and z16 in C4C4.centre(), "false-generators: a^2 b^2 is central of order 2"
+N16 = frozenset([C4C4.e, z16])
+Q16 = quotient(C4C4, N16)
+assert isomorphic(Q16, dicyclic(2)), "false-generators: G/N is Q_8"
+assert sorted(Q16.look[(2, 0)]) == [(0, 2), (2, 0)] and C4C4.order((2, 0)) == 2 and C4C4.order((0, 2)) == 2, \
+    "false-generators: the coset of order 2 has the lifts a^2, b^2, both of order 2"
+for cset in Q16.E:
+    if Q16.order(cset) == 4:
+        assert len(cset) == 2 and all(C4C4.order(g) == 4 for g in cset), "false-generators: both lifts of order 4"
+assert len([cset for cset in Q16.E if Q16.order(cset) == 4]) == 6, "false-generators: six cosets of order 4"
+assert len(good_elements(C4C4, N16, Q16)) == Q16.n, "false-generators: every element of Q_8 lifts to its order"
+assert set(C4C4.mul(g, g) for g in C4C4.E) == {(0, 0), (2, 0), (0, 2)}, "false-generators: the squares are e, a^2, b^2"
+for Hs in C4C4.subgroups():
+    if len(Hs) == 8:
+        assert {(2, 0), (0, 2), z16} <= Hs, "false-generators: a subgroup of index 2 contains a^2, b^2, a^2 b^2"
+assert C4C4.complements(N16) == [], "false-generators: N has no complement in C_4 x| C_4"
 report("tech.split-with-a-section.false-generators-lift-to-their-orders",
-       "D_4 over its centre; no witness below order 8; H_3 witnesses the stronger claim, none of order <= 15")
+       "D_4 over its centre; no witness below order 8; the stronger claim: H_3 and C_4 x| C_4 are witnesses, none of order <= 15")
 
 # ---------------------------------------------------------------------------
 # tech.split-with-a-section.false-elementwise-coprime-kernel-splits (instances only)
@@ -619,19 +701,28 @@ def in_L(v):
 for t in range(-10, 11):
     assert in_L((3 * t, 2 * t)) == (t % 2 == 0), "x.01: (3t, 2t) in L iff t even"
 assert (5 - 2, 3 - 1) == (3, 2) and not in_L((3, 2)), "x.01: the two lifts of 1 differ by the torsion element"
-report("x.tech.split-with-a-section.01", "f, its kernel and the two lifts (instances on a window)")
+# objection 9: diagonalising with the change of basis kept gives one complement
+assert 3 * 1 - 2 * 1 == 1 and (6, 4) == (2 * 3, 2 * 2), "x.01: (3,2), (1,1) is a basis of Z^2 and (6,4) = 2(3,2)"
+assert in_L((5 + 1, 3 + 1)) and f(1, 1) == -1, "x.01: [(5,3)] = -[(1,1)], so <[(1,1)]> = <[(5,3)]>"
+report("x.tech.split-with-a-section.01", "f, its kernel and the two lifts (instances on a window); the basis (3,2), (1,1)")
 
 # ---------------------------------------------------------------------------
 # Exercise 3: U(16)
 
 U16 = [u for u in range(16) if u % 2]
 assert sorted(u for u in U16 if u % 8 == 1) == [1, 9], "x.03: the kernel of reduction mod 8"
+assert sorted(set(u % 8 for u in U16)) == [1, 3, 5, 7], "x.03 step 1: reduction mod 8 is onto U(8)"
+assert all((u * v) % 8 == ((u % 8) * (v % 8)) % 8 for u in U16 for v in U16), "x.03 step 1: a homomorphism"
+assert 3 * 3 % 8 == 1 and 7 * 7 % 8 == 1 and 3 * 7 % 8 == 5, "x.03 step 2: 3, 7 of order 2 in U(8), 3 * 7 = 5"
+assert sorted(set(pow(3, i, 8) * pow(7, j, 8) % 8 for i in range(2) for j in range(2))) == [1, 3, 5, 7], \
+    "x.03 step 2: U(8) = <3> x <7>"
+assert 7 * 7 % 16 == 1, "x.03: the lift 7 does satisfy 7^2 = 1 in U(16)"
 assert 3 * 3 % 16 == 9 and 11 * 11 % 16 == 9, "x.03: both lifts of 3 square to 9"
 assert sorted(u for u in U16 if u % 8 == 3) == [3, 11], "x.03: the lifts of 3"
 assert [pow(3, j, 16) for j in range(1, 5)] == [3, 9, 11, 1], "x.03: 3 has order 4"
 assert sorted(set(pow(3, i, 16) * pow(15, j, 16) % 16 for i in range(4) for j in range(2))) == U16, \
     "x.03: U(16) = <3> x <15>"
-report("x.tech.split-with-a-section.03", "U(16): kernel {1, 9}, lifts 3 and 11 square to 9, U(16) = <3> x <15>")
+report("x.tech.split-with-a-section.03", "U(16): steps 1 and 2, kernel {1, 9}, 7^2 = 1, lifts 3 and 11 square to 9, U(16) = <3> x <15>")
 
 # ---------------------------------------------------------------------------
 # Exercise 5: Dic_3
@@ -726,6 +817,17 @@ for p in (2, 3, 5):
         for b in range(p):
             assert Hp.mul((1, 0, a), (0, 1, b)) == (1, 1, (a + b + 1) % p), "x.12: first product"
             assert Hp.mul((0, 1, b), (1, 0, a)) == (1, 1, (a + b) % p), "x.12: second product"
+    def comm(g, h):
+        return Hp.m(g, h, Hp.inv[g], Hp.inv[h])
+
+    for a in range(p):
+        for b in range(p):
+            assert comm((1, 0, a), (0, 1, b)) == (0, 0, 1), "x.12: [h(1,0,a), h(0,1,b)] = h(0,0,1) for every choice"
+    seen = {}
+    for g in Hp.E:
+        for h in Hp.E:
+            key = (g[0], g[1], h[0], h[1])
+            assert seen.setdefault(key, comm(g, h)) == comm(g, h), "x.12: commutators depend only on the cosets of Z"
     if p == 5:
         # complements would have order 25; their existence is ruled out by the commutator computation
         pass
@@ -735,7 +837,7 @@ for p in (2, 3, 5):
         assert all(Hp.order(g) in (1, p) for g in Hp.E), "x.12: exponent p"
         assert len(good_elements(Hp, Zp, Qp)) == Qp.n, "x.12: every element lifts to its order"
 assert isomorphic(heis(2), dihedral(4)), "x.12: H(F_2) is D_4"
-report("x.tech.split-with-a-section.12", "p = 2, 3, 5: products of lifts, quotient, exponent; no complement for p = 2, 3")
+report("x.tech.split-with-a-section.12", "p = 2, 3, 5: commutator of lifts, products of lifts, quotient, exponent; no complement for p = 2, 3")
 
 # ---------------------------------------------------------------------------
 # Exercise 13 (instances): the subgroup of Q/Z with denominators dividing 720

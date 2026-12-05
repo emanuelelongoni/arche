@@ -245,6 +245,10 @@ assert S4C2.conj(pidx[perm(6, (1, 2))], pidx[perm(6, (1, 3))]) == pidx[perm(6, (
 assert pidx[perm(6, (2, 3))] not in D4C2
 F20_4 = [S for S in F20.subgroups_2gen() if len(S) == 4]
 assert len(F20_4) == 5 and not any(F20.is_normal(S) for S in F20_4)
+# the conclusions of the last two rows: the core of D4 x C2 has order 8, so G/N has order 6;
+# the core of a subgroup of order 4 in F20 is trivial, so G/N is all of G
+assert len(S4C2.core(D4C2)) == 8 and len(S4C2) // len(S4C2.core(D4C2)) == 6
+assert all(F20.core(S) == {F20.e} for S in F20_4)
 done("tech.use-the-smallest-prime-divisor.eg-index-p")
 
 # --- eg-central-and-cyclic-quotient ---------------------------------------------------
@@ -277,6 +281,16 @@ small_primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
 for i, u in enumerate(small_primes):
     for v in small_primes[i + 1:]:
         assert [d for d in (1, u) if d % v == 1] == [1], (u, v)
+# counting reaches Problem 1 by a detour: n_7 in {1, 15}, n_5 in {1, 21}, 174 > 105, and
+# a subgroup of order 35 normalising P_7 (or P_5) gives n_7 (or n_5) <= 105/35 = 3
+assert [d for d in (1, 3, 5, 15) if d % 7 == 1] == [1, 15] and [d for d in (1, 3, 7, 21) if d % 5 == 1] == [1, 21]
+assert 15 * 6 + 21 * 4 == 174 > 105 and 105 // 35 == 3 < 15 and 3 < 21
+assert [d for d in (1, 5) if d % 7 == 1] == [1] and [d for d in (1, 7) if d % 5 == 1] == [1]  # order 35
+for G in (cyc(105), C5F21):
+    P5, P7 = G.cyclic_subgroups(5), G.cyclic_subgroups(7)
+    assert len(P5) == 1 and len(P7) == 1, G.name
+    P57 = G.closure(list(next(iter(P5)) | next(iter(P7))))
+    assert len(P57) == 35 and any(G.order(i) == 35 for i in P57) and P57 <= G.normaliser(next(iter(P7)))
 done("tech.use-the-smallest-prime-divisor.eg-order-pqr")
 
 # --- eg-cyclic-sylow-complement -------------------------------------------------------
@@ -400,7 +414,7 @@ N3 = D15.closure([i15[(5, 0)]])
 assert len(N3) == 3 and D15.is_normal(N3) and not N3 <= D15.centre()
 assert D15.conj(s15, i15[(5, 0)]) == i15[(10, 0)] and gcd(30, 2) == 2 and gcd(63, 2) == 1
 assert phi(3) == 2 and 63 == 3 ** 2 * 7
-done("x.tech.use-the-smallest-prime-divisor.03")
+done("x.tech.use-the-smallest-prime-divisor.03 (arithmetic, witness and a sample of order 63)")
 
 # --- Exercise 4 -----------------------------------------------------------------------
 twelve = {"C12": cyc(12), "Dic3": Dic3, "A4": A4, "C6xC2": direct(cyc(6), cyc(2)), "D6": D6}

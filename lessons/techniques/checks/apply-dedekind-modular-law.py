@@ -225,6 +225,7 @@ print("ok Problem 1 (diagonal in C2 x C2; overgroups of S3 x 1 in S3 x C3)")
 D6, r6, s6 = dihedral(6)
 sp = cyc(6, (1, 2), (3, 6), (4, 5))
 assert sp in D6.all and s6 == cyc(6, (2, 6), (3, 5))
+assert pmul(r6, s6) == sp
 K6 = D6.gen([pmul(r6, r6), sp])
 G1 = frozenset(g for g in D6.els if g[0] == 0)
 assert len(K6) == 6 and all(g[0] != 0 for g in K6 if g != D6.e)  # regular: no non-identity element fixes a point

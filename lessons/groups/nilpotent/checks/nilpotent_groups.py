@@ -343,6 +343,30 @@ assert SD16.mul(SD16.mul(s, r), s) == (3, 0)                           # s r s =
 x16 = (0, 1)
 assert Q16.order((1, 0)) == 8 and Q16.mul(x16, x16) == (4, 0) and Q16.conj((1, 0), x16) == (7, 0)
 assert [D8.involutions(), SD16.involutions(), Q16.involutions()] == [9, 5, 1]
+# D_4: r^a commutes with s exactly for a in {0, 2}; no reflection r^b s commutes with r
+assert [a for a in range(4) if D4.mul((a, 0), s) == D4.mul(s, (a, 0))] == [0, 2]
+assert all(D4.mul(r, (b, 1)) == ((b + 1) % 4, 1) and D4.mul((b, 1), r) == ((b - 1) % 4, 1) for b in range(4))
+assert all(D4.mul(r, (b, 1)) != D4.mul((b, 1), r) for b in range(4))
+# D_8, SD_16, Q_16: A = <a> cyclic of order 8, index 2; g outside A conjugates a^m to a^(um),
+# [a^m, g] = a^((u-1)m), [y, a] = a^(1-u); Z_1 = <a^4>, Z_2 = <a^2>, gamma_2 = <a^2>, gamma_3 = <a^4>
+for G, u in ((D8, -1), (SD16, 3), (Q16, -1)):
+    a = (1, 0)
+    A = cyclic_sub(G, a)
+    assert len(A) == 8
+    for g in G.elements:
+        for m in range(8):
+            if g in A:
+                assert G.comm(power(G, a, m), g) == G.e
+            else:
+                assert G.conj(power(G, a, m), g) == power(G, a, u * m)
+                assert G.comm(power(G, a, m), g) == power(G, a, (u - 1) * m)
+        if g not in A:
+            assert G.comm(g, a) == power(G, a, 1 - u)
+            assert G.comm(g, a) not in cyclic_sub(G, a, 4)
+    a2, a4 = cyclic_sub(G, a, 2), cyclic_sub(G, a, 4)
+    assert G.upper() == [E(G), a4, a2, G.set] and G.lower() == [G.set, a2, a4, E(G)]
+    assert len(G) // len(a2) == 4 and quotient_is_abelian(G, a2)
+assert D8.comm((3, 1), r) == (2, 0)                                    # [y, r] = r^2 in D_8
 done("grp.nilpotent.eg-groups-of-order-8-and-16")
 
 # --- grp.nilpotent.eg-s3-a4-s4-three-ways -------------------------------------------
@@ -449,6 +473,19 @@ for N in nd8:
     if len(N) > 1:
         assert r4 <= N and D8.nilclass(N) <= 2
 assert sub_of(D8, cyclic_sub(D8, r)).nilclass() == 1 and D8.nilclass(r2) == 1 and len(D8) // len(r2) == 4
+# (b): no proper subgroup and no proper quotient of class 3 (checked above: all have class <= 2)
+# (a), the alternative accepted: C_3 x D_8 with {e} x D_8 and the quotient by C_3 x {e}
+C3D8 = direct(C3, D8)
+H3 = frozenset((0, g) for g in D8.elements)
+N3 = frozenset((a, D8.e) for a in range(3))
+assert C3D8.nilclass() == 3 and sub_of(C3D8, H3).nilclass() == 3 and len(H3) < len(C3D8)
+assert C3D8.is_normal(N3) and C3D8.nilclass(N3) == 3
+# (c): the N != D_8 with D_8/N abelian are exactly the four normal subgroups containing <r^2>
+assert D8.lower()[1] == r2
+abelian_quot = {N for N in nd8 if N != D8.set and D8.nilclass(N) is not None and D8.nilclass(N) <= 1}
+expected = {r2, cyclic_sub(D8, r), D8.gen({(2, 0), s}), D8.gen({(2, 0), (1, 1)})}
+assert abelian_quot == expected and len(expected) == 4 and all(r2 <= N for N in expected)
+assert all(D8.nilclass(N) == 1 for N in expected)                      # class exactly 1
 done("x.grp.nilpotent.nilpotent-groups.02")
 
 # --- x.grp.nilpotent.nilpotent-groups.04 ------------------------------------------------
@@ -463,6 +500,7 @@ for G in (D4, Q8, big, D8):                                                     
 done("x.grp.nilpotent.nilpotent-groups.04")
 
 # --- x.grp.nilpotent.nilpotent-groups.06 ------------------------------------------------
+assert [len(G.centre()) for G in (S3, D5, A4, D6, Dic3)] == [1, 1, 1, 2, 2]    # the orders of the centres
 for G in (S3, D5, A4):
     assert G.centre() == E(G) and G.nilclass() is None
 assert len(D5) == 10 and len(A4) == 12
@@ -579,4 +617,10 @@ for G in small_non_nilpotent:
     assert any(len(N) > 1 and N & Z == E(G) for N in G.normal_subgroups()), G.name
     invariants.add((len(G), len(Z), G.involutions(), max(G.order(x) for x in G.elements)))
 assert len(invariants) == len(small_non_nilpotent)                     # pairwise non-isomorphic
+# Exercise 16, Step 4 instance: C_3 x S_3 has centre C_3 x {e}, and I = {e} x A_3 is normal, meets it in e
+assert C3S3.centre() == frozenset((a, S3.e) for a in range(3))
+I16 = frozenset((0, x) for x in A3)
+assert C3S3.is_normal(I16) and I16 & C3S3.centre() == E(C3S3)
+t16 = (0, P([(1, 2)], 3))
+assert all(C3S3.conj(k, t16) == C3S3.inv(k) for k in I16)
 print("ok instances: direct sum of dihedral groups, Exercises 12, 14, 15, 16")

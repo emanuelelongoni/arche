@@ -32,6 +32,7 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 | `06-dedekind-law.md` | 14 | 25 | 0 | none |
 | `07-conjugation.md` | 19 | 37 | 0 | none |
 | `08-normal-subgroups.md` | 21 | 21 | 0 | none |
+| `09-normal-calculus.md` | 21 | 0 | 0 | none (not yet attacked) |
 
 ## Second run (5 December 2026)
 
@@ -40,6 +41,7 @@ The first run was cut off on 4 December. In the second run every subagent (write
 ## Departures from the blueprint
 
 - `08-normal-subgroups.md`: adds `grp.cosets.move-past-normal` (moving an element past a normal subgroup), the false statement `grp.cosets.false-generator-test-without-inverses`, and a second proof of the generator test by induction on word length. The generator test is stated with its weakest hypotheses: the inverse checks may be dropped when every generator of G has finite order, when N is finite or when [G:N] is finite. The example hunt for g H g^{-1} strictly inside H uses permutations of Z rather than lesson 7's affine maps.
+- `09-normal-calculus.md`: defines `grp.cosets.permutable-subgroups`, which the blueprint places in lesson 04; lesson 04 only cites it, so the definition lives here. Adds the theorem `grp.cosets.maximal-permutable-normal` (a maximal subgroup that permutes with every subgroup is normal; no finiteness needed), four examples, second proofs of the normal lattice and of the cyclic-normal-subgroup theorem, and a proof by hand for the group of order 16 that is the smallest witness of `grp.cosets.false-permutable-is-normal`. The exercise theme on g n g^{-1} n^{-1} lying in N is not set here.
 
 - When this session began the blueprint was not in the checkout, so a planning subagent wrote a fallback route, `plan.yaml`. The blueprint arrived before any lesson was started, and the route above follows the blueprint. `plan.yaml` is kept only as the fallback for lessons the blueprint has not yet planned; no id in it has been used.
 - The prompt asked for attackers, and writers of lessons marked hard, on a stronger model. That model's allowance was exhausted at about 18:15 UTC and does not return before this session's deadline, so from then on every attacker and writer runs on the session's own model. Attacks are still by a fresh agent, given only the lesson file.

@@ -493,7 +493,7 @@ So $B$ is permutable and not normal. (In this group any two subgroups permute; t
 
 *No smaller witness.* An abelian group has every subgroup normal. The non-abelian groups of order less than $16$ are $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, the dicyclic group of order $12$ and $D_7$ ([[grp.classification.order-up-to-15]]); the check script tests every subgroup of each and finds no permutable subgroup that is not normal.
 
-*Where the argument fails.* Permuting with every subgroup gives $X B = B X$ as sets; normality would need $x B = B x$ for each single element $x$, a much finer condition. Here $a B = \lbrace a, ab \rbrace$ and $B a = \lbrace a, ba \rbrace = \lbrace a, a^5 b \rbrace$, different sets, while $\langle a \rangle B = B \langle a \rangle = G$. Permutable subgroups are not far from normal ones: in a finite group they are subnormal, a fact proved in a later cluster.
+*Where the argument fails.* Permuting with every subgroup gives $X B = B X$ as sets; normality would need $x B = B x$ for each single element $x$, a much finer condition. Here $a B = \lbrace a, ab \rbrace$ and $B a = \lbrace a, ba \rbrace = \lbrace a, a^5 b \rbrace$, different sets, while $\langle a \rangle B = B \langle a \rangle = G$. Permutable subgroups are still close to normal ones: in a finite group every permutable subgroup is subnormal (a theorem of Ore, not proved here; see [[grp.series.subnormal-subgroup]] for the notion).
 
 <!-- unit: kind=false-statement id=grp.cosets.false-normal-product-has-normal-factor check=script -->
 **False: "if $H, K \le G$ and $HK$ is a normal subgroup of $G$, then $H$ or $K$ is normal."**

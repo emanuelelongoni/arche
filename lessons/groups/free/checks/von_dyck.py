@@ -422,6 +422,15 @@ for p, n, u in ((7, 3, 2), (5, 4, 2)):
     assert all(Aff.value(w, {"a": affine(p, 1, 1), "b": affine(p, u, 0)}) == Aff.e
                for w in ["a" * p, "b" * n, "baB" + "A" * u])
     assert Aff.mul(Aff.mul(affine(p, u, 0), affine(p, 1, 1)), Aff.inv(affine(p, u, 0))) == affine(p, 1, 2)
+# Z/7: the 21 maps x -> 2^j x + k are different, closed under composition, and each is
+# (x -> x + 1)^k after (x -> 2x)^j; they are the group the two maps generate
+maps21 = {affine(7, pow(2, j), k) for j in range(3) for k in range(7)}
+assert len(maps21) == 21 and pow(2, 3, 7) == 1
+assert all(compose(f, g) in maps21 for f in maps21 for g in maps21)
+Aff21 = Group([affine(7, 1, 1), affine(7, 2, 0)], compose, tuple(range(7)))
+assert set(Aff21.elts) == maps21
+assert all(compose(Aff21.pow(affine(7, 1, 1), k), Aff21.pow(affine(7, 2, 0), j)) == affine(7, pow(2, j), k)
+           for j in range(3) for k in range(7))
 assert [pow(2, k, 5) for k in range(1, 5)] == [2, 4, 3, 1]      # 2 has order 4 mod 5
 assert len(Group([affine(5, 1, 1), affine(5, 2, 0)], compose, tuple(range(5)))) == 20
 # t = 4: in G(7, 3, 4) replace b by b^2; b^2 a b^-2 = a^16 = a^2, and b = (b^2)^2
@@ -620,7 +629,33 @@ for n in range(1, 25):
     sol = S3.solutions("rs", ["r" * n, "ss", "srsr"])
     assert len(sol) == 4 + 6 * (n % 2 == 0) + 6 * (n % 3 == 0)
     assert len([p for p in sol if S3.generates(list(p))]) == (6 if n % 3 == 0 else 0)
-done("x.grp.free.von-dyck.15", "(instances n <= 24 only)")
+
+
+def dihedral_pairs(m):
+    """D_m for every m >= 1 as pairs (j, k) standing for sigma^j rho^k."""
+    return Group([(0, 1 % m), (1, 0)],
+                 lambda x, y: ((x[0] + y[0]) % 2, ((-1) ** y[0] * x[1] + y[1]) % m), (0, 0))
+
+
+# "What else a reader might find": |Hom(D_n, D_m)| = m gcd(n, m) + gcd(n, m, 2) gcd(m, 2)
+# + 2m gcd(m, 2) [2 | n], checked for n <= 24 and m <= 12, with the three parts counted apart
+hom_count = {}
+for m in range(1, 13):
+    Dm = dihedral_pairs(m)
+    assert len(Dm) == 2 * m
+    rot = lambda x: x[0] == 0
+    for n in range(1, 25):
+        sol = Dm.solutions("rs", ["r" * n, "ss", "srsr"])
+        hom_count[n, m] = len(sol)
+        assert len([p for p in sol if rot(p[0]) and not rot(p[1])]) == m * gcd(n, m)
+        assert len([p for p in sol if rot(p[0]) and rot(p[1])]) == gcd(gcd(n, m), 2) * gcd(m, 2)
+        assert len([p for p in sol if not rot(p[0])]) == (2 * m * gcd(m, 2) if n % 2 == 0 else 0)
+    if m == 3:
+        assert [hom_count[n, 3] for n in range(1, 25)] == [4 + 6 * (n % 2 == 0) + 6 * (n % 3 == 0)
+                                                          for n in range(1, 25)]
+assert [hom_count[1, m] for m in range(1, 9)] == [2, 4, 4, 6, 6, 8, 8, 10]
+assert hom_count[1, 3] == 4 and hom_count[1, 5] == 6
+done("x.grp.free.von-dyck.15", "(instances n <= 24, and m <= 12 for D_m, only)")
 
 # --- x.grp.free.von-dyck.16 (the formula on four groups) ------------------------------------
 for H, k, total in ((S3, 3, 18), (S4, 5, 120), (Q8, 5, 40), (D4, 5, 40)):

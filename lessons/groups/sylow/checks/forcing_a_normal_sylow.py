@@ -332,6 +332,18 @@ G351 = affine_group(F27, add27, mul27, [z13])
 # --- x.grp.sylow.forcing-a-normal-sylow.05 ----------------------------------------------
 assert allowed(80, 5) == [1, 16] and 15 % 5 == 0
 assert G80.order() == 80 and n_p(G80, 5) == 16 and n_p(G80, 2) == 1
+# F_2[t]/(t^4 + t + 1) is a field: t^4 + t + 1 has no root in F_2, the only irreducible quadratic
+# over F_2 is t^2 + t + 1, its square is t^4 + t^2 + 1, and every non-zero element is invertible
+assert all((x ** 4 + x + 1) % 2 == 1 for x in (0, 1))
+quads = [(c0, c1) for c0 in range(2) for c1 in range(2) if all((x * x + c1 * x + c0) % 2 for x in (0, 1))]
+assert quads == [(1, 1)]
+sq = [0] * 5
+for i, u in enumerate((1, 1, 1)):
+    for j, w in enumerate((1, 1, 1)):
+        sq[i + j] = (sq[i + j] + u * w) % 2
+assert sq == [1, 0, 1, 0, 1] and sq != [1, 1, 0, 0, 1]
+zero16 = (0, 0, 0, 0)
+assert len(F16) == 16 and all(any(mul16(x, y) == one16 for y in F16) for x in F16 if x != zero16)
 done("x.grp.sylow.forcing-a-normal-sylow.05")
 
 # --- x.grp.sylow.forcing-a-normal-sylow.06 ----------------------------------------------
@@ -444,6 +456,8 @@ assert UNF[0] == 12 and all(prime_power(n) or forced_primes(n) for n in range(2,
 assert 4 * 2 == 8 and 12 - 8 == 4
 S4 = SymmetricGroup(4)
 assert n_p(S4, 2) == 3 and n_p(S4, 3) == 4
+assert all(prime_power(n) or forced_primes(n) for n in range(2, 24) if n != 12)
+assert not prime_power(12) and forced_primes(12) == []
 done("x.grp.sylow.forcing-a-normal-sylow.15")
 
 # --- x.grp.sylow.forcing-a-normal-sylow.16 ----------------------------------------------

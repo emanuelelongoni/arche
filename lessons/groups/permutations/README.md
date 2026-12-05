@@ -14,7 +14,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 6. `06-alternating-group.md`: the alternating group and its generators.
 7. `07-cayley.md`: Cayley's theorem and the regular representation.
 8. `08-class-splitting.md`: conjugacy classes of A_n (hard).
-9. `09-s4-and-a4.md`: S_4 and A_4 (planned).
+9. `09-s4-and-a4.md`: S_4 and A_4.
 10. `10-a5-simple.md`: A_5 is simple (planned, hard).
 11. `11-an-simple.md`: A_n is simple for n >= 5; normal subgroups of S_n (planned, hard).
 12. `12-small-index.md`: subgroups of small index (planned).
@@ -35,6 +35,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 | 06 | 19 | not yet attacked | | |
 | 07 | 21 | not yet attacked | | |
 | 08 | 20 | 23 (two rounds) | 0 | none |
+| 09 | 16 | not yet attacked | | |
 
 ## Second run (5 December 2026)
 

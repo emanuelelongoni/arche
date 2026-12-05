@@ -43,6 +43,22 @@ techniques:
   - x.grp.permutations.class-splitting.20
   near:
   - tech.conjugate-by-relabelling
+- id: tech.index-two-contains-squares
+  name: A subgroup of index 2 contains every square
+  move: If [G:H] = 2 then G/H has order 2, so g^2 lies in H for every g; to rule out a subgroup of index 2, find squares that generate G.
+  instances:
+  - grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square
+  - x.grp.permutations.s4-and-a4.16
+  - grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements
+  near:
+  - tech.abelianise
+- id: tech.intersect-two-normal-subgroups
+  name: Intersect with a normal subgroup and count
+  move: Given a subgroup H and a normal subgroup N, look at H ∩ N (normal in H) and count with |HN| = |H||N|/|H ∩ N|.
+  instances:
+  - x.grp.permutations.s4-and-a4.10
+  - x.grp.permutations.s4-and-a4.13
+  near: []
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -50,4 +66,6 @@ requests:
 - what: 'The blueprint lists technique ids that are not in lessons/techniques/registry.yaml (for lesson 1: tech.follow-one-point, tech.strong-induction-on-size, tech.transport-of-structure, tech.check-pointwise;
     for lesson 2: tech.work-cycle-by-cycle, tech.model-a-cycle-as-z-mod-k, tech.reduce-exponent-mod-order). Lessons tag only registry ids and describe these moves in words. The lesson-2 moves are proposed
     above under techniques; please add the blueprint ids to the registry or remove them from the blueprint.'
+- what: Lesson 09 (S_4 and A_4) states grp.permutations.normal-iff-union-of-classes (cited earlier by lesson 03), which overlaps grp.cosets.normal-union-of-classes (it adds the converse), and several S_4/A_4
+    facts overlap the zoo data sheets (grp.zoo.s4-quotient-by-v4, grp.zoo.a4-subgroup-lattice). The lesson links them by id; please decide which units are canonical.
 notes: []

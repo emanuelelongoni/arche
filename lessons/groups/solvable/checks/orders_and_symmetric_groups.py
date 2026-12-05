@@ -439,6 +439,7 @@ done(u)
 # ---------------------------------------------------------------- exercises
 
 u = "x.grp.solvable.orders-and-symmetric-groups.01"
+assert [len(H) for H in sym(1).series()] == [1]
 assert [len(H) for H in sym(2).series()] == [2, 1]
 assert [len(H) for H in sym(3).series()] == [6, 3, 1]
 assert [len(H) for H in sym(4).series()] == [24, 12, 4, 1]

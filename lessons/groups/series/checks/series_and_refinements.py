@@ -506,6 +506,15 @@ for nm, G in order8.items():
             top_c2.add(nm)
 assert top_c4 == {"C8", "C4xC2"}
 assert top_c2 == {"C8", "C4xC2", "D4", "Q8"}
+# (a) for D4 and Q8: the only normal subgroup of order 2 is the centre, and every
+# element squares into it, so every element of the quotient has order at most 2
+for nm in ("D4", "Q8"):
+    G = order8[nm]
+    Zc = G.centre()
+    assert [N for N in G.subgroups() if len(N) == 2 and G.is_normal(N, G.all)] == [Zc]
+    assert all(G.mul(g, g) in Zc for g in G.elements)
+rD4 = cyc(4, (1, 2, 3, 4))
+assert D4.centre() == D4.gen([D4.mul(rD4, rD4)])
 # D4 and Q8 by their quotients by the centre
 for nm in ("D4", "Q8"):
     G = order8[nm]

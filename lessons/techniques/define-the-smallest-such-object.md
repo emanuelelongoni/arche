@@ -10,7 +10,7 @@ near:
   - tech.choose-an-extremal-object
 checks:
   scripts: [checks/define-the-smallest-such-object.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 17, open: 0}
 ---
 
 # Define the smallest (or largest) object with a property
@@ -19,7 +19,7 @@ Notation used throughout. Permutations compose right to left. $D_n$, for $n \ge 
 
 $$V = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace ,$$
 
-a normal subgroup of order $4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]). For elements $a, b$ of a group, $[a,b] = a b a^{-1} b^{-1}$ ([[grp.solvable.commutator]]); it satisfies $[a,b]\,ba = ab$. "Smallest" and "largest" always mean with respect to inclusion: a smallest member of a family is one contained in every member, and a largest member is one that contains every member.
+a normal subgroup of order $4$. The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]). For elements $a, b$ of a group, $[a,b] = a b a^{-1} b^{-1}$ ([[grp.solvable.commutator]]); it satisfies $[a,b]\,ba = ab$. "Smallest" and "largest" always mean with respect to inclusion: a smallest member of a family is one contained in every member, and a largest member is one that contains every member.
 
 ## Three problems first
 
@@ -32,7 +32,7 @@ Try each problem before opening its solution.
 
 *Existence.* Let $\mathcal{E}$ be the set of equivalence relations on $X$ that contain $R$. It is not empty, because $X \times X$, which relates every pair, is one of them. Let $E$ be the intersection of all members of $\mathcal{E}$. Then $E$ contains $R$, since every member does. It is reflexive, since every member contains each pair $(x, x)$. It is symmetric: if $(x, y) \in E$ then $(x, y)$ lies in every member, so $(y, x)$ does too. It is transitive in the same way. So $E \in \mathcal{E}$, and by its definition $E$ is contained in every member of $\mathcal{E}$.
 
-*Description from the inside.* Call $x$ and $y$ *linked* if there is a finite sequence $x = x_0, x_1, \dots, x_k = y$, with $k \ge 0$, in which each consecutive pair $(x_{i-1}, x_i)$ or its reverse lies in $R$. Linking is an equivalence relation: $k = 0$ gives reflexivity, reading a sequence backwards gives symmetry, and joining two sequences end to end gives transitivity. It contains $R$, with $k = 1$. So linking is a member of $\mathcal{E}$, and $E$ is contained in it. Conversely, every member of $\mathcal{E}$ contains each step of a linking sequence, by symmetry when the step is reversed, and so, by transitivity, contains the pair $(x, y)$ at its two ends. So linking is contained in $E$, and $E$ is the relation "linked".
+*Description from the inside.* Call $x$ and $y$ *linked* if there is a finite sequence $x = x_0, x_1, \dots, x_k = y$, with $k \ge 0$, in which each consecutive pair $(x_{i-1}, x_i)$ or its reverse lies in $R$. Linking is an equivalence relation: $k = 0$ gives reflexivity, reading a sequence backwards gives symmetry, and joining two sequences end to end gives transitivity. It contains $R$, with $k = 1$. So linking is a member of $\mathcal{E}$, and $E$ is contained in it. Conversely, every member of $\mathcal{E}$ contains each step of a linking sequence, by symmetry when the step is reversed, and so, by transitivity, contains the pair $(x, y)$ at its two ends (for $k = 0$ the pair is $(x, x)$, which it contains by reflexivity). So linking is contained in $E$, and $E$ is the relation "linked".
 
 *The example.* $1$ is linked to $2$ and $2$ to $3$; $4$ is linked to $5$; nothing else is linked. The classes of $E$ are $\lbrace 1, 2, 3 \rbrace$, $\lbrace 4, 5 \rbrace$ and $\lbrace 6 \rbrace$.
 
@@ -56,7 +56,7 @@ Try each problem before opening its solution.
 <details>
 <summary>Solution</summary>
 
-*Existence.* Let $\mathcal{P}$ be the set of normal subgroups of $G$ whose order is a power of $p$. It contains $\lbrace e \rbrace$. If $N$ and $K$ are in $\mathcal{P}$, then $NK$ is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]); it is normal because $g\,nk\,g^{-1} = (gng^{-1})(gkg^{-1})$; and its order $|N|\,|K| / |N \cap K|$ ([[grp.cosets.product-formula]]) divides $|N|\,|K|$, so it is a power of $p$. So $\mathcal{P}$ is closed under products of two members. Since $G$ is finite, $\mathcal{P}$ is finite; let $O$ be the product of all its members, taken two at a time. Then $O \in \mathcal{P}$ and $O$ contains every member. It is written $O_p(G)$.
+*Existence.* Let $\mathcal{P}$ be the set of normal subgroups of $G$ whose order is a power of $p$. It contains $\lbrace e \rbrace$. If $N$ and $K$ are in $\mathcal{P}$, then $NK$ is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]); it is normal because $g\,nk\,g^{-1} = (gng^{-1})(gkg^{-1})$; and its order $|N|\,|K| / |N \cap K|$ ([[grp.cosets.product-formula]]) divides $|N|\,|K|$, so it is a power of $p$. So $\mathcal{P}$ is closed under products of two members. Since $G$ is finite, $\mathcal{P}$ is finite: list its members as $N_1, \dots, N_k$ and put $O = N_1 N_2 \cdots N_k$. By induction on $j$, using closure under products of two members, $N_1 \cdots N_j$ is a member for each $j$; so $O \in \mathcal{P}$, and $O$ contains every $N_i$. It is written $O_p(G)$.
 
 *Description from the inside.* $O_p(G)$ is the intersection of the Sylow $p$-subgroups of $G$. A normal $p$-subgroup $N$ lies in some Sylow $p$-subgroup $P$ ([[grp.sylow.containment]]), hence in each conjugate $gPg^{-1}$, since $N = gNg^{-1}$; and every Sylow $p$-subgroup is such a conjugate ([[grp.sylow.conjugacy]]). So $O_p(G)$ lies in the intersection. Conversely the intersection is a $p$-group, and it is normal because conjugation permutes the Sylow $p$-subgroups; so it is a member of $\mathcal{P}$ and lies in $O_p(G)$.
 
@@ -104,16 +104,16 @@ The words are the clearest cue: "the subgroup generated by", "the normal closure
 What looks like the cue and is not:
 
 - **"A maximal subgroup", "a minimal normal subgroup".** Maximal and minimal are not largest and smallest. There may be several, and they need not be comparable; the family has no closure property. These come from [[tech.choose-an-extremal-object]], or in infinite groups from [[tech.take-a-maximal-object-by-zorn]]. See the first false statement below.
-- **"A subgroup of smallest order with …".** A smallest order is a number; the subgroups that reach it may be several. The move needs the family to be closed under intersections, and then the smallest member under inclusion is also the one of smallest order; the converse does not hold.
+- **"A subgroup of smallest order with …".** A smallest order is a number; the subgroups that reach it may be several. The move needs the family to be closed under intersections, and then the smallest member under inclusion is also the one of smallest order. Without that closure, a member of least order, even the only one, need not lie in the other members: among the non-trivial subgroups of $C_6$ the subgroup of order $2$ is the only one of least order, and it does not lie in the subgroup of order $3$.
 - **"The largest abelian (or cyclic) …".** A join of abelian subgroups need not be abelian. See the second false statement.
 - **A family closed only under finite intersections, in an infinite group.** The subgroups of finite index in $\mathbb{Z}$ are such a family; see the third false statement.
 - **A set defined directly by a condition on elements**, such as the centre, a centraliser or a kernel. It is already an explicit set; to see that it is a subgroup is a subgroup test, and nothing has to be minimised. That is [[tech.measure-the-failure-with-a-subgroup]].
 
 ## Worked instances
 
-The six instances are in order of increasing disguise. In the first the cue is the definition itself; in the last the statement is about quotients and homomorphisms and does not mention a smallest subgroup.
+The six instances are in order of increasing disguise. In the first two the cue is the definition itself. In the third and fourth the claim says "largest" in so many words, and the work is in the closure step. In the fifth the question asks for a least upper bound and does not say "smallest". In the last the statement is about quotients and homomorphisms and does not mention a smallest subgroup.
 
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-generated-subgroup check=script -->
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-generated-subgroup check=attacked,script -->
 **The subgroup generated by a set.** *Serves* [[grp.foundations.generated-subgroup]].
 
 Let $S$ be a subset of a group $G$. The subgroups of $G$ that contain $S$ form a family that contains $G$, and the intersection of any collection of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]). So their intersection $\langle S \rangle$ is a subgroup containing $S$, and it lies in every subgroup containing $S$.
@@ -122,7 +122,7 @@ Let $S$ be a subset of a group $G$. The subgroups of $G$ that contain $S$ form a
 
 *An example in which the two halves meet.* In $S_4$ take $S = \lbrace (1\,2\,3),\ (1\,2)(3\,4) \rbrace$. From outside: both elements are even, so $A_4$ is a subgroup containing $S$, and $\langle S \rangle \subseteq A_4$. From inside: $\langle S \rangle$ contains an element of order $3$ and an element of order $2$, so by [[grp.cosets.lagrange]] its order is divisible by $6$ and divides $12$. But $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $\langle S \rangle = A_4$, and no word had to be written down.
 
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-normal-closure check=script -->
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-normal-closure check=attacked,script -->
 **The normal closure.** *Serves* [[grp.cosets.normal-closure]].
 
 Let $S \subseteq G$. The normal subgroups containing $S$ form a family that contains $G$, and an intersection of normal subgroups is normal: if $x$ lies in each of them, so does $gxg^{-1}$. So there is a smallest normal subgroup containing $S$, the *normal closure* of $S$.
@@ -131,18 +131,7 @@ Let $S \subseteq G$. The normal subgroups containing $S$ form a family that cont
 
 *In $D_4$.* Take $S = \lbrace s \rbrace$. The subgroup generated by $s$ is $\lbrace e, s \rbrace$, which is not normal: from $s r^{-1} = r s$ we get $r s r^{-1} = r^2 s$. The conjugates of $s$ are $s$ and $r^2 s$, and they generate $\lbrace e, s, r^2 s, r^2 \rbrace$, of order $4$. That is the normal closure. In $D_5$ the conjugates of $s$ are all five reflections, and the normal closure is the whole of $D_5$, since a product of two different reflections is a non-trivial rotation, which generates the rotations because $5$ is prime.
 
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-joins-in-the-subgroup-lattice check=script -->
-**Least upper bounds of subgroups.** *Serves* [[grp.order.intersection-structure]], [[grp.order.complete-lattice]] and [[grp.order.subgroup-lattice]].
-
-*Question.* Do any two subgroups $H$ and $K$ of a group have a least upper bound among the subgroups, that is, a subgroup containing both that lies inside every subgroup containing both? Does any family of subgroups?
-
-The question does not say "smallest subgroup containing", but that is what a least upper bound is. The subgroups containing $H \cup K$ form a family that contains $G$ and is closed under intersections, so the smallest of them exists: it is $\langle H \cup K \rangle$, the join of $H$ and $K$ ([[grp.foundations.join-of-subgroups]]). The same argument applies to the union of any family of subgroups. Greatest lower bounds are intersections. So the subgroups of a group, ordered by inclusion, form a complete lattice.
-
-Nothing in the argument used groups beyond the closure of subgroups under intersection. Any family of subsets of a set $X$ that contains $X$ and is closed under intersections is a complete lattice under inclusion: the meet of a collection is its intersection, and the join is the intersection of all members containing its union. The same reasoning gives the equivalence relations of Problem 1 and the normal subgroups their lattices ([[grp.order.normal-subgroup-lattice]]).
-
-*What the join is not.* In $S_3$ let $H = \langle (1\,2) \rangle$ and $K = \langle (1\,3) \rangle$. The union $H \cup K$ has $3$ elements and the product set $HK$ has $4$; neither is a subgroup. The join is $S_3$, since a subgroup containing two transpositions has even order greater than $2$ and so has order $6$ ([[grp.cosets.lagrange]]). The description from the inside of a join is words in $H \cup K$, and only when $HK = KH$ is it the product set ([[grp.order.join-of-subgroups]]).
-
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-core-two-ways check=script -->
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-core-two-ways check=attacked,script -->
 **The core, from above and from below.** *Serves* [[grp.cosets.core]].
 
 Let $H \le G$. *Claim: among the normal subgroups of $G$ contained in $H$ there is a largest, and it is $\bigcap_{g \in G} gHg^{-1}$.*
@@ -155,7 +144,7 @@ Let $H \le G$. *Claim: among the normal subgroups of $G$ contained in $H$ there 
 
 Here the move and [[tech.combine-all-conjugates]] meet. The move gives existence with no formula; intersecting the conjugates gives the formula, and the formula is what shows, with [[tech.act-on-cosets]], that the core is the kernel of the action of $G$ on the cosets of $H$.
 
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-fitting-subgroup check=script -->
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-fitting-subgroup check=attacked,script -->
 **The Fitting subgroup: closure under joins is a theorem.** *Serves* [[grp.nilpotent.fitting-subgroup]].
 
 Let $G$ be finite. *Claim: $G$ has a largest nilpotent normal subgroup $F(G)$.*
@@ -164,9 +153,20 @@ The nilpotent normal subgroups form a family containing $\lbrace e \rbrace$. If 
 
 The shape is that of Problem 3, but the closure step is no longer a count of orders. That a product of two nilpotent normal subgroups is nilpotent is a real theorem, and for abelian normal subgroups the corresponding statement is false (see below). The finiteness was used too: in an infinite group the join of infinitely many nilpotent normal subgroups need not be nilpotent ([[grp.nilpotent.false-fitting-in-infinite-groups]]).
 
-*From the inside.* $F(G)$ is the product of the subgroups $O_p(G)$ of Problem 3 over the primes $p$ dividing $|G|$ ([[grp.nilpotent.fitting-as-product-of-p-cores]]). *In $S_4$:* a non-trivial nilpotent group has non-trivial centre ([[grp.nilpotent.nilpotent-group]]), and $A_4$ and $S_4$ have trivial centre; $V$ is abelian, so nilpotent. So the nilpotent normal subgroups are $\lbrace e \rbrace$ and $V$, and $F(S_4) = V = O_2(S_4)\,O_3(S_4)$.
+*From the inside.* $F(G)$ is the product of the subgroups $O_p(G)$ of Problem 3 over the primes $p$ dividing $|G|$ ([[grp.nilpotent.fitting-as-product-of-p-cores]]). *In $S_4$:* a non-trivial nilpotent group has non-trivial centre ([[grp.nilpotent.normal-meets-centre]]), and $A_4$ and $S_4$ have trivial centre; $V$ is abelian, so nilpotent. So the nilpotent normal subgroups are $\lbrace e \rbrace$ and $V$, and $F(S_4) = V = O_2(S_4)\,O_3(S_4)$.
 
-<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-largest-quotient-killing-a-set check=script -->
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-joins-in-the-subgroup-lattice check=attacked,script -->
+**Least upper bounds of subgroups.** *Serves* [[grp.order.intersection-structure]], [[grp.order.complete-lattice]] and [[grp.order.subgroup-lattice]].
+
+*Question.* Do any two subgroups $H$ and $K$ of a group have a least upper bound among the subgroups, that is, a subgroup containing both that lies inside every subgroup containing both? Does any family of subgroups?
+
+The question does not say "smallest subgroup containing", but that is what a least upper bound is. The subgroups containing $H \cup K$ form a family that contains $G$ and is closed under intersections, so the smallest of them exists: it is $\langle H \cup K \rangle$, the join of $H$ and $K$ ([[grp.foundations.join-of-subgroups]]). The same argument applies to the union of any family of subgroups. Greatest lower bounds are intersections. So the subgroups of a group, ordered by inclusion, form a complete lattice.
+
+Nothing in the argument used groups beyond the closure of subgroups under intersection. Any family of subsets of a set $X$ that contains $X$ and is closed under intersections is a complete lattice under inclusion: the meet of a collection is its intersection, and the join is the intersection of all members containing its union. The same reasoning gives the equivalence relations of Problem 1 and the normal subgroups their lattices ([[grp.order.normal-subgroup-lattice]]).
+
+*What the join is not.* In $S_3$ let $H = \langle (1\,2) \rangle$ and $K = \langle (1\,3) \rangle$. The union $H \cup K$ has $3$ elements and the product set $HK$ has $4$; neither is a subgroup. The join is $S_3$, since a subgroup containing two transpositions has even order greater than $2$ and so has order $6$ ([[grp.cosets.lagrange]]). The description from the inside of a join is words in $H \cup K$, and only when $HK = KH$ is it the product set ([[grp.order.join-of-subgroups]]).
+
+<!-- unit: kind=example id=tech.define-the-smallest-such-object.eg-largest-quotient-killing-a-set check=attacked,script -->
 **The largest quotient in which a set dies.** *Serves* [[grp.free.presentation-is-largest-model]] and [[grp.free.presentation]].
 
 *Question.* Let $R$ be a subset of a group $G$. Is there a quotient $G/K$ in which every element of $R$ becomes the identity, such that every homomorphism out of $G$ that kills $R$ factors through $G/K$?
@@ -179,7 +179,7 @@ Nothing here says "smallest". But a homomorphism $\varphi$ kills $R$ exactly whe
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup check=script -->
+<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup check=attacked,script -->
 **False: "every non-trivial group has a smallest non-trivial normal subgroup."**
 
 *The claim.* If $G \ne \lbrace e \rbrace$, then among the normal subgroups of $G$ other than $\lbrace e \rbrace$ there is one contained in all the others.
@@ -190,7 +190,7 @@ Nothing here says "smallest". But a homomorphism $\varphi$ kills $R$ exactly whe
 
 *The step that breaks.* The family of non-trivial normal subgroups is not closed under intersections: the intersection of two members can be $\lbrace e \rbrace$, which is not a member. The intersection of all members exists, but it is not in the family. "Minimal" survives, as [[tech.choose-an-extremal-object]] provides it; "smallest" does not.
 
-<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup check=script -->
+<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup check=attacked,script -->
 **False: "every finite group has a largest abelian normal subgroup."**
 
 *The claim.* In a finite group $G$, among the abelian normal subgroups there is one that contains all the others.
@@ -201,7 +201,7 @@ Nothing here says "smallest". But a homomorphism $\varphi$ kills $R$ exactly whe
 
 *The step that breaks.* The family is not closed under joins. For two abelian normal subgroups $A$ and $B$, the product $AB$ is a normal subgroup, but an element of $A$ need not commute with an element of $B$. The product of two normal $p$-subgroups is a $p$-group by a count, and the product of two nilpotent normal subgroups is nilpotent by Fitting's theorem; nothing of the kind holds for "abelian" ([[grp.order.false-join-of-normal-abelian]]).
 
-<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index check=none -->
+<!-- unit: kind=false-statement id=tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index check=attacked -->
 **False: "every group has a smallest subgroup of finite index."**
 
 *The claim.* For every group $G$, among the subgroups of finite index there is one contained in all the others.
@@ -214,39 +214,41 @@ Nothing here says "smallest". But a homomorphism $\varphi$ kills $R$ exactly whe
 
 ## Near techniques
 
-**[[tech.check-on-generators]].** *Problem: if $x$ commutes with every element of a set $S$, it commutes with every element of $\langle S \rangle$.* Checking on generators: the centraliser $C_G(x)$ is a subgroup and contains $S$, so it contains $\langle S \rangle$. The second step is the universal property that the present move supplied when it defined $\langle S \rangle$ as the smallest subgroup containing $S$. The two are halves of one story: the present move builds the smallest object, and checking on generators is how it is used afterwards. Neither replaces the other. Checking on generators cannot show that a smallest object exists, and the present move alone says nothing about $x$. With the description from the inside one can instead argue by induction on the length of a word in $S$ ([[tech.induct-on-word-length]]); the minimality argument is shorter and needs no words.
+**[[tech.check-on-generators]].** *Problem: if $x$ commutes with every element of a set $S$, it commutes with every element of $\langle S \rangle$.* Checking on generators: the centraliser $C_G(x)$ is a subgroup and contains $S$, so it contains $\langle S \rangle$. The second step is the universal property that the present move supplied when it defined $\langle S \rangle$ as the smallest subgroup containing $S$. The two are halves of one story: the present move builds the smallest object, and checking on generators is how it is used afterwards. Neither replaces the other. Checking on generators cannot show that a smallest object exists, and the present move alone says nothing about $x$. With the description from the inside one can instead argue by induction on the length of a word in $S$ ([[tech.induct-on-word-length]]); the minimality argument is shorter and needs no words. Exercises 3, 6 and 10 below are of this kind: the smallest object is given, and only used.
 
-**[[tech.combine-all-conjugates]].** Both find the core of a subgroup $H$ (the fourth worked instance): the present move by taking the join of all normal subgroups inside $H$, the other by intersecting the conjugates of $H$. The intersection is explicit, and from it one sees what the join does not show: if $H$ has index $n$, the core is the kernel of the action on the $n$ cosets of $H$, so it has index dividing $n!$ (Exercise 11). In the other direction, the derived subgroup (Problem 2) is a smallest normal subgroup with a property, and no conjugates of a subgroup are combined to get it; there the present move works and the near one has nothing to act on.
+**[[tech.combine-all-conjugates]].** Both find the core of a subgroup $H$ (the third worked instance): the present move by taking the join of all normal subgroups inside $H$, the other by intersecting the conjugates of $H$. The intersection is explicit, and from it one sees what the join does not show: if $H$ has index $n$, the core is the kernel of the action on the $n$ cosets of $H$, so it has index dividing $n!$ (Exercise 11). In the other direction, the derived subgroup (Problem 2) is a smallest normal subgroup with a property, and no conjugates of a subgroup are combined to get it; there the present move works and the near one has nothing to act on.
 
-**[[tech.measure-the-failure-with-a-subgroup]].** *Problem: let $H \le G$; is there a largest subgroup $K$ of $G$ with $H \trianglelefteq K$?* By the present move: the subgroups $K$ with $H \le K$ and $H \trianglelefteq K$ contain $H$ itself, and they are closed under joins, because a subgroup generated by elements that each conjugate $H$ to itself consists of elements that conjugate $H$ to itself. So a largest one exists. Measuring the failure: write down the normaliser $N_G(H) = \lbrace g : gHg^{-1} = H \rbrace$ ([[grp.cosets.normaliser]]), a subgroup by a direct test, in which $H$ is normal, and which contains every $K$ in which $H$ is normal. The direct definition is shorter and gives the answer at once. The two meet in the derived subgroup: as a measure of non-commutativity it is defined from inside, as the subgroup generated by commutators, while the present move defines it from outside, as the smallest abelian kernel, and [[grp.solvable.abelian-quotient-criterion]] is the theorem that the two agree.
+**[[tech.measure-the-failure-with-a-subgroup]].** *Problem: let $H \le G$; is there a largest subgroup $K$ of $G$ with $H \trianglelefteq K$?* By the present move: the family of subgroups $K$ with $H \trianglelefteq K$ includes $H$ itself, so it is not empty, and it is closed under joins, because a subgroup generated by elements that each conjugate $H$ to itself consists of elements that conjugate $H$ to itself. So a largest one exists. Measuring the failure: write down the normaliser $N_G(H) = \lbrace g : gHg^{-1} = H \rbrace$ ([[grp.cosets.normaliser]]), a subgroup by a direct test, in which $H$ is normal, and which contains every $K$ in which $H$ is normal. The direct definition is shorter and gives the answer at once. The two meet in the derived subgroup: as a measure of non-commutativity it is defined from inside, as the subgroup generated by commutators, while the present move defines it from outside, as the smallest normal subgroup with abelian quotient, and [[grp.solvable.abelian-quotient-criterion]] is the theorem that the two agree.
 
-**[[tech.choose-an-extremal-object]].** *Problem: in a finite group, show that a set $S$ lies in a smallest subgroup.* By an extremal choice: among the subgroups containing $S$, take $H$ of least order; if $K$ is another, then $H \cap K$ contains $S$ and has order at most $|H|$, so it equals $H$, and $H \subseteq K$. That argument still needed closure under intersections, and it used finiteness, which the present move does not. In $S_4$ both give $\langle (1\,2\,3), (1\,2)(3\,4) \rangle = A_4$. The two part company when the family has no closure property: a finite non-trivial group has a minimal normal subgroup, by choosing a non-trivial normal subgroup of least order, and the first false statement shows that it need not have a smallest one. "Minimal" asks for no member below; "smallest" asks to be below every member.
+**[[tech.choose-an-extremal-object]].** *Problem: in a finite group, show that a set $S$ lies in a smallest subgroup.* By an extremal choice: among the subgroups containing $S$, take $H$ of least order; if $K$ is another, then $H \cap K$ is a subgroup containing $S$, so by the choice of $H$ its order is at least $|H|$; as $H \cap K \subseteq H$, it equals $H$, and $H \subseteq K$. That argument still needed closure under intersections, and it used finiteness, which the present move does not. In $S_4$ both give $\langle (1\,2\,3), (1\,2)(3\,4) \rangle = A_4$. The two part company when the family has no closure property: a finite non-trivial group has a minimal normal subgroup, by choosing a non-trivial normal subgroup of least order, and the first false statement shows that it need not have a smallest one. "Minimal" asks for no member below; "smallest" asks to be below every member.
 
 ## Choose the technique
 
-Fourteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
+Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $S_4$, find the smallest subgroup containing $(1\,2\,3\,4)$ and $(1\,3)$, and the smallest normal subgroup containing them. Give the order of each.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* "Smallest subgroup containing" and "smallest normal subgroup containing" name objects that exist by intersecting; what is asked is to identify them. The first is found from the inside, by multiplying; the second most quickly from the outside, by testing the short list of normal subgroups of $S_4$.
+*How the choice could be made.* "Smallest subgroup containing" and "smallest normal subgroup containing" ask for the smallest members of two families, so the first thing to settle is that they exist, and then to identify them. The first is found from the inside, by multiplying; the second most quickly from the outside, by testing the short list of normal subgroups of $S_4$.
 
 **Answer.** The subgroup $\lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace$, of order $8$; and $S_4$, of order $24$.
 
-*The subgroup.* Put $c = (1\,2\,3\,4)$ and $t = (1\,3)$. Then $t c t$ sends $1 \mapsto 3 \mapsto 4 \mapsto 4$, $4 \mapsto 4 \mapsto 1 \mapsto 3$, $3 \mapsto 1 \mapsto 2 \mapsto 2$ and $2 \mapsto 2 \mapsto 3 \mapsto 1$, so $t c t = (1\,4\,3\,2) = c^{-1}$. Hence $t c = c^{-1} t$, every word in $c$ and $t$ can be rewritten as $c^i$ or $c^i t$ with $0 \le i \le 3$, and these eight elements form the subgroup $\langle c, t \rangle$ ([[grp.foundations.generated-subgroup]]). They are the four powers of $c$ and the four products $c^i t$, listed above: the symmetries of a square with corners $1, 2, 3, 4$ in order.
+*Existence.* Put $c = (1\,2\,3\,4)$ and $t = (1\,3)$. The subgroups of $S_4$ that contain $c$ and $t$ form a family that contains $S_4$, and an intersection of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]); so the intersection of the family is its smallest member. The same holds for the normal subgroups containing $c$ and $t$, since an intersection of normal subgroups is normal.
+
+*The subgroup.* Here $t c t$ sends $1 \mapsto 3 \mapsto 4 \mapsto 4$, $4 \mapsto 4 \mapsto 1 \mapsto 3$, $3 \mapsto 1 \mapsto 2 \mapsto 2$ and $2 \mapsto 2 \mapsto 3 \mapsto 1$, so $t c t = (1\,4\,3\,2) = c^{-1}$. Hence $t c = c^{-1} t$, every word in $c$ and $t$ can be rewritten as $c^i$ or $c^i t$ with $0 \le i \le 3$, and these eight elements form the subgroup $\langle c, t \rangle$ ([[grp.foundations.generated-subgroup]]). They are the four powers of $c$ and the four products $c^i t$, listed above: the symmetries of a square with corners $1, 2, 3, 4$ in order.
 
 *The normal subgroup.* It contains the odd permutation $(1\,3)$, so it is not inside $A_4$; among $\lbrace e \rbrace$, $V$, $A_4$, $S_4$ only $S_4$ is left. From the inside the same answer: the normal closure contains every conjugate of $(1\,3)$, that is, every transposition ([[grp.permutations.conjugacy-is-cycle-type]]), and the transpositions generate $S_4$.
 
-**Techniques.** [[tech.define-the-smallest-such-object]] (both objects are smallest members of intersection-closed families, identified from the inside for the first and against the list of normal subgroups for the second); [[tech.combine-all-conjugates]] for the description of the normal closure.
+**Techniques.** [[tech.define-the-smallest-such-object]] (both objects are shown to exist as smallest members of intersection-closed families, and are then identified, from the inside for the first and against the list of normal subgroups for the second); [[tech.combine-all-conjugates]] for the description of the normal closure.
 
 **Where else.** [[grp.zoo.d4]], where the subgroup found here is the standard copy of $D_4$ in $S_4$; [[grp.cosets.normal-closure]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? For every subgroup $H$ of a finite group $G$, the union of the conjugates $gHg^{-1}$, $g \in G$, is a subgroup of $G$.
 
 <details>
@@ -266,7 +268,7 @@ $S_3$ is the smallest witness: the groups of order less than $6$ are abelian ([[
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.03 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.03 form=prove marking=judged level=1 check=attacked -->
 **Exercise 3.** Let $\varphi, \psi \colon G \to L$ be homomorphisms and let $S$ be a set that generates $G$. Show that if $\varphi(s) = \psi(s)$ for every $s \in S$, then $\varphi = \psi$.
 
 <details>
@@ -282,27 +284,33 @@ Let $E = \lbrace g \in G : \varphi(g) = \psi(g) \rbrace$. It contains $e$, since
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.04 form=compute marking=rule level=2 check=script -->
-**Exercise 4.** For a finite group $G$ and a prime $p$, let $O_p(G)$ be the largest normal $p$-subgroup of $G$ (Problem 3), and let $F(G)$ be the largest nilpotent normal subgroup. Find $O_2$, $O_3$ and $F$ for $G = S_4$ and for $G = D_6$, the symmetry group of a regular hexagon.
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.04 form=prove marking=judged level=2 check=script -->
+**Exercise 4.** Let $G$ be a finite group and $p$ a prime. Show that among the normal subgroups of $G$ whose order is not divisible by $p$ there is one that contains all the others. Find it for $G = D_6$, the symmetry group of a regular hexagon, and for $G = A_4$, each with $p = 2$ and with $p = 3$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The objects are defined as largest members of families closed under products, so to find each one it is enough to exhibit a member and show that it contains every member; or to use a description from the inside.
+*How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors.
 
-**Answer.** For $S_4$: $O_2 = V$, $O_3 = \lbrace e \rbrace$, $F = V$. For $D_6$: $O_2 = \lbrace e, r^3 \rbrace$, $O_3 = \lbrace e, r^2, r^4 \rbrace$, $F = \langle r \rangle$, cyclic of order $6$.
+**Answer.** Write $O_{p'}(G)$ for the subgroup. For $D_6$: $O_{2'} = \lbrace e, r^2, r^4 \rbrace$ and $O_{3'} = \lbrace e, r^3 \rbrace$. For $A_4$: $O_{2'} = \lbrace e \rbrace$ and $O_{3'} = V$.
 
-*$S_4$.* Problem 3 and the fifth worked instance found $O_2(S_4) = V$, $O_3(S_4) = \lbrace e \rbrace$ and $F(S_4) = V$.
+*Existence.* Let $\mathcal{Q}$ be the set of normal subgroups of $G$ whose order is prime to $p$. It contains $\lbrace e \rbrace$. If $N, K \in \mathcal{Q}$, then $NK$ is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]); it is normal because $g\,nk\,g^{-1} = (gng^{-1})(gkg^{-1})$; and its order $|N|\,|K| / |N \cap K|$ ([[grp.cosets.product-formula]]) divides $|N|\,|K|$, which is prime to $p$. So $\mathcal{Q}$ is closed under products of two members. It is finite: list its members as $N_1, \dots, N_k$. By induction on $j$, $N_1 \cdots N_j \in \mathcal{Q}$ for each $j$, so $N_1 \cdots N_k$ is a member that contains every member. Two members that each contain every member contain each other, so it is unique.
 
-*$D_6$, order $12$.* The rotations $\langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$ form the only subgroup of order $3$, since the elements of order $3$ are $r^2$ and $r^4$; so it is normal, and it is the only $3$-subgroup other than $\lbrace e \rbrace$, as $9$ does not divide $12$. Hence $O_3(D_6) = \langle r^2 \rangle$. For $p = 2$: $r^3$ is the half turn, and it commutes with $r$ and with $s$ (since $s r^3 s = r^{-3} = r^3$), so $\lbrace e, r^3 \rbrace$ is central and normal. A larger normal $2$-subgroup would have order $4$ and would be a Sylow $2$-subgroup; but the Sylow $2$-subgroups $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$, $i = 0, 1, 2$, are three in number, so none is normal ([[grp.sylow.normal-iff-unique]]). So $O_2(D_6) = \lbrace e, r^3 \rbrace$. By [[grp.nilpotent.fitting-as-product-of-p-cores]], $F(D_6) = O_2 O_3 = \lbrace e, r^3 \rbrace \langle r^2 \rangle = \langle r \rangle$, which has order $6$ and is abelian.
+*$D_6$, of order $12$.* The rotation $r^k$ has order $6 / \gcd(k, 6)$, and each reflection $r^i s$ has order $2$; so the elements of order $3$ are $r^2$ and $r^4$, and $\langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$ is the only subgroup of order $3$. Conjugation maps it to a subgroup of order $3$, so to itself, and it is normal. A normal subgroup of odd order has order $1$ or $3$, so $O_{2'}(D_6) = \langle r^2 \rangle$.
 
-**Techniques.** [[tech.define-the-smallest-such-object]], used through its universal property: a candidate is identified by showing that it is a member and contains every member. [[tech.show-normal-by-uniqueness]] for the subgroup of order $3$.
+For $p = 3$ the candidates have order $1$, $2$ or $4$. The half turn $r^3$ commutes with $r$ and with $s$, since $s r^3 s = r^{-3} = r^3$; so $\lbrace e, r^3 \rbrace$ is central, and normal. A normal subgroup $\lbrace e, y \rbrace$ of order $2$ is central, since every conjugate of $y$ lies in it and is not $e$. The centre of $D_6$ is $\lbrace e, r^3 \rbrace$: for $k \ne 0, 3$ the rotation $r^k$ does not commute with $s$, as $s r^k s = r^{-k} \ne r^k$; and no reflection commutes with $r$, as $r (r^i s) r^{-1} = r^{i+2} s$ (using $s r^{-1} = r s$). So $\lbrace e, r^3 \rbrace$ is the only normal subgroup of order $2$. A normal subgroup of order $4$ would be a normal Sylow $2$-subgroup, so the only one ([[grp.sylow.normal-iff-unique]]), and it would contain every element of order $2$, since each lies in some Sylow $2$-subgroup ([[grp.sylow.containment]]). But $D_6$ has seven elements of order $2$, the half turn and the six reflections, and a group of order $4$ has at most three. So $O_{3'}(D_6) = \lbrace e, r^3 \rbrace$.
 
-**Where else.** [[grp.nilpotent.fitting-subgroup]]; [[grp.nilpotent.fitting-self-centralising]], which can be tested on these two groups: in each, $F$ contains its own centraliser.
+*$A_4$.* Its normal subgroups are $\lbrace e \rbrace$, $V$ and $A_4$ ([[grp.permutations.normal-subgroups-of-s4]]), of orders $1$, $4$ and $12$. Only $\lbrace e \rbrace$ has odd order, and $\lbrace e \rbrace$ and $V$ have order prime to $3$. So $O_{2'}(A_4) = \lbrace e \rbrace$ and $O_{3'}(A_4) = V$.
+
+*What the move does not give.* It gives no description from the inside, and the first guess fails: in $D_6$ the elements of order prime to $3$ are $e$, $r^3$ and the six reflections, eight elements, and $8$ does not divide $12$, so they do not form a subgroup ([[grp.cosets.lagrange]]).
+
+**Techniques.** [[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for the subgroup of order $3$.
+
+**Where else.** Problem 3, the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]], a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p'}(G)$; [[grp.nilpotent.p-core-self-centralising]], whose hypothesis is that $O_{p'}(G)$ is trivial.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** How many homomorphisms are there from $A_4$ to the cyclic group $C_6$? From $S_4$ to $C_6$?
 
 <details>
@@ -320,39 +328,38 @@ For $S_4$: $S_4' = A_4$ (Problem 2), and $S_4/A_4$ has order $2$. The image of i
 
 **Techniques.** [[tech.abelianise]].
 
-**Where else.** [[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]; [[grp.homs.homs-from-simple]], the extreme case in which the abelian quotient of a non-abelian simple group is trivial.
+**Where else.** [[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]; [[grp.homs.homs-from-simple]]: a homomorphism out of a simple group is injective or trivial, so every homomorphism from a non-abelian simple group to an abelian group is trivial, the extreme case of this count.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $(N_i)_{i \in I}$ be any family of normal subgroups of a group $G$, let $U$ be their union, and let $J$ be the subgroup generated by $U$. The lines below, in the right order, prove that $J$ is normal in $G$. Two lines do not belong. Put the others in order.
 
-- **A.** By the minimality of $J$, $J \subseteq g^{-1} J g$, that is, $g J g^{-1} \subseteq J$.
-- **B.** $J$ is the smallest subgroup of $G$ that contains $U$.
-- **C.** This holds for every $g \in G$, so $J$ is normal in $G$.
-- **D.** $J$ is equal to $U$, since a union of subsets that are closed under conjugation is closed under conjugation.
-- **E.** Fix $g \in G$. The set $g^{-1} J g$ is a subgroup of $G$, being the image of $J$ under the automorphism $x \mapsto g^{-1} x g$.
-- **F.** Each $N_i$ is normal, so $N_i = g^{-1} N_i g \subseteq g^{-1} J g$. Hence $U \subseteq g^{-1} J g$.
-- **G.** Any two of the $N_i$ commute elementwise, so $J$ is the set of products $n_1 n_2 \cdots n_k$ with each $n_j$ in some $N_i$.
+- **A.** $J$ is the smallest subgroup of $G$ that contains $U$, so $J \subseteq g^{-1} J g$, that is, $g J g^{-1} \subseteq J$.
+- **B.** This holds for every $g \in G$, so $J$ is normal in $G$.
+- **C.** $J$ is equal to $U$, since a union of subsets that are closed under conjugation is closed under conjugation.
+- **D.** Fix $g \in G$. The set $g^{-1} J g$ is a subgroup of $G$, being the image of $J$ under the automorphism $x \mapsto g^{-1} x g$.
+- **E.** Each $N_i$ is normal, so $N_i = g^{-1} N_i g \subseteq g^{-1} J g$. Hence $U \subseteq g^{-1} J g$.
+- **F.** Any two of the $N_i$ commute elementwise, so $J$ is the set of products $n_1 n_2 \cdots n_k$ with each $n_j$ in some $N_i$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* $J$ is defined as a smallest object, and the claim is that a map (conjugation) carries it into itself. The invariance in "The move" says how: show that the image of $J$ is a member of the same family, and minimality does the rest.
+*How the choice could be made.* $J$ is given by generators, and its existence is not in question; the claim is that conjugation carries it into itself. A property of all of $J$ that holds on the generating set $U$ is proved by finding a subgroup that contains $U$ and on which the property holds.
 
-**Answer.** B, E, F, A, C. Lines D and G do not belong.
+**Answer.** D, E, A, B. Lines C and F do not belong.
 
-B states the defining property. E introduces $g$ and the subgroup $g^{-1} J g$. F shows that this subgroup contains $U$, using the normality of each $N_i$ for the element $g^{-1}$. A applies the minimality of $J$ from B to the subgroup of E and F, and rewrites the inclusion by conjugating with $g$. C concludes.
+D introduces $g$ and the subgroup $g^{-1} J g$. E shows that this subgroup contains $U$, using the normality of each $N_i$ for the element $g^{-1}$. A applies the minimality of $J$ to the subgroup of D and E, and rewrites the inclusion by conjugating with $g$. B concludes. Each line uses the one before it, so no other order is a proof.
 
-D is false: a union of subgroups is in general not a subgroup (in $V_4$ the union of two subgroups of order $2$ has $3$ elements). G is false: two normal subgroups need not commute elementwise ($A_4$ and $S_4$ in $S_4$ do not). Neither is needed.
+C is false: a union of subgroups is in general not a subgroup (in $V_4$ the union of two subgroups of order $2$ has $3$ elements). F is false: two normal subgroups need not commute elementwise ($A_4$ and $S_4$ in $S_4$ do not). Neither is needed.
 
-**Techniques.** [[tech.define-the-smallest-such-object]] (its invariance: a smallest object is carried into itself by any map that carries its family and its data into themselves).
+**Techniques.** [[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup $g^{-1} J g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this lesson is not made; its universal property is only used.
 
-**Where else.** [[grp.order.normal-subgroup-lattice]]; [[grp.solvable.derived-subgroup-functorial]], where the same argument with an automorphism in place of a conjugation shows that $G'$ is characteristic; [[grp.homs.characteristic-subgroup]].
+**Where else.** [[grp.order.normal-subgroup-lattice]]; [[grp.solvable.derived-subgroup-functorial]], where the same argument with an automorphism in place of a conjugation shows that $G'$ is characteristic; [[grp.cosets.normality-on-generators]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $G$ be a finite group with $G \ne \lbrace e \rbrace$. Show that $G$ has a normal subgroup $M \ne \lbrace e \rbrace$ that contains no normal subgroup of $G$ other than $\lbrace e \rbrace$ and $M$. Show that if $M_1 \ne M_2$ are two such subgroups, every element of $M_1$ commutes with every element of $M_2$.
 
 <details>
@@ -366,11 +373,11 @@ D is false: a union of subgroups is in general not a subgroup (in $V_4$ the unio
 
 **Techniques.** [[tech.choose-an-extremal-object]]; [[tech.trap-a-commutator-in-two-normal-subgroups]].
 
-**Where else.** [[grp.series.minimal-normal-subgroup]]; [[grp.nilpotent.fitting-centralises-chief-factors]]; [[grp.products.internal-direct-product]], where the same commutator argument shows that the two factors commute.
+**Where else.** [[grp.series.minimal-normal-subgroup]]; [[grp.products.internal-direct-product]], where the same commutator argument shows that the two factors commute; [[grp.nilpotent.fitting-centralises-chief-factors]], whose proof traps the commutator of a minimal normal subgroup $N$ and the Fitting subgroup in $N \cap F(G)$ when that intersection is trivial.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $n \ge 1$ and let $G$ be a group. (a) Show that among the normal subgroups $N$ of $G$ such that every element of $G/N$ has order dividing $n$, there is one contained in all the others; call it $P$. Describe its elements, and show that every automorphism of $G$ maps $P$ onto $P$. (b) Find $P$ when $n = 2$ for $G = S_3$, $S_4$ and $Q_8$.
 
 <details>
@@ -396,8 +403,8 @@ D is false: a union of subgroups is in general not a subgroup (in $V_4$ the unio
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.09 form=example-hunt marking=rule level=2 check=none -->
-**Exercise 9.** Find a group in which the elements of finite order do not form a subgroup. Show that no abelian group is an example.
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.09 form=example-hunt marking=rule level=2 check=attacked -->
+**Exercise 9.** Find a group in which the elements of finite order do not form a subgroup.
 
 <details>
 <summary>Solution</summary>
@@ -406,7 +413,7 @@ D is false: a union of subgroups is in general not a subgroup (in $V_4$ the unio
 
 **An example.** The infinite dihedral group, generated by the maps $s(x) = -x$ and $t(x) = 1 - x$ of $\mathbb{Z}$ to itself ([[grp.zoo.infinite-dihedral]]). Each of $s$ and $t$ has order $2$: $s(s(x)) = x$ and $t(t(x)) = 1 - (1 - x) = x$. Their product $st$ sends $x$ to $s(1 - x) = x - 1$. Its $k$-th power sends $0$ to $-k$, which is not $0$ for $k \ge 1$, so $st$ has infinite order. So $s$ and $t$ have finite order and their product does not.
 
-**No abelian example.** If $G$ is abelian and $g^m = e$, $h^n = e$ with $m, n \ge 1$, then $(gh)^{mn} = g^{mn} h^{mn} = e$, using that $g$ and $h$ commute. Also $e$ has finite order, and $(g^{-1})^m = e$. So the elements of finite order form a subgroup. In an abelian group it is the largest subgroup all of whose elements have finite order, and it is given at once by its definition; nothing has to be minimised or maximised.
+**Why the example cannot be abelian.** If $G$ is abelian and $g^m = e$, $h^n = e$ with $m, n \ge 1$, then $(gh)^{mn} = g^{mn} h^{mn} = e$, using that $g$ and $h$ commute. Also $e$ has finite order, and $(g^{-1})^m = e$. So the elements of finite order form a subgroup. In an abelian group it is the largest subgroup all of whose elements have finite order, and it is given at once by its definition; nothing has to be minimised or maximised.
 
 **Techniques.** [[tech.test-against-infinite-groups]].
 
@@ -414,7 +421,7 @@ D is false: a union of subgroups is in general not a subgroup (in $V_4$ the unio
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The following argument claims to show that in every group $G$ the set $C = \lbrace [a,b] : a, b \in G \rbrace$ of commutators is itself a normal subgroup with $G/C$ abelian. Exactly one step is wrong. Which one, and why? How should the argument be repaired?
 
 1. $e = [e,e]$ lies in $C$.
@@ -434,13 +441,13 @@ Steps 1, 2 and 3 are correct; step 5 is correct once $C$ is replaced by a normal
 
 *The repair.* Replace $C$ by $\langle C \rangle$, the smallest subgroup containing $C$. By step 3, conjugation by $g$ maps $C$ into $C$, so it maps $\langle C \rangle$ into $\langle C \rangle$: the image is a subgroup containing $C$. So $\langle C \rangle$ is normal, step 5 applies to it, and Problem 2 shows that it is the smallest normal subgroup with abelian quotient. In general $\langle C \rangle$ is larger than $C$, so step 4 cannot be repaired by a better identity ([[grp.solvable.false-derived-subgroup-is-set-of-commutators]]); in $S_3$ itself the two coincide, so the error there is in the step and not in the conclusion.
 
-**Techniques.** [[tech.define-the-smallest-such-object]] for the repair, with the invariance of a smallest object under conjugation.
+**Techniques.** [[tech.check-on-generators]] for the repair: the image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle C \rangle$. That a smallest normal subgroup with abelian quotient exists was settled in Problem 2 and is only used here.
 
 **Where else.** [[grp.solvable.derived-subgroup]]; [[grp.cosets.false-normal-closure-is-union-of-conjugates]], the same mistake for normal closures; [[grp.foundations.false-join-is-product-set]], the same mistake for joins.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $H$ be a subgroup of index $n$ in a group $G$, which may be infinite. Show that $H$ contains a normal subgroup of $G$ whose index in $G$ is finite and divides $n!$.
 
 <details>
@@ -458,7 +465,7 @@ $N$ is in fact the core of $H$: $g \in N$ exactly when $gxH = xH$ for every $x$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** For a subset $A$ of a group $G$ write $C(A) = C_G(A)$ for its centraliser, the set of elements that commute with every element of $A$. Call a subgroup of $G$ a *centraliser subgroup* if it is $C(X)$ for some subset $X$.
 
 (a) Show that the intersection of any family of centraliser subgroups is a centraliser subgroup.
@@ -490,7 +497,7 @@ Two facts are used throughout. *Reversal:* if $X \subseteq Y$ then $C(Y) \subset
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be any group and $x \ne e$ an element of $G$. (a) Show that there is a subgroup $M$ of $G$ with $x \notin M$ such that no subgroup strictly containing $M$ avoids $x$. (b) Show by an example that there need not be a subgroup avoiding $x$ that contains every subgroup avoiding $x$.
 
 <details>
@@ -508,7 +515,7 @@ Two facts are used throughout. *Reversal:* if $X \subseteq Y$ then $C(Y) \subset
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $G$ be a finite group and let $\mathcal{X}$ be one of the classes of groups: abelian, solvable, nilpotent, cyclic. Call $N \trianglelefteq G$ an *$\mathcal{X}$-kernel* if $G/N$ lies in $\mathcal{X}$.
 
 (a) Compute the $\mathcal{X}$-kernels of $S_4$ for each of the four classes, and decide in each case whether there is a smallest one.
@@ -526,7 +533,7 @@ Two facts are used throughout. *Reversal:* if $X \subseteq Y$ then $C(Y) \subset
 
 - *Abelian:* only $C_2$ and the trivial group are abelian, so the kernels are $A_4$ and $S_4$, and the smallest is $A_4$.
 - *Solvable:* all four quotients are solvable ([[grp.solvable.solvable-group]]: $S_4 \trianglerighteq A_4 \trianglerighteq V \trianglerighteq \lbrace e \rbrace$ has abelian factors, and so does $S_3 \trianglerighteq A_3 \trianglerighteq \lbrace e \rbrace$), so every normal subgroup is a kernel and the smallest is $\lbrace e \rbrace$.
-- *Nilpotent:* $S_4$ and $S_3$ have trivial centre, so they are not nilpotent; $C_2$ and the trivial group are. The kernels are $A_4$ and $S_4$; the smallest is $A_4$.
+- *Nilpotent:* $S_4$ and $S_3$ have trivial centre, so they are not nilpotent, since a non-trivial nilpotent group has non-trivial centre ([[grp.nilpotent.normal-meets-centre]]); $C_2$ and the trivial group are. The kernels are $A_4$ and $S_4$; the smallest is $A_4$.
 - *Cyclic:* again $A_4$ and $S_4$; the smallest is $A_4$.
 
 So in $S_4$ all four smallest kernels exist.
@@ -537,13 +544,35 @@ So in $S_4$ all four smallest kernels exist.
 
 *Proof.* The family of $\mathcal{X}$-kernels contains $G$, since $G/G$ is trivial. Let $N$ and $M$ be $\mathcal{X}$-kernels. The map $G \to G/N \times G/M$, $g \mapsto (gN, gM)$, is a homomorphism with kernel $N \cap M$, so $G/(N \cap M)$ is isomorphic to a subgroup of $G/N \times G/M$ ([[grp.homs.first-isomorphism]]). The product lies in $\mathcal{X}$, hence so does the subgroup, hence so does $G/(N \cap M)$. So the family is closed under intersections of two members. As $G$ is finite the family is finite, and the intersection of all its members is a member, the smallest one.
 
-*The four classes.* Abelian groups satisfy the condition. Solvable groups do ([[grp.solvable.closure-properties]]), and nilpotent groups do ([[grp.nilpotent.closure-properties]]). Cyclic groups are closed under subgroups but not under direct products ($C_2 \times C_2$ is not cyclic), and (b) shows that the conclusion then fails.
+*The four classes.* Abelian groups satisfy the condition: a subgroup of an abelian group is abelian, and in $A \times B$ products are taken componentwise, so two elements commute when their components do. Solvable groups do: subgroups of solvable groups are solvable ([[grp.solvable.closure-properties]]), and if $A$ and $B$ are solvable then so is $A \times B$, because $A \times \lbrace e \rbrace$ is a normal subgroup isomorphic to $A$ with quotient isomorphic to $B$, and an extension of a solvable group by a solvable group is solvable (the same unit). Nilpotent groups do ([[grp.nilpotent.closure-properties]]). Cyclic groups are closed under subgroups but not under direct products ($C_2 \times C_2$ is not cyclic), and (b) shows that the conclusion then fails.
 
 *What else a reader might find.* The smallest abelian-kernel is $G'$ (Problem 2), and the smallest solvable-kernel is the last term of the derived series, so a finite group is solvable exactly when its smallest solvable-kernel is $\lbrace e \rbrace$. The class of $p$-groups satisfies the condition, giving the smallest normal subgroup with quotient a $p$-group: for $S_4$ and $p = 2$ it is $A_4$, which is generated by the elements of order $3$. For an infinite group closure under two members is not enough; the class of finite groups satisfies the condition, but $\mathbb{Z}$ has no smallest normal subgroup with finite quotient (the third false statement). For $A_5$, whose only normal subgroups are $\lbrace e \rbrace$ and $A_5$ ([[grp.permutations.a5-simple]]), the smallest kernel is $A_5$ for each of the four classes. For $D_6$ the smallest nilpotent-kernel is $\langle r^2 \rangle$, and for $A_4$ it is $V$.
 
 **Techniques.** [[tech.define-the-smallest-such-object]] in (c), with [[tech.map-into-a-product-by-components]] for the closure step.
 
 **Where else.** [[grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels]], where the same embedding into a product is made for infinitely many abelian kernels at once; [[grp.solvable.derived-series]]; [[grp.nilpotent.central-series]].
+
+</details>
+
+<!-- unit: kind=exercise id=x.tech.define-the-smallest-such-object.15 form=prove marking=judged level=2 check=script -->
+**Exercise 15.** A subgroup $K$ of a group $G$ is *characteristic* if $\alpha(K) = K$ for every automorphism $\alpha$ of $G$. (a) Show that for every subset $S$ of $G$ there is a characteristic subgroup of $G$ that contains $S$ and lies in every characteristic subgroup containing $S$, and describe its elements. (b) Find it in $D_4$ for $S = \lbrace s \rbrace$, and compare it with the smallest normal subgroup of $D_4$ containing $s$.
+
+<details>
+<summary>Solution</summary>
+
+*How the choice could be made.* A subgroup contained in every characteristic subgroup containing $S$ is a smallest member of a family, so the first thing to check is that the family is closed under intersections. The description from the inside can then be modelled on the normal closure, with all automorphisms in place of the conjugations.
+
+**(a)** *Existence.* The characteristic subgroups of $G$ containing $S$ form a family that contains $G$. If $(K_i)$ is any collection of them and $\alpha$ is an automorphism, then $\alpha(\bigcap_i K_i) = \bigcap_i \alpha(K_i)$, because $\alpha$ is a bijection, and this is $\bigcap_i K_i$. So the intersection of the whole family is a characteristic subgroup containing $S$, and it lies in every member. Call it $K$.
+
+*Its elements.* Let $T = \lbrace \alpha(x) : \alpha \text{ an automorphism of } G,\ x \in S \rbrace$. For an automorphism $\beta$, $\beta(\alpha(x)) = (\beta\alpha)(x)$ lies in $T$, so $\beta(T) \subseteq T$; the same for $\beta^{-1}$ gives $T \subseteq \beta(T)$. The image under $\beta$ of the subgroup generated by $T$ is the subgroup generated by $\beta(T) = T$, so $\langle T \rangle$ is characteristic. It contains $S$ (take $\alpha$ the identity). And a characteristic subgroup that contains $S$ contains every $\alpha(x)$, so it contains $T$ and therefore $\langle T \rangle$. Hence $K = \langle T \rangle$: its elements are the finite products of images of elements of $S$ under automorphisms, and of their inverses.
+
+**(b)** *An automorphism of $D_4$ that moves $s$ to $rs$.* Let $\rho$ be the rotation of a regular octagon through an eighth of a turn and $\sigma$ a reflection of it, so that $\sigma \rho \sigma = \rho^{-1}$ and hence $\sigma \rho^{-1} = \rho \sigma$. The eight elements $\rho^{2i}$ and $\rho^{2i} \sigma$ ($0 \le i \le 3$) form a subgroup $L$ of the group $D_8$ of the octagon, and $r^i s^\varepsilon \mapsto \rho^{2i} \sigma^\varepsilon$ is an isomorphism from $D_4$ to $L$, since $\rho^2$ and $\sigma$ satisfy the rules $x^4 = y^2 = e$ and $y x y = x^{-1}$ by which $r$ and $s$ multiply. $L$ has index $2$ in $D_8$, so it is normal ([[grp.cosets.index-two-normal]]), and conjugation by $\rho$ restricts to an automorphism of $L$. It fixes $\rho^2$ and sends $\sigma$ to $\rho \sigma \rho^{-1} = \rho \rho \sigma = \rho^2 \sigma$. Carried back to $D_4$, this is an automorphism $\alpha$ with $\alpha(r) = r$ and $\alpha(s) = rs$ ([[grp.zoo.d4-automorphisms]]).
+
+*The answer.* The smallest characteristic subgroup $K$ containing $s$ contains $\alpha(s) = rs$, so it contains $(rs)s = r$, and $K = \langle r, s \rangle = D_4$. The smallest normal subgroup containing $s$ is $\lbrace e, s, r^2, r^2 s \rbrace$, of order $4$ (the second worked instance). It is normal but not characteristic: $\alpha$ maps it to $\lbrace e, rs, r^2, r^3 s \rbrace$.
+
+**Techniques.** [[tech.define-the-smallest-such-object]]; [[tech.combine-all-conjugates]] for the description from the inside, with all automorphisms in place of the conjugations.
+
+**Where else.** [[grp.homs.characteristic-subgroup]]; [[grp.cosets.normal-closure]], the same with conjugations in place of all automorphisms; [[grp.pgroups.false-all-automorphisms-of-d4-inner]], where an automorphism of the same kind is shown not to be a conjugation in $D_4$.
 
 </details>
 
@@ -554,19 +583,41 @@ The move is [[tech.define-the-smallest-such-object]] in the registry. Places whe
 - **Subgroups generated by sets.** [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]], [[grp.foundations.intersection-of-subgroups]] (the closure property), and [[grp.foundations.check-on-generators]] (the universal property, used).
 - **Normal closures and cores.** [[grp.cosets.normal-closure]] and [[grp.cosets.core]]; [[grp.free.presentation]], [[grp.free.presentation-is-largest-model]] and [[grp.free.consequence-of-relations]], where a presentation is the quotient of a free group by a normal closure.
 - **Lattices and closure operators.** [[grp.order.intersection-structure]], [[grp.order.complete-lattice]], [[grp.order.closure-operator]], [[grp.order.generated-from-below]] (the description from the inside, in general), [[grp.order.subgroup-lattice]], [[grp.order.normal-subgroup-lattice]], [[grp.order.generated-equivalence]] and [[grp.order.galois-closure]].
-- **Smallest kernels.** [[grp.solvable.derived-subgroup]], with [[grp.solvable.abelian-quotient-criterion]] identifying the smallest abelian kernel with the subgroup generated by commutators, and [[grp.solvable.abelianisation-universal-property]].
+- **Smallest kernels.** [[grp.solvable.derived-subgroup]], with [[grp.solvable.abelian-quotient-criterion]] identifying the smallest normal subgroup with abelian quotient with the subgroup generated by commutators, and [[grp.solvable.abelianisation-universal-property]].
 - **Largest normal subgroups with a property.** [[grp.nilpotent.fitting-subgroup]], with [[grp.nilpotent.fitting-theorem]] supplying the closure under joins and [[grp.nilpotent.fitting-as-product-of-p-cores]] the description from the inside; the subgroups $O_p(G)$ of Problem 3.
 - **Invariance.** [[grp.homs.characteristic-subgroup]] and [[grp.solvable.derived-subgroup-functorial]]: an object defined without choices is mapped to itself by every automorphism.
-- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1, 4, 6, 8, 10, 12 and 14.
+- **In this lesson.** Problems 1 to 3; the six worked instances; Exercises 1, 4, 8, 12, 14 and 15. Exercises 6 and 10 use the universal property of a smallest object without building one, which is [[tech.check-on-generators]].
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, and no unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson has been written, scripted and attacked once (round 1, 2026-12-05). The attacker re-derived every worked instance, every false statement and Exercises 1 to 14 independently, with its own computations, and raised 17 objections; all are resolved below, and none is open. Exercise 4 was rewritten and Exercise 15 added in answer to objection 4, after the attack, so those two units are marked `script` and not `attacked`. Nothing here has been read by a mathematician.
 
-**Script.** `checks/define-the-smallest-such-object.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group as a group of permutations ($Q_8$ by its regular representation), lists every subgroup or every normal subgroup by brute force, picks out the members of each family, and tests directly that the claimed member is contained in every member (or contains every member). It then computes each description from the inside separately (words, conjugates, commutators, $n$-th powers, intersections of conjugates and of Sylow subgroups) and compares. It does not assume the move.
+**Script.** `checks/define-the-smallest-such-object.py` runs in a few seconds and prints one line for each unit it checks. It builds each finite group as a group of permutations ($Q_8$ by its regular representation), lists every subgroup or every normal subgroup by brute force, picks out the members of each family, and tests directly that the claimed member is contained in every member (or contains every member). It then computes each description from the inside separately (words, conjugates, commutators, $n$-th powers, intersections of conjugates and of Sylow subgroups, images under all automorphisms) and compares. It does not assume the move.
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: the six worked instances; the first two false statements, including the smallest-witness claims, tested over the groups of order at most $7$ listed in [[grp.classification.order-up-to-7]]; and Exercises 1, 2, 4, 5, 8, 10, 12, 13 and 14. For Exercise 12 the script also tests (a), (b) and (c) for every subgroup of $S_4$ in place of $A$. For Exercise 14 it computes the four smallest kernels of $S_4$, $A_4$, $A_5$, $D_6$, $S_3$, $D_4$ and $Q_8$ where they exist, and that $V_4$ and $D_4$ have no smallest cyclic-kernel. The three opening problems and the two comparisons under "Near techniques" that make concrete claims are not units; their concrete claims are asserted as well (Problem 1 over all $203$ equivalence relations on six points).
+**Units marked `script`.** Every concrete claim in the unit is asserted: the six worked instances; the first two false statements, including the smallest-witness claims, tested over the groups of order at most $7$ listed in [[grp.classification.order-up-to-7]]; and Exercises 1, 2, 4, 5, 8, 10, 12, 13, 14 and 15. For Exercise 4 the script asserts the orders of the elements of $D_6$, its subgroup of order $3$, its centre, the conjugation formulas used, its normal subgroups of orders $2$ and $4$, its seven elements of order $2$, the four answers, and that the eight elements of order prime to $3$ do not form a subgroup; it also tests the closure step on seven small groups. For Exercise 12 the script also tests (a), (b) and (c) for every subgroup of $S_4$ in place of $A$. For Exercise 14 it computes the four smallest kernels of $S_4$, $A_4$, $A_5$, $D_6$, $S_3$, $D_4$ and $Q_8$ where they exist, and that $V_4$ and $D_4$ have no smallest cyclic-kernel. For Exercise 15 it builds $D_8$, checks that conjugation by $\rho$ on $\langle \rho^2, \sigma \rangle$ is carried to the automorphism $r \mapsto r$, $s \mapsto rs$ of $D_4$, lists all eight automorphisms and the characteristic subgroups of $D_4$, and tests (a) for every subgroup of $D_4$ and of $S_4$ in place of $S$. The three opening problems, the witness under "The cue" and the two comparisons under "Near techniques" that make concrete claims are not units; their concrete claims are asserted as well (Problem 1 over all $203$ equivalence relations on six points).
 
-**Units marked `none` for which the script checks instances only.** [[tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index]]: the subgroups $m\mathbb{Z}$ for $m < 50$, on the integers from $-2000$ to $2000$. Exercise 6: joins of two normal subgroups in $S_4$, $D_4$, $Q_8$ and $D_6$. Exercise 7: minimal normal subgroups of six small groups. Exercise 9: the formula for $st$ on the integers from $-20$ to $20$. Exercise 11: the core of every subgroup of $S_4$ and its index.
+**Units not marked `script` for which the script checks instances only.** [[tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index]]: the subgroups $m\mathbb{Z}$ for $m < 50$, on the integers from $-2000$ to $2000$. Exercise 6: joins of two normal subgroups in $S_4$, $D_4$, $Q_8$ and $D_6$. Exercise 7: minimal normal subgroups of six small groups. Exercise 9: the formula for $st$ on the integers from $-20$ to $20$. Exercise 11: the core of every subgroup of $S_4$ and its index.
 
 **Not checked by the script.** Exercise 3, a general proof with no concrete claim. The general arguments of every unit (closure under intersections or joins, the descriptions from the inside, the uses of Zorn's lemma and of Fitting's theorem) are checked only through the instances above.
+
+**Exercises solved by the move.** Exercises 1, 4, 8, 12, 14 and 15 make the registry's move (define the object as a smallest or largest member, prove that it exists by a closure property, then describe it): six of fifteen. Exercises 3, 6 and 10 use a smallest object that is already given ([[tech.check-on-generators]]); Exercises 7 and 13 need a minimal or maximal member where no smallest or largest exists; Exercises 2, 5, 9 and 11 need other ideas.
+
+### Round 1 (2026-12-05): 17 objections, 0 open
+
+1. *Notation paragraph, used by Problem 2, the last worked instance and Exercises 1 and 14; error.* The list of normal subgroups of $S_4$ cited [[grp.permutations.normal-subgroups-of-sn]], whose gist is about $n \ge 5$. **Fixed:** it now cites [[grp.permutations.normal-subgroups-of-s4]], whose gist is exactly the list used.
+2. *eg-fitting-subgroup and Exercise 14(a); gap.* "A non-trivial nilpotent group has non-trivial centre" cited the definition of nilpotent. **Fixed:** both places now cite [[grp.nilpotent.normal-meets-centre]].
+3. *Exercise 6; error in a rule-marked key.* Line B only restated the definition, so it could stand anywhere before A and the key "B, E, F, A, C" was not the only correct order. Verified: "E, B, F, A, C" and "E, F, B, A, C" are equally valid. **Fixed:** line B was removed and the definition moved into line A; the lines were relabelled, the key is now D, E, A, B, and each line uses the one before it, so the order is unique.
+4. *Exercises 1, 4, 6 and 10, "Where it lives" and the count of exercises solved by the move; error.* Exercises 6 and 10 conjugate a given subgroup into a subgroup containing its generators: that is [[tech.check-on-generators]], not this move, which defines an object and proves that it exists. Verified against the registry entries of both techniques. **Fixed:** Exercises 6 and 10 are now tagged [[tech.check-on-generators]] only, with their "how the choice could be made" rewritten to match. Exercise 1's solution now proves the existence of both objects (by intersection) before identifying them, so it makes the whole move. Exercise 4 was rewritten: it now asks for the existence of the largest normal subgroup of order prime to $p$, a family not treated elsewhere in the lesson, and its computation in $D_6$ and $A_4$. Exercise 15 was added: the smallest characteristic subgroup containing a set, its existence, its description, and its value in $D_4$. "Where it lives" and the Near techniques paragraph on checking on generators were updated. The move now solves six of fifteen exercises, listed above.
+5. *Order of the worked instances; unclear.* The joins instance hid the cue, while the core and Fitting instances after it stated "largest" in so many words. **Fixed:** the joins instance is now fifth, just before the quotient instance, and the opening sentence of the section says what each step of the order hides. The reference to "the fourth worked instance" under Near techniques now reads "the third".
+6. *Near techniques, choose-an-extremal-object; gap.* "Order at most $|H|$, so it equals $H$" omitted why the order is at least $|H|$. **Fixed:** the paragraph now says that $H \cap K$ is a subgroup containing $S$, so its order is at least $|H|$ by the choice of $H$, and with $H \cap K \subseteq H$ it equals $H$.
+7. *Near techniques, measure-the-failure; unclear.* **Fixed** as proposed: "the family of subgroups $K$ with $H \trianglelefteq K$ includes $H$ itself, so it is not empty".
+8. *Near techniques and "Where it lives"; unclear.* "The smallest abelian kernel" was used before any definition. **Fixed:** both places now say "the smallest normal subgroup with abelian quotient".
+9. *Exercise 9; marking.* The second sentence of the statement asked for a proof in a rule-marked example hunt. **Fixed:** the sentence was dropped from the statement; the argument stays in the solution, headed "Why the example cannot be abelian".
+10. *Exercise 4; nit.* The statement pointed back to Problem 3, and the $S_4$ part repeated a computation already shown. **Fixed** by the rewrite under objection 4: the new exercise defines its family in the statement and computes in $D_6$ and $A_4$, neither done earlier for this family.
+11. *Exercise 4; check honesty.* The explicit Sylow $2$-subgroups of $D_6$ and the elements of order $3$ were claimed but not asserted. The attacker found both true, and so did a recomputation. **Fixed:** the rewritten solution no longer lists the Sylow $2$-subgroups, and every concrete claim it makes, including the elements of order $3$, is asserted by the script.
+12. *The cue, "a subgroup of smallest order"; unclear.* "The converse does not hold" did not say which converse. **Fixed:** the text now says that without closure under intersections a member of least order, even the only one, need not lie in the other members, with a witness: among the non-trivial subgroups of $C_6$ the one of order $2$ is the only one of least order and does not lie in the subgroup of order $3$. The script asserts the witness.
+13. *Problem 3, existence; nit.* **Fixed** as proposed: the members are listed as $N_1, \dots, N_k$, and $N_1 \cdots N_j$ is a member by induction on $j$.
+14. *Problem 1, description from the inside; nit.* **Fixed:** the case $k = 0$ is now covered by reflexivity.
+15. *Exercise 14(c); nit.* The closure of solvable groups under direct products, and the closure of abelian groups, were given without reason. **Fixed:** one sentence on each: abelian by componentwise products; solvable because $A \times B$ is an extension of $A$ by $B$ and [[grp.solvable.closure-properties]] covers subgroups and extensions.
+16. *Exercise 5, "Where else"; nit.* The gist of [[grp.homs.homs-from-simple]] does not itself state the fact attributed to it. **Fixed:** the entry now adds that a homomorphism from a non-abelian simple group to an abelian group is therefore trivial.
+17. *Exercise 7, "Where else"; nit.* The attacker held that [[grp.nilpotent.fitting-centralises-chief-factors]] does not use the commutator-trapping move. **Answered, and clarified:** the blueprint's proof of that unit treats the case $N \cap F(G) = \lbrace e \rbrace$ by concluding $[N, F(G)] = \lbrace e \rbrace$, which is the same move, so the link is kept; the entry now says how the two are linked, and was moved after [[grp.products.internal-direct-product]], an instance listed in the registry.

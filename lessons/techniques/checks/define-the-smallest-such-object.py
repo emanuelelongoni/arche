@@ -515,6 +515,15 @@ for G, S in ((S4, [perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))]), (D6, [mul(r6, 
     smallest = [K for K in fam if len(K) == m]
     assert len(smallest) == 1 and least(fam) == smallest[0] == gen(S, degree(G))
 done("near techniques (least order and least under inclusion agree for generated subgroups)")
+# The cue: among the non-trivial subgroups of C6 the one of order 2 is the only one of least order,
+# and it does not lie in the subgroup of order 3.
+C6g = cyclic(6)
+nt = [K for K in subgroups(C6g) if len(K) > 1]
+assert sorted(len(K) for K in nt) == [2, 3, 6]
+two = [K for K in nt if len(K) == 2][0]
+three = [K for K in nt if len(K) == 3][0]
+assert not two <= three and least(nt) is None
+done("the cue (a unique member of least order need not be smallest: C6)")
 
 # --- Exercises -------------------------------------------------------------------------------
 c4, t13 = perm(4, (1, 2, 3, 4)), perm(4, (1, 3))
@@ -541,15 +550,48 @@ for G in SMALL:
 assert not is_normal(H2, S3)
 done("x.tech.define-the-smallest-such-object.02")
 
-r = r6
-O2, O3 = O_p(D6, 2), O_p(D6, 3)
-assert O2 == gen([power(r, 3)], 6) and O3 == gen([power(r, 2)], 6)
-FD6 = greatest([N for N in normal_subgroups(D6) if is_nilpotent(N)])
-assert FD6 == gen([r], 6) and len(FD6) == 6
-assert FD6 == gen(list(O2 | O3), 6)
-assert len(sylows(D6, 2)) == 3
-FS4 = greatest([N for N in NS4 if is_nilpotent(N)])
-assert FS4 == V4_in_S4 == O_p(S4, 2) and len(O_p(S4, 3)) == 1
+def O_pprime(G, p):
+    """The largest normal subgroup of order prime to p, by brute force."""
+    return greatest([N for N in normal_subgroups(G) if len(N) % p])
+
+
+r, s = r6, s6
+e6 = ident(6)
+# orders in D6: r^k has order 6/gcd(k, 6); every reflection r^i s has order 2
+from math import gcd
+for k in range(6):
+    assert order(power(r, k)) == 6 // gcd(k, 6)
+refl = [mul(power(r, i), s) for i in range(6)]
+assert len(set(refl)) == 6 and all(order(x) == 2 for x in refl)
+assert {g for g in D6 if order(g) == 3} == {power(r, 2), power(r, 4)}
+R2 = gen([power(r, 2)], 6)
+assert [K for K in subgroups(D6) if len(K) == 3] == [R2] and is_normal(R2, D6)
+# the half turn is central; the centre is {e, r^3}; s r^k s = r^-k; r (r^i s) r^-1 = r^(i+2) s
+r3 = power(r, 3)
+assert mul(s, mul(r3, s)) == r3 and centre(D6) == frozenset([e6, r3])
+for k in range(6):
+    assert mul(s, mul(power(r, k), s)) == inv(power(r, k))
+for i in range(6):
+    assert conj(r, mul(power(r, i), s)) == mul(power(r, i + 2), s)
+assert mul(s, inv(r)) == mul(r, s)
+assert [N for N in normal_subgroups(D6) if len(N) == 2] == [frozenset([e6, r3])]
+assert not any(len(N) == 4 for N in normal_subgroups(D6))
+assert sum(1 for g in D6 if order(g) == 2) == 7
+assert O_pprime(D6, 2) == R2 and O_pprime(D6, 3) == frozenset([e6, r3])
+# A4: normal subgroups of orders 1, 4, 12; O_2' = 1, O_3' = V
+assert sorted(len(N) for N in normal_subgroups(A4)) == [1, 4, 12]
+assert len(O_pprime(A4, 2)) == 1 and O_pprime(A4, 3) == V4_in_S4
+# the elements of D6 of order prime to 3 are e, r^3 and the six reflections: 8, not a subgroup
+pp3 = {g for g in D6 if order(g) % 3}
+assert pp3 == {e6, r3} | set(refl) and len(pp3) == 8 and not is_subgroup(pp3, 6)
+# the closure step, tested: products of two normal subgroups of order prime to p
+for G in (D6, A4, S4, D4, Q8, S3, A5):
+    for p in (2, 3, 5):
+        fam = [N for N in normal_subgroups(G) if len(N) % p]
+        for N in fam:
+            for K in fam:
+                assert frozenset(mul(x, y) for x in N for y in K) in fam
+        assert O_pprime(G, p) is not None
 done("x.tech.define-the-smallest-such-object.04")
 
 
@@ -667,6 +709,73 @@ assert residual(A4, is_nilpotent) == V4_in_S4
 two_kernels = [N for N in NS4 if is_p_group(quotient_group(N, S4), 2)]
 assert least(two_kernels) == A4 == gen([g for g in S4 if order(g) == 3], 4)
 done("x.tech.define-the-smallest-such-object.14")
+
+# Exercise 15: the smallest characteristic subgroup containing s in D4.
+def hom_maps(G, gens, T):
+    """Every homomorphism G -> T, as a dict, found by trying every choice of images of gens."""
+    n = degree(G)
+    out = []
+    for imgs in product(sorted(T), repeat=len(gens)):
+        f = {ident(n): ident(degree(T))}
+        todo, ok = [ident(n)], True
+        while todo and ok:
+            g = todo.pop()
+            for x, y in zip(gens, imgs):
+                h, v = mul(g, x), mul(f[g], y)
+                if h in f:
+                    if f[h] != v:
+                        ok = False
+                        break
+                else:
+                    f[h] = v
+                    todo.append(h)
+        if ok and len(f) == len(G) and all(f[mul(p, q)] == mul(f[p], f[q]) for p in G for q in G):
+            out.append(f)
+    return out
+
+
+auts = [f for f in hom_maps(D4, [r4, s4], D4) if len(set(f.values())) == len(D4)]
+assert len(auts) == 8
+alpha = [f for f in auts if f[r4] == r4 and f[s4] == mul(r4, s4)]
+assert len(alpha) == 1
+alpha = alpha[0]
+# the octagon: L = <rho^2, sigma> has order 8, index 2, is normal in D8; conjugation by rho fixes
+# rho^2 and sends sigma to rho^2 sigma; r^i s^eps -> rho^(2i) sigma^eps is an isomorphism D4 -> L
+D8, rho, sigma = dihedral(8)
+assert len(D8) == 16 and mul(sigma, mul(rho, sigma)) == inv(rho) and mul(sigma, inv(rho)) == mul(rho, sigma)
+L = gen([power(rho, 2), sigma], 8)
+assert len(L) == 8 and is_normal(L, D8)
+assert L == frozenset([power(rho, 2 * i) for i in range(4)] + [mul(power(rho, 2 * i), sigma) for i in range(4)])
+assert frozenset(conj(rho, x) for x in L) == L
+assert conj(rho, power(rho, 2)) == power(rho, 2) and conj(rho, sigma) == mul(power(rho, 2), sigma)
+iso = {}
+for i in range(4):
+    for eps in (0, 1):
+        iso[mul(power(r4, i), power(s4, eps))] = mul(power(rho, 2 * i), power(sigma, eps))
+assert len(iso) == 8 and set(iso.values()) == set(L)
+assert all(iso[mul(x, y)] == mul(iso[x], iso[y]) for x in D4 for y in D4)
+# transported back, conjugation by rho is alpha
+inv_iso = {v: k for k, v in iso.items()}
+assert all(inv_iso[conj(rho, iso[x])] == alpha[x] for x in D4)
+# characteristic subgroups by brute force; the smallest containing s is D4
+chars = [K for K in subgroups(D4) if all(frozenset(f[x] for x in K) == K for f in auts)]
+cs = least([K for K in chars if s4 in K])
+assert cs == D4
+T = {f[s4] for f in auts}
+assert gen(list(T), 4) == D4 and mul(mul(r4, s4), s4) == r4
+r2_ = power(r4, 2)
+NCs = normal_closure([s4], D4)
+assert NCs == frozenset([e4, s4, r2_, mul(r2_, s4)])
+assert frozenset(alpha[x] for x in NCs) == frozenset([e4, mul(r4, s4), r2_, mul(power(r4, 3), s4)])
+assert NCs not in chars
+# part (a) on every subset tested: for each subgroup K of D4 and S4, the least characteristic
+# subgroup containing K is generated by the images of K under automorphisms
+for G, gs in ((D4, [r4, s4]), (S4, [perm(4, (1, 2, 3, 4)), perm(4, (1, 2))])):
+    A_G = [f for f in hom_maps(G, gs, G) if len(set(f.values())) == len(G)]
+    ch = [K for K in subgroups(G) if all(frozenset(f[x] for x in K) == K for f in A_G)]
+    for K in subgroups(G):
+        assert least([C_ for C_ in ch if K <= C_]) == gen([f[x] for f in A_G for x in K], degree(G))
+done("x.tech.define-the-smallest-such-object.15")
 
 # Instances only, for units marked none.
 # Exercise 9: in the infinite dihedral group, s(x) = -x and t(x) = 1 - x; st is x -> x - 1.

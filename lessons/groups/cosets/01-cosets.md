@@ -13,11 +13,11 @@ assumes:
   - id: grp.order.equivalence-and-partition
     reason: Proof A of the partition theorem obtains the partition as the set of classes of an equivalence relation.
   - id: grp.foundations.finite-subgroup-test
-    reason: The solution of Exercise 10(c) uses that a finite non-empty subset closed under products is a subgroup.
+    reason: The solution of Exercise 10(c) uses that a finite non-empty subset closed under products is a subgroup; the false statement on translates of a submonoid uses it twice, to say why the statement is tempting and to show that a witness must be infinite.
   - id: grp.foundations.commuting-powers
     reason: The solution of Exercise 16 uses (xy)^n = x^n y^n for commuting x and y.
   - id: grp.foundations.conjugate-power
-    reason: The solution of Exercise 17 turns s r s^{-1} = r^{-1} into s r^k s^{-1} = r^{-k}.
+    reason: The example of cosets in D_4 and the solution of Exercise 17 turn s r s^{-1} = r^{-1} into s r^k s^{-1} = r^{-k}, that is, s r^k = r^{-k} s.
   - id: grp.zoo.d4
     reason: The solution of Exercise 15 takes the list of the ten subgroups of D_4 as known.
   - id: grp.homs.homomorphism
@@ -53,14 +53,14 @@ connections:
   - from: grp.cosets.left-right-bijection
     rel: contrasts-with
     to: grp.cosets.false-gh-to-hg-well-defined
-    reason: Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map only when Hg does not depend on which representative g of gH is used, and in S_3 it does.
+    reason: Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map exactly when Hg does not depend on which representative g of gH is used; for H = {e,(1 2)} in S_3 it does depend on it.
   - from: grp.cosets.normal-subgroup
     rel: uses
     to: grp.cosets.coset-equality
     reason: One of the equivalent descriptions of a normal subgroup N is that gN = Ng for every g; comparing the criteria aN = bN iff a^{-1}b in N and Na = Nb iff ab^{-1} in N is how the descriptions are related.
 checks:
   scripts: [checks/cosets.py]
-  attack: {date: 2026-12-05, objections: 13, open: 0, note: "one round: round 1 read the whole lesson"}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 11 changed units, the assumes and the Connections section"}
 ---
 
 # Left and right cosets
@@ -164,9 +164,9 @@ The rule $t \mapsto tH$ is then a bijection from $T$ to $G/H$. Likewise $T$ is a
 **Proposition (which subsets are cosets).** Let $H \le G$ and $g \in G$.
 
 1. The left coset $gH$ is a subgroup of $G$ if and only if $g \in H$, and then $gH = H$.
-2. A non-empty subset $S$ of $G$ is a left coset of some subgroup if and only if $a b^{-1} c \in S$ for all $a, b, c \in S$. In that case, for any $s \in S$, the subgroup is $s^{-1} S$, and $S = s(s^{-1}S)$. Also $S$ is then a right coset of the subgroup $S s^{-1}$, which equals $s (s^{-1} S) s^{-1}$.
+2. For a non-empty subset $S$ of $G$ the following are equivalent: (i) $S$ is a left coset of some subgroup; (ii) $S$ is a right coset of some subgroup; (iii) $a b^{-1} c \in S$ for all $a, b, c \in S$. In that case, for any $s \in S$, the only subgroup of which $S$ is a left coset is $s^{-1} S$, and $S = s(s^{-1}S)$; the only subgroup of which $S$ is a right coset is $S s^{-1}$, which equals $s (s^{-1} S) s^{-1}$.
 
-So the cosets of subgroups are exactly the non-empty subsets closed under $(a, b, c) \mapsto a b^{-1} c$, and every left coset of one subgroup is a right coset of a subgroup, possibly a different one.
+So the cosets of subgroups, left or right, are exactly the non-empty subsets closed under $(a, b, c) \mapsto a b^{-1} c$. Every left coset of one subgroup is a right coset of a subgroup, possibly a different one, and every right coset of one subgroup is a left coset of a subgroup.
 
 ## Proofs
 
@@ -323,11 +323,17 @@ The map $t \mapsto tH$ from $T$ to $G/H$ is surjective because $T$ meets every c
 
 *1.* If $g \in H$ then $gH = H$ by rule 5 of [[grp.cosets.set-product-laws]], which is a subgroup. Conversely, if $gH$ is a subgroup it contains $e$. An element of a coset represents it ([[grp.cosets.coset-equality]]), so $gH = eH = H$, and then $g = ge \in gH = H$.
 
-*2, the condition is necessary.* Let $S = gK$ with $K \le G$, and let $a = g k_1$, $b = g k_2$, $c = g k_3$ with $k_i \in K$. Then
+*2, (i) implies (iii).* Let $S = gK$ with $K \le G$, and let $a = g k_1$, $b = g k_2$, $c = g k_3$ with $k_i \in K$. Then, using $(g k_2)^{-1} = k_2^{-1} g^{-1}$ ([[grp.foundations.inverse-of-product]]),
 
-$$a b^{-1} c = g k_1 k_2^{-1} g^{-1} g k_3 = g (k_1 k_2^{-1} k_3) \in gK = S .$$
+$$a b^{-1} c = g k_1 k_2^{-1} g^{-1} g k_3 = g (k_1 k_2^{-1} k_3) \in gK = S ,$$
 
-*2, the condition is sufficient.* Suppose $S$ is non-empty and $a b^{-1} c \in S$ for all $a, b, c \in S$. Fix $s \in S$ and put $K = s^{-1} S$. Then $e = s^{-1} s \in K$. Two elements of $K$ are $x = s^{-1} a$ and $y = s^{-1} b$ with $a, b \in S$, and
+since $k_1 k_2^{-1} k_3 \in K$ because $K$ is a subgroup.
+
+*2, (ii) implies (iii).* This is the mirror image. Let $S = Kg$ with $K \le G$, and let $a = k_1 g$, $b = k_2 g$, $c = k_3 g$ with $k_i \in K$. Then $b^{-1} = g^{-1} k_2^{-1}$, and
+
+$$a b^{-1} c = k_1 g g^{-1} k_2^{-1} k_3 g = (k_1 k_2^{-1} k_3) g \in Kg = S .$$
+
+*2, (iii) implies (i) and (ii).* Suppose $S$ is non-empty and $a b^{-1} c \in S$ for all $a, b, c \in S$. Fix $s \in S$ and put $K = s^{-1} S$. Then $e = s^{-1} s \in K$. Two elements of $K$ are $x = s^{-1} a$ and $y = s^{-1} b$ with $a, b \in S$, and
 
 $$x y^{-1} = s^{-1} a b^{-1} s ;$$
 
@@ -337,10 +343,12 @@ $$x y^{-1} = a s^{-1} s b^{-1} = a b^{-1} = (a b^{-1} s) s^{-1} \in S s^{-1} = L
 
 So $L$ is a subgroup, $Ls = S$, and $L = s (s^{-1} S) s^{-1}$ by rule 1.
 
+The three implications together give the equivalence of (i), (ii) and (iii). In particular a left coset of a subgroup satisfies (iii) and so is a right coset of the subgroup $S s^{-1}$, and a right coset of a subgroup satisfies (iii) and so is a left coset of the subgroup $s^{-1} S$.
+
 *2, the subgroup is unique and does not depend on $s$.* Suppose also $S = gK'$ with $K' \le G$. Then $s \in gK'$, so $gK' = sK'$, because an element of a coset represents it ([[grp.cosets.coset-equality]]). So $sK' = S = sK$, and multiplying on the left by $s^{-1}$ gives $K' = K = s^{-1} S$ (rule 4). In particular, taking $K'$ to be $t^{-1} S$ for another element $t \in S$ shows $t^{-1} S = s^{-1} S$, so the subgroup does not depend on which $s$ was fixed. The mirror-image argument shows that $L = S s^{-1}$ is the only subgroup of which $S$ is a right coset, so it too does not depend on $s$. $\blacksquare$
 
-*Uses.* [[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].
-*Packaging.* Direct.
+*Uses.* [[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].
+*Packaging.* Direct; part 2 by a cycle of implications, (i) and (ii) each imply (iii), and (iii) implies both.
 
 ## Examples and false neighbours
 
@@ -360,7 +368,7 @@ So $L$ is a subgroup, $Ls = S$, and $L = s (s^{-1} S) s^{-1}$ by rule 1.
 Each row is found by multiplying the subgroup by a transposition, as in the pair at the start of this lesson; for instance, for $\lbrace e, (1\,3) \rbrace$, the left coset of $(1\,2)$ contains $(1\,2)(1\,3) = (1\,3\,2)$ and the right coset of $(1\,2)$ contains $(1\,3)(1\,2) = (1\,2\,3)$. For each subgroup of order $2$, the subgroup itself is the only set that is both a left and a right coset. For $A_3$ the two families agree: there are two left cosets, one of which is $A_3$, so the other is the complement of $A_3$, and the same holds on the right.
 
 <!-- unit: kind=example id=grp.cosets.eg-cosets-in-d4 check=attacked,script -->
-**Example (cosets in $D_4$).** Label the corners of a square $1, 2, 3, 4$ anticlockwise. Let $r = (1\,2\,3\,4)$, the quarter turn, and $s = (2\,4)$, the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are $e, r, r^2, r^3, s, rs, r^2 s, r^3 s$, and $s r = r^3 s$ (equivalently $s r s^{-1} = r^{-1}$). In general $s r^k = r^{-k} s$.
+**Example (cosets in $D_4$).** Label the corners of a square $1, 2, 3, 4$ anticlockwise. Let $r = (1\,2\,3\,4)$, the quarter turn, and $s = (2\,4)$, the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are $e, r, r^2, r^3, s, rs, r^2 s, r^3 s$, and $s r = r^3 s$ (equivalently $s r s^{-1} = r^{-1}$). Conjugating the $k$-th power, $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$ ([[grp.foundations.conjugate-power]]), so $s r^k = r^{-k} s$ for every integer $k$.
 
 *The rotations.* $R = \lbrace e, r, r^2, r^3 \rbrace$ has two left cosets, $R$ and $sR = \lbrace s, rs, r^2 s, r^3 s \rbrace$, the four reflections. The right cosets are the same two sets.
 
@@ -999,11 +1007,11 @@ Exercises 1, 4, 5, 7, 11, 13, 14, 15 and 18 use none of the registered technique
 
 ## Connections
 
-- **What the lesson uses.** The statements and the default proofs use only the axioms of a group and of a subgroup, the rule $(gh)^{-1} = h^{-1} g^{-1}$, and the fact that the classes of an equivalence relation partition a set ([[grp.order.equivalence-and-partition]]). Proof A of the partition shows exactly where each of the three subgroup conditions enters. Proof C, some examples and false statements, and some exercises also use the other items listed in `assumes`: actions and the partition into orbits (Proof C), the finite subgroup test (Exercise 10(c) and the false statement on submonoids), powers of commuting elements (Exercise 16), powers of a conjugate (Exercise 17), the subgroups of $D_4$ (Exercise 15), homomorphisms (the example of the determinant and Exercise 16), and a group of exponent $2$ being abelian (the remark on small groups in the false statement on $gH = Hg$).
+- **What the lesson uses.** The statements and the default proofs use only the axioms of a group and of a subgroup, the rule $(gh)^{-1} = h^{-1} g^{-1}$, and the fact that the classes of an equivalence relation partition a set ([[grp.order.equivalence-and-partition]]). Proof A of the partition shows exactly where each of the three subgroup conditions enters. Proof C, some examples and false statements, and some exercises also use the other items listed in `assumes`: actions and the partition into orbits (Proof C), the finite subgroup test (Exercise 10(c) and the false statement on submonoids), powers of commuting elements (Exercise 16), powers of a conjugate (the example of $D_4$ and Exercise 17), the subgroups of $D_4$ (Exercise 15), homomorphisms (the example of the determinant and Exercise 16), and a group of exponent $2$ being abelian (the remark on small groups in the false statement on $gH = Hg$).
 - **What uses it.** Lagrange's theorem ([[grp.cosets.lagrange]]) is the partition into cosets combined with the equal sizes of the cosets. The index ([[grp.cosets.index]]) is the number of left cosets, and the bijection [[grp.cosets.left-right-bijection]] makes it independent of the side. The product formula ([[grp.cosets.product-formula]]) counts the left cosets of one subgroup inside a product set, using the notation $X/H$ set up here. Normal subgroups ([[grp.cosets.normal-subgroup]]) are those for which the left and the right cosets agree, and quotient groups ([[grp.cosets.quotient-group]]) multiply cosets by representatives, which needs the check that fails in [[grp.cosets.false-same-coset-same-square]].
 - **What it specialises.** The partition into left cosets is the partition into orbits for the action $h \cdot g = g h^{-1}$ of $H$ on $G$ ([[grp.actions.orbits-partition]]; Proof C).
 - **What it is the same idea as.** The criterion $aH = bH \iff a^{-1} b \in H$ is, when $H$ is the kernel of a homomorphism $f$, the statement that $f(a) = f(b)$ exactly when $a^{-1} b$ lies in the kernel. So the fibres of a homomorphism are cosets of its kernel ([[grp.homs.first-isomorphism]]; [[grp.cosets.eg-matrices-of-fixed-determinant]]; Exercise 16).
-- **What it is easily confused with.** A left coset with the right coset of the same representative ([[grp.cosets.false-left-coset-is-right-coset]]); the bijection $gH \mapsto H g^{-1}$ with the rule $gH \mapsto Hg$, which is not a map ([[grp.cosets.false-gh-to-hg-well-defined]]); a left transversal with a right transversal ([[grp.cosets.false-left-transversal-is-right-transversal]]); the product set $SS$ with the set of squares ([[grp.cosets.false-squares-are-the-product-set]]); translates of an arbitrary subset with cosets of a subgroup (the two hypothesis-dropping false statements).
+- **What it is easily confused with.** A left coset with the right coset of the same representative ([[grp.cosets.false-left-coset-is-right-coset]]); the bijection $gH \mapsto H g^{-1}$ with the rule $gH \mapsto Hg$, which is not a map in general ([[grp.cosets.false-gh-to-hg-well-defined]]); a left transversal with a right transversal ([[grp.cosets.false-left-transversal-is-right-transversal]]); the product set $SS$ with the set of squares ([[grp.cosets.false-squares-are-the-product-set]]); translates of an arbitrary subset with cosets of a subgroup (the two hypothesis-dropping false statements).
 - No connection was looked for outside group theory beyond the geometric examples.
 
 ## Check record
@@ -1026,6 +1034,14 @@ Exercises 1, 4, 5, 7, 11, 13, 14, 15 and 18 use none of the registered technique
 
 *Changed in substance:* [[x.grp.cosets.cosets.16]], [[x.grp.cosets.cosets.14]], [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], [[x.grp.cosets.cosets.17]], [[x.grp.cosets.cosets.19]], [[x.grp.cosets.cosets.13]], [[grp.cosets.false-left-coset-is-right-coset]], the front matter (`assumes`), and the Connections section. *Changed in wording only:* [[grp.cosets.transversal]], [[grp.cosets.eg-residue-classes]], [[grp.cosets.coset.proof-orbits-of-right-multiplication]] (its Uses line), and the reason of one connection in the front matter. No unit was added and no id changed.
 
+**Attack, round 2 (5 December 2026).** A second agent, given only the text, re-read the units changed in round 1: [[x.grp.cosets.cosets.13]], [[x.grp.cosets.cosets.14]], [[x.grp.cosets.cosets.16]], [[x.grp.cosets.cosets.17]], [[x.grp.cosets.cosets.19]], [[grp.cosets.cosets-characterised]] with [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], [[grp.cosets.false-left-coset-is-right-coset]], [[grp.cosets.transversal]], [[grp.cosets.eg-residue-classes]] and [[grp.cosets.coset.proof-orbits-of-right-multiplication]], together with the front matter `assumes` and the Connections section. All these units were already marked `attacked`. It raised three objections (1 gap, 1 unclear, 1 nit), numbered on from round 1. The writer re-derived each one; all three were accepted and fixed, none is open, and no unit is disputed.
+
+14. Front matter, connection from [[grp.cosets.left-right-bijection]] to [[grp.cosets.false-gh-to-hg-well-defined]], unclear. The reason ended "and in $S_3$ it does", but whether $Hg$ depends on the representative is decided by the subgroup, not by $S_3$ alone (for $H = A_3$, $\lbrace e \rbrace$ or $S_3$ it does not); and "only when" undersold "exactly when". *Fixed:* the reason now says the rule is a map exactly when $Hg$ does not depend on the representative, and that for $H = \lbrace e, (1\,2) \rbrace$ in $S_3$ it does depend on it. In the same spirit the Connections section now calls the rule "not a map in general".
+15. [[grp.cosets.cosets-characterised]] and [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]], gap. The summary claimed that the cosets of subgroups, which include right cosets, are exactly the subsets satisfying the condition, but the proof never showed that a right coset $Kg$ satisfies it; so "every right coset is a left coset" was not proved either. *Fixed:* part 2 of the statement is now an equivalence of three conditions: (i) a left coset of some subgroup, (ii) a right coset of some subgroup, (iii) $a b^{-1} c \in S$ for all $a, b, c \in S$, with the uniqueness of each subgroup stated. The proof adds the mirror computation $(k_1 g)(k_2 g)^{-1}(k_3 g) = (k_1 k_2^{-1} k_3) g \in Kg$ for (ii) implies (iii), cites [[grp.foundations.inverse-of-product]] in both computations, and ends with a sentence drawing both conversions (left to right and right to left) from the cycle of implications. The summary sentence now states both conversions. The script checks part 2 on every non-empty subset of $S_3$ and of $D_4$ (the three conditions agree, and the subgroups are $s^{-1} S$ and $S s^{-1}$ and are unique); since the statement is general, the unit is not marked `script`.
+16. Front matter `assumes`, nit. The reason for [[grp.foundations.finite-subgroup-test]] named only Exercise 10(c), but [[grp.cosets.false-translates-of-a-submonoid-partition]] uses it twice; the reason for [[grp.foundations.conjugate-power]] named only Exercise 17, but [[grp.cosets.eg-cosets-in-d4]] uses $s r^k = r^{-k} s$ without citing it. *Fixed:* both reasons now list these uses; the $D_4$ example derives $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$ and cites [[grp.foundations.conjugate-power]]; the Connections section's list of where the items of `assumes` are used names the $D_4$ example too.
+
+*Changed in substance:* [[grp.cosets.cosets-characterised]] (part 2 is now a three-way equivalence that includes right cosets) and [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] (the mirror computation and the closing sentence). *Changed in wording only:* [[grp.cosets.eg-cosets-in-d4]] (the reason and citation for $s r^k = r^{-k} s$, already asserted by the script), the front matter (the reason of one connection and of two entries of `assumes`), and the Connections section (two phrases). No unit was added and no id changed.
+
 **Script.** `checks/cosets.py` uses plain Python and composes permutations from right to left, as the lesson does. It asserts every concrete claim of the following units, and these are marked `script`: the pair [[grp.cosets.pair-residues-and-s3]] (the residue classes modulo $3$ on a window of integers, and every left and right coset of $\lbrace e, (1\,2) \rbrace$ in $S_3$, with the inversion between them); the examples [[grp.cosets.eg-cosets-in-s3]] (the whole table) and [[grp.cosets.eg-cosets-in-d4]] (the model of $D_4$ by permutations, $s r = r^3 s$, and both families of cosets of $\langle r \rangle$ and of $\lbrace e, s \rbrace$); the witnesses of all seven false statements (the two about $\mathbb{Z}$ on a finite window of integers); and the answers to Exercises 1, 2, 3, 5, 6, 7, 9, 10, 12 (the example in $S_3$), 14, 15, 16 and 20. Every permutation product written in the lesson is recomputed by the script.
 
-The script also checks instances that do not earn the mark `script`, because the units claim more than the instances: the rule of Exercise 17 for $n = 3, \dots, 12$; the count of Exercise 18 for every subgroup of $S_4$ and of $D_4$; and the construction of Exercise 19 for every subgroup of $S_4$, of $A_4$ and of $D_4$. The script also checks, for Exercise 19, every run of the construction for $\lbrace e, (1\,2) \rbrace$ in $S_3$, and for Exercise 14(c), the remark on $S = G$ over all pairs of subsets of $S_3$. The statements, the proofs, the examples [[grp.cosets.eg-residue-classes]], [[grp.cosets.eg-geometric-cosets]], [[grp.cosets.eg-matrices-of-fixed-determinant]] and [[grp.cosets.eg-odd-integers]], and Exercises 4, 8, 11, 13, 17, 18 and 19 are not marked `script`; like every unit, they are marked `attacked`.
+The script also checks instances that do not earn the mark `script`, because the units claim more than the instances: the rule of Exercise 17 for $n = 3, \dots, 12$; the count of Exercise 18 for every subgroup of $S_4$ and of $D_4$; and the construction of Exercise 19 for every subgroup of $S_4$, of $A_4$ and of $D_4$. The script also checks, for Exercise 19, every run of the construction for $\lbrace e, (1\,2) \rbrace$ in $S_3$, and for Exercise 14(c), the remark on $S = G$ over all pairs of subsets of $S_3$. Since round 2 it also checks part 2 of [[grp.cosets.cosets-characterised]] on every non-empty subset of $S_3$ and of $D_4$, which likewise does not earn the mark. The statements, the proofs, the examples [[grp.cosets.eg-residue-classes]], [[grp.cosets.eg-geometric-cosets]], [[grp.cosets.eg-matrices-of-fixed-determinant]] and [[grp.cosets.eg-odd-integers]], and Exercises 4, 8, 11, 13, 17, 18 and 19 are not marked `script`; like every unit, they are marked `attacked`.

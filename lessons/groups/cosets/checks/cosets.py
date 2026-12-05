@@ -557,3 +557,21 @@ for h0 in H12:
         built.add(frozenset({h0} | {min(Lc & Rc) for Lc, Rc in pairing}))
 assert built == set(both_ways) and len(built) == 4 and S("e", "(1 3)", "(2 3)") in built
 done("x.grp.cosets.cosets.19 (instances in S_4, A_4 and D_4 only)")
+
+# --- grp.cosets.cosets-characterised, part 2 (instances: every non-empty subset of S_3 and of D_4) ---
+for G in (S3, D4):
+    lefts = {left(g, K) for K in subgroups(G) for g in G}
+    rights = {right(K, g) for K in subgroups(G) for g in G}
+    elems = sorted(G)
+    for m in range(1, 2 ** len(elems)):
+        X = frozenset(x for i, x in enumerate(elems) if m >> i & 1)
+        heap = all(mul(a, inv(b), c) in X for a in X for b in X for c in X)
+        assert (X in lefts) == (X in rights) == heap  # (i), (ii) and (iii) agree
+        if heap:
+            for s0 in X:
+                K, L = left(inv(s0), X), right(X, inv(s0))
+                assert K in subgroups(G) and L in subgroups(G)
+                assert left(s0, K) == X and right(L, s0) == X and L == frozenset(mul(s0, k, inv(s0)) for k in K)
+                assert [K2 for K2 in subgroups(G) if X in {left(g, K2) for g in G}] == [K]
+                assert [L2 for L2 in subgroups(G) if X in {right(L2, g) for g in G}] == [L]
+done("grp.cosets.cosets-characterised, part 2 (instances in S_3 and D_4 only)")

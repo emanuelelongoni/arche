@@ -24,7 +24,7 @@ The route follows `lessons/blueprint/grp.cosets.yaml` (written "as far as writte
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| `01-cosets.md` | 20 | 0 | 0 | none (not yet attacked) |
+| `01-cosets.md` | 20 | 16 | 0 | none |
 | `02-lagrange.md` | 18 | 15 | 0 | none |
 | `03-index.md` | 18 | 13 | 0 | none |
 | `04-product-of-subgroups.md` | 19 | 15 | 0 | none |

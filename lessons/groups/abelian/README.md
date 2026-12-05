@@ -24,7 +24,9 @@ The lessons of the `grp.abelian` cluster: finite abelian groups first, then free
 
 | Lesson | Exercises | Objections raised | Objections open | Disputed units |
 |---|---|---|---|---|
-| 01-exponent | not yet written | | | |
+| 01-exponent | 15 | 16 | 0 | none |
+
+State of each lesson: 01 attacked twice and fixed twice (done).
 
 ## Departures from the blueprint
 

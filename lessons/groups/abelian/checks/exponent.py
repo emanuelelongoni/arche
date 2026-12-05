@@ -425,6 +425,9 @@ B_ = ((0, 1), (-1, -1))
 assert mm(mm(A_, A_), mm(A_, A_)) == I2 and mm(A_, A_) != I2
 assert mm(B_, mm(B_, B_)) == I2 and B_ != I2
 assert mm(A_, B_) == ((1, 1), (0, 1))
+# both lie in SL_2(Z) (added after attack round 2)
+det = lambda X: X[0][0] * X[1][1] - X[0][1] * X[1][0]
+assert det(A_) == 1 and det(B_) == 1
 done("x.grp.abelian.exponent.06")
 
 # --- x.grp.abelian.exponent.07 (find-flaw witness) --------------------------------------------------
@@ -467,8 +470,9 @@ for c in cosets:
 assert exponent(G) == 4 != lcm(2, 2) and (2 * 2) % 4 == 0
 # S_3 with H = A_3: exp(H) exp(G/H) = 3 * 2 = 6 = exp(S_3); C_2 x C_2 with H = C_2 x 1: lcm attained
 assert exponent(S3) == 6
-# Where else (added after attack round 1): for a, b in an abelian group with |a| = m, |b| = n,
-# lcm(m, n) divides |<a, b>|, which equals m n / |<a> cap <b>| and so divides m n.
+# Where else (added after attack round 1, extended in round 2): for a, b in an abelian group with
+# |a| = m, |b| = n, K = <a, b> is the set of products a^i b^j; lcm(m, n) divides |K|, and |K| divides
+# m n (|K| = m |K/<a>|, the product formula is asserted as a cross-check); the exponent of K is lcm(m, n).
 for ns in [(12,), (4, 6), (2, 4), (2, 2, 6), (3, 9)]:
     Gx = abelian(*ns)
     mul, e = Gx[1], Gx[2]
@@ -481,6 +485,7 @@ for ns in [(12,), (4, 6), (2, 4), (2, 2, 6), (3, 9)]:
             sub = {mul(x, y) for x in A for y in B}
             assert len(sub) % lcm(m, n) == 0 and (m * n) % len(sub) == 0
             assert len(sub) * len(A & B) == m * n
+            assert exponent((list(sub), mul, e)) == lcm(m, n)
 done("x.grp.abelian.exponent.11")
 
 # --- x.grp.abelian.exponent.12 ------------------------------------------------------------------

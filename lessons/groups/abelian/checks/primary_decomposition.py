@@ -269,6 +269,11 @@ for ns in [(12,), (2, 6), (4, 6), (12, 18), (2, 2, 3), (8,), (3, 9, 5)]:
     for n in range(1, 13):
         assert G.is_subgroup(G.torsion(n)) and G.is_subgroup(G.powers(n))
         assert len(G.torsion(n)) * len(G.powers(n)) == n_ord
+        # comparison of proofs (round-1 fix): the n-th power map is |G[n]|-to-one
+        fibres = {}
+        for g in G.elems:
+            fibres.setdefault(G.power(g, n), []).append(g)
+        assert all(len(f) == len(G.torsion(n)) for f in fibres.values())
     primes = [p for p in (2, 3, 5, 7) if n_ord % p == 0]
     parts = [G.primary(p) for p in primes]
     assert is_internal_direct_product(G, parts)
@@ -277,6 +282,8 @@ for ns in [(12,), (2, 6), (4, 6), (12, 18), (2, 2, 3), (8,), (3, 9, 5)]:
         while n_ord % (pe * p) == 0:
             pe *= p
         assert len(part) == pe and part == G.torsion(pe) and part == G.powers(n_ord // pe)
+Z12 = cyclic_product(12)  # attack round 1, objection 3: squaring on Z/12 has image of size 6, not 12 - 2
+assert len(Z12.torsion(2)) == 2 and len(Z12.powers(2)) == 6
 print("ok instances of power-and-torsion-subgroups, coprime-splitting, primary-decomposition (not marks)")
 
 # --- x.grp.abelian.primary-decomposition.01 --------------------------------------------------

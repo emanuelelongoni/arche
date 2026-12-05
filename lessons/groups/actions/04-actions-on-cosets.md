@@ -9,13 +9,15 @@ assumes:
   - id: grp.actions.permutation-representation
     reason: Part 2 of the theorem on the action on cosets reads the action as a homomorphism to the symmetric group of the set of cosets, and part 5 identifies the kernel of that homomorphism.
   - id: grp.actions.orbit-stabiliser
-    reason: Proof A of the theorem that every transitive action is a coset action shows that the bijection of the orbit–stabiliser theorem respects the action; Exercises 11 and 14 use that orbit sizes divide the order of the group.
+    reason: Part 4 of the proof on equivariant maps, Proof B of the factorisation through a transitive subgroup, part 2 of the proof on double cosets, the opening of the cube example and Exercise 12(c) use that an orbit has as many points as the index of a point stabiliser, for G or for a subgroup acting by restriction; Exercises 11 and 14 use that orbit sizes divide the order of the group. Proof A of the theorem that every transitive action is a coset action rebuilds the bijection of the coset proof of the orbit–stabiliser theorem from the lemma on transporters and does not cite the theorem.
   - id: grp.actions.transporter-is-coset
     reason: Proof A of the theorem that every transitive action is a coset action uses that the elements carrying x to g.x form the coset gG_x, to show that the map is well defined and injective.
   - id: grp.actions.stabilisers-conjugate
-    reason: The proof that coset actions are isomorphic exactly when the subgroups are conjugate, and the proof of the factorisation through a transitive subgroup, use that the stabilisers along an orbit are conjugate.
+    reason: Proof B of the theorem that every transitive action is a coset action compares the stabiliser g G_x g^{-1} of g.x with that of the coset gG_x; part 2 of Proof A of the theorem on isomorphic coset spaces, the automorphisms paragraph of the cube example, Exercise 10(d) and Step 4 of Exercise 19 also use that the stabilisers along an orbit are conjugate.
   - id: grp.actions.kernel-is-intersection-of-stabilisers
     reason: Proof A of the theorem on the action on cosets finds the kernel as the intersection of the stabilisers of the cosets.
+  - id: grp.actions.orbits-partition
+    reason: Part 3 of the proof of the theorem on the orbits of a subgroup on a coset space adds up the sizes of the orbits of H, which partition G/K.
   - id: grp.actions.transitive-action
     reason: The classification is a statement about transitive actions, and the three equivalent forms of transitivity are used throughout.
   - id: grp.actions.decomposition-into-transitive-actions
@@ -24,6 +26,10 @@ assumes:
     reason: Proof B of the theorem on the action on cosets obtains the action as the restriction of the action of G on its subsets by left translation.
   - id: grp.cosets.coset
     reason: Every well-definedness check uses that aH = bH exactly when b^{-1}a lies in H, and the coset space G/H is the set of left cosets, which partition G.
+  - id: grp.cosets.lagrange
+    reason: Proof B of the factorisation through a transitive subgroup and part 3 of the proof on double cosets count cosets with Lagrange's theorem; the cube example uses it to rule out maps from vertices to faces, and Exercises 4 and 11 use it to list the possible orders of subgroups.
+  - id: grp.cosets.index-two-normal
+    reason: Exercise 1 uses that the subgroups of index 2 of Q_8 are normal, and Exercise 4 that the subgroups of order 4 of D_4 are normal.
   - id: grp.cosets.core
     reason: Part 5 of the theorem on the action on cosets identifies the kernel with the core of H, which is the largest normal subgroup of G contained in H.
   - id: grp.cosets.normaliser
@@ -36,6 +42,8 @@ assumes:
     reason: Proof B of the factorisation through a transitive subgroup counts HG_x with the product formula; Exercise 14 uses it again.
   - id: grp.cosets.double-coset
     reason: The theorem on the orbits of a subgroup on a coset space identifies these orbits with double cosets.
+  - id: grp.foundations.subgroups-of-cyclic
+    reason: Step 1 of the solution of Exercise 19 uses that every subgroup of a cyclic group is cyclic.
   - id: grp.homs.first-isomorphism
     reason: The proof of the theorem on automorphisms of a coset space passes from a surjective homomorphism with kernel H to an isomorphism with N_G(H)/H.
   - id: grp.homs.kernel-normal
@@ -47,13 +55,13 @@ assumes:
   - id: grp.zoo.s3
     reason: Case 1 of the opening pair and most witnesses compute in S_3.
   - id: grp.zoo.dn
-    reason: Case 2 of the opening pair and Exercises 4, 9 and 10 compute in D_4 with the relation s r s^{-1} = r^{-1}.
+    reason: Case 2 of the opening pair and Exercises 4, 9 and 10 compute in D_4 with the relation s r s^{-1} = r^{-1}; Exercise 4 derives the list of subgroups of D_4 from that relation.
   - id: grp.zoo.v4
     reason: Two false statements and Exercise 16 use the three subgroups of order 2 of the Klein four-group.
   - id: grp.zoo.q8
     reason: Exercises 1 and 9 use the six subgroups of the quaternion group.
   - id: grp.zoo.s4
-    reason: Exercise 14 uses the list of subgroups of S_4 of orders 4, 8 and 12.
+    reason: Exercise 14 uses that S_4 has exactly three subgroups of order 8 and only one, A_4, of order 12; its solution finds the subgroups of order 4 itself.
 techniques: [tech.act-on-cosets, tech.check-well-definedness, tech.turn-coset-equality-into-membership, tech.combine-all-conjugates, tech.show-normal-as-a-kernel, tech.interpret-the-fixed-points, tech.restrict-the-action-to-a-subgroup, tech.frattini-argument, tech.transport-structure-along-an-isomorphism, tech.fibres-are-cosets, tech.compare-sizes-to-force-equality, tech.separate-existence-completeness-distinctness, tech.search-the-small-groups-first, tech.tabulate-and-guess]
 connections:
   - from: grp.actions.coset-action
@@ -79,22 +87,22 @@ connections:
   - from: grp.actions.orbits-on-cosets-are-double-cosets
     rel: equivalent-to
     to: grp.cosets.double-coset-size
-    reason: By orbit–stabiliser the orbit of gK under H has as many points as there are cosets of H meet gKg^{-1} in H, and the union of the cosets in it is the double coset HgK, so the formula for the size of a double coset is this orbit count multiplied by |K|.
+    reason: By orbit–stabiliser the orbit of gK under H has as many points as there are cosets of H ∩ gKg^{-1} in H, and the union of the cosets in it is the double coset HgK, so the formula for the size of a double coset is this orbit count multiplied by |K|.
   - from: grp.actions.transitive-subgroup-factorisation
     rel: generalises
     to: grp.sylow.frattini-argument
     reason: In the Frattini argument a normal subgroup N acts transitively by conjugation on its Sylow p-subgroups, which G permutes; the factorisation gives G = N G_P with G_P = N_G(P).
   - from: grp.actions.automorphisms-of-a-coset-space
-    rel: uses
+    rel: same-idea-as
     to: grp.actions.cosets-fixed-by-a-subgroup
-    reason: An automorphism of G/H is fixed by the coset to which it sends H, and that coset must be fixed by H; the fixed cosets are the cosets of H inside N_G(H).
+    reason: An automorphism of G/H is determined by the coset bH to which it sends H, and that coset must be fixed by H; when H is finite (or of finite index) the cosets fixed by H are exactly the cosets of H inside N_G(H), so both results count [N_G(H):H]. For infinite H of infinite index a coset fixed by H can lie outside N_G(H), and the automorphism theorem gets b in N_G(H) from injectivity instead.
   - from: grp.actions.decomposition-into-orbits
     rel: uses
     to: grp.actions.decomposition-into-transitive-actions
     reason: The decomposition into orbits is proved first for any action; this lesson replaces each orbit by a coset space and adds that the types of the orbits determine the action.
 checks:
   scripts: [checks/actions_on_cosets.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 21, open: 0, note: "two rounds: round 1 read the whole lesson (1 error, 2 gaps, 4 unclear, 9 nits); round 2, a fresh attacker, examined the 15 units changed in round 1, the front matter and the Check record (1 unclear, 4 nits); the round-1 error was in a remark after the proof on automorphisms of a coset space and in a front-matter connection, not in a statement, proof, answer or witness; all 21 accepted and fixed; units used from the later lesson 07 are argued directly instead of assumed; the round-2 changes to 5 units (grp.actions.pair-cosets-of-s3-and-d4, grp.actions.coset-action.proof-orbit-of-the-translation-action, grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points, x.grp.actions.actions-on-cosets.04, x.grp.actions.actions-on-cosets.08), to three reasons in the front matter and to the Check record are not re-examined"}
 ---
 
 # The action on cosets, equivariant maps and the classification of transitive actions
@@ -107,7 +115,7 @@ the largest normal subgroup of $G$ contained in $H$ ([[grp.cosets.core]]). For a
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-cosets-of-s3-and-d4 check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-cosets-of-s3-and-d4 check=attacked,script -->
 **Two groups acting on the cosets of a subgroup of order 2.**
 
 *Case 1: $S_3$ and $H = \langle (1\,2) \rangle$.* The subgroup $H = \lbrace e, (1\,2) \rbrace$ is the set of permutations fixing $3$. Its three left cosets are
@@ -128,7 +136,7 @@ Next take $Z = \langle r^2 \rangle = \lbrace e, r^2 \rbrace$, also of order $2$.
 
 $$Z, \qquad rZ = \lbrace r, r^3 \rbrace, \qquad sZ = \lbrace s, r^2 s \rbrace, \qquad rsZ = \lbrace rs, r^3 s \rbrace .$$
 
-The element $r^2$ commutes with every element of $D_4$, so $r^2 \cdot aZ = ar^2 Z = aZ$: it moves no coset. The elements that move no coset are $e$ and $r^2$. The square of every element of $D_4$ lies in $Z$, so each element other than $e$ and $r^2$ swaps the cosets in two pairs; for instance $r$ sends $Z \to rZ \to r^2 Z = Z$ and $sZ \to rsZ \to r^2 s Z = sZ$.
+The element $r^2$ commutes with every element of $D_4$, so $r^2 \cdot aZ = ar^2 Z = aZ$: it moves no coset. The elements that move no coset are $e$ and $r^2$. An element $g$ fixes the coset $aZ$ exactly when $gaZ = aZ$, that is when $a^{-1}ga \in Z$. Since $r^2$ commutes with every element, conjugation by $a$ fixes both elements of $Z$, so $a^{-1}ga \in Z$ exactly when $g \in Z$: an element outside $Z$ fixes no coset. And the square of every element of $D_4$ lies in $Z$, so such an element, applied twice, returns every coset to its place. So each element other than $e$ and $r^2$ swaps the cosets in two pairs; for instance $r$ sends $Z \to rZ \to r^2 Z = Z$ and $sZ \to rsZ \to r^2 s Z = sZ$.
 
 **Prompt.** In each case, which elements fix the coset $aH$? Which elements move no coset at all? Why do $\langle s \rangle$ and $\langle r^2 \rangle$, two subgroups of the same order in the same group, behave differently? And in Cases 1 and 2 with $\langle s \rangle$, what did the labelling by points do?
 
@@ -145,7 +153,7 @@ So the order of $H$ does not decide the action; its conjugacy class does. Two su
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.actions.coset-action check=none -->
+<!-- unit: kind=theorem id=grp.actions.coset-action check=attacked -->
 **Theorem (the action on left cosets).** Let $H \le G$ and let $G/H$ be the set of left cosets of $H$.
 
 1. *Each element permutes the cosets.* For $a \in G$, the rule $\mu_a(xH) = axH$ is a well-defined map from $G/H$ to itself: if $xH = yH$ then $axH = ayH$. It is a permutation of $G/H$, with inverse $\mu_{a^{-1}}$.
@@ -156,7 +164,7 @@ So the order of $H$ does not decide the action; its conjugacy class does. Two su
 
 If $[G:H] = n$ is finite, $G/H$ has $n$ points and $\mu$ is a homomorphism from $G$ to a group isomorphic to $S_n$; what follows from that is the subject of [[grp.actions.n-factorial]].
 
-<!-- unit: kind=theorem id=grp.actions.right-cosets-need-the-inverse check=none -->
+<!-- unit: kind=theorem id=grp.actions.right-cosets-need-the-inverse check=attacked -->
 **Theorem (right cosets need the inverse).** Let $H \le G$ and let $H \backslash G$ be the set of right cosets.
 
 1. The rule $g \cdot Ha = Hag^{-1}$ is a well-defined action of $G$ on $H \backslash G$. It is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel is $\operatorname{core}_G(H)$.
@@ -165,7 +173,7 @@ If $[G:H] = n$ is finite, $G/H$ has $n$ points and $\mu$ is a homomorphism from 
 
 So "left multiplication on right cosets" is not an action unless $H$ is normal; the correct action on right cosets multiplies on the right by the inverse, and it is the action on left cosets in disguise.
 
-<!-- unit: kind=definition id=grp.actions.equivariant-map check=none -->
+<!-- unit: kind=definition id=grp.actions.equivariant-map check=attacked -->
 **Definition (equivariant map, isomorphism of actions).** Let $G$ act on sets $X$ and $Y$.
 
 - A map $f \colon X \to Y$ is *equivariant* (or a *$G$-map*) if $f(g \cdot x) = g \cdot f(x)$ for every $g \in G$ and $x \in X$. In words: moving a point and then applying $f$ gives the same as applying $f$ and then moving.
@@ -175,7 +183,7 @@ So "left multiplication on right cosets" is not an action unless $H$ is normal; 
 
 A coset space $G/H$ always means the action of [[grp.actions.coset-action]] on it.
 
-<!-- unit: kind=theorem id=grp.actions.stabilisers-under-equivariant-maps check=none -->
+<!-- unit: kind=theorem id=grp.actions.stabilisers-under-equivariant-maps check=attacked -->
 **Proposition (what equivariant maps do).** Let $G$ act on $X$, $Y$ and $W$, and let $f \colon X \to Y$ be equivariant.
 
 1. If $f' \colon Y \to W$ is equivariant, so is $f' \circ f$. If $f$ is a bijection, $f^{-1}$ is equivariant. So "isomorphic" is an equivalence relation on actions of $G$, and $\mathrm{Aut}_G(X)$ is a subgroup of $\mathrm{Sym}(X)$.
@@ -184,42 +192,42 @@ A coset space $G/H$ always means the action of [[grp.actions.coset-action]] on i
 4. If the orbit $G \cdot x$ is finite, then $G \cdot f(x)$ is finite and its size divides $|G \cdot x|$.
 5. An isomorphism $f$ preserves everything defined from the action: $G_{f(x)} = G_x$; orbits go to orbits of the same size; the kernels are equal; and $|X^L| = |Y^L|$ for every $L \le G$, in particular $X$ and $Y$ have the same number of points fixed by each $g \in G$.
 
-<!-- unit: kind=theorem id=grp.actions.transitive-is-coset-action check=none -->
+<!-- unit: kind=theorem id=grp.actions.transitive-is-coset-action check=attacked -->
 **Theorem (every transitive action is an action on cosets).** Let $G$ act on $X$ and let $x \in X$. The rule
 
 $$\varphi \colon G/G_x \to X, \qquad \varphi(gG_x) = g \cdot x ,$$
 
 is well defined and equivariant, it is injective, and its image is the orbit $G \cdot x$. So $\varphi$ is an isomorphism of actions from $G/G_x$ onto the orbit of $x$. In particular, if $G$ is transitive on $X$, then $X \cong G/G_x$: every transitive action is isomorphic to the action on the left cosets of a point stabiliser, and conversely every coset space $G/H$ is transitive and $H$ is the stabiliser of its point $H$.
 
-<!-- unit: kind=theorem id=grp.actions.coset-actions-isomorphic-iff-conjugate check=none -->
+<!-- unit: kind=theorem id=grp.actions.coset-actions-isomorphic-iff-conjugate check=attacked -->
 **Theorem (coset spaces are isomorphic exactly when the subgroups are conjugate).** Let $H, K \le G$.
 
 1. $G/H \cong G/K$ if and only if $K = a^{-1}Ha$ for some $a \in G$. When $K = a^{-1}Ha$, the map $gH \mapsto gaK$ is an isomorphism.
 2. Two transitive actions of $G$ are isomorphic if and only if a point stabiliser of the one is conjugate to a point stabiliser of the other (and then every point stabiliser of the one is conjugate to every point stabiliser of the other).
-3. So $H \mapsto G/H$ induces a bijection from the set of conjugacy classes of subgroups of $G$ to the set of isomorphism classes of transitive actions of $G$. If $G$ is finite, the transitive actions on $n$ points, up to isomorphism, correspond to the conjugacy classes of subgroups of index $n$.
+3. So $H \mapsto G/H$ induces a bijection from the set of conjugacy classes of subgroups of $G$ to the set of isomorphism classes of transitive actions of $G$. For every $G$, finite or not, the transitive actions on $n$ points, up to isomorphism, correspond to the conjugacy classes of subgroups of index $n$.
 
-<!-- unit: kind=theorem id=grp.actions.maps-between-coset-spaces check=none -->
+<!-- unit: kind=theorem id=grp.actions.maps-between-coset-spaces check=attacked -->
 **Theorem (maps out of a coset space).** Let $H \le G$ and let $G$ act on a set $X$.
 
 1. For every $x \in X^H$ the rule $f_x(gH) = g \cdot x$ is a well-defined equivariant map $G/H \to X$.
 2. Every equivariant map $f \colon G/H \to X$ is $f_x$ for $x = f(H)$, and $f(H)$ always lies in $X^H$. So $f \mapsto f(H)$ is a bijection from the set of equivariant maps $G/H \to X$ to $X^H$.
 3. For $X = G/K$: the coset $aK$ is fixed by $H$ exactly when $a^{-1}Ha \le K$. So the equivariant maps $G/H \to G/K$ are the maps $gH \mapsto gaK$ with $a^{-1}Ha \le K$, one for each coset $aK$ with this property; and there is at least one exactly when $H$ is contained in a conjugate of $K$.
 
-<!-- unit: kind=theorem id=grp.actions.automorphisms-of-a-coset-space check=none -->
+<!-- unit: kind=theorem id=grp.actions.automorphisms-of-a-coset-space check=attacked -->
 **Theorem (the automorphisms of a coset space).** Let $H \le G$ and $N = N_G(H)$, the normaliser of $H$. For $n \in N$ the rule $\alpha_n(gH) = gn^{-1}H$ is a well-defined automorphism of the action on $G/H$, and $n \mapsto \alpha_n$ is a surjective homomorphism $N \to \mathrm{Aut}_G(G/H)$ with kernel $H$. So
 
 $$\mathrm{Aut}_G(G/H) \cong N_G(H)/H ,$$
 
 and if $[N_G(H) : H]$ is finite there are exactly $[N_G(H):H]$ automorphisms. The inverse in $n^{-1}$ is needed: $gH \mapsto gnH$ is also an automorphism, but $n \mapsto (gH \mapsto gnH)$ reverses products.
 
-<!-- unit: kind=theorem id=grp.actions.decomposition-into-orbits check=none -->
+<!-- unit: kind=theorem id=grp.actions.decomposition-into-orbits check=attacked -->
 **Theorem (every action is a disjoint union of coset spaces).** Let $G$ act on $X$ and let $R$ be a set of orbit representatives.
 
 1. $X \cong \bigsqcup_{x \in R} G/G_x$, by the map sending $(x, gG_x)$ to $g \cdot x$.
 2. Call two orbits of the same *type* if their point stabilisers are conjugate; by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] this says that the two orbits are isomorphic actions. Two actions $X$ and $Y$ of $G$ are isomorphic if and only if there is a bijection from the set of orbits of $X$ to the set of orbits of $Y$ that matches each orbit with one of the same type.
 3. In particular, if $X$ and $Y$ have finitely many orbits, $X \cong Y$ exactly when, for each conjugacy class of subgroups $[L]$, $X$ and $Y$ have the same number of orbits of type $G/L$.
 
-<!-- unit: kind=theorem id=grp.actions.transitive-subgroup-factorisation check=none -->
+<!-- unit: kind=theorem id=grp.actions.transitive-subgroup-factorisation check=attacked -->
 **Theorem (when a subgroup is transitive).** Let $G$ act on $X$ and let $H \le G$, acting on $X$ by restriction.
 
 1. $H$ is transitive on $X$ if and only if $G$ is transitive on $X$ and $G = HG_x$ for every $x \in X$, where $HG_x = \lbrace hs : h \in H, s \in G_x \rbrace$.
@@ -228,7 +236,7 @@ and if $[N_G(H) : H]$ is finite there are exactly $[N_G(H):H]$ automorphisms. Th
 
 The condition is on the set $HG_x$, which need not be a subgroup; when $G = HG_x$ it is one, namely $G$.
 
-<!-- unit: kind=theorem id=grp.actions.orbits-on-cosets-are-double-cosets check=none -->
+<!-- unit: kind=theorem id=grp.actions.orbits-on-cosets-are-double-cosets check=attacked -->
 **Theorem (the orbits of a subgroup on a coset space).** Let $H, K \le G$ and let $H$ act on $G/K$ by $h \cdot gK = hgK$.
 
 1. The orbit of $gK$ is $\lbrace hgK : h \in H \rbrace$, and the union of the cosets in it is the double coset $HgK = \lbrace hgk : h \in H, k \in K \rbrace$. So $\mathcal{O} \mapsto \bigcup \mathcal{O}$ is a bijection from the orbits of $H$ on $G/K$ to the double cosets $HgK$, which partition $G$ ([[grp.cosets.double-coset]]).
@@ -237,7 +245,7 @@ The condition is on the set $HG_x$, which need not be a subgroup; when $G = HG_x
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.coset-action.proof-well-defined-then-axioms of=grp.actions.coset-action check=none -->
+<!-- unit: kind=proof id=grp.actions.coset-action.proof-well-defined-then-axioms of=grp.actions.coset-action check=attacked -->
 **Proof A of the theorem on the action on left cosets: check well-definedness, then the axioms, then read off.**
 
 *Idea.* An equality of cosets is a membership in $H$, and left multiplication by $a$ does not change $y^{-1}x$; after that, the axioms are associativity, and the stabiliser of $aH$ is found by moving $a$ to the other side.
@@ -255,17 +263,17 @@ The condition is on the set $HG_x$, which need not be a subgroup; when $G = HG_x
 *Uses.* [[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct, part by part.
 
-<!-- unit: kind=proof id=grp.actions.coset-action.proof-orbit-of-the-translation-action of=grp.actions.coset-action check=none -->
+<!-- unit: kind=proof id=grp.actions.coset-action.proof-orbit-of-the-translation-action of=grp.actions.coset-action check=attacked -->
 **Proof B of parts 1 to 4: the cosets are one orbit of the action on subsets.**
 
 *Idea.* $G$ already acts on all of its subsets by left translation; the left cosets of $H$ form the orbit of $H$, and an action restricted to one orbit is a transitive action. Nothing is defined through a representative, so there is nothing to check for well-definedness.
 
-Let $\mathcal{P}(G)$ be the set of subsets of $G$ and let $G$ act on it by $g \cdot S = gS = \lbrace gs : s \in S \rbrace$; this is an action ([[grp.actions.action-on-subsets]]). For a left coset $aH$, the set $g(aH) = \lbrace gah : h \in H \rbrace$ is the left coset $(ga)H$. So the orbit of the subset $H$ is $\lbrace gH : g \in G \rbrace = G/H$. An orbit is carried to itself by every element, and the action restricted to an orbit is a transitive action ([[grp.actions.decomposition-into-transitive-actions]], parts 1 and 2). So $a \cdot xH = axH$ is a transitive action of $G$ on $G/H$, which gives parts 2 and 3; each $\mu_a$ is then a permutation with inverse $\mu_{a^{-1}}$, because in any action $a$ and $a^{-1}$ act by mutually inverse permutations ([[grp.actions.action]]), which is part 1. Here "$axH$" is a product of an element and a set, computed without choosing $x$: if $xH = yH$ as sets then $a(xH) = a(yH)$ as sets, with no argument needed. The stabiliser of $aH$ is computed as in Proof A, or by [[x.grp.actions.subgroups-and-subsets.02]], which finds the stabiliser of the subset $aH$ under translation to be $aHa^{-1}$. $\blacksquare$
+Let $\mathcal{P}(G)$ be the set of subsets of $G$ and let $G$ act on it by $g \cdot S = gS = \lbrace gs : s \in S \rbrace$; this is an action ([[grp.actions.action-on-subsets]]). For a left coset $aH$, the set $g(aH) = \lbrace gah : h \in H \rbrace$ is the left coset $(ga)H$. So the orbit of the subset $H$ is $\lbrace gH : g \in G \rbrace = G/H$. An orbit is carried to itself by every element, and the action restricted to an orbit is a transitive action ([[grp.actions.decomposition-into-transitive-actions]], parts 1 and 2). So $a \cdot xH = axH$ is a transitive action of $G$ on $G/H$, which gives parts 2 and 3; each $\mu_a$ is then a permutation with inverse $\mu_{a^{-1}}$, because in any action $a$ and $a^{-1}$ act by mutually inverse permutations ([[grp.actions.action]]), which is part 1. Here "$axH$" is a product of an element and a set, computed without choosing $x$: if $xH = yH$ as sets then $a(xH) = a(yH)$ as sets, with no argument needed. For part 4, stay with sets. First, for $y \in G$, $yH = H$ exactly when $y \in H$: if $yH = H$ then $y = ye \in H$, and if $y \in H$ then $yH \subseteq H$ by closure and $H = y(y^{-1}H) \subseteq yH$. Now $g(aH) = aH$ as sets exactly when $a^{-1}gaH = H$, since multiplying a subset on the left by $a^{-1}$ or by $a$ undoes the other; by the first remark this says $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$. (As an aside: an exercise of a later lesson, [[x.grp.actions.subgroups-and-subsets.02]], finds the stabiliser of the subset $aH$ under translation directly; this proof does not rely on it.) $\blacksquare$
 
-*Uses.* [[grp.actions.action-on-subsets]], [[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.action]].
+*Uses.* [[grp.actions.action-on-subsets]], [[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.action]], [[grp.actions.permutation-representation]] (an action is the same as a homomorphism to the symmetric group, which turns "this is an action" into part 2).
 *Packaging.* Direct: restriction of a known action to an orbit.
 
-<!-- unit: kind=proof id=grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside of=grp.actions.coset-action check=none -->
+<!-- unit: kind=proof id=grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside of=grp.actions.coset-action check=attacked -->
 **Proof C of part 5: the kernel is the largest normal subgroup inside $H$.**
 
 *Idea.* The kernel is normal because it is a kernel, and it lies in $H$ because $H$ is a stabiliser; any normal subgroup inside $H$ fixes every coset, because conjugating it keeps it inside $H$.
@@ -275,9 +283,9 @@ Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of t
 *Uses.* [[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].
 *Packaging.* Direct: two inclusions, the second for an arbitrary normal subgroup.
 
-**Comparing the proofs.** Proof A checks by hand that the rule makes sense, which is the move every later definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$). Proof B shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. Proof B does not reach the kernel. For the kernel, Proof A computes the intersection of the stabilisers and gets the formula $\bigcap aHa^{-1}$; Proof C never computes a stabiliser other than that of $H$, and gets the description "largest normal subgroup inside $H$" directly, so it proves again the half of [[grp.cosets.core]] that matters here. Proof C is the one that generalises: in any action, the kernel is a normal subgroup contained in every point stabiliser and containing every normal subgroup that fixes a point of a transitive action.
+**Comparing the proofs.** Proof A checks by hand that the rule makes sense, which is the move every later definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$). Proof B shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. Proof B does not reach the kernel. For the kernel, Proof A computes the intersection of the stabilisers and gets the formula $\bigcap aHa^{-1}$; Proof C never computes a stabiliser other than that of $H$, and gets the description "largest normal subgroup inside $H$" directly; together with Proof A, which gives the kernel as $\bigcap aHa^{-1}$, it proves again the half of [[grp.cosets.core]] that matters here. Proof C is the one that generalises. In any action, the kernel is the largest normal subgroup of $G$ contained in every point stabiliser. In a transitive action, a normal subgroup that fixes one point fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the largest normal subgroup inside a single point stabiliser. Transitivity is needed for the second statement: let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.
 
-<!-- unit: kind=proof id=grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case of=grp.actions.right-cosets-need-the-inverse check=none -->
+<!-- unit: kind=proof id=grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case of=grp.actions.right-cosets-need-the-inverse check=attacked -->
 **Proof A of the theorem on right cosets: check each claim with the criterion for right cosets.**
 
 *Idea.* $Ha = Hb$ means $ab^{-1} \in H$; multiplying both elements on the right by the same element leaves $ab^{-1}$ alone, while multiplying on the left conjugates it.
@@ -291,7 +299,7 @@ Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of t
 *Uses.* [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].
 *Packaging.* Direct; part 3 is two implications, the second by specialising to $a = h$, $b = e$.
 
-<!-- unit: kind=proof id=grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion of=grp.actions.right-cosets-need-the-inverse check=none -->
+<!-- unit: kind=proof id=grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion of=grp.actions.right-cosets-need-the-inverse check=attacked -->
 **Proof B of parts 1 and 2: carry the action on left cosets across inversion.**
 
 *Idea.* Inverting every element of a left coset gives a right coset. Any action can be carried along a bijection; carrying the action on left cosets along inversion produces a rule on right cosets, which is then an action with no axioms to check, and computing it gives $Hag^{-1}$.
@@ -303,7 +311,7 @@ For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. 
 
 **Comparing the two proofs.** Proof A explains why the inverse is needed: right multiplication leaves the test element $ab^{-1}$ alone, but reverses the order of products, and the inverse puts the order right. Proof B explains where the formula comes from and shows at once that nothing new is happening: the action on right cosets is the action on left cosets under the renaming $aH \mapsto Ha^{-1}$. Only Proof A proves part 3, the failure of left multiplication. The move of Proof B, carrying an action along a bijection, is used again in Exercise 16.
 
-<!-- unit: kind=proof id=grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides of=grp.actions.stabilisers-under-equivariant-maps check=none -->
+<!-- unit: kind=proof id=grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides of=grp.actions.stabilisers-under-equivariant-maps check=attacked -->
 **Proof of the proposition on equivariant maps.**
 
 *Idea.* Apply $f$ to an equation $g \cdot x = x$, or to the set $G \cdot x$, and move $g$ out with equivariance.
@@ -321,7 +329,7 @@ For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. 
 *Uses.* [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant of=grp.actions.transitive-is-coset-action check=none -->
+<!-- unit: kind=proof id=grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant of=grp.actions.transitive-is-coset-action check=attacked -->
 **Proof A that every transitive action is a coset action: the orbit–stabiliser bijection respects the action.**
 
 *Idea.* Two elements send $x$ to the same point exactly when they lie in the same coset of $G_x$; that is well-definedness and injectivity together. Equivariance is the second axiom of the action.
@@ -331,7 +339,7 @@ Let $g, g' \in G$. The set of elements carrying $x$ to $g \cdot x$ is the coset 
 *Uses.* [[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.coset-action]].
 *Packaging.* Direct: an explicit bijection.
 
-<!-- unit: kind=proof id=grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points of=grp.actions.transitive-is-coset-action check=none -->
+<!-- unit: kind=proof id=grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points of=grp.actions.transitive-is-coset-action check=attacked -->
 **Proof B: build the map from a fixed point, then compare stabilisers.**
 
 *Idea.* The point $x$ is fixed by $G_x$, so it defines an equivariant map out of $G/G_x$; an equivariant map out of a transitive action that does not enlarge stabilisers is injective.
@@ -341,9 +349,9 @@ Let $L = G_x$. Every element of $L$ fixes $x$, so $x \in X^L$, and by part 1 of 
 *Uses.* [[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].
 *Packaging.* Direct; injectivity by the general fact that an equivariant map out of a transitive action with $G_p = G_{\varphi(p)}$ for every $p$ is injective (Exercise 6(b)).
 
-**Comparing the two proofs.** Proof A is the coset proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]]) with one more line, the check of equivariance; it uses the lemma that the elements carrying $x$ to $g \cdot x$ form a coset. Proof B uses a property of $G/L$ that has nothing to do with $X$: maps out of $G/L$ are the same as points fixed by $L$. It shows that the isomorphism is not a lucky formula but the only equivariant map sending $L$ to $x$, and its injectivity step (equal stabilisers on a transitive action) is the step that also proves [[grp.actions.coset-actions-isomorphic-iff-conjugate]] and [[grp.actions.automorphisms-of-a-coset-space]]. Proof A is shorter and needs nothing from this lesson.
+**Comparing the two proofs.** Proof A is the coset proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]]) with one more line, the check of equivariance; it uses the lemma that the elements carrying $x$ to $g \cdot x$ form a coset. Proof B uses a property of $G/L$ that has nothing to do with $X$: maps out of $G/L$ are the same as points fixed by $L$. It shows that the isomorphism is not a lucky formula but the only equivariant map sending $L$ to $x$, and its injectivity step compares stabilisers: on a transitive action, an equivariant map that keeps stabilisers is injective. The converse comparison, that an injective equivariant map keeps stabilisers, is the step that proves the "only if" half of [[grp.actions.coset-actions-isomorphic-iff-conjugate]] (Proof A) and the surjectivity in [[grp.actions.automorphisms-of-a-coset-space]]. Proof A is shorter, and apart from its last sentence, which proves the converse clause (every $G/H$ is transitive and $H$ is the stabiliser of the point $H$) from parts 3 and 4 of [[grp.actions.coset-action]], it needs nothing from this lesson; Proof B uses three other results of this lesson.
 
-<!-- unit: kind=proof id=grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers of=grp.actions.coset-actions-isomorphic-iff-conjugate check=none -->
+<!-- unit: kind=proof id=grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers of=grp.actions.coset-actions-isomorphic-iff-conjugate check=attacked -->
 **Proof A of the theorem on isomorphic coset spaces: stabilisers are invariants.**
 
 *Idea.* An isomorphism keeps stabilisers, and the stabilisers in $G/K$ are the conjugates of $K$; conversely, a conjugating element gives the isomorphism.
@@ -354,12 +362,12 @@ Let $L = G_x$. Every element of $L$ fixes $x$, so $x \in X^L$, and by part 1 of 
 
 *Part 2.* Let $X$ and $Y$ be transitive with points $x$ and $y$. By [[grp.actions.transitive-is-coset-action]], $X \cong G/G_x$ and $Y \cong G/G_y$. Isomorphism is an equivalence relation (part 1 of [[grp.actions.stabilisers-under-equivariant-maps]]), so $X \cong Y$ exactly when $G/G_x \cong G/G_y$, which by part 1 holds exactly when $G_x$ and $G_y$ are conjugate. The stabilisers of the other points of $X$ are the conjugates of $G_x$ ([[grp.actions.stabilisers-conjugate]]), and conjugacy of subgroups is an equivalence relation, so then every stabiliser of $X$ is conjugate to every stabiliser of $Y$.
 
-*Part 3.* Send the conjugacy class of $H$ to the isomorphism class of $G/H$. By the "if" half of part 1 this does not depend on the subgroup chosen in the class; by the "only if" half it is injective; by [[grp.actions.transitive-is-coset-action]] every transitive action is isomorphic to some $G/H$, so it is surjective. For finite $G$, the set $G/H$ has $[G:H]$ points, so the actions on $n$ points correspond to the classes of subgroups of index $n$. $\blacksquare$
+*Part 3.* Send the conjugacy class of $H$ to the isomorphism class of $G/H$. By the "if" half of part 1 this does not depend on the subgroup chosen in the class; by the "only if" half it is injective; by [[grp.actions.transitive-is-coset-action]] every transitive action is isomorphic to some $G/H$, so it is surjective. The set $G/H$ has $[G:H]$ points, and conjugate subgroups have the same index (the isomorphism $gH \mapsto gaK$ of part 1 is a bijection between the two coset sets), so the actions on $n$ points correspond to the classes of subgroups of index $n$; no finiteness of $G$ is needed. $\blacksquare$
 
 *Uses.* [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].
 *Packaging.* Direct; part 1 is two implications.
 
-<!-- unit: kind=proof id=grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways of=grp.actions.coset-actions-isomorphic-iff-conjugate check=none -->
+<!-- unit: kind=proof id=grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways of=grp.actions.coset-actions-isomorphic-iff-conjugate check=attacked -->
 **Proof B of part 1: an isomorphism is a map each way, and each map gives an inclusion.**
 
 *Idea.* An equivariant map $G/H \to G/K$ exists only when a conjugate of $H$ lies in $K$; an isomorphism gives maps both ways, hence inclusions both ways, and two inclusions between conjugates make an equality.
@@ -371,9 +379,9 @@ Conversely, if $K = a^{-1}Ha$ then both $a^{-1}Ha \le K$ and $(a^{-1})^{-1}K(a^{
 *Uses.* [[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]] (part 1, that $f^{-1}$ is equivariant).
 *Packaging.* Direct: two inclusions.
 
-**Comparing the two proofs.** Proof A uses one invariant, the stabiliser, and gets the conjugating element as "where $f$ sends the base point". Proof B never mentions a stabiliser of a point other than through the description of all maps, and shows more: it proves that if $H$ maps onto $G/K$ and $K$ maps onto $G/H$ then they are conjugate, which is the step one wants for finite groups, where $a^{-1}Ha \le K$ and $|H| = |K|$ already give equality. In infinite groups that shortcut fails (a subgroup can be conjugate to a proper subgroup of itself, as in [[grp.actions.false-conjugate-inside-means-normalises]]), and Proof B's use of both directions is exactly what avoids it.
+**Comparing the two proofs.** Proof A uses one invariant, the stabiliser, and gets the conjugating element as "where $f$ sends the base point". Proof B never compares stabilisers of single points; it uses the description of all equivariant maps, so it shows where the work lies. Maps in both directions give the two inclusions $a^{-1}Ha \le K$ and $b^{-1}Kb \le H$. For finite groups these alone force $K = a^{-1}Ha$, by comparing orders, since the first inclusion gives $|H| \le |K|$ and the second $|K| \le |H|$. For infinite groups an inclusion of a conjugate need not be an equality ([[grp.actions.false-conjugate-inside-means-normalises]]), and Proof B uses instead that the two maps are inverse to each other, which gives $ab \in H$.
 
-<!-- unit: kind=proof id=grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset of=grp.actions.maps-between-coset-spaces check=none -->
+<!-- unit: kind=proof id=grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset of=grp.actions.maps-between-coset-spaces check=attacked -->
 **Proof of the theorem on maps out of a coset space.**
 
 *Idea.* Every coset is $g \cdot H$, so an equivariant map is fixed by where it sends the base coset $H$; that image must be fixed by $H$, since $H$ fixes the base coset; and any point fixed by $H$ will do.
@@ -387,7 +395,7 @@ Conversely, if $K = a^{-1}Ha$ then both $a^{-1}Ha \le K$ and $(a^{-1})^{-1}K(a^{
 *Uses.* [[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].
 *Packaging.* Direct; part 2 is "a map is determined by one value".
 
-<!-- unit: kind=proof id=grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser of=grp.actions.automorphisms-of-a-coset-space check=none -->
+<!-- unit: kind=proof id=grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser of=grp.actions.automorphisms-of-a-coset-space check=attacked -->
 **Proof of the theorem on automorphisms of a coset space.**
 
 *Idea.* An automorphism is an equivariant map $gH \mapsto gbH$; it is a bijection exactly when $bH$ has the same stabiliser as $H$, which means that $b$ normalises $H$. Multiplying on the right reverses products, so $n$ acts through $n^{-1}$.
@@ -405,9 +413,9 @@ By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $N_G(H)/H \co
 *Uses.* [[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.cosets.normaliser]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct.
 
-The automorphisms are in bijection with the cosets $bH$ fixed by $H$, which are the cosets of $H$ lying in $N_G(H)$; that count is [[grp.actions.cosets-fixed-by-a-subgroup]] for finite $H$. The proof here does not need $H$ to be finite: the injectivity of $\alpha$ gives the equality $bHb^{-1} = H$ that finiteness gave there.
+*Equivariant maps against automorphisms.* By part 3 of [[grp.actions.maps-between-coset-spaces]] with $K = H$, the equivariant maps $G/H \to G/H$ correspond to the cosets $bH$ fixed by $H$, that is to the $b$ with $b^{-1}Hb \le H$, by $gH \mapsto gbH$. The automorphisms are those with $b^{-1}Hb = H$, that is $b \in N_G(H)$. When $H$ is finite, or of finite index in $G$, the inclusion $b^{-1}Hb \le H$ already forces equality, because $b^{-1}Hb$ has the same order and the same index as $H$; then every equivariant map $G/H \to G/H$ is an automorphism, and the count $[N_G(H):H]$ is the number of cosets fixed by $H$, as in [[grp.actions.cosets-fixed-by-a-subgroup]]. In general the inclusion can be strict. Let $G$ be the group of maps $x \mapsto 2^k x + c$ of $\mathbb{Z}[1/2]$ to itself, with $k \in \mathbb{Z}$ and $c \in \mathbb{Z}[1/2]$; let $H$ be the translations $t_n(x) = x + n$ with $n \in \mathbb{Z}$, and $b(x) = x/2$. Then $b^{-1}t_n b = t_{2n}$, so $b^{-1}Hb$ is the group of translations by even integers, a proper subgroup of $H$. So the coset $bH$ is fixed by $H$ but $b \notin N_G(H)$, and the equivariant map $gH \mapsto gbH$ is not injective: it sends $t_{1/2}H \ne H$ and $H$ to the same coset, because $b^{-1}t_{1/2}b = t_1 \in H$. The proof above does not compare sizes: it gets $bHb^{-1} = H$ from the injectivity of $\alpha$, so it needs no finiteness.
 
-<!-- unit: kind=proof id=grp.actions.decomposition-into-orbits.proof-orbit-by-orbit of=grp.actions.decomposition-into-orbits check=none -->
+<!-- unit: kind=proof id=grp.actions.decomposition-into-orbits.proof-orbit-by-orbit of=grp.actions.decomposition-into-orbits check=attacked -->
 **Proof of the decomposition into coset spaces.**
 
 *Idea.* Cut the action into orbits, replace each orbit by a coset space, and note that an isomorphism carries orbits to orbits of the same type.
@@ -423,7 +431,7 @@ The automorphisms are in bijection with the cosets $bH$ fixed by $H$, which are 
 *Uses.* [[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]], [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].
 *Packaging.* Direct, orbit by orbit.
 
-<!-- unit: kind=proof id=grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element of=grp.actions.transitive-subgroup-factorisation check=none -->
+<!-- unit: kind=proof id=grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element of=grp.actions.transitive-subgroup-factorisation check=attacked -->
 **Proof A of the theorem on transitive subgroups: correct an element of $G$ by one of the stabiliser.**
 
 *Idea.* If $H$ can already move $x$ to wherever $g$ moves it, then $g$ differs from an element of $H$ by an element fixing $x$; conversely, a factorisation $g = hs$ shows that $h$ moves $x$ where $g$ does.
@@ -437,7 +445,7 @@ The automorphisms are in bijection with the cosets $bH$ fixed by $H$, which are 
 *Uses.* [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]], [[grp.cosets.product-formula]].
 *Packaging.* Direct; part 1 by two inclusions.
 
-<!-- unit: kind=proof id=grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula of=grp.actions.transitive-subgroup-factorisation check=none -->
+<!-- unit: kind=proof id=grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula of=grp.actions.transitive-subgroup-factorisation check=attacked -->
 **Proof B of parts 1 and 2 for a finite group: count the orbit of $H$.**
 
 *Idea.* The orbit of $x$ under $H$ has $|HG_x| / |G_x|$ points; it is all of $X$ exactly when $HG_x$ is all of $G$.
@@ -453,7 +461,7 @@ with equality exactly when $|HG_x| = |G|$, that is $HG_x = G$. If $H$ is transit
 
 **Comparing the two proofs.** Proof A is constructive: given $g$, it produces $h \in H$ and $s \in G_x$ with $g = hs$, and it works for infinite groups and infinite sets. It is the shape of the Frattini argument ([[grp.sylow.frattini-argument]]), where $H$ is a normal subgroup and $X$ is the set of its Sylow subgroups. Proof B needs finiteness and produces no factorisation, but it measures how far a non-transitive $H$ is from transitive: the orbit of $x$ under $H$ is the fraction $|HG_x|/|G|$ of the orbit under $G$. Both proofs rest on the same fact, that the stabiliser of $x$ in $H$ is $H \cap G_x$, used once as an element and once as a count.
 
-<!-- unit: kind=proof id=grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser of=grp.actions.orbits-on-cosets-are-double-cosets check=none -->
+<!-- unit: kind=proof id=grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser of=grp.actions.orbits-on-cosets-are-double-cosets check=attacked -->
 **Proof of the theorem on the orbits of a subgroup on a coset space.**
 
 *Idea.* Restricting the action on $G/K$ to $H$ is still an action; its orbits are sets of cosets whose unions are the double cosets, and its stabilisers are the stabilisers in $G$ cut down to $H$.
@@ -469,7 +477,7 @@ with equality exactly when $|HG_x| = |G|$, that is $HG_x = G$. If $H$ is transit
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-transitive-actions-of-s3 check=script -->
+<!-- unit: kind=example id=grp.actions.eg-transitive-actions-of-s3 check=attacked,script -->
 **Example (every transitive action of $S_3$).** The subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$ (one for each transposition), $A_3 = \langle (1\,2\,3) \rangle$ and $S_3$. The three subgroups of order $2$ are conjugate, since conjugating a transposition gives a transposition; each of the other three subgroups is alone in its class. So there are four conjugacy classes of subgroups, and by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] exactly four transitive actions of $S_3$ up to isomorphism:
 
 | Subgroup $L$ | Points of $S_3/L$ | Kernel | The action, recognised |
@@ -481,26 +489,26 @@ with equality exactly when $|HG_x| = |G|$, that is $HG_x = G$. If $H$ is transit
 
 The kernels come from part 5 of [[grp.actions.coset-action]]: $A_3$ and $S_3$ are normal, so each is its own core, and the conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$. So any action of $S_3$ on any set, transitive or not, is made of these four pieces ([[grp.actions.decomposition-into-orbits]]); in particular $S_3$ has no transitive action on $4$ or $5$ points, and only one, up to isomorphism, on $3$ points.
 
-<!-- unit: kind=example id=grp.actions.eg-cube-and-its-coset-spaces check=script -->
+<!-- unit: kind=example id=grp.actions.eg-cube-and-its-coset-spaces check=attacked,script -->
 **Example (the rotations of a cube, and maps between its parts).** Let $G$ be the group of $24$ rotations of a cube. It acts transitively on the $6$ faces, the $8$ vertices, the $12$ edges, the $4$ long diagonals (each joining a vertex to the opposite vertex) and the $3$ axes through the centres of opposite faces. By the orbit–stabiliser theorem the point stabilisers have orders $24/6 = 4$, $24/8 = 3$, $24/12 = 2$, $24/4 = 6$ and $24/3 = 8$: the rotations about the axis through a face centre (cyclic of order $4$), about the diagonal through a vertex (order $3$), the half turn about the axis through the midpoints of an edge and the opposite edge, together with $e$ (order $2$), and so on. By [[grp.actions.transitive-is-coset-action]] the five actions are $G/F$, $G/V$, $G/E$, $G/D$, $G/A$ for these stabilisers $F, V, E, D, A$ of a chosen face, vertex, edge, diagonal and axis.
 
 *Equivariant maps.* Place the cube with vertices $(\pm 1, \pm 1, \pm 1)$; rotations are linear maps. Sending a vertex $v$ to the diagonal $\lbrace v, -v \rbrace$ through it is equivariant, because a rotation $g$ carries $\lbrace v, -v \rbrace$ to $\lbrace gv, -gv \rbrace$; it is two-to-one, and $V \le D$ for the vertex $v$ and its diagonal, as part 2 of [[grp.actions.stabilisers-under-equivariant-maps]] requires. By [[grp.actions.maps-between-coset-spaces]] the equivariant maps from vertices to diagonals correspond to the diagonals fixed by $V$. A rotation of order $3$ about the diagonal through $v$ fixes that diagonal and permutes the other three in a $3$-cycle, so exactly one diagonal is fixed: "the diagonal through it" is the only rule that assigns a diagonal to each vertex compatibly with all rotations. In the same way, sending a face to its axis is equivariant and two-to-one.
 
 There is no equivariant map from vertices to faces: it would need $V$, of order $3$, inside a conjugate of $F$, of order $4$, which Lagrange's theorem forbids. No rule picks one of the three faces at a vertex compatibly with the rotations. For the same reason there is none from faces to diagonals ($4$ does not divide $6$) or from vertices to edges.
 
-*Automorphisms.* The map $v \mapsto -v$ on vertices is equivariant, since $g(-v) = -g(v)$ for a linear map, and it is not the identity. By [[grp.actions.automorphisms-of-a-coset-space]] the vertex action has $[N_G(V) : V]$ automorphisms. The conjugates of $V$ are the stabilisers of the vertices ([[grp.actions.stabilisers-conjugate]]); the rotations fixing $v$ also fix $-v$, so opposite vertices have the same stabiliser, while a rotation of order $3$ about one diagonal moves every vertex off the other three diagonals, so vertices on different diagonals have different stabilisers. So $V$ has $4$ conjugates and $|N_G(V)| = 24/4 = 6$ ([[grp.actions.number-of-conjugates]]). So there are exactly $6/3 = 2$ automorphisms: the identity and $v \mapsto -v$. Finally, $G$ acting on the three axes gives a homomorphism to $S_3$; its kernel, the rotations fixing every axis, is the identity and the three half turns about the axes, of order $4$.
+*Automorphisms.* The map $v \mapsto -v$ on vertices is equivariant, since $g(-v) = -g(v)$ for a linear map, and it is not the identity. By [[grp.actions.automorphisms-of-a-coset-space]] the vertex action has $[N_G(V) : V]$ automorphisms. For a rotation $a$, the conjugate $aVa^{-1}$ is the stabiliser of the vertex $av$ ([[grp.actions.stabilisers-conjugate]]). The rotations fixing $v$ also fix $-v$, being linear, so $-v$ has the same stabiliser as $v$ (both have order $3$). A rotation of order $3$ about the diagonal through $v$ fixes only the two vertices on that diagonal, so a vertex on another diagonal has a different stabiliser. Hence $aVa^{-1} = V$ exactly when $av \in \lbrace v, -v \rbrace$, that is when $a$ lies in the stabiliser $D$ of the diagonal through $v$: $N_G(V) = D$, of order $6$. (Equivalently $V$ has $24/6 = 4$ conjugates, one for each diagonal, in agreement with [[grp.actions.number-of-conjugates]] of a later lesson.) So there are exactly $6/3 = 2$ automorphisms: the identity and $v \mapsto -v$. Finally, $G$ acting on the three axes gives a homomorphism to $S_3$; its kernel, the rotations fixing every axis, is the identity and the three half turns about the axes, of order $4$.
 
-<!-- unit: kind=example id=grp.actions.eg-conjugacy-class-as-coset-space check=script -->
+<!-- unit: kind=example id=grp.actions.eg-conjugacy-class-as-coset-space check=attacked,script -->
 **Example (a conjugacy class is a coset space of a centraliser).** Let $G$ act on itself by conjugation, $g \cdot x = gxg^{-1}$. The orbit of $x$ is its conjugacy class and the stabiliser is the centraliser $C_G(x)$, so by [[grp.actions.transitive-is-coset-action]] the class of $x$, with $G$ acting by conjugation, is isomorphic to $G/C_G(x)$, by $gC_G(x) \mapsto gxg^{-1}$.
 
 In $S_3$, the class of the transposition $(1\,2)$ has centraliser $\langle (1\,2) \rangle$, so the three transpositions under conjugation form an action isomorphic to $S_3/\langle (1\,2) \rangle$, which is the action on $\lbrace 1, 2, 3 \rbrace$ (Case 1 of the pair). The isomorphism can be written without cosets: send the transposition $(i\,j)$ to the third point $k$. It is equivariant because $g (i\,j) g^{-1} = (g(i)\,g(j))$, whose third point is $g(k)$. It is the only isomorphism, since $\langle (1\,2) \rangle$ is its own normaliser and so the action has only the identity as automorphism ([[grp.actions.automorphisms-of-a-coset-space]]).
 
-<!-- unit: kind=example id=grp.actions.eg-lines-in-the-plane check=script -->
+<!-- unit: kind=example id=grp.actions.eg-lines-in-the-plane check=attacked,script -->
 **Example (a matrix group acting on lines).** Let $p$ be a prime and $G = GL_2(\mathbb{F}_p)$, the invertible $2 \times 2$ matrices over the field with $p$ elements, of order $(p^2 - 1)(p^2 - p)$. It acts on the set $\mathcal{L}$ of lines through $0$ in $\mathbb{F}_p^2$ (subspaces of dimension $1$). There are $(p^2 - 1)/(p - 1) = p + 1$ lines, since each contains $p - 1$ non-zero vectors. The action is transitive: any non-zero vector $v$ extends to a basis $v, w$, and the matrix with columns $v$ and $w$ sends the first basis vector $e_1$ to $v$. The stabiliser of the line $\langle e_1 \rangle$ is the group $B$ of matrices whose lower-left entry is $0$, of order $(p-1)^2 p$; and indeed $(p+1)(p-1)^2 p = (p^2-1)(p^2-p)$. So $\mathcal{L} \cong G/B$.
 
 The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a matrix sends $e_1$ to $\lambda e_1$ and $e_2$ to $\mu e_2$, so it is diagonal, and it sends $e_1 + e_2$ to $\lambda e_1 + \mu e_2$, a multiple of $e_1 + e_2$ only if $\lambda = \mu$. So the kernel is the group of the $p - 1$ non-zero scalar matrices. For $p = 2$ the kernel is trivial and $G$, of order $6$, acts faithfully on $3$ lines, so $G \cong S_3$. For $p = 3$ the kernel is $\lbrace \pm I \rbrace$ and $G/\lbrace \pm I \rbrace$, of order $24$, acts faithfully on $4$ lines, so it is isomorphic to $S_4$. This action is the starting point of [[grp.linear.projective-groups]].
 
-<!-- unit: kind=false-statement id=grp.actions.false-kernel-of-coset-action-is-h check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-kernel-of-coset-action-is-h check=attacked,script -->
 **False: "the kernel of the action of $G$ on $G/H$ is $H$."**
 
 *Why it is tempting.* $H$ is the stabiliser of the coset $H$, and when $H$ is normal the statement is true: $G/H$ is then a group, and only the elements of $H$ fix every one of its elements.
@@ -509,7 +517,7 @@ The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a
 
 *Where the argument fails.* An element $h \in H$ fixes the coset $H$, but it fixes $aH$ only when $a^{-1}ha \in H$. The kernel is the intersection of all the stabilisers $aHa^{-1}$ ([[grp.actions.coset-action]], part 5), which equals $H$ exactly when $H$ is normal, since $H$ is then its own core, and otherwise the core is a smaller normal subgroup.
 
-<!-- unit: kind=false-statement id=grp.actions.false-left-multiplication-on-right-cosets check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-left-multiplication-on-right-cosets check=attacked,script -->
 **False: "$g \cdot Ha = Hga$ is a well-defined action of $G$ on the right cosets of $H$."**
 
 *Why it is tempting.* It is the formula for left cosets with the coset written on the other side, and for normal $H$ it is correct.
@@ -518,7 +526,7 @@ The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a
 
 *Where the argument fails.* $Ha = Hb$ says that $ab^{-1} \in H$. For $Hga = Hgb$ one needs $(ga)(gb)^{-1} = g(ab^{-1})g^{-1} \in H$: a conjugate of an element of $H$, which need not be in $H$. Multiplying on the right by $g^{-1}$ instead leaves $ab^{-1}$ unchanged, which is why the action on right cosets is $Hag^{-1}$ ([[grp.actions.right-cosets-need-the-inverse]]).
 
-<!-- unit: kind=false-statement id=grp.actions.false-isomorphic-stabilisers-isomorphic-actions check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-isomorphic-stabilisers-isomorphic-actions check=attacked,script -->
 **False: "if $H$ and $K$ are isomorphic subgroups of $G$, then $G/H$ and $G/K$ are isomorphic actions."**
 
 *Why it is tempting.* $G/H$ and $G/K$ have the same number of points, and their point stabilisers are isomorphic groups.
@@ -527,7 +535,7 @@ The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a
 
 *Where the argument fails.* An isomorphism of actions preserves stabilisers as subgroups of $G$, not only up to isomorphism; the stabilisers of $G/H$ are the conjugates of $H$. So what matters is how $H$ sits inside $G$, which [[grp.actions.coset-actions-isomorphic-iff-conjugate]] captures: conjugacy, not isomorphism. In $V_4$, which is abelian, conjugacy is equality.
 
-<!-- unit: kind=false-statement id=grp.actions.false-isomorphism-of-actions-is-unique check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-isomorphism-of-actions-is-unique check=attacked,script -->
 **False: "between two isomorphic transitive actions there is exactly one isomorphism."**
 
 *Why it is tempting.* An isomorphism is fixed by the image of one point, and in Case 1 of the pair and in [[grp.actions.eg-conjugacy-class-as-coset-space]] it was unique.
@@ -536,10 +544,10 @@ The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a
 
 *Where the argument fails.* An isomorphism is fixed by the image of one point, but that image can be any point with the same stabiliser. The isomorphisms from $X$ to $Y$, when there is one, are that one composed with each automorphism of $X$, and by [[grp.actions.automorphisms-of-a-coset-space]] there are $[N_G(H):H]$ of these. They are unique exactly when $H$ is its own normaliser.
 
-<!-- unit: kind=false-statement id=grp.actions.false-equal-fixed-point-counts-isomorphic check=script -->
-**False: "two finite actions of $G$ in which every element has the same number of fixed points are isomorphic."**
+<!-- unit: kind=false-statement id=grp.actions.false-equal-fixed-point-counts-isomorphic check=attacked,script -->
+**False: "for a finite group $G$, two actions of $G$ on finite sets in which every element has the same number of fixed points are isomorphic."**
 
-*Why it is tempting.* Isomorphic actions do have equal fixed-point counts ([[grp.actions.stabilisers-under-equivariant-maps]], part 5), and those counts determine the number of points (the count for $e$) and, by averaging over the group, the number of orbits.
+*Why it is tempting.* Isomorphic actions do have equal fixed-point counts ([[grp.actions.stabilisers-under-equivariant-maps]], part 5), and those counts determine the number of points (the count for $e$) and, by averaging over the group, which is possible because $G$ is finite, the number of orbits.
 
 *Witness.* In $V_4 = \lbrace e, a, b, c \rbrace$, compare the two actions on $6$ points
 
@@ -549,7 +557,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 *Where the argument fails.* An isomorphism preserves $|X^L|$ for every subgroup $L$, not only for cyclic ones, and the subgroup $V_4$ separates the two: $|X^{V_4}| = 0$ and $|Y^{V_4}| = 2$. Fixed-point counts of single elements see only the cyclic subgroups. For cyclic groups the statement is true (Exercise 19), so a witness needs a non-cyclic group, and $V_4$ is the smallest; $S_3$ gives another (Exercise 18).
 
-<!-- unit: kind=false-statement id=grp.actions.false-there-is-always-an-equivariant-map check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-there-is-always-an-equivariant-map check=attacked,script -->
 **False: "between any two transitive actions of $G$ there is an equivariant map."**
 
 *Why it is tempting.* Each is a coset space $G/H$ or $G/K$, and a map $gH \mapsto gK$ looks available.
@@ -558,7 +566,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 *Where the argument fails.* $gH \mapsto gK$ is well defined only if $H \le K$, and in general a map $G/H \to G/K$ needs a conjugate of $H$ inside $K$ ([[grp.actions.maps-between-coset-spaces]]). Here $H = C_2$ and $K = \lbrace e \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-transitive-action-of-every-divisor-size check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-transitive-action-of-every-divisor-size check=attacked,script -->
 **False: "a finite group $G$ has a transitive action on $d$ points for every divisor $d$ of $|G|$."**
 
 *Why it is tempting.* Orbit sizes divide $|G|$, and for cyclic groups every divisor occurs.
@@ -567,7 +575,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 *Where the argument fails.* "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy, so the statement is the false converse of Lagrange's theorem in disguise.
 
-<!-- unit: kind=false-statement id=grp.actions.false-large-subgroup-is-transitive check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-large-subgroup-is-transitive check=attacked,script -->
 **False: "if $G$ is transitive on a finite set $X$ and $H \le G$ has $|H|\,|G_x| \ge |G|$, then $H$ is transitive on $X$."**
 
 *Why it is tempting.* By [[grp.actions.transitive-subgroup-factorisation]], $H$ is transitive exactly when $HG_x = G$, and the "size" of $HG_x$ looks like $|H|\,|G_x|$.
@@ -578,7 +586,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ has six subgroups: $\lbrace 1 \rbrace$, $\langle -1 \rangle$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$. For each subgroup $L$, give the number of points of $Q_8/L$ and the kernel of the action of $Q_8$ on $Q_8/L$. Which of these six actions are faithful? How many transitive actions does $Q_8$ have, up to isomorphism?
 
 <details>
@@ -598,7 +606,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $H \le G$ and let $G$ act on $G/H$ by left multiplication. True or false?
 
 (a) Every element of $H$ fixes the coset $H$.
@@ -625,7 +633,7 @@ In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no poin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $H \le G$. The following proof that each $a \in G$ permutes the left cosets of $H$, and that $a \mapsto \mu_a$ is a homomorphism, has one step missing. Supply it, with its reason.
 
 > For $a \in G$ put $\mu_a(xH) = axH$.
@@ -650,7 +658,7 @@ The point of (2) is that left multiplication by $a$ does not change the element 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** List the transitive actions of $D_4$ up to isomorphism, giving the number of points of each. Which of them are faithful? Describe the faithful ones on fewer than $8$ points as actions on parts of the square.
 
 <details>
@@ -658,9 +666,9 @@ The point of (2) is that left multiplication by $a$ does not change the element 
 
 **Answer.** Eight transitive actions, on $8, 4, 4, 4, 2, 2, 2, 1$ points. Three are faithful: the action on $8$ points (on $D_4$ itself), the action on the four corners (the cosets of $\langle s \rangle$) and the action on the four sides (the cosets of $\langle rs \rangle$).
 
-*Subgroups.* $D_4$ has ten subgroups ([[grp.zoo.d4]]): $\lbrace e \rbrace$; five of order $2$, namely $\langle r^2 \rangle$, $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$; three of order $4$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$.
+*Subgroups.* $D_4$ has ten subgroups: $\lbrace e \rbrace$; five of order $2$, namely $\langle r^2 \rangle$, $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$; three of order $4$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$. To see that the list is complete: by Lagrange's theorem a subgroup has order $1$, $2$, $4$ or $8$. A subgroup of order $2$ is $\langle x \rangle$ for an element $x$ of order $2$, and these are $r^2$ and the four reflections. A subgroup of order $4$ is either cyclic, generated by $r$ or $r^3$, which gives $\langle r \rangle$; or it is $\lbrace e, x, y, xy \rbrace$ for two commuting elements $x, y$ of order $2$. Its three elements of order $2$ include at most one rotation, $r^2$, so at least two reflections. From $sr^j = r^{-j}s$ one gets $(r^i s)(r^j s) = r^{i-j}$, so two distinct reflections multiply to a rotation other than $e$, which in such a subgroup has order $2$ and so is $r^2$; hence such a subgroup contains $r^2$ and is $\lbrace e, r^2, r^i s, r^{i+2} s \rbrace$, with $i$ even or $i$ odd.
 
-*Conjugacy classes.* From $srs^{-1} = r^{-1}$ one gets $r(r^i s)r^{-1} = r^{i+2}s$ and $s(r^i s)s^{-1} = r^{-i}s$, so conjugation keeps the parity of $i$ and moves $i$ by $2$: $\langle s \rangle$ and $\langle r^2 s \rangle$ are conjugate, $\langle rs \rangle$ and $\langle r^3 s \rangle$ are conjugate, and no reflection with $i$ even is conjugate to one with $i$ odd ([[grp.actions.eg-reflection-subgroups-of-dihedral]]). The element $r^2$ commutes with everything, so $\langle r^2 \rangle$ is normal; the subgroups of order $4$ have index $2$ and are normal. So there are eight classes: $\lbrace e \rbrace$, $\langle r^2 \rangle$, the class of $\langle s \rangle$, the class of $\langle rs \rangle$, $\langle r \rangle$, the two Klein subgroups, and $D_4$. By [[grp.actions.coset-actions-isomorphic-iff-conjugate]] these give eight transitive actions, on $8/|L|$ points.
+*Conjugacy classes.* From $srs^{-1} = r^{-1}$ one gets $r(r^i s)r^{-1} = r^{i+2}s$ and $s(r^i s)s^{-1} = r^{-i}s$, so conjugation keeps the parity of $i$ and moves $i$ by $2$: $\langle s \rangle$ and $\langle r^2 s \rangle$ are conjugate, $\langle rs \rangle$ and $\langle r^3 s \rangle$ are conjugate, and no reflection with $i$ even is conjugate to one with $i$ odd (the same computation for every $D_n$ is [[grp.actions.eg-reflection-subgroups-of-dihedral]], in a later lesson). The element $r^2$ commutes with everything, so $\langle r^2 \rangle$ is normal; the subgroups of order $4$ have index $2$ and so are normal ([[grp.cosets.index-two-normal]]). So there are eight classes: $\lbrace e \rbrace$, $\langle r^2 \rangle$, the class of $\langle s \rangle$, the class of $\langle rs \rangle$, $\langle r \rangle$, the two Klein subgroups, and $D_4$. By [[grp.actions.coset-actions-isomorphic-iff-conjugate]] these give eight transitive actions, on $8/|L|$ points.
 
 *Faithful.* By part 5 of [[grp.actions.coset-action]] the kernel is the core. For a normal $L$ the core is $L$, so of the normal subgroups only $\lbrace e \rbrace$ gives a faithful action. The core of $\langle s \rangle$ is $\langle s \rangle \cap \langle r^2 s \rangle = \lbrace e \rbrace$, and likewise for $\langle rs \rangle$. So three faithful actions, on $8$, $4$ and $4$ points.
 
@@ -672,7 +680,7 @@ The point of (2) is that left multiplication by $a$ does not change the element 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The following argument claims that the kernel of the action of $G$ on $G/H$ is always $H$. Exactly one step is wrong. Which, and why?
 
 > Let $\mathcal{K}$ be the kernel.
@@ -695,7 +703,7 @@ From $h \in H$ one gets $hH = H$, but $haH = aH$ says $a^{-1}ha \in H$, which ne
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $G$ act on $X$ and on $Y$, and let $f \colon X \to Y$ be equivariant. True or false?
 
 (a) If $G_x = G_{f(x)}$ for every $x \in X$, then $f$ is injective.
@@ -717,11 +725,11 @@ So in (a) the failure is between orbits: $f$ is injective on each orbit, but two
 
 **Techniques.** None from the registry. Each part applies the definition of an equivariant map, together with transitivity.
 
-**Where else.** Part (b) is the injectivity step of [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] and of the surjectivity step in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]]. Part (c) is used in Exercise 13.
+**Where else.** Part (b) is the injectivity step of [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]]; its converse, that an injective equivariant map keeps stabilisers, is used in [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]]. Part (c) is used in Exercise 13.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $H = \langle (1\,2) \rangle \le S_3$ act on $S_3/H$ by left multiplication. Find its orbits, and find the double cosets $HgH$ of $H$ in $S_3$ with their sizes. Then settle: is the number of elements of a double coset $HgK$ in a finite group always a divisor of $|G|$?
 
 <details>
@@ -741,28 +749,28 @@ So in (a) the failure is between orbits: $f$ is injective on each orbit, but two
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Put lines from the list in order to prove: *$G/H \cong G/K$ if and only if $H$ and $K$ are conjugate.* Two of the lines do not belong.
 
-- **A.** Let $f \colon G/H \to G/K$ be an isomorphism of actions, and write $f(H) = aK$.
+- **A.** For the "only if" half, let $f \colon G/H \to G/K$ be an isomorphism of actions, and write $f(H) = aK$.
 - **B.** An isomorphism of actions does not change stabilisers, so the stabiliser of $H$ in $G/H$ equals the stabiliser of $aK$ in $G/K$.
-- **C.** The stabiliser of the coset $H$ is $H$, and the stabiliser of the coset $aK$ is $aKa^{-1}$.
+- **C.** These two stabilisers are $H$ and $aKa^{-1}$, since the stabiliser of a coset $bL$ in $G/L$ is $bLb^{-1}$.
 - **D.** So $H = aKa^{-1}$, and $H$ and $K$ are conjugate.
-- **E.** Conversely suppose $H = aKa^{-1}$, and define $f(gH) = gaK$.
+- **E.** For the "if" half, suppose $H = aKa^{-1}$, and define $f(gH) = gaK$.
 - **F.** If $gH = g'H$ then $g'^{-1}g \in H = aKa^{-1}$, so $(g'a)^{-1}(ga) = a^{-1}g'^{-1}ga \in K$ and $gaK = g'aK$: $f$ is well defined.
-- **G.** $f(x \cdot gH) = xgaK = x \cdot f(gH)$, so $f$ is equivariant.
-- **H.** The same argument with $a^{-1}$ in place of $a$, using $K = a^{-1}Ha$, gives a well-defined map $gK \mapsto ga^{-1}H$, and the two maps are inverse to each other.
+- **G.** As $f$ is well defined, $f(x \cdot gH) = xgaK = x \cdot f(gH)$: $f$ is equivariant.
+- **H.** The same argument with $a^{-1}$ in place of $a$, using $K = a^{-1}Ha$, gives a well-defined map $gK \mapsto ga^{-1}H$ inverse to $f$; so the equivariant map $f$ is an isomorphism.
 - **X.** Since $G/H$ and $G/K$ have the same number of points, $H$ and $K$ have the same order, so they are isomorphic.
 - **Y.** Since $f$ is a bijection of coset spaces, it sends the coset $H$ to the coset $K$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** A, B, C, D, E, F, G, H. Lines X and Y do not belong.
+**Answer.** A, B, C, D, E, F, G, H, or the two blocks the other way round: E, F, G, H, A, B, C, D. Both are accepted. Lines X and Y do not belong.
 
-A to D prove "only if": B is part 5 of [[grp.actions.stabilisers-under-equivariant-maps]], C is part 4 of [[grp.actions.coset-action]]. E to H prove "if": F is the well-definedness check, G the equivariance, H the inverse.
+A to D prove "only if": B is part 5 of [[grp.actions.stabilisers-under-equivariant-maps]], C is part 4 of [[grp.actions.coset-action]]. E to H prove "if": F is the well-definedness check, G the equivariance, H the inverse. Inside each block the order is forced: A introduces $f$ and $a$, C refers to the two stabilisers named in B, and D uses C; E defines $f$, G uses that $f$ is well defined (F), and H uses that $f$ is equivariant (G). The two halves of an "if and only if" are independent, and each block opens by naming its half and introducing its own $f$ and $a$, with no word such as "conversely" that refers back to the other block; so either may come first.
 
-Line X is beside the point (and for infinite groups its first step fails: equal index does not give equal order); isomorphic subgroups need not give isomorphic actions ([[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]). Line Y is false: an isomorphism can send $H$ to any coset $aK$ with the right stabiliser. In $D_4$, the automorphism of the corner action sending each corner to the opposite one (Exercise 10(d)) sends the coset $\langle s \rangle$ to $r^2\langle s \rangle$.
+Line X is beside the point, and both of its steps fail. For infinite groups the first fails: equal index does not give equal order. Even for finite groups the second fails: equal order does not give isomorphic subgroups; in $D_4$, $\langle r \rangle$ is cyclic of order $4$ while $\lbrace e, r^2, s, r^2 s \rbrace$, also of order $4$, has no element of order $4$. And isomorphic subgroups need not give isomorphic actions ([[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]). Line Y is false: an isomorphism can send $H$ to any coset $aK$ with the right stabiliser. In $D_4$, the automorphism of the corner action sending each corner to the opposite one (Exercise 10(d)) sends the coset $\langle s \rangle$ to $r^2\langle s \rangle$.
 
 **Techniques.** [[tech.check-well-definedness]] (line F).
 
@@ -770,7 +778,7 @@ Line X is beside the point (and for infinite groups its first step fails: equal 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.09 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.09 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find:
 
 (a) two faithful transitive actions of $D_4$ on four points that are not isomorphic;
@@ -790,11 +798,11 @@ Line X is beside the point (and for infinite groups its first step fails: equal 
 
 **Techniques.** [[tech.search-the-small-groups-first]].
 
-**Where else.** Part (a) shows that the cube's rotations are not the only place where two actions with the same size look alike and are not: [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]. For abelian groups, (c) is [[grp.actions.abelian-faithful-transitive-is-regular]].
+**Where else.** Part (a) is a second instance of two transitive actions of one group, on the same number of points, with isomorphic stabilisers, that are not isomorphic; the first is $V_4/\langle a \rangle$ against $V_4/\langle b \rangle$ in [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]. For abelian groups, (c) is [[grp.actions.abelian-faithful-transitive-is-regular]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find the number of automorphisms of each of these actions:
 
 (a) $S_3$ acting on itself by left multiplication;
@@ -811,11 +819,11 @@ In each case the action is $G/L$ for a subgroup $L$, and by [[grp.actions.automo
 
 (a) $L = \lbrace e \rbrace$ and $N_G(L) = S_3$: $6$ automorphisms. They are the maps $x \mapsto xn^{-1}$, right multiplications, which commute with left multiplications by associativity.
 
-(b) The action is $S_3/\langle (1\,2) \rangle$ (the pair). The conjugates of $\langle (1\,2) \rangle$ are the three different subgroups of order $2$, so its normaliser has order $6/3 = 2$ and is $\langle (1\,2) \rangle$ itself: $1$ automorphism. No relabelling of $1, 2, 3$ other than the identity commutes with all of $S_3$.
+(b) The action is $S_3/\langle (1\,2) \rangle$ (the pair). For $a \in S_3$, $a(1\,2)a^{-1} = (a(1)\,a(2))$ ([[grp.actions.eg-conjugacy-class-as-coset-space]]), so $a$ normalises $\langle (1\,2) \rangle$ exactly when $a$ maps $\lbrace 1, 2 \rbrace$ to itself, that is when $a$ fixes $3$. So the normaliser is the stabiliser of $3$, which is $\langle (1\,2) \rangle$ itself: $1$ automorphism. No relabelling of $1, 2, 3$ other than the identity commutes with all of $S_3$.
 
 (c) $\langle r^2 \rangle$ is normal, so $N_G(L) = D_4$ and there are $8/2 = 4$ automorphisms: the maps $gL \mapsto gn^{-1}L$, one for each coset $nL$. They are the right multiplications by the four elements of the group $D_4/\langle r^2 \rangle$.
 
-(d) The corner action is $D_4/\langle s \rangle$. The normaliser of $\langle s \rangle$ is $\lbrace e, r^2, s, r^2 s \rbrace$: $r^2$ commutes with $s$, and $\langle s \rangle$ has two conjugates, so the normaliser has order $8/2 = 4$. So there are $4/2 = 2$ automorphisms. Besides the identity, $\alpha_{r^2}(g\langle s \rangle) = gr^{-2}\langle s \rangle$; on labels, the coset of $g$ is the corner $g(1)$, and it goes to $gr^{-2}(1) = g(3)$. So it sends corner $g(1)$ to $g(3)$, which is the corner opposite $g(1)$ since $g$ is a symmetry. This is the action of $r^2$ itself, which commutes with every element because $r^2$ is central.
+(d) The corner action is $D_4/\langle s \rangle$. The normaliser of $\langle s \rangle$ is $\lbrace e, r^2, s, r^2 s \rbrace$. Indeed $\langle s \rangle$ is the stabiliser of corner $1$, so $a\langle s \rangle a^{-1}$ is the stabiliser of corner $a(1)$ ([[grp.actions.stabilisers-conjugate]]). The reflection $s = (2\,4)$ fixes corners $1$ and $3$, so these two corners have the stabiliser $\langle s \rangle$, while corners $2$ and $4$ have the stabiliser $\langle r^2 s \rangle = \langle (1\,3) \rangle$. So $a$ normalises $\langle s \rangle$ exactly when $a(1) \in \lbrace 1, 3 \rbrace$; the elements sending $1$ to $1$ are $e, s$, and those sending $1$ to $3$ are $r^2, r^2 s$. So there are $4/2 = 2$ automorphisms. Besides the identity, $\alpha_{r^2}(g\langle s \rangle) = gr^{-2}\langle s \rangle$; on labels, the coset of $g$ is the corner $g(1)$, and it goes to $gr^{-2}(1) = g(3)$. So it sends corner $g(1)$ to $g(3)$, which is the corner opposite $g(1)$ since $g$ is a symmetry. This is the action of $r^2$ itself, which commutes with every element because $r^2$ is central.
 
 **Techniques.** None from the registry. Each part applies the theorem on automorphisms after finding a normaliser.
 
@@ -823,7 +831,7 @@ In each case the action is $G/L$ for a subgroup $L$, and by [[grp.actions.automo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Let $p$ be a prime and $n \ge 0$. How many actions of the cyclic group $C_p$ on a set of $n$ points are there, up to isomorphism? What is the number for $p = 3$ and $n = 7$?
 
 <details>
@@ -841,7 +849,7 @@ For $p = 3$, $n = 7$: $k = 0, 1, 2$, giving $7$ fixed points; one orbit of size 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.12 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.12 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 12.** Let $H, K \le G$.
 
 (a) Prove that $G = HK$ if and only if $G = KH$.
@@ -863,7 +871,7 @@ For $p = 3$, $n = 7$: $k = 0, 1, 2$, giving $7$ fixed points; one orbit of size 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $H, K \le G$ with $[G:H]$ finite, and let $f \colon G/H \to G/K$ be equivariant.
 
 (a) Prove that $f$ is surjective and that $[G:K]$ is finite.
@@ -885,7 +893,7 @@ For $p = 3$, $n = 7$: $k = 0, 1, 2$, giving $7$ fixed points; one orbit of size 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** Let $K \le S_4$ be the stabiliser of the point $4$. How many subgroups $H$ of $S_4$ satisfy $S_4 = HK$? List them by order.
 
 <details>
@@ -897,7 +905,7 @@ For $p = 3$, $n = 7$: $k = 0, 1, 2$, giving $7$ fixed points; one orbit of size 
 
 *Orders $24$ and $12$.* $S_4$ is transitive. The only subgroup of order $12$ is $A_4$ ([[grp.zoo.s4]]), and it is transitive, since it contains $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, which send $1$ to $2$, $3$, $4$.
 
-*Order $8$.* There are three subgroups of order $8$ ([[grp.zoo.s4]]). Each is transitive: if not, its orbits would split the four points into pieces of sizes at most $2$, and it would lie in a group of the form $\mathrm{Sym}(\lbrace a, b \rbrace) \times \mathrm{Sym}(\lbrace c, d \rbrace)$ of order $4$, or in a smaller one.
+*Order $8$.* There are three subgroups of order $8$ ([[grp.zoo.s4]]). Each is transitive: if not, its orbits have sizes dividing $8$ (orbit sizes divide the order of the group, by [[grp.actions.orbit-stabiliser]]) and less than $4$, so at most $2$; they would split the four points into pieces of sizes at most $2$, and it would lie in a group of the form $\mathrm{Sym}(\lbrace a, b \rbrace) \times \mathrm{Sym}(\lbrace c, d \rbrace)$ of order $4$, or in a smaller one.
 
 *Order $4$.* $S_4$ has $6$ four-cycles, $3$ products of two disjoint transpositions and $6$ transpositions. A cyclic subgroup of order $4$ contains two $4$-cycles, so there are $3$ of them, each transitive. A non-cyclic subgroup of order $4$ consists of $e$ and three commuting elements of order $2$. If it contains a transposition $(a\,b)$, the elements of order $2$ commuting with it are $(c\,d)$ and $(a\,b)(c\,d)$ (with $\lbrace c, d \rbrace$ the other two points), so it is $\lbrace e, (a\,b), (c\,d), (a\,b)(c\,d) \rbrace$, with orbits $\lbrace a, b \rbrace$ and $\lbrace c, d \rbrace$: three such subgroups, none transitive. Otherwise it is the normal Klein subgroup, which is transitive. So $4$ of the $7$ subgroups of order $4$ are transitive.
 
@@ -909,7 +917,7 @@ Total: $1 + 1 + 3 + 4 = 9$. The product formula gives the same test: $|HK| = |H|
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.15 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.15 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 15.** How many actions of $S_3$ on a set of $3$ points are there, up to isomorphism? How many on a set of $6$ points? (Equivalently: how many homomorphisms $S_3 \to S_n$ are there for $n = 3$ and $n = 6$, if two are counted as the same when one is the other followed by conjugation by an element of $S_n$?)
 
 <details>
@@ -929,7 +937,7 @@ By [[grp.actions.eg-transitive-actions-of-s3]], the transitive actions of $S_3$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $G$ act on $X$ and let $\alpha$ be an automorphism of $G$. Define $g \ast x = \alpha(g) \cdot x$.
 
 (a) Prove that $\ast$ is an action of $G$ on $X$. Call it $X^\alpha$.
@@ -956,7 +964,7 @@ So inner automorphisms never change an action up to isomorphism, and outer ones 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let $H, K \le G$ and let $G$ act on $G/H \times G/K$ by $g \cdot (aH, bK) = (gaH, gbK)$.
 
 (a) Prove that the orbits of this action correspond to the double cosets $HcK$, the orbit of $(aH, bK)$ corresponding to $Ha^{-1}bK$.
@@ -978,7 +986,7 @@ So inner automorphisms never change an action up to isomorphism, and outer ones 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.18 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.18 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 18.** Take one subgroup of $S_3$ from each conjugacy class: $1 = \lbrace e \rbrace$, $C_2 = \langle (1\,2) \rangle$, $C_3 = A_3$ and $S_3$.
 
 (a) For each pair $L, K$ of these, compute the number of points of $S_3/K$ fixed by every element of $L$. Arrange the sixteen numbers in a table with a row for each $L$ and a column for each $K$.
@@ -1000,9 +1008,9 @@ So inner automorphisms never change an action up to isomorphism, and outer ones 
 
 The first row counts the points. In the row of $C_2$: $(1\,2)$ fixes one of the three points of $S_3/C_2$, by the pair; it moves both cosets of $C_3$, being odd; and it fixes no element of $S_3/1 = S_3$. In the row of $C_3$: a $3$-cycle fixes no point of $\lbrace 1, 2, 3 \rbrace$, and $C_3$ is normal, so it fixes both of its own cosets.
 
-(b) An entry is non-zero exactly when $L$ lies in a conjugate of $K$ ([[grp.actions.maps-between-coset-spaces]], part 3), so with the subgroups listed by increasing order, every entry below the diagonal is zero: the table is triangular. The diagonal entry for $K$ is $[N_{S_3}(K) : K]$, the number of cosets of $K$ fixed by $K$ ([[grp.actions.cosets-fixed-by-a-subgroup]]): $6, 1, 2, 1$. None is zero.
+(b) An entry is non-zero exactly when $L$ lies in a conjugate of $K$ ([[grp.actions.maps-between-coset-spaces]], part 3), so with the subgroups listed by increasing order, every entry below the diagonal is zero: the table is triangular. The diagonal entry for $K$ counts the cosets $aK$ with $a^{-1}Ka \le K$; as $a^{-1}Ka$ has the same finite order as $K$, this says $a^{-1}Ka = K$, that is $a \in N_{S_3}(K)$. So the diagonal entry is the number of cosets of $K$ inside $N_{S_3}(K)$, which is $[N_{S_3}(K) : K]$ (the same count is [[grp.actions.cosets-fixed-by-a-subgroup]] in a later lesson): $6, 1, 2, 1$. None is zero.
 
-(c) By [[grp.actions.decomposition-into-orbits]], $X \cong a \cdot S_3/1 \sqcup b \cdot S_3/C_2 \sqcup c \cdot S_3/C_3 \sqcup d \cdot S_3/S_3$ for whole numbers $a, b, c, d$, and $X$ is determined by them. A point of a disjoint union is fixed by $L$ exactly when it is fixed in its piece, so the numbers $|X^L|$ are sums along the columns of the table:
+(c) By [[grp.actions.decomposition-into-orbits]], $X \cong a \cdot S_3/1 \sqcup b \cdot S_3/C_2 \sqcup c \cdot S_3/C_3 \sqcup d \cdot S_3/S_3$ for whole numbers $a, b, c, d$, and $X$ is determined by them. A point of a disjoint union is fixed by $L$ exactly when it is fixed in its piece, so each number $|X^L|$ is a weighted sum along the row of $L$ in the table, with weights $a, b, c, d$:
 
 $$|X^{S_3}| = d, \quad |X^{C_3}| = 2c + d, \quad |X^{C_2}| = b + d, \quad |X^{1}| = 6a + 3b + 2c + d .$$
 
@@ -1022,7 +1030,7 @@ What else a reader might find: the same argument works for every finite group $G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.actions-on-cosets.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $G$ be a finite cyclic group, and let $X$ and $Y$ be finite sets on which $G$ acts, such that every $g \in G$ fixes as many points of $X$ as of $Y$. Prove that $X \cong Y$.
 
 <details>
@@ -1090,8 +1098,41 @@ Exercises 1, 5, 6, 10 and 19 use none of these techniques; each says so in its s
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions. Every unit is marked `none` or `script` accordingly.
+**Round 1.** On 5 December 2026 one attacker, given only this file, read every unit, re-derived the proofs and solutions, and recomputed with its own script the subgroups, classes, cores and normalisers of $D_4$ and $S_3$ used in Exercises 4, 9 and 10, the answer to Exercise 14, the intersections of Exercise 12(c), the product set of the false statement on large subgroups, the table of Exercise 18, the claims about the cube and the lines in $GL_2(\mathbb{F}_p)$ for $p = 2, 3, 5$. All of its numbers agreed with the lesson, and it found the witnesses of all eight false statements correct. It raised 16 objections: 1 error, 2 gaps, 4 unclear, 9 nits. No proof, stated answer or witness was found wrong; the error is in a remark after a proof and in the matching front-matter connection. Each objection was checked again by the writer (the counterexample of objection 1 and the new claims are asserted by the script) and all 16 were accepted and fixed. None is open and no unit is disputed.
 
-**Script.** `checks/actions_on_cosets.py` asserts the concrete claims of: the pair (the three cosets of $\langle (1\,2) \rangle$ in $S_3$ and the products that give them, the labelling by the image of $3$ and that each element moves labels as it moves points, the faithful action; the four cosets of $\langle s \rangle$ and of $\langle r^2 \rangle$ in $D_4$, the reflections as permutations, the labelling by corners, the kernels, the squares lying in $\langle r^2 \rangle$); the example on $S_3$ (four classes of subgroups, the kernels, the unique isomorphism with the action on three points); the cube (the $24$ rotations as signed permutation matrices, the five actions with stabilisers of orders $4, 3, 2, 6, 8$, the face stabiliser cyclic and the diagonal stabiliser non-abelian, the map from vertices to diagonals equivariant and the only one, the absence of maps from vertices to faces, faces to diagonals and vertices to edges, the normaliser of a vertex stabiliser of order $6$ with the antipodal map as the non-trivial automorphism, and the kernel of order $4$ on the axes); the conjugacy class of transpositions; the lines in the plane for $p = 2, 3, 5$ (the counts, the stabiliser $B$, the kernel of scalars equal to the core of $B$, the isomorphism with $G/B$ for $p = 2, 3$); the witnesses of all eight false statements; and the answers to Exercises 1, 2, 4, 5, 6, 7, 9, 10, 11 (by brute force for $n \le 7$ and $p = 2, 3, 5$), 12(c), 14 (all subgroups of $S_4$), 15 (by counting the homomorphisms $S_3 \to S_n$ up to conjugation, for $n = 3$ and $n = 6$), 16(d), 17(b) and 18.
+**The objections of round 1, and what was done about each.**
 
-It also tests, without earning a mark: parts 1 to 5 of [[grp.actions.coset-action]] and parts 1 to 3 of [[grp.actions.right-cosets-need-the-inverse]] on every subgroup of $S_3$, $D_4$, $A_4$, $S_4$, $Q_8$ and $V_4$; that two coset spaces of $D_4$ are isomorphic exactly when the subgroups are conjugate, by searching all bijections; [[grp.actions.maps-between-coset-spaces]] and the fibre sizes of Exercise 13 on every pair of subgroups of $S_4$ and $D_4$ for which there are at most $5000$ maps between the coset sets; Exercise 17(a) on five pairs of subgroups of $S_3$, $D_4$, $S_4$ and $A_4$; and Exercise 19 for cyclic groups of order at most $6$ acting on at most $6$ points. The proofs, Exercises 3, 8, 13 and 19, and the general parts of Exercises 12, 16 and 17 are not checked by the script.
+1. [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]] (the remark after the proof) and the front-matter connection to [[grp.actions.cosets-fixed-by-a-subgroup]], error. The remark said that the cosets $bH$ fixed by $H$ are the cosets of $H$ in $N_G(H)$, and read as a general claim. A coset $bH$ is fixed by $H$ exactly when $b^{-1}Hb \le H$, which for infinite $H$ of infinite index is weaker than $b \in N_G(H)$. Checked with the attacker's witness: in the group of maps $x \mapsto 2^k x + c$ of $\mathbb{Z}[1/2]$, with $H$ the integer translations and $b(x) = x/2$, $b^{-1}t_n b = t_{2n}$, so $bH$ is fixed by $H$ and $b \notin N_G(H)$. Fixed: the remark now separates equivariant maps $G/H \to G/H$ (the $b$ with $b^{-1}Hb \le H$) from automorphisms ($b \in N_G(H)$), says that the two agree when $H$ is finite or of finite index and why, gives the witness, and shows that $gH \mapsto gbH$ is then not injective ($t_{1/2}H$ and $H$ have the same image). The theorem and its proof were right and are unchanged; the proof gets $b \in N_G(H)$ from injectivity. The connection is now `same-idea-as`, with "is determined by" in place of the garbled "is fixed by", and says when the fixed cosets are the cosets in $N_G(H)$. The other units that cite fixed cosets (Exercises 10 and 18, [[grp.actions.false-isomorphism-of-actions-is-unique]]) are about finite groups and needed no change. The script asserts the witness on a window of the group.
+2. Front matter `assumes`, gap. Several results were used without being proved or assumed. Fixed: [[grp.cosets.lagrange]], [[grp.actions.orbits-partition]], [[grp.cosets.index-two-normal]] and [[grp.foundations.subgroups-of-cyclic]] are now in `assumes`, each with a reason. [[grp.actions.number-of-conjugates]] and [[grp.actions.cosets-fixed-by-a-subgroup]] belong to `07-subgroups-and-subsets.md`, which comes after this lesson on the cluster's route, so they were not added to `assumes`; instead the units that used them now argue directly. The cube example finds $N_G(V)$ as the stabiliser of the diagonal through $v$, from $aVa^{-1} = G_{av}$. Exercise 10(b) finds the normaliser of $\langle (1\,2) \rangle$ from $a(1\,2)a^{-1} = (a(1)\,a(2))$, and 10(d) the normaliser of $\langle s \rangle$ from the stabilisers of the corners. Exercise 18(b) gets the diagonal entries from part 3 of [[grp.actions.maps-between-coset-spaces]] and a comparison of orders. Each still names the later unit as a cross-reference. The exercise of a later lesson in Proof B of [[grp.actions.coset-action]] is now marked as an aside that the proof does not rely on. In Exercise 4 the citation of the zoo unit for $D_4$ was dropped and the list of ten subgroups is now derived in the solution from Lagrange's theorem and $sr^j = r^{-j}s$; the reason for [[grp.zoo.dn]] says so. The citation of [[grp.actions.eg-reflection-subgroups-of-dihedral]] there is now marked as a cross-reference to a later lesson, since the solution derives the fact itself.
+3. [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the two proofs), unclear. It said the injectivity step of Proof B also proves the theorem on isomorphic coset spaces and the theorem on automorphisms; those proofs use the converse comparison (an injective equivariant map keeps stabilisers). Fixed: the paragraph now states the step of Proof B and says that the converse comparison is what proves the "only if" half of [[grp.actions.coset-actions-isomorphic-iff-conjugate]] and the surjectivity in [[grp.actions.automorphisms-of-a-coset-space]].
+4. [[x.grp.actions.actions-on-cosets.08]], unclear. The rule-marked answer accepted only the order "only if, then if", though the other order of the two blocks is an equally good proof; and the solution did not say that line X fails for finite groups too. Fixed: both block orders are now accepted and stated. Lines C, G and H were reworded so that each refers to the line before it ("These two stabilisers", "As $f$ is well defined", "the equivariant map $f$"), which forces the order inside each block, and the solution says so. The solution now adds that equal order does not give isomorphic subgroups: $\langle r \rangle$ and $\lbrace e, r^2, s, r^2 s \rbrace$ in $D_4$.
+5. [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] (the paragraph comparing the proofs), unclear. The sentence on how Proof C generalises mixed "any action" with "a transitive action", and a normal subgroup fixing one point of a non-transitive action need not lie in the kernel. Fixed: the paragraph now states the two facts separately, gives the reason for the transitive one, and gives the attacker's witness ($S_3$ on $\lbrace 1, 2, 3 \rbrace$ with one extra fixed point, where $A_3$ fixes the extra point and the kernel is trivial). It also now says that Proof C re-proves the half of [[grp.cosets.core]] only together with Proof A.
+6. [[x.grp.actions.actions-on-cosets.18]], part (c), unclear. "Sums along the columns" was wrong: $|X^L|$ is a weighted sum along the row of $L$, with weights $a, b, c, d$, as the displayed equations show. Fixed in those words.
+7. [[grp.actions.pair-cosets-of-s3-and-d4]], Case 2, nit. "Each element other than $e$ and $r^2$ swaps the cosets in two pairs" needed also that such an element fixes no coset. Fixed: the text now says that, $Z$ being normal, every coset has stabiliser $Z$, so an element outside $Z$ fixes no coset; the script asserts this.
+8. [[grp.actions.eg-cube-and-its-coset-spaces]], the automorphisms paragraph, nit. "Moves every vertex off the other three diagonals" was hard to parse. Fixed: "a rotation of order $3$ about the diagonal through $v$ fixes only the two vertices on that diagonal, so a vertex on another diagonal has a different stabiliser". The paragraph was also rewritten for objection 2; the script asserts the new claims.
+9. [[grp.actions.false-equal-fixed-point-counts-isomorphic]], nit. The averaging that gives the number of orbits needs $G$ finite, which the statement did not say. Fixed: the statement is now about a finite group $G$ acting on finite sets, and the remark says where finiteness is used. The witness is unchanged.
+10. [[grp.actions.coset-actions-isomorphic-iff-conjugate]], part 3, nit. "If $G$ is finite" was not needed. Fixed in the statement and in part 3 of [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]], which now says why the index is well defined on a conjugacy class.
+11. Front matter, the reason for [[grp.actions.stabilisers-conjugate]], nit. It credited the factorisation through a transitive subgroup, whose proofs do not use it. Fixed: the reason now names the units that do.
+12. Front-matter connection to [[grp.cosets.double-coset-size]], nit. "Cosets of $H$ meet $gKg^{-1}$ in $H$" was garbled. Fixed: "cosets of $H \cap gKg^{-1}$ in $H$".
+13. [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], nit. Part 2 was read off from "this is an action" through [[grp.actions.permutation-representation]], which was not in *Uses*. Fixed: added, with what it gives.
+14. [[x.grp.actions.actions-on-cosets.14]], the paragraph on order $8$, gap. The pattern of orbits $3 + 1$ was not excluded. Fixed: the solution now says that the orbits of a subgroup of order $8$ have sizes dividing $8$ ([[grp.actions.orbit-stabiliser]]) and less than $4$, so at most $2$. The answer is unchanged.
+15. [[x.grp.actions.actions-on-cosets.09]], *Where else*, nit. It called part (a) a second instance after the cube, whose five actions all have different sizes. Fixed: the first instance named is now $V_4/\langle a \rangle$ against $V_4/\langle b \rangle$ from [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]].
+16. This record, the paragraph on the script, nit. It said the script asserts the answers to Exercises 2, 5 and 6, whose true parts 2(a), 2(c), 6(b) and 6(c) are general statements that a script can only test on examples. Fixed: the paragraph below now says which answers are asserted outright and which general parts are only tested on examples.
+
+**Changed after round 1.** The text of fifteen units changed: [[grp.actions.pair-cosets-of-s3-and-d4]], [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] (the paragraph comparing the proofs), [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]], [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]] (the remark after it), [[grp.actions.eg-cube-and-its-coset-spaces]], [[grp.actions.false-equal-fixed-point-counts-isomorphic]], and Exercises 4, 8, 9, 10, 14 and 18; so did the front matter and this record. These changes were examined in round 2.
+
+**Round 2.** Later on 5 December 2026 a fresh attacker, not the one of round 1, was given this file and asked to examine the fifteen units changed in round 1, the remark with the witness in $\mathbb{Z}[1/2]$, the front matter and this Check record. It re-derived the proofs and solutions in that scope and recomputed with its own script the $30$ subgroups of $S_4$ and the nine with $S_4 = HK$ (of orders $4, 4, 4, 4, 8, 8, 8, 12, 24$), the ten subgroups of $D_4$ in eight conjugacy classes, exactly three of the classes with trivial core (subgroups of orders $1$, $2$, $2$), and the conjugations $b^{-1}t_n b = t_{2n}$, $bt_nb^{-1} = t_{n/2}$ and $b^{-1}t_{1/2}b = t_1$ in the affine group of $\mathbb{Z}[1/2]$. It found the witness of the remark after the proof on automorphisms correct, the proof of that theorem valid with no finiteness, all 16 fixes of round 1 present in the text, the counts $1/2/4/9$ in agreement with the list, and the list of fifteen changed units accurate. It found no error and no gap, and every concrete claim it recomputed agreed with the lesson. It raised 5 objections: 0 errors, 0 gaps, 1 unclear, 4 nits. All 5 were checked against the text by the writer, found correct, and fixed. None is open and no unit is disputed.
+
+**The objections of round 2, and what was done about each.**
+
+1. [[x.grp.actions.actions-on-cosets.08]], unclear. The solution accepted both block orders, but line E began "Conversely", which refers back to the "only if" block, so the order E to H, then A to D, opened with a word that refers to nothing; the accepted set did not match what the lines say. Fixed: line A now opens by naming the "only if" half and line E by naming the "if" half, and "Conversely" is gone, so each block names its half and introduces its own $f$ and $a$. Both orders stay accepted, and the solution now gives this as the reason.
+2. [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), nit. "Proof A needs nothing from this lesson" overlooked its last sentence, which proves the converse clause from parts 3 and 4 of [[grp.actions.coset-action]]. Fixed: the sentence now makes that exception and says that Proof B uses three other results of this lesson.
+3. [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], nit. Headed "Proof B of parts 1 to 4", it proved part 4 only by referring to Proof A. Fixed: the heading is kept and part 4 is now computed with sets: $yH = H$ exactly when $y \in H$ (proved in the line), so $g(aH) = aH$ exactly when $a^{-1}gaH = H$, that is $a^{-1}ga \in H$.
+4. [[grp.actions.pair-cosets-of-s3-and-d4]], Case 2, nit. The sentence added for objection 7 of round 1 used the stabiliser formula $aZa^{-1}$, which the reader is asked to find in the Prompt and which is derived only in the hidden answer and in part 4 of [[grp.actions.coset-action]]. Fixed: that wording was replaced by an argument in place, from the fact the paragraph has already stated, that $r^2$ commutes with every element: $g$ fixes $aZ$ exactly when $a^{-1}ga \in Z$, and since conjugation fixes both elements of $Z$ this holds exactly when $g \in Z$. The claim is unchanged and the script still asserts it.
+5. Front matter, `assumes`, nit. Three reasons understated or misdescribed the uses. (a) The reason for [[grp.cosets.index-two-normal]] named only Exercise 1, though Exercise 4 uses that the subgroups of order $4$ of $D_4$ are normal. Fixed: the reason names Exercise 4, and Exercise 4 now cites the unit at that step. (b) The reason for [[grp.zoo.s4]] said that Exercise 14 takes the subgroups of order $4$ from the zoo, but the solution finds them itself. Fixed: the reason now names only the three subgroups of order $8$ and the one of order $12$. (c) The reason for [[grp.actions.orbit-stabiliser]] named Proof A of [[grp.actions.transitive-is-coset-action]], which does not cite it, and omitted the units that do. Fixed: it now names part 4 of the proof on equivariant maps, Proof B of the factorisation through a transitive subgroup, part 2 of the proof on double cosets, the opening of the cube example, Exercise 12(c), and Exercises 11 and 14, and says that Proof A rebuilds the orbit–stabiliser bijection without citing the theorem.
+
+**Changed after round 2, and not re-examined.** The text of five units changed: [[grp.actions.pair-cosets-of-s3-and-d4]] (Case 2), [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] (part 4), [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), [[x.grp.actions.actions-on-cosets.04]] (one citation) and [[x.grp.actions.actions-on-cosets.08]] (lines A and E and the solution); so did three reasons in the front matter and this record. No attacker has read these changes. No concrete claim changed, so the script is unchanged. Every unit was examined by the round-1 attacker and is marked `attacked`; the fifteen units changed in round 1 were examined a second time.
+
+**Script.** `checks/actions_on_cosets.py` asserts the concrete claims of the units marked `script`: the pair (the three cosets of $\langle (1\,2) \rangle$ in $S_3$ and the products that give them, the labelling by the image of $3$ and that each element moves labels as it moves points, the faithful action; the four cosets of $\langle s \rangle$ and of $\langle r^2 \rangle$ in $D_4$, the reflections as permutations, the labelling by corners, the kernels, that every coset of $\langle r^2 \rangle$ has stabiliser $\langle r^2 \rangle$, and that each element outside it fixes no coset and swaps them in two pairs); the example on $S_3$ (four classes of subgroups, the kernels, the unique isomorphism with the action on three points); the cube (the $24$ rotations as signed permutation matrices, the five actions with stabilisers of orders $4, 3, 2, 6, 8$, the face stabiliser cyclic and the diagonal stabiliser non-abelian, the map from vertices to diagonals equivariant and the only one, the absence of maps from vertices to faces, faces to diagonals and vertices to edges, that $aVa^{-1}$ is the stabiliser of $av$, that two vertices have the same stabiliser exactly when they lie on one diagonal, the normaliser of a vertex stabiliser equal to the stabiliser of its diagonal, of order $6$, the four conjugates, the antipodal map as the non-trivial automorphism, and the kernel of order $4$ on the axes); the conjugacy class of transpositions; the lines in the plane for $p = 2, 3, 5$ (the counts, the stabiliser $B$, the kernel of scalars equal to the core of $B$, the isomorphism with $G/B$ for $p = 2, 3$); the witnesses of all eight false statements; and, for the exercises marked `script`, every finite computation and every answer about a particular group: Exercises 1, 4 (with the list of subgroups of $D_4$ and the products $(r^i s)(r^j s) = r^{i-j}$), 7, 9, 10 (with the normalisers found in (b) and (d) and the stabilisers of the corners), 11 (by brute force for $n \le 7$ and $p = 2, 3, 5$), 12(c), 14 (all subgroups of $S_4$), 15 (by counting the homomorphisms $S_3 \to S_n$ up to conjugation, for $n = 3$ and $n = 6$), 16(d), 17(b) and 18, and the witnesses and verdicts of Exercises 2, 5 and 6. The general true parts of those three, 2(a), 2(c), 6(b) and 6(c), are statements about every group; the script only tests 2(a) and 2(c) on examples (every normal subgroup of $D_4$, $Q_8$ and $S_4$ for 2(c)), and 6(b) and 6(c) rest on the written solution.
+
+It also tests, without earning a mark: parts 1 to 5 of [[grp.actions.coset-action]] and parts 1 to 3 of [[grp.actions.right-cosets-need-the-inverse]] on every subgroup of $S_3$, $D_4$, $A_4$, $S_4$, $Q_8$ and $V_4$; that two coset spaces of $D_4$ are isomorphic exactly when the subgroups are conjugate, by searching all bijections; [[grp.actions.maps-between-coset-spaces]] and the fibre sizes of Exercise 13 on every pair of subgroups of $S_4$ and $D_4$ for which there are at most $5000$ maps between the coset sets; the witness in the remark after the proof of [[grp.actions.automorphisms-of-a-coset-space]], on the translations $t_n$ with $-20 \le n \le 20$; the identity of Exercise 3 on $S_3$; the two subgroups of order $4$ of line X in Exercise 8; Exercise 17(a) on five pairs of subgroups of $S_3$, $D_4$, $S_4$ and $A_4$; and Exercise 19 for cyclic groups of order at most $6$ acting on at most $6$ points. The proofs, Exercises 3, 8, 13 and 19, and the general parts of Exercises 12, 16 and 17 are not checked by the script.

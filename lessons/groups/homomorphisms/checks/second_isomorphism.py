@@ -320,13 +320,11 @@ def check_eg_fractions():
     assert len(P) == len(Q) == 2
     assert zquotient_orders(G, P, ns) == [1, 2, 2, 2]       # a copy of V_4
     assert zquotient_orders(G, Q, ns) == [1, 2, 4, 4]       # cyclic of order 4
-    # C_4 / C_2 and V_4 / C_2 are both of order 2, with isomorphic "denominators"
-    C4, n4 = zgroup(4)
-    assert zquotient_orders(C4, sub_gen([(2,)], n4), n4) == [1, 2]
-    V, nv = zgroup(2, 2)
-    assert zquotient_orders(V, sub_gen([(1, 0)], nv), nv) == [1, 2]
-    assert zorders(frozenset(C4), n4) != zorders(frozenset(V), nv)
-    report(uid, "C_4 x C_2: <a>, <a^2, b> not isomorphic with isomorphic quotients; <a^2>, <b> isomorphic with quotients V_4 and C_4; C_4/C_2 and V_4/C_2")
+    # item 3, inside C_4 x C_2: G = <a>, G' = <a^2, b>, N = N' = <a^2>; both quotients have order 2
+    assert P <= A and P <= B
+    assert zquotient_orders(A, P, ns) == [1, 2] and zquotient_orders(B, P, ns) == [1, 2]
+    assert 4 in zorders(A, ns) and 4 not in zorders(B, ns)
+    report(uid, "C_4 x C_2: <a>, <a^2, b> not isomorphic with isomorphic quotients; <a^2>, <b> isomorphic with quotients V_4 and C_4; <a>/<a^2> and <a^2, b>/<a^2> both of order 2")
 
 
 # ---------------------------------------------------------------------------
@@ -440,6 +438,21 @@ def check_ex05():
     report(uid, "H = <(1 2 3 4)>, N = V_4: HN/N has order 2 while H has order 4; (1 3)(2 4) and e give one coset")
 
 
+def check_ex06():
+    uid = "x.grp.homs.second-isomorphism.06"
+    # the claim against line G: in S_3, A_3 is normalised by <(1 2)> and does not normalise it
+    A3 = gen(3, [_cyc(3, [(1, 2, 3)])])
+    T = gen(3, [_cyc(3, [(1, 2)])])
+    assert all(frozenset(mul(mul(h, x), inv(h)) for x in A3) == A3 for h in T)
+    assert not all(frozenset(mul(mul(n, x), inv(n)) for x in T) == T for n in A3)
+    # the six admissible orders: A first, F last, B before C, D before E
+    from itertools import permutations
+    ok = {"".join(o) for o in permutations("ABCDEF")
+          if o[0] == "A" and o[-1] == "F" and o.index("B") < o.index("C") and o.index("D") < o.index("E")}
+    assert ok == {"ABCDEF", "ABDCEF", "ABDECF", "ADBCEF", "ADBECF", "ADEBCF"}
+    report(uid, "in S_3, A_3 is normalised by <(1 2)> and does not normalise it; the six admissible orders are as listed")
+
+
 def check_ex07():
     uid = "x.grp.homs.second-isomorphism.07"
     N = V4
@@ -462,7 +475,28 @@ def check_ex07():
     assert all(sum(1 for i in range(4) for j in range(i + 1, 4) if p[i] > p[j]) % 2 == 0 for p in setmul(gen(4, [_cyc(4, [(1, 2, 3)])]), N))
     assert setmul(gen(4, [_cyc(4, [(1, 2, 3)])]), N) == A4
     assert setmul(gen(4, [_cyc(4, [(1, 2)])]), N) == gen(4, [_cyc(4, [(1, 2)]), _cyc(4, [(1, 3), (2, 4)])])
-    report(uid, "orders of HV_4/V_4 in S_4: 2, 3, 2, 6 for <(1 2)>, <(1 2 3)>, <(1 2),(3 4)>, S_3")
+    # naming the subgroup of order 8: <r, s> with r = (1 3 2 4), s = (1 2), dihedral, the stabiliser of {{1,2},{3,4}}
+    r, s = _cyc(4, [(1, 3, 2, 4)]), _cyc(4, [(1, 2)])
+    D = setmul(gen(4, [T]), N)
+    assert r in D and s in D and order(r) == 4 and s not in gen(4, [r])
+    assert mul(r, r) == _cyc(4, [(1, 2), (3, 4)])
+    assert mul(mul(s, r), inv(s)) == inv(r) == _cyc(4, [(1, 4, 2, 3)])
+    assert gen(4, [r, s]) == D
+    part = [{1, 2}, {3, 4}]
+    stab = frozenset(p for p in S4 if all({p[i - 1] for i in B} in part for B in part))
+    assert stab == D and len(stab) == 8
+    fix_both = [p for p in D if {p[0], p[1]} == {1, 2}]
+    assert set(fix_both) == {e4, _cyc(4, [(1, 2)]), _cyc(4, [(3, 4)]), _cyc(4, [(1, 2), (3, 4)])}
+    # a conjugate of D = <(1 2 3 4), (1 3)>, which stabilises {{1,3},{2,4}}
+    D0 = gen(4, [_cyc(4, [(1, 2, 3, 4)]), _cyc(4, [(1, 3)])])
+    part0 = [{1, 3}, {2, 4}]
+    assert D0 == frozenset(p for p in S4 if all({p[i - 1] for i in B} in part0 for B in part0))
+    assert any(frozenset(mul(mul(g, x), inv(g)) for x in D0) == D for g in S4)
+    # round 2: the marking rule says S_4 has three subgroups of order 8, each dihedral (each a conjugate of D)
+    eights = {P for P in (gen(4, [x, y]) for x in S4 for y in S4) if len(P) == 8}
+    assert len(eights) == 3
+    assert all(any(frozenset(mul(mul(g, x), inv(g)) for x in D) == P for g in S4) for P in eights)
+    report(uid, "orders of HV_4/V_4 in S_4: 2, 3, 2, 6 for <(1 2)>, <(1 2 3)>, <(1 2),(3 4)>, S_3; the order-8 product is <(1 3 2 4), (1 2)>, dihedral, the stabiliser of {{1,2},{3,4}}, conjugate to <(1 2 3 4), (1 3)>; S_4 has three subgroups of order 8, all conjugate")
 
 
 def check_ex09():
@@ -603,6 +637,7 @@ if __name__ == "__main__":
     check_ex02()
     check_ex04()
     check_ex05()
+    check_ex06()
     check_ex07()
     check_ex09()
     check_ex10()

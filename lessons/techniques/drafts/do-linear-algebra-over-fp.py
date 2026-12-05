@@ -416,6 +416,10 @@ assert is_normal(N8, G56)
 subN = subgroups((list(N8), m2, e56))
 assert [len(H) for H in subN if is_normal(H, G56)] and sorted(len(H) for H in subN if is_normal(H, G56)) == [1, 8]
 assert all(apply(A, v, 2) != v for v in product(range(2), repeat=3) if v != zero3)
+assert len(subN) == 16  # so 14 proper non-trivial subgroups of N
+AI = tuple(tuple((A[i][j] + I3[i][j]) % 2 for j in range(3)) for i in range(3))
+A2A = tuple(tuple((A2[i][j] + A[i][j]) % 2 for j in range(3)) for i in range(3))
+assert mat_mul(AI, A2A, 2) == I3
 # Contrast: the cyclic permutation matrix B leaves <(1,1,1)> and the sum-zero plane invariant.
 B = mat3([[0, 0, 1], [1, 0, 0], [0, 1, 0]])
 G24 = (list(closure([(B, zero3), (I3, (1, 0, 0)), (I3, (0, 1, 0)), (I3, (0, 0, 1))], m2, e56)), m2, e56)
@@ -527,6 +531,10 @@ assert PhiSL == frozenset({I2, ((2, 0), (0, 2))})
 maxSL = maximal_subgroups(SL)
 assert sorted(len(M) for M in maxSL) == [6, 6, 6, 6, 8]
 assert least_generators(SL) == 2
+assert all(any(closure([g], m3, I2) == M for g in M) for M in maxSL if len(M) == 6)
+SLder = closure([m3(m3(x, y), m3(inverse(x, m3, I2), inverse(y, m3, I2))) for x in SL23 for y in SL23], m3, I2)
+assert len(SLder) == 8
+assert not SLder <= PhiSL  # so SL / {+-I} is not abelian
 assert not is_abelian(SL)
 # count by successive choices: generating pairs of S_3.
 assert sum(1 for x in S3[0] for y in S3[0] if len(closure([x, y], pmul, S3[2])) == 6) == 18
@@ -706,6 +714,9 @@ assert len(closure([E12, E23, E34], m4, I4)) == 64
 assert all(len(closure([x, y], m4, I4)) < 64 for x, y in combinations(U4[0], 2))
 # commutator of E12 and E23 is E13 (all three are their own inverses)
 assert m4(m4(E12, E23), m4(E12, E23)) == elem(0, 2)
+assert m4(m4(E23, E34), m4(E23, E34)) == elem(1, 3)
+assert m4(m4(E12, elem(1, 3)), m4(E12, elem(1, 3))) == elem(0, 3)
+assert len(closure([elem(0, 2), elem(1, 3), elem(0, 3)], m4, I4)) == 8
 # superdiagonal entries give a homomorphism onto F_2^3
 sup = lambda M: (M[0][1], M[1][2], M[2][3])
 assert all(sup(m4(X, Y)) == tuple((a + b) % 2 for a, b in zip(sup(X), sup(Y))) for X in U4[0] for Y in U4[0])
@@ -750,4 +761,11 @@ assert len(closure([(rot(3), (0, 0)), (I2, (1, 0)), (I2, (0, 1))], mul3, (I2, (0
 mul2 = aff_mul(2)
 G12 = list(closure([(((0, 1), (1, 1)), (0, 0)), (I2, (1, 0)), (I2, (0, 1))], mul2, (I2, (0, 0))))
 assert len(G12) == 12
+# (c): over F_2, two diagonal blocks B = rows (0,1), (1,1): no eigenvector, an invariant plane.
+B2 = ((0, 1), (1, 1))
+A4blk = tuple(tuple(B2[i % 2][j % 2] if i // 2 == j // 2 else 0 for j in range(4)) for i in range(4))
+vecs4 = [v for v in product(range(2), repeat=4) if any(v)]
+assert all(apply(A4blk, v, 2) != v for v in vecs4)  # over F_2 the only possible eigenvalue is 1
+plane = {(a, b, 0, 0) for a in range(2) for b in range(2)}
+assert all(apply(A4blk, v, 2) in plane for v in plane)
 done("x.tech.do-linear-algebra-over-fp.16")

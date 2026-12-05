@@ -361,6 +361,15 @@ assert is_char(GL, Q, SL) and GL.is_normal(Q)
 assert sum(1 for K in GL.subgroups() if len(K) == 8) == 7
 assert sum(1 for K in GL.subgroups() if len(K) == 16) == 3 and not any(len(K) == 32 for K in GL.subgroups())
 assert sorted(GL.order(m) for m in Q) == [1, 2] + [4] * 6
+assert all(24 % GL.order(m) == 0 for m in SL) and not any(GL.order(m) >= 16 for m in SL)   # no order 16 or more
+order4_GL = [m for m in GL.els if GL.order(m) == 4]                 # second attack, objection 1
+assert len(order4_GL) == 6 and set(order4_GL) <= SL and GL.gen(order4_GL) == Q
+eight = [K for K in GL.subgroups() if len(K) == 8]
+cyc8 = [K for K in eight if any(GL.order(x) == 8 for x in K)]
+dih8 = [K for K in eight if sorted(GL.order(x) for x in K) == [1] + [2] * 5 + [4] * 2
+        and any(GL.mul(x, y) != GL.mul(y, x) for x in K for y in K)]  # 5 involutions, non-abelian: D_4
+quat8 = [K for K in eight if sorted(GL.order(x) for x in K) == [1, 2] + [4] * 6]
+assert len(cyc8) == 3 and len(dih8) == 3 and quat8 == [Q] and len(cyc8) + len(dih8) + len(quat8) == 7
 done(U)
 
 # --- eg-minimal-normal-is-elementary-abelian ---------------------------------------------
@@ -453,6 +462,12 @@ for k in range(4):
 assert all(alpha[D4.mul(x, y)] == D4.mul(alpha[x], alpha[y]) for x in D4.els for y in D4.els)
 assert frozenset(alpha[x] for x in N4) == frozenset([D4.e, D4.rot(2), pmul(r, s), pmul(D4.rot(3), s)])
 assert is_char(A4, V4, A4.all) and nn_witnesses(A4, need_char=True)
+autD4 = automorphisms(D4, D4.all)
+charD4 = [K for K in D4.subgroups() if is_char(D4, K, D4.all, autD4)]
+assert set(charD4) == {frozenset([D4.e]), D4.centre(), D4.gen([r]), D4.all}
+assert D4.centre() == D4.gen([D4.rot(2)])
+for C in charD4[:-1]:                                   # {e}, Z(D_4), <r>: every subgroup is normal in D_4
+    assert all(D4.is_normal(K) for K in D4.subgroups() if K <= C)
 cr = {x: D4.conj(r, x) for x in N4}
 assert cr[s] == pmul(D4.rot(2), s) and cr[pmul(D4.rot(2), s)] == s and cr[D4.rot(2)] == D4.rot(2)
 done(U)
@@ -505,7 +520,20 @@ while len(H) > 1:
     H = S4.derived(H)
     ds.append(len(H))
 assert ds == [24, 12, 4, 1] and S4.derived(A4_in_S4) == V4
-done("Near techniques: cores in S_4 x C_2 equal O_2(S_4); derived series of S_4 is 24, 12, 4, 1")
+S3C3 = direct(S3, cyclic(3))
+dser, H = [S3C3.all], S3C3.all
+while len(H) > 1:
+    H = S3C3.derived(H)
+    dser.append(H)
+assert [len(X) for X in dser] == [18, 3, 1]
+A3x1 = frozenset((x, 0) for x in S3.gen([perm(3, (1, 2, 3))]))
+oneC3 = frozenset((S3.e, k) for k in range(3))
+assert dser[1] == A3x1 and S3C3.derived(A3x1) == frozenset([S3C3.e])     # last non-trivial term, abelian
+three = [K for K in S3C3.subgroups() if len(K) == 3]
+assert len(three) == 4                                                    # all cyclic, being of prime order
+assert {K for K in three if S3C3.is_normal(K)} == {A3x1, oneC3}
+done("Near techniques: cores in S_4 x C_2 equal O_2(S_4); derived series of S_4 is 24, 12, 4, 1; "
+     "in S_3 x C_3 the derived series is 18, 3, 1, ending in A_3 x 1, one of 4 subgroups of order 3, 2 of them normal")
 
 # --- Exercises ------------------------------------------------------------------------------
 D12 = dihedral(12)
@@ -516,6 +544,9 @@ two = [K for K in D12.subgroups() if len(K) == 2]
 assert len(two) == 13 and sum(1 for K in two if not D12.is_normal(K)) == 12
 for k in range(12):
     assert D12.conj(D12.r, pmul(D12.rot(k), D12.s)) == pmul(D12.rot(k + 2), D12.s)
+    assert D12.conj(D12.s, D12.rot(k)) == D12.rot(-k)                  # s r^d s^-1 = r^-d
+assert sorted(len(K) for K in D12.subgroups() if K <= R12) == [1, 2, 3, 4, 6, 12]
+assert all(K == D12.gen([D12.rot(12 // len(K))]) for K in D12.subgroups() if K <= R12)
 done("x.tech.pass-through-a-characteristic-subgroup.01")
 
 assert [d % 5 for d in (1, 3, 9)] == [1, 3, 4]
@@ -546,10 +577,21 @@ P = S4.gen([perm(4, (1, 2, 3, 4)), perm(4, (1, 3))])
 assert P in syl2 and perm(4, (2, 3)) not in P
 assert S4.conj(perm(4, (1, 2)), perm(4, (1, 2, 3, 4))) == perm(4, (1, 3, 4, 2))
 assert S4.conj(perm(4, (1, 2)), perm(4, (1, 3))) == perm(4, (2, 3))
+P_conj = S4.gen([perm(4, (1, 3, 4, 2)), perm(4, (2, 3))])
+assert frozenset(S4.conj(perm(4, (1, 2)), x) for x in P) == P_conj and P_conj in syl2 and P_conj != P
 core = frozenset.intersection(*syl2)
 assert core == V4 and all(V4 <= Q_ for Q_ in syl2)
 largest = max((K for K in S4.normal_subgroups() if K <= P), key=len)
 assert largest == V4
+transp = [x for x in S4.els if S4.order(x) == 2 and sign(x) == -1]
+four_cycles = [x for x in S4.els if S4.order(x) == 4]
+assert len(transp) == 6 and len(four_cycles) == 6 and S4.gen(transp) == S4.all
+for x in transp + four_cycles:                                     # each class is a cycle type
+    assert frozenset(S4.conj(g, x) for g in S4.els) == frozenset(transp if x in transp else four_cycles)
+assert {S4.mul(x, x) for x in four_cycles} == V4 - {S4.e} and len(four_cycles) + 3 + 1 == 10 > 8
+for Q_ in syl2:
+    assert not Q_ <= A4_in_S4 and Q_ & A4_in_S4 == V4
+    assert all(K <= A4_in_S4 for K in S4.normal_subgroups() if K <= Q_)
 done("x.tech.pass-through-a-characteristic-subgroup.05")
 
 
@@ -575,7 +617,10 @@ for G in (S4, D6):
 done("x.tech.pass-through-a-characteristic-subgroup.07 (instances S_4, D_6)")
 
 assert [d for d in (1, 2, 3, 6) if d % 5 == 1] == [1, 6] and [d for d in (1, 2, 5, 10) if d % 3 == 1] == [1, 10]
-assert 6 * 4 + 10 * 2 == 44 > 30 and 6 % 6 == 0 and (5 - 1) % 3 != 0
+assert 6 * 4 + 10 * 2 == 44 > 30 and (5 - 1) % 3 != 0
+assert [d for d in (1, 2, 3, 6) if d % 5 == 1] == [1, 6]           # line (8): 6 divides 6 and is 1 mod 5
+G42 = semidirect(7, 6, 3)                                            # second attack, objection 4
+assert G42.n == 42 and len(G42.sylows(3)) == 7 and len(G42.sylows(7)) == 1
 for G in order30:
     assert n_sylow_prime(G, 5) == 1 and n_sylow_prime(G, 3) == 1
     P3_ = G.gen([x for x in G.els if G.order(x) == 3])
@@ -583,6 +628,9 @@ for G in order30:
     H = frozenset(G.mul(a, b) for a in P3_ for b in P5_)
     assert len(H) == 15 and G.gen(H) == H and G.is_normal(H)
     assert any(G.order(x) == 15 for x in H)                 # cyclic
+    assert all(x in H for x in G.els if G.order(x) % 2 == 1)  # the other route: odd order lies in H
+    assert sum(1 for K in G.subgroups() if len(K) == 5 and K <= H) == 1
+    assert sum(1 for K in G.subgroups() if len(K) == 3 and K <= H) == 1
 done("x.tech.pass-through-a-characteristic-subgroup.08 (the four groups of order 30)")
 
 D8 = dihedral(8)
@@ -621,6 +669,11 @@ assert sorted(len(c) for c in classes) == [1, 3, 4, 4]
 assert [len(N) for N in A4.normal_subgroups()] == [1, 4, 12] and A4.minimal_normal() == [V4]
 L = A4.gen([perm(4, (1, 2), (3, 4))])
 assert A4.is_normal(L, V4) and not A4.is_normal(L)
+for G in (A4, S4):                       # minimal normal V_4: no L of order 2 inside it is normal in G
+    assert V4 in G.minimal_normal()
+    two_in_V4 = [K for K in G.subgroups() if K < V4 and len(K) == 2]
+    assert len(two_in_V4) == 3 and not any(G.is_normal(K) for K in two_in_V4)
+assert A5.minimal_normal() == [A5.all] and A5.normal_subgroups() == [frozenset([A5.e]), A5.all]   # simple M
 done("x.tech.pass-through-a-characteristic-subgroup.11")
 
 for G in (S4, A4, A5):
@@ -679,6 +732,8 @@ for G, N in ((S4, A4_in_S4), (GL, SL)):
     yes = [G.centre(N), O_p(G, 2, N), O_p(G, 3, N), frozenset.intersection(*maxN),
            G.gen([x for x in N if G.order(x) == 2])]
     assert all(G.is_normal(Y) for Y in yes)
+a = perm(4, (1, 2), (3, 4)); b = A4.conj(c123, a); c = A4.conj(c123, b)
+assert len({a, b, c}) == 3 and A4.conj(c123, c) == a and {a, b, c} == V4 - {A4.e}
 assert [K for K in A4.subgroups() if K < V4 and len(K) == 2] and not any(
     A4.is_normal(K) for K in A4.subgroups() if K < V4 and len(K) == 2)
 done("x.tech.pass-through-a-characteristic-subgroup.15 (the witnesses; the 'yes' items in S_4 > A_4 and GL_2(F_3) > SL_2(F_3))")

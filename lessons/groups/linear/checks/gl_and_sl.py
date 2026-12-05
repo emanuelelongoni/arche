@@ -136,6 +136,15 @@ for n in range(2, 7):
 # the remark: GL_2(F_2) has three elements of order 2; with I they are 4 elements, and 4 does not divide 6
 inv2 = [m for m in GL2_2 if order(m, 2) == 2]
 assert len(inv2) == 3 and 6 % (len(inv2) + 1) != 0
+# the same count over F_3 (14 solutions of x^2 = I, not dividing 48) and F_5 (32, dividing 480)
+sq3 = [m for m in GL2_3 if mul(m, m, 3) == ident(2)]
+minus_I, refl3 = mat([[-1, 0], [0, -1]], 3), mat([[1, 0], [0, -1]], 3)
+conj_refl3 = {mul(mul(m, refl3, 3), inv(m, 3), 3) for m in GL2_3}
+assert len(conj_refl3) == 12 and set(sq3) == {ident(2), minus_I} | conj_refl3 and len(sq3) == 14
+assert len(GL2_3) == 48 and 48 % 14 != 0
+GL2_5_ = gl(2, 5)
+sq5 = [m for m in GL2_5_ if mul(m, m, 5) == ident(2)]
+assert len(GL2_5_) == 480 and len(sq5) == 32 and 480 % 32 == 0
 done("grp.linear.gl-non-abelian.proof-two-transvections", "(n = 2..6 over Z, F_2, F_3, F_5)")
 
 # --- grp.linear.eg-gl2-f2 ------------------------------------------------------------
@@ -289,6 +298,15 @@ assert set(cent) == set(T2_3) and len(cent) == 4
 D112 = mat([[1, 0, 0], [0, 1, 0], [0, 0, 2]], 3)
 cent = [m for m in GL3_3 if mul(m, D112, 3) == mul(D112, m, 3)]
 assert len(cent) == 48 * 2 and all(m[0][2] == m[1][2] == m[2][0] == m[2][1] == 0 for m in cent)
+# (b) over R, symbolically: A diag(1, 1, 2) = diag(1, 1, 2) A exactly when a13 = a23 = a31 = a32 = 0
+D112R = Matrix.diag(1, 1, 2)
+eqs = m3 * D112R - D112R * m3
+assert {(i, j): eqs[i, j] for i in range(3) for j in range(3) if eqs[i, j] != 0} == \
+    {(0, 2): m3[0, 2], (1, 2): m3[1, 2], (2, 0): -m3[2, 0], (2, 1): -m3[2, 1]}
+blk = lambda M_: M_.subs({M_[0, 2]: 0, M_[1, 2]: 0, M_[2, 0]: 0, M_[2, 1]: 0})
+bA, bB = blk(m3), blk(Matrix(3, 3, symbols("n0:9")))
+assert simplify(bA.det() - bA[:2, :2].det() * bA[2, 2]) == 0
+assert (bA * bB).expand() == Matrix.diag(bA[:2, :2] * bB[:2, :2], Matrix([[bA[2, 2] * bB[2, 2]]])).expand()
 done("x.grp.linear.gl-and-sl.06")
 
 # --- x.grp.linear.gl-and-sl.07 --------------------------------------------------------
@@ -411,6 +429,9 @@ for G, p, expect in ((GL2_3, 3, False), (GL3_2, 2, False), (GL2_2, 2, True)):
     assert bool(inner) == expect
     if expect:
         assert mat([[0, 1], [-1, 0]], 2) in inner
+# theta is the identity on GL_1(F_2) and GL_1(F_3), hence inner there
+for p in (2, 3):
+    assert all(theta_p(m, p) == m for m in gl(1, p))
 GL2_5 = gl(2, 5)
 assert all(det(mul(mul(m, mat([[2, 0], [0, 1]], 5), 5), inv(m, 5, GL2_5), 5), 5) == 2 for m in GL2_5)
 assert det(mat([[3, 0], [0, 1]], 5), 5) == 3 and (2 * 3) % 5 == 1

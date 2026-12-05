@@ -368,12 +368,33 @@ done("tech.check-on-generators.eg-associativity-on-generators")
 # =========================================================================================
 # Where it fails
 # =========================================================================================
-# translations of Z and the non-negative integers (a finite window of them)
-Nwin = set(range(0, 50))
-assert {k + 1 for k in Nwin} <= set(range(0, 51))
-assert -1 not in Nwin and (0 - 1) == -1
-# the normaliser version in the affine group of Q: done in Problem 1
-done("tech.check-on-generators.false-closed-under-products-is-enough")
+# Unit marked attacked, not script: its minimality claim is about every group. Instances only.
+# The normaliser witness in the affine group of Q: H = <x> is the set of translations by integers.
+def in_H_affine(f):
+    return f[0] == 1 and f[1].denominator == 1
+
+
+for k in range(-20, 21):
+    xk = (Fraction(1), Fraction(k))  # x^k is q -> q + k
+    assert in_H_affine(amul(amul(ax, xk), ainv(ax)))
+    assert amul(amul(ay, xk), ainv(ay)) == (1, 2 * k) and in_H_affine(amul(amul(ay, xk), ainv(ay)))
+assert not in_H_affine(amul(amul(ainv(ay), ax), ay))  # q -> q + 1/2
+# Generators of finite order: s^-1 = s^(m-1), so a set closed under products containing the
+# generators contains the group. Instances: groups of permutations of 1..5 acting on subsets.
+for gens_f in ([perm(5, (1, 2, 3)), perm(5, (4, 5))], [perm(5, (1, 2)), perm(5, (1, 2, 3, 4, 5))],
+               [perm(5, (1, 2), (3, 4)), perm(5, (2, 3, 4))]):
+    for s_ in gens_f:
+        m_ = order(s_, pmul, ident(5))
+        pw = ident(5)
+        for _ in range(m_ - 1):
+            pw = pmul(pw, s_)
+        assert pw == pinv(s_)
+    Gf = pgen(5, *gens_f)
+    for k in range(6):
+        for Aset in combinations(range(5), k):
+            if all(frozenset(g[i] for i in Aset) <= frozenset(Aset) for g in gens_f):
+                assert all(frozenset(g[i] for i in Aset) <= frozenset(Aset) for g in Gf)
+print("ok tech.check-on-generators.false-closed-under-products-is-enough (instances; unit not marked script)")
 
 S3 = pgen(3, perm(3, (1, 2)), perm(3, (2, 3)))
 assert len(S3) == 6
@@ -488,6 +509,10 @@ t13 = perm(4, (1, 3))
 H = pgen(4, c, t13)
 assert len(H) == 8
 assert conj(t13, c, pmul, pinv) == pinv(c)
+Cyc = pgen(4, c)
+assert Cyc == {ident(4), c, perm(4, (1, 3), (2, 4)), perm(4, (1, 4, 3, 2))} and t13 not in Cyc
+eight = [pmul(rpow(c, k), x_) for k in range(4) for x_ in (ident(4), t13)]
+assert len(set(eight)) == 8 and set(eight) == H
 ZH = {z for z in H if pmul(z, c) == pmul(c, z) and pmul(z, t13) == pmul(t13, z)}
 assert ZH == centre(H, pmul) == {ident(4), perm(4, (1, 3), (2, 4))}
 done("x.tech.check-on-generators.01")
@@ -560,9 +585,23 @@ img = pmul(pmul(fa, pmul(fb, fb)), pinv(fa))
 assert img == perm(4, (1, 4), (2, 3)) and img not in K
 done("x.tech.check-on-generators.06")
 
-# 07: the affine counterexample (as in Problem 1)
-assert amul(amul(ay, ax), ainv(ay)) == (1, 2)
-assert amul(amul(ainv(ay), ax), ay) == (1, Fraction(1, 2))
+# 07: in GL_2(Q), X = E12(1), Y = diag(3, 1), H = <X> = {E12(t) : t in Z}
+def E12q(t):
+    return ((Fraction(1), Fraction(t)), (Fraction(0), Fraction(1)))
+
+
+Xm = E12q(1)
+Ym = ((Fraction(3), Fraction(0)), (Fraction(0), Fraction(1)))
+Ymi = ((Fraction(1, 3), Fraction(0)), (Fraction(0), Fraction(1)))
+assert mmul(Ym, Ymi) == mid(2)
+for u in range(-10, 11):
+    for t_ in range(-10, 11):
+        assert mmul(E12q(u), E12q(t_)) == E12q(u + t_)
+for t_ in range(-30, 31):
+    assert mmul(mmul(Ym, E12q(t_)), Ymi) == E12q(3 * t_)
+    assert mmul(mmul(Xm, E12q(t_)), minv2(Xm)) == E12q(t_)
+assert mmul(mmul(Ymi, Xm), Ym) == E12q(Fraction(1, 3))  # not E12(t) for an integer t
+assert 1 not in {3 * t_ for t_ in range(-30, 31)}  # Y H Y^-1 misses E12(1)
 done("x.tech.check-on-generators.07")
 
 # 08: an instance of the statement proved: V in S_4 with T = {(1 2), (1 2 3 4)}
@@ -601,6 +640,16 @@ assert mmul(mmul(abZ, abZ), abZ) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))
 assert mmul(mmul(mmul(aZ, aZ), aZ), mmul(mmul(bZ, bZ), bZ)) == ((1, 3, 9), (0, 1, 3), (0, 0, 1))
 # c = E13(1), so c^-3 = E13(-3): (1,3,9) then times E13(-3) gives (1,3,6)
 assert mmul(((1, 3, 9), (0, 1, 3), (0, 0, 1)), ((1, 0, -3), (0, 1, 0), (0, 0, 1))) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))
+# over Z, c^k = E13(k), and -3 is the only k with a^3 b^3 c^k = (ab)^3
+assert [k for k in range(-50, 51)
+        if mmul(((1, 3, 9), (0, 1, 3), (0, 0, 1)), ((1, 0, k), (0, 1, 0), (0, 0, 1))) == ((1, 3, 6), (0, 1, 3), (0, 0, 1))] == [-3]
+# mod 5, c has order 5 and every k = -3 mod 5 works
+a_, b_, Gp, mul, inv = heis(5)
+cc = comm(a_, b_, mul, inv)
+ab = mul(a_, b_)
+lhs = mul(mul(ab, ab), ab)
+a3b3 = mul(mul(mul(a_, a_), a_), mul(mul(b_, b_), b_))
+assert [k for k in range(10) if mul(a3b3, hpow(cc, k, mul, mid(3), 5)) == lhs] == [2, 7]
 done("x.tech.check-on-generators.10")
 
 # 11: in S_4 with a = (1 2), b = (2 3 4) (orders 2 and 3, generating S_4): every element is the
@@ -679,6 +728,10 @@ for n in range(3, 9):
 cyc4 = perm(4, (1, 2, 3, 4))
 assert len(pgen(4, cyc4, perm(4, (1, 3)))) == 8 == factorial(2) ** 2 * factorial(2)
 assert len(pgen(4, cyc4, perm(4, (1, 2)))) == 24 == len(pgen(4, cyc4, perm(4, (1, 4))))
+assert pgen(4, cyc4, perm(4, (1, 3))) == H  # G_3 for n = 4 is the H of Exercise 1
+cyc6 = perm(6, (1, 2, 3, 4, 5, 6))
+assert [len(pgen(6, cyc6, perm(6, (1, k)))) for k in range(2, 7)] == [720, 72, 24, 72, 720]
+assert factorial(3) ** 2 * factorial(2) == 72 and factorial(2) ** 3 * factorial(3) == 48
 done("x.tech.check-on-generators.14")
 
 # 15: instances: G = S_4 with a = (1 2), b = (1 2 3 4); G = A_4 with a = (1 2)(3 4), b = (1 2 3);

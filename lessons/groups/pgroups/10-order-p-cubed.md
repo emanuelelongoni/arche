@@ -5,13 +5,13 @@ cluster: grp.pgroups
 state: draft
 assumes:
   - id: grp.pgroups.non-abelian-order-p-cubed-shape
-    reason: Proof A places the commutator of two non-commuting elements in the centre; the proof of the invariants, Exercise 2 and Exercise 10 use that Phi(G) = Z(G) has order p (so that there are p + 1 maximal subgroups) and that there are p^2 + p - 1 classes.
+    reason: Proof A places the commutator of two non-commuting elements in the centre; the proof of the invariants and Exercise 10 use that Phi(G) = Z(G) has order p, so that there are p + 1 maximal subgroups; step 1 of Exercise 8 uses that Z(G) has order 2 and G/Z(G) is V_4 at p = 2; the example of order 27 and Exercise 17 use that there are p^2 + p - 1 conjugacy classes.
   - id: grp.pgroups.p-th-power-map-class-two
     reason: The theorem on the elements of order dividing p, and Proof A through it, use that x -> x^p is a homomorphism into the centre of a non-abelian group of order p^3 when p is odd.
   - id: grp.pgroups.centraliser-sandwich
-    reason: The proof of the invariants and the theorem on the elements of order dividing p use that a non-abelian group of order p^3 has centre of order p.
+    reason: The proof of the invariants, the theorem on the elements of order dividing p and Proof A (for the order p^2 of G/Z(G)) use that a non-abelian group of order p^3 has centre of order p; Exercise 2 counts the conjugacy classes from the p central elements and the classes of size p.
   - id: grp.pgroups.order-p-squared
-    reason: Both recognition theorems use that a subgroup of order at most p^2 is abelian, so that two non-commuting elements generate a group of order p^3; Proof A uses it for G/Z(G).
+    reason: The recognition theorem for H_p uses that a subgroup of order at most p^2 is abelian, so that two non-commuting elements generate a group of order p^3; Proof A uses it for G/Z(G), Proof B for the maximal subgroups, and Exercises 4(b) and 16(b) for the subgroups of order p^2.
   - id: grp.pgroups.order-p-squared-classification
     reason: Proof B identifies a non-cyclic maximal subgroup with C_p x C_p; the theorem on the elements of order dividing p and the proof of the invariants identify a group of order p^2 and exponent p in the same way.
   - id: grp.pgroups.subgroups-of-order-p-squared-group
@@ -19,7 +19,7 @@ assumes:
   - id: grp.pgroups.omega-and-p-th-powers
     reason: The proof of the invariants and Exercises 11 and 13 use that the elements of order dividing p in C_(p^2) x C_p form a subgroup of order p^2.
   - id: grp.pgroups.maximal-subgroups
-    reason: Proofs A and B and the proof of the invariants use that a subgroup of index p is maximal and normal, and that every proper subgroup lies in a maximal one.
+    reason: Proofs A and B, the proof of the invariants and Exercise 14 use that a subgroup of index p is maximal and normal; Proof B also uses that every proper subgroup lies in a maximal one.
   - id: grp.pgroups.maximal-subgroup-count
     reason: The proof of the invariants counts the subgroups of order p^2 of a non-abelian group of order p^3 as (p^2 - 1)/(p - 1) maximal subgroups.
   - id: grp.pgroups.elementary-abelian
@@ -55,7 +55,7 @@ assumes:
   - id: grp.cosets.lagrange
     reason: Every proof limits the orders of subgroups and elements to powers of p dividing p^3.
   - id: grp.cosets.index-two-normal
-    reason: The proof at p = 2 uses that a subgroup of index 2 is normal.
+    reason: The proof at p = 2 and Exercise 15(a) use that a subgroup of index 2 is normal.
   - id: grp.foundations.exponent-two-abelian
     reason: The proof at p = 2 uses that a group of exponent 2 is abelian, to find an element of order 4.
   - id: grp.foundations.order-of-power
@@ -112,7 +112,7 @@ connections:
     reason: The example reads the nilpotency class of each group of order p^3 off this list.
 checks:
   scripts: [checks/order_p_cubed.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 11, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # The groups of order p³
@@ -123,7 +123,7 @@ Elements of the Heisenberg group are written as in the earlier lessons of this c
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-unitriangular-over-f3-and-f2 check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-unitriangular-over-f3-and-f2 check=attacked,script -->
 **One recipe, two primes.**
 
 *Case 1: the unitriangular matrices over $\mathbb{F}_3$.* Let $U$ be the group of $3 \times 3$ upper triangular matrices over $\mathbb{F}_3$ with ones on the diagonal. Its elements are the $(a, b, c)$ with $a, b, c \in \mathbb{F}_3$, so it has $27$ elements, and multiplying matrices gives
@@ -142,7 +142,7 @@ $$g^2 = I + 2N + N^2 = I + N^2 ,$$
 
 which is $I$ unless $ab = 1$, that is $a = b = 1$. So the two elements $(1, 1, 0)$ and $(1, 1, 1)$ have order $4$: for instance $(1, 1, 0)^2 = (0, 0, 1)$. The other five elements different from the identity $(0, 0, 0)$ have order $2$. In all: one element of order $1$, five of order $2$, two of order $4$.
 
-Put $a = (1, 1, 0)$ and $b = (1, 0, 0)$. Then $a$ has order $4$, with powers $(0,0,0), (1,1,0), (0,0,1), (1,1,1)$, and $b$ has order $2$ and is not among them. Since $b^{-1} = b$, $ba = (0, 1, 1)$ and $(0, 1, 1) b = (1, 1, 1) = a^3 = a^{-1}$, we get $b a b^{-1} = a^{-1}$. These are the rules of the quarter turn $r$ and a reflection $s$ in $D_4$ ([[grp.zoo.d4]]): this group of order $8$ is $D_4$.
+Put $u = (1, 1, 0)$ and $v = (1, 0, 0)$. Then $u$ has order $4$, with powers $(0,0,0), (1,1,0), (0,0,1), (1,1,1)$, and $v$ has order $2$ and is not among them. Since $v^{-1} = v$, $vu = (0, 1, 1)$ and $(0, 1, 1) v = (1, 1, 1) = u^3 = u^{-1}$, we get $v u v^{-1} = u^{-1}$. These are the rules of the quarter turn $r$ and a reflection $s$ in $D_4$ ([[grp.zoo.d4]]), with $u$ in the place of $r$ and $v$ in the place of $s$: this group of order $8$ is $D_4$.
 
 **Prompt.** Both groups come from the same recipe and both are non-abelian of order $p^3$. In both, which elements are central? Which step of the computation of $g^p$ depends on $p$, and how? For $p = 3$, the group has no element of order $9$; for $p = 2$, it has elements of order $4$. Is there, for $p = 2$, a non-abelian group of order $8$ with no element of order $4$?
 
@@ -159,7 +159,7 @@ No non-abelian group of order $8$ has exponent $2$: a group in which every eleme
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.pgroups.order-p-cubed-models check=script -->
+<!-- unit: kind=definition id=grp.pgroups.order-p-cubed-models check=attacked,script -->
 **Definition (five groups of order $p^3$).** Let $p$ be a prime.
 
 1. *The abelian ones:* $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3 = C_p \times C_p \times C_p$.
@@ -173,7 +173,7 @@ No non-abelian group of order $8$ has exponent $2$: a group in which every eleme
 
 Every exponent of $x$, $y$, $X$, $Y$, $Z$ may be read modulo the order of that element.
 
-<!-- unit: kind=theorem id=grp.pgroups.order-p-cubed check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.order-p-cubed check=attacked,script -->
 **Theorem (the groups of order $p^3$).** Let $p$ be a prime. Every group of order $p^3$ is isomorphic to exactly one of five groups:
 
 - if $p$ is odd: $C_{p^3}$, $C_{p^2} \times C_p$, $C_p^3$, $H_p$ and $C_{p^2} \rtimes C_p$;
@@ -181,10 +181,10 @@ Every exponent of $x$, $y$, $X$, $Y$, $Z$ may be read modulo the order of that e
 
 The first three are abelian and the last two are not. For odd $p$, $H_p$ has exponent $p$ and $C_{p^2} \rtimes C_p$ has exponent $p^2$. For $p = 2$, $D_4$ and $Q_8$ both have exponent $4$; $D_4$ has five elements of order $2$ and $Q_8$ has one.
 
-<!-- unit: kind=theorem id=grp.pgroups.abelian-order-p-cubed check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.abelian-order-p-cubed check=attacked -->
 **Theorem (the abelian groups of order $p^3$).** An abelian group of order $p^3$ is isomorphic to exactly one of $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3$. Their exponents are $p^3$, $p^2$ and $p$.
 
-<!-- unit: kind=theorem id=grp.pgroups.heisenberg-recognition check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.heisenberg-recognition check=attacked -->
 **Theorem (recognising the Heisenberg group).** Let $G$ be a group of order $p^3$, and let $x, y \in G$ be such that $z = [x, y]$ is not $e$, commutes with $x$ and with $y$, and
 
 $$x^p = y^p = z^p = e .$$
@@ -195,14 +195,14 @@ $$(x^a y^b z^c)(x^{a'} y^{b'} z^{c'}) = x^{a + a'}\, y^{b + b'}\, z^{c + c' - a'
 
 and there is an isomorphism $G \to H_p$ with $x \mapsto X$ and $y \mapsto Y$. This holds for every prime $p$, $2$ included.
 
-<!-- unit: kind=theorem id=grp.pgroups.c-p-squared-by-c-p-recognition check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.c-p-squared-by-c-p-recognition check=attacked -->
 **Theorem (recognising $C_{p^2} \rtimes C_p$).** Let $G$ be a group of order $p^3$ containing an element $x$ of order $p^2$ and an element $y$ of order $p$ with
 
 $$y x y^{-1} = x^{1 + p} .$$
 
 Then $y \notin \langle x \rangle$, every element of $G$ can be written as $x^a y^b$ with $0 \le a < p^2$ and $0 \le b < p$ in exactly one way, and there is an isomorphism $G \to C_{p^2} \rtimes C_p$ with $x \mapsto (1, 0)$ and $y \mapsto (0, 1)$. This holds for every prime $p$, $2$ included.
 
-<!-- unit: kind=theorem id=grp.pgroups.omega-of-order-p-cubed check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.omega-of-order-p-cubed check=attacked -->
 **Theorem (the elements of order dividing $p$).** Let $p$ be odd and let $G$ be a non-abelian group of order $p^3$. The set
 
 $$K = \lbrace g \in G : g^p = e \rbrace$$
@@ -213,10 +213,10 @@ That $K$ is a normal subgroup of order $p^2$ or $p^3$ is already part 3 of [[grp
 
 Both hypotheses are needed. For $p = 2$ the six elements of $D_4$ with $g^2 = e$ do not form a subgroup ([[grp.pgroups.false-elements-of-order-p-form-subgroup]]). For odd $p$ and order $p^4$ the conclusion fails as well ([[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]]).
 
-<!-- unit: kind=theorem id=grp.pgroups.non-abelian-order-p-cubed-odd check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.non-abelian-order-p-cubed-odd check=attacked -->
 **Theorem (the non-abelian groups of order $p^3$, $p$ odd).** Let $p$ be odd and let $G$ be a non-abelian group of order $p^3$. If $G$ has exponent $p$ then $G \cong H_p$; otherwise $G$ has exponent $p^2$ and $G \cong C_{p^2} \rtimes C_p$, the semidirect product in which a generator $y$ of $C_p$ acts on a generator $x$ of $C_{p^2}$ by $x \mapsto x^{1 + p}$. The two cases exclude each other, so $G$ is isomorphic to exactly one of $H_p$ and $C_{p^2} \rtimes C_p$.
 
-<!-- unit: kind=theorem id=grp.pgroups.order-p-cubed-invariants check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.order-p-cubed-invariants check=attacked,script -->
 **Theorem (invariants of the groups of order $p^3$).** For odd $p$:
 
 | group | exponent | order of the centre | elements of order $p$ | elements of order $p^2$ | subgroups of order $p$ | subgroups of order $p^2$ |
@@ -239,7 +239,7 @@ In $C_{p^3}$ the remaining $p^3 - p^2$ elements have order $p^3$. For $p = 2$:
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order of=grp.pgroups.abelian-order-p-cubed check=none -->
+<!-- unit: kind=proof id=grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order of=grp.pgroups.abelian-order-p-cubed check=attacked -->
 **Proof of the abelian case, by hand: split off an element of largest order.**
 
 *Idea.* Sort by the exponent. In the middle case, an element $a$ of order $p^2$ and any element outside $\langle a \rangle$, corrected by a power of $a$, give a complement of order $p$.
@@ -257,7 +257,7 @@ Let $A$ be abelian of order $p^3$. By Lagrange's theorem ([[grp.cosets.lagrange]
 *Uses.* [[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].
 *Packaging.* A case split on the exponent; direct in each case.
 
-<!-- unit: kind=proof id=grp.pgroups.abelian-order-p-cubed.proof-partitions-of-three of=grp.pgroups.abelian-order-p-cubed check=none -->
+<!-- unit: kind=proof id=grp.pgroups.abelian-order-p-cubed.proof-partitions-of-three of=grp.pgroups.abelian-order-p-cubed check=attacked -->
 **Second proof of the abelian case: quote the structure theorem.**
 
 *Idea.* A finite abelian $p$-group is a product of cyclic groups whose orders are determined; for order $p^3$ the exponents form a partition of $3$.
@@ -269,7 +269,7 @@ By the structure theorem ([[grp.abelian.finite-structure]]), an abelian group of
 
 **Comparing the two proofs.** They are one idea. The proof by hand is the inductive step of the structure theorem, carried out once: an element of largest order has a complement. What it shows that the quotation hides is the one point where work is needed, the correction $c = b a^{-j}$, which makes the $p$-th power of the outside element vanish; Proof B of the non-abelian case below makes the same correction in a group that is not abelian, and there it works only for odd $p$. The quotation is shorter and is what one uses for larger orders.
 
-<!-- unit: kind=proof id=grp.pgroups.heisenberg-recognition.proof-normal-form of=grp.pgroups.heisenberg-recognition check=none -->
+<!-- unit: kind=proof id=grp.pgroups.heisenberg-recognition.proof-normal-form of=grp.pgroups.heisenberg-recognition check=attacked -->
 **Proof of the recognition theorem for $H_p$: a normal form.**
 
 *Idea.* Because $z$ is central, moving a power of $y$ past a power of $x$ costs only a power of $z$. So every product can be rewritten as $x^a y^b z^c$; counting shows that these $p^3$ words are $p^3$ different elements; and the rule for multiplying them uses only the hypotheses, which $H_p$ satisfies too.
@@ -293,7 +293,7 @@ and since $x^p = y^p = z^p = e$ each exponent may be reduced modulo $p$, so the 
 *Uses.* [[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].
 *Packaging.* Direct: a normal form, then an explicit bijection; two inductions for the exchange rule.
 
-<!-- unit: kind=proof id=grp.pgroups.c-p-squared-by-c-p-recognition.proof-normal-form of=grp.pgroups.c-p-squared-by-c-p-recognition check=none -->
+<!-- unit: kind=proof id=grp.pgroups.c-p-squared-by-c-p-recognition.proof-normal-form of=grp.pgroups.c-p-squared-by-c-p-recognition check=attacked -->
 **Proof of the recognition theorem for $C_{p^2} \rtimes C_p$: a normal form.**
 
 *Idea.* As for $H_p$: conjugation by $y$ raises $x$ to the power $r = 1 + p$, so every product can be rewritten as $x^a y^b$, and the rule for multiplying these words is the rule of the model.
@@ -313,7 +313,7 @@ and since $x^{p^2} = y^p = e$ the exponents may be reduced modulo $p^2$ and $p$;
 *Uses.* [[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].
 *Packaging.* Direct: a normal form, then an explicit bijection.
 
-<!-- unit: kind=proof id=grp.pgroups.omega-of-order-p-cubed.proof-kernel-of-a-homomorphism-into-the-centre of=grp.pgroups.omega-of-order-p-cubed check=none -->
+<!-- unit: kind=proof id=grp.pgroups.omega-of-order-p-cubed.proof-kernel-of-a-homomorphism-into-the-centre of=grp.pgroups.omega-of-order-p-cubed check=attacked -->
 **Proof of the theorem on the elements of order dividing $p$.**
 
 *Idea.* For odd $p$ the $p$-th power map is a homomorphism into the centre, which has order $p$; a kernel is a normal subgroup, and its index is the order of the image.
@@ -325,7 +325,7 @@ $G$ is not cyclic, since it is not abelian, so no element has order $p^3$ and th
 *Uses.* [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]], [[grp.pgroups.order-p-squared-classification]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map of=grp.pgroups.non-abelian-order-p-cubed-odd check=none -->
+<!-- unit: kind=proof id=grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map of=grp.pgroups.non-abelian-order-p-cubed-odd check=attacked -->
 **Proof A of the odd case: the kernel of the $p$-th power map.**
 
 *Idea.* The kernel $K$ of $g \mapsto g^p$ is a subgroup of order $p^3$ or $p^2$. If it is everything, two non-commuting elements and their commutator satisfy the hypotheses of the recognition theorem for $H_p$. If it has order $p^2$, it supplies an element of order $p$ outside a cyclic subgroup of order $p^2$, and replacing that element by a power makes it act by $x \mapsto x^{1+p}$.
@@ -349,7 +349,7 @@ By [[grp.pgroups.c-p-squared-by-c-p-recognition]], $G \cong C_{p^2} \rtimes C_p$
 *Uses.* [[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]], the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].
 *Packaging.* A case split on the exponent; direct in each case.
 
-<!-- unit: kind=proof id=grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared of=grp.pgroups.non-abelian-order-p-cubed-odd check=none -->
+<!-- unit: kind=proof id=grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared of=grp.pgroups.non-abelian-order-p-cubed-odd check=attacked -->
 **Proof B of the odd case: extend a normal subgroup of order $p^2$.**
 
 *Idea.* Every maximal subgroup $N$ has order $p^2$, is abelian and is normal. Sort by whether some $N$ is cyclic. If one is, an outside element acts on it by $x \mapsto x^{1+kp}$; adjust it, first by a power and then by a factor from $N$, until it has order $p$ and acts by $x \mapsto x^{1+p}$. If none is, every element has order $p$, and the action of an outside element on $N \cong \mathbb{F}_p^2$ is a shear.
@@ -385,10 +385,12 @@ The two cases are decided by whether $G$ has an element of order $p^2$ (such an 
 
 Proof B's Case 2 uses linear algebra in place of the commutator calculus, and it does not need the lesson on class two at all. It also shows where $H_p$ sits: it is $C_p^2 \rtimes C_p$ with the generator acting by a shear (Exercise 14). Proof B generalises to groups of order $p^n$ with a cyclic subgroup of index $p$ ([[grp.pgroups.cyclic-maximal-subgroup]]), where the same three steps (find $r$, cut it down, correct the outside element) are made. Proof A generalises in the other direction, to groups of class two: the exponent, read through the $p$-th power map, is what tells apart the two extraspecial groups of each order for odd $p$ ([[grp.pgroups.extraspecial-classification]]).
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4 of=grp.pgroups.order-p-cubed check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4 of=grp.pgroups.order-p-cubed check=attacked -->
 **Proof of the theorem at $p = 2$: the non-abelian groups of order $8$.**
 
 *Idea.* A non-abelian group of order $8$ has an element $a$ of order $4$, since exponent $2$ forces commutativity. $\langle a \rangle$ is normal, an outside element $b$ must invert $a$, and $b^2$ is $e$ or $a^2$. These two cases are $D_4$ and $Q_8$.
+
+This proof covers the part of the theorem for $p = 2$ only: it classifies the non-abelian groups of order $8$, and the abelian ones come from [[grp.pgroups.abelian-order-p-cubed]].
 
 Let $G$ be non-abelian of order $8$. By Lagrange's theorem its elements have order $1$, $2$, $4$ or $8$. None has order $8$, else $G$ would be cyclic. Not all have order at most $2$, else $G$ would be abelian ([[grp.foundations.exponent-two-abelian]]). So some $a$ has order $4$. Put $N = \langle a \rangle$; it has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Choose $b \notin N$. The two cosets of $N$ are $N$ and $bN = Nb$, so the eight elements of $G$ are $a^i b^j$ with $0 \le i < 4$, $0 \le j < 2$, each once.
 
@@ -396,9 +398,9 @@ Let $G$ be non-abelian of order $8$. By Lagrange's theorem its elements have ord
 
 *$b^2$ is $e$ or $a^2$.* $G/N$ has order $2$, so $b^2 N = (bN)^2 = N$ and $b^2 = a^k$ for some $k$. Now $b$ commutes with $b^2$, so $b\, b^2\, b^{-1} = b^2$; and $b$ inverts every element of $N$, so $b\, b^2\, b^{-1} = (b^2)^{-1}$. Hence $a^k = a^{-k}$, $2k \equiv 0 \pmod 4$, and $k \in \lbrace 0, 2 \rbrace$.
 
-*The multiplication is determined.* From $b a^k = a^{-k} b$,
+*The multiplication is determined.* From $b a^u = a^{-u} b$, for every integer $u$,
 
-$$(a^i b^j)(a^k b^l) = a^{i + (-1)^j k}\, b^{j + l} ,$$
+$$(a^i b^j)(a^u b^l) = a^{i + (-1)^j u}\, b^{j + l} ,$$
 
 and when $j + l = 2$ the factor $b^2$ is replaced by $e$ or by $a^2$. So the whole multiplication of $G$ is fixed by which of the two cases holds. In $D_4$ the elements $r, s$ satisfy all the same conditions with $s^2 = e$, and in $Q_8$ the elements $A, B$ satisfy them with $B^2 = A^2$ ([[grp.pgroups.order-p-cubed-models]], item 4); the coset argument above applies there too, so each of $D_4$ and $Q_8$ consists of the eight elements $a^i b^j$ multiplied by the same rule. Hence $a^i b^j \mapsto r^i s^j$ is an isomorphism $G \to D_4$ in the first case and $a^i b^j \mapsto A^i B^j$ an isomorphism $G \to Q_8$ in the second.
 
@@ -409,7 +411,7 @@ With [[grp.pgroups.abelian-order-p-cubed]] for the abelian groups, this proves t
 *Uses.* [[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]], [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].
 *Packaging.* Direct, with a two-way case split on $b^2$. The full data sheet of the groups of order $8$ belongs to [[grp.classification.order-8]].
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity of=grp.pgroups.order-p-cubed check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity of=grp.pgroups.order-p-cubed check=attacked -->
 **Proof of the theorem for every $p$: existence, completeness, distinctness.**
 
 *Idea.* Check the three claims separately: the five groups exist and have order $p^3$; every group of order $p^3$ is one of them, by the abelian case, the odd case and the case $p = 2$; and no two are isomorphic, because commutativity, the exponent and the number of involutions are invariants that separate them.
@@ -423,9 +425,9 @@ With [[grp.pgroups.abelian-order-p-cubed]] for the abelian groups, this proves t
 *Uses.* [[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]], [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].
 *Packaging.* Three claims, each direct.
 
-**Comparing the two proofs of the theorem.** They do not compete: one assembles the theorem from its parts, and the other is the part for $p = 2$, which the odd case cannot supply. They split the non-abelian groups in different ways. For odd $p$ the split is by the exponent, $p$ or $p^2$, and in both halves the group is a semidirect product. At $p = 2$ the exponent is always $4$, and the split is by the square of an element outside a cyclic subgroup of order $4$; one half, $Q_8$, is not a semidirect product of any two non-trivial subgroups ([[grp.pgroups.false-q8-is-split]]). The proof at $p = 2$ uses less (no lesson on class two, no linear algebra) but does not generalise: for odd $p$ the outside element need not invert anything. Proof B of the odd case, read at $p = 2$, recovers it (Exercise 15).
+**Comparing the two proofs of the theorem.** They do not compete: one assembles the theorem from its parts, and the other is the part for $p = 2$, which the odd case cannot supply. They split the non-abelian groups in different ways. For odd $p$ the split is by the exponent, $p$ or $p^2$, and in both halves the group is a semidirect product. At $p = 2$ the exponent is always $4$, and the split is by the square of an element outside a cyclic subgroup of order $4$; one half, $Q_8$, is not a semidirect product of any two non-trivial subgroups ([[grp.pgroups.false-q8-is-split]]). The proof at $p = 2$ uses less (no lesson on class two, no linear algebra) but does not generalise: for odd $p$ no element of a $p$-group inverts a non-identity element. Indeed, if $b x b^{-1} = x^{-1}$ and $b$ has order $p^k$, then conjugating by $b$ a total of $p^k$ times, an odd number of times, gives $x = x^{-1}$; so $x^2 = e$, and an element of odd order with $x^2 = e$ is $e$. Proof B of the odd case, read at $p = 2$, recovers it (Exercise 15).
 
-<!-- unit: kind=proof id=grp.pgroups.order-p-cubed-invariants.proof-count-in-each-model of=grp.pgroups.order-p-cubed-invariants check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-p-cubed-invariants.proof-count-in-each-model of=grp.pgroups.order-p-cubed-invariants check=attacked -->
 **Proof of the table of invariants.**
 
 *Idea.* Count elements of order $p$ through the subgroup they form, when they form one; divide by $p - 1$ to count subgroups of order $p$; count subgroups of order $p^2$ as cyclic ones plus elementary ones, or as maximal subgroups.
@@ -449,7 +451,7 @@ With [[grp.pgroups.abelian-order-p-cubed]] for the abelian groups, this proves t
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-groups-of-order-27 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-groups-of-order-27 check=attacked,script -->
 **Example (the five groups of order $27$).** With $p = 3$ the table of invariants, together with the number of conjugacy classes ($27$ for an abelian group, $p^2 + p - 1 = 11$ for a non-abelian one by [[grp.pgroups.non-abelian-order-p-cubed-shape]]), reads:
 
 | group | exponent | order of centre | order $3$ | order $9$ | order $27$ | subgroups of order $3$ | subgroups of order $9$ (cyclic) | classes |
@@ -462,7 +464,7 @@ With [[grp.pgroups.abelian-order-p-cubed]] for the abelian groups, this proves t
 
 The columns "order $3$", "order $9$", "order $27$" count elements. Two pairs agree in every column about elements: $H_3$ and $C_3^3$, and $C_9 \rtimes C_3$ and $C_9 \times C_3$. The second pair agrees even in the numbers of subgroups of orders $3$ and $9$, and of cyclic subgroups of order $9$; only commutativity (the centre, the classes) separates them.
 
-<!-- unit: kind=example id=grp.pgroups.eg-groups-of-order-8 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-groups-of-order-8 check=attacked,script -->
 **Example (the five groups of order $8$).** At $p = 2$:
 
 | group | exponent | order of centre | order $2$ | order $4$ | order $8$ | subgroups of order $2$ | subgroups of order $4$ |
@@ -475,15 +477,15 @@ The columns "order $3$", "order $9$", "order $27$" count elements. Two pairs agr
 
 The list has the same length as for odd $p$, three abelian and two not, but the non-abelian pair is of a different kind. There is no non-abelian group of exponent $2$. Both non-abelian groups have exponent $4$, and they differ in the number of involutions. Unlike order $27$, at order $8$ the numbers of elements of each order already tell all five groups apart: no two rows agree in the columns for orders $2$, $4$, $8$. In $D_4$ the six elements with $g^2 = e$ generate the whole group, so they are not a subgroup; this is why the odd-$p$ theorem on the elements of order dividing $p$ has no analogue here.
 
-<!-- unit: kind=example id=grp.pgroups.eg-recipes-coincide-at-p-equals-2 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-recipes-coincide-at-p-equals-2 check=attacked,script -->
 **Non-example (at $p = 2$ the two odd-$p$ recipes give one group).** For odd $p$, the Heisenberg recipe and the semidirect product $C_{p^2} \rtimes C_p$ give two non-isomorphic groups. At $p = 2$ both give $D_4$.
 
-- $H_2 \cong D_4$: this is Case 2 of the pair, with $a = (1, 1, 0)$ of order $4$ and $b = (1, 0, 0)$ of order $2$ inverting it.
+- $H_2 \cong D_4$: this is Case 2 of the pair, with $u = (1, 1, 0)$ of order $4$ and $v = (1, 0, 0)$ of order $2$ inverting it.
 - $C_4 \rtimes C_2$, with $y x y^{-1} = x^{1+2} = x^3 = x^{-1}$: here $x$ has order $4$, $y$ has order $2$ and inverts $x$, so by the proof at $p = 2$ (the case $b^2 = e$) it is $D_4$.
 
 So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8$, comes from neither. The reason is visible in the recipes: $1 + p$ is $-1$ modulo $4$, so "act by $x \mapsto x^{1+p}$" becomes "invert", which is what the Heisenberg group does at $p = 2$ too.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-heisenberg-exponent-p-for-all-p check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-heisenberg-exponent-p-for-all-p check=attacked,script -->
 **False statement.** "For every prime $p$, the group $H_p$ of unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ has exponent $p$."
 
 *Why it is tempting.* It is true for every odd prime, by a computation that does not appear to look at $p$: $(I + N)^p = I + pN + \binom{p}{2} N^2$, and "$p = 0$ in $\mathbb{F}_p$".
@@ -492,7 +494,7 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 *Where the argument fails.* The term $\binom{p}{2} N^2$ vanishes only when $p$ divides $\binom{p}{2} = p(p-1)/2$, which needs $(p-1)/2$ to be a whole number. At $p = 2$, $\binom{2}{2} = 1$ and $N^2$ survives whenever $ab \ne 0$. For larger matrices the same failure comes back for every $p$: the $n \times n$ unitriangular group has exponent larger than $p$ as soon as $n > p$ ([[grp.linear.false-unitriangular-has-exponent-p]]).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-order-statistics-determine-p-cubed check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-order-statistics-determine-p-cubed check=attacked,script -->
 **False statement.** "Two groups of order $p^3$ with the same number of elements of each order are isomorphic."
 
 *Why it is tempting.* At order $p^2$ it is true: $C_{p^2}$ has $p - 1$ elements of order $p$ and $C_p \times C_p$ has $p^2 - 1$ ([[grp.pgroups.order-p-squared-classification]]). At order $8$ it is true as well ([[grp.pgroups.eg-groups-of-order-8]]).
@@ -501,7 +503,7 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 *Where the argument fails.* Counting elements by order sees each cyclic subgroup on its own and nothing of how elements multiply with each other. For odd $p$ the $p$-th power map of a non-abelian group of order $p^3$ is a homomorphism, exactly as in an abelian group, so the counts of solutions of $g^p = e$ come out the same as in the abelian group of the same exponent. At order $p^4$ and beyond the same failure persists; at order $16$, $M_{16}$ and $C_8 \times C_2$ are a pair ([[grp.pgroups.false-modular-distinguished-by-order-statistics]]).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-q8-is-split check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-q8-is-split check=attacked,script -->
 **False statement.** "$Q_8$ is a semidirect product $C_4 \rtimes C_2$."
 
 *Why it is tempting.* $Q_8$ has a normal cyclic subgroup $\langle a \rangle$ of order $4$, an element $b$ outside it inverting $a$, and the quotient $Q_8 / \langle a \rangle$ has order $2$: everything that $D_4 = C_4 \rtimes C_2$ has, except one relation.
@@ -510,16 +512,16 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 *Where the argument fails.* A semidirect product $\langle a \rangle \rtimes \langle b' \rangle$ needs an outside element $b'$ of order $2$. In $Q_8$ every element outside $\langle a \rangle$ squares to $a^2$; replacing $b$ by $a^s b$ does not change that, since $(a^s b)^2 = b^2$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-odd-analogue-of-q8 check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-odd-analogue-of-q8 check=attacked,script -->
 **False statement.** "For odd $p$, some non-abelian group of order $p^3$ is not a semidirect product of two non-trivial subgroups."
 
 *Why it is tempting.* At $p = 2$ it is true, with $Q_8$, and $C_{p^3}$ fails to split for every $p$. An odd analogue of $Q_8$ would be expected to play the same role.
 
-*Witness that it is false.* Both non-abelian groups of order $p^3$ split. In $C_{p^2} \rtimes C_p$, the subgroup $\langle x \rangle$ of order $p^2$ is normal (index $p$) and meets $\langle y \rangle$, of order $p$, only in $e$ ([[grp.pgroups.c-p-squared-by-c-p-recognition]]); so the group is $\langle x \rangle \rtimes \langle y \rangle$. In $H_p$, the subgroup $N = \lbrace (0, b, c) \rbrace$ has order $p^2$ and index $p$, so it is normal, and it meets $\langle X \rangle = \lbrace (a, 0, 0) \rbrace$ only in $e$; so $H_p = N \rtimes \langle X \rangle$ (Exercise 14). The statement is true only at $p = 2$.
+*Witness that it is false.* Both non-abelian groups of order $p^3$ split. In $C_{p^2} \rtimes C_p$, the subgroup $\langle x \rangle$ of order $p^2$ is normal (index $p$) and meets $\langle y \rangle$, of order $p$, only in $e$ ([[grp.pgroups.c-p-squared-by-c-p-recognition]]); so the group is $\langle x \rangle \rtimes \langle y \rangle$. In $H_p$, the subgroup $N = \lbrace (0, b, c) \rbrace$ has order $p^2$ and index $p$, so it is normal, and it meets $\langle X \rangle = \lbrace (a, 0, 0) \rbrace$ only in $e$; so $H_p = N \rtimes \langle X \rangle$ (Exercise 14). The analogous statement at $p = 2$ is true, with $Q_8$; for odd $p$ it is false.
 
 *Where the analogy fails.* What blocks a complement in $Q_8$ is that the elements of order $2$ are too few: there is one, and it lies in every non-trivial subgroup. For odd $p$, the elements of order dividing $p$ of a non-abelian group of order $p^3$ form a subgroup $K$ of order at least $p^2$ ([[grp.pgroups.omega-of-order-p-cubed]]), so there are elements of order $p$ outside any cyclic subgroup of order $p^2$; and if $K$ is everything, there are elements of order $p$ outside every subgroup of order $p^2$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-p-minus-1-modular-groups check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-p-minus-1-modular-groups check=attacked,script -->
 **False statement.** "For odd $p$, the $p - 1$ actions $x \mapsto x^{1 + kp}$, $k = 1, \ldots, p - 1$, of $C_p$ on $C_{p^2}$ give $p - 1$ non-isomorphic groups $C_{p^2} \rtimes C_p$."
 
 *Why it is tempting.* The $p - 1$ maps $x \mapsto x^{1+kp}$ are different automorphisms of order $p$ of $C_{p^2}$, so the $p - 1$ homomorphisms $C_p \to \operatorname{Aut}(C_{p^2})$ sending a fixed generator to them are different, and a semidirect product is built from such a homomorphism.
@@ -528,18 +530,18 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 *Where the argument fails.* Different homomorphisms $C_p \to \operatorname{Aut}(C_{p^2})$ can give isomorphic semidirect products, because an isomorphism need not fix the chosen generator of $C_p$: here it sends $y$ to $y^m$. Changing the generator of $C_p$ composes the homomorphism with an automorphism of $C_p$, and these automorphisms permute the $p - 1$ non-trivial homomorphisms transitively ([[grp.products.semidirect-isomorphism-criterion]]).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-omega-subgroup-beyond-order-p-cubed check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-omega-subgroup-beyond-order-p-cubed check=attacked,script -->
 **False statement.** "For odd $p$, in every finite $p$-group the elements $g$ with $g^p = e$ form a subgroup."
 
 *Why it is tempting.* It holds in every abelian $p$-group ([[grp.pgroups.omega-and-p-th-powers]]) and in every group of order $p^3$ ([[grp.pgroups.omega-of-order-p-cubed]]); the only counterexamples at order $p^3$ have $p = 2$.
 
-*Witness.* The wreath product $C_3 \wr C_3$, of order $81$, realised as permutations of $1, \ldots, 9$ generated by $s = (1\,2\,3)$ and $t = (1\,4\,7)(2\,5\,8)(3\,6\,9)$. Both have order $3$. Composing right to left, $st$ sends $1 \mapsto 4 \mapsto 7 \mapsto 2 \mapsto 5 \mapsto 8 \mapsto 3 \mapsto 6 \mapsto 9 \mapsto 1$, a $9$-cycle, of order $9$. So the elements with $g^3 = e$ include $s$ and $t$ but not their product. It is the smallest witness among $p$-groups with $p$ odd: groups of order $p$ and $p^2$ are abelian, groups of order $p^3$ are covered by the theorem, and every other odd prime power below $81$ is $p$ or $p^2$.
+*Witness.* The wreath product $C_3 \wr C_3$, of order $81$, realised as permutations of $1, \ldots, 9$ generated by $s = (1\,2\,3)$ and $t = (1\,4\,7)(2\,5\,8)(3\,6\,9)$. Both have order $3$. Composing right to left, $st$ sends $1 \mapsto 4 \mapsto 7 \mapsto 2 \mapsto 5 \mapsto 8 \mapsto 3 \mapsto 6 \mapsto 9 \mapsto 1$, a $9$-cycle, of order $9$. So the elements with $g^3 = e$ include $s$ and $t$ but not their product. It is the smallest witness among $p$-groups with $p$ odd: groups of order $p$ and $p^2$ are abelian, so covered by [[grp.pgroups.omega-and-p-th-powers]]; groups of order $p^3$ are covered by the same result when abelian and by [[grp.pgroups.omega-of-order-p-cubed]] when not; and every other odd prime power below $81$ is $p$ or $p^2$.
 
 *Where the argument fails.* The theorem for order $p^3$ rests on $(gh)^p = g^p h^p [h, g]^{p(p-1)/2}$, which needs all commutators to be central. $C_3 \wr C_3$ has class $3$: its commutators are not all central, and the $p$-th power map is not a homomorphism.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$, give the number of elements of order $1$, $2$, $4$ and $8$. Do these four numbers tell the five groups apart?
 
 <details>
@@ -561,7 +563,7 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** For each of the five groups of order $125$, give the exponent, the order of the centre, the numbers of elements of order $5$, $25$ and $125$, the numbers of subgroups of order $5$ and of order $25$, and the number of conjugacy classes.
 
 <details>
@@ -585,7 +587,7 @@ So the two recipes coincide, and the second non-abelian group of order $8$, $Q_8
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.03 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.03 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 3.** (a) Prove that for every odd prime $p$ every element $g \ne I$ of $H_p$ has order $p$, by computing $g^p$ for the matrix $g$.
 (b) Give the order of each of the eight elements of $H_2$, and say which step of (a) fails.
 
@@ -606,7 +608,7 @@ In $\mathbb{F}_p$, $p = 0$; and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ is a mu
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness.
 (a) Every group of order $p^3$ is a semidirect product $N \rtimes Q$ of two subgroups $N$, $Q$ that are both different from $\lbrace e \rbrace$.
 (b) Every group of order $p^3$ has an abelian subgroup of index $p$.
@@ -626,7 +628,7 @@ In $\mathbb{F}_p$, $p = 0$; and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ is a mu
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.05 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 5.** Let $p$ be odd. True or false: "$C_{p^2} \times C_p$ and $C_{p^2} \rtimes C_p$ have the same number of elements of each order, so they are isomorphic."
 
 <details>
@@ -642,7 +644,7 @@ Both groups have one element of order $1$, $p^2 - 1$ of order $p$ and $p^3 - p^2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Let $p$ be an odd prime.
 (a) Show that $C_{p^2}$ has exactly $p - 1$ automorphisms of order $p$, namely $x \mapsto x^{1 + kp}$ for $k = 1, \ldots, p - 1$.
 (b) For each such $k$ let $G_k$ be the semidirect product $C_{p^2} \rtimes C_p$ in which a generator $y$ of $C_p$ acts by $x \mapsto x^{1 + kp}$. Show that all the $G_k$ are isomorphic.
@@ -664,7 +666,7 @@ using $(1 + kp)^m \equiv 1 + mkp \pmod{p^2}$ (binomial theorem again) and $mkp \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** (a) Let $A_p$ be the set of maps $t \mapsto a t + b$ from $\mathbb{Z}/p^2$ to itself with $a \equiv 1 \pmod p$ and $b \in \mathbb{Z}/p^2$. Show that $A_p$ is a group of order $p^3$ under composition, and say which of the five groups of order $p^3$ it is, for odd $p$ and for $p = 2$.
 (b) Show that the matrices $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$ over $\mathbb{Z}/p^2$ with $a \equiv 1 \pmod p$ form a group isomorphic to $A_p$.
 (c) Which of the five groups is a Sylow $p$-subgroup of $GL_3(\mathbb{F}_p)$? And of the group of all maps $t \mapsto at + b$ of $\mathbb{Z}/p^2$ with $a$ a unit?
@@ -686,7 +688,7 @@ using $(1 + kp)^m \equiv 1 + mkp \pmod{p^2}$ (binomial theorem again) and $mkp \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims that every non-abelian group of order $8$ is $D_4$. Exactly one step is wrong. Which, and why?
 
 1. Let $G$ be non-abelian of order $8$. Then $Z(G)$ has order $2$, and $G/Z(G)$ has order $4$ and is not cyclic, so it is $V_4$: every commutator and every square of $G$ lies in $Z(G)$.
@@ -708,7 +710,7 @@ using $(1 + kp)^m \equiv 1 + mkp \pmod{p^2}$ (binomial theorem again) and $mkp \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.09 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.09 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $p$ be odd and let $G$ be non-abelian of order $p^3$ with an element of order $p^2$. The lines below, in the right order, prove $G \cong C_{p^2} \rtimes C_p$. Two lines do not belong: one is true only for $p = 2$ and one is false. Put the others in order.
 
 - **A.** Let $x$ have order $p^2$ and $N = \langle x \rangle$; $N$ has index $p$, so it is normal.
@@ -734,7 +736,7 @@ The order is forced. B mentions $x$, introduced in A, and uses $x \notin K$, whi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Count the subgroups of order $p$ and of order $p^2$ in each non-abelian group of order $p^3$: $H_p$ and $C_{p^2} \rtimes C_p$ for odd $p$, and $D_4$ and $Q_8$.
 
 <details>
@@ -754,7 +756,7 @@ As [[grp.pgroups.counting-subgroups]] predicts, every count is $1$ modulo $p$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Let $p$ be odd and let $G$ be a group of order $p^3$ that has an element of order $p^2$ and more than one subgroup of order $p$. Prove that $G$ has exactly $p + 1$ subgroups of order $p$. Does the same hold for $p = 2$?
 
 <details>
@@ -778,7 +780,7 @@ In both cases $K$ has order $p^2$ and exponent $p$, so $K \cong C_p \times C_p$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find two non-isomorphic $p$-groups, for some odd prime $p$, with the same number of elements of each order, and of the least possible order. Show that no smaller order works.
 
 <details>
@@ -794,7 +796,7 @@ In both cases $K$ has order $p^2$ and exponent $p$, so $K \cong C_p \times C_p$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Find the orders of the automorphism groups of $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3$.
 
 <details>
@@ -816,7 +818,7 @@ Count the pairs. $a'$: any of the $p^3 - p^2$ elements of order $p^2$. $b'$: an 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Prove that for every prime $p$, $H_p$ is a semidirect product $N \rtimes \langle X \rangle$ in which $N \cong C_p \times C_p$, $X = (1, 0, 0)$ has order $p$, and conjugation by $X$ acts on $N$, viewed as the plane $\mathbb{F}_p^2$, by a shear $(u, v) \mapsto (u, u + v)$. Which group of order $8$ is $H_2$?
 
 <details>
@@ -836,7 +838,7 @@ For $p = 2$ this gives $H_2 \cong C_2^2 \rtimes C_2$ with a shear; by the pair, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ be a non-abelian group of order $8$ and let $x \in G$ have order $4$.
 (a) Show that every $b \notin \langle x \rangle$ satisfies $b x b^{-1} = x^{-1} = x^{1 + 2}$, and that $(x^s b)^2 = b^2$ for every integer $s$.
 (b) Deduce that either every element outside $\langle x \rangle$ has order $2$, or every one has order $4$, and that $G \cong D_4$ in the first case and $G \cong Q_8$ in the second.
@@ -859,7 +861,7 @@ $$(x^s b)^2 = x^s (b x^s b^{-1}) b^2 = x^s x^{-s} b^2 = b^2 .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** (a) For each of the five groups of order $p^3$, for odd $p$ and for $p = 2$, find the order of the subgroup generated by the elements of order $p$. Which of the groups are generated by elements of order $p$?
 (b) Which of them have every proper subgroup abelian?
 (c) State and prove a characterisation of the groups of order $p^3$ generated by two elements of order $p$.
@@ -872,7 +874,7 @@ $$(x^s b)^2 = x^s (b x^s b^{-1}) b^2 = x^s x^{-s} b^2 = b^2 .$$
 
 (b) All five. A proper subgroup has order at most $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]). The two non-abelian groups are therefore *minimal non-abelian*: non-abelian, with all proper subgroups abelian.
 
-(c) *Claim.* For every prime $p$, a group of order $p^3$ generated by two elements of order $p$ is isomorphic to $H_p$. *Proof.* Let $G = \langle u, v \rangle$ with $u, v$ of order $p$. If $G$ were abelian, every element would be $u^i v^j$, so $\lvert G \rvert \le p^2$; hence $G$ is not abelian. For odd $p$: $u$ and $v$ lie in the subgroup $K$ of elements of order dividing $p$ ([[grp.pgroups.omega-of-order-p-cubed]]), so $K = G$, $G$ has exponent $p$, and $G \cong H_p$ ([[grp.pgroups.non-abelian-order-p-cubed-odd]]). For $p = 2$: $G$ is $D_4$ or $Q_8$, and $Q_8$ has only one involution, so it is not generated by two; $G \cong D_4 \cong H_2$.
+(c) *Claim.* For every prime $p$, a group of order $p^3$ is generated by two elements of order $p$ if and only if it is isomorphic to $H_p$. *Proof.* If $G \cong H_p$, then $G$ is generated by the images of $X = (1, 0, 0)$ and $Y = (0, 1, 0)$, which have order $p$: by [[grp.pgroups.order-p-cubed-models]] every element of $H_p$ is $X^a Y^b Z^c$ with $Z = [X, Y] \in \langle X, Y \rangle$. (At $p = 2$, in $D_4$, two reflections such as $s$ and $sr$ do the same.) Conversely, let $G = \langle u, v \rangle$ with $u, v$ of order $p$. If $G$ were abelian, every element would be $u^i v^j$, so $\lvert G \rvert \le p^2$; hence $G$ is not abelian. For odd $p$: $u$ and $v$ lie in the subgroup $K$ of elements of order dividing $p$ ([[grp.pgroups.omega-of-order-p-cubed]]), so $K = G$, $G$ has exponent $p$, and $G \cong H_p$ ([[grp.pgroups.non-abelian-order-p-cubed-odd]]). For $p = 2$: $G$ is $D_4$ or $Q_8$, and $Q_8$ has only one involution, so it is not generated by two; $G \cong D_4 \cong H_2$.
 
 (d) It shows the property is special to order $p^3$. At order $p^4$, $C_p \times H_p$ has the non-abelian proper subgroup $\lbrace e \rbrace \times H_p$. But minimal non-abelian groups of order $p^4$ exist: for instance $M_{16} = C_8 \rtimes C_2$, with $y x y^{-1} = x^5$, is non-abelian and its three subgroups of order $8$ are abelian. A reader may go on to ask which $p$-groups are minimal non-abelian; the groups of this lesson are the smallest ones, and each of them is generated by two elements, as every minimal non-abelian group must be (a non-abelian group needs two non-commuting elements, and they already generate a non-abelian subgroup).
 
@@ -882,7 +884,7 @@ $$(x^s b)^2 = x^s (b x^s b^{-1}) b^2 = x^s x^{-s} b^2 = b^2 .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.17 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.17 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 17.** Let $p$ be odd. Prove that $\lvert \operatorname{Aut}(H_p) \rvert = p^2 (p^2 - 1)(p^2 - p)$, in two ways: by counting pairs of non-commuting elements, and through $H_p / \Phi(H_p)$. Does the formula hold for $p = 2$?
 
 <details>
@@ -904,7 +906,7 @@ $$p^6 - p^3 (p^2 + p - 1) = p^3 (p^3 - p^2 - p + 1) = p^3 (p - 1)(p^2 - 1) = p^2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.18 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.order-p-cubed.18 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 18.** Fill in the missing step. Let $G$ be non-abelian of order $8$, $a \in G$ of order $4$, $b \notin \langle a \rangle$, with $b a^i b^{-1} = a^{-i}$ for all $i$, and $b^2 = a^k$ for some $k$.
 
 1. $b$ commutes with $b^2$, so $b\, b^2\, b^{-1} = b^2$.
@@ -936,7 +938,7 @@ $$p^6 - p^3 (p^2 + p - 1) = p^3 (p^3 - p^2 - p + 1) = p^3 (p - 1)(p^2 - 1) = p^2
 
 **[[tech.take-an-outside-element-and-find-its-relations]]: pick an element outside a cyclic normal subgroup and pin down its action and its power.** Used in Proof A (the element $y_0$), in Case 1 of Proof B (the element $b$), in the proof at $p = 2$, and in Exercises 9 and 15. Where else: [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]]; [[grp.classification.order-2p]].
 
-**[[tech.change-the-presentation]]: replace a generator by another one that generates the same subgroup.** Used in Proofs A and B ($y = y_0^m$) and in Exercise 6. Where else: [[grp.pgroups.false-p-minus-1-modular-groups]]; [[grp.sylow.order-pq]].
+**[[tech.change-the-presentation]]: replace a generator by another one that generates the same subgroup.** Used in Proof A ($y = y_0^m$), in Case 1 of Proof B ($b_1 = b^m$), in Exercise 6 ($y' = y^m$) and in the witness of [[grp.pgroups.false-p-minus-1-modular-groups]]. Where else: [[grp.sylow.order-pq]], where the generator $b$ is replaced by $b^k$; [[grp.zoo.dn]], where $r, s$ are replaced by the two reflections $s, sr$.
 
 **[[tech.expand-one-plus-nilpotent-binomially]]: expand $(1 + N)^k$ when $N$ is nilpotent or divisible by $p$.** Used in the pair and Exercise 3 ($(I + N)^p$ with $N^3 = 0$), in the definition ($(1 + p)^p \equiv 1 \pmod{p^2}$), in Proofs A and B ($(1 + kp)^m \equiv 1 + mkp$) and in Exercise 6. Where else: [[grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p]]; [[grp.linear.false-unitriangular-has-exponent-p]].
 
@@ -964,19 +966,33 @@ Exercise 18 uses none of these techniques, and Exercise 4(b) combines two theore
 
 ## Connections
 
-- **What the classification uses.** For the abelian groups, only the splitting step of the structure theorem ([[grp.abelian.finite-structure]]), done once by hand. For the non-abelian groups with $p$ odd, Proof A uses the lesson on class two: that commutators are central ([[grp.pgroups.non-abelian-order-p-cubed-shape]]) and that the $p$-th power map is a homomorphism ([[grp.pgroups.p-th-power-map-class-two]]); Proof B uses only that maximal subgroups are normal of index $p$ ([[grp.pgroups.maximal-subgroups]]), that groups of order $p^2$ are abelian ([[grp.pgroups.order-p-squared]]), and linear algebra over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Both end in one of two recognition theorems, which identify a group by the relations of two generators and a normal form.
+- **What the classification uses.** For the abelian groups, only the splitting step of the structure theorem ([[grp.abelian.finite-structure]]), done once by hand. For the non-abelian groups with $p$ odd, Proof A uses the lesson on class two: that commutators are central ([[grp.pgroups.non-abelian-order-p-cubed-shape]]) and that the $p$-th power map is a homomorphism ([[grp.pgroups.p-th-power-map-class-two]]); Proof B uses, besides the two recognition theorems and arithmetic modulo $p^2$ (the automorphisms of $C_{p^2}$, [[grp.homs.aut-of-cyclic]], and Fermat's theorem, [[grp.cosets.fermat-euler]]), only that maximal subgroups are normal of index $p$ ([[grp.pgroups.maximal-subgroups]]), that groups of order $p^2$ are abelian and are $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]]), and linear algebra over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Both end in one of two recognition theorems, which identify a group by the relations of two generators and a normal form.
 - **What it specialises to and what generalises it.** The case $p = 2$ is the list of groups of order $8$ ([[grp.classification.order-8]]). The non-abelian groups of order $p^3$ are the extraspecial groups of the smallest order, and the classification of extraspecial groups ([[grp.pgroups.extraspecial-classification]]) generalises the odd case: two groups of each order $p^{1+2n}$, told apart by exponent. The groups with a cyclic subgroup of index $p$ ([[grp.pgroups.cyclic-maximal-subgroup]]) generalise $C_{p^2} \rtimes C_p$ (as $M_{p^n}$) and the pair $D_4$, $Q_8$ (as the dihedral and generalised quaternion groups); Proof B of the odd case is the first instance of that theorem's proof.
 - **What uses it.** The nilpotency class of each group of order $p^3$ ([[grp.nilpotent.eg-order-p-cubed]]); the outline of the groups of order $16$ ([[grp.pgroups.order-16-list]]); the unitriangular groups ([[grp.linear.unitriangular-group]]), whose $3 \times 3$ case is $H_p$.
-- **What it is easily confused with.** Equal numbers of elements of each order do not make two groups of order $p^3$ isomorphic ([[grp.pgroups.false-order-statistics-determine-p-cubed]]), though they do at orders $p^2$ and $8$. The unitriangular group has exponent $p$ only for odd $p$ ([[grp.pgroups.false-heisenberg-exponent-p-for-all-p]]). $Q_8$ has no analogue for odd $p$ ([[grp.pgroups.false-odd-analogue-of-q8]]), and the $p - 1$ semidirect products $C_{p^2} \rtimes C_p$ are one group ([[grp.pgroups.false-p-minus-1-modular-groups]]). The elements of order dividing $p$ form a subgroup at order $p^3$ for odd $p$, but not at $p = 2$ and not at order $p^4$ ([[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]]).
+- **What it is easily confused with.** Equal numbers of elements of each order do not make two groups of order $p^3$ isomorphic ([[grp.pgroups.false-order-statistics-determine-p-cubed]]), though they do at orders $p^2$ and $8$. The unitriangular group has exponent $p$ only for odd $p$ ([[grp.pgroups.false-heisenberg-exponent-p-for-all-p]]). $Q_8$ has no analogue for odd $p$ ([[grp.pgroups.false-odd-analogue-of-q8]]), and the $p - 1$ semidirect products $C_{p^2} \rtimes C_p$ are one group ([[grp.pgroups.false-p-minus-1-modular-groups]]). The elements of order dividing $p$ form a subgroup in every group of order $p^3$ for odd $p$, but not always at $p = 2$ ($D_4$) and not always at order $p^4$ ([[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]]).
 - No connection was looked for outside group theory.
 
 ## Check record
 
-**Attack.** This lesson has not yet been attacked: no second agent has re-derived its proofs or solutions, and no unit is marked `attacked`.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined all 46 units, which are now marked `attacked`, together with the front matter, the Techniques section, the Connections and this Check record. It re-derived every proof step by step: the abelian case both ways, both recognition theorems, the theorem on the elements of order dividing $p$, Proofs A and B of the odd case in every sub-case (including $T^2 = 0$ and $1 + r + \cdots + r^{p-1} \equiv p \pmod{p^2}$), the proof at $p = 2$, the assembly of the theorem and the proof of the invariants. Its own brute force confirmed the classification for $p = 2, 3, 5$ (every cyclic extension of $C_{p^2}$ or $C_p \times C_p$ by $C_p$ is isomorphic to exactly one of the five groups), that the five are pairwise non-isomorphic, that $H_2 \cong C_4 \rtimes C_2 \cong D_4$, both tables of invariants, the examples of orders $8$, $27$ and $125$, and the concrete claims of the pair and of Exercises 3(b), 4, 6, 7, 8, 11, 13, 16(a) and 17, of $M_{16}$ against $C_8 \times C_2$, of $C_3 \wr C_3$ and of the exponent of the unitriangular group of degree $4$ over $\mathbb{F}_3$. It found no error and no gap. It raised eleven objections, about wording, notation, citations and the scope of the script; none is open and no unit is disputed.
+
+1. `grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity`, the paragraph comparing the two proofs (unclear): "for odd $p$ the outside element need not invert anything" understates the fact. Fixed: the paragraph now says that for odd $p$ no element of a $p$-group inverts a non-identity element, and proves it (conjugating $p^k$ times, an odd number, gives $x = x^{-1}$, so $x^2 = e$ and $x = e$).
+2. `grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4` (nit): the letter $k$ was both the exponent in $b^2 = a^k$ and a free exponent in the product rule. Fixed: the free exponent is now $u$.
+3. The same unit (nit): it is a proof of the main theorem but proves only the part for $p = 2$, and did not say so at the start. Fixed: a sentence after the idea says that it covers the non-abelian groups of order $8$ and that the abelian ones come from [[grp.pgroups.abelian-order-p-cubed]].
+4. `grp.pgroups.pair-unitriangular-over-f3-and-f2` (nit): $a$ and $b$ were first matrix entries and then two elements of the group. Fixed: the elements are now $u = (1, 1, 0)$ and $v = (1, 0, 0)$, here and in [[grp.pgroups.eg-recipes-coincide-at-p-equals-2]], which refers to them; the pair also says that $u$ and $v$ play the parts of $r$ and $s$.
+5. `grp.pgroups.false-odd-analogue-of-q8` (unclear): it ended "the statement is true only at $p = 2$", though the statement begins "for odd $p$". Fixed: "the analogous statement at $p = 2$ is true, with $Q_8$; for odd $p$ it is false".
+6. `grp.pgroups.false-omega-subgroup-beyond-order-p-cubed` (nit): "groups of order $p^3$ are covered by the theorem", but the theorem covers only the non-abelian ones. Fixed: the abelian ones (and the groups of order $p$ and $p^2$) are covered by [[grp.pgroups.omega-and-p-th-powers]], the non-abelian ones by [[grp.pgroups.omega-of-order-p-cubed]].
+7. `x.grp.pgroups.order-p-cubed.16`, part (c) (nit): it asks for a characterisation but the solution proved one direction. Fixed: the claim is now "if and only if", with the converse that $H_p = \langle X, Y \rangle$ with $X$, $Y$ of order $p$ (in $D_4$, for instance $s$ and $sr$). The script now asserts that $H_p = \langle X, Y \rangle$ for $p = 2, 3, 5$, and that among the five groups only $H_p$ is generated by two elements of order $p$, for $p = 2, 3$.
+8. Front matter `assumes` (nit): several reasons did not match the Uses lines. Fixed: [[grp.pgroups.order-p-squared]] now names the recognition theorem for $H_p$ only, Proofs A and B and Exercises 4(b) and 16(b); [[grp.pgroups.non-abelian-order-p-cubed-shape]] no longer names Exercise 2, and names step 1 of Exercise 8, the example of order $27$ and Exercise 17; [[grp.pgroups.centraliser-sandwich]] adds Proof A and Exercise 2; [[grp.pgroups.maximal-subgroups]] adds Exercise 14; [[grp.cosets.index-two-normal]] adds Exercise 15(a).
+9. Techniques section, [[tech.change-the-presentation]] (nit): the entry gave $y = y_0^m$ for Proof B, where the change is $b_1 = b^m$, and its "Where else" named a unit of this lesson. Fixed: Proof A, Case 1 of Proof B, Exercise 6 and the witness of [[grp.pgroups.false-p-minus-1-modular-groups]] are listed as uses with their substitutions, and "Where else" now names [[grp.sylow.order-pq]] and [[grp.zoo.dn]].
+10. Connections (nit): the first bullet said Proof B uses "only" three things, leaving out the recognition theorems, the classification of groups of order $p^2$, the automorphisms of $C_{p^2}$ and Fermat's theorem; the last bullet's "not at $p = 2$ and not at order $p^4$" read as "never". Fixed: the first bullet now lists all of these; the last says "not always at $p = 2$ ($D_4$) and not always at order $p^4$".
+11. This Check record (suggestion): completeness of the classification was checked by no script for any $p$. Fixed: the script now checks it for $p = 2, 3, 5$, as described under **Script** below, and the main theorem's `script` mark now covers completeness for those three primes; for other $p$ it rests on the proofs.
 
 **Script.** `checks/order_p_cubed.py` builds every group as a set of elements with an explicit multiplication (and checks associativity where the group is small) and prints one line per unit. A general proof is not a concrete claim; for a claim about a family indexed by $p$, the script asserts the members listed below and the rest rests on the proof, and that is what `script` means on such a unit. Checks of a general theorem on sample groups are instances and are listed separately.
 
-- Units marked `script`, with the members asserted: the pair ($p = 3$ and $p = 2$, including the explicit isomorphism with $D_4$); the definition (that $1 + p$ has order $p$ modulo $p^2$ and the solutions of $r^p \equiv 1$ are $1 + kp$, for $p = 2, 3, 5, 7, 11$; the formulas for $X^a Y^b Z^c$, $[X, Y]$ and the centre, and the generators of $C_{p^2} \rtimes C_p$, for $p = 2, 3, 5$; the rules for $r, s$ in $D_4$ and for $A, B$ in $Q_8$, as matrices); the main theorem's concrete claims (orders, commutativity, exponents, involutions) for $p = 2, 3, 5$; the table of invariants for $p = 3, 5$ and the table for $p = 2$; the examples of order $27$ and order $8$ and the coincidence of the recipes at $p = 2$; the witnesses of all six false statements (for the order statistics and for splitting, $p = 3, 5$; for the $p - 1$ groups, the isomorphisms for $p = 3, 5$ and every $k$; the wreath product of order $81$); and Exercises 1 to 18: element and subgroup counts for orders $8$, $27$, $125$; the element orders of $H_2$; the chain of subgroups of $C_{p^3}$ and the abelian subgroups of index $p$ ($p = 2, 3, 5$); the congruences of Exercises 6 and 9 ($p = 3, 5, 7$); the affine and matrix models and the $p$-part of $\lvert GL_3(\mathbb{F}_p) \rvert$ ($p = 2, 3$); the flawed step of Exercise 8 in $D_4$; automorphism counts by brute force ($\lvert \operatorname{Aut}(C_{p^2} \times C_p) \rvert$ for $p = 2, 3$, $\lvert GL_3(\mathbb{F}_p) \rvert$ for $p = 2, 3$, $\lvert \operatorname{Aut}(H_3) \rvert = 432$, and $8$ automorphisms against $24$ non-commuting pairs in $D_4$); the shear in $H_p$ ($p = 2, 3, 5$); the squares in $D_4$ and $Q_8$; the subgroups generated by elements of order $p$ ($p = 2, 3, 5$), the subgroup $H_3$ of $C_3 \times H_3$, and the abelian subgroups of order $8$ of $M_{16}$.
+- Units marked `script`, with the members asserted: the pair ($p = 3$ and $p = 2$, including the explicit isomorphism with $D_4$); the definition (that $1 + p$ has order $p$ modulo $p^2$ and the solutions of $r^p \equiv 1$ are $1 + kp$, for $p = 2, 3, 5, 7, 11$; the formulas for $X^a Y^b Z^c$, $[X, Y]$ and the centre, and the generators of $C_{p^2} \rtimes C_p$, for $p = 2, 3, 5$; the rules for $r, s$ in $D_4$ and for $A, B$ in $Q_8$, as matrices); the main theorem's concrete claims (orders, commutativity, exponents, involutions) and its completeness, both for $p = 2, 3, 5$ (see the paragraph on completeness below); the table of invariants for $p = 3, 5$ and the table for $p = 2$; the examples of order $27$ and order $8$ and the coincidence of the recipes at $p = 2$; the witnesses of all six false statements (for the order statistics and for splitting, $p = 3, 5$; for the $p - 1$ groups, the isomorphisms for $p = 3, 5$ and every $k$; the wreath product of order $81$); and Exercises 1 to 18: element and subgroup counts for orders $8$, $27$, $125$; the element orders of $H_2$; the chain of subgroups of $C_{p^3}$ and the abelian subgroups of index $p$ ($p = 2, 3, 5$); the congruences of Exercises 6 and 9 ($p = 3, 5, 7$); the affine and matrix models and the $p$-part of $\lvert GL_3(\mathbb{F}_p) \rvert$ ($p = 2, 3$); the flawed step of Exercise 8 in $D_4$; automorphism counts by brute force ($\lvert \operatorname{Aut}(C_{p^2} \times C_p) \rvert$ for $p = 2, 3$, and that $\operatorname{Aut}(C_4 \times C_2)$ is non-abelian with five involutions, hence $D_4$, $\lvert GL_3(\mathbb{F}_p) \rvert$ for $p = 2, 3$, $\lvert \operatorname{Aut}(H_3) \rvert = 432$, and $8$ automorphisms against $24$ non-commuting pairs in $D_4$); the shear in $H_p$ ($p = 2, 3, 5$); the squares in $D_4$ and $Q_8$; the subgroups generated by elements of order $p$ ($p = 2, 3, 5$), that $H_p = \langle X, Y \rangle$ ($p = 2, 3, 5$) and that no other of the five groups is generated by two elements of order $p$ ($p = 2, 3$), the subgroup $H_3$ of $C_3 \times H_3$, and the abelian subgroups of order $8$ of $M_{16}$.
 - Instances only, which do not earn the mark: the two recognition theorems (all admissible pairs in the models, $p = 2, 3, 5$, and for $p = 5$ a sample of pairs); the splitting step of the abelian case in $C_{p^2} \times C_p$ ($p = 2, 3, 5$); the theorem on the elements of order dividing $p$ in $H_p$ and $C_{p^2} \rtimes C_p$ ($p = 3, 5$); Proof B, Case 1, followed for every outside element of $C_{p^2} \rtimes C_p$ ($p = 3, 5$).
 
-The recognition theorems, the odd case, the abelian case and the theorem on elements of order dividing $p$ are marked `none`: they are general statements, and the script checks them only on instances. The main theorem is marked `script` for its concrete claims about the five listed groups (orders, commutativity, exponents, involutions, for $p = 2, 3, 5$); its completeness, that every group of order $p^3$ is one of the five, rests on the proofs alone and is not checked by the script for any $p$.
+*Completeness for $p = 2, 3, 5$.* Every group $G$ of order $p^3$ is built from data $(N, \varphi, n_0)$ of the following kind. $G$ has a subgroup $N$ of order $p^2$ ([[grp.pgroups.subgroups-of-every-order]]); it has index $p$, so it is normal ([[grp.pgroups.maximal-subgroups]]), and it is abelian ([[grp.pgroups.order-p-squared]]), isomorphic to $\mathbb{Z}/p^2$ or to $\mathbb{F}_p^2$ ([[grp.pgroups.order-p-squared-classification]]). Choose $b \notin N$. Since $G/N$ has order $p$ and $bN \ne N$, the cosets are $N, bN, \ldots, b^{p-1}N$, so every element is $m b^j$ for exactly one $m \in N$ and $0 \le j < p$. Conjugation by $b$ restricts to an automorphism $\varphi$ of $N$; $n_0 = b^p$ lies in $N$; $\varphi(n_0) = b\, b^p\, b^{-1} = n_0$; and $\varphi^p$ is conjugation by $n_0$, which is the identity on the abelian group $N$. Then $(m b^i)(m' b^j) = m \varphi^i(m') b^{i + j}$, and $b^{i+j} = n_0 b^{i + j - p}$ when $i + j \ge p$. So $G$ is isomorphic to the structure on the pairs $(m, j)$ given by these data, after $N$ is identified with $\mathbb{Z}/p^2$ (where $\varphi$ is multiplication by a unit, [[grp.homs.aut-of-cyclic]]) or with $\mathbb{F}_p^2$ (where $\varphi$ is an invertible matrix). The script lists every datum: $\varphi$ with $\varphi^p = 1$ and $n_0$ fixed by $\varphi$, in both cases, which gives $16$, $48$ and $190$ data for $p = 2, 3, 5$. For each it builds the structure, finds one of the five groups with the same commutativity and the same numbers of elements of each order (the five differ in these, which the script also asserts), and finds an explicit bijection from that group onto the structure that respects every product. Such a bijection carries a group law onto the structure, so each structure is a group (associativity is also checked directly for $p = 2, 3$), isomorphic to exactly one of the five. With the argument of this paragraph, this checks that every group of order $p^3$ is one of the five for $p = 2, 3, 5$. The argument itself, and every other prime, rest on the proofs. The whole script runs in about half a minute.
+
+The recognition theorems, the odd case, the abelian case and the theorem on elements of order dividing $p$ are marked `attacked` only: they are general statements, and the script checks them only on instances. The main theorem is marked `script` for its concrete claims about the five listed groups (orders, commutativity, exponents, involutions, for $p = 2, 3, 5$) and for its completeness at $p = 2, 3, 5$, checked as just described; for every other prime its completeness rests on the proofs alone.

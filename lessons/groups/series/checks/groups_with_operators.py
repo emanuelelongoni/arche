@@ -365,6 +365,13 @@ done("x.grp.series.groups-with-operators.01")
 assert [len(s) - 1 for s in op_composition_series(V4, ops_A4)] == [1]
 assert [len(s) - 1 for s in op_composition_series(V4, ops_S4)] == [1]
 assert [tuple(len(H) for H in s) for s in op_composition_series(KK, ops_D4)] == [(4, 2, 1)]
+# (a), (b): the permutations of {a, b, c} induced by A_4 and by S_4, and the kernel V_4
+va, vb, vc = cyc(4, [0, 1], [2, 3]), cyc(4, [0, 2], [1, 3]), cyc(4, [0, 3], [1, 2])
+induced = lambda g: tuple(S4.conj(g, x) for x in (va, vb, vc))
+assert len({induced(g) for g in A4.els}) == 3 and len({induced(g) for g in S4.els}) == 6
+assert {g for g in S4.els if induced(g) == (va, vb, vc)} == set(V)
+assert induced(cyc(4, [0, 1, 2])) == (vc, va, vb)    # (1 2 3): a -> c -> b -> a, a cyclic permutation
+assert induced(cyc(4, [0, 1])) == (va, vc, vb)       # (1 2) fixes a and exchanges b and c
 D6, r6, s6 = dihedral(6)
 R = D6.span([r6])
 RR = restrict_group(D6, R)

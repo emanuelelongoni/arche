@@ -13,13 +13,11 @@ assumes:
   - id: grp.permutations.order-of-sn
     reason: Proof A of the counting theorem counts the n! fillings of a template, which is the count of the bijections from n slots to n points.
   - id: grp.foundations.order-of-element
-    reason: Both proofs of the order theorem turn "sigma^m = e" into "the order divides m"; the solutions of Exercises 5, 15 and 17 use the same fact.
+    reason: Both proofs of the order theorem turn "sigma^m = e" into "the order divides m"; the solutions of Exercises 5, 13 and 15 use the same fact.
   - id: grp.foundations.order-of-power
-    reason: Proof B of the theorem on powers of a cycle takes the order of c^m to be k / gcd(k, m); the solution of Exercise 17 uses that a cyclic group of order d has exactly phi(d) generators.
+    reason: Proof B of the theorem on powers of a cycle takes the order of c^m to be k / gcd(k, m); the solution of Exercise 12 uses the same formula to see that if sigma^m has order n then the order of sigma is a multiple of n; the solution of Exercise 17 uses that a cyclic group of order d has exactly phi(d) generators.
   - id: grp.foundations.commuting-coprime-orders
     reason: The solution of Exercise 10 notes that for commuting elements of coprime orders the order of the product is the product of the orders, a case in which the flawed step is right.
-  - id: grp.foundations.subgroups-of-cyclic
-    reason: The solution of Exercise 17 uses that a cyclic group of order d has exactly one subgroup of each order dividing d, so each element of order d lies in exactly one cyclic subgroup of order d.
   - id: grp.cosets.lagrange
     reason: The solution of Exercise 17 and the example on S_4 having no element of order 6 use that the order of an element divides the order of the group.
 techniques: [tech.compute-order-as-lcm, tech.count-two-ways, tech.count-by-successive-choices, tech.bezout-on-exponents, tech.count-elements-by-order]
@@ -50,7 +48,7 @@ connections:
     reason: The conjugacy classes of S_n are indexed by cycle types, which is why the counting theorem here is also the list of the class sizes.
 checks:
   scripts: [checks/order_cycle_type.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 21, open: 0, note: "one round so far: round 1 read the whole lesson"}
 ---
 
 # Cycle type, order and powers of a permutation
@@ -59,7 +57,7 @@ Throughout, $S_n$ is the group of permutations of the set with elements $1, 2, \
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-order-powers-return check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-order-powers-return check=attacked,script -->
 **Two permutations, powered until they return.**
 
 *Case 1.* Let $\sigma = (1\,2\,3)(4\,5)$ in $S_5$. Its powers, each computed from the one before by applying $\sigma$ once more, are
@@ -74,7 +72,7 @@ $$\tau^2 = (1\,3)(2\,4), \quad \tau^3 = (1\,4\,3\,2)(5\,6), \quad \tau^4 = e .$$
 
 The cycle lengths are $4$ and $2$, and their product is $8$, but $\tau$ returns at the fourth power. The points $5, 6$ are home at every second power, and so they are already home at $\tau^4$.
 
-**Prompt.** In each case, for each point, find the first positive power that fixes it. How do these numbers decide the first power that is the identity? Why is the answer $6$ in the first case and not $4 \cdot 2 = 8$ in the second? Look also at $\tau^2$: what has happened to the $4$-cycle?
+**Prompt.** In each case, for each point, find the first positive power that fixes it. How do these numbers decide the first power that is the identity? Why is the answer the product $3 \cdot 2 = 6$ in the first case, but not the product $4 \cdot 2 = 8$ in the second? Look also at $\tau^2$: what has happened to the $4$-cycle?
 
 <details>
 <summary>What the two cases share</summary>
@@ -87,23 +85,23 @@ The square of the $4$-cycle is not a $4$-cycle: $(1\,2\,3\,4)^2 = (1\,3)(2\,4)$.
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.permutations.cycle-type check=script -->
+<!-- unit: kind=definition id=grp.permutations.cycle-type check=attacked,script -->
 **Definition (cycle type).** Let $\sigma \in S_n$. Write $\sigma$ as a product of disjoint cycles and count each fixed point of $\sigma$ as a cycle of length $1$. The lengths of these cycles are positive integers that add up to $n$, since every point lies in exactly one cycle. The *cycle type* of $\sigma$ is this list of lengths, written largest first; it is a partition of $n$. It does not depend on the way $\sigma$ was written, because the decomposition into disjoint cycles is unique up to the order of the factors ([[grp.permutations.cycle-decomposition]]).
 
 For $i = 1, \dots, n$ let $m_i(\sigma)$ be the number of cycles of $\sigma$ of length $i$. Then $\sum_i i\, m_i(\sigma) = n$, and the numbers $m_i(\sigma)$ carry the same information as the cycle type. A second way to write the type lists each length with its number of cycles as an exponent: $1^{m_1} 2^{m_2} 3^{m_3} \cdots$, leaving out the lengths that do not occur.
 
 For example, $\sigma = (1\,7\,3\,9)(2\,5)(4\,8)(6\,11\,10)$ in $S_{12}$ fixes $12$, so its cycle type is $(4, 3, 2, 2, 1)$, or $1^1 2^2 3^1 4^1$, with $m_1 = 1$, $m_2 = 2$, $m_3 = 1$, $m_4 = 1$. The identity of $S_n$ has type $(1, 1, \dots, 1) = 1^n$, and a $k$-cycle in $S_n$ has type $1^{n-k} k^1$.
 
-<!-- unit: kind=theorem id=grp.permutations.power-of-a-cycle check=none -->
+<!-- unit: kind=theorem id=grp.permutations.power-of-a-cycle check=attacked -->
 **Theorem (powers of a cycle).** Let $k \ge 2$ and let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be a $k$-cycle in $S_n$, with indices read modulo $k$.
 
 1. For every integer $j$, positive, negative or zero, $c^j(a_i) = a_{i+j}$ for each $i$, and $c^j$ fixes every point outside $\lbrace a_0, \dots, a_{k-1} \rbrace$. Hence $c^j = e$ exactly when $k$ divides $j$, and $c$ has order $k$. In particular an $n$-cycle in $S_n$ has order $n$.
 2. Let $m$ be an integer and $d = \gcd(k, m)$, with $\gcd(k, 0) = k$. Then $c^m$ is the product of $d$ disjoint cycles, each of length $k/d$:
 $$c^m = \prod_{x=0}^{d-1} \left(a_x\ a_{x+m}\ a_{x+2m}\ \cdots\ a_{x+(k/d - 1)m}\right).$$
 When $k$ divides $m$ the cycles have length $1$ and $c^m = e$.
-3. More generally, let $\sigma \in S_n$ have cycle lengths $k_1, \dots, k_r$, fixed points included. Then the cycle type of $\sigma^m$ is obtained by replacing each $k_i$ with $\gcd(k_i, m)$ copies of $k_i / \gcd(k_i, m)$.
+3. More generally, let $\sigma = c_1 c_2 \cdots c_r \in S_n$ be a product of disjoint cycles $c_i$ of lengths $k_1, \dots, k_r$, fixed points included as cycles of length $1$, and let $m$ be an integer. Then $\sigma^m = c_1^m c_2^m \cdots c_r^m$, and the cycles of $\sigma^m$ are exactly the cycles of the permutations $c_i^m$: those of $c_i^m$ are $\gcd(k_i, m)$ disjoint cycles of length $k_i / \gcd(k_i, m)$, each lying inside the support of $c_i$. So the cycle type of $\sigma^m$ is obtained by replacing each $k_i$ with $\gcd(k_i, m)$ copies of $k_i / \gcd(k_i, m)$.
 
-<!-- unit: kind=theorem id=grp.permutations.order-from-cycle-type check=none -->
+<!-- unit: kind=theorem id=grp.permutations.order-from-cycle-type check=attacked -->
 **Theorem (the order is the lcm of the cycle lengths).** Let $\sigma \in S_n$ be a product of disjoint cycles of lengths $k_1, \dots, k_r$ (fixed points may be included as cycles of length $1$ or left out; it makes no difference). For an integer $m$, $\sigma^m = e$ exactly when every $k_i$ divides $m$. Consequently
 
 $$|\sigma| = \operatorname{lcm}(k_1, \dots, k_r),$$
@@ -112,17 +110,17 @@ with the convention that the lcm of no numbers is $1$, the order of the identity
 
 The hypothesis that the cycles are disjoint is needed: [[grp.permutations.false-lcm-for-overlapping-cycles]].
 
-<!-- unit: kind=theorem id=grp.permutations.count-by-cycle-type check=none -->
+<!-- unit: kind=theorem id=grp.permutations.count-by-cycle-type check=attacked -->
 **Theorem (the number of permutations of a given cycle type).** Let $m_1, \dots, m_n$ be non-negative integers with $\sum_i i\, m_i = n$. The number of permutations in $S_n$ with exactly $m_i$ cycles of length $i$ for each $i$, fixed points counted as cycles of length $1$, is
 
 $$\frac{n!}{\prod_{i=1}^{n} i^{m_i}\, m_i!} .$$
 
 In particular, for $2 \le k \le n$ the number of $k$-cycles in $S_n$ (type $1^{n-k} k^1$) is $\dfrac{n!}{k\,(n-k)!} = \dbinom{n}{k}(k-1)!$, and the number of $n$-cycles is $(n-1)!$.
 
-<!-- unit: kind=theorem id=grp.permutations.squares-in-sn check=none -->
+<!-- unit: kind=theorem id=grp.permutations.squares-in-sn check=attacked -->
 **Theorem (which permutations are squares).** A permutation $\sigma \in S_n$ equals $\tau^2$ for some $\tau \in S_n$ if and only if, for every even $\ell$, the number $m_\ell(\sigma)$ of cycles of $\sigma$ of length $\ell$ is even. Cycles of odd length, fixed points among them, are not constrained.
 
-<!-- unit: kind=definition id=grp.permutations.landau-function check=script -->
+<!-- unit: kind=definition id=grp.permutations.landau-function check=attacked,script -->
 **Definition (Landau's function).** For $n \ge 1$ let $g(n)$ be the largest order of an element of $S_n$. Every partition of $n$ is the cycle type of some element of $S_n$ (write the parts as cycles on consecutive blocks of points), so by [[grp.permutations.order-from-cycle-type]]
 
 $$g(n) = \max \lbrace \operatorname{lcm}(\lambda_1, \dots, \lambda_r) : \lambda_1 + \dots + \lambda_r = n,\ \lambda_i \ge 1 \rbrace .$$
@@ -137,7 +135,7 @@ A partition attaining each value is in [[grp.permutations.eg-order-landau-table]
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k of=grp.permutations.power-of-a-cycle check=none -->
+<!-- unit: kind=proof id=grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k of=grp.permutations.power-of-a-cycle check=attacked -->
 **Proof A of the theorem on powers of a cycle: the cycle is adding $1$ modulo $k$.**
 
 *Idea.* Name the points of the cycle by the integers modulo $k$. Then $c$ is $x \mapsto x + 1$, its $m$-th power is $x \mapsto x + m$, and the orbits of adding $m$ are the cosets of the subgroup of $\mathbb{Z}/k$ generated by $m$.
@@ -153,8 +151,8 @@ Fix $x$ and put $L = k/d$. The points $x, x + m, \dots, x + (L-1)m$ are distinct
 *Uses.* [[grp.permutations.cycle]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.cycle-decomposition]], Bezout's identity for integers.
 *Packaging.* Direct; part 1 by induction on $j$.
 
-<!-- unit: kind=proof id=grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power of=grp.permutations.power-of-a-cycle check=none -->
-**Proof B of part 2: the cycle permutes the cycles of its own power.**
+<!-- unit: kind=proof id=grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power of=grp.permutations.power-of-a-cycle check=attacked -->
+**Proof B of the first sentence of part 2 (the number and length of the cycles of $c^m$, without the formula for them): the cycle permutes the cycles of its own power.**
 
 *Idea.* The cycle $c$ commutes with $c^m$, so it carries each cycle of $c^m$ onto another cycle of $c^m$, and it moves round all of its support. So all cycles of $c^m$ on the support have one length $L$. Then $L$ is the order of $c^m$, which is known to be $k/d$.
 
@@ -169,9 +167,9 @@ Let $A$ be the support of $c$ and $h = c^m$. By part 1 (whose proof is the induc
 *Uses.* Part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They rest on different ideas. Proof A computes: it names the points by $\mathbb{Z}/k$ and writes each cycle of $c^m$ down, so it gives the explicit formula for the cycles and does not need the formula for the order of a power; in fact it reproves that formula in this case, since $|c^m|$ is visibly $k/d$. Proof B computes nothing: it uses a symmetry (the cycle commutes with its power and moves round its whole support) to see that all cycles of $c^m$ have the same length, and then borrows the order of $c^m$ from [[grp.foundations.order-of-power]]. Proof B generalises: whenever a permutation $h$ commutes with a permutation that is transitive on a set $A$ preserved by $h$, all cycles of $h$ on $A$ have the same length. Proof A does not show that, and Proof B does not tell you which points share a cycle.
+**Comparing the two proofs.** They rest on different ideas. Proof A computes: it names the points by $\mathbb{Z}/k$ and writes each cycle of $c^m$ down, so it gives the explicit formula for the cycles and does not need the formula for the order of a power; in fact it reproves that formula in this case: by part 1, $c^{jm}$ is $x \mapsto x + jm$, which is the identity exactly when $k$ divides $jm$, that is, when $k/d$ divides $j(m/d)$, that is (as $k/d$ and $m/d$ are coprime) when $k/d$ divides $j$; so $|c^m| = k/d$. Proof B computes nothing: it uses a symmetry (the cycle commutes with its power and moves round its whole support) to see that all cycles of $c^m$ have the same length, and then borrows the order of $c^m$ from [[grp.foundations.order-of-power]]. Proof B generalises: whenever a permutation $h$ commutes with a permutation that is transitive on a set $A$ preserved by $h$, all cycles of $h$ on $A$ have the same length. Proof A does not show that, and Proof B does not tell you which points share a cycle.
 
-<!-- unit: kind=proof id=grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately of=grp.permutations.order-from-cycle-type check=none -->
+<!-- unit: kind=proof id=grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately of=grp.permutations.order-from-cycle-type check=attacked -->
 **Proof A of the order theorem: power the cycles separately.**
 
 *Idea.* Disjoint cycles commute, so the $m$-th power of $\sigma$ is the product of the $m$-th powers of its cycles. These have disjoint supports, and a product of permutations with disjoint supports is the identity only when every factor is.
@@ -185,7 +183,7 @@ So $\sigma^m = e$ exactly when $m$ is a common multiple of $k_1, \dots, k_r$. Th
 *Uses.* [[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]], [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point of=grp.permutations.order-from-cycle-type check=none -->
+<!-- unit: kind=proof id=grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point of=grp.permutations.order-from-cycle-type check=attacked -->
 **Proof B of the order theorem: ask which powers fix each point.**
 
 *Idea.* A permutation is the identity when it fixes every point. A point in a cycle of length $k$ comes back to itself under $\sigma^m$ exactly when $k$ divides $m$.
@@ -197,9 +195,9 @@ Now $\sigma^m = e$ exactly when $\sigma^m$ fixes every point, that is, exactly w
 *Uses.* Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** These are two ideas, not one idea twice. Proof A is algebra in the group: it factorises $\sigma$ into commuting pieces and needs two facts, that the pieces commute and that their supports are disjoint; it is the move recorded as [[tech.compute-order-as-lcm]], and it carries over to elements of a direct product and to commuting elements whose cyclic subgroups meet only in $e$. Proof B never multiplies permutations: it looks at one point at a time and needs only the orbits of $\langle \sigma \rangle$. It therefore works for any permutation of any set, finite or not, whose orbits under $\langle \sigma \rangle$ are finite with bounded sizes, and for any element of a group acting faithfully on a set: the order is the lcm of the sizes of the orbits of the cyclic group it generates. Proof A hides that only orbit sizes matter; Proof B hides the group structure that Proof A exploits.
+**Comparing the two proofs.** These are two ideas, not one idea twice. Proof A is algebra in the group: it factorises $\sigma$ into commuting pieces and needs two facts, that the pieces commute and that their supports are disjoint; it is the move recorded as [[tech.compute-order-as-lcm]], and it carries over to elements of a direct product and to two commuting elements whose cyclic subgroups meet only in $e$. For three or more commuting elements it is not enough that their cyclic subgroups meet pairwise only in $e$: in $S_4$ the elements $x = (1\,2)(3\,4)$, $y = (1\,3)(2\,4)$ and $z = (1\,4)(2\,3)$ commute, each has order $2$, any two of $\langle x \rangle, \langle y \rangle, \langle z \rangle$ meet only in $e$, and yet $xyz = e$. What is needed is that each cyclic subgroup meets the subgroup generated by the others only in $e$, and disjoint supports guarantee that. Proof B never multiplies permutations: it looks at one point at a time and needs only the orbits of $\langle \sigma \rangle$. It therefore works for any permutation of any set, finite or not, whose orbits under $\langle \sigma \rangle$ are finite with bounded sizes, and for any element $g$ of a group acting faithfully on a set, provided the orbits of $\langle g \rangle$ are finite with bounded sizes: then the order of $g$ is the lcm of those sizes. (If some orbit is infinite, or the sizes are unbounded, no positive power of $g$ fixes every point, and $g$ has infinite order.) Proof A hides that only orbit sizes matter; Proof B hides the group structure that Proof A exploits.
 
-<!-- unit: kind=proof id=grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide of=grp.permutations.count-by-cycle-type check=none -->
+<!-- unit: kind=proof id=grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide of=grp.permutations.count-by-cycle-type check=attacked -->
 **Proof A of the counting theorem: fill a template and divide.**
 
 *Idea.* Write down a fixed pattern of empty brackets with the right lengths. Filling it with $1, \dots, n$ can be done in $n!$ ways, each filling spells out a permutation of the right type, and every such permutation is spelled out by the same number of fillings.
@@ -220,7 +218,7 @@ For a $k$-cycle in $S_n$, $m_k = 1$ and $m_1 = n - k$, so $P = k \cdot (n-k)!$ a
 *Uses.* [[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].
 *Packaging.* Direct: a count of one set (the fillings) in two ways.
 
-<!-- unit: kind=proof id=grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn of=grp.permutations.count-by-cycle-type check=none -->
+<!-- unit: kind=proof id=grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn of=grp.permutations.count-by-cycle-type check=attacked -->
 **Proof B of the counting theorem: choose the cycles one after another.**
 
 *Idea.* Choose the support of each cycle in turn by a binomial coefficient, arrange each chosen set into a cycle, then forget the order in which cycles of equal length were chosen.
@@ -240,7 +238,7 @@ since the product of binomial coefficients telescopes to the multinomial coeffic
 
 **Comparing the two proofs.** Proof B builds a permutation by a sequence of choices and multiplies; Proof A starts from all $n!$ arrangements and divides once by the number of ways to rewrite one permutation. Both end with a division by $\prod m_i!$ for the order of cycles of equal length, so they share that step; the difference is in how the factor $\prod i^{m_i}$ appears (as rotations of a written cycle in Proof A, as $\ell!/(\ell-1)!$ in Proof B). Proof A shows more. The $P = \prod_i i^{m_i} m_i!$ ways of rewriting a permutation in the template are themselves the effect of permutations that commute with it: rotating a written cycle is applying a power of that cycle, and swapping two brackets of equal length is a relabelling that carries one cycle to the other. That is the first sign that $P$ is the order of the centraliser ([[grp.permutations.centraliser-of-permutation]]), and the count is orbit–stabiliser in disguise. Proof B is the one to adapt when the cycles must satisfy extra conditions, for instance when only some points may be moved.
 
-<!-- unit: kind=proof id=grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave of=grp.permutations.squares-in-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave of=grp.permutations.squares-in-sn check=attacked -->
 **Proof of the criterion for squares: square each cycle, then interleave.**
 
 *Idea.* Squaring keeps a cycle of odd length a single cycle and splits a cycle of even length $2\ell$ into two cycles of length $\ell$. Conversely an odd cycle is the square of one of its own powers, and two cycles of the same length $\ell$ interleave into one cycle of length $2\ell$ whose square is their product.
@@ -263,7 +261,7 @@ The choice $u = (L+1)/2$ is the inverse of $2$ modulo $L$; it is the move [[tech
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-order-census-s4-s5 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-order-census-s4-s5 check=attacked,script -->
 **Example (the elements of $S_4$ and $S_5$ by cycle type and order).** The counting theorem gives the size of each type, and the order theorem gives its order.
 
 | Type in $S_4$ | Number | Order |
@@ -279,28 +277,28 @@ So $S_4$ has $1$ element of order $1$, $9$ of order $2$, $8$ of order $3$ and $6
 | Type in $S_5$ | Number | Order |
 |---|---|---|
 | $1^5$ | $1$ | $1$ |
-| $1^3 2^1$ | $10$ | $2$ |
+| $1^3 2^1$ | $120/(6 \cdot 2) = 10$ | $2$ |
 | $1^1 2^2$ | $120/(4 \cdot 2) = 15$ | $2$ |
-| $1^2 3^1$ | $20$ | $3$ |
+| $1^2 3^1$ | $120/(2 \cdot 3) = 20$ | $3$ |
 | $2^1 3^1$ | $120/(2 \cdot 3) = 20$ | $6$ |
 | $1^1 4^1$ | $120/4 = 30$ | $4$ |
 | $5^1$ | $120/5 = 24$ | $5$ |
 
 So $S_5$ has $1, 25, 20, 30, 24, 20$ elements of orders $1, 2, 3, 4, 5, 6$. The $20$ elements of order $6$ are the products of a $3$-cycle and a disjoint transposition, which do not exist in $S_4$.
 
-<!-- unit: kind=example id=grp.permutations.eg-order-powers-of-a-6-cycle check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-order-powers-of-a-6-cycle check=attacked,script -->
 **Example (the powers of a $6$-cycle).** Let $c = (1\,2\,3\,4\,5\,6)$. By part 2 of [[grp.permutations.power-of-a-cycle]], $c^m$ has $\gcd(6, m)$ cycles of length $6/\gcd(6, m)$:
 
 $$c^2 = (1\,3\,5)(2\,4\,6), \quad c^3 = (1\,4)(2\,5)(3\,6), \quad c^4 = (1\,5\,3)(2\,6\,4), \quad c^5 = (1\,6\,5\,4\,3\,2), \quad c^6 = e .$$
 
 The types are $6^1$, $3^2$, $2^3$, $3^2$, $6^1$, $1^6$, following $\gcd(6, m) = 1, 2, 3, 2, 1, 6$. Only $c$ and $c^5 = c^{-1}$ are $6$-cycles, the powers with exponent coprime to $6$.
 
-<!-- unit: kind=example id=grp.permutations.eg-order-square-roots check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-order-square-roots check=attacked,script -->
 **Example (square roots, and a permutation with none).** The permutation $(1\,2)(3\,4)$ in $S_4$ has exactly two square roots, $(1\,3\,2\,4)$ and $(1\,4\,2\,3)$: each interleaves the two transpositions as in the proof of [[grp.permutations.squares-in-sn]], and a direct check of $S_4$ finds no others (elements of order $1$, $2$ or $3$ square to elements of order $1$ or $3$, and the six $4$-cycles square to the three products of two transpositions, two to each).
 
 The permutation $(1\,2)(3\,4)(5\,6)$ has three cycles of length $2$, an odd number, so it is not a square in $S_6$. Nor is it a square in $S_7$, $S_8$ or any larger $S_n$: extra points are fixed points, cycles of length $1$, and the number of $2$-cycles stays three. The different permutation $(1\,2)(3\,4)(5\,6)(7\,8)$ in $S_8$, with four $2$-cycles, is a square, for instance of $(1\,3\,2\,4)(5\,7\,6\,8)$.
 
-<!-- unit: kind=example id=grp.permutations.eg-order-landau-table check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-order-landau-table check=attacked,script -->
 **Example (Landau's function up to $12$, with a partition attaining each value).**
 
 | $n$ | $g(n)$ | A partition of $n$ with that lcm |
@@ -318,12 +316,12 @@ The permutation $(1\,2)(3\,4)(5\,6)$ has three cycles of length $2$, an odd numb
 | $11$ | $30$ | $6 + 5$, or $5 + 3 + 2 + 1$ |
 | $12$ | $60$ | $5 + 4 + 3$ |
 
-The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and from $n = 5$ on its value can exceed $n$. The maximality of each value was checked by listing all partitions; Exercise 7 gives a proof for $n = 10$ that a reader can carry out by hand.
+The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and $g(n) > n$ exactly for $n = 5$ and for every $n \ge 7$ (Exercise 20). The maximality of each value was checked by listing all partitions; Exercise 7 gives a proof for $n = 10$ that a reader can carry out by hand.
 
-<!-- unit: kind=example id=grp.permutations.eg-order-no-element-of-order-6-in-s4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-order-no-element-of-order-6-in-s4 check=attacked,script -->
 **Non-example ($S_4$ has no element of order $6$).** The number $6$ divides $|S_4| = 24$, so Lagrange's theorem ([[grp.cosets.lagrange]]) does not rule out an element of order $6$. But an element of order $6$ needs cycle lengths with lcm $6$, so either a cycle of length $6$ or a cycle of length $3$ and one of even length; both need at least $5$ points. The partitions of $4$ have lcm $1$, $2$, $3$ or $4$, and those are the only element orders in $S_4$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-order-is-product-of-lengths check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-order-is-product-of-lengths check=attacked,script -->
 **False: "the order of a permutation is the product of its cycle lengths."**
 
 *Why it is tempting.* It is right whenever the lengths are pairwise coprime, as in $(1\,2\,3)(4\,5)$ of order $6 = 3 \cdot 2$, which is the first example most people compute.
@@ -332,7 +330,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 *Where the argument fails.* The product of the lengths is a common multiple of them, so it is an exponent that gives $e$; but the order is the least such exponent, and the least common multiple is smaller as soon as two lengths share a factor.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-order-at-most-n check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-order-at-most-n check=attacked,script -->
 **False: "an element of $S_n$ has order at most $n$."**
 
 *Why it is tempting.* A single cycle has length at most $n$ and order equal to its length, and in $S_1, \dots, S_4$ the largest order is $n$, attained by an $n$-cycle.
@@ -341,7 +339,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 *Where the argument fails.* The order is the lcm of the cycle lengths, and an lcm of numbers adding up to $n$ can exceed $n$ when the numbers are coprime: $3 + 2 = 5$ but $3 \cdot 2 = 6$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-lcm-for-overlapping-cycles check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-lcm-for-overlapping-cycles check=attacked,script -->
 **False: "the order of any product of cycles is the lcm of their lengths."** (The hypothesis "disjoint" of [[grp.permutations.order-from-cycle-type]], dropped.)
 
 *Why it is tempting.* The theorem is usually remembered as "lcm of the cycle lengths", and a product of cycles written down need not be in disjoint form.
@@ -350,7 +348,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 *Where the argument fails.* Both proofs of the theorem use disjointness: Proof A to know that the factors commute and that each moves only its own points, Proof B to know that $\sigma$ agrees with one cycle on that cycle's support. For overlapping cycles neither holds; the product must first be rewritten in disjoint form, and its cycle lengths can be unrelated to those of the factors.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-same-order-same-type check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-same-order-same-type check=attacked,script -->
 **False: "two elements of $S_n$ of the same order have the same cycle type."**
 
 *Why it is tempting.* The cycle type determines the order, and for small $n$ the converse happens to hold.
@@ -359,7 +357,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 *Where the argument fails.* The map from types to orders is "take the lcm of the parts", and different partitions can have the same lcm, here $(2, 1, 1)$ and $(2, 2)$. The two elements are therefore not conjugate either, a point taken up in [[grp.permutations.false-same-order-conjugate]].
 
-<!-- unit: kind=false-statement id=grp.permutations.false-power-of-a-cycle-is-a-cycle check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-power-of-a-cycle-is-a-cycle check=attacked,script -->
 **False: "every power of a cycle is a cycle or the identity."**
 
 *Why it is tempting.* The powers of a $3$-cycle or of a $5$-cycle are all cycles or the identity, and a power of a cycle moves only points of the cycle.
@@ -368,7 +366,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 *Where the argument fails.* Part 2 of [[grp.permutations.power-of-a-cycle]]: $c^m$ is a single cycle only when $\gcd(k, m) = 1$ (or the identity when $k$ divides $m$). For a prime length $k$ every exponent is coprime to $k$ or a multiple of it, which is why prime-length examples mislead.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-every-permutation-is-a-square check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-every-permutation-is-a-square check=attacked,script -->
 **False: "every permutation has a square root in $S_n$."**
 
 *Why it is tempting.* In a cyclic group of odd order every element is a square, and every cycle of odd length is the square of a power of itself.
@@ -379,7 +377,7 @@ The function is not strictly increasing ($g(5) = g(6)$ and $g(10) = g(11)$), and
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Write each permutation as a product of disjoint cycles and give its order.
 
 (a) The permutation of $\lbrace 1, \dots, 8 \rbrace$ in two-line notation
@@ -407,7 +405,7 @@ $$\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 7 & 5 & 8 & 1 & 6 & 2 & 4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** List every power of each cycle, the identity included, in disjoint cycle notation.
 
 (a) $c = (1\,3\,2\,4)$ in $S_4$.
@@ -418,33 +416,33 @@ $$\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 7 & 5 & 8 & 1 & 6 & 2 & 4
 
 **Answer.** (a) $c$, $c^2 = (1\,2)(3\,4)$, $c^3 = (1\,4\,2\,3)$, $c^4 = e$. (b) $d$, $d^2 = (1\,2\,3\,4\,5)$, $d^3 = (1\,5\,4\,3\,2)$, $d^4 = (1\,3\,5\,2\,4)$, $d^5 = e$.
 
-Write the cycle as $(a_0\,a_1\,\dots\,a_{k-1})$; by part 2 of [[grp.permutations.power-of-a-cycle]] the $m$-th power sends $a_i$ to $a_{i+m}$, so its cycles are read by stepping $m$ places along the bracket.
+Write the cycle as $(a_0\,a_1\,\dots\,a_{k-1})$; by part 1 of [[grp.permutations.power-of-a-cycle]] the $m$-th power sends $a_i$ to $a_{i+m}$, so its cycles are read by stepping $m$ places along the bracket.
 
 (a) Here $a_0, a_1, a_2, a_3 = 1, 3, 2, 4$. Stepping two places: $1 \to 2 \to 1$ and $3 \to 4 \to 3$, so $c^2 = (1\,2)(3\,4)$, two cycles as $\gcd(4, 2) = 2$. Stepping three places is stepping one place backwards, so $c^3 = c^{-1} = (1\,4\,2\,3)$. Since $c$ has order $4$, $c^4 = e$, and the powers repeat from there.
 
 (b) Here $a_0, \dots, a_4 = 1, 4, 2, 5, 3$. Every exponent from $1$ to $4$ is coprime to $5$, so every non-trivial power is a $5$-cycle. Stepping two places from $1$: $1, 2, 3, 4, 5$, so $d^2 = (1\,2\,3\,4\,5)$. Stepping three: $1, 5, 4, 3, 2$, so $d^3 = (1\,5\,4\,3\,2)$. Stepping four, that is one backwards: $d^4 = d^{-1} = (1\,3\,5\,2\,4)$. And $d^5 = e$.
 
-**Techniques.** None from the registry. The solution reads each power off part 2 of [[grp.permutations.power-of-a-cycle]], stepping $m$ places along the cycle, which is the model of a $k$-cycle as adding $1$ modulo $k$.
+**Techniques.** None from the registry. The solution reads each power off part 1 of [[grp.permutations.power-of-a-cycle]], stepping $m$ places along the cycle, which is the model of a $k$-cycle as adding $1$ modulo $k$.
 
 **Where else.** The same stepping gives the cycles of a rotation of a regular polygon ([[grp.zoo.dn]]), and the cycles of the map $x \mapsto x + m$ on $\mathbb{Z}/k$ are the cosets of the subgroup generated by $m$ ([[grp.foundations.subgroups-of-cyclic]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.03 form=compute marking=rule level=1 check=none -->
-**Exercise 3.** (a) How many $3$-cycles are there in $S_5$, and how many $4$-cycles in $S_6$? Give a formula for the number of $k$-cycles in $S_n$, and for the number of $n$-cycles.
-(b) How many elements of $S_6$ are products of three disjoint transpositions? Of $S_8$, of four? Give a formula for the number of elements of $S_{2m}$ that are products of $m$ disjoint transpositions.
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.03 form=compute marking=rule level=1 check=attacked -->
+**Exercise 3.** (a) How many $3$-cycles are there in $S_5$, how many $4$-cycles in $S_6$, and how many $7$-cycles in $S_7$?
+(b) How many elements of $S_6$ are products of three disjoint transpositions? Of $S_8$, of four? Give a formula for the number of elements of $S_{2r}$ that are products of $r$ disjoint transpositions.
 (c) How many elements of $S_6$ have cycle type $3^2$? How many have type $1^2 2^2$?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $20$ and $90$; $\binom{n}{k}(k-1)!$ $k$-cycles and $(n-1)!$ $n$-cycles. (b) $15$ and $105$; $(2m)!/(2^m m!) = 1 \cdot 3 \cdot 5 \cdots (2m-1)$. (c) $40$ and $45$.
+**Answer.** (a) $20$, $90$ and $720$. (b) $15$ and $105$; $(2r)!/(2^r r!) = 1 \cdot 3 \cdot 5 \cdots (2r-1)$. (c) $40$ and $45$.
 
 All of these are [[grp.permutations.count-by-cycle-type]], $n!/\prod_i i^{m_i} m_i!$.
 
-(a) A $k$-cycle chooses its $k$ points in $\binom{n}{k}$ ways and arranges them in a cycle in $(k-1)!$ ways (write the least point first and order the rest), so there are $\binom{n}{k}(k-1)!$. For $n = 5$, $k = 3$: $10 \cdot 2 = 20$. For $n = 6$, $k = 4$: $15 \cdot 6 = 90$. For $k = n$: $(n-1)!$.
+(a) A $k$-cycle chooses its $k$ points in $\binom{n}{k}$ ways and arranges them in a cycle in $(k-1)!$ ways (write the least point first and order the rest), so there are $\binom{n}{k}(k-1)!$. For $n = 5$, $k = 3$: $10 \cdot 2 = 20$. For $n = 6$, $k = 4$: $15 \cdot 6 = 90$. For $k = n = 7$: $\binom{7}{7} \cdot 6! = 720$.
 
-(b) Type $2^m$ in $S_{2m}$: $(2m)!/(2^m m!)$. Pair the point $1$ with one of the $2m - 1$ others, then the least unpaired point with one of the $2m - 3$ remaining, and so on, which gives the same number as the product $1 \cdot 3 \cdots (2m-1)$. For $m = 3$: $720/48 = 15$. For $m = 4$: $40320/384 = 105$.
+(b) Type $2^r$ in $S_{2r}$: $(2r)!/(2^r r!)$. Pair the point $1$ with one of the $2r - 1$ others, then the least unpaired point with one of the $2r - 3$ remaining, and so on, which gives the same number as the product $1 \cdot 3 \cdots (2r-1)$. For $r = 3$: $720/48 = 15$. For $r = 4$: $40320/384 = 105$.
 
 (c) Type $3^2$: $720/(3^2 \cdot 2!) = 40$. Type $1^2 2^2$: $720/(1^2 \cdot 2! \cdot 2^2 \cdot 2!) = 45$.
 
@@ -454,7 +452,7 @@ All of these are [[grp.permutations.count-by-cycle-type]], $n!/\prod_i i^{m_i} m
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** For each $d$, how many elements of order $d$ does $S_6$ have?
 
 <details>
@@ -486,7 +484,7 @@ Adding by order: $15 + 45 + 15 = 75$, $40 + 40 = 80$, $90 + 90 = 180$, $144$, $1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.05 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.05 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 (a) If $\sigma \in S_n$ satisfies $\sigma^{12} = e$ and $\sigma^{18} = e$, then $\sigma^6 = e$.
@@ -522,8 +520,8 @@ Adding by order: $15 + 45 + 15 = 75$, $40 + 40 = 80$, $90 + 90 = 180$, $144$, $1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.06 form=example-hunt marking=rule level=2 check=script -->
-**Exercise 6.** For each $m$ in the list $6, 10, 12, 15, 30, 9$, find the smallest $n$ such that $S_n$ has an element of order $m$, give such an element, and prove that no smaller $n$ will do.
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.06 form=example-hunt marking=rule level=2 check=attacked,script -->
+**Exercise 6.** For each $m$ in the list $6, 10, 12, 15, 30, 9$, find the smallest $n$ such that $S_n$ has an element of order $m$, and give such an element.
 
 <details>
 <summary>Solution</summary>
@@ -540,8 +538,8 @@ In each case write $m = q_1 q_2 \cdots q_s$ with the $q_j$ powers of distinct pr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.07 form=compute marking=rule level=2 check=script -->
-**Exercise 7.** Find the largest order of an element of $S_{10}$, and prove that no element has a larger order.
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.07 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 7.** Find the largest order of an element of $S_{10}$, and an element of that order.
 
 <details>
 <summary>Solution</summary>
@@ -564,7 +562,7 @@ The prime powers at most $10$ are $2, 4, 8$; $3, 9$; $5$; $7$. A set containing 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $p$ be a prime and let $\sigma \in S_n$ have order $p$.
 
 (a) Prove that $\sigma$ is a product of one or more disjoint $p$-cycles.
@@ -592,7 +590,7 @@ For example, $S_6$ has $40 + 40 = 80$ elements of order $3$ ($r = 1, 2$) and $S_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.09 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.09 form=prove marking=judged level=1 check=attacked -->
 **Exercise 9.** Let $\sigma$ be a $k$-cycle with $k \ge 2$, and let $m$ be an integer.
 
 (a) Prove that $\sigma^m$ is a $k$-cycle if and only if $\gcd(k, m) = 1$.
@@ -614,7 +612,7 @@ For example, $S_6$ has $40 + 40 = 80$ elements of order $3$ ($r = 1, 2$) and $S_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Here is a claimed theorem with a proof. Exactly one step is wrong. Which, and why? Is the claimed theorem true?
 
 *Claim.* If $\sigma, \tau \in S_n$ commute, then $|\sigma\tau| = \operatorname{lcm}(|\sigma|, |\tau|)$.
@@ -636,7 +634,7 @@ For example, $S_6$ has $40 + 40 = 80$ elements of order $3$ ($r = 1, 2$) and $S_
 
 *When step 5 is right.* If $\langle \sigma \rangle \cap \langle \tau \rangle = \lbrace e \rbrace$, then $\sigma^m = \tau^{-m}$ lies in both and is $e$, and the claim holds. This happens when $\sigma$ and $\tau$ are disjoint, which is the case used in Proof A of [[grp.permutations.order-from-cycle-type]], and when $|\sigma|$ and $|\tau|$ are coprime ([[grp.foundations.commuting-coprime-orders]]). Steps 1 to 4 are correct for any commuting pair, so the order of a product of commuting permutations always divides the lcm of their orders.
 
-**Techniques.** [[tech.compute-order-as-lcm]]: the solution locates the hypothesis that the move needs, that the two cyclic subgroups meet only in $e$.
+**Techniques.** None from the registry. The solution does not compute an order as an lcm; it finds the step at which the move [[tech.compute-order-as-lcm]] needs its hypothesis, that the two cyclic subgroups meet only in $e$, and a witness where that hypothesis fails.
 
 **Where else.** The same step decides the order of an element of a direct product ([[grp.products.crt]]) and is the whole content of [[grp.foundations.commuting-coprime-orders]].
 
@@ -645,54 +643,65 @@ For example, $S_6$ has $40 + 40 = 80$ elements of order $3$ ($r = 1, 2$) and $S_
 <!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.11 form=order-lines marking=rule level=1 check=none -->
 **Exercise 11.** The lines below, put in the right order, prove that $S_n$ has exactly $(n-1)!$ $n$-cycles, for $n \ge 2$. Two lines do not belong to this proof. Give the order of the others.
 
-- (A) Every $n$-cycle $\sigma$ can be written in cycle notation with $1$ first, as $(1\,a_2\,a_3\,\dots\,a_n)$, and in only one way, since the entries after $1$ are forced to be $\sigma(1), \sigma^2(1), \dots, \sigma^{n-1}(1)$.
-- (B) In such an expression, $a_2, \dots, a_n$ is a list of the numbers $2, \dots, n$, each appearing exactly once.
-- (C) Conversely, every list of the numbers $2, \dots, n$, each appearing exactly once, gives an $n$-cycle $(1\,a_2\,\dots\,a_n)$.
-- (D) The $n$-cycles obtained in this way from two different lists are different, because by (A) the list can be read back from the $n$-cycle.
-- (E) There are $(n-1)!$ such lists, so there are $(n-1)!$ $n$-cycles.
-- (X) Each $n$-cycle can be written in $n$ ways, by choosing which entry comes first, so the count must be divided by $n$.
-- (Y) An $n$-cycle has order $n$.
+- (A) Conversely, every list of the numbers $2, \dots, n$, each appearing exactly once, gives an $n$-cycle $(1\,a_2\,\dots\,a_n)$.
+- (B) An $n$-cycle has order $n$.
+- (C) Such a list is made by choosing $a_2$ among the $n - 1$ numbers $2, \dots, n$, then $a_3$ among the $n - 2$ numbers not yet used, and so on, down to one choice for $a_n$; so there are $(n-1)(n-2) \cdots 1 = (n-1)!$ lists, and as many $n$-cycles.
+- (D) Every $n$-cycle $\sigma$ can be written in cycle notation with $1$ first, as $(1\,a_2\,a_3\,\dots\,a_n)$, and in only one way, since the entries after $1$ are forced to be $\sigma(1), \sigma^2(1), \dots, \sigma^{n-1}(1)$.
+- (E) Each $n$-cycle can be written in $n$ ways, by choosing which entry comes first, so the count must be divided by $n$.
+- (F) The $n$-cycles obtained in this way from two different lists are different, because the way of writing an $n$-cycle with $1$ first is unique.
+- (G) In such an expression, $a_2, \dots, a_n$ is a list of the numbers $2, \dots, n$, each appearing exactly once.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** A, B, C, D, E. Lines X and Y do not belong.
+**Answer.** D, G, A, F, C. Lines B and E do not belong.
 
-(A) fixes a normal form for an $n$-cycle; (B) says what the normal form consists of; (C) gives the converse, so that normal forms and lists match; (D) says the matching is one to one, and it needs (C) to have produced $n$-cycles from lists; (E) counts.
+(D) fixes a normal form for an $n$-cycle, the way of writing it with $1$ first; (G) says what the normal form consists of, a list; (A) gives the converse, so that normal forms and lists match; (F) says that the matching is one to one, which needs (A) to have produced $n$-cycles from lists and (D) for the uniqueness it quotes; (C) counts the lists by successive choices and so counts the $n$-cycles. Lines (G) and (A) each refer back to the line before them ("such an expression", "conversely"), and (F) to the construction of (A), so no other order reads correctly.
 
-Line X belongs to a different proof, which counts all $n!$ lists of $1, \dots, n$ and divides by the $n$ ways of writing each cycle. In this proof the first entry is already fixed to be $1$, so dividing by $n$ again would give $(n-1)!/n$, which is wrong. Line Y is true but plays no part in the count.
+Line E belongs to a different proof, which counts all $n!$ lists of $1, \dots, n$ and divides by the $n$ ways of writing each cycle. In this proof the first entry is already fixed to be $1$, so dividing by $n$ again would give $(n-1)!/n$, which is wrong. Line B is true but plays no part in the count.
 
-**Techniques.** [[tech.count-by-successive-choices]].
+**Techniques.** [[tech.count-by-successive-choices]], in line (C).
 
-**Where else.** The general count of permutations of a given type ([[grp.permutations.count-by-cycle-type]], Proof B) uses the same normal form for each cycle; the divided count of line X is Proof A of the same theorem.
+**Where else.** The general count of permutations of a given type ([[grp.permutations.count-by-cycle-type]], Proof B) uses the same normal form for each cycle; the divided count of line E is Proof A of the same theorem.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.12 form=fill-step marking=rule level=2 check=none -->
-**Exercise 12.** Supply the missing step in this proof.
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.12 form=fill-step marking=rule level=2 check=script -->
+**Exercise 12.** One step is missing from this proof. Which of the four candidates (i)–(iv) below supplies it correctly?
 
-*Claim.* If $\sigma = \tau^2$ with $\tau \in S_n$, then for every even $\ell$ the number of cycles of $\sigma$ of length $\ell$ is even.
+*Claim.* Let $\sigma \in S_n$ with $n \ge 2$, and let $m$ be an integer. If $\sigma^m$ is an $n$-cycle, then $\sigma$ is an $n$-cycle.
 
-*Proof.* Write $\tau$ as a product of disjoint cycles, with fixed points as cycles of length $1$. Disjoint cycles commute, so $\sigma = \tau^2$ is the product of the squares of these cycles; the squares have disjoint supports, so the cycles of $\sigma$ are the cycles of the squares of the cycles of $\tau$. The square of a cycle of odd length $L$ is a single cycle of length $L$, and the square of a cycle of even length $L$ is two disjoint cycles of length $L/2$. Fix an even $\ell$.
+*Proof.* Let $y$ be any point. Since $\sigma^m$ is an $n$-cycle, the points $y, \sigma^m(y), \sigma^{2m}(y), \dots, \sigma^{(n-1)m}(y)$ are all $n$ points.
 
 **[missing step]**
 
-So the number of cycles of $\sigma$ of length $\ell$ is twice the number of cycles of $\tau$ of length $2\ell$, which is even. $\blacksquare$
+So the cycle of $\sigma$ through $y$ contains all $n$ points, and $\sigma$ is an $n$-cycle. $\blacksquare$
+
+- (i) Since $\sigma^m$ is an $n$-cycle, it has order $n$; so $\sigma$ has order $n$, and an element of order $n$ in $S_n$ is an $n$-cycle.
+- (ii) Each of these points lies in the cycle of $\sigma$ through $y$: that cycle is the set of points $\sigma^j(y)$ for integers $j$, and $\sigma^{im}(y)$ is one of them.
+- (iii) The points $\sigma^{im}(y)$ for $0 \le i \le n-1$ are different, so $\sigma$ has at least $n$ different powers.
+- (iv) By part 2 of the theorem on powers of a cycle, $\sigma^m$ is a product of $\gcd(n, m)$ cycles of length $n/\gcd(n, m)$; as it is one $n$-cycle, $\gcd(n, m) = 1$.
 
 <details>
 <summary>Solution</summary>
 
-**Missing step.** A cycle of $\tau$ of odd length $L$ contributes one cycle of $\sigma$ of odd length $L$, which is not $\ell$, since $\ell$ is even. A cycle of $\tau$ of even length $L$ contributes two cycles of length $L/2$, and $L/2 = \ell$ only when $L = 2\ell$. So every cycle of $\sigma$ of length $\ell$ comes from a cycle of $\tau$ of length $2\ell$, and each cycle of $\tau$ of length $2\ell$ gives exactly two of them.
+**Answer.** (ii).
 
-The point of the step is the first sentence: an even-length cycle of $\sigma$ can never come from an odd cycle of $\tau$. Without it, the last line would only count the $\ell$-cycles coming from $2\ell$-cycles, not all of them.
+(ii) is right. The cycle of $\sigma$ through $y$ is, as a set, the orbit $\lbrace \sigma^j(y) : j \in \mathbb{Z} \rbrace$ of $y$ under $\langle \sigma \rangle$ ([[grp.permutations.cycle-decomposition]]), and each point $\sigma^{im}(y)$ is in it, with $j = im$. Since these points are all $n$ points, that one cycle covers everything, which is the next line of the proof.
 
-**Techniques.** None from the registry. The step applies part 2 of [[grp.permutations.power-of-a-cycle]] with $m = 2$ to each cycle of $\tau$ and sorts by length.
+(i) is wrong twice. The order of $\sigma^m$ is $n$, but that does not make the order of $\sigma$ equal to $n$: it makes it a multiple of $n$ ([[grp.foundations.order-of-power]]). And even an element of order $n$ need not be an $n$-cycle: $(1\,2\,3)(4\,5)$ in $S_6$ has order $6$ and is not a $6$-cycle.
 
-**Where else.** This is the necessity half of [[grp.permutations.squares-in-sn]]; Exercise 18 makes the same argument for cubes.
+(iii) is true but does not lead to the conclusion: having $n$ different powers says that the order of $\sigma$ is at least $n$, and $(1\,2\,3)(4\,5)$ in $S_6$ has six different powers without being a $6$-cycle.
+
+(iv) is circular: part 2 is about a power of a single cycle, so applying it to $\sigma$ assumes that $\sigma$ is an $n$-cycle, which is what is to be proved.
+
+**Techniques.** None from the registry. The step uses only that a power of $\sigma$ keeps every point inside its cycle of $\sigma$.
+
+**Where else.** With the claim, Exercise 9(a) gives $\gcd(n, m) = 1$, and Exercise 9(c) then makes $\sigma$ a power of $\sigma^m$; this is the step used to find the centraliser of an $n$-cycle ([[grp.permutations.centraliser-of-n-cycle]]). Part 3 of [[grp.permutations.power-of-a-cycle]] gives the same fact for every power: each cycle of $\sigma^m$ lies inside the support of one cycle of $\sigma$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.13 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.13 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 13.** Let $\sigma = (1\,2\,3\,4\,5\,6\,7)(8\,9\,10\,11)(12\,13\,14)$ in $S_{14}$. Compute $\sigma^{-1}$, $\sigma^{100}$ and $\sigma^{-100}$, and find the least positive $m$ with $\sigma^m = \sigma^{100}$.
 
 <details>
@@ -712,22 +721,22 @@ The order is $\operatorname{lcm}(7, 4, 3) = 84$ by [[grp.permutations.order-from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.14 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.14 form=explore marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $t_n$ be the number of $x \in S_n$ with $x^2 = e$, the identity included.
 
 (a) Compute $t_n$ for $n = 1, \dots, 7$.
 (b) Find a formula for $t_n$ as a sum over the number of $2$-cycles.
-(c) Find a recurrence expressing $t_n$ in terms of $t_{n-1}$ and $t_{n-2}$, and prove it.
+(c) For $n \ge 3$, find a recurrence expressing $t_n$ in terms of $t_{n-1}$ and $t_{n-2}$, and prove it.
 (d) What can you say about the parity of $t_n$?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $1, 2, 4, 10, 26, 76, 232$. (b) $t_n = \sum_{r=0}^{\lfloor n/2 \rfloor} \dfrac{n!}{2^r\, r!\, (n - 2r)!}$. (c) $t_n = t_{n-1} + (n-1)\, t_{n-2}$ for $n \ge 2$, with $t_0 = t_1 = 1$. (d) $t_n$ is even for every $n \ge 2$.
+**Answer.** (a) $1, 2, 4, 10, 26, 76, 232$. (b) $t_n = \sum_{r=0}^{\lfloor n/2 \rfloor} \dfrac{n!}{2^r\, r!\, (n - 2r)!}$. (c) $t_n = t_{n-1} + (n-1)\, t_{n-2}$ for $n \ge 3$, starting from $t_1 = 1$ and $t_2 = 2$. (d) $t_n$ is even for every $n \ge 2$.
 
 (b) By [[grp.permutations.order-from-cycle-type]], $x^2 = e$ exactly when every cycle length divides $2$, that is, $x$ has type $1^{n-2r} 2^r$ for some $r$. By [[grp.permutations.count-by-cycle-type]] there are $n!/(2^r r! (n-2r)!)$ of that type. For $n = 4$: $1 + 6 + 3 = 10$; for $n = 6$: $1 + 15 + 45 + 15 = 76$; for $n = 7$: $1 + 21 + 105 + 105 = 232$.
 
-(c) Sort the solutions of $x^2 = e$ in $S_n$ by what happens to the point $n$. If $x(n) = n$, then $x$ restricts to a solution on the first $n - 1$ points, and every such solution extends by fixing $n$: $t_{n-1}$ of these. Otherwise $x(n) = j$ for one of the $n - 1$ points $j < n$, and then $x(j) = n$ because $x^2 = e$, so $(j\ n)$ is one of the $2$-cycles of $x$; removing it leaves a solution on the other $n - 2$ points, and every such solution extends by adding $(j\ n)$: $(n-1)\, t_{n-2}$ of these. So $t_n = t_{n-1} + (n-1) t_{n-2}$. Check: $t_7 = 76 + 6 \cdot 26 = 232$.
+(c) Let $n \ge 3$, so that $n - 1$ and $n - 2$ are at least $1$. Sort the solutions of $x^2 = e$ in $S_n$ by what happens to the point $n$. If $x(n) = n$, then $x$ restricts to a solution on the first $n - 1$ points, and every such solution extends by fixing $n$: $t_{n-1}$ of these. Otherwise $x(n) = j$ for one of the $n - 1$ points $j < n$, and then $x(j) = n$ because $x^2 = e$, so $(j\ n)$ is one of the $2$-cycles of $x$; removing it leaves a solution on the other $n - 2$ points, and every such solution extends by adding $(j\ n)$: $(n-1)\, t_{n-2}$ of these. So $t_n = t_{n-1} + (n-1) t_{n-2}$. Check: $t_7 = 76 + 6 \cdot 26 = 232$.
 
 (d) $t_2 = 2$ and $t_3 = 4$ are even, and if $t_{n-1}$ and $t_{n-2}$ are even then so is $t_n$, by (c); this covers all $n \ge 4$ by induction. A second reason, for those who know it: the solutions other than $e$ are the elements of order $2$, and in a group of even order the number of elements of order $2$ is odd.
 
@@ -739,7 +748,7 @@ The order is $\operatorname{lcm}(7, 4, 3) = 84$ by [[grp.permutations.order-from
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** The *exponent* of a finite group $G$ is the least positive integer $N$ with $g^N = e$ for every $g \in G$. Prove that the exponent of $S_n$ is $\operatorname{lcm}(1, 2, \dots, n)$. Find the exponent of $S_4$ and of $S_7$, and say whether $S_4$ has an element whose order equals its exponent.
 
 <details>
@@ -757,11 +766,11 @@ The exponent of $S_4$ is $\operatorname{lcm}(1, 2, 3, 4) = 12$, and of $S_7$ it 
 
 **Techniques.** None from the registry. The solution bounds the exponent from both sides using cycles of each length.
 
-**Where else.** In a finite abelian group some element has order equal to the exponent ([[grp.abelian.exponent]]); $S_4$ shows that this fails for non-abelian groups. The gap between the exponent and the largest order is the gap between $\operatorname{lcm}(1, \dots, n)$ and [[grp.permutations.landau-function]].
+**Where else.** In a finite abelian group some element has order equal to the exponent ([[grp.abelian.exponent]]); $S_4$ shows that this can fail for non-abelian groups. The gap between the exponent and the largest order is the gap between $\operatorname{lcm}(1, \dots, n)$ and [[grp.permutations.landau-function]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.16 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.16 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 16.** A deck of $52$ cards has positions $0, 1, \dots, 51$ from the top. A perfect *out-shuffle* cuts the deck into the top $26$ cards and the bottom $26$ and interleaves them exactly, the top card staying on top: the card at position $i \le 25$ moves to position $2i$, and the card at position $i \ge 26$ moves to position $2i - 51$. Find the cycle type of this permutation of the $52$ positions, and the least number of out-shuffles that bring every card back to its starting position.
 
 <details>
@@ -786,7 +795,7 @@ With position $51$ fixed, the type is $1^2 2^1 8^6$ (and $2 + 2 + 48 = 52$). By 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** (a) Which divisors of $24$ are orders of elements of $S_4$?
 (b) How many cyclic subgroups of order $3$ does $S_4$ have? Of order $4$? How many cyclic subgroups of order $5$ does $S_5$ have?
 
@@ -797,7 +806,7 @@ With position $51$ fixed, the type is $1^2 2^1 8^6$ (and $2 + 2 + 48 = 52$). By 
 
 (a) By [[grp.cosets.lagrange]] every element order divides $24$, whose divisors are $1, 2, 3, 4, 6, 8, 12, 24$. By [[grp.permutations.order-from-cycle-type]] the orders that occur are the lcms of the partitions of $4$: $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$ give $4, 3, 2, 2, 1$.
 
-(b) A cyclic subgroup of order $d$ has exactly $\varphi(d)$ elements of order $d$, its generators ([[grp.foundations.order-of-power]]), and each element of order $d$ generates exactly one cyclic subgroup of order $d$ ([[grp.foundations.subgroups-of-cyclic]]). So the number of cyclic subgroups of order $d$ is the number of elements of order $d$ divided by $\varphi(d)$. In $S_4$ there are $8$ elements of order $3$ and $6$ of order $4$ ([[grp.permutations.eg-order-census-s4-s5]]), giving $8/2 = 4$ and $6/2 = 3$ subgroups. In $S_5$ there are $24$ elements of order $5$, giving $24/4 = 6$ subgroups.
+(b) A cyclic subgroup of order $d$ has exactly $\varphi(d)$ elements of order $d$, its generators ([[grp.foundations.order-of-power]]), and each element $g$ of order $d$ lies in exactly one cyclic subgroup of order $d$, namely $\langle g \rangle$: a subgroup of order $d$ containing $g$ contains $\langle g \rangle$, which already has $d$ elements, so it equals $\langle g \rangle$. So the number of cyclic subgroups of order $d$ is the number of elements of order $d$ divided by $\varphi(d)$. In $S_4$ there are $8$ elements of order $3$ and $6$ of order $4$ ([[grp.permutations.eg-order-census-s4-s5]]), giving $8/2 = 4$ and $6/2 = 3$ subgroups. In $S_5$ there are $24$ elements of order $5$, giving $24/4 = 6$ subgroups.
 
 **Techniques.** [[tech.count-elements-by-order]].
 
@@ -805,7 +814,7 @@ With position $51$ fixed, the type is $1^2 2^1 8^6$ (and $2 + 2 + 48 = 52$). By 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.18 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.18 form=prove marking=judged level=3 check=attacked -->
 **Exercise 18.** Find a condition on the cycle type of $\sigma \in S_n$ that holds exactly when $\sigma = \tau^3$ for some $\tau \in S_n$, and prove it.
 
 <details>
@@ -820,7 +829,7 @@ With position $51$ fixed, the type is $1^2 2^1 8^6$ (and $2 + 2 + 48 = 52$). By 
 *Sufficiency.* Build $\tau$ cycle by cycle, on disjoint supports.
 
 - A cycle $c$ of $\sigma$ of length $\ell$ with $3 \nmid \ell$: since $\gcd(3, \ell) = 1$ there is an integer $u$ with $3u \equiv 1 \pmod \ell$. Then $\gcd(u, \ell) = 1$, so $c^u$ is an $\ell$-cycle on the support of $c$ by part 2, and $(c^u)^3 = c^{3u} = c$ because $c^\ell = e$.
-- For $3 \mid \ell$, sort the $\ell$-cycles of $\sigma$ into triples, possible by hypothesis. For $(a_0\,\dots\,a_{\ell-1})$, $(b_0\,\dots\,b_{\ell-1})$, $(c_0\,\dots\,c_{\ell-1})$, let $\rho = (a_0\,b_0\,c_0\,a_1\,b_1\,c_1\,\dots\,a_{\ell-1}\,b_{\ell-1}\,c_{\ell-1})$. Applying $\rho$ three times moves each entry three places along, so $a_i \mapsto a_{i+1}$, $b_i \mapsto b_{i+1}$, $c_i \mapsto c_{i+1}$, and $\rho^3$ is the product of the three cycles.
+- For $3 \mid \ell$, sort the $\ell$-cycles of $\sigma$ into triples, possible by hypothesis. For $(a_0\,\dots\,a_{\ell-1})$, $(b_0\,\dots\,b_{\ell-1})$, $(e_0\,\dots\,e_{\ell-1})$, let $\rho = (a_0\,b_0\,e_0\,a_1\,b_1\,e_1\,\dots\,a_{\ell-1}\,b_{\ell-1}\,e_{\ell-1})$. Applying $\rho$ three times moves each entry three places along, so $a_i \mapsto a_{i+1}$, $b_i \mapsto b_{i+1}$, $e_i \mapsto e_{i+1}$, and $\rho^3$ is the product of the three cycles.
 
 The cycles built have disjoint supports, so they commute, and the cube of their product is the product of their cubes, which is $\sigma$. $\blacksquare$
 
@@ -832,7 +841,7 @@ The same proof works for any prime $p$ in place of $3$: $\sigma$ is a $p$-th pow
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** (a) Let $\sigma \in S_n$ have $m_\ell$ cycles of length $\ell$ for each $\ell$, fixed points included. Prove that the number of $\tau \in S_n$ with $\tau^2 = \sigma$ is $\prod_\ell R_\ell(m_\ell)$, where for even $\ell$
 
 $$R_\ell(m) = \begin{cases} \dfrac{m!}{2^{m/2} (m/2)!}\, \ell^{m/2} & m \text{ even}, \\[1ex] 0 & m \text{ odd}, \end{cases}$$
@@ -846,7 +855,7 @@ $$R_\ell(m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \binom{m}{2j} \frac{(2j)!}{2^j\, 
 <details>
 <summary>Solution</summary>
 
-**(a)** Let $\tau^2 = \sigma$. By part 3 of [[grp.permutations.power-of-a-cycle]], each cycle of $\tau$ of odd length $L$ squares to one $L$-cycle of $\sigma$ on the same support, and each cycle of $\tau$ of even length $2\ell$ squares to two $\ell$-cycles of $\sigma$ whose supports together make up its own. So the cycles of $\tau$ sort the cycles of $\sigma$ into singletons (each an odd cycle of $\sigma$ with an odd cycle of $\tau$ on it) and pairs of equal length (two $\ell$-cycles of $\sigma$ with one $2\ell$-cycle of $\tau$ on their union). Even cycles of $\sigma$ must all be paired. Conversely, any such sorting, with a suitable cycle of $\tau$ on each part, gives a square root, since cycles on disjoint supports commute. So we count the sortings and, for each, the choices of cycles.
+**(a)** Let $\tau^2 = \sigma$. By part 3 of [[grp.permutations.power-of-a-cycle]], each cycle of $\tau$ of odd length $L$ squares to one $L$-cycle of $\sigma$ on the same support, and each cycle of $\tau$ of even length $2\ell$ squares to two $\ell$-cycles of $\sigma$ whose supports together make up its own. So the cycles of $\tau$ sort the cycles of $\sigma$ into singletons (each an odd cycle of $\sigma$ with an odd cycle of $\tau$ on it) and pairs of equal length (two $\ell$-cycles of $\sigma$ with one $2\ell$-cycle of $\tau$ on their union). Even cycles of $\sigma$ must all be paired. Conversely, any such sorting, with a suitable cycle of $\tau$ on each part, gives a square root, since cycles on disjoint supports commute. Different choices give different roots: $\tau$ determines the sorting, since its parts are the supports of the cycles of $\tau$, and on each part it determines the cycle placed there, which is its own cycle on that support. So we count the sortings and, for each, the choices of cycles.
 
 *A singleton.* Let $c$ be an odd $L$-cycle of $\sigma$. A cycle $\rho$ of length $L$ on its support with $\rho^2 = c$ is unique: $\rho$ has order $L$, so $\rho = \rho^{L+1} = (\rho^2)^{(L+1)/2} = c^{(L+1)/2}$, and that choice works, as in the proof of [[grp.permutations.squares-in-sn]]. One choice.
 
@@ -862,7 +871,7 @@ $$R_\ell(m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \binom{m}{2j} \frac{(2j)!}{2^j\, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.20 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.20 form=example-hunt marking=rule level=3 check=attacked -->
 **Exercise 20.** Find every $n \ge 1$ for which $S_n$ has an element whose order is greater than $n$.
 
 <details>
@@ -887,32 +896,85 @@ In each case the parts add to $n$. $\blacksquare$
 
 </details>
 
+<!-- unit: kind=exercise id=x.grp.permutations.order-and-cycle-type.21 form=true-false marking=rule level=2 check=script -->
+**Exercise 21.** True or false? Give a proof or a witness for each.
+
+(a) For $\sigma = (1\,2)(3\,4)(5\,6)(7\,8)(9\,10)$ in $S_{10}$, there are a $10$-cycle $\tau \in S_{10}$ and a positive integer $k$ with $\tau^k = \sigma$.
+(b) For $\sigma' = (1\,2)(3\,4)(5\,6)(7\,8)$ in $S_{10}$, there are a $10$-cycle $\tau \in S_{10}$ and a positive integer $k$ with $\tau^k = \sigma'$.
+
+<details>
+<summary>Solution</summary>
+
+**Answer.** (a) True: for instance $\tau = (1\,3\,5\,7\,9\,2\,4\,6\,8\,10)$ and $k = 5$. (b) False.
+
+(a) Write a $10$-cycle as $\tau = (a_0\,a_1\,\dots\,a_9)$. By part 1 of [[grp.permutations.power-of-a-cycle]], $\tau^5$ sends $a_i$ to $a_{i+5}$, indices modulo $10$, and so it sends $a_{i+5}$ back to $a_{i+10} = a_i$. Hence
+
+$$\tau^5 = (a_0\,a_5)(a_1\,a_6)(a_2\,a_7)(a_3\,a_8)(a_4\,a_9),$$
+
+five disjoint transpositions, as part 2 also says ($\gcd(10, 5) = 5$ cycles of length $2$). To get $\sigma$, put the first points of the transpositions of $\sigma$ in the first half of the bracket and their partners in the second half, in the same order: $a_0, \dots, a_4 = 1, 3, 5, 7, 9$ and $a_5, \dots, a_9 = 2, 4, 6, 8, 10$. This is the $\tau$ above, and $\tau^5 = (1\,2)(3\,4)(5\,6)(7\,8)(9\,10) = \sigma$.
+
+Which $k$ can occur? By part 2, $\tau^k$ has $\gcd(10, k)$ cycles of length $10/\gcd(10, k)$, so it has the type $2^5$ of $\sigma$ exactly when $\gcd(10, k) = 5$, that is, when $k$ is an odd multiple of $5$. For each such $k$, $k \equiv 5 \pmod{10}$, so $\tau^k = \tau^5 = \sigma$ for the $\tau$ above, since $\tau$ has order $10$.
+
+(b) Let $\tau$ be any $10$-cycle and $k$ any integer, and put $d = \gcd(10, k)$. By part 2 of [[grp.permutations.power-of-a-cycle]], $\tau^k$ is a product of $d$ disjoint cycles of length $10/d$ on the support of $\tau$, which is all ten points. So either $10/d = 1$ and $\tau^k = e$, or $10/d \ge 2$ and $\tau^k$ moves every point. But $\sigma'$ is not $e$ and fixes $9$ and $10$. So no power of a $10$-cycle is $\sigma'$.
+
+**Techniques.** None from the registry. Both parts read the cycles of a power off parts 1 and 2 of the theorem on powers of a cycle.
+
+**Where else.** Part (b) is the fact that every power of an $n$-cycle in $S_n$ other than $e$ fixes no point, as every element other than $e$ does in the left regular representation of a group ([[grp.permutations.regular-representation]]); here $\langle \tau \rangle$ is a copy of that representation of $C_{10}$. Part (a) reads a power backwards, as Exercise 9(c) does for a single cycle.
+
+</details>
+
 ## Techniques in this lesson
 
-**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements whose cyclic subgroups meet only in the identity is the lcm.** Used here in Proof A of [[grp.permutations.order-from-cycle-type]], where the commuting elements are disjoint cycles, and in Exercise 10, whose flawed step is exactly the hypothesis the move needs. Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]]; [[grp.abelian.exponent]].
+**[[tech.compute-order-as-lcm]]: the order of a product of two commuting elements whose cyclic subgroups meet only in the identity is the lcm of their orders.** For more than two commuting elements, each cyclic subgroup must meet the subgroup generated by the others only in the identity; meeting pairwise only in the identity is not enough (the witness is in the paragraph comparing the proofs of [[grp.permutations.order-from-cycle-type]]). Used here in Proof A of [[grp.permutations.order-from-cycle-type]], where the commuting elements are disjoint cycles, whose supports give the stronger condition. Exercise 10 does not make the move; its flawed step is the place where the move's hypothesis is needed. Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]]; [[grp.abelian.exponent]].
 
 **[[tech.count-two-ways]]: count one set in two ways.** Used in Proof A of [[grp.permutations.count-by-cycle-type]], where the fillings of a template are counted once directly ($n!$) and once by the permutation they give. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.actions.orbit-counting]]; [[grp.cosets.product-formula]].
 
-**[[tech.count-by-successive-choices]]: build the object one piece at a time and multiply.** Used in Proof B of [[grp.permutations.count-by-cycle-type]], and in Exercises 3, 11, 14 and 19. Where else: [[grp.linear.order-of-gl]]; [[grp.permutations.conjugacy-is-cycle-type]]; [[grp.pgroups.elementary-abelian]].
+**[[tech.count-by-successive-choices]]: build the object one piece at a time and multiply.** Used in Proof B of [[grp.permutations.count-by-cycle-type]], and in Exercises 3, 11 (line C), 14 and 19. Where else: [[grp.linear.order-of-gl]]; [[grp.permutations.conjugacy-is-cycle-type]]; [[grp.pgroups.elementary-abelian]].
 
 **[[tech.bezout-on-exponents]]: an exponent coprime to the order can be inverted.** Used in the proof of [[grp.permutations.squares-in-sn]] (an odd cycle is the square of its own $(L+1)/2$-th power), and in Exercises 9, 18 and 19. Where else: [[grp.foundations.order-of-power]]; [[grp.foundations.commuting-coprime-orders]]; [[grp.abelian.primary-decomposition]].
 
 **[[tech.count-elements-by-order]]: sort elements by order, with $\varphi(d)$ generators in each cyclic subgroup of order $d$.** Used in Exercise 17. Where else: [[grp.foundations.totient-sum]]; [[grp.foundations.cyclic-by-counting]].
 
-Three moves of this lesson are not in the registry, and are described here in words: modelling a $k$-cycle as $x \mapsto x + 1$ on $\mathbb{Z}/k$ (Proof A of [[grp.permutations.power-of-a-cycle]], Exercise 2); working cycle by cycle, that is, answering a question about $\sigma$ separately on each cycle and assembling the answers (the proofs of the order theorem, part 3 of the theorem on powers, the criterion for squares, Exercises 12, 13 and 18); and reducing an exponent modulo the order, here modulo each cycle length (Exercise 13). Exercises 1, 2, 4, 5, 6, 7, 8, 12, 13, 15, 16 and 20 use none of the registered techniques; each says so in its solution, with what it does instead.
+Three moves of this lesson are not in the registry, and are described here in words: modelling a $k$-cycle as $x \mapsto x + 1$ on $\mathbb{Z}/k$ (Proof A of [[grp.permutations.power-of-a-cycle]], Exercise 2); working cycle by cycle, that is, answering a question about $\sigma$ separately on each cycle and assembling the answers (the proofs of the order theorem, part 3 of the theorem on powers, the criterion for squares, Exercises 13 and 18); and reducing an exponent modulo the order, here modulo each cycle length (Exercise 13). Exercises 1, 2, 4, 5, 6, 7, 8, 10, 12, 13, 15, 16, 20 and 21 use none of the registered techniques; each says so in its solution, with what it does instead.
 
 ## Connections
 
 - **What the lesson uses.** The cycle decomposition and the fact that disjoint cycles commute ([[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]]), and from the cluster on foundations the description of the exponents that kill an element ([[grp.foundations.order-of-element]]) and the order of a power ([[grp.foundations.order-of-power]]), which Proof B of the theorem on powers borrows and Proof A reproves in this case.
-- **The same idea elsewhere.** The theorem on powers of a cycle is the formula $|g^m| = |g|/\gcd(|g|, m)$ seen as a picture: a $k$-cycle is $x \mapsto x+1$ on $\mathbb{Z}/k$, and the cycles of $c^m$ are the cosets of the subgroup generated by $m$. Proof A of the order theorem is the general rule for the order of a product of commuting elements whose cyclic subgroups meet only in the identity, as for elements of a direct product.
+- **The same idea elsewhere.** The theorem on powers of a cycle is the formula $|g^m| = |g|/\gcd(|g|, m)$ seen as a picture: a $k$-cycle is $x \mapsto x+1$ on $\mathbb{Z}/k$, and the cycles of $c^m$ are the cosets of the subgroup generated by $m$. Proof A of the order theorem is the general rule for the order of a product of two commuting elements whose cyclic subgroups meet only in the identity, as for elements of a direct product; for several commuting elements, each cyclic subgroup must meet the subgroup generated by the others only in the identity, which disjoint supports guarantee.
 - **What uses it.** Conjugacy in $S_n$ is decided by the cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so the counting theorem lists the class sizes, and the divisor $\prod i^{m_i} m_i!$ turns out to be the order of a centraliser ([[grp.permutations.centraliser-of-permutation]]). The census of orders is used whenever a subgroup of $S_n$ or $A_n$ is pinned down by its elements, as in [[grp.permutations.a5-census]] and [[grp.permutations.subgroups-of-a4]]; the fact of Exercise 8(c), that an element of prime order $p$ in $S_n$ with $n < 2p$ is a $p$-cycle, is the kind of step needed for [[grp.permutations.prime-degree-with-a-transposition]].
 - **What it is easily confused with.** Order and cycle type are different invariants: same order does not mean same type ([[grp.permutations.false-same-order-same-type]]), and so does not mean conjugate. The lcm rule needs disjoint cycles ([[grp.permutations.false-lcm-for-overlapping-cycles]]). Squares are constrained only by the cycles of even length, and adding fixed points never helps.
-- **What generalises it.** Proof B of the order theorem works for any element of any group acting faithfully on a set: its order is the lcm of the sizes of the orbits of the cyclic group it generates. Landau's function connects with the distribution of primes, which was not pursued here.
+- **What generalises it.** Proof B of the order theorem works for any element $g$ of any group acting faithfully on a set, provided the orbits of $\langle g \rangle$ are finite with bounded sizes: the order of $g$ is the lcm of those sizes. If some orbit is infinite or the sizes are unbounded, $g$ has infinite order. Landau's function connects with the distribution of primes, which was not pursued here.
 
 ## Check record
 
-**Writing.** Written by one agent on 4 December 2026. No second agent has attacked this lesson: no unit is marked `attacked`, and no objection has been raised or answered.
+**Writing.** Written by one agent on 4 December 2026, and attacked once, on 5 December 2026 (below).
 
-**Script.** `checks/order_cycle_type.py` defines its own permutations as tuples and its own product, with $(\sigma\tau)(i) = \sigma(\tau(i))$, and checks that convention first on $(1\,2)(1\,3) = (1\,3\,2)$. It asserts every concrete claim of the units marked `script`: the pair (every power listed, the first power fixing each point); the example permutation in the definition of cycle type; the table of Landau's function, against all partitions of $n \le 12$ and, for $n \le 7$, against all of $S_n$; the examples (the census of $S_4$ and $S_5$ by type and by order, the powers of a $6$-cycle, the two square roots of $(1\,2)(3\,4)$ and the absence of others, the absence of a square root of $(1\,2)(3\,4)(5\,6)$ in $S_6$, $S_7$ and $S_8$ and the root of $(1\,2)(3\,4)(5\,6)(7\,8)$, the partitions attaining Landau's function, the absence of an element of order $6$ in $S_4$); the witnesses of all six false statements, including the smallest-$n$ claims; and the answers to Exercises 1, 2, 4, 6, 7, 10, 13, 16 and 17.
+**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions, and recomputed every concrete claim; it found all the computations correct. It raised the twenty-one objections below (1 error, 6 gaps, 3 unclear, 11 nits). Every unit was examined. Units unchanged, or changed only as the objections asked, are marked `attacked`. Exercise 11, whose lines were relabelled and partly rewritten in answer to objections 11 and 12, and Exercise 12, rewritten in answer to objections 10 and 13, have not been attacked in their new form; nor has Exercise 21, added on 5 December 2026. Exercise 11 is marked `none`, and Exercises 12 and 21 `script`. The front matter, the Techniques section and the Connections section are not units; objections on them were fixed in place.
 
-It also asserts instances only, which do not earn the mark `script`: the three theorems on powers, orders and counts on all of $S_1, \dots, S_7$ (and powers of cycles up to length $12$ with all exponents from $-2k$ to $2k$); the criterion for squares on $S_1, \dots, S_7$; the formulas and statements of Exercises 3, 5, 8, 9, 11, 12, 14 and 15 on small cases; the criterion for cubes of Exercise 18 on $S_1, \dots, S_7$; the formula of Exercise 19 against brute force on every cycle type in $S_1, \dots, S_8$, with the four counts of part (b); and the case analysis of Exercise 20 for $n < 200$, with Landau's function for $n \le 60$.
+1. *unclear*, [[grp.permutations.pair-order-powers-return]]. The prompt ran two questions together. Fixed: "Why is the answer the product $3 \cdot 2 = 6$ in the first case, but not the product $4 \cdot 2 = 8$ in the second?"
+2. *gap*, [[grp.permutations.power-of-a-cycle]], part 3. It stated only the cycle type of $\sigma^m$, while later units cite it for $\sigma^m = c_1^m \cdots c_r^m$ and for the cycles of $\sigma^m$ lying on the supports of the $c_i$. Fixed: part 3 now states both, which Proof A already proves.
+3. *gap*, [[grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power]]. Titled a proof of part 2, it proves only the number and length of the cycles of $c^m$, not the displayed formula. Fixed: retitled as a proof of the first sentence of part 2, without the formula.
+4. *nit*, the paragraph comparing the proofs on powers (in [[grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power]]). "$|c^m|$ is visibly $k/d$" stood in for a reason. Fixed: the reason is given ($c^{jm} = e$ exactly when $k/d$ divides $j$).
+5. *error*, the paragraph comparing the proofs of the order theorem (in [[grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point]]), the Techniques entry for [[tech.compute-order-as-lcm]] and the Connections bullet "The same idea elsewhere". They said that the order of a product of commuting elements whose cyclic subgroups meet only in $e$ is the lcm of their orders, which is false for three elements: $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ in $S_4$. Fixed in all three places: the rule is stated for two elements; for several, each cyclic subgroup must meet the subgroup generated by the others only in $e$, which disjoint supports guarantee; the comparison paragraph gives the witness, and the script asserts it.
+6. *nit*, the same comparison paragraph and the Connections bullet "What generalises it". The lcm of the orbit sizes needs the orbits finite with bounded sizes. Fixed in both: the hypothesis is stated, with what happens without it (infinite order).
+7. *nit*, [[grp.permutations.eg-order-census-s4-s5]]. Two rows of the $S_5$ table gave the number without the computation. Fixed: $120/(6 \cdot 2) = 10$ and $120/(2 \cdot 3) = 20$.
+8. *nit*, [[grp.permutations.eg-order-landau-table]]. "From $n = 5$ on its value can exceed $n$" was vague, as $g(6) = 6$. Fixed: "$g(n) > n$ exactly for $n = 5$ and for every $n \ge 7$ (Exercise 20)".
+9. *nit*, [[x.grp.permutations.order-and-cycle-type.02]]. The solution cited part 2 for "the $m$-th power sends $a_i$ to $a_{i+m}$", which is part 1. Fixed, in the solution and in its Techniques line.
+10. *gap*, Exercises 5, 6, 7 and 12. They were marked `marking=rule` but asked for proofs. Answered for [[x.grp.permutations.order-and-cycle-type.05]]: it is a `true-false` exercise, which FORMAT section 5 lists as rule-marked, the verdict marked by rule and the reason given in the solution. Fixed for [[x.grp.permutations.order-and-cycle-type.06]] and [[x.grp.permutations.order-and-cycle-type.07]]: the statements now ask only for the numbers and an element; the solutions still prove minimality and maximality. Fixed for [[x.grp.permutations.order-and-cycle-type.12]]: rewritten as a choice among four candidate steps (see 13).
+11. *gap*, [[x.grp.permutations.order-and-cycle-type.11]]. The right order was the printed order, and line D cited "(A)" by label. Fixed: the lines are relabelled so that the answer is D, G, A, F, C, and the line that cited (A) now says "because the way of writing an $n$-cycle with $1$ first is unique".
+12. *nit*, [[x.grp.permutations.order-and-cycle-type.11]]. The tag [[tech.count-by-successive-choices]] named a move the proof did not make. Fixed: the counting line (now C) counts the lists by successive choices, so the tag names a move made there.
+13. *unclear*, [[x.grp.permutations.order-and-cycle-type.12]]. The missing step was printed almost word for word in the proof of [[grp.permutations.squares-in-sn]]. Fixed by replacing the exercise (same id): it now asks which of four candidates supplies the missing step of a proof that if $\sigma^m$ is an $n$-cycle in $S_n$ then $\sigma$ is an $n$-cycle, a step printed nowhere in the lesson. The attacker's suggestion, $p$-th powers for an odd prime $p$, was not taken, because it would print the condition that Exercise 18 asks the reader to find.
+14. *nit*, [[x.grp.permutations.order-and-cycle-type.10]]. The tag [[tech.compute-order-as-lcm]] named a move the solution does not make. Fixed: the solution now says "None from the registry" and that it finds where the move's hypothesis is needed; the Techniques section says the same.
+15. *nit*, [[x.grp.permutations.order-and-cycle-type.14]]. The recurrence used $t_0$, which was not defined. Fixed: the recurrence is asked for and proved for $n \ge 3$, from $t_1 = 1$ and $t_2 = 2$.
+16. *nit*, [[x.grp.permutations.order-and-cycle-type.15]]. "Fails for non-abelian groups" overgeneralised. Fixed: "can fail".
+17. *unclear*, [[x.grp.permutations.order-and-cycle-type.17]]. "Each element of order $d$ generates exactly one cyclic subgroup of order $d$" was empty. Fixed: each such element lies in exactly one cyclic subgroup of order $d$, by the counting argument; the `assumes` entry [[grp.foundations.subgroups-of-cyclic]], no longer used, is removed.
+18. *nit*, front matter, the `assumes` reason for [[grp.foundations.order-of-element]]. It named Exercise 17, which does not use the fact, and not Exercise 13, which does. Fixed: "Exercises 5, 13 and 15".
+19. *nit*, [[x.grp.permutations.order-and-cycle-type.03]]. Part (a) asked for formulas printed in the counting theorem, and part (b) used $m$, which clashes with $m_i$. Fixed: part (a) asks for three numbers only (the $7$-cycles in $S_7$ added), and part (b) uses $r$.
+20. *gap*, [[x.grp.permutations.order-and-cycle-type.19]], part (a). It never said that different choices give different roots. Fixed: one sentence says that $\tau$ determines the sorting, through the supports of its cycles, and the cycle on each part.
+21. *nit*, [[x.grp.permutations.order-and-cycle-type.18]]. The letter $c$ named both a cycle of $\sigma$ and the third cycle of a triple. Fixed: the third cycle is now $(e_0\,\dots\,e_{\ell-1})$.
+
+Open after round 1: none. No unit is disputed. Round 2 should examine Exercises 11, 12 and 21, the new part 3 of [[grp.permutations.power-of-a-cycle]], and the two comparison paragraphs changed for objections 4 to 6.
+
+**Script.** `checks/order_cycle_type.py` defines its own permutations as tuples and its own product, with $(\sigma\tau)(i) = \sigma(\tau(i))$, and checks that convention first on $(1\,2)(1\,3) = (1\,3\,2)$. It asserts every concrete claim of the units marked `script`: the pair (every power listed, the first power fixing each point); the example permutation in the definition of cycle type; the table of Landau's function, against all partitions of $n \le 12$ and, for $n \le 7$, against all of $S_n$; the examples (the census of $S_4$ and $S_5$ by type and by order, with the arithmetic of every row; the powers of a $6$-cycle; the two square roots of $(1\,2)(3\,4)$ and the absence of others; the absence of a square root of $(1\,2)(3\,4)(5\,6)$ in $S_6$, $S_7$ and $S_8$ and the root of $(1\,2)(3\,4)(5\,6)(7\,8)$; the partitions attaining Landau's function; the absence of an element of order $6$ in $S_4$); the witnesses of all six false statements, including the smallest-$n$ claims; the answers to Exercises 1, 2, 4, 6, 7, 10, 13, 16 and 17; for Exercise 12, the answer and the witnesses against candidates (i) and (iii), with the claim itself on all of $S_2, \dots, S_7$; and for Exercise 21, the witness $\tau$ with $\tau^5 = \sigma$, the set of $k \le 60$ with $\tau^k = \sigma$ (the odd multiples of $5$), that each power of that $\tau$ is $e$ or moves all ten points, and, for every one of the $9!$ ten-cycles written with $1$ first, that its $k$-th power moves the point $9$ for $1 \le k \le 9$, while $\sigma'$ fixes $9$ and is not $e$. It also asserts the witness to objection 5, $(1\,2)(3\,4) \cdot (1\,3)(2\,4) \cdot (1\,4)(2\,3) = e$ with the three commuting and their cyclic subgroups meeting pairwise in $e$, beside the unit [[grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point]], whose comparison paragraph states it.
+
+It also asserts instances only, which do not earn the mark `script`: the three theorems on powers, orders and counts on all of $S_1, \dots, S_7$ (and powers of cycles up to length $12$ with all exponents from $-2k$ to $2k$, and, for part 3 of the theorem on powers, that each cycle of $\sigma^m$ lies inside the support of one cycle of $\sigma$); the criterion for squares on $S_1, \dots, S_7$; the formulas and statements of Exercises 3, 5, 8, 9, 11, 14 and 15 on small cases (Exercise 14's recurrence from $n = 3$); the criterion for cubes of Exercise 18 on $S_1, \dots, S_7$; the formula of Exercise 19 against brute force on every cycle type in $S_1, \dots, S_8$, with the four counts of part (b); and the case analysis of Exercise 20 for $n < 200$, with Landau's function for $n \le 60$.

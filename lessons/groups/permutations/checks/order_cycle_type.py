@@ -182,6 +182,10 @@ for g in sym(7):
             dd = gcd(L, m) if m else L
             predicted += [L // dd] * dd
         assert cycle_type(power(g, m)) == tuple(sorted(predicted, reverse=True))
+        # part 3: each cycle of sigma^m lies inside the support of one cycle of sigma
+        supports = [set(cy) for cy in cycles_of(g)]
+        for cy in cycles_of(power(g, m)):
+            assert any(set(cy) <= sup for sup in supports)
 print("instances only: grp.permutations.power-of-a-cycle (k <= 12, all m in [-2k, 2k]; all of S_7, m <= 13)")
 
 # --- grp.permutations.order-from-cycle-type (instances only) ------------------------
@@ -189,6 +193,20 @@ for n in range(1, 8):
     for g in sym(n):
         assert order(g) == lcm(*cycle_type(g))
 print("instances only: grp.permutations.order-from-cycle-type (all of S_1 .. S_7)")
+
+# --- grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point ------------
+# the comparison paragraph: three commuting elements of order 2 in S_4 whose cyclic
+# subgroups meet pairwise only in e, with product e (so the order is not the lcm 2)
+vx = from_cycles([(1, 2), (3, 4)], 4)
+vy = from_cycles([(1, 3), (2, 4)], 4)
+vz = from_cycles([(1, 4), (2, 3)], 4)
+vs = (vx, vy, vz)
+assert all(compose(u, w) == compose(w, u) for u in vs for w in vs)
+assert all(order(u) == 2 for u in vs) and len(set(vs)) == 3
+cyc_sub = [{identity(4), u} for u in vs]
+assert all(cyc_sub[i] & cyc_sub[j] == {identity(4)} for i in range(3) for j in range(3) if i != j)
+assert compose(vx, compose(vy, vz)) == identity(4) and lcm(2, 2, 2) == 2
+done("grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point (comparison witness)")
 
 # --- grp.permutations.count-by-cycle-type (instances only) --------------------------
 for n in range(1, 8):
@@ -233,6 +251,7 @@ for part in c5:
     assert class_size(part) == c5[part]
 # the arithmetic in the text: 5!/(2*3) = 20 for type 3,2; 5!/(2^2 * 2!) = 15
 assert 120 // (3 * 2) == 20 and 120 // (4 * 2) == 15 and 120 // 4 == 30 and 120 // 5 == 24
+assert 120 // (6 * 2) == 10 == class_size((2, 1, 1, 1)) and 120 // (2 * 3) == 20 == class_size((3, 1, 1))
 done("grp.permutations.eg-order-census-s4-s5")
 
 # --- grp.permutations.eg-order-powers-of-a-6-cycle ------------------------------------
@@ -266,6 +285,7 @@ for n, part in attaining.items():
 assert lcm(6) == 6 and lcm(5, 3, 2, 1) == 30
 # n = 6: both 6 and 3,2,1 give 6; no partition of 6 gives more
 assert sorted({lcm(*q) for q in partitions(6)}) == [1, 2, 3, 4, 5, 6]
+assert [n for n in range(1, 13) if values[n] > n] == [5, 7, 8, 9, 10, 11, 12]
 done("grp.permutations.eg-order-landau-table")
 
 # --- grp.permutations.eg-order-no-element-of-order-6-in-s4 -------------------------
@@ -335,6 +355,7 @@ done("x.grp.permutations.order-and-cycle-type.02")
 assert comb(5, 3) * 2 == 20 == Counter(cycle_type(g) for g in sym(5))[(3, 1, 1)]
 assert comb(6, 4) * 6 == 90 == Counter(cycle_type(g) for g in sym(6))[(4, 1, 1)]
 assert factorial(5) == 120 == Counter(cycle_type(g) for g in sym(6))[(6,)]
+assert comb(7, 7) * factorial(6) == 720 == Counter(cycle_type(g) for g in sym(7))[(7,)]
 assert class_size((3, 3)) == 40 == Counter(cycle_type(g) for g in sym(6))[(3, 3)]
 assert class_size((2, 2, 2)) == 15 and class_size((2, 2, 2, 2)) == 105
 assert class_size((2, 2, 1, 1)) == 45
@@ -432,13 +453,27 @@ done("x.grp.permutations.order-and-cycle-type.10")
 four = [g for g in sym(4) if cycle_type(g) == (4,)]
 assert len(four) == 6 == factorial(3)
 assert sorted(four) == sorted(from_cycles([(1,) + o], 4) for o in permutations((2, 3, 4)))
+for n in range(2, 8):
+    assert prod(range(1, n)) == factorial(n - 1) == sum(1 for g in sym(n) if cycle_type(g) == (n,))
 print("instances only: x.grp.permutations.order-and-cycle-type.11")
 
-# 12 (instances only): squaring an odd cycle gives one cycle, an even one two
-for L in range(1, 13):
-    c = from_cycles([tuple(range(1, L + 1))], L) if L > 1 else identity(1)
-    assert cycle_type(compose(c, c)) == ((L,) if L % 2 else (L // 2, L // 2))
-print("instances only: x.grp.permutations.order-and-cycle-type.12")
+# 12: if sigma^m is an n-cycle then sigma is an n-cycle (the claim, on S_2 .. S_7),
+# and the witnesses against candidates (i) and (iii)
+for n in range(2, 8):
+    for g in sym(n):
+        og = order(g)
+        for m in range(og):   # sigma^m depends only on m modulo the order
+            h = power(g, m)
+            if cycle_type(h) == (n,):
+                assert cycle_type(g) == (n,)
+                # candidate (ii): each sigma^(im)(y) lies in the cycle of sigma through y
+                for y in range(1, n + 1):
+                    orbit = {power(g, j)[y] for j in range(og)}
+                    assert {power(h, i)[y] for i in range(n)} <= orbit
+w = from_cycles([(1, 2, 3), (4, 5)], 6)
+assert order(w) == 6 and cycle_type(w) != (6,)                # against (i)
+assert len({power(w, j) for j in range(6)}) == 6            # against (iii)
+done("x.grp.permutations.order-and-cycle-type.12")
 
 # 13
 s = from_cycles([(1, 2, 3, 4, 5, 6, 7), (8, 9, 10, 11), (12, 13, 14)], 14)
@@ -454,8 +489,8 @@ done("x.grp.permutations.order-and-cycle-type.13")
 # 14: solutions of x^2 = e
 t = [sum(1 for g in sym(n) if compose(g, g) == identity(n)) for n in range(1, 8)]
 assert t == [1, 2, 4, 10, 26, 76, 232]
-tt = [1, 1]
-for n in range(2, 11):
+tt = [None, 1, 2]
+for n in range(3, 11):
     tt.append(tt[-1] + (n - 1) * tt[-2])
 assert tt[1:8] == t
 for n in range(1, 11):
@@ -562,3 +597,27 @@ for n in range(7, 200):
         assert lcm(*part) == 6 * (n - 5)
 assert [landau(n) for n in range(1, 7)] == [1, 2, 3, 4, 6, 6]
 print("instances only: x.grp.permutations.order-and-cycle-type.20")
+
+# 21: powers of a 10-cycle and the five transpositions
+sig = from_cycles([(1, 2), (3, 4), (5, 6), (7, 8), (9, 10)], 10)
+sig2 = from_cycles([(1, 2), (3, 4), (5, 6), (7, 8)], 10)
+tau = from_cycles([(1, 3, 5, 7, 9, 2, 4, 6, 8, 10)], 10)
+assert cycle_type(tau) == (10,) and order(tau) == 10
+assert power(tau, 5) == sig
+assert [k for k in range(1, 61) if power(tau, k) == sig] == [5, 15, 25, 35, 45, 55]
+assert [k for k in range(1, 61) if cycle_type(power(tau, k)) == (2,) * 5] == [k for k in range(1, 61) if gcd(10, k) == 5]
+assert all(power(tau, k) == identity(10) or all(power(tau, k)[i] != i for i in range(1, 11)) for k in range(10))
+# (b): for every 10-cycle tau (written with 1 first) and 1 <= k <= 9, tau^k moves the point 9,
+# which sigma' fixes; and tau^k = e for k divisible by 10, while sigma' is not e
+assert sig2[9] == 9 and sig2 != identity(10)
+for rest in permutations(range(2, 11)):
+    a = (1,) + rest
+    img = [0] * 11
+    for i in range(10):
+        img[a[i]] = a[(i + 1) % 10]
+    y = 9
+    for k in range(1, 10):
+        y = img[y]
+        assert y != 9
+    assert img[y] == 9   # the tenth step returns
+done("x.grp.permutations.order-and-cycle-type.21")

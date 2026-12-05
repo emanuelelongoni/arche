@@ -12,7 +12,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 4. `04-poset.md`: Partially ordered sets, maximal against greatest, bounds
 5. `05-order-isomorphism.md`: Order-preserving maps and order isomorphisms
 6. `06-chains-and-antichains.md`: Chains, antichains and the chain conditions
-7. `07-zorn.md`: Zorn's lemma and how to use it (not yet written)
+7. `07-zorn.md`: Zorn's lemma and how to use it
 8. `08-zorn-equivalents.md`: Why Zorn's lemma holds, and what it is equivalent to (hard) (not yet written)
 9. `09-lattice.md`: Lattices, as orders and as algebras, and complete lattices (not yet written)
 10. `10-closure-operator.md`: Intersection-closed families, closure operators and Galois connections (not yet written)
@@ -30,7 +30,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 04-poset.md | 17 | 37 | 0 | 0 | three rounds, all answered |
 | 05-order-isomorphism.md | 17 | 14 | 0 | 0 | two rounds, all answered |
 | 06-chains-and-antichains.md | 18 | 14 | 0 | 0 | two rounds, all answered |
-| 07-zorn.md | not written | | | | |
+| 07-zorn.md | 16 | 0 | 0 | 0 | written; first attack running |
 | 08-zorn-equivalents.md | not written | | | | |
 | 09-lattice.md | not written | | | | |
 | 10-closure-operator.md | not written | | | | |

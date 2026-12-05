@@ -262,6 +262,11 @@ assert pmul(r, s) == P(4, (1, 2), (3, 4)) and pmul(pmul(r, r), s) == P(4, (1, 3)
 assert pmul(pmul(pmul(r, r), r), s) == P(4, (1, 4), (2, 3))
 assert pmul(r, r) == P(4, (1, 3), (2, 4))
 assert not is_iso_type(D4, V, "cyclic") and is_iso_type(D4, R, "cyclic")
+# relabelling r^k s^j -> (k, j) is an isomorphism D_4 -> C_4 x|_{-1} C_2 (an instance of the relabelling theorem)
+C4m1 = cyclic_by_cyclic(4, 2, 3)
+rp = [e4, r, pmul(r, r), pmul(pmul(r, r), r)]
+lab = {pmul(rp[k], s if j else e4): (k, j) for k in range(4) for j in range(2)}
+assert len(lab) == 8 and all(lab[pmul(g, h)] == C4m1.mul(lab[g], lab[h]) for g in D4.elts for h in D4.elts)
 done("grp.products.eg-d4-two-ways")
 
 # --- Q_8 inside SL_2(F_3) ------------------------------------------------------------
@@ -354,6 +359,9 @@ assert d4[R] == 4 and d4[V] == 2 and d4[frozenset([e4, pmul(r, r), s, pmul(pmul(
 assert set(S4.complements(V)) == stabs
 assert {next(iter(Hh - {e4})) for Hh in S4.complements(A4)} == {P(4, (a, b)) for a in range(1, 5) for b in range(a + 1, 5)}
 assert sum(sum(v.values()) for v in table.values()) == 3 + 8 + 0 + 4 + 10
+# the reflection subgroups are not normal: r s r^-1 = r^2 s and r (r s) r^-1 = r^3 s
+assert D4.conj(r, s) == pmul(pmul(r, r), s) and D4.conj(r, pmul(r, s)) == pmul(pmul(pmul(r, r), r), s)
+assert sorted(len(Nn) for Nn in D4.normal_subgroups()) == [1, 2, 4, 4, 4, 8]
 done("x.grp.products.internal-semidirect-product.05")
 
 # --- x.grp.products.internal-semidirect-product.06 (classes of complements) ------------
@@ -539,6 +547,16 @@ Dic = twelve["Dic3"]
 xx, yy = (1, 0), (0, 1)
 assert Dic.order(yy) == 4 and Dic.conj(xx, yy) == Dic.mul(Dic.mul(xx, xx), yy)
 assert {Kk for Kk in Dic.subgroups() if len(Kk) == 4} == {Dic.gen(yy), Dic.gen(Dic.mul(xx, yy)), Dic.gen(Dic.mul(Dic.mul(xx, xx), yy))}
+# the invariants read off the table (abelian or not, number of Sylow subgroups, type of the
+# Sylow 2-subgroups) separate the five groups
+inv = {}
+for name, G in twelve.items():
+    syl2 = [Kk for Kk in G.subgroups() if len(Kk) == 4]
+    types = {"cyclic" if is_iso_type(G, Kk, "cyclic") else "klein" for Kk in syl2}
+    assert len(types) == 1
+    inv[name] = (len(G.centre()) == 12, answer[name][0], answer[name][1], types.pop())
+assert len(set(inv.values())) == 5
+assert inv["C12"][3] == "cyclic" and inv["C6xC2"][3] == "klein" and inv["D6"][3] == "klein" and inv["Dic3"][3] == "cyclic"
 done("x.grp.products.internal-semidirect-product.19")
 
 # --- x.grp.products.internal-semidirect-product.20 (SL_2(F_3)) --------------------------
@@ -559,7 +577,30 @@ assert [Kk for Kk in SL.subgroups() if len(Kk) == 12] == []
 assert sorted(len(Nn) for Nn in SL.normal_subgroups()) == [1, 2, 8, 24]
 assert SL.complements(frozenset([I2, minus])) == []
 assert len(SL.complements(Qs)) == 4 and len(SL.conj_classes_of_subgroups(SL.complements(Qs))) == 1
+# the further products jk = i, ki = j, kj = -i, ik = -j, and the eight matrices are distinct
+neg = lambda g: m3(minus, g)
+assert m3(qj, qk) == qi and m3(qk, qi) == qj and m3(qk, qj) == neg(qi) and m3(qi, qk) == neg(qj)
+eight = [I2, minus, qi, neg(qi), qj, neg(qj), qk, neg(qk)]
+assert len(set(eight)) == 8 and frozenset(eight) == Qs
+assert all(m3(minus, g) == m3(g, minus) for g in SL.elts)
+assert SL.conj(x, neg(qi)) == neg(qj) and SL.conj(x, neg(qj)) == neg(qk) and SL.conj(x, neg(qk)) == neg(qi)
+# SL_2(F_3)/Z is isomorphic to A_4: f(q x^m) = alpha(qZ) c^m is a surjective homomorphism with kernel Z
+alpha = {}
+for g, v in ((I2, e4), (qi, y[1]), (qj, y[2]), (qk, y[3])):
+    alpha[g] = alpha[neg(g)] = v
+xpow = [I2, x, m3(x, x)]
+cpow = [e4, c4, pmul(c4, c4)]
+fmap = {}
+for q in Qs:
+    for mm in range(3):
+        fmap[m3(q, xpow[mm])] = pmul(alpha[q], cpow[mm])
+assert len(fmap) == 24
+assert all(fmap[m3(g, h)] == pmul(fmap[g], fmap[h]) for g in SL.elts for h in SL.elts)
+assert frozenset(fmap.values()) == A4 and frozenset(g for g in SL.elts if fmap[g] == e4) == {I2, minus}
 done("x.grp.products.internal-semidirect-product.20")
+# SL_2(F_3) is a semidirect product over Q and has a normal subgroup (its centre) with no complement
+assert SL.complements(Qs) and SL.complements(frozenset([I2, minus])) == []
+done("grp.products.eg-no-decomposition (the SL_2(F_3) sentence)")
 
 # --- GL_n and SL_n: instances for the example and Exercise 9 ----------------------------
 GL23 = Group([((2, 0), (0, 1)), ((1, 1), (0, 1)), ((1, 0), (1, 1))], m3, I2)

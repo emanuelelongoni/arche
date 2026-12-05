@@ -291,6 +291,10 @@ assert pmul(x, y) == perm(3, (1, 3, 2)) and ppow(pmul(x, y), 5) == perm(3, (1, 2
 assert pmul(ppow(x, 5), ppow(y, 5)) == perm(3, (1, 3, 2))
 assert all(k % 6 in (1, 5) for k in range(-30, 31) if gcd(k, 6) == 1)
 assert all(ppow(xx, 7) == xx for xx in els)
+G2 = {xx for xx in els if ppow(xx, 2) == e}  # the pointer: G[2] and G^3 in S_3 are not subgroups
+G3 = {ppow(xx, 3) for xx in els}
+assert G2 == G3 == {e, perm(3, (1, 2)), perm(3, (1, 3)), perm(3, (2, 3))}
+assert pmul(perm(3, (1, 2)), perm(3, (1, 3))) not in G2
 for n in range(1, 6):  # cyclic groups: the power map is a homomorphism
     assert all(((xx + yy) * 5) % n == (xx * 5 + yy * 5) % n for xx in range(n) for yy in range(n))
 done("tech.bezout-on-exponents.false-power-map-is-an-automorphism")
@@ -343,13 +347,19 @@ for (m1, m2), want in (((45, 1), 8), ((3, 15), 32)):  # the abelian groups of or
     n3, n15 = sum(1 for p in els if o[p] == 3), sum(1 for p in els if o[p] == 15)
     assert n15 == 4 * n3 == want
 assert porder(perm(6, (1, 2, 3, 4), (5, 6))) == 4
+c4, c2 = perm(6, (1, 2, 3, 4)), perm(6, (5, 6))
+assert {ppow(c4, k) for k in range(4)} & {ppow(c2, k) for k in range(2)} == {tuple(range(6))}
 print("ok Near techniques (numerical claims)")
 
 # --- exercises ----------------------------------------------------------------------------
 assert min(k for k in range(1, 21) if (14 * k) % 20 == 0) == 10  # |g^14| in a cyclic group of order 20
 assert all(((14 * k) % 20 == 0) == ((7 * k) % 10 == 0) == (k % 10 == 0) for k in range(-40, 41))
-assert 3 * 7 == 21 == 20 + 1
-assert [j for j in range(20) if (7 * j) % 20 == 3] == [9] and (9 * 7) % 20 == 3
+# (b): the powers x = g^j with x^6 = g^4, and the route through y = x^2
+assert [j for j in range(20) if (6 * j) % 20 == 4] == [4, 14]
+assert 3 * 7 == 21 == 2 * 10 + 1 and gcd(6, 20) == 2
+assert [i for i in range(20) if i % 2 == 0 and (3 * i) % 20 == 4] == [8] and 28 % 20 == 8
+assert [j for j in range(20) if (2 * j) % 20 == 8] == [4, 14]
+assert (6 * 4) % 20 == 4 and 6 * 14 == 84 == 4 * 20 + 4
 done("x.tech.bezout-on-exponents.01")
 
 assert porder(perm(7, (1, 2, 3, 4), (5, 6, 7))) == 12
@@ -421,6 +431,10 @@ L = span([(1, 1, 1)])
 W0 = frozenset(v for v in vecs if sum(v) % 3 == 0)
 assert invariant == {span([]), L, W0, frozenset(vecs)}
 assert L <= W0 and not any(len(U) == 9 and U & L == {(0, 0, 0)} for U in invariant)
+D = lambda v: tuple((c - d) % 3 for c, d in zip(shift(v), v))  # D = t - 1 over F_3
+for v in vecs:
+    s = sum(v) % 3
+    assert D(D(v)) == (s, s, s)
 # Exercise 10 (a), over Q
 pi = lambda v: tuple(Fraction(sum(v), 3) for _ in range(3))
 for v in ((1, 0, 0), (2, -1, 5), (0, 3, 7), (1, 1, 1)):

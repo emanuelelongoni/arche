@@ -472,6 +472,13 @@ assert sp.simplify(phi(o(a, b)) - phi(a) * phi(b)) == 0
 e_ = (1 - q) / s_
 assert sp.simplify(o(e_, b) - b) == 0 and sp.simplify(o(b, e_) - b) == 0
 assert sp.simplify(o(-q / s_, b) + q / s_) == 0
+# the factorisation that suggests phi: s (a * b) + q = (s a + q)(s b + q)
+assert sp.expand(s_ * o(a, b) + q - (s_ * a + q) * (s_ * b + q)) == 0
+# a is invertible exactly when a != -q/s, with inverse phi^{-1}(1 / phi(a))
+inv = (1 / (s_ * a + q) - q) / s_
+assert sp.simplify(o(a, inv) - e_) == 0 and sp.simplify(o(inv, a) - e_) == 0
+# -q/s is absorbing and not neutral (e_ - (-q/s) = 1/s != 0), so it has no inverse
+assert sp.simplify(e_ - (-q / s_) - 1 / s_) == 0
 # circle operation: s = 1, q = 1, r = 0
 assert sp.expand(op(a, b, p=1, q=1, r=0, s=1)) == sp.expand(a + b + a * b)
 # a two-sided neutral element forces associativity in this family

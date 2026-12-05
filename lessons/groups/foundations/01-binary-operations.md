@@ -4,7 +4,7 @@ title: Operations, associativity and monoids
 cluster: grp.foundations
 state: draft
 assumes: []
-techniques: [tech.evaluate-a-product-two-ways, tech.strengthen-the-statement-to-induct, tech.act-on-itself-by-translation, tech.drop-a-hypothesis, tech.ask-what-the-proof-used, tech.look-at-the-smallest-case, tech.tabulate-and-guess, tech.count-by-successive-choices, tech.compare-sizes-to-force-equality, tech.transport-structure-along-an-isomorphism]
+techniques: [tech.evaluate-a-product-two-ways, tech.act-on-itself-by-translation, tech.drop-a-hypothesis, tech.ask-what-the-proof-used, tech.look-at-the-smallest-case, tech.tabulate-and-guess, tech.count-by-successive-choices, tech.compare-sizes-to-force-equality, tech.transport-structure-along-an-isomorphism]
 connections:
   - from: grp.foundations.group
     rel: specialises
@@ -17,7 +17,7 @@ connections:
   - from: grp.foundations.order-of-element
     rel: uses
     to: grp.foundations.powers-in-a-monoid
-    reason: The proof that g^k = e exactly when the order n of g divides k writes k = qn + r and uses g^k = (g^n)^q g^r, which is laws (i) and (ii) of the powers theorem.
+    reason: The proof that g^k = e exactly when the order n of g divides k writes k = qn + r and uses g^k = (g^n)^q g^r; for k >= 0 this is laws 1 and 2 of the powers theorem here, and for negative k it needs the laws of exponents for all integers (grp.foundations.laws-of-exponents, lesson 3).
   - from: grp.foundations.generalised-associativity.proof-compose-left-translations
     rel: same-idea-as
     to: grp.permutations.cayley
@@ -32,6 +32,7 @@ connections:
     reason: The subsets of a structure closed under its operations are closed under the intersection of any family of them, since each closure condition asks only that certain elements lie in the subset; so they form an intersection structure, and every subset lies in a smallest closed one.
 checks:
   scripts: [checks/binary_operations.py]
+  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round: round 1 read the whole lesson"}
 ---
 
 # Operations, associativity and monoids
@@ -40,7 +41,7 @@ This lesson sets up the vocabulary of the whole cluster: operations on a set, th
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-adding-and-composing check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-adding-and-composing check=attacked,script -->
 **Adding integers; composing maps of a three-point set.**
 
 *Case 1: adding integers.* Combine three integers in the two possible groupings:
@@ -76,7 +77,7 @@ These four observations are the definitions of this lesson: grouping that does n
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.foundations.operation check=script -->
+<!-- unit: kind=definition id=grp.foundations.operation check=attacked,script -->
 **Definition (operations).** Let $A$ be a set.
 
 - A *nullary operation* on $A$ is an element of $A$, singled out. It is a constant of the structure.
@@ -89,14 +90,14 @@ Two requirements are built into the words "a map $A \times A \to A$": the value 
 
 *Notation.* In *multiplicative notation* the value is written $ab$, $a \cdot b$ or $a \ast b$ and called the product of $a$ and $b$. In *additive notation* it is written $a + b$ and called the sum; by convention additive notation is used only for commutative operations (defined below). Particular operations keep their own symbols: $\circ$ for composition of maps, $\times$ for the cross product, $\cup$ and $\cap$ for union and intersection, and, for residues modulo $n$, symbols such as $+_n$ and $\cdot_n$ for addition and multiplication modulo $n$ (or plain $+$ and $\cdot$ once $n$ is fixed).
 
-<!-- unit: kind=definition id=grp.foundations.algebraic-structure check=none -->
-**Definition (algebraic structure).** An *algebraic structure* is a set $A$, called its *carrier*, together with a finite list of operations on $A$, each of them nullary, unary or binary. A *kind* of structure fixes how many operations of each of these three sorts there are, and a list of *laws* that they must satisfy. A structure is written as a tuple, for example $(A, \ast, e)$ for a carrier with one binary and one nullary operation.
+<!-- unit: kind=definition id=grp.foundations.algebraic-structure check=attacked -->
+**Definition (algebraic structure).** An *algebraic structure* is a set $A$, called its *carrier*, together with a finite list of operations on $A$, each of them nullary, unary or binary. The list of how many operations of each of these three sorts the structure has, in order, is its *signature*. A *kind* of structure fixes a signature and a list of *laws* that the operations must satisfy. A structure is written as a tuple, for example $(A, \ast, e)$ for a carrier with one binary and one nullary operation.
 
 - *The same set carries many structures.* $(\mathbb{Z}, +)$, $(\mathbb{Z}, \cdot)$, $(\mathbb{Z}, -)$ and $(\mathbb{Z}, +, 0)$ are four different structures on one carrier, and so is $\mathbb{Z}$ with the binary operation $(a, b) \mapsto a^2 b$ and the nullary operation $-17$ ([[grp.foundations.eg-square-then-multiply]]). A set is not yet a structure: a structure is a set *with* chosen operations.
-- *Two sorts of law.* Most laws in this cluster are equations required to hold for all elements, such as $(a \ast b) \ast c = a \ast (b \ast c)$. The existence of a neutral element is a law of another sort: it says that *some* element has a property. Once the neutral element is named as a nullary operation $e$, the same law becomes the equations $e \ast a = a = a \ast e$ for all $a$. Closed subsets inherit laws of the first sort and not of the second ([[grp.foundations.closed-subset]]).
+- *Two sorts of law.* Most laws in this cluster are equations required to hold for all elements, such as $(a \ast b) \ast c = a \ast (b \ast c)$. The existence of a neutral element is a law of another sort: it says that *some* element has a property. Once the neutral element is named as a nullary operation $e$, the same law becomes the equations $e \ast a = a = a \ast e$ for all $a$. Closed subsets inherit laws of the first sort and not, in general, of the second ([[grp.foundations.closed-subset]]).
 - *The empty set.* A structure with a nullary operation has a non-empty carrier. Many authors require every carrier to be non-empty. In this library an empty carrier is allowed only for kinds with no nullary operation, such as semigroups, and statements say "non-empty" where they need it.
 
-<!-- unit: kind=definition id=grp.foundations.associative-and-commutative check=none -->
+<!-- unit: kind=definition id=grp.foundations.associative-and-commutative check=attacked -->
 **Definition (associative, commutative).** A binary operation $\ast$ on a set $A$ is *associative* if
 
 $$(a \ast b) \ast c = a \ast (b \ast c) \quad \text{for all } a, b, c \in A ,$$
@@ -105,12 +106,12 @@ and *commutative* if $a \ast b = b \ast a$ for all $a, b \in A$. Two elements $a
 
 Neither property implies the other. Composition of maps of a set with at least two points is associative and not commutative ([[grp.foundations.eg-maps-of-a-set-under-composition]]); so is multiplication of square matrices of size at least $2$. The mean $(a, b) \mapsto (a + b)/2$ on $\mathbb{Q}$ is commutative and not associative ([[grp.foundations.false-commutative-implies-associative]]). The cross product on $\mathbb{R}^3$ is neither ([[grp.foundations.eg-cross-product]]).
 
-<!-- unit: kind=definition id=grp.foundations.neutral-element check=none -->
+<!-- unit: kind=definition id=grp.foundations.neutral-element check=attacked -->
 **Definition (neutral elements).** Let $\ast$ be a binary operation on a set $A$. An element $l \in A$ is *left neutral* if $l \ast a = a$ for every $a \in A$, and $r \in A$ is *right neutral* if $a \ast r = a$ for every $a \in A$. An element that is both left and right neutral is a (two-sided) *neutral element*, or *identity*. In multiplicative notation a neutral element is written $e$ or $1$; in additive notation it is written $0$, and the condition reads $a + 0 = 0 + a = a$.
 
 For a commutative operation the three notions coincide. For an operation that is not commutative both sides must be checked: under $a \ast b = b$ every element is left neutral and, once $A$ has two elements, none is right neutral ([[grp.foundations.false-left-neutral-element-is-unique]]).
 
-<!-- unit: kind=theorem id=grp.foundations.neutral-element-unique check=none -->
+<!-- unit: kind=theorem id=grp.foundations.neutral-element-unique check=attacked -->
 **Proposition (a left and a right neutral element are equal).** Let $\ast$ be any binary operation on a set $A$; associativity is not assumed. If $l$ is left neutral and $r$ is right neutral, then $l = r$. Consequently:
 
 1. $\ast$ has at most one two-sided neutral element;
@@ -118,21 +119,21 @@ For a commutative operation the three notions coincide. For an operation that is
 
 So the neutral element of a monoid is determined by the operation alone. A monoid may be named by its carrier and operation, $(M, \ast)$, and "the neutral element of $M$" has a meaning.
 
-<!-- unit: kind=definition id=grp.foundations.semigroup check=none -->
+<!-- unit: kind=definition id=grp.foundations.semigroup check=attacked -->
 **Definition (semigroup).** A *semigroup* is a set $S$ with an associative binary operation. It is *commutative* if the operation is.
 
-<!-- unit: kind=definition id=grp.foundations.monoid check=none -->
+<!-- unit: kind=definition id=grp.foundations.monoid check=attacked -->
 **Definition (monoid).** A *monoid* is a semigroup $(M, \ast)$ that has a two-sided neutral element $e$. Equivalently, it is a structure $(M, \ast, e)$ with $\ast$ associative and $e$ neutral; by [[grp.foundations.neutral-element-unique]] the two descriptions carry the same information. A monoid is not empty, since it contains $e$. It is *commutative* if its operation is.
 
 Examples: the integers under addition with $0$ and under multiplication with $1$ ([[grp.foundations.eg-integers-as-two-monoids]]); the maps of a set to itself under composition ([[grp.foundations.eg-maps-of-a-set-under-composition]]); the subsets of a monoid under the product of subsets ([[grp.foundations.eg-subsets-of-a-monoid]]). A group is a monoid in which every element is invertible ([[grp.foundations.group]]); there the inverse is a unary operation, so a group is a monoid with an inverse operation.
 
-<!-- unit: kind=theorem id=grp.foundations.generalised-associativity check=none -->
+<!-- unit: kind=theorem id=grp.foundations.generalised-associativity check=attacked -->
 **Theorem (generalised associativity).** Let $S$ be a semigroup, written multiplicatively, let $n \ge 1$ and let $a_1, \dots, a_n \in S$. Define the *bracketed products* of $a_1, \dots, a_n$, in this order, by recursion on $n$:
 
 - for $n = 1$ the only bracketed product is $a_1$;
 - for $n \ge 2$ the bracketed products are the elements $xy$ where, for some $k$ with $1 \le k \le n - 1$, $x$ is a bracketed product of $a_1, \dots, a_k$ and $y$ is a bracketed product of $a_{k+1}, \dots, a_n$.
 
-Then all bracketed products of $a_1, \dots, a_n$ are equal. In particular each equals the *left-normed product* $L(a_1, \dots, a_n)$, defined by $L(a_1) = a_1$ and $L(a_1, \dots, a_n) = L(a_1, \dots, a_{n-1})\, a_n$ for $n \ge 2$.
+Then all bracketed products of $a_1, \dots, a_n$ are equal. In particular each equals the *left-normed product* $L(a_1, \dots, a_n)$, defined by $L(a_1) = a_1$ and $L(a_1, \dots, a_n) = L(a_1, \dots, a_{n-1})\, a_n$ for $n \ge 2$, which is itself a bracketed product: by induction on $n$, since for $n \ge 2$ it is $xy$ with $k = n - 1$, $x = L(a_1, \dots, a_{n-1})$ and $y = a_n$.
 
 So the product may be written $a_1 a_2 \cdots a_n$ with no brackets, and for $1 \le k < n$,
 
@@ -140,7 +141,7 @@ $$(a_1 \cdots a_k)(a_{k+1} \cdots a_n) = a_1 \cdots a_n .$$
 
 For $n = 3$ the theorem is the associative law. For $n = 4$ there are five bracketings, $((a_1 a_2) a_3) a_4$, $(a_1 (a_2 a_3)) a_4$, $(a_1 a_2)(a_3 a_4)$, $a_1 ((a_2 a_3) a_4)$ and $a_1 (a_2 (a_3 a_4))$, and the theorem says they are one element. The order of the factors is kept; only the brackets are dropped. In additive notation the product is written $a_1 + \dots + a_n$.
 
-<!-- unit: kind=theorem id=grp.foundations.powers-in-a-monoid check=none -->
+<!-- unit: kind=theorem id=grp.foundations.powers-in-a-monoid check=attacked -->
 **Theorem (powers in a monoid).** Let $M$ be a monoid with neutral element $e$. For $a \in M$ define $a^0 = e$ and $a^{n+1} = a^n a$ for $n \ge 0$; so $a^1 = a$, and for $n \ge 1$ the power $a^n$ is the product of $n$ factors equal to $a$. For all $a, b \in M$ and all integers $m, n \ge 0$:
 
 1. $a^{m+n} = a^m a^n$; in particular $a^m a^n = a^n a^m$;
@@ -149,29 +150,29 @@ For $n = 3$ the theorem is the associative law. For $n = 4$ there are five brack
 
 In additive notation $a^n$ is written $na$ and called a *multiple*: $0a = 0$, $(n+1)a = na + a$, and the three laws read $(m + n)a = ma + na$, $n(ma) = (nm)a$ and, for commuting $a$ and $b$ (always, by the convention on additive notation), $n(a + b) = na + nb$. In a semigroup with no neutral element the same definitions and laws hold for exponents $m, n \ge 1$, starting from $a^1 = a$. Law 3 needs its hypothesis: see [[grp.foundations.false-powers-of-a-product-split]].
 
-<!-- unit: kind=definition id=grp.foundations.invertible-element check=none -->
+<!-- unit: kind=definition id=grp.foundations.invertible-element check=attacked -->
 **Definition (inverses).** Let $M$ be a monoid with neutral element $e$, and let $a \in M$. An element $b$ is a *left inverse* of $a$ if $ba = e$, and $c$ is a *right inverse* of $a$ if $ac = e$. An *inverse* (or two-sided inverse) of $a$ is an element that is both: $ab = ba = e$. The element $a$ is *invertible*, or a *unit*, if it has an inverse. By [[grp.foundations.inverse-in-a-monoid-unique]] an invertible element has exactly one inverse, written $a^{-1}$; in additive notation it is written $-a$, and the condition reads $a + (-a) = (-a) + a = 0$.
 
 Both equations are needed: an element can have a left inverse and no right inverse ([[grp.foundations.false-one-sided-inverse-is-two-sided]]).
 
-<!-- unit: kind=theorem id=grp.foundations.inverse-in-a-monoid-unique check=none -->
+<!-- unit: kind=theorem id=grp.foundations.inverse-in-a-monoid-unique check=attacked -->
 **Proposition (inverses in a monoid).** Let $M$ be a monoid with neutral element $e$.
 
 1. If $b$ is a left inverse and $c$ a right inverse of the same element $a$, then $b = c$. So an element has at most one inverse, and an element with both a left and a right inverse is invertible, with both of them equal to its inverse.
 2. $e$ is invertible and $e^{-1} = e$. If $a$ is invertible, so is $a^{-1}$, and $(a^{-1})^{-1} = a$. If $a$ and $b$ are invertible, so is $ab$, and $(ab)^{-1} = b^{-1} a^{-1}$, with the order of the factors reversed.
 
-<!-- unit: kind=definition id=grp.foundations.closed-subset check=none -->
+<!-- unit: kind=definition id=grp.foundations.closed-subset check=attacked -->
 **Definition and proposition (closed subsets).** Let $A$ be a set and $B$ a subset of $A$.
 
 - $B$ is *closed under* a nullary operation $c$ of $A$ if $c \in B$;
 - under a unary operation $f$ if $f(b) \in B$ for every $b \in B$, that is, $f(B) \subseteq B$;
 - under a binary operation $\ast$ if $b \ast b' \in B$ for all $b, b' \in B$, that is, $\lbrace b \ast b' : b, b' \in B \rbrace \subseteq B$.
 
-If $B$ is closed under every operation of a structure on $A$, then restricting each operation to $B$ gives operations on $B$, and $B$ with them is a structure of the same sort. **Claim:** every law of $A$ that is an equation required to hold for all elements also holds in $B$. In particular a subset of a semigroup closed under the operation is a semigroup, and a subset of a monoid closed under the operation and containing $e$ is a monoid with the same neutral element. A law that asserts the existence of an element is not inherited in general ([[grp.foundations.false-closed-subset-keeps-the-neutral-element]]).
+If $B$ is closed under every operation of a structure on $A$, then restricting each operation to $B$ gives operations on $B$, and $B$ with them is a structure of the same signature. **Claim:** every law of $A$ that is an equation required to hold for all elements also holds in $B$. In particular a subset of a semigroup closed under the operation is a semigroup, and a subset of a monoid closed under the operation and containing $e$ is a monoid with the same neutral element. A law that asserts the existence of an element is not inherited in general ([[grp.foundations.false-closed-subset-keeps-the-neutral-element]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two of=grp.foundations.neutral-element-unique check=none -->
+<!-- unit: kind=proof id=grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two of=grp.foundations.neutral-element-unique check=attacked -->
 **Proof that a left and a right neutral element are equal.**
 
 *Idea.* The only thing known about $l$ and $r$ is how each behaves in a product; put them into one product, $l \ast r$, and read it off twice.
@@ -185,7 +186,7 @@ For statement 1, let $e$ and $e'$ be two-sided neutral elements. Then $e$ is lef
 
 There is no second proof by a different idea here: the hypotheses are two equations, one about $l$ and one about $r$, and the product $l \ast r$ is the only place where they meet.
 
-<!-- unit: kind=proof id=grp.foundations.generalised-associativity.proof-induction-on-the-last-product of=grp.foundations.generalised-associativity check=none -->
+<!-- unit: kind=proof id=grp.foundations.generalised-associativity.proof-induction-on-the-last-product of=grp.foundations.generalised-associativity check=attacked -->
 **Proof A of generalised associativity: every bracketing equals the left-normed product.**
 
 *Idea.* Instead of comparing two arbitrary bracketings, compare each one with a fixed one, the left-normed product. Split a bracketing at its outermost product; each half is left-normed by induction, and a lemma joins two left-normed products into one by moving the last factor across, one associative step at a time.
@@ -203,9 +204,9 @@ The second line is the associative law. The third is the induction hypothesis fo
 The displayed consequence $(a_1 \cdots a_k)(a_{k+1} \cdots a_n) = a_1 \cdots a_n$ is the lemma, read with the brackets dropped. $\blacksquare$
 
 *Uses.* [[grp.foundations.semigroup]] (the associative law, once in each step of the lemma).
-*Packaging.* Two inductions: on $n - k$ for the lemma, then strong induction on $n$. The statement proved, that each bracketing equals one fixed bracketing, is stronger in form than "any two bracketings agree", and it is the form that the induction can carry.
+*Packaging.* Two inductions: on $n - k$ for the lemma, then strong induction on $n$. The statement proved, that each bracketing equals one fixed bracketing, is equivalent to "any two bracketings agree", since $L(a_1, \dots, a_n)$ is itself a bracketing. It is not stronger; what the choice of a fixed bracketing gives the induction is a definite value for each half, which the lemma then joins.
 
-<!-- unit: kind=proof id=grp.foundations.generalised-associativity.proof-compose-left-translations of=grp.foundations.generalised-associativity check=none -->
+<!-- unit: kind=proof id=grp.foundations.generalised-associativity.proof-compose-left-translations of=grp.foundations.generalised-associativity check=attacked -->
 **Proof B of generalised associativity: let the factors act one at a time.**
 
 *Idea.* Multiply a bracketed product into a test element $x$ on the right. Associativity lets the factors act on $x$ one at a time, rightmost first, and a list of steps carried out in turn has no brackets. With $x$ a neutral element the product itself is recovered.
@@ -220,16 +221,16 @@ start from $x$, multiply on the left by $a_n$, then by $a_{n-1}$, and so on, and
 
 *Claim:* for every bracketed product $p$ of $a_1, \dots, a_n$ and every $x \in M$, $px = T(a_1, \dots, a_n; x)$. The proof is by strong induction on $n$. For $n = 1$, $p = a_1$ and $px = a_1 x = x_1$. Let $n \ge 2$, and write $p = qr$ with $q$ a bracketed product of $a_1, \dots, a_k$ and $r$ one of $a_{k+1}, \dots, a_n$. By the associative law, $px = (qr)x = q(rx)$. By the induction hypothesis for $r$, which has $n - k < n$ factors, $rx$ is the result of multiplying $x$ on the left by $a_n$, then $a_{n-1}$, and so on down to $a_{k+1}$: these are the first $n - k$ steps of the list for $a_1, \dots, a_n$, so $rx = x_{k+1}$. By the induction hypothesis for $q$, which has $k < n$ factors, applied with the test element $x_{k+1}$, $q x_{k+1}$ is the result of multiplying $x_{k+1}$ on the left by $a_k$, then $a_{k-1}$, and so on down to $a_1$: these are the remaining steps of the list, so $q x_{k+1} = x_1$. Hence $px = x_1$.
 
-*Step 3: recover the product.* Take $x = e$. For every bracketed product $p$, $p = pe = T(a_1, \dots, a_n; e)$, and the right side does not depend on $p$. So all bracketed products of $a_1, \dots, a_n$ are equal. $\blacksquare$
+*Step 3: recover the product.* Take $x = e$. For every bracketed product $p$, $p = pe = T(a_1, \dots, a_n; e)$, and the right side does not depend on $p$. So all bracketed products of $a_1, \dots, a_n$ are equal; in particular each equals $L(a_1, \dots, a_n)$, which is one of them. $\blacksquare$
 
-*Uses.* [[grp.foundations.semigroup]] (the associative law, only in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step 1 if $S$ has none).
+*Uses.* [[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step 1 if $S$ has none).
 *Packaging.* Strong induction on the number of factors; direct.
 
 *The same proof in the language of maps.* For $p \in M$ let $\lambda_p : M \to M$ be left multiplication, $\lambda_p(x) = px$. Step 2 says that $\lambda_p$ is the composite $\lambda_{a_1} \circ \lambda_{a_2} \circ \dots \circ \lambda_{a_n}$, computed by applying $\lambda_{a_n}$ first; Step 3 recovers $p$ as $\lambda_p(e)$. This is the move of [[tech.act-on-itself-by-translation]], used here for a monoid, where left multiplications are maps but need not be permutations.
 
-**Comparing the two proofs.** Proof A works in the semigroup as given. It fixes a normal form, the left-normed product, and its work is in the lemma, which moves one factor at a time across a bracket; read as a procedure, it rewrites any bracketing into the left-normed one by a finite number of uses of the associative law. Proof B needs a neutral element, and adjoins one when there is none. It needs no lemma about where a bracketing is split, because the list of steps $T$ is free of brackets by construction: in its induction step the two halves are joined by carrying out one list of steps after the other. Proof B uses associativity only as $(qr)x = q(rx)$, which says that left multiplication by a product is the composite of the two left multiplications. So it proves more: any binary operation whose elements can be represented faithfully as maps, with the operation becoming composition, needs no brackets. This is why matrix multiplication needs none: matrices act on column vectors. Both proofs are inductions on the number of factors; they differ in what the induction compares a bracketing with, a fixed bracketing in A and a bracket-free list of steps in B.
+**Comparing the two proofs.** Proof A works in the semigroup as given. It fixes a normal form, the left-normed product, and its work is in the lemma, which moves one factor at a time across a bracket; read as a procedure, it rewrites any bracketing into the left-normed one by a finite number of uses of the associative law. Proof B needs a neutral element, and adjoins one when there is none. It needs no lemma about where a bracketing is split, because the list of steps $T$ is free of brackets by construction: in its induction step the two halves are joined by carrying out one list of steps after the other. Proof B uses the associative law in Step 1 and in the form $(qr)x = q(rx)$, for all $q$, $r$, $x$, which is the whole law read as "left multiplication by a product is the composite of the two left multiplications". It does not prove more than Proof A: an operation carried faithfully to composition of maps is already associative, since $(xy)z$ and $x(yz)$ are then sent to the same composite. What it shows is where the theorem comes from: for an operation that is given as composition of maps, as with matrices acting on column vectors, products need no brackets because composites of maps need none, without first checking the associative law of the operation itself. Both proofs are inductions on the number of factors; they differ in what the induction compares a bracketing with, a fixed bracketing in A and a bracket-free list of steps in B.
 
-<!-- unit: kind=proof id=grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent of=grp.foundations.powers-in-a-monoid check=none -->
+<!-- unit: kind=proof id=grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent of=grp.foundations.powers-in-a-monoid check=attacked -->
 **Proof A of the laws of powers: induction on the exponent.**
 
 *Idea.* Fix $m$ and add one factor at a time, using the recursive definition $a^{n+1} = a^n a$ and one use of associativity per step.
@@ -246,16 +247,16 @@ using the definition, the induction hypothesis, the associative law and the defi
 
 $$b a^{n+1} = b (a^n a) = (b a^n) a = (a^n b) a = a^n (b a) = a^n (a b) = (a^n a) b = a^{n+1} b,$$
 
-by the definition, associativity, the induction hypothesis, associativity, the hypothesis $ba = ab$, associativity and the definition. The same argument with the letters exchanged gives $a b^n = b^n a$. Now prove $(ab)^n = a^n b^n$ by induction on $n$. For $n = 0$ both sides are $e$, since $ee = e$. Suppose $(ab)^n = a^n b^n$. Then, writing products of several factors without brackets by [[grp.foundations.generalised-associativity]],
+by the definition, associativity, the induction hypothesis, associativity, the hypothesis $ba = ab$, associativity and the definition. Now prove $(ab)^n = a^n b^n$ by induction on $n$. For $n = 0$ both sides are $e$, since $ee = e$. Suppose $(ab)^n = a^n b^n$. Then, writing products of several factors without brackets by [[grp.foundations.generalised-associativity]],
 
-$$(ab)^{n+1} = (ab)^n (ab) = a^n b^n a\, b = a^n (b^n a)\, b = a^n (a b^n)\, b = a^{n+1} b^{n+1},$$
+$$(ab)^{n+1} = (ab)(ab)^n = a\, b\, a^n b^n = a (b a^n) b^n = a (a^n b) b^n = a^{n+1} b^{n+1} .$$
 
-where the fourth step uses $b^n a = a b^n$ and the last uses law 1 twice ($a^n a = a^{n+1}$ and $b^n b = b^{n+1}$). $\blacksquare$
+The first step is law 1 for the element $ab$, with exponents $1$ and $n$, since $(ab)^1 = ab$; the second is the induction hypothesis; the third only places brackets; the fourth uses $b a^n = a^n b$; and the last uses law 1 twice, $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$. $\blacksquare$
 
 *Uses.* [[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets in the last display).
 *Packaging.* Induction on the exponent, with a lemma ($b a^n = a^n b$) proved by its own induction for law 3.
 
-<!-- unit: kind=proof id=grp.foundations.powers-in-a-monoid.proof-count-the-factors of=grp.foundations.powers-in-a-monoid check=none -->
+<!-- unit: kind=proof id=grp.foundations.powers-in-a-monoid.proof-count-the-factors of=grp.foundations.powers-in-a-monoid check=attacked -->
 **Proof B of the laws of powers: count the factors.**
 
 *Idea.* By generalised associativity a product depends only on the list of its factors. Both sides of laws 1 and 2 are products of the same number of copies of $a$; both sides of law 3 are products of the same factors in different orders, and commuting $a$ with $b$ turns one order into the other.
@@ -271,9 +272,9 @@ For $n \ge 1$, $a^n$ is the left-normed product of $n$ copies of $a$: $a^1 = ea 
 *Uses.* [[grp.foundations.generalised-associativity]], [[grp.foundations.monoid]].
 *Packaging.* Laws 1 and 2: direct, from the theorem on bracketings. Law 3: sorting, that is, induction on the number of out-of-order pairs.
 
-**Comparing the two proofs.** Proof A is self-contained: it uses the associative law once per step and builds the exponent one factor at a time. Proof B uses the theorem on bracketings and shows why the laws hold: both sides of each law are products of the same factors, and in law 3 the factors are only rearranged. Proof B's argument for law 3 needs only that the particular elements $a$ and $b$ commute, not that the operation is commutative, and it is the start of the proof that in a commutative semigroup a product of several factors does not depend on their order (Exercise 15). Proof A carries over without change to negative exponents in a group (`grp.foundations.laws-of-exponents`, lesson 3), where a power is no longer a product of copies of $a$; Proof B does not.
+**Comparing the two proofs.** Proof A uses the associative law step by step, and generalised associativity only to drop brackets in one display; it builds the exponent one factor at a time. Proof B uses the theorem on bracketings and shows why the laws hold: both sides of each law are products of the same factors, and in law 3 the factors are only rearranged. Proof B's argument for law 3 needs only that the particular elements $a$ and $b$ commute, not that the operation is commutative, and it is the start of the proof that in a commutative semigroup a product of several factors does not depend on their order (Exercise 15). Proof A's method, induction on the exponent, extends to negative exponents in a group (`grp.foundations.laws-of-exponents`, lesson 3), with a separate induction or a split by the signs of the exponents; there a power is no longer a product of copies of $a$, and Proof B does not apply as it stands.
 
-<!-- unit: kind=proof id=grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways of=grp.foundations.inverse-in-a-monoid-unique check=none -->
+<!-- unit: kind=proof id=grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways of=grp.foundations.inverse-in-a-monoid-unique check=attacked -->
 **Proof of the proposition on inverses.**
 
 *Idea.* A left inverse $b$ and a right inverse $c$ of $a$ both occur in the product $bac$; evaluate it once by multiplying $b$ and $a$ first and once by multiplying $a$ and $c$ first.
@@ -295,7 +296,7 @@ So $b^{-1} a^{-1}$ is an inverse of $ab$, and by statement 1 it is the inverse. 
 
 No proof of statement 1 by a different idea is offered. Seen through left multiplications, as in Proof B of generalised associativity, it becomes the statement that a map with a left inverse and a right inverse has them equal, and the proof of that is the same computation with maps. Without the associative law statement 1 fails ([[grp.foundations.false-inverses-agree-without-associativity]]).
 
-<!-- unit: kind=proof id=grp.foundations.closed-subset.proof-restrict-the-equation of=grp.foundations.closed-subset check=none -->
+<!-- unit: kind=proof id=grp.foundations.closed-subset.proof-restrict-the-equation of=grp.foundations.closed-subset check=attacked -->
 **Proof that a closed subset inherits the laws that are equations.**
 
 *Idea.* An equation that holds for all elements of $A$ holds in particular for elements of $B$, and on elements of $B$ the operations of $B$ give the same values as those of $A$.
@@ -309,12 +310,12 @@ For the two particular cases: associativity is an equation for all elements, so 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-integers-as-two-monoids check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-integers-as-two-monoids check=attacked -->
 **Example (the integers, twice).** Addition on $\mathbb{Z}$ is associative and commutative, and $0$ is neutral: $(\mathbb{Z}, +)$ is a commutative monoid. Multiplication on $\mathbb{Z}$ is associative and commutative, and $1$ is neutral: $(\mathbb{Z}, \cdot)$ is a commutative monoid too. The carrier is the same; the operations, the neutral elements and the invertible elements differ. Under addition every integer $a$ is invertible, with inverse $-a$. Under multiplication only $1$ and $-1$ are: if $ab = 1$ with $a, b$ integers, then $\lvert a \rvert \lvert b \rvert = 1$ with both factors positive integers, so $\lvert a \rvert = 1$. So $(\mathbb{Z}, +)$ is a group and $(\mathbb{Z}, \cdot)$ is not ([[grp.foundations.group]]).
 
 Two relatives. The set $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$ under addition is a monoid in which $0$ is the only invertible element, since $a + b = 0$ with $a, b \ge 0$ forces $a = 0$. The positive integers under addition are a semigroup with no neutral element: $1 + e = 1$ would force $e = 0$, which is not a positive integer.
 
-<!-- unit: kind=example id=grp.foundations.eg-maps-of-a-set-under-composition check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-maps-of-a-set-under-composition check=attacked,script -->
 **Example (the maps of a set to itself; square matrices).** Let $X$ be a set and $\mathrm{Map}(X)$ the set of all maps $X \to X$. Composition is a binary operation on $\mathrm{Map}(X)$. It is associative, because $(f \circ g) \circ h$ and $f \circ (g \circ h)$ both send every $x$ to $f(g(h(x)))$, and the identity map $\mathrm{id}_X$ is neutral. So $(\mathrm{Map}(X), \circ)$ is a monoid.
 
 It is not commutative once $X$ has two distinct points $u$ and $v$. Let $c_u$ and $c_v$ be the constant maps with values $u$ and $v$. Whatever $c_v$ sends a point to, $c_u$ then sends it to $u$; so $c_u \circ c_v = c_u$, and in the same way $c_v \circ c_u = c_v \ne c_u$. If $X$ has at most one point, $\mathrm{Map}(X)$ has exactly one element and is commutative. Its invertible elements are the bijections (Exercise 11).
@@ -325,7 +326,7 @@ $$\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \e
 
 For larger $n$, put these two blocks in the top left corner and zeros elsewhere.
 
-<!-- unit: kind=example id=grp.foundations.eg-cross-product check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-cross-product check=attacked,script -->
 **Example (the cross product).** The cross product $(u, v) \mapsto u \times v$ is a binary operation on $\mathbb{R}^3$. Let $i, j, k$ be the standard basis vectors, so that $i \times j = k$, $j \times k = i$, $k \times i = j$, and $u \times u = 0$ for every $u$.
 
 - *Not commutative:* $i \times j = k$ and $j \times i = -k$.
@@ -334,7 +335,7 @@ For larger $n$, put these two blocks in the top left corner and zeros elsewhere.
 
 So the cross product is a binary operation with none of the properties of this lesson. Yet $\mathbb{R}^3$ with it and vector addition is a standard object (a Lie algebra), whose law $u \times (v \times w) + v \times (w \times u) + w \times (u \times v) = 0$ takes the place of associativity.
 
-<!-- unit: kind=example id=grp.foundations.eg-square-then-multiply check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-square-then-multiply check=attacked,script -->
 **Example (square, then multiply; and a constant that is not neutral).** On $\mathbb{Z}$ let $a \ast b = a^2 b$. This is a binary operation on $\mathbb{Z}$.
 
 - *Not associative:* $(a \ast b) \ast c = (a^2 b)^2 c = a^4 b^2 c$ and $a \ast (b \ast c) = a^2 (b^2 c) = a^2 b^2 c$. At $a = 2$, $b = c = 1$ these are $16$ and $4$.
@@ -342,12 +343,12 @@ So the cross product is a binary operation with none of the properties of this l
 - *Two left neutral elements.* $l \ast b = b$ for all $b$ means $l^2 b = b$ for all $b$; taking $b = 1$ gives $l^2 = 1$, and conversely $l^2 = 1$ suffices. So $1$ and $-1$ are both left neutral.
 - *No right neutral element.* If $r$ were right neutral, then $1 \ast r = r$ would equal $1$ and $(-1) \ast r = r$ would equal $-1$. This agrees with [[grp.foundations.neutral-element-unique]]: a right neutral element would have to equal both left neutral elements.
 
-Now take the structure $(\mathbb{Z}, \ast, -17)$: the carrier $\mathbb{Z}$, the binary operation $\ast$, and the nullary operation that singles out $-17$. It is an algebraic structure with one binary and one nullary operation ([[grp.foundations.algebraic-structure]]), the same sort as a monoid $(M, \ast, e)$. It is not a monoid: $\ast$ is not associative, and the chosen constant is not neutral, since $(-17) \ast 1 = 289 \ne 1$. Naming an element as a constant does not make it neutral; the laws decide what kind of structure it is.
+Now take the structure $(\mathbb{Z}, \ast, -17)$: the carrier $\mathbb{Z}$, the binary operation $\ast$, and the nullary operation that singles out $-17$. It is an algebraic structure with one binary and one nullary operation ([[grp.foundations.algebraic-structure]]), of the same signature as a monoid $(M, \ast, e)$. It is not a monoid: $\ast$ is not associative, and the chosen constant is not neutral, since $(-17) \ast 1 = 289 \ne 1$. Naming an element as a constant does not make it neutral; the laws decide what kind of structure it is.
 
-<!-- unit: kind=example id=grp.foundations.eg-subtraction check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-subtraction check=attacked,script -->
 **Example (subtraction).** Subtraction $(a, b) \mapsto a - b$ is a binary operation on $\mathbb{Z}$ (it is not one on $\mathbb{N}$, since $1 - 2 \notin \mathbb{N}$). It is not associative: $(1 - 1) - 1 = -1$ and $1 - (1 - 1) = 1$. It is not commutative: $1 - 2 \ne 2 - 1$. The element $0$ is right neutral, since $a - 0 = a$, and it is not left neutral, since $0 - 1 = -1$. There is no left neutral element at all: $l - a = a$ for every $a$ would give $l = 0$ (at $a = 0$) and then $-1 = 1$ (at $a = 1$).
 
-<!-- unit: kind=example id=grp.foundations.eg-subsets-of-a-monoid check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-subsets-of-a-monoid check=attacked -->
 **Example (the subsets of a monoid).** Let $M$ be a monoid with neutral element $e$, and let $\mathcal{P}(M)$ be the set of all its subsets. For subsets $A$ and $B$ put
 
 $$AB = \lbrace ab : a \in A,\ b \in B \rbrace .$$
@@ -360,7 +361,7 @@ This is a binary operation on $\mathcal{P}(M)$.
 
 So $\mathcal{P}(M)$ is a monoid. Its invertible elements are exactly the one-element sets $\lbrace u \rbrace$ with $u$ invertible in $M$ (Exercise 14). In particular $\emptyset$ is never invertible, since $\emptyset B = \emptyset \ne \lbrace e \rbrace$ for every $B$; so $\mathcal{P}(M)$ is not a group, even when $M$ is one.
 
-<!-- unit: kind=example id=grp.foundations.eg-table-without-neutral-element check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-table-without-neutral-element check=attacked,script -->
 **Example (a table with no neutral element).** On the set with three elements named $1$, $a$, $b$, define $\ast$ by its table, the entry in row $x$ and column $y$ being $x \ast y$:
 
 | $\ast$ | $1$ | $a$ | $b$ |
@@ -373,7 +374,7 @@ Every cell holds an element of the set, so this is a binary operation. No row re
 
 The table has other properties that might suggest a group: it is symmetric about the diagonal, so $\ast$ is commutative; each row and each column contains every element exactly once; and $x \ast x = x$ for every $x$. It is not associative: $(1 \ast 1) \ast a = 1 \ast a = b$, while $1 \ast (1 \ast a) = 1 \ast b = a$. So not every table is the table of a group. The tables of groups are studied in lesson 3 (`grp.foundations.cayley-table`).
 
-<!-- unit: kind=example id=grp.foundations.eg-closure-inside-the-reals check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-closure-inside-the-reals check=attacked,script -->
 **Example (closed subsets of the real numbers).** Consider $\mathbb{R}$ with addition, negation $x \mapsto -x$, multiplication and the constants $0$ and $1$.
 
 | Subset of $\mathbb{R}$ | closed under $+$ | under negation | under $\cdot$ | contains $0$ | contains $1$ |
@@ -388,10 +389,10 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *The even integers.* $2x + 2y = 2(x + y)$, $-(2x) = 2(-x)$ and $(2x)(2y) = 2(2xy)$, and $0 = 2 \cdot 0$; but $1$ is odd. So the even integers with $+$, negation and $0$ form a closed subset of $(\mathbb{R}, +, -, 0)$, and they inherit every law of it that is an equation ([[grp.foundations.closed-subset]]). Under multiplication they are a closed subset of the monoid $(\mathbb{R}, \cdot)$ without its neutral element, and they have no neutral element of their own: $e \cdot 2 = 2$ forces $e = 1$.
 
-<!-- unit: kind=example id=grp.foundations.eg-scalar-multiplication check=none -->
+<!-- unit: kind=example id=grp.foundations.eg-scalar-multiplication check=attacked -->
 **Example (scalar multiplication is not a binary operation on the vectors).** Let $V$ be a real vector space, such as $\mathbb{R}^2$. Scalar multiplication $(\lambda, v) \mapsto \lambda v$ is a map $\mathbb{R} \times V \to V$. It is not a binary operation on $V$, whose domain would be $V \times V$: its first argument is a number, not a vector. Nor is it a binary operation on $\mathbb{R}$, since its values are vectors. It is a map by which one structure (the monoid $(\mathbb{R}, \cdot)$) acts on another set; actions of groups are the subject of [[grp.actions.action]]. The one exception is $V = \mathbb{R}$ itself, the real line as a one-dimensional space, where scalar multiplication is the multiplication of real numbers. In the same way the dot product $\mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ is not a binary operation on $\mathbb{R}^n$ for $n \ge 2$, because its values are numbers.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-commutative-implies-associative check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-commutative-implies-associative check=attacked,script -->
 **False: "a commutative binary operation is associative."**
 
 *Why it is tempting.* The first commutative operations anyone meets, addition and multiplication of numbers, are associative, and both laws are about rearranging a product.
@@ -400,7 +401,7 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *Where the argument fails.* Commutativity swaps the two factors of one product; it never moves a bracket. From $(a \ast b) \ast c$ it reaches $c \ast (a \ast b)$, $(b \ast a) \ast c$ and $c \ast (b \ast a)$, and in all four $c$ is multiplied by the product of $a$ and $b$, while in $a \ast (b \ast c)$ the element $a$ is multiplied by the product of $b$ and $c$. The converse fails as well: composition of maps is associative and not commutative ([[grp.foundations.eg-maps-of-a-set-under-composition]]).
 
-<!-- unit: kind=false-statement id=grp.foundations.false-left-neutral-element-is-unique check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-left-neutral-element-is-unique check=attacked,script -->
 **False: "a binary operation has at most one left neutral element."**
 
 *Why it is tempting.* It sounds like [[grp.foundations.neutral-element-unique]], and for commutative operations it is true.
@@ -409,7 +410,7 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *Where the argument fails.* The proof of the proposition evaluates $l \ast r$ using that $l$ is neutral on the left and $r$ on the right. For two left neutral elements $l$ and $l'$ the product $l \ast l'$ equals $l'$, because $l$ is left neutral, but nothing evaluates it as $l$: that would need $l'$ to be neutral on the right. What survives is a consequence of the proposition: an operation with two different left neutral elements has no right neutral element at all.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-closed-subset-keeps-the-neutral-element check=none -->
+<!-- unit: kind=false-statement id=grp.foundations.false-closed-subset-keeps-the-neutral-element check=attacked -->
 **False: "a subset of a monoid that is closed under the operation contains the neutral element", or even "is a monoid".**
 
 *Why it is tempting.* A closed subset inherits associativity, and it is easy to think that it inherits everything.
@@ -418,7 +419,7 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *Where the argument fails.* [[grp.foundations.closed-subset]] passes on laws that are equations required for all elements. "There is an element $e$ with $e + b = b = b + e$ for all $b$" is a law of another sort: the element it provides for $\mathbb{Z}$ need not lie in the subset. If the neutral element is named as a nullary operation and the subset is required to be closed under it as well, the law becomes a family of equations and is inherited. This is why the definition of a subgroup asks for $e$, or for a non-empty subset closed under inverses as well as products, from which $e = h h^{-1}$ follows ([[grp.foundations.subgroup]]). A closed subset can even be a monoid with a neutral element different from that of the whole (Exercise 12).
 
-<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-inverse-is-two-sided check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-one-sided-inverse-is-two-sided check=attacked,script -->
 **False: "in a monoid, an element with a left inverse is invertible."**
 
 *Why it is tempting.* In the monoids of numbers met first, and in every finite monoid (Exercise 13), a one-sided inverse is two-sided.
@@ -427,7 +428,7 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *Where the argument fails.* Statement 1 of [[grp.foundations.inverse-in-a-monoid-unique]] needs a right inverse to compare the left inverse with, and here there is none. Both equations in the definition of an inverse ([[grp.foundations.invertible-element]]) are needed.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-powers-of-a-product-split check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-powers-of-a-product-split check=attacked,script -->
 **False: "in every monoid $(ab)^n = a^n b^n$."**
 
 *Why it is tempting.* It holds for numbers, and law 3 of [[grp.foundations.powers-in-a-monoid]] looks as if it needed no hypothesis.
@@ -436,7 +437,7 @@ The table has other properties that might suggest a group: it is symmetric about
 
 *Where the argument fails.* Here $ba = b \circ a = [b(2), b(1)] = [1, 1] \ne [2, 2] = ab$. Proof A of the law uses $ba = ab$ in the step $b a^n = a^n b$, and Proof B uses it to swap adjacent factors $b, a$. In a group the converse also holds for $n = 2$, by cancellation (lesson 3, `grp.foundations.false-square-of-product`); whether it holds in every monoid is Exercise 10.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-inverses-agree-without-associativity check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-inverses-agree-without-associativity check=attacked,script -->
 **False: "if a binary operation has a neutral element, each element has at most one two-sided inverse"** (the hypothesis of associativity dropped).
 
 *Why it is tempting.* The proof of [[grp.foundations.inverse-in-a-monoid-unique]] looks as though it only used the neutral element.
@@ -455,7 +456,7 @@ Then $u \ast u = e$ and $u \ast v = v \ast u = e$: both $u$ and $v$ are two-side
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each rule, say whether it is a binary operation, a unary operation or a nullary operation on the set given, or none of these. When it is none, say what fails.
 
 (a) $(a, b) \mapsto a / b$ on $\mathbb{Q}$.
@@ -484,7 +485,7 @@ In every failure one of the two requirements of [[grp.foundations.operation]] is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** For each subset of $\mathbb{R}$ below, decide whether it is closed under addition, under negation $x \mapsto -x$ and under multiplication, and whether it contains $0$ and $1$. Give a witness for each failure.
 
 (a) $\lbrace 2^k : k \in \mathbb{Z} \rbrace$.
@@ -530,7 +531,7 @@ So (f) is closed under every operation listed: it is a closed subset of $(\mathb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Four binary operations on the set with elements $p, q, r$ are given by their tables; the entry in row $x$ and column $y$ is $x \ast y$. For each, decide whether it is associative and whether it is commutative, and list its left neutral and its right neutral elements.
 
 | $T_1$ | $p$ | $q$ | $r$ |
@@ -585,7 +586,7 @@ So (f) is closed under every operation listed: it is a closed subset of $(\mathb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $A$ be a set with $n \ge 1$ elements. How many binary operations on $A$ are there? How many of them are commutative? How many have a two-sided neutral element? Give the three numbers for $n = 2$ and for $n = 3$.
 
 <details>
@@ -607,7 +608,7 @@ For $n = 2$: $2^4 = 16$, $2^3 = 8$, $2 \cdot 2^1 = 4$. For $n = 3$: $3^9 = 19683
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.05 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.05 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Find a semigroup with three elements in which exactly two elements are left neutral. Then decide whether any binary operation with two different left neutral elements can have a right neutral element.
 
 <details>
@@ -635,7 +636,7 @@ No such operation can have a right neutral element.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.06 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.06 form=prove marking=judged level=1 check=attacked -->
 **Exercise 6.** Let $M$ be a monoid with neutral element $e$, and let $u \in M$ satisfy $uu = u$ (such an element is called *idempotent*).
 
 (a) Show that if $u$ has a left inverse, then $u = e$.
@@ -661,7 +662,7 @@ using that $e$ is neutral, $bu = e$, the associative law, $uu = u$, and $bu = e$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.07 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.07 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 7.** Supply the missing expression, and the reason for the equality just before it, in this proof that powers of an invertible element are invertible. Also give the reason for $e^n = e$.
 
 > Let $M$ be a monoid with neutral element $e$, let $a \in M$ be invertible with inverse $a'$, and let $n \ge 0$. Since $a a' = e = a' a$, the elements $a$ and $a'$ commute. Hence $a^n (a')^n = \ \underline{\qquad}\ = e^n = e$, and in the same way $(a')^n a^n = (a' a)^n = e^n = e$. So $(a')^n$ is the inverse of $a^n$.
@@ -679,7 +680,7 @@ The equality $a^n (a')^n = (a a')^n$ is law 3 of [[grp.foundations.powers-in-a-m
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $M$ be a monoid with neutral element $e$, and let $a, b \in M$ with $ab = ba$. The lines below, put in the right order, prove that $b a^n = a^n b$ for every $n \ge 0$. Two lines do not belong to the proof. Give the order and name the two lines.
 
 - **A.** Now let $n \ge 0$ and suppose that $b a^n = a^n b$; we show that $b a^{n+1} = a^{n+1} b$.
@@ -706,7 +707,7 @@ F is false: in $\mathrm{Map}(\lbrace 1, 2 \rbrace)$ the identity commutes with t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The following argument claims to prove generalised associativity in a semigroup $S$. Exactly one step is wrong. Which, and why? Here $L(a_1, \dots, a_n)$ is the left-normed product: $L(a_1) = a_1$ and $L(a_1, \dots, a_n) = L(a_1, \dots, a_{n-1})\, a_n$.
 
 > *Claim.* For every $n \ge 1$, every bracketed product of $a_1, \dots, a_n$ equals $L(a_1, \dots, a_n)$.
@@ -731,7 +732,7 @@ There is a quick way to see that something must be wrong: the argument never use
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.10 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 10.** True or false? In every monoid, if two elements $a$ and $b$ satisfy $(ab)^2 = a^2 b^2$, then $ab = ba$.
 
 <details>
@@ -749,7 +750,7 @@ There is a quick way to see that something must be wrong: the argument never use
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $X$ be a set and let $f \in \mathrm{Map}(X)$, the monoid of maps $X \to X$ under composition.
 
 (a) Show that $f$ has a left inverse in $\mathrm{Map}(X)$ if and only if $f$ is injective.
@@ -771,7 +772,7 @@ There is a quick way to see that something must be wrong: the argument never use
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** (a) Find a monoid $M$ with neutral element $e$ and a subset $N$ of $M$, closed under the operation of $M$, such that $N$ with the restricted operation is a monoid whose neutral element is not $e$.
 (b) Show that, for any such $M$ and $N$, the neutral element $f$ of $N$ satisfies $ff = f$, and that if $f$ has a left or a right inverse in $M$ then $f = e$.
 
@@ -790,7 +791,7 @@ In both witnesses of (a), $f$ is not invertible in $M$: $D(1)$ has determinant $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $M$ be a finite monoid with neutral element $e$, and let $a, b \in M$ with $ab = e$.
 
 (a) Show that $ba = e$.
@@ -813,7 +814,7 @@ An injective map from a finite set to itself is surjective, because its image ha
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $M$ be a monoid with neutral element $e$, and let $\mathcal{P}(M)$ be the monoid of subsets of $M$ under $AB = \lbrace ab : a \in A,\ b \in B \rbrace$, with neutral element $\lbrace e \rbrace$.
 
 (a) Show that a subset $A$ is invertible in $\mathcal{P}(M)$ if and only if $A = \lbrace u \rbrace$ for an element $u$ invertible in $M$.
@@ -837,7 +838,7 @@ Conversely, let $AB = \lbrace e \rbrace = BA$. Neither $A$ nor $B$ is empty, sin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $S$ be a semigroup whose operation is commutative, let $n \ge 1$, let $a_1, \dots, a_n \in S$, and let $\sigma$ be a permutation of $\lbrace 1, \dots, n \rbrace$. Prove that
 
 $$a_{\sigma(1)} a_{\sigma(2)} \cdots a_{\sigma(n)} = a_1 a_2 \cdots a_n .$$
@@ -863,7 +864,7 @@ The commutative law was used once, for the two elements $a_n$ and $y$. So the sa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** (a) There are sixteen binary operations on the set $\lbrace 0, 1 \rbrace$; describe each by its four values $0 \ast 0$, $0 \ast 1$, $1 \ast 0$, $1 \ast 1$. Which are associative? Which are commutative? Which have a neutral element?
 (b) Compare the operations with a neutral element with the associative ones. State a conjecture and prove it.
 (c) Does the conjecture hold on a set with three elements?
@@ -908,14 +909,14 @@ The associative ones: a constant operation gives the constant on both sides; for
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.17 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.binary-operations.17 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 17.** For real numbers $p, q, r, s$ define a binary operation on $\mathbb{R}$ by
 
 $$a \ast b = r + pa + qb + sab .$$
 
 (a) For which $(p, q, r, s)$ is $\ast$ associative?
 (b) Which of the associative ones have a two-sided neutral element, and what is it?
-(c) For the associative ones with $s \ne 0$, find a bijection $\varphi : \mathbb{R} \to \mathbb{R}$ with $\varphi(a \ast b) = \varphi(a) \varphi(b)$, and use it to find which elements are invertible.
+(c) For the associative ones with $s \ne 0$, which elements are invertible?
 (d) Is there a choice of $(p, q, r, s)$ for which $\ast$ has a two-sided neutral element and is not associative?
 
 <details>
@@ -941,7 +942,7 @@ $$a \ast b = \frac{q^2 - q}{s} + q(a + b) + s ab, \qquad q \text{ any real}, \ s
 
 (b) *Constant $r$:* no neutral element, since $e \ast b = r \ne b$ for $b \ne r$. *Projections:* $a \ast b = a$ has every element right neutral and none left neutral, and $a \ast b = b$ the reverse; no two-sided neutral element. *$a + b + r$:* the neutral element is $-r$, since $-r + b + r = b$. *$s \ne 0$:* the neutral element is $(1 - q)/s$; see (c).
 
-(c) Let $\varphi(x) = sx + q$, a bijection of $\mathbb{R}$ since $s \ne 0$. Then
+(c) *Where the idea comes from.* With $r = (q^2 - q)/s$, multiply $a \ast b$ by $s$ and add $q$: the result $s^2 ab + sq\,a + sq\,b + q^2$ factors as $(sa + q)(sb + q)$. So the affine map $x \mapsto sx + q$ turns $\ast$ into multiplication of reals. Let $\varphi(x) = sx + q$, a bijection of $\mathbb{R}$ since $s \ne 0$. Then
 
 $$\varphi(a)\varphi(b) = s^2 ab + sq\, a + sq\, b + q^2 = s\Bigl( sab + qa + qb + \frac{q^2 - q}{s} \Bigr) + q = s (a \ast b) + q = \varphi(a \ast b) .$$
 
@@ -951,7 +952,7 @@ So $\varphi$ carries $\ast$ to multiplication of reals, and every statement abou
 
 *What else a reader might find.* With $p = q = s = 1$ and $r = 0$ the operation is $a + b + ab$, carried by $\varphi(x) = x + 1$ to multiplication; it is studied in lesson 2 (`grp.foundations.eg-circle-operation`). Every associative member of the family with a neutral element is either addition or multiplication of reals, carried across an affine bijection: $x \mapsto x + r$ carries $a + b + r$ to addition.
 
-**Techniques.** [[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back instead of being found again.
+**Techniques.** [[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by the factorisation, as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back instead of being found again.
 
 **Where else.** Building a group by carrying an operation across a bijection is lesson 2's `grp.foundations.transport-of-structure`; conjugate stabilisers are found the same way in [[grp.actions.stabilisers-conjugate]]. The matrices $\bigl(\begin{smallmatrix} s & q \\ 0 & 1 \end{smallmatrix}\bigr)$ that represent $\varphi$ belong to the affine group of the line, [[grp.zoo.f20]] being a finite relative.
 
@@ -961,13 +962,11 @@ So $\varphi$ carries $\ast$ to multiplication of reals, and every statement abou
 
 **[[tech.evaluate-a-product-two-ways]]: write down one product that contains both candidates and evaluate it twice.** Used in the proof that a left and a right neutral element agree (the product $l \ast r$), in the proof that a left and a right inverse agree (the product $bac$), in Exercise 6 (the product $buu$ for an idempotent $u$ with a left inverse $b$), and through it in Exercise 12(b), and in Exercise 13 (the product $abc$). Where else: a group in which every square is $e$ is abelian ([[grp.foundations.exponent-two-abelian]]); a homomorphism sends $e$ to $e$ ([[grp.homs.homomorphism]]); the uniqueness of the identity and of inverses in a group (lesson 3, `grp.foundations.identity-and-inverse-unique`).
 
-**[[tech.strengthen-the-statement-to-induct]]: prove more than is asked, so that the induction carries.** Used in Proof A of [[grp.foundations.generalised-associativity]]: "any two bracketings agree" gives the induction nothing to work with, so the proof shows that every bracketing equals one fixed bracketing, and proves the lemma for every split point $k$ so that the induction on $n - k$ goes through. Where else: [[grp.pgroups.subgroups-of-every-order]], where the subgroups are found normal so that the induction can lift them; [[grp.sylow.containment]].
-
 **[[tech.act-on-itself-by-translation]]: let the elements act on the set of all elements by left multiplication.** Used in Proof B of [[grp.foundations.generalised-associativity]], in a monoid: a product becomes the composite of the left multiplications by its factors, and the element is recovered as the value at $e$. The registry records the move for groups, where left multiplications are permutations; in a monoid they are only maps, and a request to widen the wording is recorded in the cluster's proposals. Exercise 13 also looks at one left multiplication, $x \mapsto bx$, but makes the move of the next technique with it, not this one, and is not tagged. Where else: Cayley's theorem ([[grp.permutations.cayley]]); Lagrange's theorem through the action of a subgroup on the group ([[grp.cosets.lagrange]]).
 
 **[[tech.drop-a-hypothesis]]: remove one hypothesis and see whether the conclusion survives.** Used in the false statements: two left neutral elements instead of a left and a right one ([[grp.foundations.false-left-neutral-element-is-unique]]), the neutral element of a closed subset ([[grp.foundations.false-closed-subset-keeps-the-neutral-element]]), one-sided inverses ([[grp.foundations.false-one-sided-inverse-is-two-sided]]), commuting factors ([[grp.foundations.false-powers-of-a-product-split]]) and associativity ([[grp.foundations.false-inverses-agree-without-associativity]]); and in Exercise 10 (a statement about groups tested in monoids). Where else: [[grp.cosets.product-is-subgroup]]; [[grp.abelian.converse-of-lagrange]]; the orbit–stabiliser count for monoids ([[grp.actions.false-monoid-orbit-stabiliser]]).
 
-**[[tech.ask-what-the-proof-used]]: mark where each hypothesis is used.** Used in Exercise 9, where a proof of generalised associativity that never uses the associative law must be wrong, and in the comparison of the two proofs of [[grp.foundations.generalised-associativity]], where Proof B is seen to use associativity only in the form $(qr)x = q(rx)$, so that any operation represented faithfully by composition of maps needs no brackets. Where else: [[grp.actions.orbit-stabiliser]] (its Proof B needs no Lagrange); [[grp.sylow.frattini-argument]].
+**[[tech.ask-what-the-proof-used]]: mark where each hypothesis is used.** Used in Exercise 9, where a proof of generalised associativity that never uses the associative law must be wrong, and in the comparison of the two proofs of [[grp.foundations.generalised-associativity]], which marks where each uses the associative law: Proof A in each step of its lemma, Proof B in the check that a neutral element can be adjoined and in the step $(qr)x = q(rx)$, which makes a product act as the composite of its factors. Where else: [[grp.actions.orbit-stabiliser]] (its Proof B needs no Lagrange); [[grp.sylow.frattini-argument]].
 
 **[[tech.look-at-the-smallest-case]]: work out the smallest case in full first.** Used in Exercise 10, where the witness is found among the four maps of a two-point set, in [[grp.foundations.false-powers-of-a-product-split]], and in Exercise 16, which starts from the sixteen operations on two points. Where else: [[grp.pgroups.order-p-squared]]; [[grp.classification.order-up-to-7]].
 
@@ -984,23 +983,35 @@ Exercises 1, 2, 5, 7, 8, 11, 14 and 15 use none of these techniques. Each says s
 ## Connections
 
 - **What this lesson uses.** Nothing from the library: it is the first lesson of the first cluster. It takes as known the arithmetic of $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$, composition of maps, multiplication of matrices, the cross product, the irrationality of $\sqrt 2$, and, in Exercise 17, that a real polynomial vanishing everywhere has zero coefficients.
-- **What uses it.** Every later lesson. A group is a monoid in which every element is invertible ([[grp.foundations.group]]), so every result here holds in groups: one identity, one inverse per element, the inverse of a product with the order reversed, products without brackets, and the laws of powers, which lesson 3 extends to negative exponents (`grp.foundations.laws-of-exponents`). The order of an element ([[grp.foundations.order-of-element]]) is defined and handled with laws 1 and 2 of [[grp.foundations.powers-in-a-monoid]]. A subgroup ([[grp.foundations.subgroup]]) is a subset closed under the product, inversion and the identity, and it inherits the group laws by [[grp.foundations.closed-subset]].
+- **What uses it.** Every later lesson. A group is a monoid in which every element is invertible ([[grp.foundations.group]]), so every result here holds in groups: one identity, one inverse per element, the inverse of a product with the order reversed, products without brackets, and the laws of powers, which lesson 3 extends to negative exponents (`grp.foundations.laws-of-exponents`). The order of an element ([[grp.foundations.order-of-element]]) is defined and handled with laws 1 and 2 of [[grp.foundations.powers-in-a-monoid]] for exponents $k \ge 0$, and with their extension to all integers in lesson 3 (`grp.foundations.laws-of-exponents`) for negative ones. A subgroup ([[grp.foundations.subgroup]]) is a subset closed under the product, inversion and the identity, and it inherits the group laws by [[grp.foundations.closed-subset]].
 - **What it is the same idea as.** Proof B of generalised associativity and Cayley's theorem ([[grp.permutations.cayley]]) both turn elements into maps by left multiplication; Cayley's theorem stops at the representation, the proof here uses it to borrow from composition the fact that it needs no brackets. The proofs of the two uniqueness statements, for neutral elements and for inverses, are one idea: a product containing both candidates, evaluated with each hypothesis.
 - **What it specialises.** The subsets of a structure closed under its operations are closed under intersection of any family of them, because each closure condition asks for certain elements to lie in the subset; so they form an intersection structure ([[grp.order.intersection-structure]]), and every subset lies in a smallest closed one. This is how the subgroup generated by a set is built later in the cluster ([[grp.foundations.generated-subgroup]]).
 - **What it is easily confused with.** Commutative and associative are independent. A left neutral element need not be unique; only a left and a right one must agree. A closed subset need not contain the neutral element. A one-sided inverse need not be two-sided. Each is a false statement above with a witness. Statements that hold in groups by cancelling may fail in monoids (Exercise 10). No connection was looked for outside algebra beyond the cross product, which belongs to a Lie algebra.
 
 ## Check record
 
-**State.** Written by one agent on 4 December 2026. Not yet attacked: no second agent has re-derived the proofs or solutions. No unit is disputed.
+**State.** Written by one agent on 4 December 2026. Attacked once, on 5 December 2026: a second agent, given only the lesson file, read the whole lesson, re-derived all seven proofs and the solutions of all seventeen exercises by hand, and recomputed the concrete claims in Python and sympy (all agreed). It found no false mathematical claim, wrong computation or failing witness, and raised the nine objections below, about stated warrants, overstated comparisons and one exercise statement that named its technique. All nine were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. The units changed in answer to the attack have not been re-attacked: [[grp.foundations.algebraic-structure]], [[grp.foundations.generalised-associativity]], [[grp.foundations.closed-subset]], both proofs of generalised associativity (Proof B with its comparison paragraph), both proofs of [[grp.foundations.powers-in-a-monoid]] (Proof B with its comparison paragraph), [[grp.foundations.eg-square-then-multiply]] and Exercise 17; also the front-matter connection to [[grp.foundations.order-of-element]], the Connections section and the Techniques section, from which [[tech.strengthen-the-statement-to-induct]] was removed.
 
-**Script.** `checks/binary_operations.py` asserts every concrete claim of the units marked `script`: the pair (the three maps and their composites, associativity of all $27^3$ triples of maps of three points, the six maps that can be undone); the number of tables in [[grp.foundations.operation]] for $n \le 3$; the computations in the examples of maps and matrices, the cross product (including the identity quoted for Lie algebras, symbolically), square-then-multiply (the expansions symbolically, the neutral elements over a range of integers, and the value at $-17$), subtraction, the table without a neutral element and the closed subsets of $\mathbb{R}$; the witnesses of the false statements on the mean and $\lvert a - b \rvert$, on $a \ast b = b$, on the shift of $\mathbb{N}$ (on an initial segment), on the power of a product and on the three-element operation with two inverses; and the answers to Exercises 1, 2, 3, 4, 5, 9, 10, 12, 16 (all sixteen operations on two points, the counts $243$, $33$ and $113$ on three points, and the witness) and 17 (the coefficient equations, each associative family including non-zero $r$, the map $\varphi$, the neutral and absorbing elements, and part (d)).
+**Script.** `checks/binary_operations.py` asserts every concrete claim of the units marked `script`: the pair (the three maps and their composites, associativity of all $27^3$ triples of maps of three points, the six maps that can be undone); the number of tables in [[grp.foundations.operation]] for $n \le 3$; the computations in the examples of maps and matrices, the cross product (including the identity quoted for Lie algebras, symbolically), square-then-multiply (the expansions symbolically, the neutral elements over a range of integers, and the value at $-17$), subtraction, the table without a neutral element and the closed subsets of $\mathbb{R}$; the witnesses of the false statements on the mean and $\lvert a - b \rvert$, on $a \ast b = b$, on the shift of $\mathbb{N}$ (on an initial segment), on the power of a product and on the three-element operation with two inverses; and the answers to Exercises 1, 2, 3, 4, 5, 9, 10, 12, 16 (all sixteen operations on two points, the counts $243$, $33$ and $113$ on three points, and the witness) and 17 (the coefficient equations, each associative family including non-zero $r$, the factorisation behind $\varphi$, the map $\varphi$, the neutral and absorbing elements, the inverse $\varphi^{-1}(1/\varphi(a))$ on both sides, and part (d)).
 
 It also asserts instances only, which do not earn the mark `script`: [[grp.foundations.neutral-element-unique]] for every operation on one, two and three points; [[grp.foundations.generalised-associativity]] for random sequences of maps of three points, together with the numbers of bracketings $1, 1, 2, 5, 14, 42$; the three laws of [[grp.foundations.powers-in-a-monoid]] in the monoid of maps of three points; [[grp.foundations.eg-subsets-of-a-monoid]] for the four maps of two points; Exercise 7 for the bijections of three points; Exercise 11 for sets of at most three points; Exercise 13 for the maps of three points and for $2 \times 2$ matrices modulo $2$; Exercise 14 for three small monoids; and Exercise 15 for multiplication modulo $101$.
 
-**Points an attacker should examine first.**
+**Points the writer asked the attacker to examine first,** kept as written before the attack. The attacker judged point 1 a genuinely different idea (the regular representation against a normal form); point 2 led to objection 6, and the tag was removed; on point 3 it made no comment; point 4 it checked and found consistent; point 5 it confirmed (the order is forced by line G).
 
 1. Proof B of generalised associativity is offered as a second idea. Both proofs are inductions on the number of factors; the claimed difference is that Proof B compares a bracketing with a list of steps that has no brackets, so that it needs no lemma about the split point. An attacker may judge this to be one idea in two packagings.
 2. The tag [[tech.strengthen-the-statement-to-induct]] on Proof A, where the strengthening is to compare every bracketing with a fixed one.
 3. The tag [[tech.act-on-itself-by-translation]] on Proof B, where the move is used in a monoid and the registry's wording is for groups.
 4. The convention on empty carriers in [[grp.foundations.algebraic-structure]], which allows an empty semigroup; lesson 3 says "non-empty semigroup" where it needs it.
 5. Exercise 8 is rule-marked: the order B, A, C, D, E, G is meant to be forced by line G ("treated first") and by the chained expressions in C, D and E.
+
+**Objections from the first attack.**
+
+1. `grp.foundations.generalised-associativity`, gap. The "in particular" clause, that each bracketed product equals $L(a_1, \dots, a_n)$, needs $L$ to be a bracketed product, which no unit showed; Proof B ended only with "all bracketed products are equal", yet Proof B of the laws of powers uses the clause. Fixed: the statement now says that $L(a_1, \dots, a_n)$ is a bracketed product, by induction on $n$ with $k = n - 1$, and Proof B ends "in particular each equals $L(a_1, \dots, a_n)$, which is one of them".
+2. `grp.foundations.generalised-associativity.proof-compose-left-translations`, unclear. The comparison said that Proof B uses associativity "only as $(qr)x = q(rx)$" and so "proves more"; but with $q, r, x$ ranging over the whole monoid that is the whole associative law, Step 1 also uses the law of $S$, and an operation carried faithfully to composition is already associative, so nothing more is proved. Fixed: the *Uses* line now names both places where the law is used, without "only"; the comparison says that Proof B proves no more than Proof A and that what it shows is why an operation given as composition of maps, such as matrices acting on column vectors, needs no brackets; the Techniques entry for [[tech.ask-what-the-proof-used]] now says where each proof uses the law.
+3. `grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent`, nit. Law 3 proved $b a^n = a^n b$ but its last display used $b^n a = a b^n$, obtained only "with the letters exchanged", and the warrant "law 1 twice ($a^n a = a^{n+1}$ and $b^n b = b^{n+1}$)" named the definition of powers as law 1. Fixed: the induction step now starts from $(ab)^{n+1} = (ab)(ab)^n$, by law 1, and uses $b a^n = a^n b$, the form proved; its last step is $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$, which is law 1; each step's warrant is given, and the sentence on exchanging the letters is gone.
+4. `grp.foundations.powers-in-a-monoid.proof-count-the-factors`, unclear. The comparison called Proof A "self-contained" although Proof A cites generalised associativity, and said that Proof A "carries over without change" to negative exponents, which need a separate induction or a split by sign. Fixed: it now says that Proof A uses generalised associativity only to drop brackets in one display, and that Proof A's method, induction on the exponent, extends to negative exponents with a separate induction or a split by the signs of the exponents, and that Proof B does not apply there as it stands.
+5. `x.grp.foundations.binary-operations.17`, unclear. Part (c) told the reader to find a bijection $\varphi$ with $\varphi(a \ast b) = \varphi(a)\varphi(b)$ and use it, which names the move of [[tech.transport-structure-along-an-isomorphism]] in the statement. Fixed: part (c) now asks only which elements are invertible; the solution begins by showing where $\varphi$ comes from (multiplying $a \ast b$ by $s$ and adding $q$ gives $(sa + q)(sb + q)$), and the script now asserts this factorisation and the inverse $\varphi^{-1}(1/\varphi(a))$ on both sides.
+6. `grp.foundations.generalised-associativity.proof-induction-on-the-last-product`, nit. The packaging called "every bracketing equals $L$" stronger than "any two bracketings agree", though the two are equivalent since $L$ is a bracketing; and the Techniques section's "any two bracketings agree gives the induction nothing to work with" was overstated, since the two-bracketing statement can be proved by a direct induction. Fixed: the packaging now says that the two are equivalent and that the fixed bracketing gives the induction a definite value for each half. The attacker proposed crediting [[tech.strengthen-the-statement-to-induct]] to the lemma instead, but the lemma is proved for every split point $k$ only because the theorem needs every $k$, so it is not stronger than what is used either; the tag was removed from the front matter and the Techniques section.
+7. `grp.foundations.algebraic-structure`, nit. "Closed subsets inherit laws of the first sort and not of the second" overstated the closed-subset unit, which says "not inherited in general"; a closed subset of a monoid containing $e$ keeps the neutral element. Fixed: "and not, in general, of the second".
+8. `grp.foundations.closed-subset`, nit. "A structure of the same sort" used a phrase never defined: "sort" named the arity of an operation, and [[grp.foundations.eg-square-then-multiply]] spoke of "the same sort as a monoid". Fixed: [[grp.foundations.algebraic-structure]] now defines the *signature* of a structure (how many operations of each sort it has, in order); the closed-subset unit and the example use that phrase.
+9. Front matter, connection from `grp.foundations.order-of-element` to `grp.foundations.powers-in-a-monoid`, nit. The reason cited "laws (i) and (ii) of the powers theorem" for $g^k = (g^n)^q g^r$, but in a group $k$ and $q$ may be negative and the powers theorem covers only exponents $\ge 0$; the theorem also numbers its laws 1, 2, 3. Fixed: the reason now says laws 1 and 2 for $k \ge 0$ and the laws of exponents for all integers (`grp.foundations.laws-of-exponents`, lesson 3) for negative $k$; the matching sentence of the Connections section says the same.

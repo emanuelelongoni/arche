@@ -331,6 +331,8 @@ for G in (V4, cyclic(4), Q8, D4):
     size2 = [t for o in orbits if len(o) == 2 for t in o]
     want = {(x, y, x, y) for x in G.el for y in G.el if x != y and G.power(G.mul(x, y), 2) == G.e}
     assert len(size2) == len(set(size2)) == len(want) and set(size2) == want
+    assert len(fixed) == G.solutions(4) and len(fixed) % 4 == 0 and len(X) % 4 == 0   # fixed count is in fact 0 mod 4 (Frobenius)
+assert len(rotation_orbits(V4, 4)[2]) == 4                                         # in V_4 all four elements give fixed tuples
 assert any(len(o) == 2 for o in rotation_orbits(V4, 4)[1]) and V4.solutions(4) == 4
 assert sum(1 for x in cyclic(4).el for y in cyclic(4).el if x != y) == 12 \
     and len([o for o in rotation_orbits(cyclic(4), 4)[1] if len(o) == 2]) * 2 == 4   # x != y alone is not enough
@@ -339,6 +341,8 @@ done("grp.actions.false-element-of-every-divisor-order")
 assert len(V4.subgroups_of_prime_order(2)) == 3 and V4.count_order(2) == 3
 assert len(S3.subgroups_of_prime_order(2)) == 3
 assert len(S3.subgroups_of_prime_order(3)) == 1 and len(D5.subgroups_of_prime_order(5)) == 1
+assert len(cyclic(3).subgroups_of_prime_order(3)) == 1                                # A_3 is cyclic of order 3
+assert len(A4.subgroups_of_prime_order(3)) == 4                                       # A_4 already has four
 assert len(direct(cyclic(3), cyclic(3)).subgroups_of_prime_order(3)) == 4
 done("grp.actions.false-unique-subgroup-of-order-p")
 

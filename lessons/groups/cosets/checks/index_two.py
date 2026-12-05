@@ -277,6 +277,7 @@ for a in D4p.el:
         assert (pmul(a, b) in R) == ((a in R) == (b in R))
 assert pmul(s, pmul(r, s)) == r3 and pmul(s, P([[1, 2], [3, 4]], 4)) == P([[1, 4, 3, 2]], 4)
 assert D4p.squares() == {e4, r2} and D4p.squares() <= R
+assert pmul(r, r) == r2 and pmul(r3, r3) == r2 and pmul(r2, r2) == e4
 assert all(pmul(x, x) == e4 for x in refl)
 S3 = sym(3)
 e3 = tuple(range(3))
@@ -384,6 +385,13 @@ done("grp.cosets.false-index-two-splits-off")
 
 # --- grp.cosets.false-contains-squares-means-index-two --------------------------------
 assert V4.squares() == {V4.e} and len(V4.el) // 1 == 4
+for name, k in (("C2", 1), ("C2xC2", 2), ("C2xC2xC2", 3)):     # C_2^k: Q = {e} has index 2^k
+    assert BY[name].squares() == {BY[name].e} and len(BY[name].el) == 2 ** k
+for G in SMALL:                                                  # any Q containing the squares has 2-power index
+    for Hs in G.subgroups():
+        if G.squares() <= Hs:
+            idx = len(G.el) // len(Hs)
+            assert idx & (idx - 1) == 0 and (len(G.el) // len(G.gen(G.squares()))) % idx == 0
 for G in SMALL:
     if len(G.el) < 4:
         for Hs in G.subgroups():
@@ -467,6 +475,13 @@ P4 = frozenset([(0, 0), (3, 0), (0, 1), (3, 1)])               # e, r^3, s, r^3 
 assert P4 in D6.subgroups() and len(D6.el) // len(P4) == 3 and not D6.is_normal(P4)
 conjs = {frozenset(D6.conj(g, x) for x in P4) for g in D6.el}
 assert len(conjs) == 3
+rP = frozenset([(0, 0), (3, 0), (2, 1), (5, 1)])                # e, r^3, r^2 s, r^5 s
+r2P = frozenset([(0, 0), (3, 0), (4, 1), (1, 1)])               # e, r^3, r^4 s, r s
+assert frozenset(D6.conj((1, 0), x) for x in P4) == rP and frozenset(D6.conj((2, 0), x) for x in P4) == r2P
+assert conjs == {P4, rP, r2P}
+assert all(frozenset(D6.conj(D6.mul(D6.power((1, 0), j), p), x) for x in P4) ==
+           frozenset(D6.conj(D6.power((1, 0), j), x) for x in P4) for j in range(3) for p in P4)
+assert D6.el == frozenset(D6.mul(D6.power((1, 0), j), p) for j in range(3) for p in P4)
 assert len(St4) == 6 and len(S4.el) // len(St4) == 4 and not S4.is_normal(St4)
 assert D6.mul((3, 0), (0, 1)) == D6.mul((0, 1), (3, 0)) and D6.conj((1, 0), (0, 1)) == (2, 1)
 t34 = P([[3, 4]], 4)
@@ -474,11 +489,27 @@ assert pmul(t34, pmul(P([[1, 2, 3]], 4), t34)) == P([[1, 2, 4]], 4) and P([[1, 2
 St3 = frozenset(x for x in S4.el if x[2] == 2)
 assert frozenset(pmul(t34, pmul(x, t34)) for x in St4) == St3 != St4
 assert SL23.index_two() == set()
+# the orders found from the trace by Cayley-Hamilton, x^2 - (tr x) x + I = 0
+I2 = ((1, 0), (0, 1))
+minus = ((2, 0), (0, 2))
+tr = lambda x: (x[0][0] + x[1][1]) % 3
+neg3 = lambda x: tuple(tuple((-c) % 3 for c in row) for row in x)
+assert all(matmul(x, x, 3) == tuple(tuple(((tr(x) * x[i][j]) - I2[i][j]) % 3 for j in range(2)) for i in range(2))
+           for x in SL23.el)
+byt = {t: [x for x in SL23.el if tr(x) == t] for t in range(3)}
+assert len(byt[0]) == 6 and len(byt[1]) == 9 and len(byt[2]) == 9
+assert all(matmul(x, x, 3) == minus and SL23.order(x) == 4 for x in byt[0])
+assert all(matmul(x, matmul(x, x, 3), 3) == I2 for x in byt[2]) and tr(I2) == 2
+assert all(matmul(x, matmul(x, x, 3), 3) == minus for x in byt[1]) and tr(minus) == 1
+assert [x for x in byt[1] if SL23.order(x) == 2] == [minus] and [x for x in byt[2] if SL23.order(x) == 1] == [I2]
+assert sorted(neg3(x) for x in byt[1]) == sorted(byt[2])
+assert sum(1 for a in range(3) for b in range(3) if (a, b) != (0, 0)) == 8
+assert all(sum(1 for c in range(3) for d in range(3) if (a * d - b * c) % 3 == 1) == 3
+           for a in range(3) for b in range(3) if (a, b) != (0, 0))
 orders = {}
 for x in SL23.el:
     orders[SL23.order(x)] = orders.get(SL23.order(x), 0) + 1
 assert orders == {1: 1, 2: 1, 3: 8, 4: 6, 6: 8}
-minus = ((2, 0), (0, 2))
 sq = SL23.squares()
 assert sq == {x for x in SL23.el if SL23.order(x) in (1, 2, 3)} and len(sq) == 10
 forced = sq | {matmul(minus, x, 3) for x in sq}
@@ -580,6 +611,7 @@ done("x.grp.cosets.index-two.20 (instances only)")
 assert S3.left(t13, K) == frozenset([t13, c123])
 assert pmul(t13, pmul(t12, t13)) == t23 and t23 not in K and t23 not in S3.left(t13, K)
 assert S3.left(t13, K) == frozenset([t13, c123]) and t23 in S3.left(t23, K)
+assert len(S3.left_cosets(K)) == 3 and S3.left(t13, K) != S3.el - K   # gK is not the complement
 # the action of S_3 on its three cosets of K: (1 2) fixes K and moves the two other cosets
 cos = list(S3.left_cosets(K))
 moved = [C for C in cos if S3.left(t12, C) != C]

@@ -48,7 +48,11 @@ connections:
     reason: The three subgroups lemma is about subgroups [[H,K],L] in the sense of grp.solvable.commutator-of-subgroups, and its proof expands commutators with the product rules and the conjugation rule proved here.
 checks:
   scripts: [checks/commutators.py]
-  attack: {date: 2026-12-04, objections: 12, open: 0}
+  attack:
+    date: 2026-12-05
+    objections: 13
+    open: 0
+    note: "Two rounds. Round 1 (4 December) read the whole lesson: 12 objections (1 error, 3 gaps, 3 unclear, 5 nits), all accepted and fixed. Round 2 (5 December), a fresh attacker given only the file, re-examined the 13 units changed in round 1 and the units with an error or gap in round 1: it found every fix correct and raised 1 nit, accepted in part (the reference to the lesson on the derived subgroup in Exercise 6 was changed from code formatting to a bracketed id). Exercise 6 changed in round 2 and has not been re-examined since. No unit is disputed."
 ---
 
 # Commutators and their identities
@@ -503,7 +507,7 @@ So both hold for every $k \ge 1$, in particular for $k \ge 2$; written out, they
 
 **Techniques.** [[tech.expand-a-commutator-of-products]].
 
-**Where else.** This is the case of [[grp.solvable.central-commutator-powers]] with one exponent equal to $1$; Proof A of that theorem reaches it by conjugation instead. Expanding commutators of products to reach generators is also how derived subgroups are computed in `lesson.grp.solvable.derived-subgroup`.
+**Where else.** This is the case of [[grp.solvable.central-commutator-powers]] with one exponent equal to $1$; Proof A of that theorem reaches it by conjugation instead. Expanding commutators of products to reach generators is also how derived subgroups are computed in [[lesson.grp.solvable.derived-subgroup]].
 
 </details>
 
@@ -807,6 +811,12 @@ Exercises 5 and 8 use none of these techniques. Each says so in its solution, wi
 11. [[x.grp.solvable.commutators.04]], nit. "Where else" said the exercise itself shows that a normal subgroup meeting $G'$ only in $e$ is central. It now says that the same bracketing, applied to $[n,g]$ with $g \in G$, shows it.
 12. Front matter and this record, nit. They disagreed; both now describe this attack.
 
-**Changed after the attack.** The text of thirteen units changed: [[grp.solvable.pair-commutators-in-s3-and-d4]], [[grp.solvable.commutator-of-subgroups]], [[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-identities.proof-expand-the-definition]], [[grp.solvable.eg-commutators-in-heisenberg]], [[grp.solvable.eg-commutator-subgroups-in-s4]] and Exercises 2, 4, 6, 9, 10, 13 and 15; so did the front matter, the Connections section and this record. The changed text has not been re-examined by an attacker.
+**Changed after the attack.** The text of thirteen units changed: [[grp.solvable.pair-commutators-in-s3-and-d4]], [[grp.solvable.commutator-of-subgroups]], [[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-identities.proof-expand-the-definition]], [[grp.solvable.eg-commutators-in-heisenberg]], [[grp.solvable.eg-commutator-subgroups-in-s4]] and Exercises 2, 4, 6, 9, 10, 13 and 15; so did the front matter, the Connections section and this record. The changed text was re-examined in round 2, below.
+
+**Attack, round 2.** On 5 December 2026 a second attacker, given only this file, examined the units whose text changed after round 1 and the units that had an error or gap in round 1: [[grp.solvable.pair-commutators-in-s3-and-d4]], [[grp.solvable.commutator-of-subgroups]], [[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-identities.proof-expand-the-definition]], [[grp.solvable.eg-commutators-in-heisenberg]], [[grp.solvable.eg-commutator-subgroups-in-s4]] and Exercises 2, 4, 6, 9, 10, 13 and 15, with the front matter, Connections and this record. It re-derived every proof and solution in them by hand and recomputed the permutation computations in $S_3$, $D_4$, $S_4$ and $A_4$ and the Heisenberg formulas with its own code and sympy. For Exercise 10 it checked that each line depends on the one before it, so that C, G, E, H, B, F, A is the only order. It found every round-1 fix correct and complete and no new error. It raised 1 objection, a nit, accepted in part. None is open and no unit is disputed.
+
+13. [[x.grp.solvable.commutators.04]], nit. "Where else" refers to the lesson on the derived subgroup as a bracketed id, while Exercises 1, 6 and 9 wrote lesson ids in code formatting; the attacker suggested code formatting here too, in case brackets resolve only unit ids. The inconsistency is real for the same lesson, but the suggested direction is not: a lesson id is a reference like any other and is written in double square brackets, and this one resolves because the lesson on the derived subgroup is written. So Exercise 4 is unchanged, and Exercise 6 now refers to the same lesson as a bracketed id. Exercises 1 and 9 keep code formatting on purpose: they name lessons of this cluster that are not yet written (`lesson.grp.solvable.orders-and-symmetric-groups` and `lesson.grp.solvable.supersolvable-groups`), which a bracketed reference cannot yet resolve; they become bracketed references when those lessons exist.
+
+**Changed in round 2.** Only the formatting of one reference in [[x.grp.solvable.commutators.06]]; also the front matter and this record. No mathematical statement changed, and Exercise 6 has not been re-examined since.
 
 **Script.** `checks/commutators.py` asserts the concrete claims of the pair (the commutators of $S_3$ and $D_4$ with their counts, the conjugation rules and conjugacy classes in $D_4$, and that each set of commutators is a normal subgroup closed under inverses); of the examples ($Q_8$ by its multiplication table; the Heisenberg formulas for product, inverse, commutator and powers as polynomial identities with sympy, and the centre, commutators and power rules for $p = 2, 3, 5, 7$; every subgroup $[H,K]$ named in the example in $S_4$); of the witnesses to all five false statements; and the answers or witnesses of Exercises 1, 3, 5 (for $3 \le n \le 12$), 8, 9, 11, 12, 13, 14 and 15 (for $2 \le n \le 6$ in the last), including, after the attack, the power formula of the Heisenberg example for negative exponents, the step for all of $D_4$ and the set $\lbrace e, (1\,3\,2) \rbrace$ in the example in $S_4$, the class of $(1\,2\,3)$ in $A_4$ in Exercise 9, and the pair in $A_4$ of Exercise 13. It also checks instances only, which do not earn the mark `script`: the identities of [[grp.solvable.commutator-identities]] on random elements of $S_6$ and, for the homomorphism rule, on a homomorphism from $S_4$ onto $S_3$; parts (a) to (e) of [[grp.solvable.commutator-subgroup-criteria]] for all $30$ subgroups of $S_4$; the two power rules for every suitable pair in $D_4$ and $Q_8$, for random pairs in the Heisenberg groups over $\mathbb{Z}/5$ and $\mathbb{Z}/7$, and for random suitable pairs in $S_6$; and, for Exercise 16, the witness in $S_4$ only, not the minimality.

@@ -66,7 +66,7 @@ connections:
     reason: "Preimages carry normal subgroups to normal subgroups for every homomorphism; images do so only onto the image of the map, and the inclusion of a subgroup of order 2 in S_3 shows that surjectivity cannot be dropped."
 checks:
   scripts: [checks/kernels_and_projections.py]
-  attack: {date: 2026-12-04, objections: 17, open: 0}
+  attack: {date: 2026-12-04, objections: 17, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the units changed in round 1 and the rest of the lesson"}
 ---
 
 # Kernels are the normal subgroups; images and preimages of subgroups

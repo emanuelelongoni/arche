@@ -31,7 +31,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 05-order-isomorphism.md | 17 | 16 | 0 | 0 | three rounds, all answered |
 | 06-chains-and-antichains.md | 18 | 14 | 0 | 0 | two rounds, all answered |
 | 07-zorn.md | 16 | 12 | 0 | 0 | two rounds, all answered |
-| 08-zorn-equivalents.md | 21 | 12 | 0 | 0 | first attack answered; second attack running |
+| 08-zorn-equivalents.md | 21 | 15 | 0 | 0 | two rounds, all answered |
 | 09-lattice.md | 16 | 0 | 0 | 0 | written; first attack running |
 | 10-closure-operator.md | not written | | | | |
 | 11-subgroup-lattice.md | not written | | | | |

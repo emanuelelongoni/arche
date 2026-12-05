@@ -111,8 +111,33 @@ techniques:
   - grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
   near:
   - tech.compare-sizes-to-force-equality
+- id: tech.maximal-with-respect-to-avoiding
+  name: Maximal with respect to avoiding an element
+  move: Take a subgroup maximal among those that contain the given data and avoid one element x; avoiding x passes to unions of chains with no finiteness needed, and every strictly larger subgroup contains x.
+  instances:
+  - grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+  - grp.order.eg-avoiding-one-in-q
+  - x.grp.order.zorn.07
+  - x.grp.order.zorn.08
+  - x.grp.order.zorn.16
+  near:
+  - tech.take-a-maximal-object-by-zorn
+- id: tech.enumerate-and-build
+  name: Enumerate and build
+  move: For a countable object, run through a list of its elements and adjoin each one unless that would spoil the property sought, so that a maximal object is built with no use of choice.
+  instances:
+  - grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+  - grp.order.basis-exists.proof-well-order-and-keep-what-is-new
+  near:
+  - tech.take-a-maximal-object-by-zorn
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+- from: x.grp.order.zorn.12
+  to: grp.abelian.divisible-group
+  note: The exercise proves that a divisible subgroup of an abelian group is a direct summand, using a subgroup maximal with respect to meeting it trivially (planned here by the blueprint); the abelian cluster may cite it.
+- from: x.grp.order.zorn.16
+  to: grp.nilpotent.frattini-subgroup
+  note: The exercise proves that the non-generators are exactly the elements lying in every maximal subgroup (planned here by the blueprint); the nilpotent cluster may cite it.
 disputed: []
 requests:
 - what: lessons/blueprint/grp.order.yaml was still being written when this session started (10 lessons, without the anchors grp.order.subgroup-lattice and grp.order.modular-lattice). The session follows

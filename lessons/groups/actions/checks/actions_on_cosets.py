@@ -8,6 +8,7 @@ image of i; points are numbered from 0 here and from 1 in the lesson, and `cyc` 
 lesson's cycles written with points 1..n. `pmul(a, b)` is the lesson's product ab: apply b first.
 A G-set is a pair (points, act) with act(g, x) the image of the point x under g.
 """
+from fractions import Fraction
 from itertools import permutations, product
 from math import factorial
 
@@ -301,8 +302,31 @@ Xz = D4.coset_gset(Z)
 assert set(Xz[0]) == {Z, frozenset([r, r3]), frozenset([s, r2s]), frozenset([rs, r3s])}
 assert kernel(D4, Xz) == Z
 assert all(D4.mul(g, g) in Z for g in D4.el)                         # the image is V_4 acting regularly
-assert all(len(stab(D4, Xz, C)) == 2 for C in Xz[0])
+assert all(stab(D4, Xz, C) == Z for C in Xz[0])                      # Z normal: every stabiliser is Z
+for g in D4.el - Z:                                                  # so g fixes no coset, and swaps them in two pairs
+    assert not fixed(D4, Xz, [g])
+    assert all(Xz[1](g, Xz[1](g, C)) == C for C in Xz[0])
 done("grp.actions.pair-cosets-of-s3-and-d4")
+
+# --- the remark after the proof of grp.actions.automorphisms-of-a-coset-space ----------------------
+# G = {x -> 2^k x + c} on Z[1/2], H = integer translations, b(x) = x/2. A map is a pair (m, c) with
+# m = 2^k, acting by x -> m x + c; composition (m, c)(m', c') = (m m', m c' + c). Checked on a window.
+def amul(f, g):
+    return (f[0] * g[0], f[0] * g[1] + f[1])
+
+
+def ainv(f):
+    return (1 / f[0], -f[1] / f[0])
+
+
+t = lambda n: (Fraction(1), Fraction(n))
+bmap = (Fraction(1, 2), Fraction(0))
+for n in range(-20, 21):
+    assert amul(ainv(bmap), amul(t(n), bmap)) == t(2 * n)                  # b^{-1} t_n b = t_{2n}
+assert amul(ainv(bmap), amul(t(1), bmap)) == t(2)
+assert amul(bmap, amul(t(1), ainv(bmap))) == t(Fraction(1, 2))             # b t_1 b^{-1} = t_{1/2}, not in H
+assert amul(ainv(bmap), amul(t(Fraction(1, 2)), bmap)) == t(1)            # so t_{1/2} b H = b H
+print("instance for grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser: the affine group of Z[1/2], on a window")
 
 # --- grp.actions.eg-transitive-actions-of-s3 ------------------------------------------------
 classes = S3.conj_classes_of_subgroups()
@@ -375,6 +399,12 @@ assert len(fixed(Cube, gsets["edges"], Sv)) == 0
 # automorphisms of the vertex action: N(Sv)/Sv has order 2, and the antipodal map is one
 N = Cube.normaliser(Sv)
 assert N == Sd and len(N) // len(Sv) == 2
+assert fixed(Cube, gsets["vertices"], Sv) == {v0, neg(v0)}               # an order-3 rotation in Sv fixes only v0, -v0
+for a in Cube.el:                                                        # a Sv a^{-1} is the stabiliser of a v0
+    assert Cube.conj(Sv, a) == stab(Cube, gsets["vertices"], mat_vec(a, v0))
+for w in vertices:                                                       # equal stabilisers exactly on one diagonal
+    assert (stab(Cube, gsets["vertices"], w) == Sv) == (w in (v0, neg(v0)))
+assert len({Cube.conj(Sv, a) for a in Cube.el}) == 4
 assert is_equivariant(Cube, gsets["vertices"], gsets["vertices"], {v: neg(v) for v in vertices})
 assert len(fixed(Cube, gsets["vertices"], Sv)) == 2
 # the action on the three axes: kernel of order 4, image of order 6
@@ -504,7 +534,7 @@ for a in S3.el:
     for x in S3.el:
         for y in S3.el:
             assert pmul(S3.inv[pmul(a, y)], pmul(a, x)) == pmul(S3.inv[y], x)
-done("x.grp.actions.actions-on-cosets.03")
+print("instance for x.grp.actions.actions-on-cosets.03: the identity (ay)^{-1}(ax) = y^{-1}x in S3")
 
 # 04: transitive actions of D_4
 classesD = D4.conj_classes_of_subgroups()
@@ -516,6 +546,23 @@ faithful = sorted((len(D4) // len(K) for K in reps if D4.core(K) == {e4}), rever
 assert faithful == [8, 4, 4]
 assert sorted(len(c) for c in classesD) == [1, 1, 1, 1, 1, 1, 2, 2]
 assert D4.core(Hs) == {e4} and D4.core(frozenset([e4, rs])) == {e4} and D4.core(Z) == Z
+# the list of subgroups and the argument for its completeness
+refl = [s, rs, r2s, r3s]
+rot = [e4, r, r2, r3]
+assert {g for g in D4.el if g != e4 and D4.mul(g, g) == e4} == {r2, *refl}
+for i in range(4):
+    for j in range(4):
+        assert D4.mul(pmul(rot[i], s), pmul(rot[j], s)) == rot[(i - j) % 4]
+subs_by_order = {}
+for K in D4.subgroups():
+    subs_by_order.setdefault(len(K), []).append(K)
+assert {k: len(v) for k, v in subs_by_order.items()} == {1: 1, 2: 5, 4: 3, 8: 1}
+assert set(subs_by_order[4]) == {D4.sub([r]), frozenset([e4, r2, s, r2s]), frozenset([e4, r2, rs, r3s])}
+assert all(r2 in K for K in subs_by_order[4])
+# the sides of the square: the stabiliser of the side {1, 2} is <rs>, and D4/<rs> is the action on sides
+sides = (frozenset(frozenset([i, (i + 1) % 4]) for i in range(4)), lambda g, e_: frozenset(g[i] for i in e_))
+assert rs == cyc(4, [1, 2], [3, 4]) and stab(D4, sides, frozenset([0, 1])) == {e4, rs}
+assert len(isomorphisms(D4, D4.coset_gset(frozenset([e4, rs])), sides)) >= 1 and kernel(D4, sides) == {e4}
 # brute force: two coset actions are isomorphic exactly when the subgroups are conjugate
 subsD = list(D4.subgroups())
 for K1 in subsD:
@@ -524,6 +571,11 @@ for K1 in subsD:
             conj = any(D4.conj(K1, a) == K2 for a in D4.el)
             assert bool(isomorphisms(D4, D4.coset_gset(K1), D4.coset_gset(K2))) == conj
 done("x.grp.actions.actions-on-cosets.04")
+
+# 08 (line X, an instance only): <r> and {e, r^2, s, r^2 s} have order 4 and are not isomorphic
+assert len(D4.sub([r])) == 4 and any(len(D4.sub([g])) == 4 for g in D4.sub([r]))
+assert not any(len(D4.sub([g])) == 4 for g in [e4, r2, s, r2s])
+print("instance for x.grp.actions.actions-on-cosets.08: two subgroups of order 4 of D4 that are not isomorphic")
 
 # 05: the flawed step: h a H = a H fails for h = (1 2), a = (1 3) in S_3
 assert S3.lcoset(pmul(t12, t13), H) != S3.lcoset(t13, H)
@@ -560,6 +612,16 @@ autos = isomorphisms(D4, P4, P4)
 assert len(autos) == 2 == len(D4.normaliser(Hs)) // len(Hs)
 assert {tuple(a[i] for i in range(4)) for a in autos} == {(0, 1, 2, 3), (2, 3, 0, 1)}
 assert D4.normaliser(Hs) == {e4, r2, s, r2s}
+# (b): a (1 2) a^{-1} = (a(1) a(2)), and the normaliser of <(1 2)> is the stabiliser of 3
+for a in S3.el:
+    assert pmul(a, t12, S3.inv[a]) == cyc(3, [a[0] + 1, a[1] + 1])
+assert S3.normaliser(H) == {g for g in S3.el if g[2] == 2} == H
+# (d): corners 1, 3 have stabiliser <s>, corners 2, 4 have <r^2 s>; the normaliser is {a : a(1) in {1, 3}}
+assert stab(D4, P4, 0) == stab(D4, P4, 2) == Hs and stab(D4, P4, 1) == stab(D4, P4, 3) == {e4, r2s}
+for a in D4.el:
+    assert D4.conj(Hs, a) == stab(D4, P4, a[0])
+assert D4.normaliser(Hs) == {a for a in D4.el if a[0] in (0, 2)}
+assert {a for a in D4.el if a[0] == 0} == {e4, s} and {a for a in D4.el if a[0] == 2} == {r2, r2s}
 done("x.grp.actions.actions-on-cosets.10")
 
 
@@ -717,4 +779,4 @@ for m in range(1, 7):
                              for c, D in zip(counts, subs)) for x in range(m))
             assert prof not in seen, (m, npts)
             seen[prof] = counts
-done("x.grp.actions.actions-on-cosets.19")
+print("instances for x.grp.actions.actions-on-cosets.19: cyclic groups of order at most 6 on at most 6 points")

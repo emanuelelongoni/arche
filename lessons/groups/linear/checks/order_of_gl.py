@@ -449,7 +449,20 @@ for n, q in ((2, 3), (2, 4), (2, 5), (3, 2), (3, 3)):
 f4 = F[4]
 assert f4.power(W, 3) == 1 and W != 1 and det(scalar(W, 3), f4) == 1
 assert sum(1 for c in range(1, 7) if F[7].power(c, 3) == 1) == 3
-done("grp.linear.false-gl-is-sl-times-scalars", "witness GL_2(F_3); criterion for 5 cases enumerated, 2 by scalars")
+# the complement diag(d, 1, ..., 1): normal for n = 1 and over F_2, not normal for n >= 2, |F| > 2
+for n, q in ((1, 3), (1, 5), (2, 2), (3, 2), (2, 3), (2, 4)):
+    f = F[q]
+    G = gl(n, q)
+    comp = {tuple(tuple((d if i == j == 0 else int(i == j)) for j in range(n)) for i in range(n)) for d in range(1, q)}
+    # g c g^-1 lies in comp for all c exactly when g comp = comp g
+    normal = all({mmul(g, c, f) for c in comp} == {mmul(c, g, f) for c in comp} for g in G)
+    assert normal == (n == 1 or q == 2), (n, q)
+    if n >= 2 and q > 2:
+        sw = tuple(tuple(int(j == (1 if i == 0 else 0 if i == 1 else i)) for j in range(n)) for i in range(n))
+        d2 = tuple(tuple((2 if i == j == 0 else int(i == j)) for j in range(n)) for i in range(n))
+        img = mmul(mmul(sw, d2, f), inverse(sw, f, G), f)
+        assert img not in comp and img[1][1] == 2 and img[0][0] == 1
+done("grp.linear.false-gl-is-sl-times-scalars", "witness GL_2(F_3); criterion for 5 cases enumerated, 2 by scalars; normality of the complement")
 
 
 def centre(G, f):
@@ -482,6 +495,13 @@ for G, n in ((G22, 2), (G32, 3)):
     prs = [(a, b) for a in nz for b in nz if a != b]
     a, b = prs[0]
     assert {(mvec(g, a, f2), mvec(g, b, f2)) for g in G} == set(prs)
+# triples of distinct non-zero vectors: transitive for n = 2, not for n = 3
+nz22 = [w for w in vectors(2, 2) if any(w)]
+tr2 = [t for t in permutations(nz22, 3)]
+assert len(tr2) == 6 and {tuple(mvec(g, x, f2) for x in tr2[0]) for g in G22} == set(tr2)
+nz32 = [w for w in vectors(3, 2) if any(w)]
+t0 = ((1, 0, 0), (0, 1, 0), (1, 1, 0))
+assert len({tuple(mvec(g, x, f2) for x in t0) for g in G32}) < len(list(permutations(nz32, 3)))
 assert rank(from_columns(((1, 0, 0), (0, 1, 0), (1, 1, 0))), f2) == 2
 assert rank(from_columns(((1, 0, 0), (0, 1, 0), (0, 0, 1))), f2) == 3
 done("grp.linear.false-transitive-on-pairs-of-vectors", "orbits of sizes 8 and 48; true over F_2 for n = 2, 3")
@@ -707,12 +727,37 @@ A4 = ((0, 2), (1, 0))
 assert mmul(A4, A4, f3) == scalar(2, 2) and order(A4, f3) == 4
 assert det(((2, 2), (1, 2)), f3) == 2  # det(A - I) = -1
 assert [x for x in vectors(2, 3) if mvec(A4, x, f3) == x] == [(0, 0)]
-done("x.grp.linear.order-of-gl.10", "(a) diag(1, 2); (b) none; (c) order 4, no fixed vector")
+inv2 = [g for g in G23 if order(g, f3) == 2 and g != scalar(2, 2)]
+assert len(inv2) == 12
+assert all(sum(1 for x in vectors(2, 3) if mvec(g, x, f3) == x) == 3 for g in inv2)
+assert sum(1 for g in G23 if order(g, f3) == 2 and sum(1 for x in vectors(2, 3) if mvec(g, x, f3) == x) == 3) == 12
+done("x.grp.linear.order-of-gl.10", "(a) diag(1, 2), one of 12; (b) none; (c) order 4, no fixed vector")
 
 # 11 (the counts that the solution quotes)
 assert (2 * 2 - 1) * (2 * 2 - 2) == 6 == gl_order(2, 2)
 assert (9 - 1) * (9 - 2) == 56 != 48
-done("x.grp.linear.order-of-gl.11", "line B gives 6 for q = 2 and 56 for q = 3")
+# the orders in which every line uses only what earlier lines introduce, as the
+# names are read off the text of the lines (a model of the text, not a proof)
+INTRO = {"C": {"bases"}, "E": {"i", "v1..vi"}, "H": {"span"}, "A": {"q^i"},
+         "D": {"choices"}, "G": set(), "B": {"choices"}, "F": set()}
+USES = {"C": set(), "E": {"bases"}, "H": {"i", "v1..vi"}, "A": {"span", "i"},
+        "D": {"q^i", "i", "v1..vi"}, "G": {"choices"}, "B": {"i", "v1..vi"}, "F": set()}
+
+
+def names_ok(order):
+    known = set()
+    for line in order:
+        if not USES[line] <= known:
+            return False
+        known |= INTRO[line]
+    return True
+
+
+assert [o for o in permutations("CEHADG") if names_ok(o)] == [tuple("CEHADG")]
+six_of_eight = [o for o in permutations("ABCDEFGH", 6) if names_ok(o)]
+assert len(six_of_eight) == 53
+assert all("B" in o or "F" in o for o in six_of_eight if o != tuple("CEHADG"))
+done("x.grp.linear.order-of-gl.11", "line B gives 6 for q = 2 and 56 for q = 3; one admissible order of the six lines")
 
 # 12 (instances)
 for n, q in ((2, 2), (3, 2), (4, 2), (2, 3), (3, 3)):
@@ -801,6 +846,10 @@ for q in (2, 3, 4, 5):
         assert dim(fx, q) == 1
         fixed_lines.add(fx)
     assert len(fixed_lines) == q + 1
+    lines = [s for s in sub_by.get((2, q), subspaces(2, q)) if dim(s, q) == 1]
+    for P_ in conj:
+        stab = [L_ for L_ in lines if all(frozenset(mvec(u, x, f) for x in L_) == L_ for u in P_)]
+        assert len(stab) == 1
     N = [g for g in G if frozenset(mmul(mmul(g, u, f), inv[g], f) for u in U) == U]
     assert sorted(N) == sorted(g for g in G if g[1][0] == 0)
     assert len(U) == q and len(G) % q == 0 and (len(G) // q) % min(factorint(q)) != 0
@@ -880,6 +929,32 @@ for n in range(0, 9):
         assert cancel(poly - g) == 0
         assert poly.subs(qs, 1) == comb(n, k) if k else True
 assert cancel(sum(qs ** sum(l) for l in partitions_in_box(2, 2)) - (1 + qs + 2 * qs ** 2 + qs ** 3 + qs ** 4)) == 0
-done("x.grp.linear.order-of-gl.19", "identity for n <= 8; RREF enumerated for F_2^4, F_3^3, F_3^4")
+# the pieces (subspaces with one pivot set) are the orbits of the lower triangular group, not of B_n
+for n, k, q in ((2, 1, 2), (3, 1, 2), (3, 2, 2), (4, 2, 2), (3, 1, 3)):
+    f = F[q]
+    pieces = {}
+    for J, R in rref_forms(n, k, q):
+        pieces.setdefault(J, set()).add(span(list(R), n, f))
+    pieces = {frozenset(v) for v in pieces.values()}
+    G = gl(n, q)
+    lower = [g for g in G if all(g[i][j] == 0 for i in range(n) for j in range(n) if j > i)]
+    upper = [g for g in G if all(g[i][j] == 0 for i in range(n) for j in range(n) if j < i)]
+
+    def orbits_of(H):
+        left, out = {s for s in sub_by.get((n, q), subspaces(n, q)) if dim(s, q) == k}, set()
+        while left:
+            s0 = next(iter(left))
+            o = frozenset(frozenset(mvec(g, x, f) for x in s0) for g in H)
+            out.add(o)
+            left -= o
+        return out
+    assert orbits_of(lower) == pieces
+    assert orbits_of(upper) != pieces
+    assert sorted(map(len, orbits_of(upper))) == sorted(map(len, pieces))
+    if (n, k, q) == (2, 1, 2):
+        e1, e2, e12 = (span([(1, 0)], 2, f2), span([(0, 1)], 2, f2), span([(1, 1)], 2, f2))
+        assert pieces == {frozenset({e1, e12}), frozenset({e2})}
+        assert orbits_of(upper) == {frozenset({e1}), frozenset({e2, e12})}
+done("x.grp.linear.order-of-gl.19", "identity for n <= 8; RREF enumerated for F_2^4, F_3^3, F_3^4; pieces are lower triangular orbits")
 
 print("all checks passed")

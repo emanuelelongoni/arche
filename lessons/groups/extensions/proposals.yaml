@@ -1,4 +1,18 @@
-techniques: []
+techniques:
+- id: tech.count-extensions-through-automorphisms
+  name: Count extensions on a middle group
+  move: Fix a middle group G and a normal subgroup K; the equivalence classes of extensions with that
+    middle group are the cosets of the image of Aut(G)_K in Aut(K) x Aut(G/K), and the self-equivalences
+    form the kernel of that map.
+  instances:
+  - grp.extensions.false-isomorphic-middle-groups-equivalent
+  - grp.extensions.eg-c9-two-ways
+  - x.grp.extensions.extension-problem.12
+  - x.grp.extensions.extension-problem.13
+  - x.grp.extensions.extension-problem.14
+  near:
+  - tech.classify-actions-up-to-equivalence
+  - tech.count-orbits-by-averaging
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -31,3 +45,6 @@ requests:
 notes:
 - 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
   plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'
+- grp.extensions.false-isomorphic-kernels-isomorphic-quotients repeats grp.homs.false-iso-subgroups-iso-quotients
+  and grp.homs.false-iso-quotients-iso-kernels with the same witness; lesson 01 keeps it as the planned
+  id and cross-refers to both.

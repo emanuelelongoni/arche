@@ -29,7 +29,7 @@ assumes:
   - id: grp.solvable.closure-properties
     reason: Exercise 14 concludes that a group is solvable from a solvable normal subgroup and a solvable quotient.
   - id: grp.solvable.maximal-subgroup-prime-power-index
-    reason: Proof A of the theorem on maximal subgroups uses that the index of a maximal subgroup of a finite solvable group is the order of a minimal normal subgroup of the quotient by its core.
+    reason: Proof A of the theorem on maximal subgroups uses that every minimal normal subgroup of the quotient of a finite solvable group by the core of a maximal subgroup has order equal to the index of that maximal subgroup.
   - id: grp.solvable.maximal-subgroup-complements-minimal-normal
     reason: Exercise 15 uses that a maximal subgroup not containing an abelian minimal normal subgroup N has index |N|.
   - id: grp.solvable.minimal-normal-elementary-abelian
@@ -67,7 +67,7 @@ assumes:
   - id: grp.cosets.product-formula
     reason: Proof B of the theorem on maximal subgroups, Proof B of the theorem on subgroups of every order and Exercises 7 and 16 compute the order of a product HK.
   - id: grp.cosets.index-two-normal
-    reason: The example of A_4 and Exercises 7 and 20 use that a subgroup of index 2 is normal.
+    reason: The pair, the examples of dihedral groups and of A_4, and Exercises 1, 7, 16 and 19 use that a subgroup of index 2 is normal.
   - id: grp.cosets.product-is-subgroup
     reason: Proof A of the theorem on chief factors, Proof B of the theorem on maximal subgroups, Proof B of the theorem on subgroups of every order and Exercise 19 use that a product of a subgroup with a normal subgroup is a subgroup.
   - id: grp.cosets.dedekind-law
@@ -118,7 +118,7 @@ connections:
     reason: The groups with a subgroup of every order dividing their order lie strictly between the supersolvable and the solvable groups; S_4 and A_4 are the witnesses (Exercise 13).
 checks:
   scripts: [checks/supersolvable_groups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 5, open: 0, note: "one round so far: round 1 read the whole lesson, every unit, and raised 5 nits (no errors, gaps or unclear points); all 5 accepted and fixed, the second half of one answered without change. A second attack will follow on the 4 units changed in round 1."}
 ---
 
 # Supersolvable groups
@@ -129,7 +129,7 @@ A **normal series** of $G$ is a finite chain $G = G_0 \ge G_1 \ge \dots \ge G_n 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.solvable.pair-normal-chains-in-d6-and-c7-c3 check=script -->
+<!-- unit: kind=pair id=grp.solvable.pair-normal-chains-in-d6-and-c7-c3 check=attacked,script -->
 **Two chains of normal subgroups with prime steps.**
 
 *Case 1: $D_6$, of order $12$.* Let $r$ be a rotation of order $6$ and $s$ a reflection, so that $D_6 = \lbrace r^k, r^k s : 0 \le k < 6 \rbrace$ and $srs^{-1} = r^{-1}$. Consider
@@ -159,7 +159,7 @@ Set beside these $A_4$, also of order $12$. Its normal subgroups are $1$, $V_4$ 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.solvable.supersolvable-group check=none -->
+<!-- unit: kind=definition id=grp.solvable.supersolvable-group check=attacked -->
 **Definition (supersolvable group).** A group $G$ is *supersolvable* if it has a normal series with cyclic factors: a chain
 
 $$G = G_0 \ge G_1 \ge \dots \ge G_n = 1$$
@@ -177,12 +177,12 @@ The word *normal* carries the definition. Every finite solvable group has a *sub
 
 *Examples.* A finite cyclic group, a finite abelian group and a group of prime power order are supersolvable ([[grp.solvable.p-groups-supersolvable]] for the last). Every dihedral group is ([[grp.solvable.eg-dihedral-groups-supersolvable]]). Among infinite groups, $\mathbb{Z}$ is supersolvable, with the series $\mathbb{Z} \ge 0$; so is the infinite dihedral group, which has the infinite cyclic subgroup of rotations as a normal subgroup of index $2$; so is every finitely generated abelian group, and an abelian group that is not finitely generated, such as $\mathbb{Q}$, is not (Exercise 2). *Non-examples.* $A_4$ ([[grp.solvable.eg-a4-not-supersolvable]]) and $S_4$ ([[grp.solvable.eg-s4-has-subgroups-of-every-order]]).
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-chief-factors check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-chief-factors check=attacked -->
 **Theorem (supersolvability by chief factors).** For a finite group $G$ the formulations (a), (b), (c) and (d) of [[grp.solvable.supersolvable-group]] are equivalent. In particular, every minimal normal subgroup of a finite supersolvable group has prime order.
 
 The "in particular" applies to every quotient as well: a chief factor $H/K$ of $G$ is a minimal normal subgroup of $G/K$, and $G/K$ is supersolvable when $G$ is ([[grp.solvable.supersolvable-closure]]). The converse of the "in particular" is false: a finite group all of whose minimal normal subgroups have prime order need not be supersolvable ([[grp.solvable.false-minimal-normal-prime-order-implies-supersolvable]]).
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-closure check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-closure check=attacked -->
 **Theorem (closure properties).** Let $G$ be a group, finite or not.
 
 1. If $G$ is supersolvable, every subgroup of $G$ is supersolvable.
@@ -193,12 +193,12 @@ The "in particular" applies to every quotient as well: a chief factor $H/K$ of $
 
 Part 4 cannot be extended to an arbitrary supersolvable normal subgroup $N$: an extension of a supersolvable group by a supersolvable group need not be supersolvable ([[grp.solvable.false-supersolvable-closed-under-extensions]]). Part 3 needs finitely many factors (Exercise 2). Part 5 has no converse: $A_4$ is solvable and not supersolvable.
 
-<!-- unit: kind=theorem id=grp.solvable.p-groups-supersolvable check=none -->
+<!-- unit: kind=theorem id=grp.solvable.p-groups-supersolvable check=attacked -->
 **Theorem ($p$-groups are supersolvable).** Let $p$ be a prime and $G$ a group of order $p^n$. Then $G$ is supersolvable: it has a normal series $G = G_0 > G_1 > \dots > G_n = 1$ in which every factor has order $p$.
 
 This sharpens [[grp.solvable.p-groups-solvable]], whose series had each term normal only in the one before.
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-derived-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-derived-subgroup check=attacked -->
 **Theorem (the derived subgroup centralises the chief factors).** Let $G$ be a finite supersolvable group.
 
 1. Let $H/K$ be a chief factor of $G$, of prime order $p$. For every $g \in G'$ and every $h \in H$, the commutator $[g, h]$ lies in $K$. More fully: the elements $g \in G$ with $[g, h] \in K$ for all $h \in H$ form a normal subgroup $C$ of $G$, the centraliser of the chief factor, and $G/C$ is cyclic of order dividing $p - 1$; and $G' \le C$.
@@ -206,7 +206,7 @@ This sharpens [[grp.solvable.p-groups-solvable]], whose series had each term nor
 
 Part 2 describes $G'$ by a series of subgroups each of whose factors is central in what lies above it; the Connections section says what such groups are called.
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-sylow-tower check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-sylow-tower check=attacked -->
 **Theorem (the Sylow tower).** Let $G$ be a finite supersolvable group with $|G| = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, where $p_1 > p_2 > \dots > p_k$ are primes and every $a_j \ge 1$.
 
 1. $G$ has a chief series $G = G_0 > G_1 > \dots > G_n = 1$ whose factor orders, read from the bottom up, do not increase:
@@ -220,12 +220,12 @@ So the lowest $a_1$ factors have order $p_1$, the next $a_2$ have order $p_2$, a
 
 The Sylow subgroup for the smallest prime need not be normal ([[grp.solvable.false-sylow-for-smallest-prime-is-normal]]), and without supersolvability the Sylow subgroup for the largest prime need not be normal ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]).
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-maximal-subgroups-prime-index check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-maximal-subgroups-prime-index check=attacked -->
 **Theorem (maximal subgroups have prime index).** Let $G$ be a finite supersolvable group and $M$ a maximal subgroup of $G$. Then $[G:M]$ is a prime.
 
 In a finite solvable group the index is only a prime power, and need not be a prime ([[grp.solvable.maximal-subgroup-prime-power-index]], [[grp.solvable.false-maximal-subgroup-has-prime-index]]). The converse of this theorem is true and is stated next.
 
-<!-- unit: kind=theorem id=grp.solvable.huppert-converse check=none -->
+<!-- unit: kind=theorem id=grp.solvable.huppert-converse check=attacked -->
 **Theorem (Huppert). Stated, not proved.** A finite group all of whose maximal subgroups have prime index is supersolvable. With [[grp.solvable.supersolvable-maximal-subgroups-prime-index]]: a finite group is supersolvable if and only if every maximal subgroup has prime index.
 
 *What is proved in this lesson.* Two steps, in full. Exercise 14 proves that a finite group all of whose maximal subgroups have prime index has a normal Sylow subgroup for the largest prime dividing its order, and is solvable. Exercise 15 proves that a counterexample of least order would have exactly one minimal normal subgroup $N$, elementary abelian of order $p^d$ with $d \ge 2$, contained in every maximal subgroup of $G$, and that $G/N$ would be supersolvable.
@@ -234,14 +234,14 @@ In a finite solvable group the index is only a prime power, and need not be a pr
 
 *How far it reaches.* "Prime" cannot be weakened to "prime power": all maximal subgroups of the simple group of order $168$ have prime power index ([[grp.solvable.false-prime-power-indices-imply-solvable]]).
 
-<!-- unit: kind=theorem id=grp.solvable.supersolvable-subgroups-of-every-order check=none -->
+<!-- unit: kind=theorem id=grp.solvable.supersolvable-subgroups-of-every-order check=attacked -->
 **Theorem (subgroups of every order).** Let $G$ be a finite supersolvable group. For every positive divisor $d$ of $|G|$, $G$ has a subgroup of order $d$.
 
 For a finite solvable group this fails ([[grp.solvable.false-solvable-has-subgroup-of-every-order]]: $A_4$ has no subgroup of order $6$); Hall's theorem gives a subgroup of order $d$ only when $d$ is coprime to $|G|/d$. The converse fails too ([[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]: $S_4$).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-chief-factors.proof-restrict-and-project of=grp.solvable.supersolvable-chief-factors check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-chief-factors.proof-restrict-and-project of=grp.solvable.supersolvable-chief-factors check=attacked -->
 **Proof A of the theorem on chief factors: push a cyclic factor onto each chief factor.**
 
 *Idea.* A chief factor $H/K$ is a minimal normal subgroup of $G/K$. Cutting a normal series with cyclic factors down to $H$ and adding $K$ shows that $H/K$ is a section of one cyclic factor, so it is cyclic; and a cyclic minimal normal subgroup has prime order, because its subgroup of prime order is normal.
@@ -261,7 +261,7 @@ Let $q$ be a prime dividing $|H/K|$. The cyclic group $H/K$ has exactly one subg
 *Uses.* [[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]], [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]].
 *Packaging.* A cycle of implications; the main one, (a) $\Rightarrow$ (d), is direct.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-chief-factors.proof-refine-and-compare of=grp.solvable.supersolvable-chief-factors check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-chief-factors.proof-refine-and-compare of=grp.solvable.supersolvable-chief-factors check=attacked -->
 **Proof B of the theorem on chief factors: refine to prime steps, then compare chief series.**
 
 *Idea.* A cyclic factor can be cut into prime steps by subgroups that are normal in $G$, because a cyclic group has only one subgroup of each order. A normal series with prime steps is a chief series, and all chief series have the same factors.
@@ -279,7 +279,7 @@ Let $q$ be a prime dividing $|H/K|$. The cyclic group $H/K$ has exactly one subg
 
 *Comparing the two proofs.* Proof B is shorter, but it leans on the Jordan–Hölder theorem for chief series, and the step (c) $\Rightarrow$ (d) is where all the work of that theorem is spent. Proof A needs no comparison of series: it shows directly that every chief factor is a section of one factor of any given normal series, which is a small case of the Schreier refinement theorem ([[grp.series.schreier-refinement]]) proved by hand, and it explains *why* the answer is a prime: a cyclic minimal normal subgroup has only one subgroup of each prime order, and that subgroup is normal. Proof B's step (b) $\Rightarrow$ (c) is what Proof A of the tower theorem reuses, to see that a reordered series is still a chief series. Both proofs use the same fact about cyclic groups, that a subgroup is determined by its order; in Proof A it makes a subgroup of a chief factor normal, in Proof B it makes a subgroup of a cyclic factor normal.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series of=grp.solvable.supersolvable-closure check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series of=grp.solvable.supersolvable-closure check=attacked -->
 **Proof of the closure theorem.**
 
 *Idea.* Intersect the series with a subgroup, push it forward along a homomorphism, place two series one above the other, or lift one: in each case the new terms are still normal in the whole group, and the new factors are subgroups or quotients of cyclic groups.
@@ -305,7 +305,7 @@ Conjugation in $G \times H$ acts in each coordinate separately, so every term is
 
 For finite groups part 2 has a second proof, through chief factors. A chief series of $G/N$ lifts to a chain of normal subgroups of $G$ from $G$ down to $N$ that no normal subgroup of $G$ refines; continued below $N$ by the terms below $N$ of a chief series of $G$ through $N$ ([[grp.series.chief-series-exists]]), it is a chief series of $G$. So every chief factor of $G/N$ is isomorphic to a chief factor of $G$, and has prime order when $G$ is supersolvable. This uses finiteness and the theorem on chief factors; the proof above uses neither. Part 1 has no such second proof: the chief factors of a subgroup are not chief factors of the group.
 
-<!-- unit: kind=proof id=grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre of=grp.solvable.p-groups-supersolvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre of=grp.solvable.p-groups-supersolvable check=attacked -->
 **Proof A that $p$-groups are supersolvable: a central subgroup of order $p$, then induction.**
 
 *Idea.* A central subgroup is normal in the whole group, so it can sit at the bottom of a normal series; the centre of a non-trivial $p$-group is non-trivial, so a central subgroup of order $p$ exists, and the rest is the quotient.
@@ -315,7 +315,7 @@ Induction on $n$. If $n = 0$, $G = 1$ and the series $G = G_0 = 1$ has no factor
 *Uses.* [[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.
 *Packaging.* Induction on $n$.
 
-<!-- unit: kind=proof id=grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central of=grp.solvable.p-groups-supersolvable check=none -->
+<!-- unit: kind=proof id=grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central of=grp.solvable.p-groups-supersolvable check=attacked -->
 **Proof B that $p$-groups are supersolvable: every chief factor is central of order $p$.**
 
 *Idea.* In a $p$-group a non-trivial normal subgroup meets the centre, and a central subgroup is normal; so a minimal normal subgroup is central of order $p$. Apply this to every chief factor and use the theorem on chief factors.
@@ -327,7 +327,7 @@ Let $H/K$ be a chief factor of $G$. Then $H/K$ is a minimal normal subgroup of $
 
 *Comparing the two proofs.* Both rest on one fact, that a $p$-group has a non-trivial centre (the fact that a normal subgroup meets the centre is proved from it). Proof A builds the series from the bottom up, one central subgroup at a time; it uses nothing from this lesson. Proof B shows more: every chief factor of a $p$-group is central, that is, every element of $G$ acts on it by conjugation as the identity. This is the property that singles out the nilpotent groups among the supersolvable ones ([[grp.nilpotent.chief-factors-central]]); for a supersolvable group in general, $G$ acts on a chief factor of order $p$ through a cyclic group of order dividing $p - 1$ ([[grp.solvable.supersolvable-derived-subgroup]]), and for $p$-groups that group must be trivial because $p$ does not divide $p - 1$.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order of=grp.solvable.supersolvable-derived-subgroup check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order of=grp.solvable.supersolvable-derived-subgroup check=attacked -->
 **Proof of the theorem on the derived subgroup.**
 
 *Idea.* $G$ acts by conjugation on each chief factor, a cyclic group of order $p$. The automorphisms of such a group commute with one another, so the image of $G$ is abelian, and the commutators of $G$ act as the identity.
@@ -345,7 +345,7 @@ The group $H/K$ is cyclic of order $p$, so $\operatorname{Aut}(H/K)$ is isomorph
 
 There is one idea here, and a second proof would repeat it in other words. In coordinates: write $H/K = \langle xK \rangle$; then $gxg^{-1}K = x^{k(g)}K$ for an integer $k(g)$ determined modulo $p$, $g \mapsto k(g)$ is a homomorphism to the units modulo $p$, and the image of a commutator is $k(g)k(h)k(g)^{-1}k(h)^{-1} = 1$. That is the same argument with the automorphism group written as numbers.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors of=grp.solvable.supersolvable-sylow-tower check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors of=grp.solvable.supersolvable-sylow-tower check=attacked -->
 **Proof A of the tower theorem: exchange neighbouring factors that are in the wrong order.**
 
 *Idea.* Two neighbouring factors of a chief series span a section of order $pq$. If $p < q$, a group of order $pq$ has only one subgroup of order $q$, so it can be moved to the bottom of the section; repeating this sorts the factors.
@@ -365,7 +365,7 @@ Replace $G_i$ by $Q$. The new chain $\dots > G_{i-1} > Q > G_{i+1} > \dots$ cons
 *Uses.* [[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].
 *Packaging.* Extremal choice: a chief series with the fewest inversions, and a contradiction if it has any.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime of=grp.solvable.supersolvable-sylow-tower check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime of=grp.solvable.supersolvable-sylow-tower check=attacked -->
 **Proof B of the tower theorem: the largest prime first, by induction through a minimal normal subgroup.**
 
 *Idea.* Take a minimal normal subgroup $N$, of prime order $r$, and get a normal Sylow $p_1$-subgroup of $G/N$ by induction. If $r < p_1$, a Sylow $p_1$-subgroup acts on $N$ through a group of order $r - 1$, which is too small for a $p_1$-group to act on by any automorphism other than the identity; so it centralises $N$ and is normal. Then the whole tower follows by induction on the quotient.
@@ -383,7 +383,7 @@ Otherwise $p$ divides $|G/N|$ and is the largest prime dividing it. $G/N$ is sup
 
 *Comparing the two proofs.* Proof A is local: it never looks beyond a section of order $pq$, and the fact it needs, that a group of order $pq$ with $p < q$ has a normal subgroup of order $q$, is a fact about the smallest prime. Proof B is global: it finds the Sylow subgroup for the largest prime directly, and the fact it needs is that a $p$-group can act on a group of prime order $r < p$ only as the identity, because $p$ does not divide $r - 1$. That is the same arithmetic seen from the other side. Proof A gives more along the way: any chief series can be sorted by exchanges of neighbours, so for instance a normal subgroup of $G$ that is a term of some chief series can be kept while the factors above and below it are sorted separately. Proof B shows where supersolvability is spent: on $N$ having prime order. For $A_4$ the same step fails because $N = V_4$ has $\operatorname{Aut}(V_4)$ of order $6$, divisible by $3$ ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]).
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor of=grp.solvable.supersolvable-maximal-subgroups-prime-index check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor of=grp.solvable.supersolvable-maximal-subgroups-prime-index check=attacked -->
 **Proof A that maximal subgroups have prime index: the index is the order of a chief factor.**
 
 *Idea.* In a solvable group the index of a maximal subgroup is the order of a minimal normal subgroup of a quotient, and in a supersolvable group those orders are primes.
@@ -393,7 +393,7 @@ $G$ is solvable ([[grp.solvable.supersolvable-closure]], part 5). Let $K$ be the
 *Uses.* [[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]], [[grp.solvable.supersolvable-chief-factors]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series of=grp.solvable.supersolvable-maximal-subgroups-prime-index check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series of=grp.solvable.supersolvable-maximal-subgroups-prime-index check=attacked -->
 **Proof B that maximal subgroups have prime index: find the first term of the series that $M$ swallows.**
 
 *Idea.* Walk down a normal series with prime factors until the first term that lies in $M$. The term just above it is normal and not in $M$, so together with $M$ it generates $G$, and the index of $M$ is the order of the one factor that $M$ could not absorb.
@@ -411,7 +411,7 @@ Now $G_i \le M \cap G_{i-1}$, because $G_i \le M$ and $G_i \le G_{i-1}$; and $M 
 
 *Comparing the two proofs.* Proof A is short because lesson 6 has done the work: it uses the core of $M$, the complement theorem behind [[grp.solvable.maximal-subgroup-prime-power-index]] and solvability. Proof B uses nothing but a normal series with prime factors and the product formula. It also shows where the index comes from: $[G:M]$ is the order of the factor $G_{i-1}/G_i$, and $M$ meets $G_{i-1}$ exactly in $G_i$. Proof B is the one that generalises, to infinite supersolvable groups, with a normal series whose factors are cyclic and possibly infinite. The walk gives $G = MG_{i-1}$ as before, and $J = M \cap G_{i-1}$ contains $G_i$. Every subgroup $X$ with $G_i \le X \le G_{i-1}$ is normal in $G$, since $X/G_i$ is the only subgroup of its index in the cyclic group $G_{i-1}/G_i$ and conjugation by elements of $G$ permutes those subgroups preserving the index. If $J < X \le G_{i-1}$, then $MX$ is a subgroup properly containing $M$ (else $X \le M \cap G_{i-1} = J$), so $MX = G$ and $G_{i-1} = MX \cap G_{i-1} = X(M \cap G_{i-1}) = X$ ([[grp.cosets.dedekind-law]]). So $J/G_i$ is a maximal subgroup of a cyclic group, of prime index, and $[G:M] = [G_{i-1} : J]$ because $G = MG_{i-1}$. So maximal subgroups of every supersolvable group have prime index.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus of=grp.solvable.supersolvable-subgroups-of-every-order check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus of=grp.solvable.supersolvable-subgroups-of-every-order check=attacked -->
 **Proof A of the theorem on subgroups of every order: peel off a normal subgroup of prime order.**
 
 *Idea.* Take a normal subgroup $N$ of prime order $p$ and find a subgroup in $G/N$. If $p$ divides $d$, lift a subgroup of order $d/p$. If not, lift a subgroup of order $d$, getting a subgroup of order $dp$ that contains $N$ with coprime index, and take a complement of $N$ in it.
@@ -425,7 +425,7 @@ Induction on $|G|$. If $|G| = 1$, the only divisor is $1$. Let $|G| > 1$ and $d$
 *Uses.* [[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]], [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].
 *Packaging.* Induction on $|G|$, in two cases.
 
-<!-- unit: kind=proof id=grp.solvable.supersolvable-subgroups-of-every-order.proof-sylow-tower-and-a-complement of=grp.solvable.supersolvable-subgroups-of-every-order check=none -->
+<!-- unit: kind=proof id=grp.solvable.supersolvable-subgroups-of-every-order.proof-sylow-tower-and-a-complement of=grp.solvable.supersolvable-subgroups-of-every-order check=attacked -->
 **Proof B of the theorem on subgroups of every order: a normal piece of the top Sylow subgroup times a complement.**
 
 *Idea.* Split $d$ into its part for the largest prime $p$ and the rest. The Sylow $p$-subgroup $P$ is normal; find a subgroup of the right order above it by induction, split off $P$ by the Schur–Zassenhaus theorem, and multiply the complement by a subgroup of $P$ of the right order that is normal in the subgroup found.
@@ -443,7 +443,7 @@ $K$ is supersolvable ([[grp.solvable.supersolvable-closure]], part 1), and $P$ i
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.solvable.eg-dihedral-groups-supersolvable check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-dihedral-groups-supersolvable check=attacked,script -->
 **Example: every dihedral group is supersolvable.** Let $D_n = \langle r, s \rangle$ with $r$ of order $n$, $s$ of order $2$ and $srs^{-1} = r^{-1}$, of order $2n$. The rotation subgroup $R = \langle r \rangle$ has index $2$, so it is normal, and $D_n \ge R \ge 1$ is a normal series with factors $C_2$ and $C_n$, both cyclic. So $D_n$ is supersolvable.
 
 Every subgroup of $R$ is even normal in $D_n$: a subgroup of the cyclic group $R$ is $\langle r^m \rangle$ for some $m$, it is normalised by $r$, which commutes with it, and by $s$, since $s r^m s^{-1} = r^{-m}$. So any chain of subgroups of $R$ with prime steps, followed by the step from $R$ to $D_n$, is a chief series; its factor orders are the prime factors of $n$, with multiplicity, and then $2$ at the top.
@@ -452,8 +452,8 @@ Every subgroup of $R$ is even normal in $D_n$: a subgroup of the cyclic group $R
 
 *The smallest prime.* In $D_3 = S_3$ the Sylow $2$-subgroups are $\langle s \rangle$, $\langle rs \rangle$ and $\langle r^2 s \rangle$, three of them, so none is normal. Only the Sylow subgroup for the largest prime is forced to be normal ([[grp.solvable.false-sylow-for-smallest-prime-is-normal]]).
 
-<!-- unit: kind=example id=grp.solvable.eg-a4-not-supersolvable check=script -->
-**Example: $A_4$ is solvable and not supersolvable, and it is the smallest group that is not supersolvable.**
+<!-- unit: kind=example id=grp.solvable.eg-a4-not-supersolvable check=attacked,script -->
+**Example: $A_4$ is solvable and not supersolvable, and no group of smaller order fails to be supersolvable.**
 
 $A_4$ is solvable: $A_4 > V_4 > 1$ is a normal series with factors $C_3$ and $V_4$, both abelian. It is not supersolvable, and this can be seen in four ways.
 
@@ -466,7 +466,7 @@ The tower fails too: $3$ is the largest prime dividing $12$, and the Sylow $3$-s
 
 *No group of order less than $12$ fails.* The orders $1, 2, 3, 4, 5, 7, 8, 9, 11$ are prime powers, and groups of prime power order are supersolvable ([[grp.solvable.p-groups-supersolvable]]). The orders $6$ and $10$ are $2p$ with $p$ an odd prime; a group of order $2p$ has a subgroup $P$ of order $p$ (Cauchy's theorem, [[grp.actions.cauchy]]) of index $2$, so normal ([[grp.cosets.index-two-normal]]), and $G > P > 1$ is a normal series with factors of orders $2$ and $p$. So $A_4$, of order $12$, is a smallest group that is not supersolvable. Exercise 7 shows that a group of order $12$ is supersolvable exactly when its Sylow $3$-subgroup is normal.
 
-<!-- unit: kind=example id=grp.solvable.eg-s4-has-subgroups-of-every-order check=script -->
+<!-- unit: kind=example id=grp.solvable.eg-s4-has-subgroups-of-every-order check=attacked,script -->
 **Example: $S_4$ has a subgroup of every order dividing $24$ and is not supersolvable.**
 
 *Subgroups of every order.* The divisors of $24$ are $1, 2, 3, 4, 6, 8, 12, 24$. Subgroups of these orders are $1$; $\langle (1\,2) \rangle$; $\langle (1\,2\,3) \rangle$; $V_4$; the stabiliser of the point $4$, a copy of $S_3$; $\langle (1\,2\,3\,4), (1\,3) \rangle$, the symmetries of a square with corners $1, 2, 3, 4$ in that order, a copy of $D_4$; $A_4$; and $S_4$. In all $S_4$ has $30$ subgroups, and its maximal subgroups are $A_4$, the three subgroups of order $8$ and the four point stabilisers ([[grp.solvable.eg-maximal-subgroups-of-s4]]).
@@ -475,7 +475,7 @@ The tower fails too: $3$ is the largest prime dividing $12$, and the Sylow $3$-s
 
 So the theorem on subgroups of every order has no converse ([[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]), while $A_4$, a subgroup of $S_4$, shows that having subgroups of every order does not pass to subgroups.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-supersolvable-closed-under-extensions check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-supersolvable-closed-under-extensions check=attacked,script -->
 **False: "if $N$ is a normal subgroup of $G$ and both $N$ and $G/N$ are supersolvable, then $G$ is supersolvable."**
 
 *Why it is tempting.* The same statement with "solvable" is true ([[grp.solvable.closure-properties]]), and it is true here when $N$ is cyclic (part 4 of [[grp.solvable.supersolvable-closure]]).
@@ -484,7 +484,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* The natural proof lifts a normal series of $G/N$ to $G$ and continues it by a normal series of $N$. The lifted terms are normal in $G$; the terms from $N$ are normal in $N$ but need not be normal in $G$. Here $\langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ and not in $A_4$: conjugating by $(1\,2\,3)$ gives $\langle (2\,3)(1\,4) \rangle$. Exercise 8 is this argument with the flaw hidden. What the argument does prove is that $G$ is supersolvable when $N$ has a series of subgroups **normal in $G$** with cyclic factors.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-cyclic-subnormal-series-is-supersolvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-cyclic-subnormal-series-is-supersolvable check=attacked,script -->
 **False: "a group with a subnormal series with cyclic factors is supersolvable."**
 
 *Why it is tempting.* It is the definition with one word changed: each term normal in the one before, instead of normal in $G$. For abelian groups the two words mean the same.
@@ -493,7 +493,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* Every theorem of this lesson uses normality in $G$. Proof A of [[grp.solvable.supersolvable-chief-factors]] intersects the terms with a normal subgroup $H$ and multiplies by $K$, and needs the results to be normal in $G$ so that minimality of $H/K$ can be applied. With $\langle (1\,2)(3\,4) \rangle$, which is not normal in $A_4$, nothing can be compared with the chief factor $V_4$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-subgroups-of-every-order-implies-supersolvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-subgroups-of-every-order-implies-supersolvable check=attacked,script -->
 **False: "a finite group with a subgroup of every order dividing its order is supersolvable."**
 
 *Why it is tempting.* It is the converse of [[grp.solvable.supersolvable-subgroups-of-every-order]], and among groups of order less than $24$ it is true (Exercise 20: the only groups of order less than $24$ that are not supersolvable have no subgroup of order $6$).
@@ -502,7 +502,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* Both proofs of the theorem build a subgroup of order $d$ from normal subgroups of prime power order inside a chain of normal subgroups; nothing goes the other way. $S_4$ finds its subgroups of orders $6$ and $8$ as a point stabiliser and a Sylow subgroup, without any normal subgroup of order $2$ or $3$; its subgroups of order $2$ and $3$ exist but none is normal.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-sylow-for-smallest-prime-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-sylow-for-smallest-prime-is-normal check=attacked,script -->
 **False: "in a finite supersolvable group the Sylow subgroup for the smallest prime dividing the order is normal."**
 
 *Why it is tempting.* The tower theorem gives a normal subgroup of index the smallest prime, and a normal Sylow subgroup for the largest; it is easy to put the two halves together the wrong way round. In finite abelian groups and $p$-groups every Sylow subgroup is normal.
@@ -511,7 +511,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* The tower is built from the bottom with the **largest** prime. In Proof B of [[grp.solvable.supersolvable-sylow-tower]] the decisive step is that a $p$-group acts as the identity on a normal subgroup of prime order $r$ because $p$ does not divide $r - 1$, which needs $r < p$. For $p = 2$ and $r = 3$ it fails: $2$ divides $3 - 1$, and a transposition acts on $A_3$ by inversion.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-prime-order-implies-supersolvable check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-minimal-normal-prime-order-implies-supersolvable check=attacked,script -->
 **False: "a finite group all of whose minimal normal subgroups have prime order is supersolvable."**
 
 *Why it is tempting.* It is the converse of the "in particular" of [[grp.solvable.supersolvable-chief-factors]], and Proof A of that theorem treats each chief factor as a minimal normal subgroup.
@@ -520,7 +520,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* The condition has to hold in every quotient, not only in $G$: a chief factor $H/K$ is a minimal normal subgroup of $G/K$, not of $G$. Here $SL_2(\mathbb{F}_3)/Z$ has the minimal normal subgroup $Q/Z$ of order $4$.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order check=attacked,script -->
 **False: "a finite supersolvable group has a normal subgroup of every order dividing its order."**
 
 *Why it is tempting.* Groups of prime power order do ([[grp.pgroups.subgroups-of-every-order]]), supersolvable groups have subgroups of every order, and their chief series give normal subgroups with prime steps.
@@ -529,7 +529,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* The terms of a chief series have orders that are products of the factor orders from the bottom up, and the tower theorem forces the largest prime to the bottom. A divisor of $|G|$ that is not such a partial product, like $2$ in $S_3$, where the only chief series is $S_3 > A_3 > 1$, need not be the order of a normal subgroup. The subgroups of every order are found by complements, which are not normal.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-converse-of-derived-subgroup-theorem check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-converse-of-derived-subgroup-theorem check=attacked,script -->
 **False: "a finite group whose derived subgroup centralises every chief factor is supersolvable."**
 
 *Why it is tempting.* It is the converse of part 1 of [[grp.solvable.supersolvable-derived-subgroup]]. That theorem said the action of $G$ on each chief factor factors through an abelian group; it seems the abelian action should force the factors to be small.
@@ -538,7 +538,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 *Where the argument fails.* The proof went from "prime order" to "abelian action", and the step does not reverse: an abelian group can act on a chief factor of order $p^2$ with no invariant subgroup of order $p$. Here $A_4/V_4 \cong C_3$ acts on $V_4$ by permuting its three elements of order $2$ cyclically, so it fixes none of the three subgroups of order $2$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]). In the language of [[grp.solvable.minimal-normal-irreducible-action]], an element of order $3$ in $GL_2(\mathbb{F}_2)$ has no eigenvector.
 
-<!-- unit: kind=false-statement id=grp.solvable.false-largest-prime-sylow-normal-in-solvable-group check=script -->
+<!-- unit: kind=false-statement id=grp.solvable.false-largest-prime-sylow-normal-in-solvable-group check=attacked,script -->
 **False: "in a finite solvable group the Sylow subgroup for the largest prime dividing the order is normal."**
 
 *Why it is tempting.* It holds for supersolvable groups ([[grp.solvable.supersolvable-sylow-tower]]), and for the groups of order $pq$ met earlier.
@@ -549,7 +549,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each group, write down a normal series whose factors all have prime order, or show that none exists: (a) $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$; (b) $S_3 \times C_3$; (c) $C_2 \times A_4$.
 
 <details>
@@ -569,7 +569,7 @@ So the theorem on subgroups of every order has no converse ([[grp.solvable.false
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.02 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.02 form=prove marking=judged level=2 check=attacked -->
 **Exercise 2.** (a) Show that every supersolvable group is finitely generated. (b) Show that an abelian group is supersolvable if and only if it is finitely generated. (c) Let $W$ be the group of all sequences $(x_1, x_2, \dots)$ with entries in $\mathbb{Z}/2\mathbb{Z}$, only finitely many of them non-zero, under entrywise addition. Show that $W$ and the additive group $\mathbb{Q}$ are abelian and not supersolvable. What does $W$ say about part 3 of the closure theorem?
 
 <details>
@@ -589,7 +589,7 @@ $W$ is the direct sum of infinitely many copies of $C_2$, each supersolvable. So
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $p$ and $q$ be primes. True or false?
 
 (a) Every group of order $pq$ is supersolvable.
@@ -605,7 +605,7 @@ $W$ is the direct sum of infinitely many copies of $C_2$, each supersolvable. So
 
 (b) Let $S$ be the normal cyclic Sylow subgroup. Then $G/S$ has order $q$ or $p^2$. A group of order $q$ is cyclic, and a group of order $p^2$ is supersolvable; so $G/S$ is supersolvable, $S$ is cyclic and normal, and $G$ is supersolvable by part 4 of [[grp.solvable.supersolvable-closure]].
 
-(c) $A_4$, with $p = 2$ and $q = 3$: its Sylow $2$-subgroup $V_4$ is normal, and $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). The normal Sylow subgroup $V_4$ is not cyclic, which is exactly what (b) required. Every group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]), so (c) says the same as "every group of order $p^2q$ is supersolvable".
+(c) $A_4$, with $p = 2$ and $q = 3$: its Sylow $2$-subgroup $V_4$ is normal, and $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). The normal Sylow subgroup $V_4$ is not cyclic, which is exactly what (b) required. An aside, not used in the answer: every group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]), so (c) says the same as "every group of order $p^2q$ is supersolvable".
 
 **Techniques.** [[tech.narrow-the-sylow-count]].
 
@@ -613,7 +613,7 @@ $W$ is the direct sum of infinitely many copies of $C_2$, each supersolvable. So
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $D_6 = \langle r, s \rangle$ with $r$ of order $6$, $s$ of order $2$ and $srs^{-1} = r^{-1}$. Find every chief series of $D_6$. In how many of them do the orders of the factors, read from the bottom up, not increase?
 
 <details>
@@ -638,7 +638,7 @@ Three of them have factor orders that do not increase from the bottom up.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** (a) Let $G$ be a finite group. Show that $G$ is supersolvable if and only if $G/Z(G)$ is supersolvable. (b) Show that (a) fails for infinite groups.
 
 <details>
@@ -646,7 +646,7 @@ Three of them have factor orders that do not increase from the bottom up.
 
 (a) If $G$ is supersolvable, so is its quotient $G/Z(G)$ ([[grp.solvable.supersolvable-closure]], part 2). Conversely, suppose $G/Z(G)$ is supersolvable, and write $Z = Z(G)$. By the correspondence and third isomorphism theorems a normal series of $G/Z$ with cyclic factors lifts to a chain $G = X_0 \ge \dots \ge X_m = Z$ of normal subgroups of $G$ with $X_i/X_{i+1} \cong (X_i/Z)/(X_{i+1}/Z)$ cyclic. Now $Z$ is a finite abelian group, so it is finitely generated, and by Exercise 2(b) it has a chain $Z = Z_0 \ge Z_1 \ge \dots \ge Z_t = 1$ of subgroups with cyclic factors. Every $Z_j$ is a subgroup of the centre, so $gzg^{-1} = z$ for all $g \in G$ and $z \in Z_j$, and $gZ_jg^{-1} = Z_j$: each $Z_j$ is normal in $G$, not only in $Z$. So $G = X_0 \ge \dots \ge X_m = Z = Z_0 \ge \dots \ge Z_t = 1$ is a normal series of $G$ with cyclic factors.
 
-(b) The additive group $\mathbb{Q}$ is abelian, so $\mathbb{Q}/Z(\mathbb{Q})$ is trivial, hence supersolvable; but $\mathbb{Q}$ is not supersolvable (Exercise 2). In (a) finiteness was used only to give the centre a chain with cyclic factors. For any group, $G$ is supersolvable if and only if $G/Z(G)$ is supersolvable and $Z(G)$ is finitely generated: the argument of (a), with Exercise 2(b), gives one direction, and Exercise 2(a) with part 1 of [[grp.solvable.supersolvable-closure]] the other.
+(b) The additive group $\mathbb{Q}$ is abelian, so $\mathbb{Q}/Z(\mathbb{Q})$ is trivial, hence supersolvable; but $\mathbb{Q}$ is not supersolvable (Exercise 2). In (a) finiteness was used only to give the centre a chain with cyclic factors. For any group, $G$ is supersolvable if and only if $G/Z(G)$ is supersolvable and $Z(G)$ is finitely generated: the argument of (a), with Exercise 2(b), gives one direction. For the other, $G/Z(G)$ is supersolvable by part 2 of [[grp.solvable.supersolvable-closure]], and $Z(G)$ is supersolvable by part 1, so finitely generated by Exercise 2(a).
 
 **Techniques.** [[tech.lift-from-a-quotient]].
 
@@ -654,7 +654,7 @@ Three of them have factor orders that do not increase from the bottom up.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find a finite group of least possible order that is not supersolvable although every proper subgroup of it is.
 
 <details>
@@ -670,7 +670,7 @@ $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). Its prope
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $G$ be a group of order $12$. Show that the following are equivalent: (i) $G$ is supersolvable; (ii) a Sylow $3$-subgroup of $G$ is normal; (iii) $G$ has a subgroup of order $6$.
 
 <details>
@@ -690,7 +690,7 @@ So exactly the groups of order $12$ with a non-normal Sylow $3$-subgroup fail; $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.08 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** The following argument claims to show that if $N$ is a normal subgroup of $G$ and both $N$ and $G/N$ are supersolvable, then $G$ is supersolvable. Exactly one step is wrong. Which, and why?
 
 > (1) $G/N$ has a normal series $G/N = X_0/N \ge X_1/N \ge \dots \ge X_m/N = N/N$ with cyclic factors, every $X_i/N$ normal in $G/N$.
@@ -713,7 +713,7 @@ Normality is not transitive: a normal subgroup of a normal subgroup need not be 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $M$ be a maximal subgroup of a finite supersolvable group $G$. The lines below, put in the right order, prove that $[G:M]$ is a prime. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** In the quotient just obtained, the denominator satisfies $G_i \le M \cap G_{i-1} < G_{i-1}$, and $[G_{i-1} : G_i]$ is a prime $p$, so by Lagrange's theorem $M \cap G_{i-1} = G_i$.
@@ -738,7 +738,7 @@ C sets up the series. G chooses the index $i$ and needs the series. D uses "the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** Supply the missing step in this proof that a subgroup $H$ of a supersolvable group $G$ is supersolvable.
 
 > Let $G = G_0 \ge \dots \ge G_n = 1$ be a normal series of $G$ with cyclic factors, and put $H_i = H \cap G_i$. For $h \in H$, $hH_ih^{-1} = hHh^{-1} \cap hG_ih^{-1} = H \cap G_i = H_i$, so $H_i$ is normal in $H$. $\underline{\qquad\qquad}$ A subgroup of a cyclic group is cyclic, so every $H_i/H_{i+1}$ is cyclic, and $H = H_0 \ge \dots \ge H_n = 1$ is a normal series of $H$ with cyclic factors.
@@ -756,7 +756,7 @@ The map is the restriction to $H_i$ of the quotient map $G_i \to G_i/G_{i+1}$, s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.11 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.11 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 11.** True or false: the derived subgroup of a finite supersolvable group is abelian.
 
 <details>
@@ -782,7 +782,7 @@ So $G$ is supersolvable and $G'$ is not abelian. What [[grp.solvable.supersolvab
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** For a finite field $F$ with $q$ elements, let $\mathrm{AGL}_1(F)$ be the group of maps $t \mapsto at + b$ of $F$ to itself with $a \ne 0$, of order $q(q - 1)$. (a) Decide whether $\mathrm{AGL}_1(\mathbb{F}_p)$ is supersolvable for a prime $p$. (b) Do the same for $q = 4$, with $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega^2 \rbrace$ and $\omega^2 = \omega + 1$, and identify the group. (c) State a conjecture for all $q$ and prove it.
 
 <details>
@@ -804,7 +804,7 @@ So $G$ is supersolvable and $G'$ is not abelian. What [[grp.solvable.supersolvab
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Consider three properties of a finite group $G$: (S) $G$ is supersolvable; (L) $G$ has a subgroup of every order dividing $|G|$; (R) $G$ is solvable. Which implications hold between them, and with what witnesses do the others fail? Say on what each implication rests.
 
 <details>
@@ -814,7 +814,7 @@ So $G$ is supersolvable and $G'$ is not abelian. What [[grp.solvable.supersolvab
 
 *(L) $\Rightarrow$ (R).* Let $p$ be a prime and $|G| = p^a m$ with $p \nmid m$. By (L) there is a subgroup $H$ of order $m$; its index $p^a$ is coprime to $m$, so $H$ is a $p$-complement ([[grp.solvable.p-complement]]). So $G$ has a $p$-complement for every prime $p$, and by Hall's converse ([[grp.solvable.hall-converse]]) $G$ is solvable. Hall's converse is proved in this library from Burnside's $p^aq^b$ theorem, which is stated without proof ([[grp.solvable.burnside-paqb]]); so this implication is proved here only modulo Burnside's theorem.
 
-*(S) $\Rightarrow$ (R)* follows from either chain, and directly from part 5 of [[grp.solvable.supersolvable-closure]], with no appeal to Burnside.
+*(S) $\Rightarrow$ (R)* also follows by composing (S) $\Rightarrow$ (L) $\Rightarrow$ (R), but that route rests on Burnside's theorem through (L) $\Rightarrow$ (R). It follows directly from part 5 of [[grp.solvable.supersolvable-closure]], with no appeal to Burnside.
 
 *The converses fail.* (L) does not imply (S): $S_4$ ([[grp.solvable.eg-s4-has-subgroups-of-every-order]]). (R) does not imply (L): $A_4$, solvable with no subgroup of order $6$. So (S) $\Rightarrow$ (L) $\Rightarrow$ (R), with both arrows strict.
 
@@ -826,7 +826,7 @@ So $G$ is supersolvable and $G'$ is not abelian. What [[grp.solvable.supersolvab
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a non-trivial finite group all of whose maximal subgroups have prime index. Let $p$ be the largest prime dividing $|G|$ and $P$ a Sylow $p$-subgroup. Show that $P$ is normal in $G$, and deduce that $G$ is solvable.
 
 <details>
@@ -848,7 +848,7 @@ The argument shows more. Repeating it in $G/P$, whose maximal subgroups also hav
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Suppose Huppert's theorem ([[grp.solvable.huppert-converse]]) had a counterexample, and let $G$ be one of least order: every maximal subgroup of $G$ has prime index and $G$ is not supersolvable. Show that (a) $G/N$ is supersolvable for every normal subgroup $N \ne 1$; (b) $G$ has exactly one minimal normal subgroup $N$, and $N$ is an elementary abelian $p$-group of order $p^d$ with $d \ge 2$; (c) $N$ lies in every maximal subgroup of $G$. Say what would be needed to finish the proof.
 
 <details>
@@ -868,7 +868,7 @@ The argument shows more. Repeating it in $G/P$, whose maximal subgroups also hav
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.16 form=example-hunt marking=rule level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.16 form=example-hunt marking=rule level=4 check=attacked,script -->
 **Exercise 16.** Find a finite group $G$ with two normal subgroups $A$ and $B$, both supersolvable, such that $G = AB$ and $G$ is not supersolvable.
 
 <details>
@@ -896,7 +896,7 @@ over $\mathbb{F}_5$; concretely, $G$ is the group of maps $v \mapsto Mv + w$ of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.17 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.17 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 17.** How many of the $30$ subgroups of $S_4$ are supersolvable?
 
 <details>
@@ -912,7 +912,7 @@ By order, the subgroups of $S_4$ are: $1$ of order $1$; $9$ of order $2$ (genera
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.18 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.18 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 18.** True or false?
 
 (a) $S_3 \times S_3$, of order $36$, is supersolvable.
@@ -936,7 +936,7 @@ By order, the subgroups of $S_4$ are: $1$ of order $1$; $9$ of order $2$ (genera
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.19 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.19 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 19.** True or false: every group of order $30$ is supersolvable.
 
 <details>
@@ -952,7 +952,7 @@ Let $|G| = 30 = 2 \cdot 3 \cdot 5$. The number $n_5$ of Sylow $5$-subgroups divi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.20 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.solvable.supersolvable-groups.20 form=prove marking=judged level=3 check=attacked -->
 **Exercise 20.** Let $G$ be a group of order less than $24$ that is not supersolvable. Show that $|G| = 12$, that $G$ has no subgroup of order $6$, and that $G$ has a minimal normal subgroup of order $4$.
 
 <details>
@@ -1023,7 +1023,17 @@ Exercises 1, 8 and 17 use no registered technique; each says what it does in pla
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No second agent has read it, and no unit is marked `attacked`.
+**Attack, round 1 (2026-12-05).** A second agent, given only this lesson file, read the whole lesson, every unit: the front matter, the pair, the definition and all seven theorem statements, every proof (including the second proof of part 2 of the closure theorem and the extension of Proof B on maximal subgroups to infinite groups), the three examples, the nine false statements, Exercises 1 to 20, the techniques and the connections. It re-derived every proof and solution and re-checked the concrete claims by its own brute-force computation on permutation groups. It found no false statement and no unfillable gap, and raised five nits. So every unit is now marked `attacked`; the units the script covers keep `script`.
+
+1. *Nit, Proof A on maximal subgroups and the `assumes` reason for [[grp.solvable.maximal-subgroup-prime-power-index]].* The proof says *every* minimal normal subgroup of $G/K$ has order $[G:M]$, while the `assumes` reason described the cited fact as the order of *a* minimal normal subgroup. **Accepted, fixed in the front matter.** The cited theorem, as stated in lesson 6, does say "every minimal normal subgroup of $G/K$ has order $[G:M]$", so the proof cites it correctly; the `assumes` reason was the inexact one and now matches the theorem. The proof text is unchanged.
+2. *Nit, [[grp.solvable.eg-a4-not-supersolvable]].* The heading called $A_4$ *the* smallest group that is not supersolvable, a uniqueness the lesson does not prove (Exercise 7 leaves the classification of groups of order $12$ aside). **Accepted, fixed.** The heading now says that no group of smaller order fails to be supersolvable, which is what the unit proves.
+3. *Nit, Exercise 13.* "(S) $\Rightarrow$ (R) follows from either chain" was unclear: only one chain is displayed, and going through (L) rests on Burnside's theorem. **Accepted, fixed.** The sentence now says that composing (S) $\Rightarrow$ (L) $\Rightarrow$ (R) rests on Burnside's theorem and that part 5 of the closure theorem gives (S) $\Rightarrow$ (R) directly.
+4. *Nit, Exercise 5(b).* The forward direction of "supersolvable iff $G/Z(G)$ supersolvable and $Z(G)$ finitely generated" cited only Exercise 2(a) and part 1 of the closure theorem, which give only that $Z(G)$ is finitely generated. **Accepted, fixed.** The solution now cites part 2 for $G/Z(G)$ and part 1 with Exercise 2(a) for $Z(G)$.
+5. *Nit, the `assumes` list.* (i) The reason for [[grp.cosets.index-two-normal]] named Exercise 20, which does not use it, and omitted units that do. **Accepted, fixed.** Re-checked by searching the text for every index-$2$ step: the pair, the dihedral example, the example of $A_4$, and Exercises 1, 7, 16 and 19; the reason now lists exactly these. (ii) Four ids from other clusters are cited in the text without an `assumes` entry. **Accepted for one, answered for three.** [[grp.sylow.order-p2q]] appears in a remark at the end of the solution of Exercise 3(c); the verdict rests only on the witness $A_4$, so the remark is now labelled as an aside not used in the answer. The other three are not added: section 4 of the format says `assumes` lists what the lesson's default route takes as known, and none of them is a step of any proof or solution. [[grp.pgroups.subgroups-of-every-order]] appears in a "why it is tempting" line and in "where else" lists; [[grp.series.schreier-refinement]] in the paragraph comparing the two proofs on chief factors; [[grp.nilpotent.frattini-subgroup]] only names $\Phi(G)$ when the Huppert unit and Exercise 15 say what is missing from the proof of Huppert's converse, which is stated and not proved.
+
+Counts for round 1: error 0, gap 0, unclear 0, nit 5; accepted and fixed 5 (objection 5 partly answered without change, as above), rejected 0, disputed 0. Open: 0.
+
+*Units whose text changed in round 1:* [[grp.solvable.eg-a4-not-supersolvable]] (heading), [[x.grp.solvable.supersolvable-groups.03]] (the aside in (c)), [[x.grp.solvable.supersolvable-groups.05]] (citation in (b)), [[x.grp.solvable.supersolvable-groups.13]] (the sentence on (S) $\Rightarrow$ (R)). The front matter `assumes` reasons for [[grp.solvable.maximal-subgroup-prime-power-index]] and [[grp.cosets.index-two-normal]] also changed. No concrete claim checked by the script changed, so the script is unchanged. A second attack will follow on these four units.
 
 **Script.** `checks/supersolvable_groups.py` tests supersolvability straight from the definition, by brute force over multiplication tables: it lists all normal subgroups of a group (all products of normal closures of single elements) and searches for a chain of them from $1$ to $G$ with cyclic steps; it lists all chief series as maximal chains of normal subgroups, and all subgroups of a small group by closing under one more element. Permutations compose right to left.
 
@@ -1034,4 +1044,4 @@ It asserts the concrete claims of the units marked `script`:
 - *The false statements.* Each witness: $A_4$ with $V_4$, and that $\langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ and not in $A_4$; the subnormal series of $A_4$ with cyclic factors; $S_4$ and $C_2 \times A_4$ with subgroups of every order, and $SL_2(\mathbb{F}_3)$ with none of order $12$; the Sylow and normal subgroups of $S_3$; for $SL_2(\mathbb{F}_3)$, its normal subgroups, its only minimal normal subgroup $\lbrace \pm I \rbrace$ (the centre), that the normal subgroup of order $8$ is non-abelian with $-I$ its only element of order $2$, and its only chief series; for $A_4$, that $A_4' = V_4$, that $V_4$ centralises both chief factors, and that an element of order $3$ permutes the three involutions of $V_4$ cyclically; the four Sylow $3$-subgroups of $A_4$ and of $S_4$.
 - *The exercises.* The answers to Exercises 1, 4, 6, 13 and 17 and every concrete claim in their solutions (for Exercise 17 the number of subgroups of each order); the witness of Exercise 3(c) and instances of (a) and (b); for Exercise 11 the order of $G$, that $U$ is non-abelian of order $27$, that $G' = U$, the products $XY$, $YX$ and $X^aY^b$, the commutators $[X, D] = X^2$ and $[X, Y] = Z$, the conjugates of $X$, $Y$, $Z$ named in the text, the normal series with factor orders $2, 3, 3, 3$, and that $G$ is supersolvable; for Exercise 12 the cases $q = 2, 3, 5, 7, 11, 13$ and $q = 4, 8, 9$, that for $q = 4, 8, 9$ the translations are a minimal normal subgroup and the stabiliser of $0$ is maximal of index $q$, that $\mathrm{AGL}_1(\mathbb{F}_4)$ acts on the four field elements by even permutations, and one instance ($q = 9$, $A = \mathbb{F}_3^{\times}$) of the remark on $T \rtimes A$; for Exercise 16 the order of $G$, the relations of $i$ and $j$, the eigenvectors used, that $A$ and $B$ are normal of order $100$ and supersolvable, that $AB = G$, that $V$ is a minimal normal subgroup and that $G$ is not supersolvable; for Exercise 18 that $S_3 \times S_3$ is supersolvable and the group of order $36$ is not, with its minimal normal subgroup of order $9$, and that $x^2 + 1$ has no root modulo $3$.
 
-The lists of groups of order less than $12$, of order $12$ (five groups), of order $30$ (four groups) and of a few orders from $14$ to $22$ are the standard ones, taken from the classification of small groups and not re-derived by the script. The general arguments in the text (the example of $A_4$, Exercises 3, 7, 19 and 20) do not depend on those lists; the script checks them on the listed groups as instances only, so Exercises 7, 19 and 20 are marked `none`. So are the definition, whose examples include infinite groups, every theorem and proof, and Exercises 2, 5, 8, 9, 10, 14 and 15, which are general arguments. As sanity checks with no unit of their own, the script also tests on $35$ groups the statements of the theorems on chief factors, on the derived subgroup (both parts, and that $G$ modulo the centraliser of each chief factor is cyclic of order dividing $p - 1$), on the tower, on maximal subgroups and on subgroups of every order, and that all chief series of each group have the same factor orders; these instances do not make the general statements `script`.
+The lists of groups of order less than $12$, of order $12$ (five groups), of order $30$ (four groups) and of a few orders from $14$ to $22$ are the standard ones, taken from the classification of small groups and not re-derived by the script. The general arguments in the text (the example of $A_4$, Exercises 3, 7, 19 and 20) do not depend on those lists; the script checks them on the listed groups as instances only, so Exercises 7, 19 and 20 are not marked `script`. Nor are the definition, whose examples include infinite groups, every theorem and proof, and Exercises 2, 5, 8, 9, 10, 14 and 15, which are general arguments; these units are marked `attacked` only. As sanity checks with no unit of their own, the script also tests on $35$ groups the statements of the theorems on chief factors, on the derived subgroup (both parts, and that $G$ modulo the centraliser of each chief factor is cyclic of order dividing $p - 1$), on the tower, on maximal subgroups and on subgroups of every order, and that all chief series of each group have the same factor orders; these instances do not make the general statements `script`.

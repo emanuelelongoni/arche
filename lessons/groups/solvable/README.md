@@ -33,7 +33,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | 06-minimal-normal-and-maximal-subgroups | 18 | 8 (two rounds) | 0 | 0 |
 | 07-schur-zassenhaus | 17 | 8 (two rounds) | 0 | 0 |
 | 08-hall-theorems | 18 | 9 (two rounds) | 0 | 0 |
-| 09-supersolvable-groups | 20 | not yet attacked | – | 0 |
+| 09-supersolvable-groups | 20 | 5 (round 1; round 2 pending) | 0 | 0 |
 | 10-mixed-sheet | 23 | not yet attacked | – | 0 |
 
 ## Departures from the blueprint

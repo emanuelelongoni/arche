@@ -502,6 +502,14 @@ def check_eg_order_24():
     assert len(S4.centre()) == 1 and len(SL.centre()) == 2
     assert sorted({len(H) for H in S4.subgroups()}) == [1, 2, 3, 4, 6, 8, 12, 24]
     assert sorted({len(H) for H in SL.subgroups()}) == [1, 2, 3, 4, 6, 8, 24]
+    # the counting argument: squares include the 8 elements of order 3 and -I = i^2;
+    # g -> -g sends the elements of order 3 bijectively onto the 8 of order 6; 1 + 8 + 8 = 17 > 12
+    order3 = [g for g in range(SL.n) if SL.order(g) == 3]
+    squares = {SL.power(g, 2) for g in range(SL.n)}
+    assert set(order3) <= squares and mI in squares and SL.power(i, 2) == mI
+    minus = {SL.m(mI, g) for g in order3}
+    assert len(minus) == 8 and minus == {g for g in range(SL.n) if SL.order(g) == 6}
+    assert 1 + len(order3) + len(minus) == 17 > 12
     # every 2-subgroup of SL lies in Q
     assert all(H <= Q for H in SL.subgroups() if len(H) in (1, 2, 4, 8))
     done(u)

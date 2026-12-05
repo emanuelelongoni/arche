@@ -393,6 +393,8 @@ expected = {
 }
 assert {N: sorted((m, n, k) for m, n, k, _ in v) for N, v in table.items()} == expected
 assert sum(len(v) for v in expected.values()) == 15
+# order 24: only C_24 and G(3, 8, 2) are Z-groups (structure and isomorphism theorems)
+assert sorted((m, n) for (m, n, H) in classes(24)) == [(1, 24), (3, 8)]
 # the named groups: centre orders and identifications
 named = {
     (3, 2): S3, (5, 2): dihedral(5), (7, 2): dihedral(7), (9, 2): dihedral(9),
@@ -450,9 +452,9 @@ for m, n, r in triples(60):
     # Z-group: subgroups and quotients are Z-groups (one quotient: by the centre)
     Zc = G.centre()
     assert len(Zc) == n // mult_order(r, m)
-assert count > 100
+assert count == 102
 print(f"ok grp.extensions.all-sylow-cyclic, grp.extensions.cyclic-sylow-in-or-out-of-derived, "
-      f"grp.extensions.z-group-converse (instances: {count} triples with mn <= 60 and {len(others)} other models)")
+      f"grp.extensions.z-group-converse (instances: {count} isomorphism classes (m, n, <r>) with mn <= 60, one triple each, and {len(others)} other models)")
 
 
 # ---------------------------------------------------------------------------------------
@@ -472,7 +474,9 @@ for N in range(1, 61):
                 same = cyclic_subgroup_of_units(r1, m) == cyclic_subgroup_of_units(r2, m)
                 assert isomorphic_to_meta(m, n, r1, meta(m, n, r2)) == same
                 tests += 1
-print(f"ok grp.extensions.z-group-isomorphism (instances: {tests} pairs of triples with mn <= 60)")
+assert tests == 149
+print(f"ok grp.extensions.z-group-isomorphism (instances: {tests} pairs r1 <= r2 of admissible triples with mn <= 60 sharing m and n,"
+      f" 115 of them a triple with itself)")
 
 
 # ---------------------------------------------------------------------------------------
@@ -538,7 +542,7 @@ def neither(G, p):
     P, D = G.sylow(p), G.derived()
     return not (P <= D) and P & D != frozenset([G.e])
 
-assert neither(D4, 2) and neither(Q8, 2)
+assert neither(D4, 2) and neither(Q8, 2) and len(D4.derived()) == 2
 assert neither(S4, 2) and len(S4.sylow(2) & S4.derived()) == 4
 assert neither(C3S3, 3) and C3S3.is_abelian(C3S3.sylow(3))
 assert all(not neither(G, p) for G in order4 for p in (2,))
@@ -593,6 +597,28 @@ for k, (m, n, d) in answers.items():
     gen = next(y for y in D if G.order(y) == m)
     r = next(r for r in range(m) if G.conj(x, gen) == G.pw(gen, r))
     assert mult_order(r, m) == d
+# the others: D6 has {e, rho^3, s, rho^3 s} = V4 as a Sylow 2-subgroup; Q8, A4, C2 x C10, S4
+rho = next(x for x in range(12) if D6.order(x) == 6)
+rho3 = D6.pw(rho, 3)
+s_ = next(x for x in range(12) if D6.order(x) == 2 and x not in D6.closure([rho]))
+W = D6.closure([rho3, s_])
+assert W == frozenset([D6.e, rho3, s_, D6.m(rho3, s_)]) and len(W) == 4 and not D6.is_cyclic(W)
+assert D6.is_abelian(W) and 12 % 4 == 0 and 12 % 8 != 0
+assert not Q8.is_cyclic()
+for G, size in ((A4, 4), (direct(C2, cyclic(10)), 4)):
+    P = G.sylow(2)
+    assert len(P) == size and G.is_abelian(P) and not G.is_cyclic(P)
+P = S4.sylow(2)
+assert len(P) == 8 and not S4.is_abelian(P) and sum(1 for x in P if S4.order(x) == 2) == 5  # D4, not Q8
+# D5: [s, rho] = rho^-2; Dic3 = <x, y>: [y, x] = x^-2 generates G' of order 3
+D5 = dihedral(5)
+rho5 = next(x for x in range(10) if D5.order(x) == 5)
+s5 = next(x for x in range(10) if D5.order(x) == 2)
+assert D5.comm(s5, rho5) == D5.pw(rho5, -2 % 5)
+Dic3_ = meta(3, 4, 2)
+x6 = next(x for x in range(12) if Dic3_.order(x) == 6)
+y4 = next(y for y in range(12) if Dic3_.order(y) == 4 and Dic3_.conj(y, x6) == Dic3_.inv[x6])
+assert Dic3_.comm(y4, x6) == Dic3_.pw(x6, -2 % 6) and Dic3_.derived() == Dic3_.closure([Dic3_.pw(x6, 2)])
 done("x.grp.extensions.all-sylow-cyclic.01")
 
 # 02: cyclic numbers
@@ -607,6 +633,9 @@ done("x.grp.extensions.all-sylow-cyclic.02")
 c30 = sorted((m, n, r) for (m, n, H), r in classes(30).items())
 c42 = sorted((m, n, r) for (m, n, H), r in classes(42).items())
 assert [(m, n) for m, n, _ in c30] == [(1, 30), (3, 10), (5, 6), (15, 2)]
+# the least admissible r in each class, as listed in the answer
+assert c30 == [(1, 30, 0), (3, 10, 2), (5, 6, 4), (15, 2, 14)]
+assert c42 == [(1, 42, 0), (3, 14, 2), (7, 6, 2), (7, 6, 3), (7, 6, 6), (21, 2, 20)]
 assert sorted((m, n, mult_order(r, m)) for m, n, r in c42) == [(1, 42, 1), (3, 14, 2), (7, 6, 2), (7, 6, 3), (7, 6, 6), (21, 2, 2)]
 assert isomorphic_to_meta(3, 10, 2, direct(S3, C5)) and isomorphic_to_meta(5, 6, 4, direct(dihedral(5), C3))
 assert isomorphic_to_meta(15, 2, 14, dihedral(15))
@@ -661,7 +690,7 @@ for m, n, r in triples(60):
         P = G.sylow(p)
         if m % p and G.is_normal(P):
             assert P <= Zc
-done("x.grp.extensions.all-sylow-cyclic.06 (instances mn <= 60)")
+done("x.grp.extensions.all-sylow-cyclic.06 (instances: the 102 classes with mn <= 60)")
 
 # 07: the smallest odd order of a non-abelian Z-group is 21; C7 x| C3 has trivial centre
 odd_nonabelian = [N for N in range(1, 22, 2) for (m, n, H) in classes(N) if m > 1]
@@ -677,7 +706,7 @@ for m, n, r in triples(60):
     Zc = G.centre()
     assert Zc == G.closure([G.pw(G.b, k)]) and Zc & G.derived() == frozenset([G.e])
     assert len(Zc) == n // k
-done("x.grp.extensions.all-sylow-cyclic.08 (instances mn <= 60)")
+done("x.grp.extensions.all-sylow-cyclic.08 (instances: the 102 classes with mn <= 60)")
 
 # 09: the Sylow subgroup for the largest prime is normal (instances)
 for m, n, r in triples(60):
@@ -685,7 +714,7 @@ for m, n, r in triples(60):
     if G.n > 1:
         q = max(primes_of(G.n))
         assert G.is_normal(G.sylow(q))
-done("x.grp.extensions.all-sylow-cyclic.09 (instances mn <= 60)")
+done("x.grp.extensions.all-sylow-cyclic.09 (instances: the 102 classes with mn <= 60)")
 
 # 10 and 16: subgroups of every order; any two of the same order are conjugate (instances)
 checked = 0
@@ -703,7 +732,8 @@ for m, n, r in triples(42):
         conjugates = {G.conjugate(g, H0) for g in range(G.n)}
         assert set(Hs) == conjugates
     checked += 1
-print(f"ok x.grp.extensions.all-sylow-cyclic.10 and .16 (instances: {checked} triples with mn <= 42)")
+assert checked == 68
+print(f"ok x.grp.extensions.all-sylow-cyclic.10 and .16 (instances: {checked} isomorphism classes with mn <= 42, one triple each)")
 
 # 11: the flawed proof run on C3 x S3 = G(3, 6, 2)
 G = meta(3, 6, 2)
@@ -734,9 +764,21 @@ small_primes = [p for p in range(2, 60) if primes_of(p) == [p]]
 for i, p in enumerate(small_primes):
     for q in small_primes[i + 1:]:
         assert len(classes(p * q)) == 1 + ind((q - 1) % p == 0)
-        for r in small_primes:
-            if r > q and p * q * r <= 4000:
-                assert len(classes(p * q * r)) == formula_pqr(p, q, r), (p, q, r)
+# every product p q s of three primes p < q < s up to 4000 (s may be as large as 4000 / 6)
+primes_4000 = [p for p in range(2, 4001) if primes_of(p) == [p]]
+pqs_checked = 0
+for i, p in enumerate(primes_4000):
+    for j in range(i + 1, len(primes_4000)):
+        q = primes_4000[j]
+        if p * q * q >= 4000:
+            break
+        for s in primes_4000[j + 1:]:
+            if p * q * s > 4000:
+                break
+            assert len(classes(p * q * s)) == formula_pqr(p, q, s), (p, q, s)
+            pqs_checked += 1
+assert pqs_checked == 667 and len(classes(2 * 3 * 61)) == formula_pqr(2, 3, 61)
 assert len(classes(30)) == 4 and len(classes(42)) == 6
 assert len(classes(2 * 3 * 7)) == 6 and len(classes(3 * 7 * 13)) == formula_pqr(3, 7, 13) == 1 + 1 + 1 + 0 + 0 + 2
-done("x.grp.extensions.all-sylow-cyclic.15 (orders pq with p, q < 60 and pqr <= 4000)")
+assert len(classes(2 * 7 * 13)) == formula_pqr(2, 7, 13) == 1 + 1 + 1 + 0 + 0 + 1
+done(f"x.grp.extensions.all-sylow-cyclic.15 (orders pq with p, q < 60; all {pqs_checked} products of three primes <= 4000)")

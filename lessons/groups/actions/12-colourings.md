@@ -14,6 +14,8 @@ assumes:
     reason: The definition of the action on colourings is the induced action on functions, (g·f)(x) = f(g^{-1}·x); the check of its second law is x.grp.actions.actions.12.
   - id: grp.actions.orbits-partition
     reason: Proof A of the theorem on colourings with all colours different, and Proof B of the necklace count, add up orbit sizes to get the total number of colourings.
+  - id: grp.actions.stabilisers-conjugate
+    reason: Proof B of the necklace count and the solution of Exercise 13 use that colourings in one orbit of the rotations have conjugate, hence equal, stabilisers, so that the period is the same along an orbit.
   - id: grp.actions.orbit-stabiliser
     reason: Proof B of the necklace count gives a colouring of period p an orbit of p colourings; Proof A of the theorem on colourings with all colours different gives every orbit |G| colourings; the false statement on dividing by |G| uses that orbits have at most |G| points.
   - id: grp.actions.free-action
@@ -78,7 +80,7 @@ connections:
     reason: The counts of colourings, with or without weights, depend on the action only through its cycle index; two actions of one group can have different cycle indices.
 checks:
   scripts: [checks/colourings.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 16, open: 0, note: "one round so far: round 1 read the whole lesson (1 error, 6 gaps, 6 unclear, 3 nits); 15 accepted and fixed, 1 (the restriction n >= 3 of the bracelet count) answered with a reason and a clarifying remark; the error was in commentary (what the second term of the bracelet formula counts), no number was wrong. Units changed in round 1, not yet re-examined by an attacker: the pair, grp.actions.bracelet-count, Proof B of the necklace count, the proof of the cube count, grp.actions.eg-six-bead-inventory, grp.actions.eg-tetrahedron, grp.actions.false-reflections-halve-the-count, grp.actions.false-count-depends-only-on-the-group, Exercises 1, 2, 10, 11, 13 and 15 (and the check mark of Exercise 6); also assumes, the Techniques and Connections sections, this record and the script"}
 ---
 
 # Counting colourings: necklaces, bracelets and solids
@@ -87,7 +89,7 @@ Throughout, a finite group $G$ acts on a finite set $X$ on the left ([[grp.actio
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.actions.pair-necklaces-and-bracelets check=script -->
+<!-- unit: kind=pair id=grp.actions.pair-necklaces-and-bracelets check=attacked,script -->
 **Necklaces turned, and necklaces turned over.**
 
 Number the beads of a necklace of $n$ beads $0, 1, \dots, n-1$ round the circle, read modulo $n$, and colour each bead black or white. Two colourings are counted as the same necklace if a rotation carries one to the other, and as the same *bracelet* if a rotation or a reflection does: a bracelet may also be turned over. The rotation $r^j$ sends bead $i$ to bead $i + j$; the reflection $s_a$ sends bead $i$ to bead $a - i$. A symmetry $g$ carries a colouring $f$ to the colouring $g \cdot f$ that gives bead $g(i)$ the colour that $f$ gave bead $i$.
@@ -103,13 +105,13 @@ Number the beads of a necklace of $n$ beads $0, 1, \dots, n-1$ round the circle,
 
 In both cases an element leaves a colouring unchanged exactly when the colouring is constant on each cycle of the element, so an element with $c$ cycles leaves $2^c$ colourings unchanged. Nothing else about the element matters.
 
-Each bracelet is a union of necklaces: one, if the necklace is carried to itself by turning it over, or two, a necklace and its mirror image, if not. So the counts agree exactly when every necklace equals its mirror image. In Case 2 the necklace with black beads $0, 1, 3$ and the one with black beads $0, 2, 3$ are mirror images (the reflection $s_0$ carries the first to the colouring with black beads $0, 5, 3$, a rotation of the second), and neither is a rotation of the other: the gaps of white beads between consecutive black beads read $0, 1, 2$ round the first and $1, 0, 2$ round the second, which no rotation matches. They are the only such pair, so $14 - 1 = 13$. With four beads every necklace equals its mirror image. The count of bracelets is the subject of [[grp.actions.bracelet-count]], and which necklaces differ from their mirror images is the subject of Exercises 10 and 15.
+Each bracelet is a union of necklaces: one, if the necklace is carried to itself by turning it over, or two, a necklace and its mirror image, if not. The reason is that every reflection is a rotation after one fixed reflection, $s_a = r^a s_0$ (both send bead $i$ to $a - i$), so the colourings reached from $f$ by all the symmetries are the necklace of $f$ together with the necklace of its mirror image $s_0 \cdot f$; two necklaces are orbits of the rotations, so they are equal or disjoint (the full argument is in the solution of Exercise 10). So the counts agree exactly when every necklace equals its mirror image. In Case 2 the necklace with black beads $0, 1, 3$ and the one with black beads $0, 2, 3$ are mirror images (the reflection $s_0$ carries the first to the colouring with black beads $0, 5, 3$, a rotation of the second), and neither is a rotation of the other: the gaps of white beads between consecutive black beads read $0, 1, 2$ round the first and $1, 0, 2$ round the second, which no rotation matches. Since $14 - 13 = 1$, they are the only such pair. With four beads every necklace equals its mirror image. The count of bracelets is the subject of [[grp.actions.bracelet-count]], and which necklaces differ from their mirror images is the subject of Exercises 10 and 15.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.actions.colouring-action check=none -->
+<!-- unit: kind=definition id=grp.actions.colouring-action check=attacked -->
 **Definition (colourings, and the cycles of an element).** A *colouring* of $X$ with colours from $K$ is a function $f \colon X \to K$; there are $k^{|X|}$ of them. The group $G$ acts on the set of colourings by
 
 $$(g \cdot f)(x) = f(g^{-1} \cdot x) \qquad (g \in G,\ x \in X):$$
@@ -118,14 +120,14 @@ the colouring $g \cdot f$ gives the point $g \cdot x$ the colour that $f$ gave $
 
 For $g \in G$, the *cycles* of $g$ on $X$ are the orbits of the cyclic subgroup $\langle g \rangle$ on $X$: the cycle through $x$ is $\lbrace g^t \cdot x : t \in \mathbb{Z} \rbrace$. They are the cycles of the permutation $x \mapsto g \cdot x$ written as a product of disjoint cycles ([[grp.permutations.cycle-decomposition]]), with each fixed point a cycle of length $1$. Write $c(g)$ for the number of cycles of $g$ on $X$, and $c_i(g)$ for the number of them of length $i$; so $c(g) = \sum_i c_i(g)$ and $\sum_i i\, c_i(g) = |X|$.
 
-<!-- unit: kind=definition id=grp.actions.cycle-index check=none -->
+<!-- unit: kind=definition id=grp.actions.cycle-index check=attacked -->
 **Definition (cycle index).** Let $|X| = n$. The *cycle index* of the action of $G$ on $X$ is the polynomial in variables $a_1, \dots, a_n$
 
 $$Z(G, X) = \frac{1}{|G|} \sum_{g \in G} a_1^{c_1(g)}\, a_2^{c_2(g)} \cdots a_n^{c_n(g)} .$$
 
 Each element contributes one monomial recording its cycle type on $X$. Conjugate elements have the same cycle type on $X$ (if $h = u g u^{-1}$ then $x \mapsto u \cdot x$ carries each cycle of $g$ onto a cycle of $h$ of the same length), so the sum may be taken one conjugacy class at a time.
 
-<!-- unit: kind=theorem id=grp.actions.colouring-count check=none -->
+<!-- unit: kind=theorem id=grp.actions.colouring-count check=attacked -->
 **Theorem (counting colourings).** Let a finite group $G$ act on a finite set $X$, and let $K$ have $k$ colours.
 
 1. An element $g \in G$ fixes a colouring $f$ exactly when $f$ is constant on each cycle of $g$. So $g$ fixes exactly $k^{c(g)}$ colourings.
@@ -134,33 +136,35 @@ $$\frac{1}{|G|} \sum_{g \in G} k^{c(g)} = Z(G, X)\big|_{a_1 = a_2 = \cdots = a_n
 
 In particular the number of orbits is a polynomial in $k$ with rational coefficients, of degree $|X|$.
 
-<!-- unit: kind=theorem id=grp.actions.necklace-count check=none -->
+<!-- unit: kind=theorem id=grp.actions.necklace-count check=attacked -->
 **Theorem (necklaces).** Let $n \ge 1$. The number of colourings of the $n$ beads of a necklace in $k$ colours up to rotation, that is, the number of orbits of the cyclic group $C_n = \langle r \rangle$ of rotations, with $r$ sending bead $i$ to bead $i + 1$ modulo $n$, is
 
 $$N(n, k) = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d} ,$$
 
 where the sum runs over the positive divisors $d$ of $n$ and $\varphi$ is Euler's function. For $n = p$ prime, $N(p, k) = \dfrac{k^p - k}{p} + k$.
 
-<!-- unit: kind=theorem id=grp.actions.bracelet-count check=none -->
+<!-- unit: kind=theorem id=grp.actions.bracelet-count check=attacked -->
 **Theorem (bracelets).** Let $n \ge 3$, and let the dihedral group $D_n$ of order $2n$ act on the beads, the rotations $r^j$ sending bead $i$ to $i + j$ and the reflections $s_a$ sending bead $i$ to $a - i$, modulo $n$. The number of colourings in $k$ colours up to rotation and reflection is
 
 $$B(n, k) = \begin{cases} \dfrac{1}{2} N(n, k) + \dfrac{1}{2} k^{(n+1)/2} & n \text{ odd}, \\[2ex] \dfrac{1}{2} N(n, k) + \dfrac{1}{4} \left( k^{n/2} + k^{n/2 + 1} \right) & n \text{ even}. \end{cases}$$
 
-<!-- unit: kind=theorem id=grp.actions.cube-colourings check=script -->
+The condition $n \ge 3$ makes the $2n$ maps $r^j$ and $s_a$ different permutations of the beads, so that $D_n$ acts faithfully. For $n = 1$ and $n = 2$ every $s_a$ is a rotation, since $-i \equiv i$ modulo $1$ and modulo $2$, so the bracelets are just the necklaces; the formula still gives that number: $\frac12 k + \frac12 k = k = N(1, k)$, and $\frac12 N(2, k) + \frac14(k + k^2) = N(2, k)$ because $N(2, k) = \frac12(k^2 + k)$.
+
+<!-- unit: kind=theorem id=grp.actions.cube-colourings check=attacked,script -->
 **Theorem (colouring a cube).** Up to rotation, the numbers of colourings of a cube in $k$ colours are:
 
 - of its $6$ faces: $\dfrac{1}{24}\left(k^6 + 3k^4 + 12k^3 + 8k^2\right)$;
 - of its $8$ vertices: $\dfrac{1}{24}\left(k^8 + 17k^4 + 6k^2\right)$;
 - of its $12$ edges: $\dfrac{1}{24}\left(k^{12} + 6k^7 + 3k^6 + 8k^4 + 6k^3\right)$.
 
-<!-- unit: kind=theorem id=grp.actions.distinct-colourings check=none -->
+<!-- unit: kind=theorem id=grp.actions.distinct-colourings check=attacked -->
 **Theorem (colourings with all colours different).** Let a finite group $G$ act faithfully on a set $X$ with $n$ points, and let $k \ge n$. Then $G$ acts freely ([[grp.actions.free-action]]) on the set of injective colourings $X \to K$, those that give different points different colours, and the number of them up to symmetry is
 
 $$\frac{k(k-1)\cdots(k-n+1)}{|G|} .$$
 
 With $k = n$: the $n!$ colourings that use each of $n$ colours once fall into $n! / |G|$ orbits.
 
-<!-- unit: kind=theorem id=grp.actions.polya-enumeration check=none -->
+<!-- unit: kind=theorem id=grp.actions.polya-enumeration check=attacked -->
 **Theorem (Pólya enumeration).** Let a finite group $G$ act on a finite set $X$ with $n$ points, and let the colours be $1, \dots, k$. Attach to colour $j$ a variable $y_j$, and to a colouring $f$ the monomial $w(f) = \prod_{x \in X} y_{f(x)}$, which records how often each colour is used. Colourings in one orbit have the same monomial. Then
 
 $$\sum_{\text{orbits } O} w(O) = Z(G, X)\big|_{a_i = p_i}, \qquad p_i = y_1^i + y_2^i + \cdots + y_k^i ,$$
@@ -169,7 +173,7 @@ where $w(O)$ is the monomial of any colouring in $O$. So the number of orbits of
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.actions.colouring-count.proof-fixed-means-constant-on-cycles of=grp.actions.colouring-count check=none -->
+<!-- unit: kind=proof id=grp.actions.colouring-count.proof-fixed-means-constant-on-cycles of=grp.actions.colouring-count check=attacked -->
 **Proof of the theorem on counting colourings.**
 
 *Idea.* A colouring is unchanged by $g$ when moving every point one step along its cycle does not change any colour; that happens exactly when each cycle is one colour. Then count orbits by averaging.
@@ -185,7 +189,7 @@ So the colourings fixed by $g$ are exactly those constant on each of the $c(g)$ 
 *Uses.* [[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].
 *Packaging.* Direct: a chain of equivalences, then a count.
 
-<!-- unit: kind=proof id=grp.actions.necklace-count.proof-cycles-of-a-rotation of=grp.actions.necklace-count check=none -->
+<!-- unit: kind=proof id=grp.actions.necklace-count.proof-cycles-of-a-rotation of=grp.actions.necklace-count check=attacked -->
 **Proof A of the necklace count: count the cycles of each rotation.**
 
 *Idea.* The rotation through $j$ steps moves the beads in $\gcd(n, j)$ cycles of equal length. Rotations of the same order have the same number of cycles, and there are $\varphi(d)$ rotations of order $d$.
@@ -201,18 +205,18 @@ For $n = p$ prime the divisors are $1$ and $p$, with $\varphi(1) = 1$ and $\varp
 *Uses.* [[grp.actions.colouring-count]], [[grp.foundations.order-of-power]], [[grp.foundations.elements-of-order-d-in-cyclic]].
 *Packaging.* Direct: compute each term, then regroup a sum.
 
-<!-- unit: kind=proof id=grp.actions.necklace-count.proof-count-colourings-by-period of=grp.actions.necklace-count check=none -->
+<!-- unit: kind=proof id=grp.actions.necklace-count.proof-count-colourings-by-period of=grp.actions.necklace-count check=attacked -->
 **Proof B of the necklace count: sort the colourings by period.**
 
 *Idea.* A colouring that repeats with period $p$, and no shorter period, lies in an orbit of exactly $p$ colourings. Count the colourings of each period, divide, and add up; the totient sum turns the result into the formula. This proof does not use the orbit-counting lemma.
 
-Let $f$ be a colouring of the beads. Its stabiliser $H$ in $C_n$ is a subgroup of the cyclic group $C_n$, so by [[grp.foundations.subgroups-of-cyclic]] $H = \langle r^p \rangle$ for exactly one positive divisor $p$ of $n$, and $|H| = n/p$. Call $p$ the *period* of $f$. By the same theorem, for divisors $p$ and $m$ of $n$, $\langle r^m \rangle \le \langle r^p \rangle$ exactly when $p$ divides $m$. So $f$ is fixed by $r^m$ exactly when its period divides $m$. By [[grp.actions.orbit-stabiliser]] the orbit of $f$ has $n / |H| = p$ colourings.
+Let $f$ be a colouring of the beads. Its stabiliser $H$ in $C_n$ is a subgroup of the cyclic group $C_n$, so by [[grp.foundations.subgroups-of-cyclic]] $H = \langle r^p \rangle$ for exactly one positive divisor $p$ of $n$, and $|H| = n/p$. Call $p$ the *period* of $f$. By the same theorem, for divisors $p$ and $m$ of $n$, $\langle r^m \rangle \le \langle r^p \rangle$ exactly when $p$ divides $m$. So $f$ is fixed by $r^m$ exactly when its period divides $m$. By [[grp.actions.orbit-stabiliser]] the orbit of $f$ has $n / |H| = p$ colourings. Every colouring in that orbit has the same period: by [[grp.actions.stabilisers-conjugate]] the stabiliser of $r^j \cdot f$ is $r^j H r^{-j}$, which is $H$ because $C_n$ is abelian.
 
 For a divisor $p$ of $n$, let $A(p)$ be the number of colourings of period $p$. Fix a divisor $m$ of $n$. A colouring fixed by $r^m$ satisfies $f(i + m) = f(i)$ for all $i$, so it is determined by the colours of beads $0, \dots, m-1$, and any choice of those colours extends to exactly one such colouring, because $m$ divides $n$. So $k^m$ colourings are fixed by $r^m$, and by the previous paragraph they are the colourings whose period divides $m$:
 
 $$k^m = \sum_{p \mid m} A(p) \qquad \text{for every divisor } m \text{ of } n. \qquad (\ast)$$
 
-The orbits partition the colourings ([[grp.actions.orbits-partition]]), and the colourings of period $p$ form $A(p)/p$ whole orbits, each of size $p$. So
+The orbits partition the colourings ([[grp.actions.orbits-partition]]). Since the period is constant along each orbit, the colourings of period $p$ are a union of whole orbits, each of size $p$, and so they form $A(p)/p$ orbits. So
 
 $$N(n, k) = \sum_{p \mid n} \frac{A(p)}{p} .$$
 
@@ -222,12 +226,12 @@ $$\frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d} = \frac{1}{n} \sum_{d \mid n}
 
 where the third equality is [[grp.foundations.totient-sum]] for the number $n/p$. $\blacksquare$
 
-*Uses.* [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].
+*Uses.* [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].
 *Packaging.* Direct: sort the orbits by size, then exchange the order of a double sum.
 
 **Comparing the two proofs.** Proof A averages over the group: it needs, for each rotation, the number of colourings it fixes, and so the orbit-counting lemma and the count of rotations of each order. Proof B sums over the orbits: it needs, for each colouring, the size of its orbit, and so orbit–stabiliser and the subgroups of a cyclic group; the totient sum then does the work that the count of rotations of each order does in Proof A. Proof B shows more: it counts the necklaces of each period separately, which gives the number of necklaces that are not repetitions of a shorter pattern (Exercise 13). Proof A is the one that generalises, to any group acting on any finite set, because it never asks what the orbits look like; Proof B uses that every subgroup of $C_n$ is determined by its order, which fails already for $D_n$.
 
-<!-- unit: kind=proof id=grp.actions.bracelet-count.proof-add-the-reflections-by-parity of=grp.actions.bracelet-count check=none -->
+<!-- unit: kind=proof id=grp.actions.bracelet-count.proof-add-the-reflections-by-parity of=grp.actions.bracelet-count check=attacked -->
 **Proof of the bracelet count.**
 
 *Idea.* The rotations contribute $n N(n, k)$, as in the necklace count. A reflection has order $2$, so its cycles have length $1$ or $2$, and its number of cycles is fixed by its number of fixed beads, which depends on the parity of $n$.
@@ -249,22 +253,22 @@ For $n$ odd: $B = \frac{1}{2n}\big(n N + n k^{(n+1)/2}\big) = \frac12 N + \frac1
 *Uses.* [[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].
 *Packaging.* Direct; a case split on the parity of $n$.
 
-<!-- unit: kind=proof id=grp.actions.cube-colourings.proof-sort-the-rotations-by-axis of=grp.actions.cube-colourings check=script -->
+<!-- unit: kind=proof id=grp.actions.cube-colourings.proof-sort-the-rotations-by-axis of=grp.actions.cube-colourings check=attacked,script -->
 **Proof of the cube count: sort the rotations by axis.**
 
 *Idea.* List the $24$ rotations by the kind of axis they turn about. Rotations of one kind move faces, vertices and edges in the same pattern of cycles, so five computations give the whole table.
 
 Place the cube with vertices $(\pm 1, \pm 1, \pm 1)$, as in [[grp.actions.eg-cube-rotations]], where its rotation group $G$ is shown to have $24$ elements. A face is named by its centre, one of the six points $(\pm 1, 0, 0)$, $(0, \pm 1, 0)$, $(0, 0, \pm 1)$; an edge by its midpoint, one of the twelve points with one coordinate $0$ and the other two $\pm 1$. A linear map that permutes the eight vertices carries the cube to itself, and if it is a rotation it lies in $G$; it carries face centres to face centres and edge midpoints to edge midpoints, since these are centroids of faces and edges.
 
-*The list.* The following rotations each permute the eight vertices:
+*The list.* A *signed permutation matrix* permutes the three coordinates and then changes the signs of some of them. It is orthogonal, and it carries the set of vertices $(\pm 1, \pm 1, \pm 1)$ to itself. There are $3! \cdot 2^3 = 48$ of them, all different as matrices, and exactly half have determinant $1$: changing the sign of the first coordinate afterwards is a bijection from those of determinant $1$ to those of determinant $-1$. These $24$ are rotations that permute the vertices, so they lie in $G$; since $|G| = 24$ they are all of $G$. The determinant is the sign of the permutation of the coordinates times the product of the three signs, and sorting by that permutation gives five kinds:
 
-1. the identity;
-2. the quarter turns about the three coordinate axes, two for each axis, for example $(a, b, c) \mapsto (-b, a, c)$: $6$ rotations;
-3. the half turns about the three coordinate axes, for example $(a, b, c) \mapsto (-a, -b, c)$: $3$ rotations;
-4. the turns through a third of a turn about the four long diagonals, two for each diagonal, for example $(a, b, c) \mapsto (c, a, b)$ about the line through $(1, 1, 1)$: $8$ rotations;
-5. the half turns about the six lines through the midpoints of two opposite edges, for example $(a, b, c) \mapsto (b, a, -c)$ about the line through $(1, 1, 0)$ and $(-1, -1, 0)$: $6$ rotations.
+1. coordinates not permuted, no sign changed: the identity;
+2. two coordinates exchanged, the third keeping its sign, and the product of signs $-1$: for the exchange of $a$ and $b$ these are $(a, b, c) \mapsto (-b, a, c)$ and $(a, b, c) \mapsto (b, -a, c)$, the two quarter turns about the $c$-axis; with three exchanges, $6$ rotations;
+3. coordinates not permuted, two signs changed: the half turns about the three coordinate axes, for example $(a, b, c) \mapsto (-a, -b, c)$: $3$ rotations;
+4. coordinates permuted cyclically, product of signs $1$: $2 \cdot 4 = 8$ rotations. The map $(a, b, c) \mapsto (\epsilon_1 c, \epsilon_2 a, \epsilon_3 b)$ with $\epsilon_1 \epsilon_2 \epsilon_3 = 1$ fixes the vertex $(1, \epsilon_2, \epsilon_2 \epsilon_3)$, and its cube multiplies every coordinate by $\epsilon_1 \epsilon_2 \epsilon_3 = 1$, so it is a turn through a third of a turn about a long diagonal, for example $(a, b, c) \mapsto (c, a, b)$ about the line through $(1, 1, 1)$; each of the four diagonals carries two of them, a third turn and its inverse;
+5. two coordinates exchanged, the third changing sign, and the product of signs $-1$: for the exchange of $a$ and $b$ these are $(a, b, c) \mapsto (b, a, -c)$ and $(a, b, c) \mapsto (-b, -a, -c)$, the half turns about the line through $(1, 1, 0)$ and $(-1, -1, 0)$ and the line through $(1, -1, 0)$ and $(-1, 1, 0)$, which join midpoints of opposite edges; with three exchanges, $6$ rotations.
 
-The examples given are permutations of the coordinates followed by sign changes, so they permute the vertices; the others of each kind are obtained by permuting the roles of the coordinates and changing signs in the same way. A rotation other than the identity determines its axis and its angle, so the $1 + 6 + 3 + 8 + 6 = 24$ rotations listed are distinct; since $|G| = 24$ they are all of $G$.
+So the kinds have $1 + 6 + 3 + 8 + 6 = 24$ members.
 
 *Their cycles.* For an element of prime order $q$, each cycle has length $1$ or $q$, so if it fixes $f$ of $N$ points it has $f + (N - f)/q$ cycles. Take the example of each kind.
 
@@ -273,14 +277,14 @@ The examples given are permutations of the coordinates followed by sign changes,
 - *Third turn $(a,b,c) \mapsto (c,a,b)$, order $3$.* Faces: a fixed centre would have $a = b = c$, which no face centre has: $6/3 = 2$ cycles. Vertices: $(1,1,1)$ and $(-1,-1,-1)$ are fixed: $2 + 6/3 = 4$ cycles. Edges: no edge midpoint has $a = b = c$: $12/3 = 4$ cycles.
 - *Edge half turn $(a,b,c) \mapsto (b,a,-c)$, order $2$.* A fixed point has $a = b$ and $c = 0$. Faces: no face centre has this form: $6/2 = 3$ cycles. Vertices: none: $4$ cycles. Edges: the midpoints $(1,1,0)$ and $(-1,-1,0)$: $2 + 10/2 = 7$ cycles.
 
-Two rotations of the same kind have the same cycle counts, because one is obtained from the other by renaming the coordinates and their signs, which permutes faces, vertices and edges among themselves. By part 2 of [[grp.actions.colouring-count]], with the counts $1, 6, 3, 8, 6$ of the five kinds:
+Two rotations of the same kind have the same cycle counts. Each rotation of a kind is $P M P^{-1}$ for the example $M$ of its kind and some signed permutation matrix $P$: conjugating by a permutation of the coordinates moves the axis to the other axes of the same kind, and conjugating by sign changes or by an exchange of two coordinates gives the other rotations about one axis (for instance, conjugating $(a, b, c) \mapsto (-b, a, c)$ by the exchange of $a$ and $b$ gives $(a, b, c) \mapsto (b, -a, c)$). The matrix $P$ permutes face centres, vertices and edge midpoints, and it carries each cycle of $M$ onto a cycle of $P M P^{-1}$ of the same length, as in the remark in [[grp.actions.cycle-index]]. By part 2 of [[grp.actions.colouring-count]], with the counts $1, 6, 3, 8, 6$ of the five kinds:
 
 $$\begin{aligned} \text{faces:}&\quad \tfrac{1}{24}\big(k^6 + 6k^3 + 3k^4 + 8k^2 + 6k^3\big) = \tfrac{1}{24}\big(k^6 + 3k^4 + 12k^3 + 8k^2\big), \\ \text{vertices:}&\quad \tfrac{1}{24}\big(k^8 + 6k^2 + 3k^4 + 8k^4 + 6k^4\big) = \tfrac{1}{24}\big(k^8 + 17k^4 + 6k^2\big), \\ \text{edges:}&\quad \tfrac{1}{24}\big(k^{12} + 6k^3 + 3k^6 + 8k^4 + 6k^7\big). \qquad \blacksquare \end{aligned}$$
 
-*Uses.* [[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].
-*Packaging.* Direct: an exhaustive list, checked to be complete by counting.
+*Uses.* [[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].
+*Packaging.* Direct: $24$ rotations are found, shown to be all of the group by counting, and sorted into five kinds.
 
-<!-- unit: kind=proof id=grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free of=grp.actions.distinct-colourings check=none -->
+<!-- unit: kind=proof id=grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free of=grp.actions.distinct-colourings check=attacked -->
 **Proof A of the theorem on colourings with all colours different: the action is free.**
 
 *Idea.* An injective colouring remembers every point by its colour, so an element fixing it fixes every point, and faithfulness makes that element the identity. Then every orbit has $|G|$ colourings.
@@ -292,7 +296,7 @@ Let $f \in I$ and $g \cdot f = f$. Then $f(g^{-1} \cdot x) = f(x)$ for every $x$
 *Uses.* [[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.actions.distinct-colourings.proof-only-the-identity-fixes-one of=grp.actions.distinct-colourings check=none -->
+<!-- unit: kind=proof id=grp.actions.distinct-colourings.proof-only-the-identity-fixes-one of=grp.actions.distinct-colourings check=attacked -->
 **Proof B: average the fixed colourings.**
 
 *Idea.* Count the orbits of $G$ on the injective colourings by averaging: the identity fixes all of them and every other element fixes none.
@@ -304,7 +308,7 @@ The set $I$ of injective colourings is carried to itself by $G$, as in Proof A, 
 
 **Comparing the two proofs.** Both rest on the same fact, that only the identity fixes an injective colouring; they differ only in how they turn it into a count, by orbit sizes in Proof A and by averaging in Proof B. By the standard of this library they are one idea in two packagings. Proof A says more: it names the structure (a free action, all orbits of size $|G|$), which is what makes $|I|/|G|$ a whole number. Proof B shows the theorem as the extreme case of the averaging formula, in which every term but one vanishes.
 
-<!-- unit: kind=proof id=grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights of=grp.actions.polya-enumeration check=none -->
+<!-- unit: kind=proof id=grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights of=grp.actions.polya-enumeration check=attacked -->
 **Proof of the Pólya enumeration theorem.**
 
 *Idea.* Weight each colouring by its monomial and use the weighted form of orbit counting. The colourings fixed by $g$ choose one colour per cycle, so the sum of their weights is a product with one factor per cycle.
@@ -328,7 +332,7 @@ A second route applies the unweighted lemma separately to each set of colourings
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.actions.eg-necklace-table check=script -->
+<!-- unit: kind=example id=grp.actions.eg-necklace-table check=attacked,script -->
 **Example (small necklaces and bracelets).** From [[grp.actions.necklace-count]] and [[grp.actions.bracelet-count]]:
 
 | Beads $n$ | $3$ | $4$ | $5$ | $6$ | $7$ |
@@ -340,7 +344,7 @@ A second route applies the unweighted lemma separately to each set of colourings
 
 For instance, with $n = 6$ and $k = 3$ the divisors $1, 2, 3, 6$ have $\varphi = 1, 1, 2, 2$, so $N = (729 + 27 + 2 \cdot 9 + 2 \cdot 3)/6 = 780/6 = 130$, and $B = 130/2 + (27 + 81)/4 = 65 + 27 = 92$. With $n = 7$ and $k = 2$, $N = (2^7 - 2)/7 + 2 = 20$ and $B = 10 + 2^4/2 = 18$. With two colours the counts first differ at $n = 6$; with three colours they already differ at $n = 3$, where the necklace with beads coloured $1, 2, 3$ in order is not a rotation of the one coloured $1, 3, 2$.
 
-<!-- unit: kind=example id=grp.actions.eg-cycle-indices check=script -->
+<!-- unit: kind=example id=grp.actions.eg-cycle-indices check=attacked,script -->
 **Example (cycle indices).**
 
 - *The rotations of a square on its corners.* $e$ has four $1$-cycles, $r$ and $r^3$ one $4$-cycle, $r^2$ two $2$-cycles: $Z(C_4) = \frac14\big(a_1^4 + a_2^2 + 2a_4\big)$.
@@ -348,32 +352,32 @@ For instance, with $n = 6$ and $k = 3$ the divisors $1, 2, 3, 6$ have $\varphi =
 - *Rotations of $n$ beads.* By Proof A of the necklace count, $Z(C_n) = \frac1n \sum_{d \mid n} \varphi(d)\, a_d^{n/d}$; with the reflections, $Z(D_n)$ adds $n\, a_1 a_2^{(n-1)/2}$ inside the bracket for $n$ odd, and $\frac n2 a_1^2 a_2^{(n-2)/2} + \frac n2 a_2^{n/2}$ for $n$ even, and divides by $2n$ instead of $n$.
 - *The rotations of a cube on its faces.* From the proof of [[grp.actions.cube-colourings]]: $Z = \frac{1}{24}\big(a_1^6 + 6a_1^2 a_4 + 3a_1^2 a_2^2 + 8a_3^2 + 6a_2^3\big)$.
 
-<!-- unit: kind=example id=grp.actions.eg-six-bead-inventory check=script -->
+<!-- unit: kind=example id=grp.actions.eg-six-bead-inventory check=attacked,script -->
 **Example (necklaces of six beads by the number of black beads).** Here $Z(C_6) = \frac16\big(a_1^6 + a_2^3 + 2a_3^2 + 2a_6\big)$. By [[grp.actions.polya-enumeration]], with colour variables $b$ (black) and $w$ (white), the necklaces are counted by
 
 $$\tfrac16\Big( (b + w)^6 + (b^2 + w^2)^3 + 2(b^3 + w^3)^2 + 2(b^6 + w^6) \Big) .$$
 
-The coefficient of $b^2 w^4$ comes from the first term ($\binom62 = 15$) and the second ($\binom31 = 3$): $18/6 = 3$. The coefficient of $b^3 w^3$ comes from the first term ($20$) and the third ($2 \cdot 2 = 4$): $24/6 = 4$. In all the coefficients of $b^m w^{6-m}$ for $m = 0, \dots, 6$ are $1, 1, 3, 4, 3, 1, 1$, adding up to $14$. The three necklaces with two black beads have the black beads adjacent, one apart, or opposite.
+The coefficient of $b^2 w^4$ comes from the first term ($\binom62 = 15$) and the second ($\binom31 = 3$): $18/6 = 3$. The coefficient of $b^3 w^3$ comes from the first term ($20$) and the third ($2 \cdot 2 = 4$): $24/6 = 4$. In all the coefficients of $b^m w^{6-m}$ for $m = 0, \dots, 6$ are $1, 1, 3, 4, 3, 1, 1$, adding up to $14$. The three necklaces with two black beads have the black beads adjacent, with one bead between them, or opposite.
 
-<!-- unit: kind=example id=grp.actions.eg-cube-numbers check=script -->
+<!-- unit: kind=example id=grp.actions.eg-cube-numbers check=attacked,script -->
 **Example (numbers for the cube).** From [[grp.actions.cube-colourings]]: $10$ colourings of the faces in $2$ colours, $(64 + 48 + 96 + 32)/24 = 240/24$, and $57$ in $3$ colours, $(729 + 243 + 324 + 72)/24 = 1368/24$. By number of black faces the ten are $1, 1, 2, 2, 2, 1, 1$: with two black faces they are adjacent or opposite, and with three they meet at a vertex or form a band of three faces with the middle one adjacent to the other two. In $2$ colours there are $(256 + 272 + 24)/24 = 23$ colourings of the vertices and $(4096 + 768 + 192 + 128 + 48)/24 = 5232/24 = 218$ of the edges. With six different colours on the six faces there are $6!/24 = 30$, by [[grp.actions.distinct-colourings]], since the rotation group acts faithfully on the faces.
 
-<!-- unit: kind=example id=grp.actions.eg-tetrahedron check=script -->
-**Example (the tetrahedron).** The rotation group of a regular tetrahedron acts on its four faces. A rotation fixing a face fixes its centre and the centre of the solid, so it turns about the axis through them, and it permutes the three corners of the face; so the stabiliser of a face has $3$ elements. The group is transitive on the faces: the third turns about the axis through a vertex cycle the three faces meeting there, and a half turn about an axis through the midpoints of opposite edges moves the fourth face to one of them. So it has $4 \times 3 = 12$ elements by [[grp.actions.orbit-stabiliser]]. They are the identity, $8$ turns through a third of a turn about the axes through a vertex and the centre of the opposite face (fixing that face and moving the other three in a $3$-cycle), and $3$ half turns about the axes through the midpoints of opposite edges (moving the faces in two $2$-cycles). So
+<!-- unit: kind=example id=grp.actions.eg-tetrahedron check=attacked,script -->
+**Example (the tetrahedron).** The rotation group of a regular tetrahedron acts on its four faces. A rotation fixing a face fixes its centre and the centre of the solid, so it turns about the axis through them, and it permutes the three corners of the face. A rotation about a given axis is fixed by where it sends one point off the axis, and a corner of the face can go only to one of the three corners, so the stabiliser of a face has at most $3$ elements. It has exactly $3$: the identity and the two third turns about that axis, which passes through the opposite vertex. The group is transitive on the faces: the third turns about the axis through a vertex cycle the three faces meeting there, and a half turn about an axis through the midpoints of opposite edges moves the fourth face to one of them. So it has $4 \times 3 = 12$ elements by [[grp.actions.orbit-stabiliser]]. They are the identity, $8$ turns through a third of a turn about the axes through a vertex and the centre of the opposite face (fixing that face and moving the other three in a $3$-cycle), and $3$ half turns about the axes through the midpoints of opposite edges (moving the faces in two $2$-cycles). So
 
 $$Z = \tfrac1{12}\big(a_1^4 + 8 a_1 a_3 + 3 a_2^2\big), \qquad \text{and } \tfrac1{12}\big(k^4 + 11k^2\big) \text{ colourings of the faces}:$$
 
-$5, 15, 36$ for $k = 2, 3, 4$. Take as known that every permutation of the four vertices of a regular tetrahedron is realised by an isometry, since the vertices are all at the same distance from one another; then the full symmetry group, reflections included, acts on the faces as all of $S_4$, and its count is $\frac{1}{24}\big(k^4 + 6k^3 + 11k^2 + 6k\big) = \binom{k+3}{4}$: $5, 15, 35$. The counts first differ at $k = 4$, and only for the colourings with four different colours: $4!/12 = 2$ of them up to rotation (mirror images of one another), $4!/24 = 1$ up to all symmetries, by [[grp.actions.distinct-colourings]]. A tetrahedron whose four corners carry four different atoms is the standard example of a molecule that differs from its mirror image.
+$5, 15, 36$ for $k = 2, 3, 4$. Take as known that every permutation of the four vertices of a regular tetrahedron is realised by an isometry, since the vertices are all at the same distance from one another; then the full symmetry group, reflections included, acts on the faces as all of $S_4$, and its count is $\frac{1}{24}\big(k^4 + 6k^3 + 11k^2 + 6k\big) = \binom{k+3}{4}$: $5, 15, 35$. The counts first differ at $k = 4$, and only for the colourings with four different colours: $4!/12 = 2$ of them up to rotation (mirror images of one another), $4!/24 = 1$ up to all symmetries, by [[grp.actions.distinct-colourings]]. Each face is opposite exactly one corner, and a symmetry moves the faces as it moves the opposite corners, so the same counts hold for colourings of the corners. A tetrahedron whose four corners carry four different atoms is the standard example of a molecule that differs from its mirror image.
 
-<!-- unit: kind=example id=grp.actions.eg-dodecahedron check=script -->
+<!-- unit: kind=example id=grp.actions.eg-dodecahedron check=attacked,script -->
 **Example (the faces of a dodecahedron).** Take as known, from the lesson on the Platonic solids ([[grp.actions.rotation-group-orders]]), that the rotation group of a regular dodecahedron has $60$ elements, and that each of its $6$ axes through the centres of opposite faces, $10$ axes through opposite vertices and $15$ axes through the midpoints of opposite edges carries rotations of order $5$, $3$ and $2$ respectively. The non-identity rotations are $6 \times 4 = 24$ about face axes, $10 \times 2 = 20$ about vertex axes and $15$ half turns about edge axes: $1 + 24 + 20 + 15 = 60$. On the $12$ faces, a rotation fixes a face only if its axis passes through the centre of that face, and each rotation has prime order, so its cycle count is (fixed faces) $+$ (moved faces)/(order): $2 + 10/5 = 4$ for the face axes, $12/3 = 4$ for the vertex axes, $12/2 = 6$ for the edge axes. So the number of colourings of the faces in $k$ colours is
 
 $$\tfrac{1}{60}\big(k^{12} + 15k^6 + 44k^4\big), \qquad \tfrac{1}{60}\big(4096 + 960 + 704\big) = 96 \text{ for } k = 2.$$
 
-<!-- unit: kind=example id=grp.actions.eg-neighbouring-beads-differ check=script -->
+<!-- unit: kind=example id=grp.actions.eg-neighbouring-beads-differ check=attacked,script -->
 **Non-example (neighbouring beads must differ).** Count the necklaces of $4$ beads in $3$ colours in which neighbouring beads have different colours. The set of such colourings is carried to itself by every rotation, so [[grp.actions.orbit-counting]] applies to it, but part 1 of [[grp.actions.colouring-count]] does not: a rotation does not fix $3^{c(g)}$ of these colourings. Recount. The identity fixes all of them. If beads $0$ and $2$ have the same colour ($3$ choices), beads $1$ and $3$ may each have either of the other two: $3 \cdot 2 \cdot 2 = 12$. If beads $0$ and $2$ differ ($3 \cdot 2$ choices), beads $1$ and $3$ must both have the third colour: $6$. So there are $18$ (Exercise 16 gives a formula for any number of beads). The rotations $r$ and $r^3$ fix only one-colour colourings, none of which is allowed: $0$. The rotation $r^2$ fixes the colourings with beads $0, 2$ alike and beads $1, 3$ alike, which are allowed exactly when the two colours differ: $3 \times 2 = 6$. So there are $(18 + 0 + 6 + 0)/4 = 6$ such necklaces, not the $(81 + 3 + 9 + 3)/4 = 24$ that the formula $3^{c(g)}$ would give, which counts all necklaces. The six are: two colours alternating ($3$, one for each pair of colours), and one colour on two opposite beads with the other two colours on the remaining beads ($3$, one for each choice of the repeated colour).
 
-<!-- unit: kind=false-statement id=grp.actions.false-divide-by-the-order-of-the-group check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-divide-by-the-order-of-the-group check=attacked,script -->
 **False: "the number of colourings of $n$ points in $k$ colours up to symmetry is $k^n / |G|$."**
 
 *Why it is tempting.* Each orbit has at most $|G|$ colourings, and in the commonest picture every symmetry produces a new colouring.
@@ -382,16 +386,20 @@ $$\tfrac{1}{60}\big(k^{12} + 15k^6 + 44k^4\big), \qquad \tfrac{1}{60}\big(4096 +
 
 *Where the argument fails.* The step "every orbit has $|G|$ colourings" is orbit–stabiliser with a trivial stabiliser, and it fails for every colouring with a symmetry. A one-colour colouring is fixed by all of $G$, so for $|G| > 1$ the action on all colourings is never free and $k^n/|G|$ is always too small; it is right only on a set of colourings where the action is free, such as the injective ones ([[grp.actions.distinct-colourings]]).
 
-<!-- unit: kind=false-statement id=grp.actions.false-reflections-halve-the-count check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-reflections-halve-the-count check=attacked,script -->
 **False: "allowing reflections halves the number of necklaces."**
 
 *Why it is tempting.* The group doubles in size, from $C_n$ to $D_n$.
 
 *Witness.* Three beads, two colours: $4$ necklaces and $4$ bracelets. Each necklace (all white, one black, two black, all black) equals its mirror image.
 
-*Where the argument fails.* Halving would need each bracelet to consist of two necklaces, a necklace and a different mirror image. A necklace equal to its mirror image is a bracelet by itself. The bracelet formula shows the correction: $B = \frac12 N + \frac12 k^{(n+1)/2}$ for odd $n$, and the second term counts, up to rotation, the colourings fixed by reflections.
+*Where the argument fails.* Halving would need each bracelet to consist of two necklaces, a necklace and a different mirror image. A bracelet is a necklace together with its mirror image (the solution of [[x.grp.actions.colourings.10]]), so a necklace equal to its mirror image is a bracelet by itself. If $S$ of the $N$ necklaces equal their mirror images, the other $N - S$ pair off, and
 
-<!-- unit: kind=false-statement id=grp.actions.false-two-colour-necklaces-are-symmetric check=script -->
+$$B = S + \tfrac12 (N - S) = \tfrac12 (N + S) .$$
+
+Comparing with [[grp.actions.bracelet-count]], $S = 2B - N$ is $k^{(n+1)/2}$ for odd $n$ and $\frac12\big(k^{n/2} + k^{n/2+1}\big)$ for even $n$: the term added to $\frac12 N$ in the bracelet formula is half the number of necklaces equal to their mirror images. It is never $0$, since the $k$ one-colour necklaces are among them, so the count is never halved. In the witness $S = 2^2 = 4$: every necklace.
+
+<!-- unit: kind=false-statement id=grp.actions.false-two-colour-necklaces-are-symmetric check=attacked,script -->
 **False: "with two colours, every necklace is the same as its mirror image."**
 
 *Why it is tempting.* It holds for every $n \le 5$, which is as far as one usually draws: for $n = 1, \dots, 5$ there are $2, 3, 4, 6, 8$ necklaces and as many bracelets.
@@ -400,16 +408,16 @@ $$\tfrac{1}{60}\big(k^{12} + 15k^6 + 44k^4\big), \qquad \tfrac{1}{60}\big(4096 +
 
 *Where the argument fails.* A two-coloured necklace with few beads has too little room to be asymmetric: up to $5$ beads, one colour is used at most twice or the other is, and two beads of one colour are always placed symmetrically about some axis. Three black and three white beads, with the gaps between black beads all different ($0, 1, 2$), already break every reflection.
 
-<!-- unit: kind=false-statement id=grp.actions.false-count-depends-only-on-the-group check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-count-depends-only-on-the-group check=attacked,script -->
 **False: "the number of colourings up to symmetry depends only on the group and the number of points."**
 
 *Why it is tempting.* The formula is an average over the group, and the count of colourings is $k^n$ whatever the group.
 
-*Witness.* The Klein four-group acting faithfully on $4$ points in two ways: regularly, as $\lbrace e, (0\,1)(2\,3), (0\,2)(1\,3), (0\,3)(1\,2) \rbrace$, and as $\lbrace e, (0\,1), (2\,3), (0\,1)(2\,3) \rbrace$. In $2$ colours the first gives $(16 + 4 + 4 + 4)/4 = 7$ orbits and the second $(16 + 8 + 8 + 4)/4 = 9$. A larger witness: the rotation group of the cube is isomorphic to $S_4$ ([[grp.actions.cube-is-s4]], in the lesson on the Platonic solids), and so is the full symmetry group of a tetrahedron; both act faithfully on $6$ objects, the faces of the cube and the edges of the tetrahedron. In $2$ colours the counts are $10$ ([[grp.actions.eg-cube-numbers]]) and $11$, the second being the number of graphs on four vertices ([[grp.actions.eg-graphs-on-four-vertices]]).
+*Witness.* The Klein four-group acting faithfully on $4$ points in two ways: regularly, as $\lbrace e, (0\,1)(2\,3), (0\,2)(1\,3), (0\,3)(1\,2) \rbrace$, and as $\lbrace e, (0\,1), (2\,3), (0\,1)(2\,3) \rbrace$. In $2$ colours the first gives $(16 + 4 + 4 + 4)/4 = 7$ orbits and the second $(16 + 8 + 8 + 4)/4 = 9$. A larger witness: the rotation group of the cube is isomorphic to $S_4$ ([[grp.actions.cube-is-s4]], in the lesson on the Platonic solids), and so is the full symmetry group of a tetrahedron; both act faithfully on $6$ objects, the faces of the cube and the edges of the tetrahedron. In $2$ colours the counts are $10$ ([[grp.actions.eg-cube-numbers]]) and $11$. For the second, $S_4$ acts on the $6$ edges of a tetrahedron, that is on the two-element subsets of the four vertices. Number the vertices $1, 2, 3, 4$ and write $ab$ for the edge with ends $a, b$. A transposition such as $(1\,2)$ fixes the edges $12$ and $34$ and swaps $13$ with $23$ and $14$ with $24$; a double transposition such as $(1\,2)(3\,4)$ fixes $12$ and $34$ and swaps $13$ with $24$ and $14$ with $23$; a $3$-cycle moves the edges in two $3$-cycles; a $4$-cycle such as $(1\,2\,3\,4)$ moves $12, 23, 34, 14$ in a $4$-cycle and swaps $13$ with $24$. With $6$ transpositions, $3$ double transpositions, $8$ $3$-cycles and $6$ $4$-cycles, the cycle index is $\frac{1}{24}\big(a_1^6 + 9 a_1^2 a_2^2 + 8 a_3^2 + 6 a_2 a_4\big)$, and the count is $(64 + 144 + 32 + 24)/24 = 264/24 = 11$, the number of graphs on four vertices ([[grp.actions.eg-graphs-on-four-vertices]]). The cycle index of the cube on its faces, $\frac{1}{24}\big(a_1^6 + 6 a_1^2 a_4 + 3 a_1^2 a_2^2 + 8 a_3^2 + 6 a_2^3\big)$ ([[grp.actions.eg-cycle-indices]]), is a different polynomial.
 
 *Where the argument fails.* The number $c(g)$ is a property of $g$ acting on $X$, not of $g$ as an element of the group. What determines the counts, with or without weights, is the cycle index ([[grp.actions.cycle-index]]): the list of cycle types of the elements on $X$.
 
-<!-- unit: kind=false-statement id=grp.actions.false-distinct-colourings-without-faithful check=script -->
+<!-- unit: kind=false-statement id=grp.actions.false-distinct-colourings-without-faithful check=attacked,script -->
 **False: "if $G$ acts on $n$ points, there are $n!/|G|$ colourings with $n$ different colours up to symmetry" (faithfulness dropped).**
 
 *Why it is tempting.* The proof seems to use only that the colours are different.
@@ -420,7 +428,7 @@ $$\tfrac{1}{60}\big(k^{12} + 15k^6 + 44k^4\big), \qquad \tfrac{1}{60}\big(4096 +
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** How many necklaces are there, up to rotation, of $7$ beads in $2$ colours? Of $7$ beads in $3$ colours? Of $5$ beads in $3$ colours?
 
 <details>
@@ -436,13 +444,13 @@ The number of beads is a prime $p$ in each case. The identity has $p$ cycles and
 
 The term $k$ counts the one-colour necklaces; each of the other $k^p - k$ colourings has trivial stabiliser and lies in an orbit of size $p$.
 
-**Techniques.** None from the registry. The solution applies the necklace formula, after finding the cycles of a rotation of prime order.
+**Techniques.** [[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of colourings each fixes, found from the cycles of a rotation of prime order.
 
 **Where else.** The same division of non-constant colourings into orbits of size $p$ proves $k^p \equiv k \pmod p$ in [[x.grp.actions.fixed-point-congruence.06]]; the same cycle structure, all cycles of length $p$, appears in [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** A ring of six carbon atoms, as in benzene, is a regular hexagon; each carbon carries either a hydrogen atom or another group. Two such molecules are the same when a symmetry of the hexagon, rotation or reflection, carries one to the other.
 
 (a) How many molecules are there in which each carbon carries either hydrogen or a chlorine atom?
@@ -458,7 +466,7 @@ The molecules are the colourings of the six corners of a hexagon up to the group
 
 (a) By [[grp.actions.bracelet-count]] with $n = 6$, $k = 2$: $N(6, 2) = 14$ and $B = 14/2 + (2^3 + 2^4)/4 = 7 + 6 = 13$.
 
-(b) Restrict to the colourings with exactly two chlorine atoms, a set of $\binom62 = 15$ colourings carried to itself by every symmetry. The identity fixes all $15$. A rotation fixes such a colouring only if it is constant on each cycle; the rotations through $1, 2, 4, 5$ steps have cycles of length $6$ or $3$, too long for two chlorines, and the half turn has three $2$-cycles, so it fixes the $3$ colourings with the chlorines opposite. A reflection through two opposite corners has $2$ fixed corners and two $2$-cycles: it fixes the colouring with chlorine on both fixed corners and the $2$ with chlorine on one $2$-cycle, $3$ in all; there are three such reflections. A reflection through midpoints of opposite sides has three $2$-cycles: $3$ each, three reflections. By [[grp.actions.orbit-counting]], $(15 + 3 + 9 + 9)/12 = 36/12 = 3$. The three are the chlorines on adjacent corners, on corners one apart, and on opposite corners.
+(b) Restrict to the colourings with exactly two chlorine atoms, a set of $\binom62 = 15$ colourings carried to itself by every symmetry. The identity fixes all $15$. A rotation fixes such a colouring only if it is constant on each cycle; the rotations through $1, 2, 4, 5$ steps have cycles of length $6$ or $3$, too long for two chlorines, and the half turn has three $2$-cycles, so it fixes the $3$ colourings with the chlorines opposite. A reflection through two opposite corners has $2$ fixed corners and two $2$-cycles: it fixes the colouring with chlorine on both fixed corners and the $2$ with chlorine on one $2$-cycle, $3$ in all; there are three such reflections. A reflection through midpoints of opposite sides has three $2$-cycles: $3$ each, three reflections. By [[grp.actions.orbit-counting]], $(15 + 3 + 9 + 9)/12 = 36/12 = 3$. The three are the chlorines on adjacent corners, on two corners with one corner between them, and on opposite corners.
 
 (c) $N(6, 3) = 130$ and $B = 130/2 + (27 + 81)/4 = 65 + 27 = 92$.
 
@@ -468,7 +476,7 @@ The molecules are the colourings of the six corners of a hexagon up to the group
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.03 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.03 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 3.** A finite group $G$ acts on a finite set $X$, and $g \in G$ has $c(g)$ cycles on $X$. The lines below, put in the right order, prove that $g$ fixes exactly $k^{c(g)}$ colourings in $k$ colours, under the action $(g \cdot f)(x) = f(g^{-1} \cdot x)$. Two lines do not belong. Give the order and name the lines that do not belong.
 
 - **A.** Conversely, if $f$ is constant on every cycle of $g$, then $f(g \cdot x) = f(x)$ for every $x$, because $g \cdot x$ lies on the cycle through $x$; so $g \cdot f = f$.
@@ -492,7 +500,7 @@ E states what is to be analysed and unpacks the definition. B rewrites the condi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.04 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.04 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 4.** Supply the missing step, with its reason, in this computation of the cycles of a rotation of $n$ beads.
 
 > Number the beads by $\mathbb{Z}/n\mathbb{Z}$, and let $r^j$ send bead $i$ to bead $i + j$. The cycle of $r^j$ through bead $i$ is $\lbrace i + tj : t \in \mathbb{Z} \rbrace = i + \langle j \rangle$, a coset of the subgroup $\langle j \rangle$ of $\mathbb{Z}/n\mathbb{Z}$. $\underline{\qquad\qquad}$ Cosets of one subgroup have equal size and partition the group, so $r^j$ has $\gcd(n, j)$ cycles, each of length $n / \gcd(n, j)$.
@@ -510,7 +518,7 @@ The reason is [[grp.foundations.order-of-power]], written additively: if an elem
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The following count of the colourings of the faces of a cube in $2$ colours, up to rotation, gives $12$. Exactly one step is wrong. Which, and why? What is the right count?
 
 > The $24$ rotations are: the identity; $6$ quarter turns and $3$ half turns about axes through the centres of opposite faces; $8$ turns through a third of a turn about long diagonals; $6$ half turns about axes through the midpoints of opposite edges.
@@ -536,7 +544,7 @@ The wrong count is a whole number, so dividing by $24$ does not catch the error.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** A finite group $G$ acts on a set $X$ with $n$ points, and colourings in $k$ colours are counted up to symmetry. True or false? Give a proof or a witness for each.
 
 (a) For $n \le 5$ beads in $2$ colours, the numbers of necklaces and of bracelets are equal.
@@ -566,7 +574,7 @@ The wrong count is a whole number, so dividing by $24$ does not catch the error.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Count, up to rotation:
 
 (a) the colourings of the faces of a cube with $3$ red and $3$ blue faces;
@@ -595,7 +603,7 @@ The wrong count is a whole number, so dividing by $24$ does not catch the error.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The group $D_5$ of the ten symmetries of a regular pentagon acts on its five corners. Find its cycle index, the number of colourings of the corners in $3$ colours up to symmetry, and, for $2$ colours, the number with $m$ black corners for each $m = 0, \dots, 5$.
 
 <details>
@@ -615,7 +623,7 @@ The wrong count is a whole number, so dividing by $24$ does not catch the error.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** The cells of a square board are coloured black or white, and two colourings are the same when one of the eight symmetries of the square carries one to the other. How many colourings are there of a $2 \times 2$ board, and of a $3 \times 3$ board?
 
 <details>
@@ -635,7 +643,7 @@ $$\frac{1}{8}\big(2^9 + 2 \cdot 2^3 + 2^5 + 4 \cdot 2^6\big) = \frac{512 + 16 + 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** For $k = 2$ and for $k = 3$, find the smallest $n$ for which some necklace of $n$ beads in $k$ colours is not carried to itself by any reflection followed by a rotation, that is, differs from its mirror image. Give such a necklace, and prove that no smaller $n$ has one.
 
 <details>
@@ -643,7 +651,7 @@ $$\frac{1}{8}\big(2^9 + 2 \cdot 2^3 + 2^5 + 4 \cdot 2^6\big) = \frac{512 + 16 + 
 
 **Answer.** For $k = 2$: $n = 6$, with black beads $0, 1, 3$. For $k = 3$: $n = 3$, with beads coloured $1, 2, 3$ in order.
 
-*Reduction to counting.* Each bracelet is the union of a necklace and its mirror image, so it contains one necklace or two. So the number of bracelets equals the number of necklaces exactly when every necklace equals its mirror image, and otherwise the difference $N - B$ is the number of pairs of distinct mirror images.
+*Reduction to counting.* The symmetries of the beads are the rotations $r^j$ and the reflections $s_a$, and $s_a = r^a s_0$, since both send bead $i$ to $a - i$. So the colourings reached from a colouring $f$ by all the symmetries are those of the form $r^j \cdot f$ or $r^a \cdot (s_0 \cdot f)$: the bracelet of $f$ is the union of the necklace $C_n \cdot f$ and the necklace $C_n \cdot (s_0 \cdot f)$ of its mirror image. The mirror necklace does not depend on which colouring of the necklace is chosen: $s_0 r^j = r^{-j} s_0$, since both send $i$ to $-i - j$, so $s_0 \cdot (r^j \cdot f) = r^{-j} \cdot (s_0 \cdot f)$ lies in the same necklace as $s_0 \cdot f$. Two necklaces are orbits of $C_n$, so they are equal or disjoint ([[grp.actions.orbits-partition]]). So each bracelet contains one necklace, if the necklace equals its mirror image, or two. So the number of bracelets equals the number of necklaces exactly when every necklace equals its mirror image, and otherwise the difference $N - B$ is the number of pairs of distinct mirror images.
 
 *$k = 2$.* For $n = 1, 2$ the rotations and reflections act on the beads in the same way, and for $n = 3, 4, 5$ the counts are $4, 6, 8$ for both ([[grp.actions.eg-necklace-table]]). So no necklace with $n \le 5$ beads differs from its mirror image. For $n = 6$ the counts are $14$ and $13$. The necklace with black beads $0, 1, 3$ has gaps of white beads $0, 1, 2$ in that order round the circle; its mirror image reads them in the order $2, 1, 0$, that is $0, 2, 1$ from the same starting gap, and a rotation keeps the cyclic order of the gaps. So no rotation carries one to the other.
 
@@ -655,7 +663,7 @@ $$\frac{1}{8}\big(2^9 + 2 \cdot 2^3 + 2^5 + 4 \cdot 2^6\big) = \frac{512 + 16 + 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.11 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.11 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 11.** A graph on the five vertices $1, \dots, 5$ is a set of edges, an edge being a two-element set of vertices. Two graphs are isomorphic when a permutation of the vertices carries the edges of one onto the edges of the other.
 
 (a) How many graphs on five vertices are there up to isomorphism?
@@ -666,7 +674,7 @@ $$\frac{1}{8}\big(2^9 + 2 \cdot 2^3 + 2^5 + 4 \cdot 2^6\big) = \frac{512 + 16 + 
 
 **Answer.** (a) $34$. (b) $2$ and $4$.
 
-(a) The isomorphism classes are the orbits of $S_5$ on the $2^{10}$ sets of edges, that is, on the $2$-colourings of the $10$ edges. A permutation fixes $2^{c}$ graphs, where $c$ is its number of cycles on the edges ([[grp.actions.colouring-count]]). Conjugate permutations have the same number $c$ (the cycle index is constant on classes, [[grp.actions.fixed-points-constant-on-classes]]), and the classes of $S_5$ are the cycle types. Write $ab$ for the edge with ends $a, b$.
+(a) The isomorphism classes are the orbits of $S_5$ on the $2^{10}$ sets of edges, that is, on the $2$-colourings of the $10$ edges. A permutation fixes $2^{c}$ graphs, where $c$ is its number of cycles on the edges ([[grp.actions.colouring-count]]). Conjugate permutations have the same cycle type on the edges, and so the same number $c$, by the remark in [[grp.actions.cycle-index]]; equivalently, they fix equally many graphs, by [[grp.actions.fixed-points-constant-on-classes]]. The classes of $S_5$ are the cycle types. Write $ab$ for the edge with ends $a, b$.
 
 | Cycle type | Example | Elements | Cycles on the $10$ edges | $c$ |
 |---|---|---|---|---|
@@ -690,7 +698,7 @@ $$\frac{1}{120}\big(2^{10} + 10 \cdot 2^7 + 15 \cdot 2^6 + 20 \cdot 2^4 + 20 \cd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $0 \le m \le n$. Prove that the number of necklaces of $n$ beads, $m$ of them black and the rest white, counted up to rotation, is
 
 $$\frac{1}{n} \sum_{d \mid \gcd(n, m)} \varphi(d) \binom{n/d}{m/d} .$$
@@ -712,7 +720,7 @@ Let $r^j$ have order $d$. By the computation in Proof A of [[grp.actions.necklac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** (a) Prove that for all positive integers $n$ and $k$, the number $\sum_{d \mid n} \varphi(d)\, k^{n/d}$ is divisible by $n$.
 
 (b) Call a colouring of $n$ beads *primitive* if no rotation other than the identity fixes it, and let $L(n)$ be the number of necklaces of $n$ beads in $k$ colours made of primitive colourings. Prove that $k^n = \sum_{d \mid n} d\, L(d)$ and that the number of all necklaces is $\sum_{d \mid n} L(d)$. Find $L(1), L(2), L(3), L(6)$ for $k = 2$, and check both identities for $n = 6$.
@@ -722,9 +730,9 @@ Let $r^j$ have order $d$. By the computation in Proof A of [[grp.actions.necklac
 
 (a) By [[grp.actions.necklace-count]] the sum is $n$ times the number of necklaces of $n$ beads in $k$ colours, which is a whole number. So $n$ divides it. For $n = p$ prime this is $p \mid k^p - k + pk$, that is Fermat's congruence $k^p \equiv k \pmod p$.
 
-(b) Count the $k^n$ colourings orbit by orbit. By Proof B of [[grp.actions.necklace-count]], every colouring has a period $p$ dividing $n$, its orbit has $p$ colourings, and it is determined by its first $p$ beads, which form a colouring of $p$ beads. That shorter colouring is primitive: if the rotation of the $p$ beads through $q$ steps, with $0 < q < p$, fixed it, then the long colouring would satisfy $f(i + q) = f(i)$ for every $i$, because $f(i)$ depends only on $i$ modulo $p$; so $r^q$ would lie in the stabiliser $\langle r^p \rangle$ of $f$, whose elements turn through multiples of $p$ steps, and $q$ is not one. Conversely, a primitive colouring of $p$ beads, repeated $n/p$ times, is a colouring of $n$ beads of period $p$. Rotating the long colouring rotates the short one, so this matches the orbits of colourings of $n$ beads with period $p$ with the necklaces of $p$ beads made of primitive colourings. So there are $L(p)$ orbits of period $p$, each of $p$ colourings. Adding up the sizes of the orbits ([[grp.actions.orbits-partition]]) gives $k^n = \sum_{p \mid n} p\, L(p)$, and counting the orbits gives $\sum_{p \mid n} L(p)$ necklaces. $\blacksquare$
+(b) Count the $k^n$ colourings orbit by orbit. By Proof B of [[grp.actions.necklace-count]], every colouring has a period $p$ dividing $n$, its orbit has $p$ colourings, all of period $p$ (their stabilisers are conjugate by [[grp.actions.stabilisers-conjugate]], hence equal, as $C_n$ is abelian), and it is determined by its first $p$ beads, which form a colouring of $p$ beads. That shorter colouring is primitive: if the rotation of the $p$ beads through $q$ steps, with $0 < q < p$, fixed it, then the long colouring would satisfy $f(i + q) = f(i)$ for every $i$, because $f(i)$ depends only on $i$ modulo $p$; so $r^q$ would lie in the stabiliser $\langle r^p \rangle$ of $f$, whose elements turn through multiples of $p$ steps, and $q$ is not one. Conversely, let $h$ be a primitive colouring of $p$ beads, and let $f(i) = h(i \bmod p)$ be its repetition, a colouring of $n$ beads, well defined because $p$ divides $n$. Then $r^p$ fixes $f$, so the period $p'$ of $f$ divides $p$. If $p' < p$, then $f(i + p') = f(i)$ for every $i$, which says $h(t + p') = h(t)$ for every $t$ modulo $p$: the rotation of the $p$ beads through $p'$ steps fixes $h$, against primitivity. So $f$ has period $p$, and its first $p$ beads give back $h$. Rotating the long colouring rotates the short one, so this matches the orbits of colourings of $n$ beads with period $p$ with the necklaces of $p$ beads made of primitive colourings. So there are $L(p)$ orbits of period $p$, each of $p$ colourings. Adding up the sizes of the orbits ([[grp.actions.orbits-partition]]) gives $k^n = \sum_{p \mid n} p\, L(p)$, and counting the orbits gives $\sum_{p \mid n} L(p)$ necklaces. $\blacksquare$
 
-*Values for $k = 2$.* $L(1) = 2$ (the one-bead colourings). $L(2) = 1$: of the $4$ colourings of $2$ beads, the $2$ constant ones are fixed by the swap, and the other $2$ form one necklace. $L(3) = 2$: the $6$ non-constant colourings of $3$ beads form $2$ necklaces. $L(6)$: from $64 = 1 \cdot 2 + 2 \cdot 1 + 3 \cdot 2 + 6\, L(6)$, $L(6) = 54/6 = 9$. Then $2 + 1 + 2 + 9 = 14$, the number of necklaces of $6$ beads.
+*Values for $k = 2$.* $L(1) = 2$ (the one-bead colourings). $L(2) = 1$: of the $4$ colourings of $2$ beads, the $2$ constant ones are fixed by the swap, and the other $2$ form one necklace. $L(3) = 2$: the $6$ non-constant colourings of $3$ beads form $2$ necklaces. $L(6)$, counted directly: a colouring of $6$ beads that is not primitive is fixed by some $r^j$ with $1 \le j \le 5$, hence by every power of $r^j$, and $\langle r^j \rangle$ contains $r^2$ (when $j$ is even or $\gcd(6, j) = 1$) or $r^3$ (when $j = 3$). The rotation $r^2$ fixes $2^2 = 4$ colourings, $r^3$ fixes $2^3 = 8$, and both fix exactly the $2$ fixed by $r = r^3 r^{-2}$, the one-colour colourings. So $4 + 8 - 2 = 10$ colourings are not primitive and $54$ are. A primitive colouring has trivial stabiliser, so its orbit has $6$ colourings ([[grp.actions.orbit-stabiliser]]), and $L(6) = 54/6 = 9$. Both identities now check: $1 \cdot 2 + 2 \cdot 1 + 3 \cdot 2 + 6 \cdot 9 = 2 + 2 + 6 + 54 = 64 = 2^6$, and $2 + 1 + 2 + 9 = 14$, the number of necklaces of $6$ beads.
 
 **Techniques.** [[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.
 
@@ -732,7 +740,7 @@ Let $r^j$ have order $d$. By the computation in Proof A of [[grp.actions.necklac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** The faces of a cube are coloured black and white. Count the colourings when two of them are counted as the same if one can be carried to the other by a rotation, by exchanging the two colours, or by both.
 
 <details>
@@ -754,7 +762,7 @@ So there are $(240 + 48)/48 = 6$ classes. As a check: the $10$ colourings up to 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** Explore which necklaces of $n$ beads in $2$ colours differ from their mirror images, for $n = 6, 7, 8$.
 
 (a) For each $n$, how many pairs of mirror-image necklaces are there?
@@ -767,7 +775,7 @@ So there are $(240 + 48)/48 = 6$ classes. As a check: the $10$ colourings up to 
 
 (a) By the reduction in the solution of [[x.grp.actions.colourings.10]], the number of pairs is $N - B$. From [[grp.actions.necklace-count]] and [[grp.actions.bracelet-count]]: $n = 6$: $14 - 13 = 1$; $n = 7$: $20 - 18 = 2$; $n = 8$: $N = (256 + 16 + 2 \cdot 4 + 4 \cdot 2)/8 = 36$ and $B = 18 + (16 + 32)/4 = 30$, so $6$.
 
-(b) Record a necklace with $b$ black beads by the cyclic sequence of its $b$ gaps, the numbers of white beads between consecutive black beads, read round the circle. A rotation keeps this cyclic sequence, a reflection reverses it, and the sequence with the length $n$ determines the necklace. For $n = 6$: the pair with gaps $(0, 1, 2)$ and $(0, 2, 1)$. For $n = 7$: with three black beads, gaps adding up to $4$: $(0, 1, 3)$ and $(0, 3, 1)$; with four black beads, the white beads form the complement, three white beads with gaps adding up to $4$ in the other colour, giving the second pair.
+(b) Record a necklace with $b$ black beads by the cyclic sequence of its $b$ gaps, the numbers of white beads between consecutive black beads, read round the circle. A rotation keeps this cyclic sequence, a reflection reverses it, and the sequence with the length $n$ determines the necklace. For $n = 6$: the pair with gaps $(0, 1, 2)$ and $(0, 2, 1)$. For $n = 7$: with three black beads, gaps adding up to $4$: $(0, 1, 3)$ and $(0, 3, 1)$; with four black beads, the complements of these: black beads $0, 2, 3, 4$, with gaps $(1, 0, 0, 2)$, and its mirror image with gaps $(2, 0, 0, 1)$, whose rotations $(2, 0, 0, 1)$, $(0, 0, 1, 2)$, $(0, 1, 2, 0)$, $(1, 2, 0, 0)$ do not include $(1, 0, 0, 2)$. (Exchanging the colours commutes with every symmetry, so the complement of a necklace that differs from its mirror image differs from its own; the white beads of the first of these, $1, 5, 6$, have gaps $(3, 0, 1)$, a rotation of $(0, 1, 3)$.)
 
 (c) *Conjecture.* A necklace with three black beads differs from its mirror image exactly when its three gaps are all different. *Proof.* A cyclic sequence $(x, y, z)$ of three numbers is reversed to $(z, y, x)$, whose rotations are $(z, y, x)$, $(y, x, z)$ and $(x, z, y)$. If two gaps are equal, say $y = z$ after rotating, then $(x, z, y) = (x, y, z)$, so the reverse is a rotation of the original and the necklace equals its mirror image. If $x, y, z$ are all different, then $(z, y, x)$, $(y, x, z)$ and $(x, z, y)$ each differ from $(x, y, z)$ in at least two places, so the reverse is not a rotation of the original and the necklace differs from its mirror image. $\blacksquare$
 
@@ -777,7 +785,7 @@ $$(4,0,0,0),\ (3,1,0,0),\ (3,0,1,0),\ (3,0,0,1),\ (2,2,0,0),\ (2,0,2,0),\ (2,1,1
 
 Reversing $(3,1,0,0)$ gives $(0,0,1,3)$, a rotation of $(3,0,0,1)$; reversing $(2,1,1,0)$ gives $(0,1,1,2)$, a rotation of $(2,0,1,1)$. Each of the other six is a rotation of its own reverse: $(3,0,1,0)$ reverses to $(0,1,0,3)$, a rotation of itself, and the remaining five are checked the same way. So there are $2$ pairs with four black beads, and $2 + 2 + 2 = 6$, as found in (a).
 
-*What else a reader might find.* For $n$ odd, $N - B = \frac12\big(N - 2^{(n+1)/2}\big)$, and the proportion of necklaces that equal their mirror images tends to $0$ as $n$ grows, since $2^{(n+1)/2}$ is small beside $N \ge 2^n/n$. With four or more black beads the test in (c) fails: the gaps $(2, 1, 1, 0)$ have a repeated value, and the necklace still differs from its mirror image.
+*What else a reader might find.* For $n$ odd, $N - B = \frac12\big(N - 2^{(n+1)/2}\big)$, and the proportion of necklaces that equal their mirror images tends to $0$ as $n$ grows. Their number is $S = 2B - N$ ([[grp.actions.false-reflections-halve-the-count]]), which is $2^{(n+1)/2}$ for odd $n$ and $3 \cdot 2^{n/2 - 1}$ for even $n$, at most $2^{n/2 + 1}$ in both cases; and $N \ge 2^n / n$, since the $2^n$ colourings lie in orbits of at most $n$. So $S/N \le n\, 2^{1 - n/2}$, which tends to $0$. With four or more black beads the test in (c) fails: the gaps $(2, 1, 1, 0)$ have a repeated value, and the necklace still differs from its mirror image.
 
 **Techniques.** [[tech.tabulate-and-guess]].
 
@@ -785,7 +793,7 @@ Reversing $(3,1,0,0)$ gives $(0,0,1,3)$, a rotation of $(3,0,0,1)$; reversing $(
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.actions.colourings.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.actions.colourings.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $n \ge 2$ and $k \ge 1$. A colouring of the $n$ beads of a necklace is *proper* if neighbouring beads, $i$ and $i + 1$ modulo $n$, have different colours.
 
 (a) Let $P(d)$ be the number of sequences $(x_0, \dots, x_{d-1})$ of colours with $x_t \ne x_{t+1}$ for every $t$, indices modulo $d$; for $d = 1$ this asks $x_0 \ne x_0$, and for $d = 2$ it asks $x_0 \ne x_1$. Prove that $P(d) = (k-1)^d + (-1)^d (k-1)$ for every $d \ge 1$.
@@ -816,7 +824,7 @@ and the formula follows by induction on $d$. For $d = 2$ this gives $k(k-1)$, as
 
 ## Techniques in this lesson
 
-**[[tech.count-orbits-by-averaging]]: count orbits as the average number of fixed points.** The whole lesson is this move applied to colourings, where the number of fixed points has the closed form $k^{c(g)}$. Used in the proof of [[grp.actions.colouring-count]] (and through it the necklace, bracelet and cube counts and Proof B of [[grp.actions.distinct-colourings]]), in the non-example [[grp.actions.eg-neighbouring-beads-differ]], and in Exercises 2, 6, 7, 8, 9, 11, 12, 14 and 16. Exercises 2(b), 12 and 16 apply it to a set of colourings carried to itself by the group, where $k^{c(g)}$ no longer counts the fixed points. Where else: [[grp.actions.orbit-counting]] and its examples; [[grp.actions.commuting-pairs]], for conjugacy classes; [[grp.linear.finite-subgroups-of-so3]], for poles of rotations.
+**[[tech.count-orbits-by-averaging]]: count orbits as the average number of fixed points.** The whole lesson is this move applied to colourings, where the number of fixed points has the closed form $k^{c(g)}$. Used in the proof of [[grp.actions.colouring-count]] (and through it the necklace, bracelet and cube counts and Proof B of [[grp.actions.distinct-colourings]]), in the non-example [[grp.actions.eg-neighbouring-beads-differ]], and in Exercises 1, 2, 6, 7, 8, 9, 11, 12, 14 and 16. Exercises 2(b), 12 and 16 apply it to a set of colourings carried to itself by the group, where $k^{c(g)}$ no longer counts the fixed points. Where else: [[grp.actions.orbit-counting]] and its examples; [[grp.actions.commuting-pairs]], for conjugacy classes; [[grp.linear.finite-subgroups-of-so3]], for poles of rotations.
 
 **Two moves not in the registry, proposed by this lesson.** *A colouring is fixed exactly when it is constant on cycles* (proposed as `tech.fixed-means-constant-on-cycles`): to count the functions, subsets or structures fixed by one permutation, find its cycles; the fixed objects are built cycle by cycle. Used in part 1 of [[grp.actions.colouring-count]], in [[grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights]], in Exercises 3, 12, 14 (alternating colours along even cycles) and 16 (constant on classes modulo $d$); where else, [[grp.actions.eg-graphs-on-four-vertices]] and [[x.grp.actions.fixed-point-congruence.06]]. *Sort the symmetries of a solid by their axes* (proposed as `tech.classify-symmetries-by-axis`): list the rotations by the kind of axis and angle, compute the action of one of each kind, and check the list is complete by adding up to the order of the group. Used in [[grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]], [[grp.actions.eg-tetrahedron]], [[grp.actions.eg-dodecahedron]] and Exercise 5; where else, [[grp.actions.eg-cube-rotations]] and the planned [[grp.actions.rotation-group-orders]].
 
@@ -828,17 +836,38 @@ and the formula follows by induction on $d$. For $d = 2$ this gives $k(k-1)$, as
 
 **[[tech.tabulate-and-guess]]: compute small cases, look for a pattern.** Used in Exercise 15, on which necklaces differ from their mirror images. Where else: [[grp.foundations.totient-sum]].
 
-Exercises 1, 3, 4, 5 and 10 use none of these techniques; each says what it does instead.
+Exercises 3, 4, 5 and 10 use none of these techniques; each says what it does instead.
 
 ## Connections
 
 - **What it uses.** Every count here is the orbit-counting lemma ([[grp.actions.orbit-counting]]) applied to the action on colourings, the action on functions induced by an action on points ([[grp.actions.induced-actions]]). The new ingredient is part 1 of [[grp.actions.colouring-count]], that an element fixes $k^{c(g)}$ colourings. The Pólya theorem uses the weighted form ([[grp.actions.weighted-orbit-counting]]). The necklace count uses the arithmetic of cyclic groups: orders of powers ([[grp.foundations.order-of-power]]), the number of elements of each order ([[grp.foundations.elements-of-order-d-in-cyclic]]) and, in Proof B, the totient sum ([[grp.foundations.totient-sum]]).
 - **What it specialises and generalises.** The necklace, bracelet and cube counts are cases of [[grp.actions.colouring-count]], which is the case of [[grp.actions.polya-enumeration]] with every colour variable equal to $1$. For a prime number of beads the necklace count is $(k^p - k)/p + k$, and that it is a whole number is the congruence of [[x.grp.actions.fixed-point-congruence.06]].
 - **What it is easily confused with.** Dividing by the order of the group ([[grp.actions.false-divide-by-the-order-of-the-group]]), right only on a set where the action is free, as for the injective colourings of [[grp.actions.distinct-colourings]]. The cycles of one element and the orbits of the group (Exercise 3). The group and the action: the counts depend on the cycle index, not only on the group ([[grp.actions.false-count-depends-only-on-the-group]]).
-- **What uses it.** The lesson on the Platonic solids uses the count of colourings of the faces of a dodecahedron as a check on its list of rotations. Counting graphs up to isomorphism ([[grp.actions.eg-graphs-on-four-vertices]], Exercise 11) and molecules up to symmetry (Exercise 2, [[grp.actions.eg-tetrahedron]]) are the standard applications outside group theory. No connection was looked for in the theory of symmetric functions, where the cycle index of $S_n$ has a further life.
+- **What uses it.** No later lesson uses these counts yet. The traffic with the planned lesson on the Platonic solids runs the other way: [[grp.actions.eg-dodecahedron]] takes its list of rotations from [[grp.actions.rotation-group-orders]], so the count it derives is no independent check on that list, beyond being a whole number for every $k$; the script compares it with a brute-force count of orbits under the $60$ rotations built from coordinates. Counting graphs up to isomorphism ([[grp.actions.eg-graphs-on-four-vertices]], Exercise 11) and molecules up to symmetry (Exercise 2, [[grp.actions.eg-tetrahedron]]) are the standard applications outside group theory. No connection was looked for in the theory of symmetric functions, where the cycle index of $S_n$ has a further life.
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No unit is marked `attacked`, and none is disputed.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson and examined every unit. It re-derived the proofs and solutions and recomputed by its own brute-force scripts every concrete number: the necklaces and bracelets for $n \le 8$ and $k = 2, 3$; every number in the pair, including the mirror pair with black beads $0, 1, 3$ and $0, 2, 3$; the cycle types of the $24$ rotations of the cube on faces, vertices and edges, built as signed permutation matrices, and the counts $10$, $57$, $23$, $218$, $1, 1, 2, 2, 2, 1, 1$, $2$, $6$, $30$, $2$ and $6$; the tetrahedron counts $5, 15, 36$ against $5, 15, 35$; the $60$ rotations of the icosahedron on its $12$ vertices and the count $96$; the graphs on five vertices ($34$, and $1, 1, 2, 4, 6, 6, 6, 4, 2, 1, 1$ by number of edges) and on four ($11$); the witnesses $7$ and $9$; and the answers to Exercises 2, 8, 9, 12, 15 and 16 on instances. It found no numerical error. It raised 16 objections, on statements and steps: 1 error, 6 gaps, 6 unclear, 3 nits. The writer checked each one, recomputing by scratch scripts where it made a concrete claim. 15 were accepted and fixed; 1 (objection 14) was answered with a reason and led to a clarifying remark. None is open and no unit is disputed. Every unit is now marked `attacked`.
 
-**Script.** `checks/colourings.py` sorts colourings into orbits by brute force, under groups generated explicitly as permutations (the cyclic and dihedral groups on beads, the $24$ rotations of the cube as integer matrices acting on face centres, vertices and edge midpoints, the $60$ rotations of the icosahedron acting on its $12$ vertices, which are the faces of the dodecahedron, and $S_4$, $A_4$, $S_5$), and compares the counts with the formulas of the lesson. It asserts every number in the pair; the cube polynomials as polynomial identities, from the cycle counts of all $24$ rotations sorted into the five kinds of the proof, with their cycle types on faces, vertices and edges; and every number in the examples, the witnesses to the false statements, and the answers to Exercises 1, 2, 5, 6, 7, 8, 9, 10, 11 and 14. Those units are marked `script`. It also checks instances only, which do not earn the mark: the theorems on colourings, necklaces, bracelets, colourings with all colours different and Pólya enumeration, for small groups, numbers of beads and numbers of colours, including both proofs of the necklace count step by step for $n \le 8$; and the formulas of Exercises 12 ($n \le 9$, all $m$), 13 ($n \le 30$, $k \le 7$ for part (a); $n \le 8$ for part (b)), 15 (the counts $1, 2, 6$, the test of part (c) for $n \le 10$, and the split by number of black beads for $n = 8$) and 16 ($n \le 7$, $k \le 4$, with the fixed counts of each rotation). The geometric facts taken as known in the examples of the tetrahedron and the dodecahedron are not checked; only their consequences, computed from coordinates, are.
+**The objections, and what was done about each.**
+
+1. [[grp.actions.false-reflections-halve-the-count]], error. The text said that the second term of $B = \frac12 N + \frac12 k^{(n+1)/2}$ counts, up to rotation, the colourings fixed by reflections; it is half that number. Accepted and fixed. With $S$ the number of necklaces equal to their mirror images, the others pair off and $B = \frac12(N + S)$, so $S = 2B - N$, which is $k^{(n+1)/2}$ for odd $n$ and $\frac12(k^{n/2} + k^{n/2+1})$ for even $n$; the second term is $S/2$. The unit now derives $B = \frac12(N + S)$, gives $S$ for both parities, notes that $S \ge k$ so that the count is never halved, and checks the witness ($S = 4$). The script asserts $2B = N + S$ and both formulas for $S$ for $n \le 10$. Exercise 15, whose remark on odd $n$ was already right, now cites this unit for $S$.
+2. [[grp.actions.necklace-count.proof-count-colourings-by-period]], gap. That the colourings of period $p$ form whole orbits needs the period to be constant along an orbit, which was not said. Accepted and fixed: the proof now says that the stabiliser of $r^j \cdot f$ is $r^j H r^{-j} = H$ by [[grp.actions.stabilisers-conjugate]], as $C_n$ is abelian, and concludes that the colourings of period $p$ are a union of orbits. That unit was added to *Uses* and to `assumes`. Exercise 13(b), which relied on the same fact, now says it too. The script asserts, for $n \le 8$, that every colouring in an orbit has the same period.
+3. [[x.grp.actions.colourings.13]], gap. $L(6)$ was found by solving the first identity, so checking that identity at $n = 6$ was circular. Accepted and fixed: $L(6)$ is now counted directly. A colouring of $6$ beads that is not primitive is fixed by $r^2$ or by $r^3$; these fix $4$ and $8$ colourings, and both together the $2$ one-colour colourings; so $10$ are not primitive, $54$ are, and $L(6) = 54/6 = 9$. Both identities are then real checks: $2 + 2 + 6 + 54 = 64$ and $2 + 1 + 2 + 9 = 14$. The script asserts each of these numbers.
+4. [[x.grp.actions.colourings.13]], gap. The converse direction of the matching, that a primitive colouring of $p$ beads repeated $n/p$ times has period exactly $p$, was asserted without proof. Accepted and fixed with the argument the attacker gave: the period $p'$ of the repetition divides $p$, and if $p' < p$ the rotation of the $p$ beads through $p'$ steps would fix the short colouring. The script asserts it for $n \le 8$ in $2$ colours.
+5. [[grp.actions.false-count-depends-only-on-the-group]], gap. The second witness used the count $11$ of graphs on four vertices from a unit not in `assumes`. Accepted and fixed by computing it in the unit: the cycle index of $S_4$ on the $6$ edges is $\frac{1}{24}(a_1^6 + 9a_1^2a_2^2 + 8a_3^2 + 6a_2a_4)$, giving $264/24 = 11$, and it is set beside the cycle index of the cube on its faces to show the two polynomials differ. The script asserts both cycle indices and that they differ.
+6. [[grp.actions.eg-tetrahedron]], gap. The argument showed that the stabiliser of a face has at most $3$ elements, while orbit–stabiliser needs exactly $3$; and the molecule sentence moved from faces to corners without comment. Accepted and fixed: the stabiliser is now shown to have at most $3$ elements (a rotation about a fixed axis is fixed by where it sends one corner of the face) and at least $3$ (the identity and the two third turns about the axis through the opposite vertex), and a sentence says that faces correspond to the opposite corners and move as they do. The script asserts that each face has a stabiliser of $3$ elements and an orbit of $4$.
+7. [[x.grp.actions.colourings.10]] and [[grp.actions.pair-necklaces-and-bracelets]], gap. That each bracelet is a necklace together with its mirror image was used without proof, and the mirror necklace was not shown to be well defined. Accepted and fixed: the solution of Exercise 10 now proves it from $s_a = r^a s_0$ and $s_0 r^j = r^{-j} s_0$, and from orbits being equal or disjoint; the pair gives the first relation and points to Exercise 10; [[grp.actions.false-reflections-halve-the-count]] cites the solution. The script asserts both relations for $n \le 8$, that the bracelet of every colouring is the union of the two necklaces for $n = 4, 6$, and that $N - B$ is the number of mirror pairs for $n \le 8$.
+8. [[grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]], unclear. "A rotation determines its axis and its angle" does not tell apart the two quarter turns about one axis unless the axis is oriented, and "the others of each kind are obtained by permuting the roles of the coordinates" did not show that each kind has the stated number of members. Accepted and fixed by rewriting the list: the $24$ signed permutation matrices of determinant $1$ are rotations permuting the vertices, different as matrices, and so all of $G$; sorted by the permutation of the coordinates and the signs they give the five kinds with $1, 6, 3, 8, 6$ members, each identified. The claim that rotations of one kind have the same cycle counts is now argued by conjugation by signed permutation matrices, with [[grp.actions.cycle-index]] added to *Uses*. The script asserts that the $24$ matrices are the rotation group, the sorting, the fixed vertex and order of each third turn, and that each kind is one class under conjugation by the $48$ signed permutation matrices.
+9. [[x.grp.actions.colourings.06]], unclear. The unit was marked `script`, but parts (b), (d) and (e) are general statements that a script can check only on instances. Accepted: the unit is now marked `attacked` only, and the paragraph below says that the script checks part (a), the witness to part (c), and instances of parts (b), (d) and (e).
+10. [[x.grp.actions.colourings.11]], unclear. The cycle index is one polynomial, not something constant on classes, and the cited unit is about numbers of fixed points. Accepted and fixed: the solution now says that conjugate permutations have the same cycle type on the edges by the remark in [[grp.actions.cycle-index]], and, equivalently, fix equally many graphs by [[grp.actions.fixed-points-constant-on-classes]].
+11. [[grp.actions.eg-six-bead-inventory]] and [[x.grp.actions.colourings.02]], unclear. "One apart" could be read as adjacent. Accepted and fixed: both now say "with one bead between them" ("with one corner between them" in Exercise 2). The script asserts that the three orbits have their two black beads at distances $1$, $2$ and $3$ round the ring.
+12. [[grp.actions.pair-necklaces-and-bracelets]], unclear. "They are the only such pair, so $14 - 1 = 13$" read as deriving $13$ from an unproved uniqueness. Accepted and fixed: it now reads "Since $14 - 13 = 1$, they are the only such pair", after the reduction of objection 7.
+13. The Connections section, unclear. It said that the lesson on the Platonic solids uses the dodecahedron count as a check on its list of rotations, while [[grp.actions.eg-dodecahedron]] derives the count from that list. Accepted and fixed: the section now says that no later lesson uses these counts yet, that the example takes its list from [[grp.actions.rotation-group-orders]] and so is no independent check on it beyond integrality, and that the script compares it with a brute-force orbit count from coordinates. The script now also asserts that $k^{12} + 15k^6 + 44k^4$ is divisible by $60$ for every $k$ (it suffices to take $k < 60$).
+14. [[grp.actions.bracelet-count]], nit. The restriction $n \ge 3$ is not needed, since the formula gives the right value for $n = 1, 2$. Answered: the restriction is kept, because for $n \le 2$ the $2n$ maps $r^j$ and $s_a$ are not $2n$ different permutations and the group of order $2n$ would act unfaithfully, which the proof does not discuss. A remark under the theorem now says why $n \ge 3$ is assumed, that for $n = 1, 2$ every $s_a$ is a rotation so that bracelets are necklaces, and that the formula still gives $N(n, k)$ there. The separate treatment of $n = 1, 2$ in Exercises 6(a) and 10 is kept, as it argues directly. The script asserts the remark for $k \le 7$.
+15. [[x.grp.actions.colourings.15]], nit. The proportion of necklaces equal to their mirror images was shown to tend to $0$ only for odd $n$, and part (b) described the second pair for $n = 7$ without listing it. Accepted and fixed: the remark now gives $S = 3 \cdot 2^{n/2 - 1}$ for even $n$ and the bound $S/N \le n\,2^{1 - n/2}$ for all $n$; part (b) lists the second pair, black beads $0, 2, 3, 4$ with gaps $(1, 0, 0, 2)$ against $(2, 0, 0, 1)$, and says why the complement of a chiral necklace is chiral. The script asserts the pair, the complement, $S$ and the bound for $n \le 12$.
+16. [[x.grp.actions.colourings.01]], nit. Exercise 1 averages fixed colourings exactly as Exercise 9 does, yet was tagged with no technique. Accepted and fixed: it is tagged [[tech.count-orbits-by-averaging]], and the section "Techniques in this lesson" lists it there and no longer among the exercises that use none.
+
+**Changed after round 1.** The text of these units changed: [[grp.actions.pair-necklaces-and-bracelets]] (the hint), [[grp.actions.bracelet-count]] (a remark), [[grp.actions.necklace-count.proof-count-colourings-by-period]], [[grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]] (the list rewritten), [[grp.actions.eg-six-bead-inventory]], [[grp.actions.eg-tetrahedron]], [[grp.actions.false-reflections-halve-the-count]], [[grp.actions.false-count-depends-only-on-the-group]], and Exercises 1, 2, 10, 11, 13 and 15; Exercise 6 changed only its check mark. So did the front matter (`assumes`), the sections "Techniques in this lesson" and "Connections", this record and the script. None of this has been re-examined by a second attacker.
+
+**Script.** `checks/colourings.py` sorts colourings into orbits by brute force, under groups generated explicitly as permutations (the cyclic and dihedral groups on beads, the $24$ rotations of the cube as integer matrices acting on face centres, vertices and edge midpoints, the $60$ rotations of the icosahedron acting on its $12$ vertices, which are the faces of the dodecahedron, and $S_4$, $A_4$, $S_5$), and compares the counts with the formulas of the lesson. It asserts every number in the pair, with $s_a = r^a s_0$ and the bracelet of each colouring as a necklace together with its mirror necklace for $n = 4, 6$; the cube polynomials as polynomial identities, from the cycle counts of all $24$ rotations sorted into the five kinds of the proof, with their cycle types on faces, vertices and edges, and the facts of the rewritten list (the $24$ signed permutation matrices of determinant $1$ are the group, their sorting, and each kind one conjugacy class); and every number in the examples, the witnesses to the false statements (with $S = 2B - N$ for $n \le 10$ and the cycle index of $S_4$ on edges), and the answers to Exercises 1, 2, 5, 7, 8, 9, 10, 11 and 14. Those units are marked `script`. It also checks instances only, which do not earn the mark: the theorems on colourings, necklaces, bracelets (with the remark on $n = 1, 2$), colourings with all colours different and Pólya enumeration, for small groups, numbers of beads and numbers of colours, including both proofs of the necklace count step by step for $n \le 8$ (with the period constant along each orbit); Exercise 6 (part (a), the witness to part (c), and instances of parts (b), (d) and (e)); and the formulas of Exercises 12 ($n \le 9$, all $m$), 13 ($n \le 30$, $k \le 7$ for part (a); $n \le 8$ for part (b), with the direct count of $L(6)$ and the period of a repeated primitive colouring), 15 (the counts $1, 2, 6$, both pairs for $n = 7$, the test of part (c) for $n \le 10$, the split by number of black beads for $n = 8$, and $S$ and the bound on $S/N$ for $n \le 12$) and 16 ($n \le 7$, $k \le 4$, with the fixed counts of each rotation). The geometric facts taken as known in the examples of the tetrahedron and the dodecahedron are not checked; only their consequences, computed from coordinates, are.

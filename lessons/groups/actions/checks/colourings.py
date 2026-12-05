@@ -218,6 +218,12 @@ def check_pair():
     # With three black beads: 4 necklaces, 3 bracelets.
     keep3 = lambda f: sum(f) == 3
     assert count_brute(C6, 6, 2, keep3) == 4 and count_brute(D6, 6, 2, keep3) == 3
+    # s_a = r^a s_0, so the bracelet of f is the necklace of f together with the necklace of s_0 . f
+    for n in (4, 6):
+        assert all(refl(n, a_) == compose(rot(n, a_), refl(n, 0)) for a_ in range(n))
+        for f in product(range(2), repeat=n):
+            assert {act(g, f) for g in dihedral(n)} == {act(g, f) for g in cyclic(n)} | {
+                act(g, act(refl(n, 0), f)) for g in cyclic(n)}
     ok(u)
 
 
@@ -276,8 +282,12 @@ def check_necklace_proofs():
                 p = min(p for p in range(1, n + 1) if all(f[(i + p) % n] == f[i] for i in range(n)))
                 assert n % p == 0
                 A[p] = A.get(p, 0) + 1
-                # the orbit of f has exactly p colourings
-                assert len({act(g, f) for g in cyclic(n)}) == p
+                # the orbit of f has exactly p colourings, all of period p
+                orb = {act(g, f) for g in cyclic(n)}
+                assert len(orb) == p
+                assert all(all(h[(i + p) % n] == h[i] for i in range(n)) and
+                           not any(all(h[(i + q) % n] == h[i] for i in range(n)) for q in range(1, p))
+                           for h in orb)
             for m in divisors(n):
                 assert k ** m == sum(A.get(p, 0) for p in divisors(m))
             assert sum(Fraction(A.get(p, 0), p) for p in divisors(n)) == necklace_formula(n, k)
@@ -291,6 +301,15 @@ def check_bracelet_count():
             if k ** n > 7000:
                 continue
             assert count_brute(dihedral(n), n, k) == bracelet_formula(n, k), (n, k)
+    # the remark: for n = 1, 2 every s_a is a rotation, and the formula still gives N(n, k)
+    for n in (1, 2):
+        assert all(refl(n, a_) in cyclic(n) for a_ in range(n))
+        for k in range(1, 8):
+            N = necklace_formula(n, k)
+            Bf = (Fraction(N, 2) + Fraction(k ** ((n + 1) // 2), 2) if n % 2
+                  else Fraction(N, 2) + Fraction(k ** (n // 2) + k ** (n // 2 + 1), 4))
+            assert Bf == N == count_brute(cyclic(n), n, k)
+    assert necklace_formula(2, 5) == (25 + 5) // 2
     u2 = "grp.actions.bracelet-count.proof-add-the-reflections-by-parity"
     for n in range(3, 13):
         refls = [refl(n, j) for j in range(n)]
@@ -383,7 +402,54 @@ def check_cube():
             assert poly.subs(K, k) == count_formula(acts[name], k)
     ok(u)
     u = "grp.actions.cube-colourings.proof-sort-the-rotations-by-axis"
-    ok(u, "24 rotations sorted 1 + 6 + 3 + 8 + 6, cycle types on faces, vertices, edges")
+    # the 48 signed permutation matrices; those of determinant 1 are exactly the 24 rotations
+    def det3(A):
+        return (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+                + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))
+    def mm(A, B):
+        return tuple(tuple(sum(A[i][t] * B[t][j] for t in range(3)) for j in range(3)) for i in range(3))
+    def tr(A):
+        return tuple(tuple(A[j][i] for j in range(3)) for i in range(3))
+    signed = []
+    for pm in permutations(range(3)):
+        for sg in product((1, -1), repeat=3):
+            signed.append(tuple(tuple(sg[i] if j == pm[i] else 0 for j in range(3)) for i in range(3)))
+    assert len(set(signed)) == 48
+    flip = ((-1, 0, 0), (0, 1, 0), (0, 0, 1))
+    pos = [A for A in signed if det3(A) == 1]
+    assert len(pos) == 24 and sorted(pos) == sorted(G)
+    assert sorted(mm(flip, A) for A in pos) == sorted(A for A in signed if det3(A) == -1)
+    # sorted by the permutation of the coordinates and the signs: the five kinds
+    def shape(A):
+        pm = tuple(next(j for j in range(3) if A[i][j]) for i in range(3))
+        fixed = [i for i in range(3) if pm[i] == i]
+        if len(fixed) == 3:
+            return "identity" if all(A[i][i] == 1 for i in range(3)) else "face half"
+        if len(fixed) == 1:
+            return "face quarter" if A[fixed[0]][fixed[0]] == 1 else "edge half"
+        return "vertex third"
+    assert all(shape(A) == cube_kind(A) for A in G)
+    # the examples of the list
+    ex = {"face quarter": [((0, -1, 0), (1, 0, 0), (0, 0, 1)), ((0, 1, 0), (-1, 0, 0), (0, 0, 1))],
+          "face half": [((-1, 0, 0), (0, -1, 0), (0, 0, 1))],
+          "vertex third": [((0, 0, 1), (1, 0, 0), (0, 1, 0))],
+          "edge half": [((0, 1, 0), (1, 0, 0), (0, 0, -1)), ((0, -1, 0), (-1, 0, 0), (0, 0, -1))]}
+    for kd, L in ex.items():
+        assert all(A in G and cube_kind(A) == kd for A in L)
+    # each third turn (e1 c, e2 a, e3 b) fixes the vertex (1, e2, e2 e3) and has order 3
+    for e1, e2, e3 in product((1, -1), repeat=3):
+        if e1 * e2 * e3 != 1:
+            continue
+        A = ((0, 0, e1), (e2, 0, 0), (0, e3, 0))
+        v = (1, e2, e2 * e3)
+        assert tuple(sum(A[i][t] * v[t] for t in range(3)) for i in range(3)) == v
+        assert mm(A, mm(A, A)) == ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    # each kind is the set of conjugates P M P^-1 of its example by the signed permutation matrices
+    for kd in counts:
+        M0 = next(A for A in G if cube_kind(A) == kd)
+        assert {mm(mm(P, M0), tr(P)) for P in signed} == {A for A in G if cube_kind(A) == kd}
+    ok(u, "24 rotations = signed permutation matrices of determinant 1, sorted 1 + 6 + 3 + 8 + 6, "
+          "each kind one class under conjugation, cycle types on faces, vertices, edges")
     return acts
 
 
@@ -447,6 +513,11 @@ def check_polya():
     assert cycle_index(cyclic(6)) == expand(Rational(1, 6) * (a1**6 + a2**3 + 2 * a3**2 + 2 * a6))
     # the coefficient formula for m = 2, 3
     assert (comb(6, 2) + comb(3, 1)) // 6 == 3 and (comb(6, 3) + 2 * comb(2, 1)) // 6 == 4
+    # the three necklaces with two black beads: black beads at distance 1, 2, 3 round the circle
+    two = orbits_brute(cyclic(6), 6, 2, lambda f: sum(f) == 2)
+    dist = sorted({min((j - i) % 6, (i - j) % 6) for (i, j) in [tuple(t for t in range(6) if f[t])
+                                                                 for f in o]}.pop() for o in two)
+    assert dist == [1, 2, 3]
     ok(u)
 
 
@@ -487,6 +558,9 @@ def check_tetrahedron():
     assert count_brute(A4, 4, 4, d) == 2 and count_brute(S4, 4, 4, d) == 1
     # A4: identity c = 4; eight 3-cycles c = 2; three double transpositions c = 2
     assert sorted(c(g) for g in A4) == [2] * 11 + [4]
+    # the stabiliser of a face has 3 elements, the orbit is all 4 faces: 4 x 3 = 12
+    for x in range(4):
+        assert sum(1 for g in A4 if g[x] == x) == 3 and {g[x] for g in A4} == set(range(4))
     ok(u)
 
 
@@ -535,6 +609,8 @@ def check_dodecahedron():
     p = Rational(1, 60) * (K**12 + 15 * K**6 + 44 * K**4)
     assert expand(Rational(1, 60) * sum(K ** c(g) for g in G) - p) == 0
     assert count_brute(G, 12, 2) == 96
+    # a whole number for every k (k modulo 60 is enough)
+    assert all((k ** 12 + 15 * k ** 6 + 44 * k ** 4) % 60 == 0 for k in range(60))
     ok(u)
 
 
@@ -560,6 +636,18 @@ def check_false():
     ok(u)
     u = "grp.actions.false-reflections-halve-the-count"
     assert count_brute(cyclic(3), 3, 2) == 4 == count_brute(dihedral(3), 3, 2)
+    # B = (N + S)/2, S the number of necklaces equal to their mirror images:
+    # S = k^((n+1)/2) for odd n, (k^(n/2) + k^(n/2+1))/2 for even n; never 0
+    for n in range(3, 11):
+        for k in (2, 3):
+            if k ** n > 60000:
+                continue
+            orbs = orbits_brute(cyclic(n), n, k)
+            S = sum(1 for o in orbs if act(refl(n, 0), next(iter(o))) in o)
+            N, B = len(orbs), bracelet_formula(n, k)
+            assert 2 * B == N + S and S >= k
+            assert S == (k ** ((n + 1) // 2) if n % 2 else (k ** (n // 2) + k ** (n // 2 + 1)) // 2)
+    assert 2 * bracelet_formula(3, 2) - necklace_formula(3, 2) == 4
     ok(u)
     u = "grp.actions.false-two-colour-necklaces-are-symmetric"
     for n in range(1, 6):
@@ -581,6 +669,11 @@ def check_false():
     S4 = [tuple(p) for p in permutations(range(4))]
     on_edges = [tuple(pairs.index(tuple(sorted((s[i], s[j])))) for (i, j) in pairs) for s in S4]
     assert count_brute(on_edges, 6, 2) == 11
+    a1, a2, a3, a4 = a[0], a[1], a[2], a[3]
+    zS4 = expand(Rational(1, 24) * (a1**6 + 9 * a1**2 * a2**2 + 8 * a3**2 + 6 * a2 * a4))
+    assert cycle_index(on_edges) == zS4 and 64 + 144 + 32 + 24 == 264 == 11 * 24
+    _, cacts, *_ = cube_group()
+    assert cycle_index(cacts["faces"]) != zS4
     ok(u)
     u = "grp.actions.false-distinct-colourings-without-faithful"
     # D4 acting on the 2 diagonals of a square: kernel of order 4
@@ -615,6 +708,10 @@ def check_exercises(acts):
     fx = sorted(sum(1 for f in product(range(2), repeat=6) if two(f) and act(g, f) == f) for g in D6)
     assert fx == [0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 15] and sum(fx) == 36
     assert count_brute(D6, 6, 3, lambda f: sorted(f) == [0, 0, 0, 0, 1, 2]) == 3
+    # the three: chlorines adjacent, with one corner between them, opposite
+    dist = sorted(min((j - i) % 6, (i - j) % 6) for (i, j) in
+                  [tuple(t for t in range(6) if next(iter(o))[t]) for o in orbits_brute(D6, 6, 2, two)])
+    assert dist == [1, 2, 3]
     ok(X + "02")
     # 05: the flawed count with edge half turns fixing 2 faces gives 12 instead of 10
     wrong = (64 + 6 * 8 + 3 * 16 + 8 * 4 + 6 * 16)
@@ -634,6 +731,11 @@ def check_exercises(acts):
     D4diag = [(0, 1)] * 4 + [(1, 0)] * 4
     for k in range(1, 6):
         assert count_formula(D4diag, k) == (k * k + k) // 2
+    # (d): a colouring and its images use each colour equally often (instances)
+    for G in (dihedral(5), acts["faces"]):
+        n = len(G[0])
+        for f in product(range(3), repeat=n):
+            assert all(sorted(act(g, f)) == sorted(f) for g in G)
     # (e): C_p acting without fixed points
     for p, m in ((3, 2), (5, 2), (2, 3)):
         n = p * m
@@ -687,6 +789,13 @@ def check_exercises(acts):
     assert [has_chiral(n, 3) for n in range(1, 4)] == [False, False, True]
     f = (0, 1, 2)
     assert act(refl(3, 0), f) not in {act(g, f) for g in cyclic(3)}
+    # the reduction: s_a = r^a s_0, s_0 r^j = r^-j s_0, and N - B is the number of mirror pairs
+    for n in range(3, 9):
+        assert all(refl(n, a_) == compose(rot(n, a_), refl(n, 0)) for a_ in range(n))
+        assert all(compose(refl(n, 0), rot(n, j)) == compose(rot(n, -j % n), refl(n, 0)) for j in range(n))
+        orbs = orbits_brute(cyclic(n), n, 2)
+        chir = sum(1 for o in orbs if act(refl(n, 0), next(iter(o))) not in o)
+        assert chir % 2 == 0 and necklace_formula(n, 2) - bracelet_formula(n, 2) == chir // 2
     ok(X + "10")
     # 11: graphs on 5 vertices
     pairs = [(i, j) for i in range(5) for j in range(i + 1, 5)]
@@ -730,6 +839,20 @@ def check_exercises(acts):
             assert k ** n == sum(d * L[d] for d in divisors(n))
             assert necklace_formula(n, k) == sum(L.values())
     assert [len([o for o in orbits_brute(cyclic(d), d, 2) if len(o) == d]) for d in (1, 2, 3, 6)] == [2, 1, 2, 9]
+    fix2 = {f for f in product(range(2), repeat=6) if act(rot(6, 2), f) == f}
+    fix3 = {f for f in product(range(2), repeat=6) if act(rot(6, 3), f) == f}
+    nonprim = {f for f in product(range(2), repeat=6) if any(act(rot(6, j), f) == f for j in range(1, 6))}
+    assert (len(fix2), len(fix3), len(fix2 & fix3)) == (4, 8, 2) and nonprim == fix2 | fix3
+    assert len(nonprim) == 10 and 64 - 10 == 54 == 6 * 9
+    assert 1 * 2 + 2 * 1 + 3 * 2 + 6 * 9 == 64 and 2 + 1 + 2 + 9 == 14 == necklace_formula(6, 2)
+    # the repetition of a primitive colouring of p beads has period p (n <= 8, k = 2)
+    for n in range(1, 9):
+        for p_ in divisors(n):
+            for h in product(range(2), repeat=p_):
+                if any(all(h[(t + q) % p_] == h[t] for t in range(p_)) for q in range(1, p_)):
+                    continue
+                f = tuple(h[i % p_] for i in range(n))
+                assert min(q for q in range(1, n + 1) if all(f[(i + q) % n] == f[i] for i in range(n))) == p_
     ok(X + "13")
     # 14: cube faces in 2 colours up to rotation and exchange of colours: 6
     swapG = [(g, s) for g in F for s in (0, 1)]
@@ -788,6 +911,18 @@ def check_exercises(acts):
     assert sorted(sum(next(iter(o))) for o in chir7) == [3, 3, 4, 4]
     assert sorted(canon(gaps(next(iter(o)))) for o in chir7 if sum(next(iter(o))) == 3) == sorted(
         [canon((0, 1, 3)), canon((0, 3, 1))])
+    f4 = tuple(1 if i in (0, 2, 3, 4) else 0 for i in range(7))
+    assert gaps(f4) == (1, 0, 0, 2) and canon((2, 0, 0, 1)) != canon((1, 0, 0, 2))
+    assert sorted(canon(gaps(next(iter(o)))) for o in chir7 if sum(next(iter(o))) == 4) == sorted(
+        [canon((1, 0, 0, 2)), canon((2, 0, 0, 1))])
+    assert gaps(tuple(1 - x for x in f4)) == (3, 0, 1) and canon((3, 0, 1)) == canon((0, 1, 3))
+    # the number of necklaces equal to their mirror images, and the bound S/N <= n 2^(1 - n/2)
+    for n in range(3, 13):
+        S = 2 * bracelet_formula(n, 2) - necklace_formula(n, 2)
+        assert S == (2 ** ((n + 1) // 2) if n % 2 else 3 * 2 ** (n // 2 - 1))
+        assert S <= 2 ** (n / 2 + 1) and necklace_formula(n, 2) >= 2 ** n / n
+        if n % 2:
+            assert necklace_formula(n, 2) - bracelet_formula(n, 2) == Fraction(necklace_formula(n, 2) - S, 2)
     ok(X + "15")
     # 16: neighbouring beads different, up to rotation
     def proper_cycle(d, k):

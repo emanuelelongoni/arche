@@ -22,6 +22,10 @@ assumes:
     reason: "Proof B that a centraliser is a subgroup uses part 6 (conjugating by g and then by h is conjugating by hg); the proof on centralisers of conjugates uses part 5 (conjugation preserves commuting); Exercise 10 uses part 4 (conjugation preserves orders)."
   - id: grp.cosets.class-of-central-element
     reason: "The definition of the centre describes Z(G) as the union of the one-element conjugacy classes; Exercises 18 and 22 count central elements as one-element classes."
+  - id: grp.cosets.conjugate-subgroup
+    reason: "The proposition on centralisers of conjugates concludes that conjugate centralisers are isomorphic and have the same index."
+  - id: grp.cosets.conjugation-respects-meets-and-joins
+    reason: "The proof on centralisers of conjugates, for a subset S, uses that the conjugate of an intersection of subgroups is the intersection of the conjugates."
   - id: grp.cosets.normal-subgroup
     reason: "The proposition on the centre shows that Z(G) and each of its subgroups is normal, using the condition g N g^{-1} = N for every g; Exercises 10 and 15 use normal subgroups."
   - id: grp.cosets.abelian-all-normal
@@ -31,7 +35,7 @@ assumes:
   - id: grp.cosets.index
     reason: "The theorem on class sizes is stated with the index [G : C_G(x)], the number of left cosets, finite or not."
   - id: grp.cosets.lagrange
-    reason: "For finite G the theorem on class sizes turns the index into |G| / |C_G(x)|; Exercises 1, 2, 10, 14, 18, 21 and 22 use Lagrange's theorem for orders of subgroups."
+    reason: "For finite G the theorem on class sizes turns the index into |G| / |C_G(x)|; Exercises 1, 2, 10, 18, 21 and 22 use Lagrange's theorem for orders of subgroups."
   - id: grp.cosets.index-multiplicative
     reason: "The solution of Exercise 14 (the index of the centre is never a prime) writes [G : Z(G)] = [G : C_G(x)][C_G(x) : Z(G)]."
   - id: grp.cosets.quotient-group

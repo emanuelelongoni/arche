@@ -608,10 +608,76 @@ for p in (2, 3, 5, 7):
 done("x.grp.actions.orbit-counting.13 (instances p = 2, 3, 5, and p = 7 for the count per polynomial, only)")
 
 # --- grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the remark on characteristic p) ---
-for p in (2, 3, 5, 7):  # the trivial group on p points: N = p, yet both sides of |G| N = sum f are 0 mod p
-    N, total = p, p
-    assert N != 0 and (1 * N) % p == total % p == 0
-done("grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the witness of the remark, only)")
+def rank_mod(rows, p):
+    """Rank over the field F_p of a matrix given as a list of rows."""
+    m = [[x % p for x in row] for row in rows]
+    rk, col, ncols = 0, 0, len(m[0]) if m else 0
+    while rk < len(m) and col < ncols:
+        piv = next((i for i in range(rk, len(m)) if m[i][col]), None)
+        if piv is None:
+            col += 1
+            continue
+        m[rk], m[piv] = m[piv], m[rk]
+        a = pow(m[rk][col], p - 2, p)
+        m[rk] = [x * a % p for x in m[rk]]
+        for i in range(len(m)):
+            if i != rk and m[i][col]:
+                c = m[i][col]
+                m[i] = [(x - c * y) % p for x, y in zip(m[i], m[rk])]
+        rk += 1
+        col += 1
+    return rk
+
+
+def averaging_map_mod(G, X, act, p):
+    """The matrix of P = (1/|G|) sum_g rho(g) over F_p, with rho(g) e_x = e_{g.x}; needs p not dividing |G|."""
+    idx = {x: i for i, x in enumerate(X)}
+    P = [[0] * len(X) for _ in X]
+    for g in G:
+        for x in X:
+            P[idx[act(g, x)]][idx[x]] += 1
+    a = pow(len(G) % p, p - 2, p)
+    return [[v * a % p for v in row] for row in P]
+
+
+def matmul_mod(A, B, p):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) % p for j in range(len(B[0]))] for i in range(len(A))]
+
+
+PRIMES = [q for q in range(2, 110) if all(q % d for d in range(2, q))]
+# Proof C over F_p, for every subgroup H of S_m on its m points (m = 1, ..., 4) and every prime p < 110 not dividing |H|:
+# P^2 = P; its rank is N exactly; its trace is N mod p; |H| N = sum f mod p; for p > |X| the residue fixes N among 0..|X|;
+# for p > |H||X| the congruence forces |H| N = sum f.
+for m in range(1, 5):
+    X = list(range(m))
+    for H in all_subgroups(m):
+        N, total = len(orbits(H, X, on_points)), sum(fix(H, X, on_points).values())
+        for p in PRIMES:
+            if len(H) % p == 0:
+                continue
+            P = averaging_map_mod(H, X, on_points, p)
+            assert matmul_mod(P, P, p) == P and rank_mod(P, p) == N
+            tr = sum(P[i][i] for i in range(m)) % p
+            assert tr == N % p and (len(H) * N - total) % p == 0
+            if p > m:
+                assert [n for n in range(m + 1) if n % p == tr] == [N]
+            if p > len(H) * m:
+                assert [n for n in range(m + 1) if (len(H) * n - total) % p == 0] == [N] and len(H) * N == total
+# the example: C_2 swapping two points, over F_5 (|G||X| = 4 < 5): 2N = 2 + 0 mod 5 forces N = 1
+C2 = [ident(2), cyc([[1, 2]], 2)]
+f_c2 = fix(C2, [0, 1], on_points)
+assert sorted(f_c2.values()) == [0, 2] and len(orbits(C2, [0, 1], on_points)) == 1
+assert [n for n in range(3) if (2 * n - sum(f_c2.values())) % 5 == 0] == [1]
+assert sum(averaging_map_mod(C2, [0, 1], on_points, 5)[i][i] for i in range(2)) % 5 == 1
+# the witness: the trivial group on p points, N = p, yet the trace and both sides of |G| N = sum f are 0 mod p,
+# so among 0..p the residue allows both N = 0 and N = p
+for p in (2, 3, 5, 7):
+    X, triv = list(range(p)), [ident(p)]
+    N, total = len(orbits(triv, X, on_points)), sum(fix(triv, X, on_points).values())
+    P = averaging_map_mod(triv, X, on_points, p)
+    assert N == total == p and rank_mod(P, p) == p and sum(P[i][i] for i in range(p)) % p == 0
+    assert [n for n in range(p + 1) if (1 * n - total) % p == 0] == [0, p]
+done("grp.actions.orbit-counting.proof-trace-of-the-averaging-operator (the remark on characteristic p: instances, the example and the witness, only)")
 
 # --- x.grp.actions.orbit-counting.14 ------------------------------------------------------
 # The example: S_3 on five points (checked above). Minimality: an action of any group on a set X

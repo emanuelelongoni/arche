@@ -32,7 +32,7 @@ Status: in progress
 | 07 subgroups-and-subsets | 16 | 23 (two rounds) | 0 | none |
 | 08 fixed-point-congruence | 16 | 20 (two rounds) | 0 | none |
 | 09 cauchy | 23 | 18 (two rounds) | 0 | none |
-| 10 orbit-counting | 16 | 16 (round 1; round 2 under way) | 0 | none |
+| 10 orbit-counting | 16 | 21 (two rounds) | 0 | none |
 
 ## Departures and decisions
 

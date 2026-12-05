@@ -29,7 +29,7 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 |---|---|---|---|---|
 | 01 direct-product | 18 | 38 (two rounds) | 0 | none |
 | 02 internal-direct-product | 20 | 21 (two rounds) | 0 | none |
-| 03 crt | 20 | not yet attacked | | |
+| 03 crt | 20 | 22 (two rounds) | 0 | none |
 | 04 homs-and-automorphisms-of-products | 21 | not yet attacked | | |
 | 05 goursat | not written | | | |
 | 06 infinite-products-and-direct-sums | not written | | | |

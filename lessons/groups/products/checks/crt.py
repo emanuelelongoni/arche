@@ -431,7 +431,7 @@ def predicted(n):
     return c
 
 
-for n in range(2, 400):
+for n in range(1, 400):
     k = len(sq_roots_of_one(n))
     assert k == predicted(n) and k & (k - 1) == 0
 assert sq_roots_of_one(8) == [1, 3, 5, 7] and sq_roots_of_one(16) == [1, 7, 9, 15]

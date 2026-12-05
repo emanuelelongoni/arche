@@ -469,7 +469,11 @@ C2 = cyclic(2)
 assert sign(C2.translation(1)) == -1, U
 C3g = cyclic(3)
 assert all(sign(C3g.translation(g)) == 1 for g in range(3)), U
-done(U, "C2: the regular action sends the generator to a transposition; C3 lands in A3")
+for p in (3, 5, 7, 11, 13):  # odd p: C_p has no proper non-trivial subgroup, and acts on itself by even permutations
+    Cp = cyclic(p)
+    assert all(len(Cp.gen([g])) == p for g in range(p) if g != Cp.e), U
+    assert cycle_lengths(Cp.translation(1)) == [p] and all(sign(Cp.translation(g)) == 1 for g in range(p)), U
+done(U, "C2: the regular action sends the generator to a transposition; C_p for odd p <= 13 lands in A_p")
 
 U = "grp.sylow.false-even-order-index-two"
 assert A4.subgroups_of_order(6) == set(), U
@@ -488,6 +492,7 @@ V5 = frozenset(lift(S4.els[i]) for i in V)
 assert Da5 in S5.sylow(2) and Db5 in S5.sylow(2) and Da5 & Db5 == V5, U
 assert not S5.is_normal(V5) and len(S5.normaliser(V5)) == 24, U
 assert S5.normaliser(V5) == frozenset(i for i, x in enumerate(S5.els) if x[4] == 4), U
+assert 24 // 8 == 3 == 2 + 1 and 15 % 3 == 0 and 3 < 15 and 120 // 24 == 5, U  # [M:P] = p + 1, a proper divisor of m
 done(U, "S5: two Sylow 2-subgroups meet in V of order 4, N(V) = S4 of index 5")
 
 U = "grp.sylow.false-every-test-passed-means-simple"
@@ -502,6 +507,7 @@ passing = [n for n in range(2, 100) if not prime_power(n) and passes_factorial_t
 assert passing == [30, 56, 60, 90], U
 assert survives_alt(30, 2) == [5, 15] and survives_alt(30, 3) == [10] and survives_alt(30, 5) == [6], U
 assert survives_alt(56, 2) == [7] and survives_alt(56, 7) == [8], U
+assert twice_odd(30) and twice_odd(90) and not twice_odd(56) and forced_primes(56) == [], U
 done(U, "orders below 100 passing every factorial test: 30, 56, 60, 90")
 
 # --- exercises ------------------------------------------------------------------------
@@ -649,7 +655,10 @@ for p in (2, 3, 5, 7, 11):
         v = vp(factorial(m - 1), p)
         assert v < (m - 1) / (p - 1) or m - 1 == 0, (U, p, m)
         assert v == sum((m - 1) // p ** i for i in range(1, 12)), (U, p, m)
-done(U, "least k for p = 2 and m = 3, 5, 7, 9 is 2, 4, 5, 8; Legendre bound v < (m-1)/(p-1)")
+for m in range(2, 60):  # primes p > m: (m-1)/(p-1) < 1 and p does not divide (m-1)!
+    for p in (q for q in range(m + 1, 200) if isprime(q)):
+        assert (m - 1) / (p - 1) < 1 and factorial(m - 1) % p != 0, (U, m, p)
+done(U, "least k for p = 2 and m = 3, 5, 7, 9 is 2, 4, 5, 8; Legendre bound v < (m-1)/(p-1); primes p > m exclude every k >= 1")
 
 U = "x.grp.sylow.no-simple-below-60.17"
 
@@ -694,4 +703,4 @@ for p, k in ((2, 5), (3, 10), (5, 6)):
 for G in (dihedral(15), direct(dihedral(5), cyclic(3)), direct(S3, cyclic(5))):
     H = frozenset(g for g in range(G.n) if sign(G.translation(g)) == 1)
     assert len(H) == 15 and H == frozenset(g for g in range(G.n) if G.ord[g] % 2 == 1)
-print("instances of the theorems: ok")
+print("instances of the theorems: ok (A5 on its Sylow subgroups; in D15, D5xC3, S3xC5, of order 30, the even translations are the elements of odd order)")

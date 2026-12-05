@@ -9,7 +9,7 @@ assumes:
   - id: grp.permutations.even-and-odd
     reason: The alternating group is defined as the set of even permutations.
   - id: grp.permutations.sign-of-a-cycle
-    reason: The generation theorems use that a 3-cycle is even; Exercises 11, 15 and 16 use the sign of a k-cycle, (-1)^(k-1).
+    reason: The generation theorems use that a 3-cycle is even; the example of A_5 by type and Exercises 1, 2, 6, 11, 15 and 16 use the sign of a k-cycle, (-1)^(k-1).
   - id: grp.permutations.sign-formulas
     reason: The second proof that the 3-cycles generate A_n uses that sgn(sigma) = (-1)^inv(sigma), to see that an even permutation fixing n stays even on n - 1 points.
   - id: grp.permutations.inversions
@@ -23,15 +23,15 @@ assumes:
   - id: grp.permutations.disjoint-permutations-commute
     reason: The proof that 3-cycles are conjugate in A_n uses that a transposition disjoint from a 3-cycle commutes with it.
   - id: grp.permutations.minimal-transposition-length
-    reason: The comparison of the two proofs of generation by 3-cycles counts the factors in a shortest factorisation into transpositions; no proof depends on it.
+    reason: The comparison of the two proofs of generation by 3-cycles uses the length n - c(sigma) of a shortest factorisation into transpositions to bound the number of 3-cycles that Proof A produces, between (n - c(sigma))/2 and n - c(sigma); no proof depends on it.
   - id: grp.permutations.conjugation-relabels
-    reason: The proofs on 3-cycles conjugate a cycle by applying the conjugator to its entries; so do Exercises 12, 17 and 18.
+    reason: The proof of the smaller generating sets and the proof that 3-cycles are conjugate in A_n conjugate a cycle by applying the conjugator to its entries; so do Exercises 9, 11, 17 and 18.
   - id: grp.permutations.conjugacy-is-cycle-type
     reason: Exercises 11, 13 and 19 use that a set of permutations closed under conjugation contains every permutation of the same cycle type as any of its members.
   - id: grp.permutations.count-by-cycle-type
     reason: The example of A_5 by type and Exercise 2 count the permutations of each cycle type.
   - id: grp.permutations.order-from-cycle-type
-    reason: Exercises 9, 14 and 16 compute the order of a permutation as the least common multiple of its cycle lengths.
+    reason: Exercises 14 and 16 compute the order of a permutation as the least common multiple of its cycle lengths.
   - id: grp.permutations.sym-depends-only-on-cardinality
     reason: Exercise 18 applies a generation theorem to the permutations of a subset of the points, after renaming them.
   - id: grp.homs.kernel-normal
@@ -98,7 +98,7 @@ connections:
     reason: A group of order 2m with m odd acts on itself with an odd permutation, so the even part of its image is a subgroup of index 2.
 checks:
   scripts: [checks/alternating.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "one round so far: round 1 read the whole lesson"}
 ---
 
 # The alternating group and its generators
@@ -107,7 +107,7 @@ Throughout, $n \ge 1$ and $S_n$ is the group of permutations of the set $\lbrace
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-alternating-halves-of-s3-and-s4 check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-alternating-halves-of-s3-and-s4 check=attacked,script -->
 **Splitting $S_3$ and $S_4$ by sign.**
 
 *Case 1: $S_3$.* Its six elements, sorted by sign:
@@ -140,13 +140,13 @@ The right-hand column of each pair lists all six transpositions and all six $4$-
 
 In both cases exactly half of the elements are even. The even half contains $e$ and is closed under products and inverses, because the sign of a product is the product of the signs; so it is a subgroup. The odd half contains no identity, and the product of two of its elements is even, so it is not a subgroup.
 
-Left multiplication by $(1\,2)$ is a bijection from the even half onto the odd half: it changes the sign, and doing it twice gives back the element, since $(1\,2)^2 = e$. So the odd half is the left coset $(1\,2)A$, where $A$ is the even half, and it is also the right coset $A(1\,2)$, by the right-hand products in Case 1. Any odd permutation $\tau$ would do the same job, since $\sigma \mapsto \tau\sigma$ also changes the sign and has inverse $\sigma \mapsto \tau^{-1}\sigma$. A subgroup whose only other left coset is also its only other right coset is normal, and that is the shape of the main theorem below.
+Left multiplication by $(1\,2)$ is a bijection from the even half onto the odd half: it changes the sign, and doing it twice gives back the element, since $(1\,2)^2 = e$. So the odd half is the left coset $(1\,2)A$, where $A$ is the even half. It is also the right coset $A(1\,2)$, in both cases: right multiplication by $(1\,2)$ also changes the sign and is undone by repeating it, so it too is a bijection from the even half onto the odd half. The right-hand products in Case 1 show this for $S_3$ element by element. Any odd permutation $\tau$ would do the same job, since $\sigma \mapsto \tau\sigma$ also changes the sign and has inverse $\sigma \mapsto \tau^{-1}\sigma$. A subgroup whose only other left coset is also its only other right coset is normal, and that is the shape of the main theorem below.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.permutations.alternating-group check=none -->
+<!-- unit: kind=theorem id=grp.permutations.alternating-group check=attacked -->
 **Definition and theorem (the alternating group).** The *alternating group* $A_n$ is the set of even permutations in $S_n$, that is, the kernel of $\operatorname{sgn}$. For $n \ge 2$:
 
 1. $A_n$ is a normal subgroup of $S_n$ of index $2$;
@@ -155,18 +155,18 @@ Left multiplication by $(1\,2)$ is a bijection from the even half onto the odd h
 
 For $n = 1$ there are no odd permutations and $A_1 = S_1 = \lbrace e \rbrace$.
 
-<!-- unit: kind=theorem id=grp.permutations.subgroup-half-even check=none -->
+<!-- unit: kind=theorem id=grp.permutations.subgroup-half-even check=attacked -->
 **Theorem (a subgroup is even, or half even).** Let $H$ be a subgroup of $S_n$. Then exactly one of the following holds.
 
 1. Every element of $H$ is even: $H \le A_n$.
 2. $H$ contains an odd permutation. Then exactly half of the elements of $H$ are even (for $H$ finite, which it is), $H \cap A_n$ is a normal subgroup of $H$ of index $2$, and the odd elements of $H$ form the coset $h(H \cap A_n)$ for any odd $h \in H$.
 
-<!-- unit: kind=theorem id=grp.permutations.an-generated-by-3-cycles check=none -->
+<!-- unit: kind=theorem id=grp.permutations.an-generated-by-3-cycles check=attacked -->
 **Theorem (the 3-cycles generate $A_n$).** For $n \ge 3$, the group $A_n$ is generated by the $3$-cycles of $S_n$: every even permutation is a product of $3$-cycles. Moreover every even permutation of $\lbrace 1, \dots, n \rbrace$ is a product of at most $n - 2$ of them.
 
 For $n \le 2$ there are no $3$-cycles and $A_n = \lbrace e \rbrace$, so the statement still holds with the identity as the empty product.
 
-<!-- unit: kind=theorem id=grp.permutations.smaller-generating-sets-of-an check=none -->
+<!-- unit: kind=theorem id=grp.permutations.smaller-generating-sets-of-an check=attacked -->
 **Theorem (smaller generating sets of $A_n$).** Let $n \ge 3$.
 
 1. $A_n$ is generated by the $n - 2$ cycles $(1\,2\,i)$ for $3 \le i \le n$.
@@ -175,20 +175,20 @@ For $n \le 2$ there are no $3$-cycles and $A_n = \lbrace e \rbrace$, so the stat
 
 The bound $n \ge 5$ in part 3 cannot be lowered: see [[grp.permutations.false-double-transpositions-generate-a4]] and Exercise 10.
 
-<!-- unit: kind=theorem id=grp.permutations.unique-subgroup-of-index-two check=none -->
+<!-- unit: kind=theorem id=grp.permutations.unique-subgroup-of-index-two check=attacked -->
 **Theorem (the only subgroup of index 2).** For $n \ge 2$, $A_n$ is the only subgroup of index $2$ in $S_n$.
 
 (For $n = 1$ the group $S_1$ has no subgroup of index $2$.)
 
-<!-- unit: kind=theorem id=grp.permutations.an-has-no-subgroup-of-index-two check=none -->
+<!-- unit: kind=theorem id=grp.permutations.an-has-no-subgroup-of-index-two check=attacked -->
 **Theorem ($A_n$ has no subgroup of index 2).** For every $n \ge 1$, the group $A_n$ has no subgroup of index $2$. In particular $A_4$, of order $12$, has no subgroup of order $6$.
 
-<!-- unit: kind=theorem id=grp.permutations.three-cycles-conjugate-in-an check=none -->
+<!-- unit: kind=theorem id=grp.permutations.three-cycles-conjugate-in-an check=attacked -->
 **Theorem (3-cycles are conjugate in $A_n$).** Let $n \ge 5$. For any two $3$-cycles $x, y$ in $S_n$ there is an even permutation $g$ with $g x g^{-1} = y$.
 
 The hypothesis $n \ge 5$ is needed: see [[grp.permutations.false-3-cycles-conjugate-in-every-an]].
 
-<!-- unit: kind=theorem id=grp.permutations.commutators-in-sn check=none -->
+<!-- unit: kind=theorem id=grp.permutations.commutators-in-sn check=attacked -->
 **Theorem (commutators in $S_n$).** Every commutator $[x, y]$ of two elements of $S_n$ is even. For $n \ge 3$ every $3$-cycle is the commutator of two transpositions: if $a, b, c$ are distinct, then
 
 $$[(a\,b), (a\,c)] = (a\,b\,c).$$
@@ -197,18 +197,18 @@ So for every $n$ the subgroup of $S_n$ generated by the commutators is $A_n$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.alternating-group.proof-kernel-of-the-sign of=grp.permutations.alternating-group check=none -->
+<!-- unit: kind=proof id=grp.permutations.alternating-group.proof-kernel-of-the-sign of=grp.permutations.alternating-group check=attacked -->
 **Proof A that $A_n$ is normal of index 2: it is a kernel.**
 
 *Idea.* $A_n$ is the kernel of a homomorphism onto a group of order $2$, and a kernel is normal with index equal to the size of the image.
 
-Let $n \ge 2$. The sign is a homomorphism $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), and $A_n$ is its kernel by definition. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $A_n \trianglelefteq S_n$. The transposition $(1\,2)$ exists because $n \ge 2$, and its sign is $-1$; so the image of $\operatorname{sgn}$ is the whole group $\lbrace 1, -1 \rbrace$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $S_n / A_n$ is isomorphic to the image, which has $2$ elements; so $[S_n : A_n] = 2$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|A_n| = |S_n| / 2 = n!/2$. The two cosets are $A_n$ and the coset of $(1\,2)$; the second consists of the elements outside $A_n$, which are the odd permutations, and because $A_n$ is normal its left and right cosets by $(1\,2)$ agree.
+Let $n \ge 2$. The sign is a homomorphism $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), and $A_n$ is its kernel by definition. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $A_n$ is normal in $S_n$, written $A_n \trianglelefteq S_n$. The transposition $(1\,2)$ exists because $n \ge 2$, and its sign is $-1$; so the image of $\operatorname{sgn}$ is the whole group $\lbrace 1, -1 \rbrace$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $S_n / A_n$ is isomorphic to the image, which has $2$ elements; so $[S_n : A_n] = 2$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|A_n| = |S_n| / 2 = n!/2$. The two cosets are $A_n$ and the coset of $(1\,2)$; the second consists of the elements outside $A_n$, which are the odd permutations, and because $A_n$ is normal its left and right cosets by $(1\,2)$ agree.
 
 *Uses.* [[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.alternating-group.proof-multiply-by-a-transposition of=grp.permutations.alternating-group check=none -->
+<!-- unit: kind=proof id=grp.permutations.alternating-group.proof-multiply-by-a-transposition of=grp.permutations.alternating-group check=attacked -->
 **Proof B: multiply by a transposition.**
 
 *Idea.* Left multiplication by $(1\,2)$ swaps the even and the odd permutations, so the two halves have the same size; normality then comes from the index.
@@ -219,7 +219,7 @@ Let $n \ge 2$ and let $O$ be the set of odd permutations of $S_n$. Every permuta
 
 *The halves have equal size.* Put $t = (1\,2)$. For $\sigma \in A_n$ we have $\operatorname{sgn}(t\sigma) = -1$, so $\sigma \mapsto t\sigma$ maps $A_n$ into $O$; likewise $\tau \mapsto t\tau$ maps $O$ into $A_n$. The two maps are inverse to each other, because $t(t\sigma) = t^2\sigma = \sigma$. So $|A_n| = |O|$, and since $|A_n| + |O| = n!$, each is $n!/2$.
 
-*Index and normality.* The bijection shows $O = tA_n$; the same argument with right multiplication shows $O = A_n t$. So $A_n$ has exactly two left cosets, $A_n$ and $O$, and its index is $2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]); here this can be seen directly, since the left coset $tA_n$ and the right coset $A_n t$ are the same set $O$.
+*Index and normality.* The bijection shows $O = tA_n$; the same argument with right multiplication shows $O = A_n t$. So $A_n$ has exactly two left cosets, $A_n$ and $O$, and its index is $2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). Here this can also be seen directly. The left cosets of $A_n$ are $A_n$ and $O$, and so are its right cosets. For any $g \in S_n$, the left coset $gA_n$ and the right coset $A_n g$ both contain $g$, so each is whichever of $A_n$ and $O$ contains $g$; hence $gA_n = A_n g$ for every $g$, which is normality.
 
 *Uses.* [[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t) = -1$), [[grp.cosets.index-two-normal]].
 
@@ -227,7 +227,7 @@ Let $n \ge 2$ and let $O$ be the set of odd permutations of $S_n$. Every permuta
 
 **Comparing the two proofs.** Both rest on the existence of the sign, which is the hard part ([[grp.permutations.sign]]); neither can avoid it, because without it nothing prevents a permutation from being both even and odd. Proof A uses the general machinery of kernels and quotients and gives normality before any counting. Proof B uses only that $\operatorname{sgn}$ is multiplicative and shows something Proof A hides: an explicit matching between even and odd permutations, so that the count $n!/2$ is seen element by element. Proof B is the one that generalises to the half-even theorem without change (multiply by an odd element of $H$ in place of $(1\,2)$). Proof A generalises to any homomorphism: the kernel of a homomorphism onto a group of order $m$ is normal of index $m$.
 
-<!-- unit: kind=proof id=grp.permutations.subgroup-half-even.proof-restrict-the-sign of=grp.permutations.subgroup-half-even check=none -->
+<!-- unit: kind=proof id=grp.permutations.subgroup-half-even.proof-restrict-the-sign of=grp.permutations.subgroup-half-even check=attacked -->
 **Proof A of the half-even theorem: restrict the sign.**
 
 *Idea.* The restriction of $\operatorname{sgn}$ to $H$ is a homomorphism whose image is a subgroup of a group of order $2$.
@@ -238,20 +238,20 @@ Restrict $\operatorname{sgn}$ to $H$: this is a homomorphism $H \to \lbrace 1, -
 
 *Packaging.* Direct, by cases on the image.
 
-<!-- unit: kind=proof id=grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element of=grp.permutations.subgroup-half-even check=none -->
+<!-- unit: kind=proof id=grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element of=grp.permutations.subgroup-half-even check=attacked -->
 **Proof B: multiply by an odd element of $H$.**
 
 *Idea.* An odd element $h$ of $H$ does inside $H$ what $(1\,2)$ did inside $S_n$.
 
 Suppose $H$ contains an odd permutation $h$. Let $E = H \cap A_n$ be the set of even elements of $H$ and $D = H \setminus E$ the set of odd ones. $E$ is a subgroup of $H$, as the intersection of two subgroups of $S_n$. For $x \in E$, $hx$ lies in $H$ (a product of two elements of $H$) and has sign $-1 \cdot 1 = -1$, so $hx \in D$. For $y \in D$, $h^{-1}y$ lies in $H$ and has sign $(-1)(-1) = 1$, so $h^{-1}y \in E$. The maps $x \mapsto hx$ and $y \mapsto h^{-1}y$ are inverse to each other, so $D = hE$ and $|D| = |E| = |H|/2$. Thus $E$ has exactly two left cosets in $H$, namely $E$ and $D$, so $[H : E] = 2$, and $E$ is normal in $H$ by [[grp.cosets.index-two-normal]].
 
-*Uses.* [[grp.permutations.sign]], [[grp.cosets.index-two-normal]].
+*Uses.* [[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup), [[grp.cosets.index-two-normal]].
 
 *Packaging.* Direct: a bijection between two halves.
 
 **Comparing the two proofs.** These are the two proofs of the main theorem, carried out inside $H$; the main theorem is the case $H = S_n$. The same pattern proves the general fact that a subgroup $K$ of a group $G$ meets a subgroup of index $2$ either in all of $K$ or in a subgroup of index $2$ in $K$ ([[grp.cosets.index-two-meets-subgroup]]): Proof A restricts the quotient map $G \to G/N$ to $K$, and Proof B multiplies by an element of $K$ outside $N$.
 
-<!-- unit: kind=proof id=grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions of=grp.permutations.an-generated-by-3-cycles check=none -->
+<!-- unit: kind=proof id=grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions of=grp.permutations.an-generated-by-3-cycles check=attacked -->
 **Proof A that the 3-cycles generate $A_n$: pair up the transpositions.**
 
 *Idea.* An even permutation is a product of an even number of transpositions; group them in pairs and write each pair as a product of at most two $3$-cycles.
@@ -268,11 +268,13 @@ It is enough to write each product $t t'$ of two transpositions as a product of 
 
 So $\sigma$ is a product of $3$-cycles.
 
+This proves the first sentence of the theorem, that the $3$-cycles generate $A_n$. It does not prove the bound of at most $n - 2$ factors, which can fail for the products it builds (see the comparison after Proof B); the bound is proved by Proof B.
+
 *Uses.* [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]].
 
 *Packaging.* Direct, by cases.
 
-<!-- unit: kind=proof id=grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct of=grp.permutations.an-generated-by-3-cycles check=none -->
+<!-- unit: kind=proof id=grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct of=grp.permutations.an-generated-by-3-cycles check=attacked -->
 **Proof B: fix a point and induct.**
 
 *Idea.* One $3$-cycle brings the point $n$ back home; what is left is an even permutation of $n - 1$ points.
@@ -289,9 +291,9 @@ Let $\tau'$ be the permutation of $\lbrace 1, \dots, n-1 \rbrace$ that agrees wi
 
 *Packaging.* Induction on $n$.
 
-**Comparing the two proofs.** Proof A leans on two earlier results: that the transpositions generate $S_n$, and that the parity of the number of transpositions is fixed. It is short, and it shows a general mechanism: when a group is generated by elements that all map to the non-identity element of a group of order $2$, every element of the kernel is a product of pairs of them, so a generating set of the subgroup of index $2$ can be read off from one of the whole group. Applied to a shortest factorisation, with $n - c(\sigma)$ transpositions where $c(\sigma)$ is the number of cycles ([[grp.permutations.minimal-transposition-length]]), it uses $(n - c(\sigma))/2$ $3$-cycles, fewer than the bound $n - 2$. Proof B uses the sign only to know that what is left is still even; it is an algorithm that needs no factorisation into transpositions, and it gives the bound $n - 2$ in the theorem. Proof B is the same idea as the sorting proof that the adjacent transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), and it adapts to smaller generating sets (Exercise 8).
+**Comparing the two proofs.** Proof A leans on two earlier results: that the transpositions generate $S_n$, and that the parity of the number of transpositions is fixed. It is short, and it shows a general mechanism: when a group is generated by elements that all map to the non-identity element of a group of order $2$, every element of the kernel is a product of pairs of them, so a generating set of the subgroup of index $2$ can be read off from one of the whole group. It proves generation only, with no bound. An equal pair becomes the empty product, a pair sharing one point becomes one $3$-cycle and a disjoint pair becomes two, so $m$ transpositions give at most $m$ $3$-cycles, and at least $m/2$ when no pair is equal (as in a shortest factorisation, where an equal pair could be deleted), depending on how the pairs fall. Even from a shortest factorisation, with $m = n - c(\sigma)$ transpositions where $c(\sigma)$ is the number of cycles of $\sigma$, fixed points included ([[grp.permutations.minimal-transposition-length]]), the count can reach $n - c(\sigma)$ and can exceed $n - 2$. For example $(1\,2\,3\,4\,5) = (1\,2)(3\,5) \cdot (2\,5)(3\,4)$ is a shortest factorisation, with $5 - 1 = 4$ factors, in which both pairs are disjoint, so Proof A gives four $3$-cycles, more than $5 - 2 = 3$. And $(1\,2)(3\,4)$ in $S_4$ has $(4 - 2)/2 = 1$, but it is not a single $3$-cycle (the example below), and its only shortest factorisations are $(1\,2)(3\,4)$ and $(3\,4)(1\,2)$, a disjoint pair, so Proof A gives two. Proof B uses the sign only to know that what is left is still even; it is an algorithm that needs no factorisation into transpositions, and it gives the bound $n - 2$ in the theorem. Proof B is the same idea as the sorting proof that the adjacent transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), and it adapts to smaller generating sets (Exercise 8).
 
-<!-- unit: kind=proof id=grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle of=grp.permutations.smaller-generating-sets-of-an check=none -->
+<!-- unit: kind=proof id=grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle of=grp.permutations.smaller-generating-sets-of-an check=attacked -->
 **Proof of the smaller generating sets: reach every 3-cycle.**
 
 *Idea.* Each proposed set lies in $A_n$, since its members are even. So it generates $A_n$ as soon as the subgroup it generates contains every $3$-cycle, and $3$-cycles are produced by conjugating inside that subgroup.
@@ -317,11 +319,11 @@ $$(a\,b)(c\,d) \cdot (a\,b)(d\,e) = (c\,d\,e).$$
 
 To check it, apply the right-hand factor first: $a \mapsto b \mapsto a$, $b \mapsto a \mapsto b$, $c \mapsto c \mapsto d$, $d \mapsto e \mapsto e$, $e \mapsto d \mapsto c$. So every $3$-cycle is a product of two products of two disjoint transpositions.
 
-*Uses.* [[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.sign-of-a-cycle]].
+*Uses.* [[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]] (a product of two transpositions is even).
 
 *Packaging.* Direct, by cases (part 1), induction on $k$ (part 2), and an identity (part 3).
 
-<!-- unit: kind=proof id=grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square of=grp.permutations.unique-subgroup-of-index-two check=none -->
+<!-- unit: kind=proof id=grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square of=grp.permutations.unique-subgroup-of-index-two check=attacked -->
 **Proof A that $A_n$ is the only subgroup of index 2: such a subgroup contains every square.**
 
 *Idea.* In a group of order $2$ every square is the identity, so a subgroup of index $2$ contains all squares; every $3$-cycle is a square, and the $3$-cycles generate $A_n$.
@@ -338,7 +340,7 @@ Hence $H$ contains every $3$-cycle. If $n \ge 3$, the $3$-cycles generate $A_n$ 
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign of=grp.permutations.unique-subgroup-of-index-two check=none -->
+<!-- unit: kind=proof id=grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign of=grp.permutations.unique-subgroup-of-index-two check=attacked -->
 **Proof B: the quotient map is the sign.**
 
 *Idea.* A subgroup of index $2$ is the kernel of a homomorphism onto a group of order $2$, and there is only one non-trivial homomorphism from $S_n$ to a group of order $2$.
@@ -349,22 +351,22 @@ Let $n \ge 2$ and $H \le S_n$ of index $2$. $H$ is normal ([[grp.cosets.index-tw
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A uses the generation of $A_n$ by $3$-cycles from this lesson; Proof B uses the uniqueness of the sign, whose proof rests on the fact that the transpositions are all conjugate and generate $S_n$. So both reduce to a statement about generators, but to different ones: Proof A looks at the subgroup and asks which elements it must contain; Proof B looks at the homomorphism and asks where the generators can go. Proof A generalises at once to $A_n$ itself (next theorem), because the $3$-cycles are squares of even permutations. Proof B carries over to $A_n$ as well, once one knows that a homomorphism from $A_n$ to a group of order $2$ kills each $3$-cycle (its image has order dividing both $3$ and $2$); that is the same fact seen from the side of the homomorphism.
+**Comparing the two proofs.** Proof A uses the generation of $A_n$ by $3$-cycles from this lesson; Proof B uses the uniqueness of the sign, whose proof rests on the fact that the transpositions are all conjugate and generate $S_n$, together with the parity theorem; it does not use the present theorem, so Proof B is not circular. So both reduce to a statement about generators, but to different ones: Proof A looks at the subgroup and asks which elements it must contain; Proof B looks at the homomorphism and asks where the generators can go. Proof A generalises at once to $A_n$ itself (next theorem), because the $3$-cycles are squares of even permutations. Proof B carries over to $A_n$ as well, once one knows that a homomorphism from $A_n$ to a group of order $2$ kills each $3$-cycle (its image has order dividing both $3$ and $2$); that is the same fact seen from the side of the homomorphism.
 
-<!-- unit: kind=proof id=grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements of=grp.permutations.an-has-no-subgroup-of-index-two check=none -->
+<!-- unit: kind=proof id=grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements of=grp.permutations.an-has-no-subgroup-of-index-two check=attacked -->
 **Proof that $A_n$ has no subgroup of index 2.**
 
 *Idea.* The argument of Proof A above works inside $A_n$, because each $3$-cycle is the square of a $3$-cycle, which is even.
 
 If $n \le 2$, $A_n$ is trivial, and its only subgroup has index $1$. Let $n \ge 3$ and suppose $K \le A_n$ has index $2$. Then $K$ is normal in $A_n$ ([[grp.cosets.index-two-normal]]) and $A_n / K$ has order $2$, so $g^2 \in K$ for every $g \in A_n$, as in Proof A above. For distinct $a, b, c$ we have $(a\,b\,c) = (a\,c\,b)^2$, and $(a\,c\,b)$ is a $3$-cycle, so it lies in $A_n$. Hence $K$ contains every $3$-cycle, so $K \supseteq A_n$ by [[grp.permutations.an-generated-by-3-cycles]], which contradicts $[A_n : K] = 2$. For $n = 4$: a subgroup of order $6$ in $A_4$, which has order $12$, would have index $2$.
 
-*Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]].
+*Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]] ($|A_4| = 12$).
 
 *Packaging.* Contradiction.
 
 This statement has a second proof with the same idea seen from the side of the homomorphism, as described in the comparison above; it is not given separately.
 
-<!-- unit: kind=proof id=grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition of=grp.permutations.three-cycles-conjugate-in-an check=none -->
+<!-- unit: kind=proof id=grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition of=grp.permutations.three-cycles-conjugate-in-an check=attacked -->
 **Proof that 3-cycles are conjugate in $A_n$ for $n \ge 5$: repair the parity with a spare transposition.**
 
 *Idea.* Some permutation carries one $3$-cycle to the other. If it is odd, multiply it by a transposition of two points that the first $3$-cycle does not move: the parity changes and the conjugate does not.
@@ -381,7 +383,7 @@ $$g x g^{-1} = \sigma\,(t x t^{-1})\,\sigma^{-1} = \sigma x \sigma^{-1} = y.$$
 
 The same repair works for any even permutation $x$ that commutes with some odd permutation; that is the criterion of [[grp.permutations.splitting-by-centraliser]].
 
-<!-- unit: kind=proof id=grp.permutations.commutators-in-sn.proof-sign-kills-commutators-and-one-explicit-commutator of=grp.permutations.commutators-in-sn check=none -->
+<!-- unit: kind=proof id=grp.permutations.commutators-in-sn.proof-sign-kills-commutators-and-one-explicit-commutator of=grp.permutations.commutators-in-sn check=attacked -->
 **Proof of the theorem on commutators.**
 
 *Idea.* The sign takes values in an abelian group, where every commutator is trivial; in the other direction one commutator of transpositions is computed by hand.
@@ -398,35 +400,35 @@ The same repair works for any even permutation $x$ that commutes with some odd p
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-a3-and-a4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-a3-and-a4 check=attacked,script -->
 **Example ($A_3$ and $A_4$).** $A_3$ has $3!/2 = 3$ elements: $e$, $(1\,2\,3)$ and $(1\,3\,2) = (1\,2\,3)^2$. So $A_3$ is cyclic of order $3$, generated by either $3$-cycle, and in particular abelian. $A_4$ has $12$ elements: the identity, the three products of two disjoint transpositions $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, and the eight $3$-cycles. The other cycle types of $S_4$, namely a transposition and a $4$-cycle, are odd. $A_4$ is not abelian: $(1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$ but $(1\,2\,4)(1\,2\,3) = (1\,4)(2\,3)$.
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-a5-by-type check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-a5-by-type check=attacked,script -->
 **Example ($A_5$ by cycle type).** The cycle types of $S_5$ with an even number of cycles of even length are the even ones ([[grp.permutations.sign-of-a-cycle]]): the identity, two disjoint transpositions, a $3$-cycle, and a $5$-cycle. Counting each type with [[grp.permutations.count-by-cycle-type]]:
 
 $$1 + 15 + 20 + 24 = 60 = \frac{5!}{2}.$$
 
 The odd types are a transposition ($10$), a $4$-cycle ($30$), and a $3$-cycle with a disjoint transposition ($20$), which also add up to $60$.
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-products-of-3-cycles check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-products-of-3-cycles check=attacked,script -->
 **Example (writing even permutations with 3-cycles).** For the $5$-cycle, $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$: applying $(3\,4\,5)$ first, $1 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 3$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 5 \mapsto 5$ and $5 \mapsto 3 \mapsto 1$. In general a cycle of odd length $2r + 1$ is a product of $r$ $3$-cycles that overlap in one point each:
 
 $$(1\,2\,\dots\,2r{+}1) = (1\,2\,3)(3\,4\,5)\cdots(2r{-}1\;\,2r\;\,2r{+}1).$$
 
 For two disjoint transpositions, the identity of Proof A gives $(1\,2)(3\,4) = (1\,3\,2)(1\,3\,4)$. A single $3$-cycle cannot do it: a product of two disjoint transpositions has order $2$ and a $3$-cycle has order $3$.
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-dihedral-in-s4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-dihedral-in-s4 check=attacked,script -->
 **Example (the even part of a dihedral group).** The symmetries of a square with corners $1, 2, 3, 4$ in order form the subgroup $D$ of $S_4$ generated by $r = (1\,2\,3\,4)$ and $s = (1\,3)$, of order $8$ ([[grp.zoo.dn]]). It contains odd permutations, for example $r$, so by [[grp.permutations.subgroup-half-even]] exactly four of its elements are even. They are $e$, $r^2 = (1\,3)(2\,4)$, and the two reflections in lines through midpoints of opposite sides, $(1\,2)(3\,4)$ and $(1\,4)(2\,3)$: this is the Klein four-group $V$ of $A_4$. The odd ones are $r$, $r^3 = (1\,4\,3\,2)$ and the two diagonal reflections $(1\,3)$ and $(2\,4)$.
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-sn-inside-an-plus-2 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-sn-inside-an-plus-2 check=attacked,script -->
 **Example ($S_n$ inside $A_{n+2}$).** View $S_n$ inside $S_{n+2}$ as the permutations fixing $n + 1$ and $n + 2$, and let $t = (n{+}1\;\,n{+}2)$. Define $\phi(\sigma) = \sigma$ if $\sigma$ is even and $\phi(\sigma) = \sigma t$ if $\sigma$ is odd. Then $\phi(\sigma)$ is always even. Writing $\phi(\sigma) = \sigma t^{\varepsilon(\sigma)}$ with $\varepsilon(\sigma) = 0$ or $1$ according as $\sigma$ is even or odd, we have $\varepsilon(\sigma\tau) \equiv \varepsilon(\sigma) + \varepsilon(\tau) \pmod 2$ because $\operatorname{sgn}$ is a homomorphism; and $t$ commutes with every element of $S_n$ (disjoint supports) and $t^2 = e$. So $\phi(\sigma)\phi(\tau) = \sigma t^{\varepsilon(\sigma)} \tau t^{\varepsilon(\tau)} = \sigma\tau\, t^{\varepsilon(\sigma) + \varepsilon(\tau)} = \phi(\sigma\tau)$, and $\phi$ is a homomorphism. It is injective, because $\phi(\sigma)$ agrees with $\sigma$ on $\lbrace 1, \dots, n \rbrace$. For $n = 3$ the image in $A_5$ is
 
 $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5) \rbrace .$$
 
-<!-- unit: kind=example id=grp.permutations.eg-alternating-a4-not-generated-by-involutions check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-alternating-a4-not-generated-by-involutions check=attacked,script -->
 **Non-example ($A_4$ is not generated by its elements of order 2).** The elements of order $2$ in $A_4$ are the three products of two disjoint transpositions. Together with $e$ they form the subgroup $V$: the product of any two different ones is the third, for example $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$. So they generate only $V$, of order $4$. The $3$-cycles, which do generate $A_4$, have order $3$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-odd-permutations-form-a-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-odd-permutations-form-a-subgroup check=attacked,script -->
 **False: "for $n \ge 2$, the odd permutations of $S_n$ form a subgroup".**
 
 *Why it is tempting.* The odd permutations are exactly as many as the even ones, and left multiplication by $(1\,2)$ swaps the two sets, so the two halves look alike.
@@ -435,16 +437,16 @@ $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5)
 
 *Where the argument fails.* The bijection $\sigma \mapsto (1\,2)\sigma$ is not a homomorphism: $(1\,2)\sigma \cdot (1\,2)\tau$ is not $(1\,2)\sigma\tau$ in general. It carries the set $A_n$ to the set of odd permutations without carrying products to products. The odd permutations form a coset of $A_n$ other than $A_n$, and such a coset never contains $e$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-3-cycles-conjugate-in-every-an check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-3-cycles-conjugate-in-every-an check=attacked,script -->
 **False: "for every $n \ge 3$, any two 3-cycles are conjugate in $A_n$".**
 
 *Why it is tempting.* Any two $3$-cycles are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), and for $n \ge 5$ they are conjugate in $A_n$.
 
 *Witness.* $(1\,2\,3)$ and $(1\,3\,2)$. In $A_3$, which is abelian, every conjugate of $(1\,2\,3)$ is $(1\,2\,3)$ itself. In $S_4$, a permutation $\sigma$ satisfies $\sigma(1\,2\,3)\sigma^{-1} = (1\,3\,2)$ exactly when $(\sigma(1)\,\sigma(2)\,\sigma(3)) = (1\,3\,2)$ and $\sigma(4) = 4$, which leaves $\sigma = (2\,3)$, $(1\,3)$ or $(1\,2)$, all odd. So no even permutation conjugates one to the other in $A_4$.
 
-*Where the argument fails.* The repair in the proof for $n \ge 5$ multiplies an odd conjugator by a transposition $(d\,e)$ of two points not moved by the $3$-cycle. In $S_4$ only one such point exists and in $S_3$ none, so there is no transposition commuting with $(1\,2\,3)$.
+*Where the argument fails.* The repair in the proof for $n \ge 5$ multiplies an odd conjugator by an odd permutation that commutes with the $3$-cycle, namely a transposition $(d\,e)$ of two points it does not move. In $S_4$ only one such point exists and in $S_3$ none, so that transposition is not available. Nor is any other repair: in $S_3$ and in $S_4$ the permutations commuting with $(1\,2\,3)$ are only $e$, $(1\,2\,3)$ and $(1\,3\,2)$, all even, so the conjugators of $(1\,2\,3)$ to $(1\,3\,2)$, which form one coset of this set, all have the same sign, and the three found above are odd.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-double-transpositions-generate-a4 check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-double-transpositions-generate-a4 check=attacked,script -->
 **False: "for every $n \ge 4$, the products of two disjoint transpositions generate $A_n$".**
 
 *Why it is tempting.* They do for $n \ge 5$, and $S_4$ is the first group where they exist.
@@ -453,7 +455,7 @@ $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5)
 
 *Where the argument fails.* The proof for $n \ge 5$ produces the $3$-cycle $(c\,d\,e)$ as $(a\,b)(c\,d) \cdot (a\,b)(d\,e)$, which needs five distinct points $a, b, c, d, e$. With four points no $3$-cycle can be reached.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-k-cycles-generate-an check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-k-cycles-generate-an check=attacked,script -->
 **False: "for every $k$ with $3 \le k \le n$, the $k$-cycles generate $A_n$".**
 
 *Why it is tempting.* It holds for $k = 3$, and for $k = 5$ when $n \ge 5$ (Exercise 11).
@@ -462,7 +464,7 @@ $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5)
 
 *Where the argument fails.* An argument that the $k$-cycles generate a subgroup containing every $3$-cycle can be right, but the conclusion "so they generate $A_n$" also needs the $k$-cycles to lie in $A_n$, which holds only for odd $k$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-at-most-one-subgroup-of-index-two check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-at-most-one-subgroup-of-index-two check=attacked,script -->
 **False: "a group has at most one subgroup of index 2".**
 
 *Why it is tempting.* $S_n$ has exactly one, and every subgroup of index $2$ contains all squares, which looks restrictive.
@@ -471,7 +473,7 @@ $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5)
 
 *Where the argument fails.* Proof A for $S_n$ shows that a subgroup of index $2$ contains the subgroup generated by the squares, and uses that in $S_n$ that subgroup is already $A_n$, of index $2$; so there is no room for a second one. In $V_4$ every square is $e$, the subgroup generated by the squares is trivial and has index $4$, and three subgroups fit between it and $V_4$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-alternating-odd-subgroup-contains-a-transposition check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-alternating-odd-subgroup-contains-a-transposition check=attacked,script -->
 **False: "a subgroup of $S_n$ that is not contained in $A_n$ contains a transposition".**
 
 *Why it is tempting.* $S_n$ itself is generated by transpositions, and the half-even theorem makes such a subgroup look like a small copy of $S_n$, half even and half odd.
@@ -482,7 +484,7 @@ $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5)
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Decide which of the following permutations are even.
 
 (a) $(1\,2\,3\,4\,5\,6)$ in $S_6$.
@@ -508,13 +510,13 @@ The sign is multiplicative and a cycle of length $k$ has sign $(-1)^{k-1}$, so a
 
 (e) Each $3$-cycle is even and $(4\,5)$ is odd, so the product is odd, whatever it is. Multiplying out confirms it: the product is $(1\,2)(3\,4\,5)$.
 
-**Techniques.** None from the registry. Each sign is read off from the cycle type by [[grp.permutations.sign-formulas]], or from a factorisation by multiplicativity.
+**Techniques.** None from the registry. Each sign is read off from the cycle type, using the sign of a cycle ([[grp.permutations.sign-of-a-cycle]]) and multiplicativity, or from a factorisation by multiplicativity.
 
 **Where else.** The sign of the reversal for every $n$ is in [[grp.permutations.sign]]. Exercise 15 does the same for the symmetries of a regular polygon.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** List the cycle types of permutations in $S_6$ that are even, and for each give the number of permutations of that type. Check that the numbers add up to $|A_6|$.
 
 <details>
@@ -549,7 +551,7 @@ The total is $1 + 45 + 40 + 40 + 90 + 144 = 360 = 6!/2$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) For $n \ge 2$ the odd permutations of $S_n$ form a subgroup.
@@ -582,7 +584,7 @@ The total is $1 + 45 + 40 + 40 + 90 + 144 = 360 = 6!/2$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.04 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.04 form=prove marking=judged level=1 check=attacked -->
 **Exercise 4.** Prove directly from the definition of a normal subgroup (for every $g$ in the group and every $x$ in the subgroup, $g x g^{-1}$ lies in the subgroup) that $A_n$ is normal in $S_n$. Do not use kernels or indices.
 
 <details>
@@ -608,19 +610,24 @@ The same computation shows more: conjugate permutations have the same sign. (Con
 (a) Suppose $H$ contains an odd permutation. Show that $H$ has a subgroup of index $2$.
 (b) Show that if $|H|$ is odd then every element of $H$ is even.
 (c) Show that if $H$ has no subgroup of index $2$ then $H \le A_n$. Give an example of such an $H$ of even order.
+(d) Show that every permutation of odd order is even. Deduce that if $|H| = 2k$ with $k$ odd and $H$ contains an odd permutation, then the even elements of $H$ are exactly its elements of odd order.
 
 <details>
 <summary>Solution</summary>
 
-(a) Restrict the sign to $H$. This is a homomorphism $H \to \lbrace 1, -1 \rbrace$, and its image contains $-1$, the sign of the odd element; so it is onto. Its kernel $H \cap A_n$ is therefore a normal subgroup of $H$ with $H / (H \cap A_n)$ of order $2$, by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). So $H \cap A_n$ has index $2$ in $H$.
+(a) This is the first assertion of part 2 of [[grp.permutations.subgroup-half-even]], set here to be proved without looking back. The shortest proof restricts the sign to $H$. This is a homomorphism $H \to \lbrace 1, -1 \rbrace$, and its image contains $-1$, the sign of the odd element; so it is onto. Its kernel $H \cap A_n$ is therefore a normal subgroup of $H$ with $H / (H \cap A_n)$ of order $2$, by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). So $H \cap A_n$ has index $2$ in $H$.
 
-(b) If $H$ contained an odd permutation, it would have a subgroup of index $2$ by (a), and then $|H| = 2\,|H \cap A_n|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is even. So if $|H|$ is odd, $H$ contains no odd permutation.
+(b) If $H$ contained an odd permutation, then by (a) the subgroup $H \cap A_n$ would have index $2$ in $H$, and $|H| = 2\,|H \cap A_n|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is even. So if $|H|$ is odd, $H$ contains no odd permutation.
 
 (c) This is the contrapositive of (a). Example: $H = A_4$, of order $12$, lies in $A_4$ and has no subgroup of index $2$ by [[grp.permutations.an-has-no-subgroup-of-index-two]]. So does $A_n$ for any $n \ge 4$.
 
-**Techniques.** [[tech.show-normal-as-a-kernel]]: the subgroup of index $2$ in (a) is found as the kernel of the restricted sign, which makes it normal at no cost.
+(d) Let $g \in S_n$ have odd order $r$, so $r + 1$ is even and $g = g^{r+1} = \big(g^{(r+1)/2}\big)^2$. A square is even, since $\operatorname{sgn}(h^2) = \operatorname{sgn}(h)^2 = 1$. So $g$ is even.
 
-**Where else.** A group of order $2m$ with $m$ odd acts on itself by an odd permutation, so (a) produces a subgroup of index $2$ ([[grp.permutations.order-twice-odd]]). The general form for any subgroup of index $2$ is [[grp.cosets.index-two-meets-subgroup]].
+Now let $|H| = 2k$ with $k$ odd, and suppose $H$ contains an odd permutation. By (a) and Lagrange's theorem the set $E = H \cap A_n$ of even elements of $H$ is a subgroup of order $k$. The order of each element of $E$ divides $k$ ([[grp.cosets.lagrange]]), so it is odd. Conversely, an element of $H$ of odd order is even by the first part, so it lies in $E$. Hence $E$ is exactly the set of elements of $H$ of odd order, and the odd elements of $H$ are exactly those of even order. For example, in $S_3$, of order $6 = 2 \cdot 3$, the even elements $e$, $(1\,2\,3)$, $(1\,3\,2)$ have orders $1, 3, 3$ and the odd ones, the transpositions, have order $2$.
+
+**Techniques.** [[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the restricted sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange's theorem, and (d) writes an element of odd order as a square.
+
+**Where else.** A group of order $2k$ with $k$ odd acts on itself by an odd permutation, so (a) produces a subgroup of index $2$, and (d) says which elements it contains ([[grp.permutations.order-twice-odd]]). The general form of (a) for any subgroup of index $2$ is [[grp.cosets.index-two-meets-subgroup]].
 
 </details>
 
@@ -634,25 +641,25 @@ The same computation shows more: conjugate permutations have the same sign. (Con
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $\sigma = (1\,3\,4)(1\,5\,2)(1\,5\,6)$. (b) $\sigma = (1\,2\,5)^{-1}(1\,2\,6)(1\,2\,5)^{-1}(1\,2\,4)^{-1}(1\,2\,3)$. (c) $\sigma = (1\,2\,3)(3\,4\,5)(4\,5\,6)$. Other answers are possible; any product that multiplies out to $\sigma$ is correct.
+**Answer.** (a) $\sigma = (1\,3\,4)(1\,5\,2)(1\,5\,6)$. (b) $\sigma = (1\,2\,4)(1\,2\,3)^{-1}(1\,2\,5)^{-1}(1\,2\,6)(1\,2\,5)^{-1}$. (c) $\sigma = (1\,2\,3)(3\,4\,5)(4\,5\,6)$. Other answers are possible; any product of the permitted cycles that multiplies out to $\sigma$ is correct.
 
 (a) $\sigma$ has two cycles of even length, so it is even. A $4$-cycle is a product of three transpositions: $(1\,2\,3\,4) = (1\,4)(1\,3)(1\,2)$, by [[grp.permutations.cycle-as-transpositions]]. So $\sigma = (1\,4)(1\,3) \cdot (1\,2)(5\,6)$. The first pair shares the point $1$: $(1\,4)(1\,3) = (1\,3\,4)$, by the identity $(a\,b)(a\,c) = (a\,c\,b)$. The second pair is disjoint: $(1\,2)(5\,6) = (1\,5\,2)(1\,5\,6)$, by $(a\,b)(c\,d) = (a\,c\,b)(a\,c\,d)$.
 
-(b) Follow the induction of Exercise 8, moving $6$, then $5$, $4$, $3$ home. $\sigma(6) = 5$, so multiply on the left by $(1\,2\,6)^{-1}(1\,2\,5)$: this gives $(1\,5\,2\,3\,4)$, which fixes $6$. It sends $5 \mapsto 2$, so multiply by $(1\,2\,5)$: this gives $(2\,3\,4)$. It sends $4 \mapsto 2$, so multiply by $(1\,2\,4)$: this gives $(1\,2\,3)$. It sends $3 \mapsto 1$, so multiply by $(1\,2\,3)^{-1}$: this gives $e$. Hence
+(b) Rewrite each $3$-cycle of (a) in terms of the cycles $(1\,2\,i)$. Two identities do it. First, $(1\,5\,2) = (1\,2\,5)^{-1}$, since a $3$-cycle read backwards is its inverse. Second, for distinct $i, j \ge 3$,
 
-$$(1\,2\,3)^{-1}(1\,2\,4)(1\,2\,5)(1\,2\,6)^{-1}(1\,2\,5)\,\sigma = e,$$
+$$(1\,i\,j) = (1\,2\,j)\,(1\,2\,i)^{-1}:$$
 
-and solving for $\sigma$ gives the answer.
+the right-hand side applies $(1\,2\,i)^{-1} = (1\,i\,2)$ first, so it sends $1 \mapsto i \mapsto i$, $i \mapsto 2 \mapsto j$, $j \mapsto j \mapsto 1$ and $2 \mapsto 1 \mapsto 2$. With $(i, j) = (3, 4)$ and $(5, 6)$ this gives $(1\,3\,4) = (1\,2\,4)(1\,2\,3)^{-1}$ and $(1\,5\,6) = (1\,2\,6)(1\,2\,5)^{-1}$. Substituting the three rewritten factors into (a) gives the answer.
 
 (c) Compute the product from the right: $(4\,5\,6)$ sends $4 \mapsto 5$, $5 \mapsto 6$, $6 \mapsto 4$; then $(3\,4\,5)$; then $(1\,2\,3)$. The point $1$ goes to $2$; $2$ to $3$; $3$ to $4$; $4 \mapsto 5 \mapsto 3 \mapsto 1$; $5 \mapsto 6$; $6 \mapsto 4 \mapsto 5 \mapsto 5$. So the product is $(1\,2\,3\,4)(5\,6) = \sigma$. One way to find such a product: the cycles $(1\,2\,3)(3\,4\,5)$ make the $5$-cycle $(1\,2\,3\,4\,5)$, and multiplying it on the right by $(4\,5\,6)$ cuts it into $(1\,2\,3\,4)$ and joins $6$ to $5$.
 
-**Techniques.** [[tech.reduce-to-the-identity-by-generators]]: in (b) the permutation is multiplied by generators until each point in turn is fixed and the identity is reached.
+**Techniques.** None from the registry. Part (a) applies the two pairing identities of Proof A of [[grp.permutations.an-generated-by-3-cycles]], part (b) rewrites each factor by an identity, and part (c) multiplies out.
 
-**Where else.** The same procedure proves [[grp.permutations.an-generated-by-3-cycles]] (Proof B) and sorts a permutation by adjacent transpositions in [[grp.permutations.generators-of-sn]].
+**Where else.** The pairing in (a) is [[grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions]]; the rewriting in (b) is a hand-made case of part 1 of [[grp.permutations.smaller-generating-sets-of-an]], which Exercise 8 proves by another route.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** The lines below, in the wrong order, make up a proof of the following step: *if $n \ge 3$ and every even permutation of $\lbrace 1, \dots, n-1 \rbrace$ is a product of $3$-cycles, then so is every even permutation of $\lbrace 1, \dots, n \rbrace$.* Put the lines that belong in order; two lines do not belong.
 
 - A. Let $\sigma \in A_n$, where $n \ge 3$.
@@ -679,7 +686,7 @@ Line E starts a different proof (Proof A of [[grp.permutations.an-generated-by-3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.08 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.08 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Here is a proof, with one step missing, that for $n \ge 3$ the cycles $(1\,2\,i)$, $3 \le i \le n$, generate $A_n$.
 
 *Proof.* Induction on $n$. For $n = 3$, $A_3 = \lbrace e, (1\,2\,3), (1\,2\,3)^2 \rbrace$. Let $n \ge 4$, let $H$ be the subgroup generated by the cycles $(1\,2\,i)$ for $3 \le i \le n$, and let $\sigma \in A_n$. Put $m = \sigma(n)$.
@@ -704,13 +711,15 @@ Supply the missing step. Your $\rho$ must be written in terms of the cycles $(1\
 
 A tempting single formula, $\rho = (1\,2\,n)^{-1}(1\,2\,m)$ for every $m \ne n$, fails for $m = 1$ and $m = 2$: then $(1\,2\,m)$ is not a $3$-cycle.
 
+*Marking rule.* Other answers are correct. An answer is accepted if, for each value of $m$, its $\rho$ is written as a product of the cycles $(1\,2\,i)$, $3 \le i \le n$, and their inverses, and satisfies $\rho(m) = n$; both are checked by reading the product and evaluating it at $m$.
+
 **Techniques.** [[tech.reduce-to-the-identity-by-generators]]: one generator, or a product of two, moves the point $n$ home and the rest is handled by induction.
 
 **Where else.** Exercise 7, with all $3$-cycles available; [[grp.permutations.generators-of-sn]], with adjacent transpositions. The proof in this lesson of the same statement conjugates instead ([[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the wrong step in the following argument, and decide whether its conclusion is true.
 
 *Claim.* Any two $3$-cycles of $S_4$ are conjugate by an element of $A_4$.
@@ -739,7 +748,7 @@ The argument is correct for $n \ge 5$; it is the proof of [[grp.permutations.thr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $P_n$ denote the set of products of two disjoint transpositions in $S_n$ (empty when $n \le 3$). For each $n$ from $1$ to $5$, find the subgroup of $S_n$ generated by $P_n$, and say whether it is $A_n$.
 
 <details>
@@ -749,7 +758,7 @@ The argument is correct for $n \ge 5$; it is the proof of [[grp.permutations.thr
 
 *$n \le 3$.* A product of two disjoint transpositions needs four points. The empty set generates the trivial subgroup. $A_1 = A_2 = \lbrace e \rbrace$, but $A_3$ has order $3$.
 
-*$n = 4$.* The products of two different members of $D_4$ are computed in the non-example of this lesson: each is the third member. Each member is its own inverse. So $V = P_4 \cup \lbrace e \rbrace$ is closed under products and inverses and is the subgroup generated, of order $4 \ne 12$.
+*$n = 4$.* The products of two different members of $P_4$ are computed in the non-example of this lesson: each is the third member. Each member is its own inverse. So $V = P_4 \cup \lbrace e \rbrace$ is closed under products and inverses and is the subgroup generated, of order $4 \ne 12$.
 
 *$n = 5$.* The products of two disjoint transpositions are even, so they generate a subgroup of $A_5$. It contains every $3$-cycle, since $(c\,d\,e) = (a\,b)(c\,d) \cdot (a\,b)(d\,e)$ where $a, b$ are the two other points; for example $(1\,2)(3\,4) \cdot (1\,2)(4\,5) = (3\,4\,5)$. The $3$-cycles generate $A_5$.
 
@@ -759,7 +768,7 @@ The argument is correct for $n \ge 5$; it is the proof of [[grp.permutations.thr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $2 \le m \le n$. Prove that the $m$-cycles of $S_n$ generate $A_n$ if $m$ is odd, and generate $S_n$ if $m$ is even.
 
 <details>
@@ -785,7 +794,7 @@ using $t^{-1} = t$, the relabelling formula, and $\sigma(1) = 2$, $\sigma(2) = 3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Prove that $A_n$ is abelian if and only if $n \le 3$, and that for $n \ge 4$ the centre of $A_n$ is $\lbrace e \rbrace$.
 
 <details>
@@ -797,17 +806,17 @@ using $t^{-1} = t$, the relabelling formula, and $\sigma(1) = 2$, $\sigma(2) = 3
 
 $$g z g^{-1}(a) = g(z(g^{-1}(a))) = g(z(a)) = g(b) = c,$$
 
-while $z(a) = b \ne c$. So $g z g^{-1} \ne z$, that is, $z$ does not commute with $g \in A_n$. Hence the only element of $A_n$ commuting with every element of $A_n$ is $e$: $Z(A_n) = \lbrace e \rbrace$ ([[grp.cosets.centre]]).
+while $z(a) = b \ne c$. So $g z g^{-1} \ne z$, that is, $z$ does not commute with $g \in A_n$. Hence the only element of $A_n$ commuting with every element of $A_n$ is $e$. The centre $Z(A_n)$ is by definition the set of elements of $A_n$ that commute with every element of $A_n$ ([[grp.cosets.centre]]), so $Z(A_n) = \lbrace e \rbrace$.
 
 *Not abelian for $n \ge 4$.* An abelian group equals its centre, and $A_n$ has more than one element. (Concretely, $(1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$ while $(1\,2\,4)(1\,2\,3) = (1\,4)(2\,3)$.)
 
-**Techniques.** [[tech.conjugate-by-relabelling]]: the conjugate $g z g^{-1}$ is tested at one point, chosen so that $g$ fixes the point and moves its image.
+**Techniques.** None from the registry. The solution does not relabel a cycle: it evaluates $g z g^{-1}$ at one point $a$, with $g$ chosen to fix $a$ and to move $z(a)$, so that $g z g^{-1}$ sends $a$ to $g(z(a)) \ne z(a)$.
 
 **Where else.** The centre of $S_n$ in [[grp.permutations.centre-of-sn]], with a transposition in place of the $3$-cycle; [[grp.permutations.an-simple]] for $n \ge 5$ gives a second reason, since a non-trivial centre would be a proper normal subgroup.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** (a) Let $n \ge 5$. Show that every $3$-cycle is a commutator $[x, y]$ of two elements $x, y$ of $A_n$.
 (b) Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. Show that every commutator of two elements of $A_4$ lies in $V$, and that the commutators of elements of $A_4$ generate $V$.
 (c) Deduce that no $3$-cycle is a commutator of two elements of $A_4$.
@@ -831,15 +840,17 @@ while $z(a) = b \ne c$. So $g z g^{-1} \ne z$, that is, $z$ does not commute wit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** For each group $G$ below, find the least $m$ such that $A_m$ has a subgroup isomorphic to $G$, and give such a subgroup.
 
-(a) $G = S_2$. (b) $G = S_3$. (c) $G = C_4$. (d) $G = S_4$.
+(a) $G = S_2$. (b) $G = S_3$. (c) $G = C_4$, the cyclic group of order $4$. (d) $G = S_4$.
 
 <details>
 <summary>Solution</summary>
 
 **Answer.** (a) $m = 4$: $\lbrace e, (1\,2)(3\,4) \rbrace$. (b) $m = 5$: the image of $S_3$ in the example $S_n$ inside $A_{n+2}$. (c) $m = 6$: the subgroup generated by $(1\,2\,3\,4)(5\,6)$. (d) $m = 6$: the image of $S_4$ under $\sigma \mapsto \sigma$ or $\sigma(5\,6)$.
+
+*Marking rule.* The value of $m$ is marked by the rule. Any subgroup of $A_m$ isomorphic to $G$ is accepted: for (a) and (c), any subgroup generated by one even permutation of order $2$ or $4$; for (b) and (d), any subgroup given as the image of an injective homomorphism from $G$ into $A_m$, such as the one of the example.
 
 The example in this lesson embeds $S_n$ in $A_{n+2}$, which gives the upper bounds in (a), (b) and (d). In each case we show that no smaller $m$ works.
 
@@ -857,7 +868,7 @@ The example in this lesson embeds $S_n$ in $A_{n+2}$, which gives the upper boun
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.15 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.15 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Label the vertices of a regular $n$-gon $1, \dots, n$ in order, $n \ge 3$, so that its symmetries form a subgroup $D$ of $S_n$ of order $2n$. Find which symmetries are even permutations of the vertices, and find all $n$ for which $D \le A_n$.
 
 <details>
@@ -880,7 +891,7 @@ The example in this lesson embeds $S_n$ in $A_{n+2}$, which gives the upper boun
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.16 form=explore marking=judged level=3 check=attacked -->
 **Exercise 16.** For which $n$ does $A_n$ contain an element of order $n$?
 
 (a) Settle the question for odd $n$.
@@ -921,7 +932,7 @@ If $a \ge 2$, the left side is at least $3 \cdot 2 = 6$; if $a = 1$, it is $m - 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $n \ge 3$. Prove that $A_n$ is generated by two elements:
 
 (a) by $(1\,2\,3)$ and $(1\,2\,\dots\,n)$ when $n$ is odd;
@@ -948,7 +959,7 @@ So $(1\,2\;\,j{+}1) \in H$. By part 1 of [[grp.permutations.smaller-generating-s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.18 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.18 form=prove marking=judged level=4 check=attacked -->
 **Exercise 18.** Let $n \ge 3$ and let $T$ be a set of $3$-cycles in $S_n$. Suppose that the subgroup $G$ generated by $T$ is transitive on $\lbrace 1, \dots, n \rbrace$: for any two points $i, j$ some element of $G$ sends $i$ to $j$. Prove that $G = A_n$.
 
 <details>
@@ -958,11 +969,11 @@ $G \le A_n$, since $3$-cycles are even. For a subset $\Omega$ of the points, say
 
 $T$ is not empty, since the trivial group is not transitive on $n \ge 3$ points. If $t \in T$ moves the points $a, b, c$, then $\lbrace a, b, c \rbrace$ is full: its only $3$-cycles are $t$ and $t^{-1}$. So full sets with at least $3$ points exist; let $\Omega$ be one of largest size. If $\Omega$ is all of $\lbrace 1, \dots, n \rbrace$, then $G$ contains every $3$-cycle and $G = A_n$ ([[grp.permutations.an-generated-by-3-cycles]]). Suppose not; we derive a contradiction.
 
-*Some $t \in T$ moves points both inside and outside $\Omega$.* Otherwise each $t \in T$ either moves only points of $\Omega$ or moves none, so each maps $\Omega$ onto itself, and then so does every element of $G$. A point of $\Omega$ could then never be sent outside $\Omega$, against transitivity.
+*Some $t \in T$ moves points both inside and outside $\Omega$.* Otherwise each $t \in T$ either moves only points of $\Omega$ or moves no point of $\Omega$, so each maps $\Omega$ onto itself, and then so does every element of $G$. A point of $\Omega$ could then never be sent outside $\Omega$, against transitivity. Such a $t$ moves either two points of $\Omega$ and one outside, or one point of $\Omega$ and two outside. The first is Case 1, since $t \in G$; the second is Case 2, which produces a $3$-cycle of $G$ to which Case 1 applies.
 
-*Case 1: $t$ moves two points $a, b$ of $\Omega$ and one point $x$ outside.* Then $t$ is $(a\,b\,x)$ or $(a\,x\,b) = (a\,b\,x)^{-1}$, so $(a\,b\,x) \in G$. Let $\Omega' = \Omega \cup \lbrace x \rbrace$. By part 1 of [[grp.permutations.smaller-generating-sets-of-an]], transported to the points of $\Omega'$ with $a, b$ in the roles of $1, 2$ ([[grp.permutations.sym-depends-only-on-cardinality]]), the even permutations of $\Omega'$ are generated by the $3$-cycles $(a\,b\,y)$ with $y \in \Omega' \setminus \lbrace a, b \rbrace$. Those with $y \in \Omega$ are in $G$ because $\Omega$ is full, and $(a\,b\,x) \in G$. So every $3$-cycle on $\Omega'$, being an even permutation of $\Omega'$, lies in $G$: $\Omega'$ is full and larger than $\Omega$, a contradiction.
+*Case 1: some $3$-cycle $u \in G$ moves two points $a, b$ of $\Omega$ and one point $x$ outside.* Then $u$ is $(a\,b\,x)$ or $(a\,x\,b) = (a\,b\,x)^{-1}$, so $(a\,b\,x) \in G$. Let $\Omega' = \Omega \cup \lbrace x \rbrace$. By part 1 of [[grp.permutations.smaller-generating-sets-of-an]], transported to the points of $\Omega'$ with $a, b$ in the roles of $1, 2$ ([[grp.permutations.sym-depends-only-on-cardinality]]), the even permutations of $\Omega'$ are generated by the $3$-cycles $(a\,b\,y)$ with $y \in \Omega' \setminus \lbrace a, b \rbrace$. Those with $y \in \Omega$ are in $G$ because $\Omega$ is full, and $(a\,b\,x) \in G$. So every $3$-cycle on $\Omega'$, being an even permutation of $\Omega'$, lies in $G$: $\Omega'$ is full and larger than $\Omega$, a contradiction.
 
-*Case 2: $t$ moves one point $a$ of $\Omega$ and two points outside.* Name the outside points so that $t = (a\,x\,y)$. Since $|\Omega| \ge 3$, choose distinct $b, c \in \Omega \setminus \lbrace a \rbrace$; then $g = (a\,b\,c) \in G$. By [[grp.permutations.conjugation-relabels]], $s = g t g^{-1} = (b\,x\,y) \in G$. Now compute $t s^{-1} = (a\,x\,y)(b\,y\,x)$ from the right: $a \mapsto a \mapsto x$, $x \mapsto b \mapsto b$, $b \mapsto y \mapsto a$, $y \mapsto x \mapsto y$. So $t s^{-1} = (a\,x\,b) \in G$, a $3$-cycle moving two points of $\Omega$ and one outside, and Case 1 gives the contradiction.
+*Case 2: $t$ moves one point $a$ of $\Omega$ and two points outside.* Name the outside points so that $t = (a\,x\,y)$. Since $|\Omega| \ge 3$, choose distinct $b, c \in \Omega \setminus \lbrace a \rbrace$; then $g = (a\,b\,c) \in G$. By [[grp.permutations.conjugation-relabels]], $s = g t g^{-1} = (b\,x\,y) \in G$. Now compute $t s^{-1} = (a\,x\,y)(b\,y\,x)$ from the right: $a \mapsto a \mapsto x$, $x \mapsto b \mapsto b$, $b \mapsto y \mapsto a$, $y \mapsto x \mapsto y$. So $t s^{-1} = (a\,x\,b)$ is a $3$-cycle of $G$ moving the two points $a, b$ of $\Omega$ and the point $x$ outside, and Case 1, applied to $u = t s^{-1}$, gives the contradiction.
 
 So $\Omega$ is everything, and $G = A_n$.
 
@@ -972,7 +983,7 @@ So $\Omega$ is everything, and $G = A_n$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.19 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.alternating-group.19 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 19.** True or false? Give a proof or a witness.
 
 (a) For $n \ge 2$, every subgroup of $S_n$ of order $2$ lies in $A_n$.
@@ -988,7 +999,7 @@ So $\Omega$ is everything, and $G = A_n$.
 
 (a) $\lbrace e, (1\,2) \rbrace$ has order $2$ and contains an odd permutation.
 
-(b) Let $N \trianglelefteq S_n$ contain a transposition. All transpositions are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $N$ contains all of them, and they generate $S_n$ ([[grp.permutations.generators-of-sn]]). So $N = S_n$.
+(b) Let $N$ be a normal subgroup of $S_n$ that contains a transposition. All transpositions are conjugate in $S_n$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $N$ contains all of them, and they generate $S_n$ ([[grp.permutations.generators-of-sn]]). So $N = S_n$.
 
 (c) Squares are even, since $\operatorname{sgn}(g^2) = \operatorname{sgn}(g)^2 = 1$, so they generate a subgroup of $A_n$. For $n \ge 3$ every $3$-cycle is a square, $(a\,b\,c) = (a\,c\,b)^2$, so the subgroup is $A_n$. For $n \le 2$, $A_n = \lbrace e \rbrace$, and the squares are all $e$ (in $S_2$, $(1\,2)^2 = e$).
 
@@ -1004,7 +1015,7 @@ So $\Omega$ is everything, and $G = A_n$.
 
 ## Techniques in this lesson
 
-**[[tech.show-normal-as-a-kernel]]: prove that a subgroup is normal by finding a homomorphism with that kernel.** Used in [[grp.permutations.alternating-group.proof-kernel-of-the-sign]], in [[grp.permutations.subgroup-half-even.proof-restrict-the-sign]] and in Exercise 5. Exercise 4 proves the same normality from the definition instead. Where else: [[grp.homs.kernel-normal]]; the special linear group as the kernel of the determinant ([[grp.linear.order-of-gl]]); the derived subgroup as the kernel of every map to an abelian group ([[grp.solvable.derived-subgroup]]).
+**[[tech.show-normal-as-a-kernel]]: prove that a subgroup is normal by finding a homomorphism with that kernel.** Used in [[grp.permutations.alternating-group.proof-kernel-of-the-sign]], and in [[grp.permutations.subgroup-half-even.proof-restrict-the-sign]], which Exercise 5(a) repeats. Exercise 4 proves the same normality from the definition instead. Where else: [[grp.homs.kernel-normal]]; the special linear group as the kernel of the determinant ([[grp.linear.order-of-gl]]); the derived subgroup as the kernel of every map to an abelian group ([[grp.solvable.derived-subgroup]]).
 
 **[[tech.partition-and-compare-sizes]]: split a finite set into pieces matched by bijections.** Used in [[grp.permutations.alternating-group.proof-multiply-by-a-transposition]] and [[grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element]], where the even and odd halves are matched by multiplication by one odd element. Where else: the cosets of a subgroup in the proof of [[grp.cosets.lagrange]]; the orbits of [[grp.actions.orbit-stabiliser]].
 
@@ -1012,9 +1023,9 @@ So $\Omega$ is everything, and $G = A_n$.
 
 **[[tech.reach-a-known-generating-set]]: build every member of a set already known to generate.** Used in [[grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions]] (from transpositions to $3$-cycles), in [[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]], and in Exercises 10, 17 and 18. Where else: [[grp.permutations.generators-of-sn]], [[grp.permutations.transposition-and-n-cycle]].
 
-**[[tech.reduce-to-the-identity-by-generators]]: multiply by generators until a point is fixed, then induct.** Used in [[grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct]] and in Exercises 6(b), 7 and 8. Where else: the sorting proof of [[grp.permutations.generators-of-sn]]; row reduction for matrices.
+**[[tech.reduce-to-the-identity-by-generators]]: multiply by generators until a point is fixed, then induct.** Used in [[grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct]] and in Exercises 7 and 8. Where else: the sorting proof of [[grp.permutations.generators-of-sn]]; row reduction for matrices.
 
-**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the conjugator to its entries.** Used in [[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]], in [[grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition]], and in Exercises 9, 12, 17 and 18. The proof for $3$-cycles in $A_n$ adds a second move that is not in the registry: when the conjugator has the wrong parity, multiply it by an odd permutation that commutes with the element being conjugated. Where else: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.splitting-by-centraliser]].
+**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the conjugator to its entries.** Used in [[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]], in [[grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition]], and in Exercises 9, 17 and 18. The proof for $3$-cycles in $A_n$ adds a second move that is not in the registry: when the conjugator has the wrong parity, multiply it by an odd permutation that commutes with the element being conjugated. Where else: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.splitting-by-centraliser]].
 
 **[[tech.catch-one-generator-and-conjugate]]: a normal subgroup containing one member of a generating class is everything.** Used in Exercise 11 ($3$-cycles) and Exercise 19(b) (transpositions). Where else: [[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.an-simple]].
 
@@ -1024,7 +1035,7 @@ So $\Omega$ is everything, and $G = A_n$.
 
 **[[tech.look-at-the-smallest-case]]: work the small cases in full before guessing.** Used in Exercise 16. Where else: [[grp.permutations.false-3-cycles-conjugate-in-every-an]], whose witnesses are the smallest cases; [[grp.permutations.landau-function]].
 
-Exercises 1, 2, 3, 4, 14 and 15 use none of these techniques; each says so in its solution, with what it does in their place.
+Exercises 1, 2, 3, 4, 6, 12, 14 and 15 use none of these techniques; each says so in its solution, with what it does in their place.
 
 ## Connections
 
@@ -1039,8 +1050,28 @@ Exercises 1, 2, 3, 4, 14 and 15 use none of these techniques; each says so in it
 
 **Written.** By one agent on 4 December 2026, from the blueprint entry for this lesson. Nothing in this file has been read by a mathematician.
 
-**Attack.** Not yet attacked: no second agent has re-derived the proofs and solutions. Every unit is marked `script` or `none` accordingly.
+**Attack.** One round so far (below). Round 1 read every unit, so every unit is marked `attacked`, except Exercise 5, which gained a new part (d) and is marked `none`, and Exercise 6, whose part (b) has a new solution and is marked `script`; round 2 should examine both. Units whose concrete claims the script asserts also carry `script`.
 
-**Script.** `checks/alternating.py` first asserts its composition rule against a product computed by hand, then asserts the concrete claims of the units marked `script`: the pair (the two sign tables and all eighteen products); the examples ($A_3$ and $A_4$ listed and the non-commuting pair; $A_5$ by type, odd types included; the products of $3$-cycles, the overlapping-$3$-cycle formula for cycles of length up to $11$; the dihedral group of the square and its even part; the embedding of $S_n$ in $A_{n+2}$ for $n \le 5$, checked to be an injective homomorphism into $A_{n+2}$, and the six elements listed for $n = 3$; $A_4$ and its elements of order $2$); the witnesses of the six false statements (including the three conjugators in $S_4$ and the subgroup generated by the $4$-cycles of $S_4$); and the answers of Exercises 1, 2, 3, 6, 8, 9, 10, 13, 14, 15 and 19. Exercise 13 is marked `script` because its concrete claims are asserted: the identity of part (a) for every choice of five distinct letters in $S_5$, and in part (b) the commutator, its conjugates, $V$ normal in $A_4$, and the set of all commutators of $A_4$, computed by brute force. In Exercises 3 and 19 the general parts are checked on instances, the witnesses in full.
+**Script.** `checks/alternating.py` first asserts its composition rule against a product computed by hand, then asserts the concrete claims of the units marked `script`: the pair (the two sign tables, all eighteen products, and that the odd half of $S_4$ is both the left and the right coset of $(1\,2)$); the examples ($A_3$ and $A_4$ listed and the non-commuting pair; $A_5$ by type, odd types included; the products of $3$-cycles, the overlapping-$3$-cycle formula for cycles of length up to $11$; the dihedral group of the square and its even part; the embedding of $S_n$ in $A_{n+2}$ for $n \le 5$, checked to be an injective homomorphism into $A_{n+2}$, and the six elements listed for $n = 3$; $A_4$ and its elements of order $2$); the witnesses of the six false statements (including the three conjugators in $S_4$, the centraliser of $(1\,2\,3)$ in $S_3$ and in $S_4$, and the subgroup generated by the $4$-cycles of $S_4$); and the answers of Exercises 1, 2, 3, 6, 8, 9, 10, 13, 14, 15 and 19. For Exercise 6(b) it asserts the identity $(1\,i\,j) = (1\,2\,j)(1\,2\,i)^{-1}$ for all distinct $i, j$ in $\lbrace 3, \dots, 6 \rbrace$ and the final product. Exercise 13 is marked `script` because its concrete claims are asserted: the identity of part (a) for every choice of five distinct letters in $S_5$, and in part (b) the commutator, its conjugates, $V$ normal in $A_4$, and the set of all commutators of $A_4$, computed by brute force. In Exercises 3 and 19 the general parts are checked on instances, the witnesses in full.
 
-The script also checks instances that do not earn the mark `script` for general statements: the generation theorems and the smaller generating sets for $3 \le n \le 8$ (parts 1 and 2) and $5 \le n \le 8$ (part 3); the letter identities used in the proofs, for every choice of distinct letters in $S_6$; the half-even theorem for every subgroup generated by two elements of $S_4$; the uniqueness of the subgroup of index $2$ and the absence of one in $A_n$, by listing the subgroups generated by two elements of $S_4$, $A_4$ and $A_5$; conjugacy of $3$-cycles in $A_5$ and $A_6$; the theorem on commutators for $n \le 5$; Exercise 11 for $3 \le m \le n \le 7$; Exercise 16, parts (a) and (b) in full and the answer of part (c) for every $n \le 40$; Exercise 17, its conjugation identities and generation for $3 \le n \le 9$; Exercise 12 for $n \le 6$; and Exercise 18 for random sets of $3$-cycles with $n \le 7$.
+The script also checks instances that do not earn the mark `script` for general statements: the generation theorems and the smaller generating sets for $3 \le n \le 8$ (parts 1 and 2) and $5 \le n \le 8$ (part 3); the letter identities used in the proofs, for every choice of distinct letters in $S_6$; the count of $3$-cycles that Proof A of the generation theorem produces from every shortest factorisation into transpositions of every even permutation with $n \le 5$, which lies between $(n - c)/2$ and $n - c$ and exceeds $n - 2$ for some, with the two witnesses of the comparison paragraph; the half-even theorem for every subgroup generated by two elements of $S_4$; the uniqueness of the subgroup of index $2$ and the absence of one in $A_n$, by listing the subgroups generated by two elements of $S_4$, $A_4$ and $A_5$; conjugacy of $3$-cycles in $A_5$ and $A_6$; the theorem on commutators for $n \le 5$; Exercise 5(d) for $n \le 6$, and for the cyclic subgroups and the subgroups generated by two elements of $S_4$, and for the cyclic subgroups of $S_5$ and a sample of its two-generated subgroups (the second generator among the first $40$ elements in sorted order); Exercise 11 for $3 \le m \le n \le 7$; Exercise 16, parts (a) and (b) in full and the answer of part (c) for every $n \le 40$; Exercise 17, its conjugation identities and generation for $3 \le n \le 9$; Exercise 12 for $n \le 6$; and Exercise 18 for random sets of $3$-cycles with $n \le 7$.
+
+### Attack, round 1 (2026-12-05)
+
+A second agent, given only this file, read every unit, re-derived every proof and solution by hand and recomputed the concrete claims with its own scripts, composing right to left: the sign tables of $S_3$ and $S_4$, the type counts for $A_5$ and $A_6$, Exercises 1(c), 1(e), 6 (every step), 11 (for $3 \le m \le n \le 6$), 14, 15, 16, 17 and 19(d), the odd-cycle identity, the commutators of $A_4$, the three conjugators in $S_4$, and the letter identities of Part 3, Exercise 13(a) and Exercise 18. It found Exercise 7 to have exactly one order, with both decoy lines failing to belong, and Exercise 9 to have exactly one bad step. It raised 13 objections: 1 *error*, 2 *gap*, 2 *unclear*, 8 *nit*. Each was re-derived before it was accepted. None is open, and no unit is disputed.
+
+1. *error*, [[grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct]] (the comparison paragraph) and the front-matter reason for [[grp.permutations.minimal-transposition-length]]. The paragraph said that Proof A, applied to a shortest factorisation, uses $(n - c(\sigma))/2$ $3$-cycles, fewer than $n - 2$; witnesses $(1\,2)(3\,4)$ in $S_4$ (two are needed) and $(1\,2\,3\,4\,5) = (1\,2)(3\,5) \cdot (2\,5)(3\,4)$ (four, more than $3$). Fixed: the paragraph now says that Proof A gives at most $m$ $3$-cycles from $m$ transpositions, and at least $m/2$ when no pair is equal, as in a shortest factorisation; that from a shortest factorisation the count can exceed $n - 2$, and gives both witnesses; the front-matter reason says the same. The script asserts the range for every shortest factorisation with $n \le 5$ and both witnesses, and its comment no longer repeats the false claim.
+2. *gap*, [[grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions]]. Labelled a proof of the whole theorem, it does not prove the bound $n - 2$. Fixed: a closing paragraph says that it proves generation only and that the bound comes from Proof B; the comparison says the same.
+3. *unclear*, [[x.grp.permutations.alternating-group.10]]. The solution for $n = 4$ wrote $D_4$, undefined and clashing with the dihedral group. Fixed: $P_4$.
+4. *gap*, [[x.grp.permutations.alternating-group.18]]. Case 2 handed a $3$-cycle of $G$, not of $T$, to Case 1, which was stated for $t \in T$; and "moves none" should have been "moves no point of $\Omega$". Fixed: Case 1 is stated for any $3$-cycle $u \in G$ with two points in $\Omega$ and one outside, the step before the cases says which case each $t$ falls in, Case 2 applies Case 1 to $u = t s^{-1}$, and the wording is corrected.
+5. *unclear*, [[x.grp.permutations.alternating-group.06]]. Part (b) referred forward to Exercise 8 and gave away its missing step. Fixed: (b) is now solved by rewriting the $3$-cycles of (a) with $(1\,5\,2) = (1\,2\,5)^{-1}$ and $(1\,i\,j) = (1\,2\,j)(1\,2\,i)^{-1}$, which is proved in place; the answer is now $(1\,2\,4)(1\,2\,3)^{-1}(1\,2\,5)^{-1}(1\,2\,6)(1\,2\,5)^{-1}$, its tag changed to none from the registry, and the script asserts the identity and the product. The unit is marked `script` only, since part (b) has a new solution.
+6. *nit*, Exercises 3, 8, 14, 15 and 19 (`marking=rule`). Fixed for Exercises 8 and 14: each now states a marking rule ($\rho$ a product of the given cycles and their inverses with $\rho(m) = n$; any subgroup of $A_m$ isomorphic to $G$, with how to recognise one). Answered for Exercises 3 and 19: they are `true-false`, for which the format marks the verdict by rule and puts the reason in the solution. Answered for Exercise 15: it is `compute` with a definite answer (the set of $n$ and the signs by type).
+7. *nit*, [[x.grp.permutations.alternating-group.05]]. Part (a) restates part 2 of [[grp.permutations.subgroup-half-even]] and its solution is that theorem's Proof A. Answered: (a) is kept, because it is a standard exercise on this topic and (b) and (c) build on it; its solution now says that it is part 2 of the theorem, set to be proved without looking back; a new part (d), that a permutation of odd order is even and that in a subgroup of order $2k$, $k$ odd, with an odd element the even elements are those of odd order, gives the exercise content the theorem does not have. The unit is marked `none`, since (d) has not been attacked.
+8. *nit*, [[x.grp.permutations.alternating-group.12]]. The tag [[tech.conjugate-by-relabelling]] did not match a solution that evaluates $g z g^{-1}$ at one point. Fixed: the tag is replaced by "None from the registry" with a sentence on what the solution does, and Exercise 12 is removed from that technique's entry in the Techniques section and from the front-matter reason for [[grp.permutations.conjugation-relabels]].
+9. *nit*, front-matter `assumes` reasons and Exercise 1's Techniques line. Fixed: the reason for [[grp.permutations.order-from-cycle-type]] no longer cites Exercise 9; the reason for [[grp.permutations.conjugation-relabels]] cites Exercises 9, 11, 17 and 18 and not 12; the reason for [[grp.permutations.sign-of-a-cycle]] adds the example of $A_5$ and Exercises 1, 2 and 6; Exercise 1 cites [[grp.permutations.sign-of-a-cycle]].
+10. *nit*, *Uses* lists of [[grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements]], [[grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle]] and [[grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element]]. Fixed: they now list [[grp.permutations.sign-of-a-cycle]] and [[grp.permutations.alternating-group]], [[grp.permutations.sign]], and [[grp.permutations.alternating-group]] respectively.
+11. *nit*, [[grp.permutations.alternating-group.proof-multiply-by-a-transposition]]. "$tA_n = A_n t$" alone does not give $gA_n = A_n g$ for every $g$. Fixed: the proof now says that the left and the right cosets are both $\lbrace A_n, O \rbrace$, so $gA_n$ and $A_n g$ are each the one containing $g$.
+12. *nit*, [[grp.permutations.pair-alternating-halves-of-s3-and-s4]]. The note claimed the odd half is $A(1\,2)$ "by the right-hand products in Case 1" for both cases. Fixed: the note gives the reason for both cases (right multiplication by $(1\,2)$ also changes the sign and is its own inverse) and cites Case 1 only as an illustration; the script already asserted the right coset for $S_4$.
+13. *nit*, symbols and wording. $C_4$ (Exercise 14), $Z(\cdot)$ (Exercise 12) and $\trianglelefteq$ (Proof A of the main theorem) were not introduced, and [[grp.permutations.false-3-cycles-conjugate-in-every-an]] said "so there is no transposition commuting with $(1\,2\,3)$", which counting points does not give. Fixed: each symbol is now said in words where it first appears (and $\trianglelefteq$ in Exercise 19(b) is replaced by words); the false statement now says that in $S_3$ and $S_4$ the centraliser of $(1\,2\,3)$ is $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, all even, so every conjugator has the sign of the three odd ones found; the script asserts both centralisers and the coset.
+
+*The attacker's open question on circularity.* The attacker could not check from this file whether the proof of [[grp.permutations.sign-is-unique]] uses the theorem that $A_n$ is the only subgroup of index $2$, which would make [[grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign]] circular. The fixer read that unit and its proof, [[grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate]], in lesson 05. The proof uses only [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]] and [[grp.homs.homomorphism]]; its closing note mentions a route through the commutators of this lesson but sets it aside and does not use it. So Proof B here is not circular, and its comparison paragraph now says so. Only that unit and its proof were read, not everything they depend on.

@@ -202,8 +202,7 @@ for n in range(3, 9):
     assert gen(list(three_cycles(n)), n) == A
 print("ok  grp.permutations.an-generated-by-3-cycles (instances 3 <= n <= 8)")
 
-# the algorithm of Proof B uses at most n - 2 three-cycles; Proof A with a shortest
-# factorisation uses (n - c)/2
+# the algorithm of Proof B uses at most n - 2 three-cycles (Proof A's count is checked below)
 def proof_b_factors(sigma):
     n = len(sigma)
     count = 0
@@ -226,6 +225,61 @@ for n in range(3, 8):
         assert proof_b_factors(s) <= n - 2
         assert (n - len(cycles(s))) % 2 == 0
 print("ok  grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct (algorithm, n <= 7)")
+
+# the comparison paragraph inside grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct:
+# Proof A turns m transpositions into between m/2 and m three-cycles; from a shortest factorisation
+# (m = n - c) the count can exceed n - 2.
+uid = "grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct"
+
+
+def proof_a_count(ts):
+    total = 0
+    for t, u in zip(ts[0::2], ts[1::2]):
+        shared = len(set(t) & set(u))
+        total += {2: 0, 1: 1, 0: 2}[shared]
+    return total
+
+
+def shortest_factorisations(sigma):
+    n = len(sigma)
+    m = n - len(cycles(sigma))
+    trans = list(combinations(range(1, n + 1), 2))
+    tp = {t: cyc(n, t) for t in trans}
+    out = []
+
+    def rec(prefix, current):
+        if len(prefix) == m:
+            if current == sigma:
+                out.append(tuple(prefix))
+            return
+        for t in trans:
+            rec(prefix + [t], compose(current, tp[t]))
+
+    rec([], ident(n))
+    return m, out
+
+
+exceeds = False
+for n in range(3, 6):
+    for sig in An(n):
+        m, facts = shortest_factorisations(sig)
+        assert facts and m % 2 == 0
+        counts = {proof_a_count(f) for f in facts}
+        assert min(counts) >= m // 2 and max(counts) <= m
+        if max(counts) > n - 2:
+            exceeds = True
+assert exceeds
+five = cyc(5, (1, 2, 3, 4, 5))
+wit = [(1, 2), (3, 5), (2, 5), (3, 4)]
+assert mul(*[cyc(5, t) for t in wit]) == five and 5 - len(cycles(five)) == 4 == len(wit)
+assert proof_a_count(wit) == 4 > 5 - 2
+assert proof_a_count([(1, 2), (1, 2)]) == 0  # an equal pair gives the empty product
+dt = cyc(4, (1, 2), (3, 4))
+assert dt not in three_cycles(4) and (4 - len(cycles(dt))) // 2 == 1
+m, facts = shortest_factorisations(dt)
+assert m == 2 and set(facts) == {((1, 2), (3, 4)), ((3, 4), (1, 2))}
+assert {proof_a_count(f) for f in facts} == {2}
+print(f"ok  {uid} (comparison: Proof A counts for every shortest factorisation, n <= 5; witnesses)")
 
 # letter identities of Proof A, for every choice of distinct letters in S_6
 for a, b, c, d in permutations(range(1, 7), 4):
@@ -381,6 +435,11 @@ x4, y4 = cyc(4, (1, 2, 3)), cyc(4, (1, 3, 2))
 conjugators = {g for g in Sn(4) if conj(g, x4) == y4}
 assert conjugators == {cyc(4, (2, 3)), cyc(4, (1, 3)), cyc(4, (1, 2))}
 assert all(sgn(g) == -1 for g in conjugators)
+for n in (3, 4):
+    xn = cyc(n, (1, 2, 3))
+    cent = {g for g in Sn(n) if compose(g, xn) == compose(xn, g)}
+    assert cent == {ident(n), xn, compose(xn, xn)} and all(sgn(g) == 1 for g in cent)
+assert {compose(cyc(4, (2, 3)), c) for c in (ident(4), x4, compose(x4, x4))} == conjugators
 ok(uid)
 
 uid = "grp.permutations.false-double-transpositions-generate-a4"
@@ -447,15 +506,13 @@ assert mul(cyc(6, (1, 4)), cyc(6, (1, 3))) == cyc(6, (1, 3, 4))
 assert mul(cyc(6, (1, 2)), cyc(6, (5, 6))) == mul(cyc(6, (1, 5, 2)), cyc(6, (1, 5, 6)))
 assert mul(cyc(6, (1, 3, 4)), cyc(6, (1, 5, 2)), cyc(6, (1, 5, 6))) == sigma
 g = {i: cyc(6, (1, 2, i)) for i in range(3, 7)}
-step1 = mul(inv(g[6]), g[5], sigma)
-assert step1 == cyc(6, (1, 5, 2, 3, 4)) and step1[5] == 6 and step1[4] == 2
-step2 = compose(g[5], step1)
-assert step2 == cyc(6, (2, 3, 4)) and step2[3] == 2
-step3 = compose(g[4], step2)
-assert step3 == cyc(6, (1, 2, 3)) and step3[2] == 1
-assert compose(inv(g[3]), step3) == ident(6)
-assert mul(inv(g[3]), g[4], g[5], inv(g[6]), g[5], sigma) == ident(6)
-assert mul(inv(g[5]), g[6], inv(g[5]), inv(g[4]), g[3]) == sigma
+# (b): (1 5 2) = (1 2 5)^{-1}, and (1 i j) = (1 2 j)(1 2 i)^{-1} for distinct i, j >= 3
+assert cyc(6, (1, 5, 2)) == inv(g[5])
+for i, j in permutations(range(3, 7), 2):
+    assert inv(g[i]) == cyc(6, (1, i, 2))
+    assert mul(g[j], inv(g[i])) == cyc(6, (1, i, j))
+assert mul(g[4], inv(g[3])) == cyc(6, (1, 3, 4)) and mul(g[6], inv(g[5])) == cyc(6, (1, 5, 6))
+assert mul(g[4], inv(g[3]), inv(g[5]), g[6], inv(g[5])) == sigma
 assert mul(cyc(6, (1, 2, 3)), cyc(6, (3, 4, 5)), cyc(6, (4, 5, 6))) == sigma
 assert mul(cyc(6, (1, 2, 3, 4, 5)), cyc(6, (4, 5, 6))) == sigma
 ok(uid)
@@ -671,6 +728,23 @@ assert 60 // 30 == 2
 ok(uid)
 
 # ---------------------------------------------------------------- instances of general exercises
+# Ex 5 (d): odd order implies even; in a subgroup of order 2k, k odd, with an odd element,
+# the even elements are those of odd order
+for n in range(1, 7):
+    assert all(sgn(p) == 1 for p in Sn(n) if order(p) % 2 == 1)
+for n in (4, 5):
+    Gn = sorted(Sn(n))
+    subs = {frozenset(gen([a, b], n)) for a in Gn for b in Gn[:40]} | {frozenset(gen([a], n)) for a in Gn}
+    seen_k = set()
+    for H in subs:
+        if len(H) % 4 == 2 and any(sgn(h) == -1 for h in H):
+            seen_k.add(len(H))
+            assert {h for h in H if sgn(h) == 1} == {h for h in H if order(h) % 2 == 1}
+    assert {2, 6} <= seen_k
+assert [order(p) for p in sorted(An(3))] and sorted(order(p) for p in An(3)) == [1, 3, 3]
+assert all(order(p) == 2 for p in Sn(3) if sgn(p) == -1)
+print("ok  x.grp.permutations.alternating-group.05 (instances n <= 6; not a script mark)")
+
 for n in range(3, 8):
     for m in range(2, n + 1):
         mc = [p for p in Sn(n) if sorted(len(c) for c in cycles(p) if len(c) > 1) == [m]]

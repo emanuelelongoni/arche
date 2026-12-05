@@ -434,6 +434,14 @@ done("grp.pgroups.false-index-p-squared-normal")
 
 K4 = D4.gen([s, r2])
 assert all(D4.conj(g, h) in Hs for g in K4 for h in Hs) and D4.is_normal(K4) and not D4.is_normal(Hs)
+# no group of order less than 8 is a witness (the nine groups of orders 1 to 7)
+for G in [g for g in small if len(g) < 8]:
+    for N in G.subgroups():
+        if G.is_normal(N):
+            for K in G.subgroups():
+                if K <= N and all(G.conj(n_, k) in K for n_ in N for k in K):
+                    assert G.is_normal(K), G.name
+assert len([g for g in small if len(g) < 8]) == 9
 done("grp.pgroups.false-normality-transitive")
 
 s0 = (s, (0,))
@@ -469,6 +477,8 @@ for G in [S3, S4, A4, dihedral(6)[0], direct(S3, C2, "S_3 x C_2")]:
 done("x.grp.pgroups.normalisers-grow.02", f"(witnesses; part (d) on {cnt} instances)")
 
 # Exercise 3: maximal subgroups of the groups of order 8 (above) and of the Heisenberg group
+assert abelian(4, 2).maximal_subgroups() == {abelian(4, 2).gen([(1, 0)]), abelian(4, 2).gen([(1, 1)]),
+                                              frozenset([(0, 0), (2, 0), (0, 1), (2, 1)])}
 MH = H27.maximal_subgroups()
 assert len(MH) == 4 and all(len(M) == 9 and H27.centre() <= M and H27.is_normal(M) for M in MH)
 assert MH == {B, frozenset(g for g in H27.elements if g[0] == 0),
@@ -506,6 +516,9 @@ for G in p_groups:
         assert all(g in G.centre() for g in ord_p)
         cnt += 1
 assert all(Q8.is_normal(H) for H in Q8.subgroups())
+sat8 = sorted(G.name for G in order8 if all(G.is_normal(G.gen([g])) for g in G.elements if G.order(g) == 2))
+assert sat8 == sorted(["C_8", "C_4 x C_2", "C_2 x C_2 x C_2", "Q_8"]), sat8
+done("x.grp.pgroups.normalisers-grow.07", "(part (b))")
 assert not all(D4.is_normal(D4.gen([g])) for g in D4.elements if D4.order(g) == 2)
 instances("x.grp.pgroups.normalisers-grow.07", f"({cnt} of the p-groups satisfy the hypothesis)")
 
@@ -552,6 +565,11 @@ for G in [D4, D8, Q8, H27, Q16, SD16, S4, A4]:
             if is_p_power(len(G), p_of(len(G))):
                 assert any(U <= M for M in G.maximal_subgroups())
             cnt += 1
+U = set()
+for g in D4.elements:
+    U |= D4.conj_set(g, Hs)
+assert U == {e4, s, r2s} and 8 - 4 + 1 == 5
+done("x.grp.pgroups.normalisers-grow.12", "(the D_4 example)")
 instances("x.grp.pgroups.normalisers-grow.12", f"({cnt} proper subgroups)")
 
 # Exercise 13: two distinct maximal subgroups meet in a normal subgroup of index p^2 with quotient C_p x C_p
@@ -566,6 +584,8 @@ for G in order8 + order16 + order27:
             assert all(G.power(g, p) in I for g in G.elements)
             assert all(G.m(G.inv(a), G.inv(b), a, b) in I for a in G.elements for b in G.elements)
             cnt += 1
+assert D4.gen([r]) & K4 == D4.gen([r2]) and len(D4) // len(D4.gen([r2])) == 4
+done("x.grp.pgroups.normalisers-grow.13", "(the D_4 example)")
 instances("x.grp.pgroups.normalisers-grow.13", f"({cnt} pairs of maximal subgroups)")
 
 # Exercise 14: the product of p-subgroups when one normalises the other
@@ -594,6 +614,9 @@ for G in p_groups:
             by[len(H)] = by.get(len(H), 0) + 1
     assert all(v % p == 0 for v in by.values()), G.name
 assert sum(1 for H in D4.subgroups() if not D4.is_normal(H)) == 4
+orb = {frozenset(D4.conj_set(g, H) for g in D4.elements) for H in D4.subgroups() if len(H) == 2 and not D4.is_normal(H)}
+assert orb == {frozenset([D4.gen([s]), D4.gen([r2s])]), frozenset([D4.gen([rs]), D4.gen([r3s])])}
+done("x.grp.pgroups.normalisers-grow.15", "(part (c))")
 instances("x.grp.pgroups.normalisers-grow.15", f"({len(p_groups)} p-groups)")
 
 # Exercise 16: the normaliser chain of <s> in D_n
@@ -609,7 +632,7 @@ for n in range(3, 41):
     for j, H in enumerate(ch):
         d = n // 2 ** j if j <= a2 else None
         assert H == G.gen([ss, G.power(rr, d % n)])
-done("x.grp.pgroups.normalisers-grow.16", "(D_n for 3 <= n <= 40)")
+instances("x.grp.pgroups.normalisers-grow.16", "(D_n for 3 <= n <= 40)")
 
 # Exercise 17: groups whose maximal subgroups are all normal have growing normalisers (instances), C_6
 D6 = dihedral(6)[0]
@@ -619,4 +642,5 @@ for G in [abelian(6), abelian(12), abelian(2, 6), direct(D4, abelian(3), "D_4 x 
     grows = all(H < G.normaliser(H) for H in G.subgroups() if H != G.set)
     assert all_normal == grows, G.name
 assert all(abelian(6).is_normal(M) for M in abelian(6).maximal_subgroups())
-done("x.grp.pgroups.normalisers-grow.17", "(C_6 and nine more groups: the two properties agree)")
+done("x.grp.pgroups.normalisers-grow.17", "(part (c), C_6)")
+instances("x.grp.pgroups.normalisers-grow.17", "(ten groups: the two properties agree)")

@@ -562,6 +562,10 @@ JKm = mmul(Jm, Km)
 assert JKm == (2, 1, 1, 1)  # rows (-1, 1), (1, 1)
 SLm = [m for m in mats if (m[0] * m[3] - m[1] * m[2]) % 3 == 1]
 assert len(SLm) == 24 and Jm in SLm and Km in SLm
+# the Cayley-Hamilton identity g^2 = (a + d) g - (ad - bc) I, for every 2 x 2 matrix over F_3
+for m in product(range(3), repeat=4):
+    t, dt = (m[0] + m[3]) % 3, (m[0] * m[3] - m[1] * m[2]) % 3
+    assert mmul(m, m) == tuple((t * x - dt * y) % 3 for x, y in zip(m, I2))
 assert mmul(Jm, Jm) == mI2 and mmul(Km, Km) == mI2 and mmul(Km, Jm) == neg(JKm)
 # g^2 = -I exactly for the six matrices of trace 0; g^2 = I only for g = I, -I
 trace0 = {m for m in SLm if (m[0] + m[3]) % 3 == 0}
@@ -634,7 +638,11 @@ SL25, mats5 = matrix_group(5, True)
 assert len(SL25) == 120
 assert comp_factors(SL25) == Counter({"C2": 1, "A5": 1})
 assert len(centre(SL25)) == 2 and Counter(elem_order(g) for g in SL25)[2] == 1
-assert Counter(elem_order(g) for g in C2A5)[2] > 1
+assert Counter(elem_order(g) for g in C2A5)[2] == 31 and Counter(elem_order(g) for g in A5)[2] == 15
+assert centre(SL25) == frozenset([mats5[(1, 0, 0, 1)], mats5[(4, 0, 0, 4)]])  # {I, -I}
+assert len(centre(S5)) == 1 and len(centre(C2A5)) == 2
+# in SL_2(F_5), g^2 = I only for g = I, -I
+assert {m for m, g in mats5.items() if mul(g, g) == ident(24)} == {(1, 0, 0, 1), (4, 0, 0, 4)}
 assert len({signature(G) for G in [S5, C2A5, SL25]}) == 3
 done("x.grp.series.jordan-holder.05")
 

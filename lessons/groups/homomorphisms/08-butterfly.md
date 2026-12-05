@@ -23,9 +23,9 @@ assumes:
   - id: grp.cosets.lagrange
     reason: "The opening pair and the false statement without normality use that the order of a subgroup of a finite group divides the order of the group (3 does not divide 8; 4 does not divide 6); Exercises 12 and 17 use it to compare orders."
   - id: grp.cosets.product-formula
-    reason: "Exercise 12 counts the sets A_0 C, A_0(A cap B_0) and K with |HK| = |H||K| / |H cap K|, which holds for any two finite subgroups."
+    reason: "Exercise 12 counts the sets A_0 C, A_0(A cap B_0) and K with |HK| = |H||K| / |H cap K|, which holds for any two finite subgroups; the sign example (|V_4 B| = 24, |V_4 B_0| = 12), Exercise 2(a) (|V_4 T| = 12), Exercise 3(a) (|A_0 B| = 12) and Exercise 17(a) (|V_4 B| = 24) count products in the same way."
   - id: grp.cosets.index-two-normal
-    reason: "The opening pair, the sign example and Exercise 3 use that a subgroup of index 2 is normal (V_4 in D_4, A_3 in S_3, A_4 in S_4, a subgroup of order 6 in D_6)."
+    reason: "Case 2 of the opening pair uses that a subgroup of index 2 is normal for V_4 in the dihedral group of order 8 and for A_3 in the copy of S_3 fixing 4; the sign example uses it for A_3 in that copy of S_3."
   - id: grp.foundations.intersection-of-subgroups
     reason: "Proof A of the normality theorem uses that A_0 cap B and A cap B_0 are subgroups."
   - id: grp.foundations.lattice-of-z
@@ -37,7 +37,7 @@ assumes:
   - id: grp.homs.image-of-normal-subgroup
     reason: "Proof B of the normality theorem and Proof B of the butterfly lemma use that the image of a normal subgroup of A cap B is normal in the image of A cap B."
   - id: grp.homs.image-preimage-formulas
-    reason: "Proof B of the normality theorem and Proof B of the butterfly lemma compute f^{-1}(f(X)) = X ker f to identify L, L_0 and K as preimages, and f(f^{-1}(Y)) = Y cap im f."
+    reason: "Proof B of the normality theorem and Proof B of the butterfly lemma compute f^{-1}(f(X)) = X ker f = (ker f) X, in either order as part 1 of the formulas states, to identify L, L_0 and K as preimages, and f(f^{-1}(Y)) = Y cap im f."
   - id: grp.homs.preimage-of-subgroup
     reason: "Proof B of the normality theorem: a preimage of a subgroup is a subgroup, and a preimage of a normal subgroup is normal."
   - id: grp.homs.second-isomorphism
@@ -47,7 +47,7 @@ assumes:
   - id: grp.homs.correspondence
     reason: "Exercise 4 finds the subgroups of the cyclic group of order 36 and their intersections and sums by the correspondence with the subgroups of Z that contain 36Z."
   - id: grp.homs.first-isomorphism
-    reason: "The proof of Exercise 10 ends with the first isomorphism theorem for a surjection L -> C/K with kernel L_0."
+    reason: "The proof of Exercise 10 ends with the first isomorphism theorem for a surjection L -> C/K with kernel L_0; the solution of Exercise 14 obtains C/K isomorphic to the graph Gamma from the homomorphism delta with kernel K."
   - id: grp.homs.isomorphism-equivalence
     reason: "Proofs A and B of the butterfly lemma compose two isomorphisms to obtain L/L_0 isomorphic to R/R_0."
   - id: grp.zoo.z
@@ -57,9 +57,17 @@ assumes:
   - id: grp.permutations.normal-subgroups-of-s4
     reason: "Exercise 17(b) uses that the normal subgroups of S_4 are 1, V_4, A_4 and S_4."
   - id: grp.zoo.eg-v4-normal-in-s4
-    reason: "The sign example uses that V_4, the identity with the three products of two disjoint transpositions, is normal in S_4."
+    reason: "The sign example and Exercise 17(a) use that V_4, the identity with the three products of two disjoint transpositions, is normal in S_4; Exercise 2(a) deduces from it that V_4 is normal in A_4."
   - id: grp.zoo.a4
-    reason: "Exercise 2 works in A_4 with V_4 as its normal subgroup of order 4."
+    reason: "Exercise 2 works in A_4 with V_4 as its normal subgroup of order 4; Exercise 17(b) uses that the normal subgroups of A_4 are 1, V_4 and A_4."
+  - id: grp.cosets.centre
+    reason: "The example of two Sylow subgroups takes A_0 and B_0 to be centres of dihedral subgroups of order 8, which are normal in them."
+  - id: grp.cosets.prime-order-cyclic
+    reason: "Exercise 7 (a group of order 2 or 3 is cyclic, hence abelian) and Exercise 17(b) (a group of order 2, 3 or 5 is abelian)."
+  - id: grp.cosets.order-of-element-divides
+    reason: "Exercise 17(b): in a group of order 4 every element has order 1, 2 or 4."
+  - id: grp.foundations.exponent-two-abelian
+    reason: "Exercise 17(b): a group of order 4 with no element of order 4 has x^2 = e for every x, and so is abelian."
   - id: grp.zoo.v4
     reason: "The false statement on distributing intersections and Exercise 6(a) use the Klein four-group, in which the product of two different elements of order 2 is the third."
   - id: grp.zoo.dn
@@ -85,7 +93,7 @@ connections:
   - from: grp.series.schreier-refinement
     rel: uses
     to: grp.homs.butterfly
-    reason: "Each factor of the two refinements in Schreier's theorem is matched with a factor of the other by one application of the lemma to a step G_{i+1} normal in G_i of one series and a step H_{j+1} normal in H_j of the other; Exercise 13 does this for two series of length 2."
+    reason: "Each factor of the two refinements in Schreier's theorem is matched with a factor of the other by one application of the lemma to a step G_{i+1} normal in G_i of one series and a step H_{j+1} normal in H_j of the other; Exercise 13 does this for two series of length 2, with one configuration for each of the four pairs of steps."
   - from: grp.homs.false-intersection-distributes
     rel: contrasts-with
     to: grp.cosets.dedekind-law
@@ -96,7 +104,7 @@ connections:
     reason: "Exercise 14: the image of A cap B in L/L_0 x R/R_0 is the graph of the butterfly isomorphism, a subgroup of the product of the kind Goursat's lemma describes."
 checks:
   scripts: [checks/butterfly.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 14, open: 0, note: "one round so far: round 1 read the whole lesson"}
 ---
 
 # Zassenhaus's butterfly lemma
@@ -107,7 +115,7 @@ The second isomorphism theorem ([[grp.homs.second-isomorphism]]) takes one subgr
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.homs.pair-butterflies-in-z-and-s4 check=script -->
+<!-- unit: kind=pair id=grp.homs.pair-butterflies-in-z-and-s4 check=attacked,script -->
 **Two pairs of nested subgroups, and three quotients built from them.**
 
 *Case 1: in the integers.* In $\mathbb{Z}$ every subgroup is $m\mathbb{Z}$ for some $m \ge 0$, and $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]). Every subgroup is normal, because $\mathbb{Z}$ is abelian. Take the two nested pairs
@@ -126,7 +134,7 @@ The quotients $A/A_0 = 2\mathbb{Z}/8\mathbb{Z}$ and $B/B_0 = 3\mathbb{Z}/12\math
 
 $$A = \lbrace e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2),\ (1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3) \rbrace ,$$
 
-and $A_0 = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which has index $2$ in $A$ and so is normal in $A$ ([[grp.cosets.index-two-normal]]). Let $B$ be the six permutations fixing $4$, and $B_0 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, of index $2$ in $B$ and so normal in $B$. The elements of $A$ that fix $4$ are $e$ and $(1\,3)$, so $A \cap B = \lbrace e, (1\,3) \rbrace$. No element of $V_4$ other than $e$ fixes $4$, so $A_0 \cap B = \lbrace e \rbrace$; and $A \cap B_0 = \lbrace e \rbrace$, because a subgroup of $A \cap B_0$ has order dividing both $8$ and $3$ ([[grp.cosets.lagrange]]).
+and $A_0 = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which has index $2$ in $A$ and so is normal in $A$ ([[grp.cosets.index-two-normal]]). Let $B$ be the six permutations fixing $4$, and $B_0 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, of index $2$ in $B$ and so normal in $B$. The elements of $A$ that fix $4$ are $e$ and $(1\,3)$, so $A \cap B = \lbrace e, (1\,3) \rbrace$. No element of $V_4$ other than $e$ fixes $4$, so $A_0 \cap B = \lbrace e \rbrace$; and $A \cap B_0 = \lbrace e \rbrace$, because $A \cap B_0$ is a subgroup of $A$ and of $B_0$, so its order divides both $8$ and $3$ ([[grp.cosets.lagrange]]).
 
 - On the left: $A_0(A \cap B) = V_4 \cup V_4 (1\,3)$, which has $8$ elements and so is $A$, and $A_0(A \cap B_0) = V_4$. The quotient $A/V_4$ has order $2$.
 - On the right: $B_0(A \cap B) = B_0 \cup B_0(1\,3)$, which has $6$ elements and so is $B$, and $B_0(A_0 \cap B) = B_0$. The quotient $B/B_0$ has order $2$.
@@ -145,7 +153,7 @@ So sending an element of $A \cap B$ to its coset on the left, or to its coset on
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.homs.butterfly-configuration check=none -->
+<!-- unit: kind=definition id=grp.homs.butterfly-configuration check=attacked -->
 **Definition (a butterfly configuration).** A *butterfly configuration* in a group $G$ consists of two subgroups $A, B \le G$ together with subgroups $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$. Nothing is assumed about how $A$ and $B$ sit in $G$: neither need be normal in $G$, and $A_0$ need not be normal in $G$. From these four subgroups form the following subsets of $G$:
 
 | Name | Subset | Part of the picture |
@@ -179,7 +187,7 @@ The picture, with each subgroup joined to the subgroups just below it that it co
 
 The three vertical edges $L$ over $L_0$, $C$ over $K$ and $R$ over $R_0$ are the two wings and the body. The lemma says that they carry isomorphic quotients.
 
-<!-- unit: kind=theorem id=grp.homs.butterfly-normality check=none -->
+<!-- unit: kind=theorem id=grp.homs.butterfly-normality check=attacked -->
 **Theorem (the six subgroups and their normality).** In a butterfly configuration:
 
 1. $A_0 \cap B \trianglelefteq C$ and $A \cap B_0 \trianglelefteq C$.
@@ -189,13 +197,13 @@ The three vertical edges $L$ over $L_0$, $C$ over $K$ and $R$ over $R_0$ are the
 
 So every edge of the picture joins a subgroup to a subgroup that contains it, and the wings $L/L_0$, $R/R_0$ and the body $C/K$ are groups. Part 1 uses $A_0 \trianglelefteq A$ for $A_0 \cap B$ and $B_0 \trianglelefteq B$ for $A \cap B_0$; part 3 uses $A_0 \trianglelefteq A$ directly and $B_0 \trianglelefteq B$ through part 1, and part 4 the other way round. In every case what is used is only that elements of $C$ normalise $A_0$ and $B_0$. Neither $L_0$ nor $K$ need be normal in $A$ ([[grp.homs.false-lower-wing-normal-in-a]]), and without $A_0 \trianglelefteq A$ the set $L$ need not be a subgroup ([[grp.homs.false-butterfly-without-normality]]).
 
-<!-- unit: kind=theorem id=grp.homs.butterfly-body-meets-wings check=none -->
+<!-- unit: kind=theorem id=grp.homs.butterfly-body-meets-wings check=attacked -->
 **Lemma (the body meets each wing in the same subgroup).** In a butterfly configuration:
 
 1. $L = C L_0 = L_0 C$ and $R = C R_0 = R_0 C$. So every coset of $L_0$ in $L$, and every coset of $R_0$ in $R$, contains an element of $C$.
 2. $C \cap L_0 = K = C \cap R_0$.
 
-<!-- unit: kind=theorem id=grp.homs.butterfly check=none -->
+<!-- unit: kind=theorem id=grp.homs.butterfly check=attacked -->
 **Theorem (Zassenhaus's butterfly lemma).** Let $A_0 \trianglelefteq A \le G$ and $B_0 \trianglelefteq B \le G$. Then
 
 $$\frac{A_0 (A \cap B)}{A_0 (A \cap B_0)} \;\cong\; \frac{A \cap B}{(A_0 \cap B)(A \cap B_0)} \;\cong\; \frac{B_0 (A \cap B)}{B_0 (A_0 \cap B)} ,$$
@@ -210,7 +218,7 @@ The groups $L/L_0$ and $R/R_0$ can be quite different subquotients of $G$: in Ca
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.homs.butterfly-normality.proof-conjugate-by-hand of=grp.homs.butterfly-normality check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly-normality.proof-conjugate-by-hand of=grp.homs.butterfly-normality check=attacked -->
 **Proof A of the normality theorem: conjugate by hand.**
 
 *Idea.* Every element of $C$ lies in $A$, so it normalises $A_0$, and in $B$, so it normalises $B_0$. Each claim follows from this and from the closure properties of normal subgroups; for $L_0 \trianglelefteq L$ it is enough to check conjugation by the two kinds of factor, $A_0$ and $C$.
@@ -232,7 +240,7 @@ where $xax^{-1} \in A_0$ because $x \in A$ and $A_0 \trianglelefteq A$, and $xyx
 *Uses.* [[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].
 *Packaging.* Direct; part 4 by symmetry.
 
-<!-- unit: kind=proof id=grp.homs.butterfly-normality.proof-kernels-and-preimages of=grp.homs.butterfly-normality check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly-normality.proof-kernels-and-preimages of=grp.homs.butterfly-normality check=attacked -->
 **Proof B of the normality theorem: every subgroup is a kernel or a preimage.**
 
 *Idea.* Pass to the quotient $A/A_0$. There $A_0$ disappears, $L$ and $L_0$ become the images of $C$ and of $A \cap B_0$, and every claim about them becomes a claim about images, whose preimages are the subgroups wanted.
@@ -241,13 +249,13 @@ Let $\pi : A \to A/A_0$, $\pi(a) = aA_0$, be the projection, a surjective homomo
 
 *Part 1.* $A_0 \cap B = \ker \sigma$, and a kernel is normal ([[grp.homs.kernel-normal]]); so $A_0 \cap B \trianglelefteq C$. The restriction to $C$ of the projection $B \to B/B_0$ has kernel $C \cap B_0 = A \cap B_0$, so $A \cap B_0 \trianglelefteq C$ in the same way.
 
-*Part 2.* Put $P_0 = \sigma(A \cap B_0)$. Since $A \cap B_0 \trianglelefteq C$, its image is normal in the image of $\sigma$: $P_0 \trianglelefteq P$ ([[grp.homs.image-of-normal-subgroup]], part 2). By the formula for going down and back up ([[grp.homs.image-preimage-formulas]], part 1), with $\ker \sigma = A_0 \cap B$,
+*Part 2.* Put $P_0 = \sigma(A \cap B_0)$. Since $A \cap B_0 \trianglelefteq C$, its image is normal in the image of $\sigma$: $P_0 \trianglelefteq P$ ([[grp.homs.image-of-normal-subgroup]], part 2). By the formula for going down and back up ([[grp.homs.image-preimage-formulas]], part 1), with $\ker \sigma = A_0 \cap B$, the preimage of $\sigma(X)$ is the product of $X$ with the kernel taken in either order, $X \ker\sigma = (\ker\sigma) X$ (the kernel is normal in $C$, so the two products agree). With $X = A \cap B_0$ this gives
 
 $$\sigma^{-1}(P_0) = (A \cap B_0)(A_0 \cap B) = (A_0 \cap B)(A \cap B_0) = K .$$
 
 So $K$ is the preimage, under $\sigma$ regarded as a homomorphism $C \to P$, of a normal subgroup of $P$; hence $K$ is a normal subgroup of $C$ ([[grp.homs.preimage-of-subgroup]], part 2), and the display gives $K = (A \cap B_0)(A_0 \cap B)$.
 
-*Part 3.* By the same formula for $\pi$, whose kernel is $A_0$: $\ \pi^{-1}(P) = \pi^{-1}(\pi(C)) = A_0 C = L$ and $\pi^{-1}(\pi(A \cap B_0)) = A_0(A \cap B_0) = L_0$. Preimages of subgroups are subgroups containing the kernel ([[grp.homs.preimage-of-subgroup]], part 1), so $L$ and $L_0$ are subgroups of $A$ containing $A_0$. The inclusions $L_0 \le L$, $K \le L_0$ and $C \le L$ hold as in Proof A ($A \cap B_0 \subseteq C$, $A_0 \cap B \subseteq A_0$, $e \in A_0$). For normality, let $\rho : L \to P$ be the restriction of $\pi$ to $L$; it maps onto $P$, because $\pi(L) = \pi(A_0 C) = \pi(C) = P$. Since $L_0 \subseteq L$,
+*Part 3.* By the same formula for $\pi$, whose kernel is $A_0$, with the kernel written first: $\ \pi^{-1}(P) = \pi^{-1}(\pi(C)) = A_0 C = L$ and $\pi^{-1}(\pi(A \cap B_0)) = A_0(A \cap B_0) = L_0$. Preimages of subgroups are subgroups containing the kernel ([[grp.homs.preimage-of-subgroup]], part 1), so $L$ and $L_0$ are subgroups of $A$ containing $A_0$. The inclusions $L_0 \le L$, $K \le L_0$ and $C \le L$ hold as in Proof A ($A \cap B_0 \subseteq C$, $A_0 \cap B \subseteq A_0$, $e \in A_0$). For normality, let $\rho : L \to P$ be the restriction of $\pi$ to $L$; it maps onto $P$, because $\pi(L) = \pi(A_0 C) = \pi(C) = P$. Since $L_0 \subseteq L$,
 
 $$\rho^{-1}(P_0) = L \cap \pi^{-1}(P_0) = L \cap L_0 = L_0 ,$$
 
@@ -260,7 +268,7 @@ and $P_0 \trianglelefteq P$ by part 2. A preimage of a normal subgroup is normal
 
 **Comparing the two proofs of the normality theorem.** They are different ideas. Proof A works with elements and needs three closure facts about normal subgroups and normalisers; its key step is that $C$ normalises both $A_0$ and $A \cap B_0$, which is checked on the two kinds of factor of an element of $L$. Proof B never conjugates anything: each normal subgroup is a kernel or the preimage of a normal subgroup, and each subgroup is a preimage. Proof B shows more about the shape of the configuration: inside $A/A_0$ the left wing is the pair $P_0 \trianglelefteq P$, images of $A \cap B_0 \trianglelefteq C$, which is the starting point of Proof B of the butterfly lemma. Proof A shows what is really needed: only that $C$ normalises $A_0$ and $B_0$ (Exercise 16).
 
-<!-- unit: kind=proof id=grp.homs.butterfly-body-meets-wings.proof-dedekind of=grp.homs.butterfly-body-meets-wings check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly-body-meets-wings.proof-dedekind of=grp.homs.butterfly-body-meets-wings check=attacked -->
 **Proof A of the lemma: Dedekind's law.**
 
 *Idea.* The intersection $C \cap A_0(A \cap B_0)$ is of the form "a product, intersected with a subgroup that contains one factor", which Dedekind's law computes.
@@ -280,7 +288,7 @@ On the left, $A_0 \cap C = A_0 \cap B$ because $A_0 \le A$, so the left side is 
 *Uses.* [[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].
 *Packaging.* Direct; the right wing by symmetry.
 
-<!-- unit: kind=proof id=grp.homs.butterfly-body-meets-wings.proof-chase-elements of=grp.homs.butterfly-body-meets-wings check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly-body-meets-wings.proof-chase-elements of=grp.homs.butterfly-body-meets-wings check=attacked -->
 **Proof B of the lemma: chase one element.**
 
 *Idea.* An element of $C$ that is a product $ay$ with $a \in A_0$ and $y \in A \cap B_0$ forces $a$ into $B$, because $a = xy^{-1}$ and both $x$ and $y$ lie in $B$.
@@ -294,7 +302,7 @@ On the left, $A_0 \cap C = A_0 \cap B$ because $A_0 \le A$, so the left side is 
 
 **Comparing the two proofs of the lemma.** They are one idea in two packagings. Dedekind's law is proved by exactly the chase of Proof B: an element $hm$ of $HM \cap J$ with $h \in H \le J$ has $m = h^{-1}(hm) \in J$. Proof A names the law and needs the products to be rearranged into the shape the law requires, which uses normality of $A_0$ in $A$ once more; Proof B needs no rearranging but has to be written out twice, once for each wing. What both make visible is where the containments $A_0 \le A$ and $B_0 \le B$ enter: they are what put the factor $A \cap B_0$ inside $C$, the hypothesis without which Dedekind's law fails ([[grp.homs.false-intersection-distributes]]).
 
-<!-- unit: kind=proof id=grp.homs.butterfly.proof-diamond of=grp.homs.butterfly check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly.proof-diamond of=grp.homs.butterfly check=attacked -->
 **Proof A of the butterfly lemma: the diamond, once for each wing.**
 
 *Idea.* Inside the group $L$, the subgroup $C$ and the normal subgroup $L_0$ form a diamond; the lemma says that its top is $L$ and its bottom is $K$, so the second isomorphism theorem gives $L/L_0 \cong C/K$. The mirror configuration gives the right wing.
@@ -306,18 +314,18 @@ The mirror configuration has the same $C$ and the same $K$, and its left wing is
 *Uses.* [[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]], [[grp.homs.isomorphism-equivalence]].
 *Packaging.* Direct: one theorem applied twice, the second time by symmetry.
 
-<!-- unit: kind=proof id=grp.homs.butterfly.proof-kill-a0-first of=grp.homs.butterfly check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly.proof-kill-a0-first of=grp.homs.butterfly check=attacked -->
 **Proof B of the butterfly lemma: divide by $A_0$ first.**
 
 *Idea.* In $A/A_0$ the subgroup $A_0$ has collapsed, so the left wing becomes a quotient $P/P_0$ of images of $C$ and $A \cap B_0$. The body $C$ maps onto $P$, and the preimage of $P_0$ in $C$ is $K$. So both the wing and the body are copies of $P/P_0$.
 
 Use the notation of Proof B of the normality theorem: $\pi : A \to A/A_0$ is the projection, $\sigma : C \to A/A_0$ and $\rho : L \to A/A_0$ are its restrictions, $P = \pi(C)$ and $P_0 = \pi(A \cap B_0)$. Only part 1 of the normality theorem is taken as known: $A \cap B_0 \trianglelefteq C$. Everything else the proof needs about the six subgroups is obtained on the way.
 
-*The wing.* $L = A_0 C$ is the preimage of the subgroup $P$ under $\pi$ ([[grp.homs.image-preimage-formulas]], part 1), hence a subgroup of $A$ containing $A_0$ ([[grp.homs.preimage-of-subgroup]]); and $\rho$ maps $L$ onto $\pi(A_0 C) = \pi(C) = P$, with kernel $L \cap A_0 = A_0$. Likewise $L_0 = A_0(A \cap B_0) = \pi^{-1}(P_0)$ is a subgroup with $A_0 \le L_0 \le L$, and $\rho(L_0) = \pi(A \cap B_0) = P_0$. Since $A \cap B_0 \trianglelefteq C$, its image $P_0$ is normal in $\sigma(C) = P$ ([[grp.homs.image-of-normal-subgroup]], part 2). The correspondence along the surjection $\rho : L \to P$ ([[grp.homs.correspondence-for-surjections]], part 2), applied to $A_0 \le L_0 \le L$, now says: $L_0 \trianglelefteq L$, because $\rho(L_0) = P_0 \trianglelefteq P$, and
+*The wing.* $L = A_0 C$ is the preimage of the subgroup $P = \pi(C)$ under $\pi$ ([[grp.homs.image-preimage-formulas]], part 1, which gives the product of $C$ with the kernel $A_0$ in either order), hence a subgroup of $A$ containing $A_0$ ([[grp.homs.preimage-of-subgroup]]); and $\rho$ maps $L$ onto $\pi(A_0 C) = \pi(C) = P$, with kernel $L \cap A_0 = A_0$. Likewise $L_0 = A_0(A \cap B_0) = \pi^{-1}(P_0)$ is a subgroup with $A_0 \le L_0 \le L$, and $\rho(L_0) = \pi(A \cap B_0) = P_0$. Since $A \cap B_0 \trianglelefteq C$, its image $P_0$ is normal in $\sigma(C) = P$ ([[grp.homs.image-of-normal-subgroup]], part 2). The correspondence along the surjection $\rho : L \to P$ ([[grp.homs.correspondence-for-surjections]], part 2), applied to $A_0 \le L_0 \le L$, now says: $L_0 \trianglelefteq L$, because $\rho(L_0) = P_0 \trianglelefteq P$, and
 
 $$L/L_0 \cong P/P_0, \qquad \ell L_0 \mapsto \rho(\ell) P_0 .$$
 
-*The body.* The map $\sigma : C \to P$ is a surjective homomorphism with kernel $A_0 \cap B$. The preimage of $P_0$ under it is $\sigma^{-1}(\sigma(A \cap B_0)) = (A \cap B_0)(A_0 \cap B)$ by [[grp.homs.image-preimage-formulas]], part 1; this is $K$, written with its factors in either order, and it contains $\ker \sigma$. Its image is $\sigma(\sigma^{-1}(P_0)) = P_0 \cap \operatorname{im}\sigma = P_0$ ([[grp.homs.image-preimage-formulas]], part 2). The correspondence along $\sigma$, applied to $\ker\sigma \le K \le C$, gives: $K$ is a subgroup, $K \trianglelefteq C$ because $P_0 \trianglelefteq P$, and
+*The body.* The map $\sigma : C \to P$ is a surjective homomorphism with kernel $A_0 \cap B$. The preimage of $P_0$ under it is $\sigma^{-1}(\sigma(A \cap B_0)) = (A \cap B_0)(A_0 \cap B) = (A_0 \cap B)(A \cap B_0) = K$ by [[grp.homs.image-preimage-formulas]], part 1, which gives the product with the kernel in either order; so no appeal to part 2 of the normality theorem is needed for the two orders to agree. This preimage contains $\ker \sigma$. Its image is $\sigma(\sigma^{-1}(P_0)) = P_0 \cap \operatorname{im}\sigma = P_0$ ([[grp.homs.image-preimage-formulas]], part 2). The correspondence along $\sigma$, applied to $\ker\sigma \le K \le C$, gives: $K$ is a subgroup, $K \trianglelefteq C$ because $P_0 \trianglelefteq P$, and
 
 $$C/K \cong P/P_0, \qquad xK \mapsto \sigma(x) P_0 .$$
 
@@ -326,7 +334,7 @@ $$C/K \cong P/P_0, \qquad xK \mapsto \sigma(x) P_0 .$$
 *Uses.* [[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]], [[grp.homs.isomorphism-equivalence]].
 *Packaging.* Direct: transport to a quotient and back.
 
-<!-- unit: kind=proof id=grp.homs.butterfly.proof-wing-to-wing of=grp.homs.butterfly check=none -->
+<!-- unit: kind=proof id=grp.homs.butterfly.proof-wing-to-wing of=grp.homs.butterfly check=attacked -->
 **Proof C of the butterfly lemma: from wing to wing, with $C$ as a common set of representatives.**
 
 *Idea.* The elements of $C$ represent every coset on both wings, and two of them represent the same coset on the left exactly when they do on the right, since both conditions say that they differ by an element of $K$. So "the coset of $x$ on the left" determines "the coset of $x$ on the right", and this is the isomorphism. The body quotient is never formed.
@@ -347,11 +355,11 @@ So $\theta$ is an isomorphism, which is statement 3. The same chain $(\ast)$ wit
 *Uses.* [[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].
 *Packaging.* Direct: an explicit map, checked to be well defined, bijective and multiplicative.
 
-**Comparing the three proofs.** Proofs A and C are one idea, that $C$ is a common set of representatives for both wings with the same subgroup $K$ collapsed on each side (the lemma on the body and the wings). Proof A hands this to the second isomorphism theorem, one wing at a time, so the body quotient $C/K$ is the meeting point; Proof C unpacks it into one symmetric chain of equivalences and goes from wing to wing directly, and the well-definedness of $\theta$ and its injectivity are the two directions of the same chain. Proof B is a different idea. It does not use the lemma or Dedekind's law at all: by dividing by $A_0$ first, the wing turns into a quotient $P/P_0$ of images, and $K$ appears as the preimage of $P_0$, by the rule that going down and back up multiplies by the kernel. Proof B also proves, as a by-product, that $L$, $L_0$ and $K$ are subgroups and that $L_0 \trianglelefteq L$ and $K \trianglelefteq C$, from the single fact that $A \cap B_0 \trianglelefteq C$. Proofs A and C extend without change to the weaker hypothesis that $C$ normalises $A_0$ and $B_0$ (Exercise 16), since that is all the normality theorem uses; Proof B needs $A/A_0$ to be a group, and reaches the weaker hypothesis only after $A$ is replaced by $A_0 C$. All three proofs use only products, intersections, images and preimages of subgroups, which is why the lemma carries over to the settings in which the series of a group are compared ([[grp.series.schreier-refinement]]).
+**Comparing the three proofs.** Proofs A and C are one idea, that $C$ is a common set of representatives for both wings with the same subgroup $K$ collapsed on each side (the lemma on the body and the wings). Proof A hands this to the second isomorphism theorem, one wing at a time, so the body quotient $C/K$ is the meeting point; Proof C unpacks it into one symmetric chain of equivalences and goes from wing to wing directly, and the well-definedness of $\theta$ and its injectivity are the two directions of the same chain. Proof B is a different idea. It does not use the lemma or Dedekind's law at all: by dividing by $A_0$ first, the wing turns into a quotient $P/P_0$ of images, and $K$ appears as the preimage of $P_0$, by the rule that going down and back up multiplies by the kernel. Proof B also proves, as a by-product, that $L$, $L_0$ and $K$ are subgroups and that $L_0 \trianglelefteq L$ and $K \trianglelefteq C$, from the single fact that $A \cap B_0 \trianglelefteq C$. Proofs A and C extend to the weaker hypothesis that $C$ normalises $A_0$ and $B_0$ (Exercise 16), once each appeal to $A_0 \trianglelefteq A$ is replaced by "$C$ normalises $A_0$", and each appeal to $B_0 \trianglelefteq B$ by "$C$ normalises $B_0$": every such appeal, in them, in Proof A of the normality theorem and in either proof of the lemma on the body and the wings, either conjugates $A_0$ or $B_0$ by an element of $C$ or permutes $A_0$ or $B_0$ with a subgroup of $C$, and a subgroup that normalises $A_0$ permutes with it; Proof B needs $A/A_0$ to be a group, and reaches the weaker hypothesis only after $A$ is replaced by $A_0 C$. All three proofs use only products, intersections, images and preimages of subgroups, which is why the lemma carries over to the settings in which the series of a group are compared ([[grp.series.schreier-refinement]]).
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.homs.eg-butterfly-sign-in-s4 check=script -->
+<!-- unit: kind=example id=grp.homs.eg-butterfly-sign-in-s4 check=attacked,script -->
 **Example (the sign, seen twice).** In $S_4$ let $A = S_4$ and $A_0 = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is normal in $S_4$ ([[grp.zoo.eg-v4-normal-in-s4]]). Let $B$ be the six permutations fixing $4$ and $B_0 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, of index $2$ in $B$ and so normal in $B$.
 
 - $C = A \cap B = B$, the copy of $S_3$ fixing $4$.
@@ -362,18 +370,18 @@ So $\theta$ is an isomorphism, which is statement 3. The same chain $(\ast)$ wit
 
 So the left wing is $S_4/A_4$, the body is $B/B_0$, and the right wing is $B/B_0$ again: all three have order $2$. The isomorphism $C/K \to L/L_0$ of the lemma sends $(1\,2)B_0$ to $(1\,2)A_4$, the coset of odd permutations. The two wings sit on different subgroups: $L = S_4$ and $R = S_3$, $L_0 = A_4$ and $R_0 = B_0 = A_3$. Both wings are the sign: on $S_4$ on the left and on $S_3$ on the right.
 
-<!-- unit: kind=example id=grp.homs.eg-butterfly-two-sylows-in-s4 check=script -->
+<!-- unit: kind=example id=grp.homs.eg-butterfly-two-sylows-in-s4 check=attacked,script -->
 **Example (two Sylow $2$-subgroups of $S_4$, and a wing that collapses).** Let $P$ be the symmetries of the square with corners $1, 2, 3, 4$ in order (the group $A$ of Case 2 of the pair), and $Q$ the symmetries of the square with corners $1, 2, 4, 3$ in order:
 
 $$Q = \lbrace e,\ (1\,2\,4\,3),\ (1\,4)(2\,3),\ (1\,3\,4\,2),\ (1\,4),\ (2\,3),\ (1\,2)(3\,4),\ (1\,3)(2\,4) \rbrace .$$
 
-Both have order $8$, and $P \cap Q = V_4$. The centre of $P$ is $\lbrace e, (1\,3)(2\,4) \rbrace$ and the centre of $Q$ is $\lbrace e, (1\,4)(2\,3) \rbrace$; a centre is normal.
+Both have order $8$, and $P \cap Q = V_4$. The centre of $P$ is $\lbrace e, (1\,3)(2\,4) \rbrace$ and the centre of $Q$ is $\lbrace e, (1\,4)(2\,3) \rbrace$; the centre of a group is a normal subgroup of it ([[grp.cosets.centre]]).
 
 *First choice.* $A = Q$, $A_0 = Z(Q) = \lbrace e, (1\,4)(2\,3) \rbrace$, $B = P$, $B_0 = \lbrace e \rbrace$. Then $C = V_4$, $A_0 \cap B = A_0$ (because $(1\,4)(2\,3) \in P$), $A \cap B_0 = \lbrace e \rbrace$, and $K = A_0$. Further $L = A_0 V_4 = V_4$, $L_0 = A_0$, $R = V_4$ and $R_0 = A_0$. The body and the two wings are all $V_4 / \lbrace e, (1\,4)(2\,3) \rbrace$, of order $2$: here the middle subgroup $K$ is not trivial, and it is what is divided out on all three edges.
 
 *Second choice.* Keep $A$ and $A_0$, and take $B_0 = Z(P) = \lbrace e, (1\,3)(2\,4) \rbrace$ instead. Now $A \cap B_0 = B_0$ (because $(1\,3)(2\,4) \in Q$), so $K = A_0 B_0 = V_4 = C$, and the body is trivial. By the lemma both wings are trivial too, and indeed $L_0 = A_0 B_0 = V_4 = L$ and $R_0 = B_0 A_0 = V_4 = R$. A wing is trivial exactly when $C = K$, that is, when every element of $A \cap B$ is a product of an element of $A_0 \cap B$ and an element of $A \cap B_0$.
 
-<!-- unit: kind=example id=grp.homs.eg-butterfly-gcd-lcm check=none -->
+<!-- unit: kind=example id=grp.homs.eg-butterfly-gcd-lcm check=attacked -->
 **Example (the integers: an identity of gcd and lcm).** In $\mathbb{Z}$ let $A = a\mathbb{Z} \supseteq A_0 = a'\mathbb{Z}$ and $B = b\mathbb{Z} \supseteq B_0 = b'\mathbb{Z}$, with positive integers $a \mid a'$ and $b \mid b'$. With $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]):
 
 $$\begin{aligned} C &= \operatorname{lcm}(a,b)\mathbb{Z}, & K &= \gcd\big(\operatorname{lcm}(a',b),\ \operatorname{lcm}(a,b')\big)\mathbb{Z}, \\ L &= \gcd\big(a', \operatorname{lcm}(a,b)\big)\mathbb{Z}, & L_0 &= \gcd\big(a', \operatorname{lcm}(a,b')\big)\mathbb{Z}, \\ R &= \gcd\big(b', \operatorname{lcm}(a,b)\big)\mathbb{Z}, & R_0 &= \gcd\big(b', \operatorname{lcm}(a',b)\big)\mathbb{Z}. \end{aligned}$$
@@ -384,7 +392,7 @@ $$\frac{\gcd\big(a', \operatorname{lcm}(a,b')\big)}{\gcd\big(a', \operatorname{l
 
 for all positive integers with $a \mid a'$ and $b \mid b'$. Case 1 of the pair is $a, a', b, b' = 2, 8, 3, 12$, where all three numbers are $2$. Exercise 15 finds what the common value is, one prime at a time.
 
-<!-- unit: kind=false-statement id=grp.homs.false-butterfly-without-normality check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-butterfly-without-normality check=attacked,script -->
 **False: "the butterfly lemma holds when $A_0$ is only a subgroup of $A$" (the hypothesis $A_0 \trianglelefteq A$, dropped).**
 
 *Why it is tempting.* The statement of the lemma mentions only products and intersections, which make sense for any subgroups; and in an abelian group every subgroup is normal, so the examples one tries first never test the hypothesis.
@@ -399,7 +407,7 @@ has $4$ elements, and $4$ does not divide $6$, so $L$ is not a subgroup of $S_3$
 
 *Where the argument fails.* In Proof A of the normality theorem, at the first use of $A_0 \trianglelefteq A$: for $x \in C$ and $y \in A_0$ the conjugate $xyx^{-1}$ need not lie in $A_0$. In Witness 1, $C$ does not normalise $A_0$, so the product $A_0 C$ is not a subgroup; in Witness 2, $C = S_3$ does not normalise $A_0$ or $A_0 \cap B$. What the proofs need is exactly that $C$ normalises $A_0$ and $B_0$ (Exercise 16), and in both witnesses that fails. The hypothesis $B_0 \trianglelefteq B$ is needed for the same reason, by the mirror witnesses.
 
-<!-- unit: kind=false-statement id=grp.homs.false-intersection-distributes check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-intersection-distributes check=attacked,script -->
 **False: "for subgroups $X, Y, Z$ of a group, $X \cap YZ = (X \cap Y)(X \cap Z)$."**
 
 *Why it is tempting.* Proof A of the lemma on the body and the wings computes $C \cap A_0(A \cap B_0)$ as $(C \cap A_0)(C \cap (A \cap B_0))$, which looks like an instance of this rule; and for sets, intersection does distribute over union.
@@ -408,7 +416,7 @@ has $4$ elements, and $4$ does not divide $6$, so $L$ is not a subgroup of $S_3$
 
 *Where the argument fails.* An element $ab$ of $X \cap YZ$ is a product of an element of $Y$ and an element of $Z$, but neither factor need lie in $X$. The rule that is true is Dedekind's law ([[grp.cosets.dedekind-law]]): if $Z \le X$ then $X \cap YZ = (X \cap Y)Z$, since then from $x = yz \in X$ and $z \in X$ one gets $y = xz^{-1} \in X$. In the butterfly the factor $A \cap B_0$ lies inside $C$, which is exactly the containment Dedekind's law asks for.
 
-<!-- unit: kind=false-statement id=grp.homs.false-butterfly-denominator check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-butterfly-denominator check=attacked,script -->
 **False: "the bottom of the body is $A_0 \cap B_0$."**
 
 *Why it is tempting.* The top of the body is $A \cap B$; intersecting the two smaller subgroups looks like the natural bottom, and $A_0 \cap B_0$ does lie in $K$ (it lies in both $A_0 \cap B$ and $A \cap B_0$).
@@ -417,27 +425,27 @@ has $4$ elements, and $4$ does not divide $6$, so $L$ is not a subgroup of $S_3$
 
 *Where the argument fails.* The bottom of the body must be $C \cap L_0$, the set of elements of $C$ that the left wing collapses, and $C \cap L_0$ contains all of $A_0 \cap B$ and all of $A \cap B_0$, not only their intersection. Exercise 12 shows how $A_0 \cap B_0$ does enter: in the orders, $|K| = |A_0 \cap B|\,|A \cap B_0| / |A_0 \cap B_0|$.
 
-<!-- unit: kind=false-statement id=grp.homs.false-wing-is-whole-quotient check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-wing-is-whole-quotient check=attacked,script -->
 **False: "the wing $L/L_0$ is isomorphic to $A/A_0$, and the wing $R/R_0$ to $B/B_0$; so the lemma says $A/A_0 \cong B/B_0$."**
 
-*Why it is tempting.* In Case 2 of the pair, and in the sign example, the left wing is all of $A/A_0$. The picture also puts $L$ just below $A$ and $L_0$ just above $A_0$.
+*Why it is tempting.* In Case 2 of the pair both wings are the whole quotients, $A/A_0$ on the left and $B/B_0$ on the right; in the sign example the right wing is all of $B/B_0$. The picture also puts $L$ just below $A$ and $L_0$ just above $A_0$.
 
 *Witness.* Case 1 of the pair: $A/A_0 = 2\mathbb{Z}/8\mathbb{Z}$ and $B/B_0 = 3\mathbb{Z}/12\mathbb{Z}$ have order $4$, and both wings have order $2$. In the sign example, $A/A_0 = S_4/V_4$ has order $6$ and $B/B_0 = S_3/A_3$ has order $2$, so $A/A_0$ and $B/B_0$ are not isomorphic at all.
 
 *Where the argument fails.* $L$ is only the part $A_0(A \cap B)$ of $A$ that $B$ can see, and $L_0$ is the part $A_0(A \cap B_0)$ that $B_0$ can see. The lemma compares the slice of $A/A_0$ between $L_0$ and $L$ with the slice of $B/B_0$ between $R_0$ and $R$, never the whole quotients. Comparing whole quotients is the business of Schreier's theorem, which cuts $A/A_0$ into slices, one for each step of the other series ([[grp.series.schreier-refinement]]).
 
-<!-- unit: kind=false-statement id=grp.homs.false-lower-wing-normal-in-a check=script -->
+<!-- unit: kind=false-statement id=grp.homs.false-lower-wing-normal-in-a check=attacked,script -->
 **False: "$L_0$ and $K$ are normal in $A$."**
 
 *Why it is tempting.* $A_0$ is normal in $A$, and $L_0$ is $A_0$ enlarged by $A \cap B_0$, where $B_0$ is normal in $B$; normality of each factor seems to pass to the product.
 
-*Witness.* $G = A = S_3$, $A_0 = \lbrace e \rbrace$, $B = B_0 = \lbrace e, (1\,2) \rbrace$. Then $C = A \cap B_0 = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e \rbrace \lbrace e, (1\,2) \rbrace = \lbrace e, (1\,2) \rbrace$ and $L_0 = K$. But $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$, so neither is normal in $A = S_3$. Here $L = C$, so the wing is trivial and the lemma holds; only the stronger claim fails.
+*Witness.* $G = A = S_3$, $A_0 = \lbrace e \rbrace$, $B = B_0 = \lbrace e, (1\,2) \rbrace$. Then $C = A \cap B = \lbrace e, (1\,2) \rbrace$, and $A \cap B_0 = C$ since $B_0 = B$; $K = \lbrace e \rbrace \lbrace e, (1\,2) \rbrace = \lbrace e, (1\,2) \rbrace$ and $L_0 = K$. But $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$, so neither is normal in $A = S_3$. Here $L = C$, so the wing is trivial and the lemma holds; only the stronger claim fails.
 
 *Where the argument fails.* At the step "$A \cap B_0 \trianglelefteq A$ because $B_0 \trianglelefteq B$". What is true is that $A \cap B_0$ is normal in $C = A \cap B$ (part 1 of the normality theorem), because the elements of $C$ lie in $B$ and so normalise $B_0$; an element of $A$ outside $B$ has no reason to normalise $A \cap B_0$. When $A$, $A_0$, $B$ and $B_0$ are all normal in $G$, on the other hand, every subgroup of the picture is normal in $G$ (Exercise 6).
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $\mathbb{Z}$ let $A = 3\mathbb{Z}$, $A_0 = 36\mathbb{Z}$, $B = 10\mathbb{Z}$ and $B_0 = 40\mathbb{Z}$. Find $A \cap B$, $(A_0 \cap B) + (A \cap B_0)$, $A_0 + (A \cap B)$, $A_0 + (A \cap B_0)$, $B_0 + (A \cap B)$ and $B_0 + (A_0 \cap B)$, each in the form $m\mathbb{Z}$, and the orders of the three quotients of the butterfly lemma. Compare them with the orders of $A/A_0$ and $B/B_0$.
 
 <details>
@@ -445,7 +453,7 @@ has $4$ elements, and $4$ does not divide $6$, so $L$ is not a subgroup of $S_3$
 
 **Answer.** $C = 30\mathbb{Z}$, $K = 60\mathbb{Z}$, $L = 6\mathbb{Z}$, $L_0 = 12\mathbb{Z}$, $R = 10\mathbb{Z}$, $R_0 = 20\mathbb{Z}$. The three quotients $6\mathbb{Z}/12\mathbb{Z}$, $30\mathbb{Z}/60\mathbb{Z}$ and $10\mathbb{Z}/20\mathbb{Z}$ have order $2$; $A/A_0$ has order $12$ and $B/B_0$ has order $4$.
 
-Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$. Then $C = \operatorname{lcm}(3, 10)\mathbb{Z} = 30\mathbb{Z}$; $A_0 \cap B = \operatorname{lcm}(36, 10)\mathbb{Z} = 180\mathbb{Z}$; $A \cap B_0 = \operatorname{lcm}(3, 40)\mathbb{Z} = 120\mathbb{Z}$; $K = \gcd(180, 120)\mathbb{Z} = 60\mathbb{Z}$; $L = \gcd(36, 30)\mathbb{Z} = 6\mathbb{Z}$; $L_0 = \gcd(36, 120)\mathbb{Z} = 12\mathbb{Z}$; $R = \gcd(40, 30)\mathbb{Z} = 10\mathbb{Z}$; $R_0 = \gcd(40, 180)\mathbb{Z} = 20\mathbb{Z}$. For positive $m \mid n$, $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$: so the orders are $12/6 = 60/30 = 20/10 = 2$, while $36/3 = 12$ and $40/10 = 4$. Here $R = B$: all of $B$ is reached on the right, but only a slice of $A/A_0$ on the left.
+Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m,n)\mathbb{Z}$. Then $C = \operatorname{lcm}(3, 10)\mathbb{Z} = 30\mathbb{Z}$; $A_0 \cap B = \operatorname{lcm}(36, 10)\mathbb{Z} = 180\mathbb{Z}$; $A \cap B_0 = \operatorname{lcm}(3, 40)\mathbb{Z} = 120\mathbb{Z}$; $K = \gcd(180, 120)\mathbb{Z} = 60\mathbb{Z}$; $L = \gcd(36, 30)\mathbb{Z} = 6\mathbb{Z}$; $L_0 = \gcd(36, 120)\mathbb{Z} = 12\mathbb{Z}$; $R = \gcd(40, 30)\mathbb{Z} = 10\mathbb{Z}$; $R_0 = \gcd(40, 180)\mathbb{Z} = 20\mathbb{Z}$. For positive $m \mid n$, $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$: so the orders are $12/6 = 60/30 = 20/10 = 2$, while $36/3 = 12$ and $40/10 = 4$. Here $R = B$ but $R_0 = 20\mathbb{Z} \ne B_0 = 40\mathbb{Z}$, so each wing is a proper slice: of order $2$ in $A/A_0$, of order $12$, and of order $2$ in $B/B_0$, of order $4$.
 
 **Techniques.** None from the registry. The six subgroups are read off from the gcd and lcm rules for subgroups of $\mathbb{Z}$.
 
@@ -453,17 +461,17 @@ Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $A_4$ let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $T = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$.
 
 (a) Take $A = A_4$, $A_0 = V_4$, $B = T$, $B_0 = \lbrace e \rbrace$. Check the hypotheses of the butterfly lemma, find the six subgroups $C, K, L, L_0, R, R_0$, and name the three quotients.
 (b) The same with $B_0 = T$.
-(c) Does the lemma apply to $A = A_4$, $A_0 = \lbrace e, (1\,2)(3\,4) \rbrace$?
+(c) Does the lemma apply to $A = A_4$, $A_0 = \lbrace e, (1\,2)(3\,4) \rbrace$, whatever $B_0 \trianglelefteq B \le A_4$ are chosen?
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) $C = T$, $K = \lbrace e \rbrace$, $L = A_4$, $L_0 = V_4$, $R = T$, $R_0 = \lbrace e \rbrace$; the quotients are $A_4/V_4$, $T/\lbrace e \rbrace$ and $T/\lbrace e \rbrace$, all of order $3$. (b) $C = K = T$, $L = L_0 = A_4$, $R = R_0 = T$: all three quotients are trivial. (c) No: $A_0$ is not normal in $A_4$.
+**Answer.** (a) $C = T$, $K = \lbrace e \rbrace$, $L = A_4$, $L_0 = V_4$, $R = T$, $R_0 = \lbrace e \rbrace$; the quotients are $A_4/V_4$, $T/\lbrace e \rbrace$ and $T/\lbrace e \rbrace$, all of order $3$. (b) $C = K = T$, $L = L_0 = A_4$, $R = R_0 = T$: all three quotients are trivial. (c) No, for every choice of $B_0 \trianglelefteq B$: $A_0$ is not normal in $A_4$.
 
 (a) $V_4$ is normal in $A_4$: it is normal in $S_4$, and conjugation by an element of $A_4$ is conjugation by an element of $S_4$. The trivial subgroup is normal in $T$. $C = A_4 \cap T = T$. $A_0 \cap B = V_4 \cap T = \lbrace e \rbrace$, because a common subgroup has order dividing $4$ and $3$. $A \cap B_0 = \lbrace e \rbrace$, so $K = \lbrace e \rbrace$. $L = V_4 T$ has $4 \cdot 3 / 1 = 12$ elements, so $L = A_4$; $L_0 = V_4$; $R = T$ and $R_0 = \lbrace e \rbrace$. The lemma gives $A_4/V_4 \cong T$, by $x\lbrace e \rbrace \mapsto xV_4$ for $x \in T$.
 
@@ -477,7 +485,7 @@ Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $D_6 = \langle r, s \rangle$ be the dihedral group of order $12$, with $r^6 = s^2 = e$ and $srs^{-1} = r^{-1}$, whose elements are $r^i$ and $r^i s$ for $0 \le i \le 5$. Let $A = D_6$, $A_0 = \lbrace e, r^2, r^4 \rbrace$, $B = \lbrace e, r^3, s, r^3 s \rbrace$.
 
 (a) With $B_0 = \lbrace e, s \rbrace$: check the hypotheses, list the elements of $C$, $K$, $L$, $L_0$, $R$ and $R_0$, and give the isomorphism $C/K \to L/L_0$ explicitly.
@@ -496,13 +504,13 @@ Use $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m,n)\mathbb{Z}$ and $m\ma
 
 In both parts the three quotients have order $2$, and the right wing coincides with the body because $B_0 \le C$ and $A_0 \cap B = \lbrace e \rbrace$.
 
-**Techniques.** [[tech.multiply-by-a-normal-subgroup]]. The orders of $L$ and $L_0$ are read off as $|A_0||Y|/|A_0 \cap Y|$ for the subgroups $Y$ that normalise $A_0$; the other subgroups are computed from their definitions.
+**Techniques.** [[tech.check-on-generators]], [[tech.multiply-by-a-normal-subgroup]]. Normality of $A_0$ is checked on the generators $r$ and $s$, which lie in the normaliser of $A_0$, a subgroup; the orders of $L$ and $L_0$ are read off as $|A_0||Y|/|A_0 \cap Y|$ for the subgroups $Y$ that normalise $A_0$; the other subgroups are computed from their definitions.
 
 **Where else.** The normal subgroups of $D_n$ used here are listed in [[grp.zoo.dn-normal-subgroups]]; the subgroup $L_0$ of (a) is one of the two dihedral subgroups of order $6$ in $D_6$ ([[grp.zoo.dn-subgroups]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $Z_{36} = \mathbb{Z}/36\mathbb{Z}$, written additively, and write $\langle d \rangle$ for the subgroup generated by the class of $d$. Take $A = Z_{36}$, $A_0 = \langle 9 \rangle$, $B = \langle 2 \rangle$ and $B_0 = \langle 12 \rangle$. Find each of the six subgroups of the butterfly lemma in the form $\langle d \rangle$ with $d$ a divisor of $36$, the orders of the three quotients, and an element of $A \cap B$ whose coset generates each of them.
 
 <details>
@@ -520,7 +528,7 @@ $C = \langle \operatorname{lcm}(1, 2) \rangle = \langle 2 \rangle$; $A_0 \cap B 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.05 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.05 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 5.** In a butterfly configuration ($A_0 \trianglelefteq A \le G$, $B_0 \trianglelefteq B \le G$), true or false?
 
 (a) If $A \cap B \subseteq A_0$, then both wings are trivial.
@@ -544,7 +552,7 @@ $C = \langle \operatorname{lcm}(1, 2) \rangle = \langle 2 \rangle$; $A_0 \cap B 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** True or false? Give a proof or a witness.
 
 (a) In a butterfly configuration in which both wings are trivial, $A \cap B \subseteq A_0$ or $A \cap B \subseteq B_0$.
@@ -568,7 +576,7 @@ $C = \langle \operatorname{lcm}(1, 2) \rangle = \langle 2 \rangle$; $A_0 \cap B 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find a butterfly configuration in which the bottom of the body, $K = (A_0 \cap B)(A \cap B_0)$, is normal in neither $A$ nor $B$.
 
 <details>
@@ -578,7 +586,7 @@ $C = \langle \operatorname{lcm}(1, 2) \rangle = \langle 2 \rangle$; $A_0 \cap B 
 
 The hypotheses hold, since every group is normal in itself. $A \cap B$ consists of the permutations fixing $2$ and $4$, namely $e$ and $(1\,3)$. Here $A_0 \cap B = A \cap B_0 = A \cap B$, so $K = \lbrace e, (1\,3) \rbrace$. Conjugating $(1\,3)$ by $(1\,4) \in A$ gives $(4\,3)$, by replacing each entry by its image, and $(3\,4) \notin K$; so $K$ is not normal in $A$. Conjugating by $(1\,2) \in B$ gives $(2\,3) \notin K$; so $K$ is not normal in $B$.
 
-There is no witness in $S_3$ or in $D_4$: the check script tries every configuration in those groups and finds that $K$ is always normal in $A$ or in $B$. In $S_3$, for instance, whenever $A \ne B$ one of them has order at most $3$, hence is abelian (a group of order $1$, $2$ or $3$ is cyclic), and every subgroup of an abelian group is normal in it.
+There is no witness in $S_3$ or in $D_4$: the check script tries every configuration in those groups and finds that $K$ is always normal in $A$ or in $B$. In $S_3$, for instance, whenever $A \ne B$ one of them has order at most $3$, hence is abelian (a group of order $1$ is trivial, and a group of order $2$ or $3$ is cyclic by [[grp.cosets.prime-order-cyclic]]), and every subgroup of an abelian group is normal in it.
 
 **Techniques.** [[tech.search-the-small-groups-first]]. After $S_3$ and $D_4$ give nothing, the next standard group, $S_4$, has two copies of $S_3$ meeting in a subgroup of order $2$, which is what is needed.
 
@@ -586,7 +594,7 @@ There is no witness in $S_3$ or in $D_4$: the check script tries every configura
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.08 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** In a butterfly configuration, write $C = A \cap B$, $L_0 = A_0(A \cap B_0)$ and $K = (A_0 \cap B)(A \cap B_0)$. The lines below, in the wrong order, prove that $C \cap L_0 \subseteq K$. Put the lines that belong in the right order, and name the lines that do not belong.
 
 - (P) Then $a = xy^{-1}$.
@@ -612,7 +620,7 @@ Line U is false in general. In the first choice of [[grp.homs.eg-butterfly-two-s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** The following proof that $C \cap L_0 = K$ (notation of Exercise 8) has exactly one wrong step. Which step, and why is it wrong? Is the conclusion true?
 
 1. By definition, $L_0 = A_0(A \cap B_0)$.
@@ -636,10 +644,10 @@ The conclusion is true, and the step can be repaired. Since $A \cap B_0 \le C$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.10 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.10 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 10.** Here is a proof of $L/L_0 \cong C/K$ (notation of Exercise 8) by a homomorphism defined on $L$. Supply the missing step (ii).
 
-(i) By part 3 of the normality theorem, every element of $L$ can be written $ax$ with $a \in A_0$ and $x \in C$; and $K \trianglelefteq C$. Define $\varphi : L \to C/K$ by $\varphi(ax) = xK$.
+(i) By the definition of $L = A_0 C$, every element of $L$ can be written $ax$ with $a \in A_0$ and $x \in C$; $L$ is a group by part 3 of the normality theorem, and $K \trianglelefteq C$ by its part 2. Define $\varphi : L \to C/K$ by $\varphi(ax) = xK$.
 (ii) [missing]
 (iii) *Homomorphism.* $(ax)(a'x') = a(xa'x^{-1})\,xx'$, with $xa'x^{-1} \in A_0$ because $x \in A$ and $A_0 \trianglelefteq A$; so $\varphi\big((ax)(a'x')\big) = xx'K = \varphi(ax)\varphi(a'x')$.
 (iv) *Surjective.* $\varphi(x) = xK$ for every $x \in C$.
@@ -659,7 +667,7 @@ Without this step, (iii) to (v) would be statements about a rule that might assi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $H \le G$ and $N \trianglelefteq G$. Choose $A$, $A_0$, $B$ and $B_0$ so that the butterfly lemma gives $HN/N \cong H/(H \cap N)$, and check every hypothesis and every one of the six subgroups.
 
 <details>
@@ -682,7 +690,7 @@ So the butterfly lemma contains the second isomorphism theorem, and Proof A of t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be finite, $A_0 \trianglelefteq A \le G$ and $B_0 \trianglelefteq B \le G$. Without using any isomorphism theorem, prove that
 
 $$\frac{|L|}{|L_0|} = \frac{|A \cap B|\ |A_0 \cap B_0|}{|A_0 \cap B|\ |A \cap B_0|} = \frac{|R|}{|R_0|},$$
@@ -710,7 +718,7 @@ Since $L_0$, $K$ and $R_0$ are subgroups of $L$, $C$ and $R$, the three numbers 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $M$ and $N$ be normal subgroups of a group $G$. Consider the two chains
 
 $$G \ \ge\ MN \ \ge\ M \ \ge\ M \cap N \ \ge\ \lbrace e \rbrace \qquad\text{and}\qquad G \ \ge\ MN \ \ge\ N \ \ge\ M \cap N \ \ge\ \lbrace e \rbrace .$$
@@ -729,12 +737,12 @@ $$G/MN \leftrightarrow G/MN, \quad MN/M \leftrightarrow N/(M \cap N), \quad M/(M
 
 - $\langle G, M;\ N, \lbrace e \rbrace \rangle$: $A \cap B = N$; $A_0 \cap B = M \cap N$ and $A \cap B_0 = \lbrace e \rbrace$, so the bottom of the body is $M \cap N$; $L = MN$ and $L_0 = M\lbrace e \rbrace = M$; $R = N$ and $R_0 = M \cap N$. The lemma gives $MN/M \cong N/(M \cap N)$.
 - $\langle M, \lbrace e \rbrace;\ G, N \rangle$: $A \cap B = M$; $A_0 \cap B = \lbrace e \rbrace$ and $A \cap B_0 = M \cap N$, so the bottom of the body is $M \cap N$; $L = M$ and $L_0 = M \cap N$; $R = NM = MN$ and $R_0 = N$. The lemma gives $M/(M \cap N) \cong MN/N$.
-- $\langle G, MN;\ G, MN \rangle$: $A \cap B = G$, $A_0 \cap B = A \cap B_0 = MN$, the bottom of the body is $MN$, $L = R = G$ and $L_0 = R_0 = MN$. The lemma gives $G/MN \cong G/MN$.
-- $\langle M \cap N, \lbrace e \rbrace;\ M \cap N, \lbrace e \rbrace \rangle$ gives $(M \cap N)/\lbrace e \rbrace \cong (M \cap N)/\lbrace e \rbrace$ in the same way.
+- $\langle G, M;\ G, N \rangle$: $A \cap B = G$; $A_0 \cap B = M$ and $A \cap B_0 = N$, so the bottom of the body is $MN$; $L = MG = G$ and $L_0 = MN$; $R = NG = G$ and $R_0 = NM = MN$. The lemma gives $G/MN \cong G/MN$.
+- $\langle M, \lbrace e \rbrace;\ N, \lbrace e \rbrace \rangle$: $A \cap B = M \cap N$; $A_0 \cap B = A \cap B_0 = \lbrace e \rbrace$, so the bottom of the body is $\lbrace e \rbrace$; $L = R = M \cap N$ and $L_0 = R_0 = \lbrace e \rbrace$. The lemma gives $(M \cap N)/\lbrace e \rbrace \cong (M \cap N)/\lbrace e \rbrace$.
 
-In each case the hypotheses hold, because a group is normal in itself, the trivial subgroup is normal in every group, and $M$, $N$ and $MN$ are normal in $G$, hence in each subgroup of $G$ that contains them. $\blacksquare$
+In each case the hypotheses hold, because $M$ and $N$ are normal in $G$ and the trivial subgroup is normal in every group. $\blacksquare$
 
-The two chains are refinements of $G \ge M \ge \lbrace e \rbrace$ and of $G \ge N \ge \lbrace e \rbrace$ whose factors match one for one. The two middle matchings are the second isomorphism theorem, read twice.
+The two chains are refinements of the series $G \ge M \ge \lbrace e \rbrace$ and $G \ge N \ge \lbrace e \rbrace$ whose factors match one for one. Each of the four configurations above is made of one step of the first series ($M \trianglelefteq G$ or $\lbrace e \rbrace \trianglelefteq M$) and one step of the second ($N \trianglelefteq G$ or $\lbrace e \rbrace \trianglelefteq N$), and each of the four pairs of steps is used once. The two middle matchings are the second isomorphism theorem, read twice.
 
 **Techniques.** [[tech.slide-across-the-diamond]]. The two middle matchings pass between opposite sides of the diamond with top $MN$ and bottom $M \cap N$.
 
@@ -742,7 +750,7 @@ The two chains are refinements of $G \ge M \ge \lbrace e \rbrace$ and of $G \ge 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** In a butterfly configuration, let $\delta : C \to L/L_0 \times R/R_0$ be $\delta(x) = (xL_0, xR_0)$, and let $\Gamma = \delta(C)$. Prove that $\Gamma$ is a subgroup of the product, that its two projections are onto $L/L_0$ and onto $R/R_0$, that $\ker\delta = K$, and that $\Gamma$ is the graph $\lbrace (u, \theta(u)) \rbrace$ of an isomorphism $\theta : L/L_0 \to R/R_0$. You may use the normality theorem and the lemma on the body and the wings, but not the butterfly lemma itself.
 
 <details>
@@ -764,7 +772,7 @@ The kernel computation also gives $C/K \cong \Gamma$ by the first isomorphism th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** In $\mathbb{Z}$, take $A = a\mathbb{Z}$, $A_0 = a'\mathbb{Z}$, $B = b\mathbb{Z}$, $B_0 = b'\mathbb{Z}$ with positive integers $a \mid a'$ and $b \mid b'$.
 
 (a) Compute the order of the wings for $(a, a', b, b')$ equal to $(2, 8, 3, 12)$, $(1, 8, 2, 16)$, $(1, 9, 1, 27)$, $(2, 36, 3, 54)$ and $(3, 36, 10, 40)$.
@@ -807,15 +815,15 @@ This picture explains Schreier's theorem in $\mathbb{Z}$: a chain of subgroups $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.16 form=explore marking=judged level=4 check=none -->
-**Exercise 16.** (a) Reread the proofs of the normality theorem, of the lemma on the body and the wings, and of the butterfly lemma. Which consequences of $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ do they really use? State a version of the butterfly lemma with weaker hypotheses, and prove it.
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.16 form=explore marking=judged level=4 check=attacked -->
+**Exercise 16.** (a) Find a condition on subgroups $A_0 \le A \le G$ and $B_0 \le B \le G$, weaker than $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$ together, under which the six subsets of the butterfly picture are subgroups, the wings and the body are groups, and $L/L_0 \cong C/K \cong R/R_0$. State this version of the butterfly lemma and prove it.
 (b) Find in $S_4$ a configuration that satisfies your weaker hypotheses but in which $A_0$ is not normal in $A$ or $B_0$ is not normal in $B$, and compute its wings.
-(c) Can the hypotheses $A_0 \le A$ and $B_0 \le B$ be dropped as well?
+(c) Is your version still true if $A_0$ need not lie in $A$, nor $B_0$ in $B$?
 
 <details>
 <summary>Solution</summary>
 
-(a) Proof A of the normality theorem uses $A_0 \trianglelefteq A$ only through "$xA_0x^{-1} = A_0$ for $x \in C$" (in part 1, for the subgroup $A \cap B_0 \le C$ in part 3, and for $L_0 \trianglelefteq L$), and $B_0 \trianglelefteq B$ only through "$xB_0x^{-1} = B_0$ for $x \in C$". Proof B of the lemma uses only the normality theorem and the containments $A_0 \le A$, $B_0 \le B$. Proof C of the butterfly lemma uses only these two results. This suggests:
+(a) Proof A of the normality theorem uses $A_0 \trianglelefteq A$ only through "$xA_0x^{-1} = A_0$ for $x \in C$" (in part 1, for the subgroup $A \cap B_0 \le C$ in part 3, and for $L_0 \trianglelefteq L$), and $B_0 \trianglelefteq B$ only through "$xB_0x^{-1} = B_0$ for $x \in C$". Proof B of the lemma on the body and the wings uses the normality theorem, the containments $A_0 \le A$, $B_0 \le B$, and, in part 1, $A_0 \trianglelefteq A$ only through $x^{-1}A_0x = A_0$ for $x \in C$ (and, for the right wing, $B_0 \trianglelefteq B$ only through the same for $B_0$). Proof C of the butterfly lemma uses only these two results and the rewriting of coset equality as membership. This suggests:
 
 *Weak butterfly lemma.* Let $A_0 \le A \le G$ and $B_0 \le B \le G$ be subgroups such that $C = A \cap B$ normalises both $A_0$ and $B_0$. Then $C$, $K$, $L$, $L_0$, $R$, $R_0$ are subgroups, $K \trianglelefteq C$, $L_0 \trianglelefteq L$, $R_0 \trianglelefteq R$, and $L/L_0 \cong C/K \cong R/R_0$.
 
@@ -831,13 +839,13 @@ The butterfly lemma for $(A', A_0;\ B', B_0)$ is therefore the weak lemma. $\bla
 
 (c) No, not without changing the statement. Take any group with a subgroup $A \ne \lbrace e \rbrace$, and put $A_0 = \lbrace e \rbrace$, $B = \lbrace e \rbrace$ and $B_0 = A$. Then $C = \lbrace e \rbrace$ normalises everything, but $A \cap B_0 = A$, so $K = A$ does not lie in $C$, and "$C/K$" means nothing. The containments are what put $A_0 \cap B$ and $A \cap B_0$ inside $C$; they are used in Proof B of the lemma ($y \in B_0 \subseteq B$) and in the identity $A_0 \cap C = A_0 \cap B$.
 
-**Techniques.** [[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]]. Part (a) marks every use of the normality hypotheses and restates the theorem with only those; part (c) drops a further hypothesis and finds a witness that it is needed.
+**Techniques.** [[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]], [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.
 
 **Where else.** The same rereading turns the second isomorphism theorem into its version in which $H$ only normalises $N$ (part 5 of [[grp.homs.second-isomorphism]]); the trick of replacing $A$ by $A_0C$ is the passage to a normaliser used there.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.butterfly.17 form=example-hunt marking=rule level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.homs.butterfly.17 form=example-hunt marking=rule level=4 check=attacked,script -->
 **Exercise 17.** (a) Find a butterfly configuration in $S_4$ with $A \ne B$ and $A_0 \ne \lbrace e \rbrace$ whose wings are non-abelian.
 (b) Show that there is none in $S_4$ with $A \ne B$, $A_0 \ne \lbrace e \rbrace$ and $B_0 \ne \lbrace e \rbrace$.
 
@@ -848,7 +856,7 @@ The butterfly lemma for $(A', A_0;\ B', B_0)$ is therefore the weak lemma. $\bla
 
 (a) Here $C = B$, $A_0 \cap B = \lbrace e \rbrace$, $A \cap B_0 = \lbrace e \rbrace$, $K = \lbrace e \rbrace$, $L = V_4 B = S_4$ (it has $24$ elements), $L_0 = V_4$, $R = B$ and $R_0 = \lbrace e \rbrace$. The wings are $S_4/V_4$ and $S_3$, both isomorphic to $S_3$, which is non-abelian.
 
-(b) Suppose a configuration with $A \ne B$, $A_0 \ne \lbrace e \rbrace$, $B_0 \ne \lbrace e \rbrace$ has non-abelian wings; by [[grp.homs.butterfly]] the body $C/K$ is non-abelian. A group of order at most $5$ is abelian: a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]) and a group of order $4 = 2^2$ is abelian ([[grp.pgroups.order-p-squared]]). So $|C/K| \ge 6$ and $|C| \ge 6$.
+(b) Suppose a configuration with $A \ne B$, $A_0 \ne \lbrace e \rbrace$, $B_0 \ne \lbrace e \rbrace$ has non-abelian wings; by [[grp.homs.butterfly]] the body $C/K$ is non-abelian. A group of order at most $5$ is abelian. Order $1$ is trivial, and a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]). In a group of order $4$ every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]); if some element has order $4$ the group is cyclic, and otherwise $x^2 = e$ for every $x$, so the group is abelian ([[grp.foundations.exponent-two-abelian]]). So $|C/K| \ge 6$ and $|C| \ge 6$.
 
 *Which $C$ and $K$.* The subgroups of $S_4$ of order at least $6$ are the four copies of $S_3$, the three dihedral subgroups of order $8$, $A_4$ and $S_4$ ([[grp.zoo.s4]]). A dihedral group of order $8$ divided by a subgroup other than $\lbrace e \rbrace$ has order at most $4$, hence is abelian, as just shown; the same holds for $S_3$ divided by $A_3$, and $A_4$ has only $V_4$ and $A_4$ as normal subgroups other than $\lbrace e \rbrace$, with abelian quotients. So $K = \lbrace e \rbrace$, unless $C = S_4$ and $K = V_4$. In the second case $C = S_4$ forces $A = B = S_4$, which is excluded. So $K = \lbrace e \rbrace$, that is $A_0 \cap B = \lbrace e \rbrace$ and $A \cap B_0 = \lbrace e \rbrace$.
 
@@ -872,7 +880,7 @@ Every case leads to a contradiction, so no such configuration exists. The check 
 
 **[[tech.multiply-by-a-normal-subgroup]]: the product of a subgroup with a subgroup it normalises is a subgroup, of order $|H||N|/|H \cap N|$.** Used in Proof A of the normality theorem (for $L$ and $L_0$), in the reduction of Exercise 16(a), and for the orders in Exercises 2, 3 and 12. Where else: [[grp.homs.second-isomorphism]], part 1; [[grp.cosets.product-formula]].
 
-**[[tech.check-on-generators]]: show the elements with a property form a subgroup containing a generating set.** Used in Proof A of the normality theorem: the normaliser of $L_0$ in $L$ contains $A_0$ and $C$, which generate $L$. Where else: [[grp.cosets.normality-on-generators]]; [[grp.foundations.check-on-generators]].
+**[[tech.check-on-generators]]: show the elements with a property form a subgroup containing a generating set.** Used in Proof A of the normality theorem: the normaliser of $L_0$ in $L$ contains $A_0$ and $C$, which generate $L$; in Exercise 3, where the normaliser of $A_0$ contains the generators $r$ and $s$ of $D_6$; and in the reduction of Exercise 16(a), where $A_0 \trianglelefteq A_0 C$ is checked on the elements of $A_0$ and $C$. Where else: [[grp.cosets.normality-on-generators]]; [[grp.foundations.check-on-generators]].
 
 **[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism with that kernel.** Used in Proof B of the normality theorem (part 1) and in Exercise 10, where $L_0$ comes out as the kernel of a map onto $C/K$. Where else: [[grp.homs.kernel-normal]]; $A_n$ as the kernel of the sign, [[grp.permutations.alternating-group]].
 
@@ -905,8 +913,32 @@ Exercises 1, 4, 5, 8, 11 and 17 use none of the registered techniques; each says
 
 ## Check record
 
-**Written** on 5 December 2026. Not yet attacked: no second agent has re-derived the proofs or solutions, so no unit is marked `attacked`.
+**Written** on 5 December 2026.
 
-**Script.** `checks/butterfly.py` (plain Python, permutations composed right to left as in the text) asserts every concrete claim of the opening pair (both cases: the six subgroups, the cosets, the orders, and that $6$ and $(1\,3)$ represent the coset other than the identity on all three edges); of the sign example and the example of two Sylow subgroups (every subgroup listed, the centres, the collapse of the wings in the second choice); of the five false statements (each witness, including that the four-element set of Witness 1 is not closed, the conjugations named, and the orders in $\mathbb{Z}$); and of Exercises 1 to 9 and 17, which are marked `script`. In Exercises 5 and 6 the parts that are true are proved in general; the script asserts the witnesses of the false parts and checks the true parts on instances (Exercise 6(b) on every configuration of normal subgroups of $S_4$). The claims of Exercise 7 about $S_3$ and $D_4$ and of Exercise 17(b) about $S_4$ are confirmed by trying every configuration in those groups.
+**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read the whole lesson. It re-derived by hand every proof (both proofs of the normality theorem, both proofs of the lemma on the body and the wings, the three proofs of the butterfly lemma) and every exercise solution, checking each warrant and citation, and recomputed with throwaway scripts, permutations composed right to left: all $30$ subgroups and all $8649$ butterfly configurations of $S_4$ (the conclusions of the three theorems in each), the configurations with $A \ne B$, $A_0 \ne \lbrace e \rbrace$ and non-abelian wings (exactly four, none with $B_0 \ne \lbrace e \rbrace$), every configuration of $S_3$ and $D_4$ for Exercise 7, the weak lemma of Exercise 16 on all $12729$ configurations of $S_4$ that meet its hypotheses, the examples, Exercises 1 to 4, the table of Exercise 15(a), and the identity of gcd and lcm with the rule of Exercise 15 for all $a \mid a' \le 60$, $b \mid b' \le 60$. Every concrete computation checked out. It raised $14$ objections: one error (a false sentence), five gaps (warrants, front matter, the claim about Exercise 13), one point of unclear wording and seven nits. All $14$ were fixed, $0$ answered without a change, and $0$ are open; no unit is disputed. Every unit was examined in this round; the units changed in answer to an objection are listed for the next round.
 
-The script also checks instances of general claims, which do not earn the mark `script`: for every configuration in $S_4$, the conclusions of the normality theorem, of the lemma on the body and the wings and of the butterfly lemma (orders and the explicit maps), and the formula of Exercise 12; the identity of the example on gcd and lcm and the rule of Exercise 15 for all $a \mid a' \le 60$ and $b \mid b' \le 60$, with the table of Exercise 15(a); and the weak lemma of Exercise 16 for every configuration in $S_4$ that satisfies its hypotheses, with the instance of Exercise 16(b) and the witness of 16(c) in $S_4$. So Exercises 10 to 16, the example on gcd and lcm, the definition, the statements and the proofs are marked `check=none`.
+1. **`grp.homs.false-wing-is-whole-quotient`, error.** "Why it is tempting" said that in Case 2 of the pair and in the sign example the left wing is all of $A/A_0$. In the sign example $L_0 = A_4 \ne V_4 = A_0$, so the left wing is $S_4/A_4$, of order $2$, not $S_4/V_4$, of order $6$; there it is the right wing that is the whole of $B/B_0$. *Fixed:* it now says that in Case 2 both wings are the whole quotients, $A/A_0$ and $B/B_0$, and that in the sign example the right wing is all of $B/B_0$. (In Case 2, $L = A$, $L_0 = A_0$, $R = B$ and $R_0 = B_0$.) The script now asserts both readings.
+2. **Front matter `assumes`, Exercises 7 and 17(b), gap.** Exercise 17(b) cited [[grp.cosets.prime-order-cyclic]] and [[grp.pgroups.order-p-squared]] for "a group of order at most $5$ is abelian", and Exercise 7 used "a group of order $1$, $2$ or $3$ is cyclic" without a citation; neither unit was in `assumes`. *Fixed:* Exercise 7 now cites [[grp.cosets.prime-order-cyclic]]. In Exercise 17(b) the citation of the $p$-groups cluster, which comes after this one, was replaced by a short argument: in a group of order $4$ every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]); an element of order $4$ makes the group cyclic, and otherwise every square is $e$ and the group is abelian ([[grp.foundations.exponent-two-abelian]]). All three ids are in `assumes`, with reasons naming the exercises.
+3. **Front matter, reason for [[grp.cosets.index-two-normal]], gap.** The reason named uses that do not occur ($A_4$ in $S_4$, a subgroup of order $6$ in $D_6$, Exercise 3). *Fixed:* it now names the actual uses: $V_4$ in the dihedral group of order $8$ and $A_3$ in the copy of $S_3$ fixing $4$ in Case 2 of the pair, and $A_3$ in that copy of $S_3$ in the sign example.
+4. **Connection to [[grp.series.schreier-refinement]] and `x.grp.homs.butterfly.13`, gap.** The connection, and the "Where else" of Exercise 13, said that each matching comes from one step of each series; but the outer two matchings of Exercise 13 used $\langle G, MN;\ G, MN \rangle$ and $\langle M \cap N, \lbrace e \rbrace;\ M \cap N, \lbrace e \rbrace \rangle$, and neither $MN$ nor $M \cap N$ is a term of $G \ge M \ge \lbrace e \rbrace$ or $G \ge N \ge \lbrace e \rbrace$. *Fixed:* the solution now uses $\langle G, M;\ G, N \rangle$ (with $C = L = R = G$ and $K = L_0 = R_0 = MN$) and $\langle M, \lbrace e \rbrace;\ N, \lbrace e \rbrace \rangle$ (with $C = L = R = M \cap N$ and $K = L_0 = R_0 = \lbrace e \rbrace$), re-derived here, so that the four configurations are exactly the four pairs of steps, and says so; the check of the hypotheses now needs only $M, N \trianglelefteq G$. The connection's reason adds "with one configuration for each of the four pairs of steps".
+5. **`x.grp.homs.butterfly.16` (a), and the comparison of the three proofs of the butterfly lemma, gap.** The solution said Proof B of the lemma on the body and the wings uses only the normality theorem and the containments, but its part 1 uses $A_0 \trianglelefteq A$ directly ($x^{-1}ax \in A_0$); and the comparison said Proofs A and C extend "without change" to the weak hypothesis, although Proof A of the lemma permutes $A \cap B_0$ with $A_0$ by $A_0 \trianglelefteq A$. *Fixed:* the inventory in the solution now includes that use, through $x^{-1}A_0x = A_0$ for $x \in C$; the comparison now says the proofs extend once each appeal to $A_0 \trianglelefteq A$ or $B_0 \trianglelefteq B$ is replaced by "$C$ normalises $A_0$" or "$C$ normalises $B_0$", since every such appeal conjugates by an element of $C$ or permutes with a subgroup of $C$, and a subgroup that normalises $A_0$ permutes with it.
+6. **`grp.homs.butterfly-normality.proof-kernels-and-preimages` and `grp.homs.butterfly.proof-kill-a0-first`, gap.** Several steps used $f^{-1}(f(X))$ with the kernel on the other side from the formula as `assumes` recorded it ($X \ker f$), and Proof B of the butterfly lemma swapped the factors of $K$ while claiming to use only part 1 of the normality theorem. *Fixed:* part 1 of [[grp.homs.image-preimage-formulas]] states both orders, $f^{-1}(f(X)) = XK = KX$, and the text now says so where it is used. The `assumes` reason records both orders; Proof B of the normality theorem says, before its display, that the formula gives the product with the kernel in either order (the kernel being normal in $C$), and in part 3 that it is used with the kernel first; Proof B of the butterfly lemma says the same for $L$ and writes $\sigma^{-1}(P_0) = (A \cap B_0)(A_0 \cap B) = (A_0 \cap B)(A \cap B_0) = K$ from the formula, with no appeal to part 2 of the normality theorem.
+7. **`x.grp.homs.butterfly.01`, unclear.** The last sentence contrasted "all of $B$ is reached on the right" with "only a slice of $A/A_0$ on the left", but $R_0 = 20\mathbb{Z} \ne B_0 = 40\mathbb{Z}$, so the right wing is also a proper slice. *Fixed:* it now says that $R = B$ but $R_0 \ne B_0$, so each wing is a proper slice, of order $2$, of $A/A_0$ (order $12$) and of $B/B_0$ (order $4$). The script asserts $R_0 = 20 \ne 40$.
+8. **`x.grp.homs.butterfly.10`, step (i), nit.** The factorisation $ax$ was attributed to part 3 of the normality theorem, and $K \trianglelefteq C$ is its part 2. *Fixed:* the factorisation is by the definition $L = A_0 C$; $L$ is a group by part 3 and $K \trianglelefteq C$ by part 2.
+9. **`grp.homs.pair-butterflies-in-z-and-s4`, Case 2, nit.** "A subgroup of $A \cap B_0$ has order dividing $8$ and $3$" gave the wrong reason. *Fixed:* $A \cap B_0$ is itself a subgroup of $A$ and of $B_0$, so its order divides $8$ and $3$.
+10. **`x.grp.homs.butterfly.02` (c), nit.** The question gave $A$ and $A_0$ but not $B$ and $B_0$. *Fixed:* it now asks whether the lemma applies whatever $B_0 \trianglelefteq B \le A_4$ are chosen, and the answer says no, for every choice.
+11. **`x.grp.homs.butterfly.16`, statement, nit.** Parts (a) and (c) stated the moves [[tech.ask-what-the-proof-used]] and [[tech.drop-a-hypothesis]] as instructions. *Fixed:* (a) now asks for a condition weaker than the two normality hypotheses under which the conclusions still hold, and for that version with a proof; (c) asks whether that version is still true when $A_0$ need not lie in $A$, nor $B_0$ in $B$. The method is left to the solution.
+12. **Techniques notes, nit.** Exercise 3 (normality of $A_0$ checked on the generators $r$, $s$) and Exercise 16(a) ("these generate $A'$") use [[tech.check-on-generators]] without saying so, and the Techniques section listed [[tech.multiply-by-a-normal-subgroup]] for Exercise 16(a) while that exercise's note did not. *Fixed:* Exercise 3's note adds [[tech.check-on-generators]]; Exercise 16's note adds both techniques and says where each move is made; the Techniques entry for [[tech.check-on-generators]] names Exercises 3 and 16(a).
+13. **Front matter, reasons incomplete, nit.** [[grp.cosets.product-formula]] is also used in the sign example and Exercises 2(a), 3(a) and 17(a); [[grp.homs.first-isomorphism]] also in Exercise 14; [[grp.zoo.eg-v4-normal-in-s4]] also in Exercise 2(a); [[grp.zoo.a4]] also in Exercise 17(b); and "a centre is normal", in the example of two Sylow subgroups, had no citation. *Fixed:* the four reasons are extended (that for [[grp.zoo.eg-v4-normal-in-s4]] also names Exercise 17(a), which uses it too), and the example now cites [[grp.cosets.centre]], which is in `assumes`.
+14. **`grp.homs.false-lower-wing-normal-in-a`, witness, nit.** "$C = A \cap B_0$" read as a redefinition of $C$. *Fixed:* "$C = A \cap B = \lbrace e, (1\,2) \rbrace$, and $A \cap B_0 = C$ since $B_0 = B$".
+
+**Script.** `checks/butterfly.py` (plain Python, permutations composed right to left as in the text) asserts:
+
+- every concrete claim of the opening pair (both cases: the six subgroups, the cosets, the orders, and that $6$ and $(1\,3)$ represent the coset other than the identity on all three edges), of the sign example and of the example of two Sylow subgroups (every subgroup listed, the centres, the collapse of the wings in the second choice);
+- the witness of each of the five false statements, the conjugations named and the orders in $\mathbb{Z}$, including that the four-element set of Witness 1 is not closed and, from round 1, both readings of "why it is tempting" in [[grp.homs.false-wing-is-whole-quotient]];
+- the answers of Exercises 1 to 4 (from round 1 also $R_0 \ne B_0$ in Exercise 1 and that $B$ is abelian in Exercise 3), the witness of Exercise 7 with the claims about $S_3$ and $D_4$ (by trying every configuration in them), and Exercise 17: the configuration of (a), the claim of (b) by trying every configuration in $S_4$, and, from round 1, each fact about the subgroups of $S_4$ and $A_4$ that the hand proof of (b) uses;
+- the witnesses in Exercises 5(b), 6(a), 6(c) and 8 (against line U).
+
+It also checks instances of general claims: for every configuration in $S_4$, the conclusions of the normality theorem, of the lemma on the body and the wings and of the butterfly lemma (orders and the explicit maps), the formula of Exercise 12, and parts (a) and (c) of Exercise 5; part (b) of Exercise 6 on every configuration of normal subgroups of $S_4$; the identity of the example on gcd and lcm and the rule of Exercise 15 for all $a \mid a' \le 60$ and $b \mid b' \le 60$, with the table of Exercise 15(a); and the weak lemma of Exercise 16 for every configuration in $S_4$ that satisfies its hypotheses, with the instance of Exercise 16(b) and the witness of 16(c). For each exercise of which only part is asserted, the script's output line says which part.
+
+**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it; instances of a general claim, a general proof, and the answer to an order-lines or find-flaw exercise do not earn the mark. So `script` is on the opening pair, the sign example, the example of two Sylow subgroups, the five false statements (each claims that a statement fails, and the witness settles it), and Exercises 1, 2, 3, 4, 7 and 17. In round 1 the mark `script` was removed from Exercises 5 and 6 (their true parts are general claims, checked only on instances), 8 (the order of the lines is not asserted) and 9 (the wrong step is a find-flaw answer); the writer had marked them for their concrete parts alone, which this lesson's own rule does not allow. Every unit is marked `attacked`, since round 1 read the whole lesson and every change made after it answers an objection on the unit changed.

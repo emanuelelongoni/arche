@@ -315,6 +315,12 @@ done("grp.homs.false-butterfly-denominator")
 
 
 # --- grp.homs.false-wing-is-whole-quotient ------------------------------------
+# why it is tempting: in Case 2 both wings are the whole quotients; in the sign
+# example only the right wing is (L0 = A4, not V4)
+c = configuration(S4, DP, V4, FIX4, A3)
+assert c["L"] == DP and c["L0"] == V4 and c["R"] == FIX4 and c["R0"] == A3
+c = configuration(S4, ALL4, V4, FIX4, A3)
+assert c["R"] == FIX4 and c["R0"] == A3 and c["L0"] == A4 != V4
 assert 8 // 2 == 4 and 12 // 3 == 4 and gcd(8, 12) // gcd(8, 6) == 2
 assert len(ALL4) // len(V4) == 6 and len(FIX4) // len(A3) == 2
 done("grp.homs.false-wing-is-whole-quotient")
@@ -335,6 +341,7 @@ K_ = gcd(A0B, AB0)
 L_, L0_, R_, R0_ = gcd(a0, C_), gcd(a0, AB0), gcd(b0, C_), gcd(b0, A0B)
 assert (C_, A0B, AB0, K_, L_, L0_, R_, R0_) == (30, 180, 120, 60, 6, 12, 10, 20)
 assert L0_ // L_ == K_ // C_ == R0_ // R_ == 2 and a0 // a == 12 and b0 // b == 4 and R_ == b
+assert R0_ == 20 != b0                                            # each wing a proper slice
 done("x.grp.homs.butterfly.01")
 
 
@@ -369,8 +376,10 @@ def r(i, j=0):
 
 assert dmul(dmul(r(0, 1), r(1)), D6.elts[D6.inv[D6.index[r(0, 1)]]]) == r(5)   # s r s^-1 = r^-1
 A0d = D6.S([r(0), r(2), r(4)])
-Bd = D6.S([r(0), r(3), r(0, 1), r(3, 1)])
+Bd_elts = [r(0), r(3), r(0, 1), r(3, 1)]
+Bd = D6.S(Bd_elts)
 assert normalD(A0d, D6.all) and is_subD(Bd)
+assert all(dmul(x, y) == dmul(y, x) for x in Bd_elts for y in Bd_elts) and dmul(r(3, 1), r(3, 1)) == r(0)   # B abelian
 c = check_butterfly(D6, D6.all, A0d, Bd, D6.S([r(0), r(0, 1)]))
 assert c["C"] == Bd and c["A0B"] == D6.S([r(0)]) and c["K"] == D6.S([r(0), r(0, 1)])
 assert c["L"] == D6.all and c["L0"] == D6.S([r(0), r(2), r(4), r(0, 1), r(2, 1), r(4, 1)])
@@ -416,7 +425,7 @@ for (A, A0), (B, B0) in cartesian(npairs4, repeat=2):
     if c["C"] <= A0:
         assert c["L"] == c["L0"] and c["R"] == c["R0"]
     assert (c["L"] == c["L0"]) == (c["R"] == c["R0"])
-done("x.grp.homs.butterfly.05")
+done("x.grp.homs.butterfly.05 (the witness of (b); (a) and (c) as instances on every configuration in S4)")
 
 
 # --- x.grp.homs.butterfly.06 ---------------------------------------------------
@@ -436,7 +445,7 @@ for A, A0, B, B0 in cartesian(normals4, repeat=4):
 # (c) S3 with A = <(1 2)>, A0 = 1, B = B0 = S3
 assert normal3(E3, S3all) and normal3(S3all, S3all)
 assert prod3(E3, t12 & S3all) == t12 and not normal3(t12, S3all)
-done("x.grp.homs.butterfly.06")
+done("x.grp.homs.butterfly.06 (the witnesses of (a) and (c); (b) as instances on every configuration of normal subgroups of S4)")
 
 
 # --- x.grp.homs.butterfly.07 ---------------------------------------------------
@@ -445,7 +454,9 @@ assert c["C"] == S4set("e", "(1 3)") == c["K"]
 assert conj4(S4.index[P("(1 4)")], x13) == S4.index[P("(3 4)")] and S4.index[P("(3 4)")] not in c["K"]
 assert conj4(S4.index[P("(1 2)")], x13) == S4.index[P("(2 3)")] and S4.index[P("(2 3)")] not in c["K"]
 assert not normal4(c["K"], FIX2) and not normal4(c["K"], FIX4)
-# no witness in S3 or in D4
+# no witness in S3 or in D4; in S3 two different subgroups include one of order at most 3
+subs3 = S3.subgroups()
+assert all(min(len(A), len(B)) <= 3 for A in subs3 for B in subs3 if A != B)
 for G, H in ((S3, S3.all), (S4, DP)):
     prodG, _, _, normalG, _, _ = tools(G)
     subsH = [X for X in G.subgroups() if X <= H]
@@ -460,13 +471,13 @@ done("x.grp.homs.butterfly.07")
 c = configuration(S4, DQ, ZQ, DP, E4)
 xq = S4.index[P("(1 4)(2 3)")]
 assert xq in c["C"] & c["L0"] and xq in ZQ and S4.e in (DQ & E4) and xq not in E4
-done("x.grp.homs.butterfly.08")
+done("x.grp.homs.butterfly.08 (the witness against line U only)")
 
 
 # --- x.grp.homs.butterfly.09 ---------------------------------------------------
 # the witness to step 2 is the one asserted for grp.homs.false-intersection-distributes;
 # the conclusion C cap L0 = K is asserted on every configuration in S4 by check_butterfly below
-done("x.grp.homs.butterfly.09")
+done("x.grp.homs.butterfly.09 (nothing of its own: see the false statement on distributing intersections and the instances below)")
 
 
 # --- the three theorems on every configuration in S4 (instances) ---------------
@@ -571,4 +582,13 @@ assert found > 0
 orders = sorted(len(X) for X in subs4)
 assert [len(X) for X in subs4 if len(X) >= 6] == [6, 6, 6, 6, 8, 8, 8, 12, 24]
 assert [X for X in subs4 if len(X) == 12] == [A4]
+D8s = [X for X in subs4 if len(X) == 8]
+S3s = [X for X in subs4 if len(X) == 6]
+assert all(V4 <= X for X in D8s) and V4 <= A4
+assert not any(X <= A4 for X in S3s + D8s)                       # A4 contains no S3 and no D4
+assert all({Y for Y in subs4 if X <= Y} == {X, ALL4} for X in S3s)
+assert sorted(len(N) for N in subs4 if N <= A4 and normal4(N, A4)) == [1, 4, 12]
+assert all(len(N) == 1 or len(X) // len(N) <= 4 for X in D8s for N in subs4 if normal4(N, X))
+assert all(len(N) == 1 or len(X) // len(N) <= 2 for X in S3s for N in subs4 if normal4(N, X))
+assert sorted(len(N) for N in normals4) == [1, 4, 12, 24] and all(V4 <= N for N in normals4 if len(N) > 1)
 done("x.grp.homs.butterfly.17")

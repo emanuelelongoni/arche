@@ -669,11 +669,19 @@ assert iprod(E21(-1), E12(1), E12(-3), E21(-1), E12(-1), A7) == I2
 assert iprod(E12(1), E21(1), E12(2), E21(1)) == A7
 mA = ((-7, -5), (-4, -3))
 assert iprod(E21(-1), E12(1), E12(-3), E21(-1), E12(-1), mA) == ((-1, 0), (0, -1))
-assert imul(imul(w, w), A7) == mA
-# Part 1 run on -A itself starts differently: -7 = 2 * (-4) + 1, first step E_12(-2)
-assert -7 == 2 * (-4) + 1
+# Part 1 run on -A itself: -7 = 2 * (-4) + 1 gives E_12(-2) and the column (1, -4);
+# -4 = (-4) * 1 + 0 gives E_21(4) and the column (1, 0); the matrix is E_12(1), and -I is not used
+assert -7 == 2 * (-4) + 1 and -4 == (-4) * 1 + 0
 used_mA, _ = euclid_reduce(mA)
-assert used_mA[0] == E12(-2)
+assert imul(E12(-2), mA)[0][0] == 1 and imul(E12(-2), mA)[1][0] == -4
+assert iprod(E21(4), E12(-2), mA) == E12(1)
+assert used_mA == [E12(-2), E21(4), I2]
+# the matrix with rows (-1, 0), (5, -1): 5 = (-5) * (-1) + 0, E_21(5) gives -I, then -I is used
+B5 = ((-1, 0), (5, -1))
+assert idet(B5) == 1 and 5 == (-5) * (-1) + 0
+assert imul(E21(5), B5) == ((-1, 0), (0, -1))
+used_B5, _ = euclid_reduce(B5)
+assert used_B5 == [E21(5), ((-1, 0), (0, -1))]
 done("grp.linear.eg-euclid-on-a-matrix-of-sl2-z")
 
 # ====================================================================================
@@ -935,6 +943,16 @@ done("x.grp.linear.transvections.16")
 xc, yc = symbols("xc yc")
 assert (Matrix([[1 + xc * yc, xc ** 2], [-yc ** 2, 1 - xc * yc]]).det()).expand() == 1
 print("checked: Connections, the determinant of the matrix over F[x, y]")
+
+# front matter, the connection from grp.free.psl2z-is-free-product: T = S^(-1)(ST), E_21(1) = S^(-1) T^(-1) S
+S_ = ((0, -1), (1, 0))
+S_inv = ((0, 1), (-1, 0))
+assert imul(S_, S_inv) == I2
+ST = imul(S_, E12(1))
+assert ST == ((0, -1), (1, 1))
+assert imul(S_inv, ST) == E12(1)
+assert iprod(S_inv, E12(-1), S_) == E21(1)
+print("checked: front matter, the connection to grp.free.psl2z-is-free-product")
 
 # ====================================================================================
 # x.grp.linear.transvections.17

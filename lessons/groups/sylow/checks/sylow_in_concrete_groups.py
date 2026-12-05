@@ -206,6 +206,10 @@ def stab_split(G, sp):
 stabs = [stab_split(S4, sp) for sp in splittings]
 assert stabs[1] == sq, U                       # the square 1,2,3,4 has diagonals 13 and 24
 assert all(len(s) == 8 for s in stabs) and len(set(stabs)) == 3, U
+t13 = perm([(1, 3)], 4)
+assert t13 in stabs[1] and t13 not in stabs[0] and t13 not in stabs[2], U   # (1 3) keeps 13|24 only
+for i_sp, st in enumerate(stabs):                                           # each P_Pi has a transposition keeping only Pi
+    assert any(len(cycles_of(g)) == 3 and all((g in stabs[j]) == (j == i_sp) for j in range(3)) for g in st), U
 # every subgroup of order 8 of S_4 is one of these: closures of pairs of 2-elements
 two_el = [g for g in S4 if order(g) in (1, 2, 4)]
 subs8 = {closure([a, b], 4) for a in two_el for b in two_el}
@@ -424,6 +428,8 @@ for p in [2, 3, 5]:
                 assert comb(N, p ** j) % p == M % p, U
                 N -= p ** j
         assert N == 0, U
+for p in [2, 3, 5, 7]:
+    assert len(W(p, 1)) == p and vp_fact(p, p) == p * 0 + 1 == 1, U + ".proof-recursion-and-index"
 say(U + ".proof-recursion-and-index", "v((p^k)!) = p v((p^(k-1))!) + 1; block stabiliser index prime to p, binomial by binomial, n <= 60")
 
 # ======================================================================================
@@ -559,7 +565,38 @@ for n, q in [(2, 2), (2, 3), (3, 2), (2, 5)]:
         o = morder(g, q)
         if o > 1 and p_part(o, q) == o:
             assert any(apply(g, v, q) == v for v in product(range(q), repeat=n) if any(v)), U
-say(U, "U fixes exactly one complete flag; every p-element fixes a non-zero vector; for four (n,q)")
+for n, q in [(2, 2), (2, 3), (3, 2), (2, 5), (3, 3)]:
+    G = GL(n, q)
+    Un, Bn = upper_uni(n, q), upper_tri(G)
+    fl = flags(n, q)
+    nfl = 1
+    for i in range(1, n + 1):
+        nfl *= (q ** i - 1) // (q - 1)
+    # Step 3: |G| = (number of flags) |B|, the flag count, |B|, and transitivity on flags
+    assert len(fl) == nfl and len(G) == nfl * len(Bn), U
+    assert len(Bn) == (q - 1) ** n * q ** (n * (n - 1) // 2), U
+    std = tuple(frozenset(v for v in product(range(q), repeat=n) if all(v[t] == 0 for t in range(j, n)))
+                for j in range(1, n))
+    assert tuple(sorted(std, key=len)) in {tuple(sorted(f, key=len)) for f in map(tuple, fl)}, U
+    def img_flag(g, f):
+        return tuple(frozenset(apply(g, v, q) for v in S) for S in f)
+    if len(G) <= 12000:
+        assert {img_flag(g, std) for g in G} == {tuple(f) for f in fl}, U
+        assert {g for g in G if img_flag(g, std) == std} == set(Bn), U
+    # Step 4: every element of p-power order in B lies in U
+    assert all(b in Un for b in Bn if p_part(morder(b, q), q) == morder(b, q)), U
+    # Step 5: each conjugate of U fixes exactly one flag, and different conjugates fix different flags
+    if len(G) <= 12000:
+        seen = {}
+        for g in G:
+            P = frozenset(mconj(g, u, q) for u in Un)
+            if P in seen:
+                continue
+            fx = [tuple(f) for f in fl if all(frozenset(apply(x, v, q) for v in S) == S for x in P for S in f)]
+            assert fx == [img_flag(g, std)], U
+            seen[P] = fx[0]
+        assert len(seen) == nfl and len(set(seen.values())) == nfl, U
+say(U, "U fixes exactly one complete flag; every p-element fixes a non-zero vector; |G| = flags x |B|; transitive on flags with stabiliser B; p-elements of B in U; each conjugate of U fixes one flag, bijectively")
 
 # ======================================================================================
 # grp.sylow.sylow-of-dihedral
@@ -776,7 +813,26 @@ r8, s8, D8 = dihedral(8)
 assert len(D8) == 16 and max(order(x) for x in D8) == 8 and len(centre(list(D8))) == 2, U
 assert max(order(x) for x in Wcache[(2, 3)]) == 8, U
 assert max(order(x) for x in sym(8)) == 15, U
-say(U, "S_4, S_5: D_4; S_6: order 16, exponent 4, centre of order 4, no element of order 8, unlike D_8; S_8: 128 > 2*8")
+for n in [4, 5]:
+    e = vp_fact(n, 2)
+    assert e == 3 and 2 ** (e - 1) <= n, U
+for n in range(6, 3000):
+    e = vp_fact(n, 2)
+    r = n.bit_length() - 1
+    assert 2 ** r <= n < 2 ** (r + 1) and r >= 2, U
+    assert e >= 2 ** r - 1 == vp_fact(2 ** r, 2) and e >= 3, U
+    if r >= 3:
+        assert 2 ** r >= r + 3 and e - 1 >= r + 1, U
+    else:
+        assert n in (6, 7) and e == 4, U
+    assert 2 ** (e - 1) > n, U
+# an element of 2-power order in S_n has order equal to its longest cycle, at most n (n <= 8)
+for n in range(2, 9):
+    for g in sym(n):
+        o = order(g)
+        if p_part(o, 2) == o:
+            assert o == max(len(c) for c in cycles_of(g)) <= n, U
+say(U, "S_4, S_5: D_4; S_6: order 16, exponent 4, centre of order 4, no element of order 8, unlike D_8; S_8: 128 > 2*8; 6 <= n < 3000: 2^(e-1) > n")
 
 U = "grp.sylow.false-disjoint-cycles-give-sylow-of-sn"
 E = closure([perm([(1, 2)], 4), perm([(3, 4)], 4)], 4)
@@ -889,7 +945,17 @@ assert order(perm([(1, 2), (3, 4, 5)], 6)) == 6, U
 assert set(census) == {1, 2, 3, 5}, U
 m6 = ((2, 2), (0, 2))
 assert m6 == tuple(tuple((-x) % 3 for x in row) for row in ((1, 1), (0, 1))) and morder(m6, 3) == 6, U
-say(U, "(12)(345) has order 6; A_5 has only prime-power orders; -[[1,1],[0,1]] has order 6 in GL_2(F_3)")
+u10 = ((1, 1), (0, 1))
+pw = {ident(2), u10, mmul(u10, u10, 3)}
+x10 = ident(2)
+for m in range(1, 13):
+    x10 = mmul(x10, u10, 3)
+    assert x10 in pw, U
+assert morder(((2, 0), (0, 2)), 3) == 2 and ((2, 0), (0, 2)) not in pw, U
+for g in G23:
+    if morder(g, 3) == 3:
+        assert morder(tuple(tuple((-x) % 3 for x in row) for row in g), 3) == 6, U
+say(U, "(12)(345) has order 6; A_5 has only prime-power orders; -[[1,1],[0,1]] has order 6 in GL_2(F_3); u^m in {I,u,u^2}, not -I; -g has order 6 for every g of order 3")
 
 U = "x.grp.sylow.sylow-in-concrete-groups.11"
 for p, n in [(3, 6), (3, 8), (5, 10), (5, 24), (2, 3)]:
@@ -936,6 +1002,12 @@ assert all(frozenset(mconj(g, x, 3) for x in Q8) == Q8 for g in SL23), U
 assert Q8 == S2 & frozenset(SL23), U
 assert sum(1 for g in SL23 if morder(g, 3) == 3) == 8 and sum(1 for g in SL23 if morder(g, 3) == 6) == 8, U
 assert frozenset(g for g in SL23 if morder(g, 3) in (1, 2, 4)) == Q8, U
+o3 = [g for g in G23 if morder(g, 3) == 3]
+neg = [tuple(tuple((-x) % 3 for x in row) for row in g) for g in o3]
+sixteen = set(o3) | set(neg)
+assert len(o3) == 8 and len(sixteen) == 16 and sixteen <= set(SL23), U
+assert all(det(g, 3) == 1 for g in o3) and all(morder(g, 3) == 6 for g in neg), U
+assert frozenset(SL23) - sixteen == Q8 and len(Q8) == 8, U
 say(U, "i, j in SL_2(F_3): i^2 = j^2 = k^2 = -I, ji = -k, one involution; Q_8 normal in SL_2(F_3), = S2 cap SL_2")
 
 U = "x.grp.sylow.sylow-in-concrete-groups.16"
@@ -980,7 +1052,27 @@ for p in [3, 5, 7]:
         a = 2 if p != 7 else 3
         m = tuple(list((i * p + (a * x) % p) for i in range(n // p) for x in range(p)) + list(range((n // p) * p, n)))
         assert all(conj(m, h) in Pn for h in cyc) and m not in Pn and order(m) == p - 1, U
-say(U, "p = 2, n = 2..8: Sylow self-normalising, n_2 = 1,3,3,15,45,315,315; odd p <= 7: multiplication map normalises and lies outside")
+for p, k in [(2, 1), (2, 2), (2, 3), (2, 4), (3, 2)]:
+    Wk = Wcache[(p, k)] if (p, k) in Wcache else W(p, k)
+    n = p ** k
+    for x in range(n):
+        stab = [g for g in Wk if g[x] == x]
+        orbs = {frozenset(g[y] for g in stab) for y in range(n)}
+        dx = digit_tuple(x, p, k)
+        expect = {frozenset([x])}
+        for i in range(1, k + 1):
+            for val in range(p):
+                if val != dx[i - 1]:
+                    expect.add(frozenset(y for y in range(n) if digit_tuple(y, p, k)[:i] == dx[:i - 1] + (val,)))
+        assert orbs == expect, U
+        sizes = sorted(len(o) for o in orbs)
+        if p == 2:
+            assert sizes == sorted([1] + [2 ** (k - i) for i in range(1, k + 1)]), U
+        else:
+            assert sizes == sorted([1] + [p ** (k - i) for i in range(1, k + 1) for _ in range(p - 1)]), U
+    # W_k is transitive on its points
+    assert {g[0] for g in Wk} == set(range(n)), U
+say(U, "point stabilisers in W_k (p = 2, k <= 4; p = 3, k = 2) have the orbits O_i(x); p = 2, n = 2..8: Sylow self-normalising, n_2 = 1,3,3,15,45,315,315; odd p <= 7: multiplication map normalises and lies outside")
 
 U = "x.grp.sylow.sylow-in-concrete-groups.18"
 

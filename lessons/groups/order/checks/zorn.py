@@ -440,6 +440,21 @@ assert len(elementary(2, 3).subgroups()) == 16
 done("x.grp.order.zorn.11")
 
 
+# --- Exercise 4: the orders of the lines that make a proof ------------------------------
+# Each line needs the lines before it that it refers to: A, D need C (they speak of F);
+# E needs A (U); F needs E; B needs D and F (non-empty, chains bounded); G needs B (M);
+# H needs G. The accepted answers are exactly the orders of C, D, A, E, F, B, G, H that
+# respect these needs.
+
+needs = {"C": "", "D": "C", "A": "C", "E": "A", "F": "E", "B": "DF", "G": "B", "H": "G"}
+valid = sorted(
+    "".join(o) for o in permutations(needs)
+    if all(o.index(m) < o.index(l) for l in needs for m in needs[l])
+)
+assert valid == sorted(["CDAEFBGH", "CADEFBGH", "CAEDFBGH", "CAEFDBGH"])
+done("x.grp.order.zorn.04")
+
+
 # --- Exercise 14: maximal chains of divisors of 12 -------------------------------------
 
 def chains_1_to(n):

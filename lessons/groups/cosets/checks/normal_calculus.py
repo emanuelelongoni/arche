@@ -192,6 +192,8 @@ D6P = D6.gen([rp(2), s6])
 D6P2 = D6.gen([rp(2), D6.op(r6, s6)])
 D6V = D6.gen([rp(3), s6])
 
+St4 = frozenset(p for p in S4.els if p[3] == 3)
+
 # --- the pair ---------------------------------------------------------------------
 assert D4.normal(Ks, Vs) and D4.normal(Vs) and not D4.normal(Ks)
 assert D4.conj(r, s) == pmul(r2, s) == cyc(4, (1, 3)) and pmul(r2, s) not in Ks
@@ -343,6 +345,22 @@ for Hx in S3.subgroups():
         P = S3.prod(Hx, Kx)
         if S3.is_subgroup(P) and S3.normal(P):
             assert S3.normal(Hx) or S3.normal(Kx)
+order2 = [X for X in S3.subgroups() if len(X) == 2]
+assert len(order2) == 3 and not any(S3.normal(X) for X in order2)
+assert {X for X in S3.subgroups() if not S3.normal(X)} == set(order2)
+for Hx in order2:
+    assert S3.prod(Hx, Hx) == Hx
+    for Kx in order2:
+        if Kx != Hx:
+            assert len(Hx & Kx) == 1 and len(S3.prod(Hx, Kx)) == 4 and 6 % 4 != 0
+assert set(order2) == {S3.gen([cyc(3, (1, 2))]), S3.gen([cyc(3, (1, 3))]), S3.gen([cyc(3, (2, 3))])}
+assert [X for X in S3.subgroups() if len(X) == 3] == [S3.gen([cyc(3, (1, 2, 3))])]
+assert sorted(len(X) for X in S3.subgroups()) == [1, 2, 2, 2, 3, 6]
+# the witness with HK = G in S_4: the square group D and the stabiliser S of 4
+Dw = S4.gen([cyc(4, (1, 2, 3, 4)), cyc(4, (1, 3))])
+assert len(Dw) == 8 and len(St4) == 6 and S4.prod(Dw, St4) == S4.els
+assert not S4.normal(Dw) and not S4.normal(St4)
+assert sorted(len(N) for N in S4.normals()) == [1, 4, 12, 24]
 done("grp.cosets.false-normal-product-has-normal-factor")
 
 # maximal subgroups that permute with their conjugates are normal (instances)
@@ -363,6 +381,16 @@ assert qmul(I, J) == K_ and qmul(J, I) == MINUS(K_)
 done("grp.cosets.dedekind-group")
 
 # --- exercises --------------------------------------------------------------------
+# remark after the theorem on permuting subgroups (not marked script: a theorem unit)
+Dsq = S4.gen([c1234, cyc(4, (1, 3))])
+assert len(Dsq) == 8 and S4.prod(Dsq, St4) == S4.prod(St4, Dsq) == S4.els
+assert S4.prod([c1234], St4) == frozenset(p for p in S4.els if p[3] == 0)
+assert S4.prod(St4, [c1234]) == frozenset(p for p in S4.els if p[2] == 3)
+assert S4.conj(cyc(4, (1, 2)), cyc(4, (1, 3))) == cyc(4, (2, 3)) and cyc(4, (2, 3)) not in Dsq
+assert S4.prod([cyc(4, (1, 2))], Dsq) != S4.prod(Dsq, [cyc(4, (1, 2))])
+assert all(S4.normal(Hx) for Hx in S4.subgroups() if S4.permutable(Hx))
+print("instances: D and S permute in S_4 without the one-sided coset condition; permutable = normal in S_4")
+
 # 1
 H3 = A4.gen([cyc(4, (1, 2, 3))])
 assert len(H3 & V4) == 1 and A4.prod(H3, V4) == A4.els
@@ -371,7 +399,6 @@ assert D6V == frozenset([D6.e, rp(3), s6, D6.op(rp(3), s6)]) and len(D6V & D6B) 
 assert D6.normal(D6B) and D6.prod(D6V, D6B) == D6.els
 H4 = S4.gen([c1234])
 assert H4 & A4.els == frozenset([E4, cyc(4, (1, 3), (2, 4))]) and S4.prod(H4, A4.els) == S4.els
-St4 = frozenset(p for p in S4.els if p[3] == 3)
 assert len(St4) == 6 and len(St4 & V4) == 1 and S4.prod(St4, V4) == S4.els
 done("x.grp.cosets.normal-calculus.01")
 
@@ -407,6 +434,11 @@ done("x.grp.cosets.normal-calculus.05")
 # 6: three subgroups of order 2 of S_3
 T1, T2, T3 = S3.gen([cyc(3, (1, 2))]), S3.gen([cyc(3, (1, 3))]), S3.gen([cyc(3, (2, 3))])
 assert S3.prod(T1, T2, T3) == S3.els and 8 % 6 != 0
+t12, t13, t23 = cyc(3, (1, 2)), cyc(3, (1, 3)), cyc(3, (2, 3))
+c132, c123 = cyc(3, (1, 3, 2)), cyc(3, (1, 2, 3))
+assert pmul(t12, t13) == c132 and S3.prod(T1, T2) == frozenset([cyc(3), t12, t13, c132])
+assert pmul(t12, t23) == c123 and pmul(t13, t23) == c132 and pmul(c132, t23) == t13
+assert S3.prod(T1, T2) | frozenset(pmul(x, t23) for x in S3.prod(T1, T2)) == S3.prod(T1, T2, T3)
 assert S3.prod(T1, T2) != S3.prod(T2, T1)
 for G in [D4, S4, Q8, D6]:
     NS = G.normals()
@@ -487,9 +519,51 @@ assert set(Dic3.normals()) == {frozenset([(0, 0)]), Dic3.gen([(0, 2)]), Dic3.gen
                                Dic3.gen([(1, 2)]), Dic3.els}
 assert len([X for X in Dic3.subgroups() if len(X) == 4]) == 3
 assert all(not Dic3.normal(X) for X in Dic3.subgroups() if len(X) == 4)
+four = [X for X in Dic3.subgroups() if len(X) == 4]
+assert all({Dic3.conj_set(g, four[0]) for g in Dic3.els} == set(four) for _ in [0])
 assert all(Dic3.abelian(N) and any(Dic3.gen([x]) == N for x in N) for N in Dic3.normals() if N != Dic3.els)
 assert set(dihedral(5)[0].normals()) == {frozenset([tuple(range(5))]), dihedral(5)[0].gen([dihedral(5)[1]]),
                                          dihedral(5)[0].els}
+# 18(b): "every normal subgroup other than G is cyclic" covers and misses exactly as stated
+def abelian_grp(*mods):
+    op = lambda x, y: tuple((a + b) % m for a, b, m in zip(x, y, mods))
+    gens = [tuple(1 if j == i else 0 for j in range(len(mods))) for i in range(len(mods))]
+    return Grp("x".join(f"C{m}" for m in mods), gens, op, tuple(0 for _ in mods))
+
+
+def proper_normals_cyclic(G):
+    return all(any(G.gen([x]) == N for x in N) for N in G.normals() if N != G.els)
+
+
+ab = {m: abelian_grp(*m) for m in [(2, 2), (2, 4), (2, 2, 2), (3, 3), (2, 6)]}
+assert [len(ab[m].els) for m in ab] == [4, 8, 8, 9, 12] and all(G.normality_transitive() for G in ab.values())
+assert not any(G.gen([x]) == G.els for G in ab.values() for x in G.els)  # none is cyclic
+assert [proper_normals_cyclic(ab[m]) for m in ab] == [True, False, False, True, False]
+for m in [(2, 4), (2, 2, 2), (2, 6)]:
+    G = ab[m]
+    assert any(len(X) == 4 and all(G.order(x) <= 2 for x in X) for X in G.subgroups())
+for n in range(1, 13):
+    assert proper_normals_cyclic(perm_grp(f"C{n}", [tuple((i + 1) % n for i in range(n))]))
+assert [proper_normals_cyclic(G) for G in [S3, dihedral(5)[0], Q8, Dic3, D6]] == [True, True, True, True, False]
+assert not any(D6.gen([x]) == D6P for x in D6P) and D6.normal(D6P)
+# Q_8: its proper subgroups are all normal and cyclic
+assert all(Q8.normal(X) and any(Q8.gen([x]) == X for x in X) for X in Q8.subgroups() if X != Q8.els)
+# what else: S_3 x C_n is a T-group exactly when 3 does not divide n (n <= 12); n = 2 gives D_6
+e3 = cyc(3)
+for n in range(1, 13):
+    opn = lambda x, y, n=n: (pmul(x[0], y[0]), (x[1] + y[1]) % n)
+    G = Grp(f"S3xC{n}", [(cyc(3, (1, 2)), 0), (c123, 0), (e3, 1 % n)], opn, (e3, 0))
+    assert len(G.els) == 6 * n and G.normality_transitive() == (n % 3 != 0), n
+    if n == 2:
+        assert sig(G) == sig(D6) and not G.abelian()
+    if n % 3 == 0:
+        cp = (e3, n // 3)
+        A3Cn = frozenset((p, z) for p in A3 for z in range(n))
+        Kn = G.gen([G.op((c123, 0), cp)])
+        assert G.order(cp) == 3 and G.is_subgroup(A3Cn) and G.abelian(A3Cn) and G.normal(A3Cn)
+        assert G.normal(Kn, A3Cn) and len(Kn) == 3 and not G.normal(Kn)
+        x = G.conj((cyc(3, (1, 2)), 0), G.op((c123, 0), cp))
+        assert x == (cyc(3, (1, 3, 2)), n // 3) and x not in Kn
 done("x.grp.cosets.normal-calculus.18")
 
 # 19: in D_6 the two minimal normal subgroups meet trivially and commute

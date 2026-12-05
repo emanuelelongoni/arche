@@ -434,7 +434,12 @@ done("grp.homs.false-every-automorphism-inner")
 
 f_ab = {V.e: V.e, a_: b_, b_: a_, c_: c_}
 f_ac = {V.e: V.e, a_: c_, c_: a_, b_: b_}
+assert as_map(V, f_ab) in AV and as_map(V, f_ac) in AV
 assert comp(V, as_map(V, f_ab), as_map(V, f_ac)) != comp(V, as_map(V, f_ac), as_map(V, f_ab))
+# the power maps of V4 are only id (k odd) and x -> e (k even); five automorphisms are not power maps
+powV = {as_map(V, {x: V.pw(x, k) for x in V.el}) for k in range(1, 9)}
+assert powV == {ident_map(V), as_map(V, {x: V.e for x in V.el})}
+assert len([t for t in AV if t not in powV]) == 5
 done("grp.homs.false-aut-of-abelian-is-abelian")
 
 for n in (3, 4, 6):
@@ -549,6 +554,13 @@ assert as_map(QQ, rho) not in inner(QQ)
 assert all(tomap(QQ, t)[I] in (I, neg(I)) for t in inner(QQ))
 assert frozenset([I, neg(I)]) in QQ.classes() and rho[I] == J
 assert not QQ.is_abelian()
+# the other answer named under Marking: Q8 x C3 with rho on the first factor, identity on the second
+QC = Group([(x, c) for x in QQ.el for c in range(3)],
+           lambda u, v: (qmul(u[0], v[0]), (u[1] + v[1]) % 3), (ONE, 0), "Q8xC3")
+rho3 = {(x, c): (rho[x], c) for (x, c) in QC.el}
+assert not QC.is_abelian() and is_hom(QC, QC, rho3) and len(set(rho3.values())) == len(QC.el)
+assert any(rho3[u] != u for u in QC.el) and all(rho3[rho3[rho3[u]]] == u for u in QC.el)
+assert as_map(QC, rho3) not in inner(QC)
 done("x.grp.homs.automorphisms.06")
 
 # 07: Aut(Q) -- not checked by script (infinite group)
@@ -571,6 +583,11 @@ for Gr in (D4, QQ):
     assert len(Inn) == 4 and all(aut_group(Gr, Inn).order_of(x) <= 2 for x in Inn)
 assert len([x for x in D4.el if D4.order_of(x) == 2]) == 5
 assert len([x for x in QQ.el if QQ.order_of(x) == 2]) == 1
+# the other answer named in the solution: S3 and S3 x C2, both with Inn of order 6 isomorphic to S3
+S3C2 = Group([(x, c) for x in G.el for c in range(2)],
+             lambda u, v: (compose(u[0], v[0]), (u[1] + v[1]) % 2), ((1, 2, 3), 0), "S3xC2")
+assert len(S3C2.centre()) == 2 and len(inner(S3C2)) == 6 and len(inner(G)) == 6
+assert not aut_group(S3C2, inner(S3C2)).is_abelian()
 done("x.grp.homs.automorphisms.10 (part (a); (b) is a proof)")
 
 # 11: Aut(Q8)
@@ -629,7 +646,8 @@ assert len(automorphisms(cyclic(4), [1])) == 2
 assert len(AV) == 6
 assert len(automorphisms(cyclic(6), [1])) == 2
 assert len(automorphisms(C2xC3(), [(1, 0), (0, 1)])) == 2
-assert len(automorphisms(cyclic(2), [1])) * len(automorphisms(cyclic(3), [1])) == 2
+assert len(automorphisms(cyclic(2), [1])) == 1 and len(automorphisms(cyclic(3), [1])) == 2
+assert automorphisms(cyclic(3), [1]) == {(0, 1, 2), (0, 2, 1)}       # identity and inversion
 done("x.grp.homs.automorphisms.14")
 
 # 15

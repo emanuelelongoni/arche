@@ -350,7 +350,7 @@ for n in range(1, 9):
     assert rho(w * n) == "ab" + "a" * n + "BA" and len(rho(w * n)) == n + 4
 print("instances: x.grp.free.reduced-words.04 ((a), (b), and (c) for n <= 8)")
 
-# 05: verdicts and witnesses
+# 05 (witnesses of (e) and (f); (a) to (c) on instances; the unit is not marked script)
 R3 = reduced_words("ab", 3)
 for x in R3:
     for y in R3:
@@ -370,9 +370,9 @@ def exponent_sum(w, x):
 w = "abAB"
 assert all(exponent_sum(w, x) == 0 for x in "ab") and rho(w) == w != ""      # (e) witness
 assert rho("ab" + "A") == "abA" and len(rho("abA")) == 3 and rho("A" + "ab") == "b"   # (f) witness
-done("x.grp.free.reduced-words.05")
+print("instances: x.grp.free.reduced-words.05 (witnesses of (e) and (f); (a), (c) on pairs of length <= 3, (b) to length 6)")
 
-# 06
+# 06 (the witness of (a); (b) and (c) on instances; the unit is not marked script)
 u, v = "aba", "ABAb"
 assert is_reduced(u) and is_reduced(v) and rho(u + v) == "b"
 for x in reduced_words("ab", 3):
@@ -383,7 +383,7 @@ for x in reduced_words("ab", 3):
 for x in reduced_words("ab", 6):
     if x:
         assert len(rho(x + x)) >= len(x) + 1                            # (c) on instances
-done("x.grp.free.reduced-words.06")
+print("instances: x.grp.free.reduced-words.06 (witness of (a); (b) for two symbols; (c) to length 6)")
 
 # 10 (instances; the unit is marked none)
 SYS = {"i": [("ab", "ba")], "ii": [("aa", "b"), ("bb", "a")], "iv": [("aba", "b")]}
@@ -397,14 +397,17 @@ for n in range(7):
             assert "aa" not in w and "bb" not in w
 print("instances: x.grp.free.reduced-words.10 (the overlaps and the forms of (i) to length 6)")
 
-# 13
+# 13 (the counterexample; the closure claims on instances; the unit is not marked script)
 assert junction("aba", "Aba") == ("ab", "a", "ba") and rho("aba" + "Aba") == "abba"
 RE = [x for x in reduced_words("ab", 4) if len(x) % 2 == 0]
 for x in RE:
     assert len(inv(x)) % 2 == 0 and is_reduced(inv(x))
     for y in RE:
         assert len(rho(x + y)) % 2 == 0
-done("x.grp.free.reduced-words.13")
+for x in reduced_words("ab", 6):
+    if len(x) % 3 == 0:
+        assert is_reduced(inv(x)) and len(inv(x)) == len(x)
+print("instances: x.grp.free.reduced-words.13 (counterexample; closure for even length to 4, inverses for length divisible by 3 to 6)")
 
 # 14: values in S_3 (maps of {1,2,3} as tuples (p(1), p(2), p(3)); (p q)(i) = p(q(i)))
 
@@ -437,7 +440,10 @@ assert value("abA") == (3, 1, 2) != beta                       # (1 3 2): 1->3, 
 assert value("abAB") == comp((3, 1, 2), (3, 1, 2)) == beta != E
 for n in range(5):
     for w in words(L2, n):
-        assert all(value(x) == value(w) for _, x in removals(w))
+        assert all(value(x) == value(w) for _, x in removals(w))   # the lemma, on instances only
+# (c): a -> 1, b -> 0 in the integers under addition
+zval = lambda w: w.count("a") - w.count("A")
+assert zval("aa") == 2 and zval("AA") == -2
 done("x.grp.free.reduced-words.14")
 
 # 16 (instances; the unit is marked none)

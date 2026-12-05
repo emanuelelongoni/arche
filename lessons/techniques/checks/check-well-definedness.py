@@ -310,7 +310,16 @@ assert len({(a % 2, b % 2) for a in range(-5, 6) for b in range(-5, 6)}) == 4
 for a, b in product(range(-5, 6), repeat=2):
     x, y = a - b, 2 * b - a
     assert (2 * x + y, x + y) == (a, b)
-print("ok tech.check-well-definedness.eg-rank (instance Z^2)")
+# the trace route: tr(PQ) = tr(QP) for P of size n x m and Q of size m x n (symbolically, n = 2, m = 3),
+# and for the two bases of Z^2: P has columns (2,1), (1,1), Q = P^-1 is an integer matrix, PQ = QP = I
+Ps = sp.Matrix(2, 3, sp.symbols('p0:6'))
+Qs = sp.Matrix(3, 2, sp.symbols('q0:6'))
+assert sp.expand((Ps * Qs).trace() - (Qs * Ps).trace()) == 0
+P_ = sp.Matrix([[2, 1], [1, 1]])
+Q_ = P_.inv()
+assert all(v.is_integer for v in Q_) and P_ * Q_ == sp.eye(2) and Q_ * P_ == sp.eye(2)
+assert (P_ * Q_).trace() == (Q_ * P_).trace() == 2
+print("ok tech.check-well-definedness.eg-rank (instance Z^2; the trace identity)")
 
 
 # eg-transfer
@@ -345,6 +354,18 @@ for g in S3[0]:
     assert vals == {E3 if sign(g) == 1 else perm(3, (1, 2))}
 assert transfer_products(S3, H, [E3, perm(3, (1, 3)), perm(3, (2, 3))], perm(3, (1, 2))) == [perm(3, (1, 2))] * 3
 print("ok tech.check-well-definedness.eg-transfer (S_3, all 8 transversals)")
+
+# The cue, "a definition from the whole class": for H = {e, (1 2)} in S_3 the product of the subsets
+# H and (1 3)H is {(1 3), (1 3 2), (1 2 3), (2 3)}, four elements, and not a left coset of H
+Hc = {E3, perm(3, (1, 2))}
+prodset = {pmul(x, y) for x in Hc for y in left_coset(perm(3, (1, 3)), Hc, pmul)}
+assert prodset == {perm(3, (1, 3)), perm(3, (1, 3, 2)), perm(3, (1, 2, 3)), perm(3, (2, 3))}
+assert prodset not in {left_coset(g, Hc, pmul) for g in S3[0]}
+assert pmul(perm(3, (1, 2)), perm(3, (1, 3))) == perm(3, (1, 3, 2))
+assert pmul(perm(3, (1, 3)), perm(3, (1, 2))) == perm(3, (1, 2, 3))
+# and g^(k + j n) = g^k in C_n, for the residue reading of k -> g^k (C_6 as Z/6, g = 1)
+assert all(((k + j * 6) * 1) % 6 == (k * 1) % 6 for k in range(6) for j in range(-3, 4))
+print("ok the cue (product of subsets in S_3; residues)")
 
 # =======================================================================================
 # Where it fails
@@ -430,7 +451,13 @@ assert c == {0: 0, 1: 3, 2: 0}
 for x, y in product(range(3), repeat=2):
     assert (fs(t_, x, y) - fs(s_, x, y)) % 9 == (c[x] + c[y] - c[(x + y) % 3]) % 9
 assert all(fs(s_, x, y) in (0, 3, 6) and fs(t_, x, y) in (0, 3, 6) for x, y in product(range(3), repeat=2))
-print("ok near techniques (inner automorphisms, factor sets of Z/9)")
+# two left cosets are equal or disjoint (instances: every subgroup of S_4 and Q_8)
+for G in (S4, Q8):
+    elems, mul, e = G
+    for H in subgroups(G):
+        cs = {left_coset(g, H, mul) for g in elems}
+        assert all(C == D or not (C & D) for C in cs for D in cs)
+print("ok near techniques (inner automorphisms, factor sets of Z/9, cosets equal or disjoint)")
 
 # =======================================================================================
 # Exercises
@@ -480,6 +507,30 @@ for H in subgroups(S4):
         assert rule.setdefault(C, R) == R
     assert len(set(rule.values())) == len(rule)
 print("ok x.tech.check-well-definedness.03 (instances: every subgroup of S_4)")
+
+# 04: an element of prime order p in G/N lifts: for a representative x of order k, x^(k/p) has order p.
+# The Z/6 example: N = {0, 3}, the coset 1 + N = {1, 4} has order 3; representative 1 (order 6) gives 2,
+# representative 4 (order 3) gives 4; different elements, both of order 3.
+Z6 = (set(range(6)), lambda a, b: (a + b) % 6, 0)
+N6 = {0, 3}
+assert left_coset(1, N6, Z6[1]) == {1, 4}
+assert [k for k in range(1, 4) if (k * 1) % 6 in N6] == [3]                    # 1 + N has order 3
+assert order(1, Z6[1], 0) == 6 and order(4, Z6[1], 0) == 3
+y1, y4 = power(1, 6 // 3, Z6[1], 0), power(4, 3 // 3, Z6[1], 0)
+assert (y1, y4) == (2, 4) and order(2, Z6[1], 0) == 3 and order(4, Z6[1], 0) == 3
+# instances of the general argument: every normal N in S_4, D_4, D_6, Q_8, every coset of prime order,
+# every representative
+for G in (S4, D4, dihedral(6)[0], Q8):
+    elems, mul, e = G
+    for N in subgroups(G):
+        if not is_normal(N, G):
+            continue
+        for x in elems:
+            m = next(k for k in range(1, len(elems) + 1) if power(x, k, mul, e) in N)   # order of xN
+            if m > 1 and all(m % d for d in range(2, m)):
+                k = order(x, mul, e)
+                assert k % m == 0 and order(power(x, k // m, mul, e), mul, e) == m
+print("ok x.tech.check-well-definedness.04")
 
 # 05: in D_6, r = (r s) s; every product of reflections equal to r has an even number of factors
 D6, r6, s6 = dihedral(6)
@@ -568,6 +619,7 @@ assert sum(1 for v in classes.values() if True in v) == 60
 assert det(((2, 0), (0, 1)), p) == 2 and 2 not in squares
 chi = lambda A: 1 if det(A, p) in squares else -1
 assert all(chi(mat_mul(A, B, p)) == chi(A) * chi(B) for A in G5 for B in G5)
+assert all((lam * lam) % p in squares for lam in range(1, p))      # det(lambda I) = lambda^2 lies in S
 print("ok x.tech.check-well-definedness.08")
 
 # 09 (instances only): every element of (1/36)Z/Z is 6 times an element of (1/216)Z/Z; in a group of
@@ -580,6 +632,8 @@ for m in range(1, 13):
 for k in (-3, -2, 2, 5):
     N = 12
     assert {(k * Fraction(a, N * abs(k))) % 1 for a in range(N * abs(k))} == {Fraction(a, N) for a in range(N)}
+# the class 1/6 + Z has order 6 in Q/Z (so Z/6 embeds in Q/Z)
+assert [a for a in range(1, 7) if (a * Fraction(1, 6)).denominator == 1] == [6]
 print("ok x.tech.check-well-definedness.09 (instances of the steps only)")
 
 # 10: if a left coset gH equals some right coset Hk, then gH = Hg (all subgroups of S_4 and Q_8)
@@ -687,7 +741,39 @@ fA_, fB_ = factor_set(Q8, {q1, qm1}, sA_), factor_set(Q8, {q1, qm1}, sB_)
 assert fA_[(cosQ['i'], cosQ['j'])] == q1 and fB_[(cosQ['i'], cosQ['j'])] == qm1
 cw = {X: qmul(qinv(sA_[X]), sB_[X]) for X in cosQ.values()}
 assert qmul(cw[cosQ['i']], cw[cosQ['j']]) == qm1 and cw[cosQ['k']] == q1                  # line F is false
-print("ok x.tech.check-well-definedness.15 (Q_8 and D_4 over central subgroups of order 2, all 8 x 8 pairs of sections)")
+# line G and the answer: all sections have one factor set exactly when every function c: Q -> A with
+# c(A) = e is a homomorphism. Q_8 over {1,-1}: several factor sets; Z/4 over {0, 2}: one, with
+# f(1 + A, 1 + A) = 2 for both sections; also D_4 over its centre, Z/6 over {0, 3}, Z/2 x Z/2 over Z/2 x 0.
+def all_c_are_homs(G, A):
+    elems, mul, e = G
+    cosets = sorted({left_coset(g, A, mul) for g in elems}, key=lambda c: sorted(c))
+    Aset = frozenset(A)
+    others = [C for C in cosets if C != Aset]
+    cprod = lambda X, Y: left_coset(mul(next(iter(X)), next(iter(Y))), A, mul)
+    for vals in product(sorted(A), repeat=len(others)):
+        c_ = {Aset: e}
+        c_.update(zip(others, vals))
+        if not all(c_[cprod(X, Y)] == mul(c_[X], c_[Y]) for X in cosets for Y in cosets):
+            return False
+    return True
+
+
+Z4 = (set(range(4)), lambda a, b: (a + b) % 4, 0)
+V4a = ({(a, b) for a in range(2) for b in range(2)}, lambda u, v: ((u[0] + v[0]) % 2, (u[1] + v[1]) % 2), (0, 0))
+for G, A, n_fsets in ((Q8, {q1, qm1}, None), (D4, {e4, r2}, 2), (Z4, {0, 2}, 1), (Z6, {0, 3}, 4),
+                      (V4a, {(0, 0), (1, 0)}, 1)):
+    cosets, secs = central_sections(G, A)
+    fsets = {tuple(sorted(factor_set(G, A, sec).items(), key=str)) for sec in secs}
+    assert (len(fsets) == 1) == all_c_are_homs(G, A)
+    if n_fsets is not None:
+        assert len(fsets) == n_fsets
+assert not all_c_are_homs(Q8, {q1, qm1}) and all_c_are_homs(Z4, {0, 2})
+cosets4, secs4 = central_sections(Z4, {0, 2})
+one = frozenset({1, 3})
+assert sorted(sec[one] for sec in secs4) == [1, 3]
+assert all(factor_set(Z4, {0, 2}, sec)[(one, one)] == 2 for sec in secs4)
+assert (1 + 1 - 0) % 4 == 2 and (3 + 3 - 0) % 4 == 2
+print("ok x.tech.check-well-definedness.15 (Q_8 and D_4 over central subgroups of order 2, all 8 x 8 pairs of sections; line G on five groups; Z/4 over {0, 2})")
 
 # 16: S_4 on 2-subsets: stabilisers along the orbit are conjugate, not equal; each fixes exactly
 # 2 points = [N(G_x) : G_x]; S_3 on {1,2,3}: G_1 and G_2 differ, each fixes 1 point

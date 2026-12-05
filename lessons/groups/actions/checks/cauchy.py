@@ -164,6 +164,12 @@ def closure(gens, mul, e):
 Q8 = Group(sorted(closure([QI, QJ], mmul, ONE), key=repr), mmul, ONE)
 assert Q8.n == 8 and set(Q8.el) == {ONE, neg(ONE), QI, neg(QI), QJ, neg(QJ), QK, neg(QK)}
 assert mmul(QI, QI) == mmul(QJ, QJ) == mmul(QK, QK) == neg(ONE)
+# the relations printed for Q_8 in the lesson: ij = k = -ji, jk = i = -kj, ki = j = -ik, -1 central of order 2
+assert mmul(QI, QJ) == QK and mmul(QJ, QI) == neg(QK)
+assert mmul(QJ, QK) == QI and mmul(QK, QJ) == neg(QI)
+assert mmul(QK, QI) == QJ and mmul(QI, QK) == neg(QJ)
+assert mmul(neg(ONE), neg(ONE)) == ONE
+assert all(mmul(neg(ONE), x) == mmul(x, neg(ONE)) for x in (QI, QJ, QK))
 
 S3, A4, S4, A5, S5 = S(3), A(4), S(4), A(5), S(5)
 V4 = direct(cyclic(2), cyclic(2))
@@ -199,6 +205,11 @@ def product_in_order(G, t):
     return out
 
 
+# --- the opening paragraph: the convention, with (1 2)(1 3) = (1 3 2) -------------------
+assert pmul(cyc(3, (1, 2)), cyc(3, (1, 3))) == cyc(3, (1, 3, 2))
+assert pmul(cyc(3, (1, 3)), cyc(3, (1, 2))) == cyc(3, (1, 2, 3))      # the other order gives the other 3-cycle
+print("ok opening paragraph (composition right to left)")
+
 # --- grp.actions.pair-element-orders-in-s3-and-a4 ------------------------------------
 assert {d: S3.count_order(d) for d in (1, 2, 3, 6)} == {1: 1, 2: 3, 3: 2, 6: 0}
 assert {d: A4.count_order(d) for d in (1, 2, 3, 4, 6, 12)} == {1: 1, 2: 3, 3: 8, 4: 0, 6: 0, 12: 0}
@@ -219,6 +230,8 @@ X, orbits, fixed = rotation_orbits(S3, 3)
 assert len(X) == 36 and len(fixed) == 3 and {t[0] for t in fixed} == {cyc(3), c, c2}
 assert sorted(len(o) for o in orbits) == [1] * 3 + [3] * 11
 t12, t13 = cyc(3, (1, 2)), cyc(3, (1, 3))
+# composed left to right instead, the displayed triple would not have product e
+assert pmul(pmul(c, t13), t12) != S3.e
 assert pmul(t12, t13) == cyc(3, (1, 3, 2))
 triple = (t12, t13, cyc(3, (1, 2, 3)))
 assert product_in_order(S3, triple) == S3.e
@@ -234,6 +247,11 @@ CA = A4.centraliser(a)
 assert len(CA) == 4 and all(A4.order(x) in (1, 2) for x in CA)          # V_4: abelian, all of order 1 or 2
 assert len(A4.centraliser(cyc(4, (1, 2, 3)))) == 3
 assert len(D5.centraliser(r5)) == 5 and len(D5.centraliser(s5)) == 2
+assert set(D5.centraliser(r5)) == D5.cyclic_subgroup(r5) and set(D5.centraliser(s5)) == {D5.e, s5}
+assert D5.order(r5) == 5 and D5.order(s5) == 2 and D5.mul(D5.mul(s5, r5), D5.inv(s5)) == D5.inv(r5)
+assert set(CA) == {x for x in A4.el if A4.order(x) <= 2}
+assert all(A4.mul(x, y) == A4.mul(y, x) for x in CA for y in CA)
+assert set(A4.centraliser(cyc(4, (1, 2, 3)))) == A4.cyclic_subgroup(cyc(4, (1, 2, 3)))
 # the class equations quoted
 def class_sizes(G):
     seen, sizes = set(), []
@@ -307,11 +325,24 @@ for n in (1, 2, 3):
 assert {d: A4.count_order(d) for d in (4, 6, 12)} == {4: 0, 6: 0, 12: 0}
 closed = lambda H: all(A4.mul(x, y) in H for x in H for y in H)
 assert not [H for H in combinations(A4.el, 6) if A4.e in H and closed(set(H))]   # no subgroup of order 6
+# with d = 4 in place of p: orbits of size 2 are the (x, y, x, y) with x != y and (xy)^2 = e; and a^4 = e for all a in V_4
+for G in (V4, cyclic(4), Q8, D4):
+    X, orbits, fixed = rotation_orbits(G, 4)
+    size2 = [t for o in orbits if len(o) == 2 for t in o]
+    want = {(x, y, x, y) for x in G.el for y in G.el if x != y and G.power(G.mul(x, y), 2) == G.e}
+    assert len(size2) == len(set(size2)) == len(want) and set(size2) == want
+    assert len(fixed) == G.solutions(4) and len(fixed) % 4 == 0 and len(X) % 4 == 0   # fixed count is in fact 0 mod 4 (Frobenius)
+assert len(rotation_orbits(V4, 4)[2]) == 4                                         # in V_4 all four elements give fixed tuples
+assert any(len(o) == 2 for o in rotation_orbits(V4, 4)[1]) and V4.solutions(4) == 4
+assert sum(1 for x in cyclic(4).el for y in cyclic(4).el if x != y) == 12 \
+    and len([o for o in rotation_orbits(cyclic(4), 4)[1] if len(o) == 2]) * 2 == 4   # x != y alone is not enough
 done("grp.actions.false-element-of-every-divisor-order")
 
 assert len(V4.subgroups_of_prime_order(2)) == 3 and V4.count_order(2) == 3
 assert len(S3.subgroups_of_prime_order(2)) == 3
 assert len(S3.subgroups_of_prime_order(3)) == 1 and len(D5.subgroups_of_prime_order(5)) == 1
+assert len(cyclic(3).subgroups_of_prime_order(3)) == 1                                # A_3 is cyclic of order 3
+assert len(A4.subgroups_of_prime_order(3)) == 4                                       # A_4 already has four
 assert len(direct(cyclic(3), cyclic(3)).subgroups_of_prime_order(3)) == 4
 done("grp.actions.false-unique-subgroup-of-order-p")
 
@@ -344,6 +375,10 @@ assert C3xC3.count_order(3) == 8 and V4.count_order(2) == 3 and cyclic(3).count_
 subs = D4.subgroups_of_prime_order(2)
 assert len(subs) == 5 and 8 % 5 != 0
 assert frozenset({D4.e, pmul(r4, r4)}) in subs
+r2 = pmul(r4, r4)
+named = [r2, s4, pmul(r4, s4), pmul(r2, s4), pmul(pmul(r2, r4), s4)]
+assert len(set(named)) == 5 and subs == {frozenset({D4.e, x}) for x in named}
+assert {x for x in D4.el if D4.order(x) == 2} == set(named)
 done("x.grp.actions.cauchy.04")
 
 # --- x.grp.actions.cauchy.05 ----------------------------------------------------------
@@ -384,6 +419,39 @@ N = {0, 2}
 coset = {(1 + n) % 4 for n in N}
 assert coset == {1, 3} and all(C4.order(x) == 4 for x in coset)
 done("x.grp.actions.cauchy.09")
+
+# --- x.grp.actions.cauchy.10 (instances, and the numbers in the remark) ---------------
+def is_prime(q):
+    return q > 1 and all(q % k for k in range(2, q))
+
+
+def cycle_lengths(s):
+    seen, out = set(), []
+    for i in range(len(s)):
+        if i not in seen:
+            j, L = i, 0
+            while j not in seen:
+                seen.add(j)
+                j, L = s[j], L + 1
+            out.append(L)
+    return out
+
+
+for n in range(1, 7):
+    Sn, fact = S(n), 1
+    for k in range(2, n + 1):
+        fact *= k
+    for p in (q for q in range(2, n + 1) if is_prime(q) and fact % q == 0):
+        pc = tuple(list(range(1, p)) + [0] + list(range(p, n)))       # the p-cycle (1 2 ... p)
+        assert Sn.order(pc) == p
+        # the elements of order p are the products of one or more disjoint p-cycles
+        assert {x for x in Sn.el if Sn.order(x) == p} == \
+            {x for x in Sn.el if x != Sn.e and set(cycle_lengths(x)) <= {1, p}}
+    assert all(q <= n for q in range(2, fact + 1) if is_prime(q) and fact % q == 0)
+gl = lambda n, q: __import__("math").prod(q ** n - q ** i for i in range(n))
+assert gl(1, 7) == 6 and 6 % 3 == 0 and 3 > 1
+assert gl(2, 5) == 480 and 480 % 3 == 0 and 480 % 5 == 0
+print("ok x.grp.actions.cauchy.10 (instances n = 1 to 6, and the remark, only)")
 
 # --- x.grp.actions.cauchy.11 ----------------------------------------------------------
 C8 = cyclic(8)
@@ -473,5 +541,6 @@ for G in (Q8, A4, D4, cyclic(4), cyclic(8), V4):
     assert len(half) == G.n * s2
     assert sum(1 for o in orbits if len(o) == 2) * 2 == G.n * s2 - s4
     assert sum(1 for o in orbits if len(o) == 4) * 4 == G.n ** 3 - G.n * s2
+    assert sum(1 for o in orbits if len(o) == 4) == (G.n ** 3 - G.n * s2) // 4
     assert s4 % 2 == 0
 done("x.grp.actions.cauchy.23 (the table; the count with d = 4 for six groups only)")

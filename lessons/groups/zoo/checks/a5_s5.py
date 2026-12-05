@@ -367,6 +367,13 @@ for c in A5:
 c123 = P("(1 2 3)")
 assert len(centraliser(c123, S5)) // len(centraliser(c123, A5)) == 2
 assert len(frozenset(conj(g, c123) for g in S5)) == len(frozenset(conj(g, c123) for g in A5)) == 20
+# round 2 (objection 5): the class of c in S_5 splits in A_5 exactly when the parts of its cycle type,
+# fixed points included, are odd and pairwise distinct
+for c in A5:
+    ct = cycle_type(c)
+    splits = len(frozenset(conj(g, c) for g in S5)) == 2 * len(frozenset(conj(g, c) for g in A5))
+    assert splits == (all(L % 2 == 1 for L in ct) and len(set(ct)) == len(ct))
+    assert splits == (ct == (5,))
 done("grp.zoo.a5-classes.proof-split-the-classes-of-s5")
 
 # ---------------------------------------------------------------------------
@@ -468,6 +475,15 @@ s2534 = P("(2 5)(3 4)")
 assert all(order(mul(power(x5, k), s2534)) == 2 for k in range(5))
 # maximality of order 12: the multiples of 12 dividing 60 (round 1, objection 5)
 assert [d for d in sorted(DIVISORS_60) if d % 12 == 0] == [12, 60]
+# the non-maximal ones (round 2, objection 7): order 2 in a four-group, 3 in its normaliser of order 6,
+# 4 in a point stabiliser, 5 in its normaliser of order 10, and {e} in any of them
+four = [H for H in SUBS_A5 if len(H) == 4]
+assert all(any(H < V for V in four) for H in SUBS_A5 if len(H) == 2)
+assert all(H < normaliser(H, A5) and len(normaliser(H, A5)) == 6 for H in SUBS_A5 if len(H) == 3)
+assert all(any(H < K for K in twelve) for H in four)
+assert all(H < normaliser(H, A5) and len(normaliser(H, A5)) == 10 for H in SUBS_A5 if len(H) == 5)
+assert all(frozenset([E]) < H for H in SUBS_A5 if len(H) > 1)
+assert set(maximal(SUBS_A5, A5)) == set(twelve) | set(ten) | set(six)
 # the row for order 6, for every set {a, b, p} with q, r the other two points (round 1, objection 6)
 for trip in combinations(range(1, 6), 3):
     a_, b_, p_ = trip
@@ -743,6 +759,18 @@ assert scale(Q5(Fraction(1, 3)), add(add(v0, vec(1, PHI, 0)), vec(PHI, 0, 1))) =
 assert dist2(v0, vec(0, 1, -PHI)) == 4 * PHI * PHI and dist2(v0, neg(v0)) == 4 + 4 * PHI * PHI
 assert dist2(v0, vec(1, -PHI, 0)) == 4 * PHI + 4 and dist2(v0, vec(PHI, 0, -1)) == 4 * PHI + 4
 assert dist2(vec(1, PHI, 0), vec(-PHI, 0, 1)) == 4 * PHI + 4
+# Step 2, round 2 (objection 6): 4 phi^2 = 4 phi + 4, so the six non-neighbours of v0 are at squared
+# distance 4 phi + 4 (five of them) or 4 + 4 phi^2 (only -v0), neither of which is 4
+assert 4 * PHI * PHI == 4 * PHI + 4 and 4 * PHI + 4 != Q5(4) and 4 + 4 * PHI * PHI != Q5(4)
+far = [w for w in VERTS if w != v0 and w not in nbrs[v0]]
+assert len(far) == 6
+assert {w for w in far if dist2(v0, w) == 4 * PHI + 4} == {vec(0, 1, -PHI), vec(1, -PHI, 0), vec(-1, -PHI, 0),
+                                                           vec(PHI, 0, -1), vec(-PHI, 0, -1)}
+assert [w for w in far if dist2(v0, w) == 4 + 4 * PHI * PHI] == [neg(v0)] and neg(v0) == vec(0, -1, -PHI)
+for w in (vec(1, -PHI, 0), vec(-1, -PHI, 0)):
+    assert dist2(v0, w) == 1 + (1 + PHI) * (1 + PHI) + PHI * PHI == 2 * PHI * PHI + 2 * PHI + 2
+for w in (vec(PHI, 0, -1), vec(-PHI, 0, -1)):
+    assert dist2(v0, w) == PHI * PHI + 1 + (1 + PHI) * (1 + PHI) == 2 * PHI * PHI + 2 * PHI + 2
 assert len({act_frame(M, F0) for M in mclosure([R])}) == 5
 # the kinds of rotation and the permutations they make of the five cubes
 for M in G:

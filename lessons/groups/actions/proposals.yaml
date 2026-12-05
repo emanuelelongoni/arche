@@ -26,8 +26,20 @@ techniques:
     move: Combine the sums of f and of f squared into a sum of terms of known sign, such as (f - 1)(f - n) or a variance, to bound how often f takes a value.
     instances: [x.grp.actions.orbit-counting.16, grp.actions.false-orbits-on-pairs-is-a-square, x.grp.actions.orbit-counting.13]
     near: [tech.count-orbits-by-averaging]
+  - id: tech.fixed-means-constant-on-cycles
+    name: Fixed means constant on cycles
+    move: To count the objects fixed by one permutation, find its cycles; the fixed objects are those built cycle by cycle, constant on each cycle.
+    instances: [grp.actions.colouring-count.proof-fixed-means-constant-on-cycles, grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights, x.grp.actions.colourings.14, x.grp.actions.colourings.16, grp.actions.eg-graphs-on-four-vertices]
+    near: [tech.count-orbits-by-averaging, tech.interpret-the-fixed-points]
+  - id: tech.classify-symmetries-by-axis
+    name: Classify the rotations by axis
+    move: List a solid's rotations by kind of axis and angle, compute one of each kind, and check the list is complete by summing to the order of the group.
+    instances: [grp.actions.cube-colourings.proof-sort-the-rotations-by-axis, grp.actions.eg-tetrahedron, grp.actions.eg-dodecahedron, x.grp.actions.colourings.05, grp.actions.eg-cube-rotations]
+    near: [tech.sum-over-classes]
 cross_cluster_proofs: []
 cross_links:
+  - {from: grp.actions.necklace-count, rel: illuminates, to: x.grp.actions.fixed-point-congruence.06, reason: "for n = p prime, that the number of necklaces (k^p - k)/p + k is a whole number is Fermat's congruence"}
+  - {from: x.grp.actions.colourings.11, rel: illuminates, to: grp.permutations.conjugacy-is-cycle-type, reason: "graphs on five vertices are counted by summing over the seven cycle types of S_5"}
   - {from: grp.actions.derangement-exists, rel: equivalent-to, to: grp.actions.union-of-conjugates, reason: "an element fixing no coset of H is one outside every conjugate of H; the orbit-counting proof also bounds how many such elements there are"}
   - {from: x.grp.actions.orbit-counting.09, rel: illuminates, to: grp.cosets.double-coset-size, reason: "double cosets counted as orbits of H on G/K by averaging the fixed cosets"}
   - {from: x.grp.actions.cauchy.18, rel: illuminates, to: grp.homs.simple-group, reason: "a group of order 2m with m odd has a normal subgroup of index 2, so it is not simple when m > 1"}

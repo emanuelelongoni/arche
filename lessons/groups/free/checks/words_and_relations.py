@@ -233,6 +233,8 @@ cond = lambda H, x: (H.order(x[0]) == 4 and H.order(x[1]) == 2
 assert fitting(2, cond, order=8) == ["D4"]
 assert pow(3, 2, 4) == 1
 assert all(G.order(val((i, 1))) == 2 for i in range(4))     # every r^i s has order 2
+# the r, s of the pair: r = (1 2 3 4), s = (2 4) (corners 0-indexed), orders 4 and 2, generating all 8 symmetries
+assert r == (1, 2, 3, 0) and s == (0, 3, 2, 1) and G.order(r) == 4 and G.order(s) == 2 and len(G) == 8
 assert d4_rule((1, 1), (1, 1)) == (0, 0) and d4_rule((2, 1), (1, 0)) == (1, 1)
 done("grp.free.eg-d4-by-its-rule")
 
@@ -252,6 +254,10 @@ for m, n in ((7, 3), (5, 4)):
 # beta^2 (x, y) = (4x, y + 2) for m = 7, n = 3; the order-20 group: beta^2 (x, y) = (4x, y + 2) = (-x, y + 2)
 H, alpha, beta, pts, idx = maps_of_pairs(5, 4, 2)
 b2 = H.power(beta, 2)
+binv = H.inv(beta)
+assert all(pts[binv[idx[(x, y)]]] == ((3 * x) % 5, (y - 1) % 4) for (x, y) in pts)   # beta^-1 (x, y) = (3x, y - 1)
+assert H.power(alpha, 5) == H.e and H.mul(H.mul(beta, alpha), binv) == H.power(alpha, 2)
+assert set(H.elts) == {H.mul(H.power(alpha, i), H.power(beta, j)) for i in range(5) for j in range(4)}
 assert all(pts[b2[idx[(x, y)]]] == ((-x) % 5, (y + 2) % 4) for (x, y) in pts)
 # alpha^i beta^j sends (x, y) to (2^j x + i, y + j); the first coordinate gives the 20 maps x -> u x + c, u != 0
 first = {}
@@ -606,8 +612,33 @@ b3 = next(x for x in S3g.elts if S3g.order(x) == 2)
 assert S3g.power(a3, 6) == S3g.e and S3g.power(b3, 2) == S3g.e
 assert S3g.mul(S3g.mul(b3, a3), S3g.inv(b3)) == S3g.power(a3, 2)
 assert len({S3g.mul(S3g.power(a3, i), S3g.power(b3, j)) for i in range(3) for j in range(2)}) == 6
+# (b): the table, found independently in the text, and the test case (10, 2, 3); each against n gcd(m, t^n - 1)
+table18 = {(5, 2, 2): 2, (4, 2, 2): 2, (3, 3, 2): 3, (6, 2, 2): 6, (9, 2, 2): 6, (8, 3, 3): 6, (7, 3, 2): 21,
+           (12, 2, 5): 24, (10, 2, 3): 4}
+for (m, n, t), order in table18.items():
+    assert fp_order("a b", lambda a, b: [a**m, b**n, b * a * b**-1 * a**-t]) == order == n * gcd(m, t ** n - 1)
+assert [gcd(m, t ** n - 1) for (m, n, t) in table18] == [1, 1, 1, 3, 3, 2, 7, 12, 2]
+assert pow(2, 3, 7) == 1 and pow(5, 2, 12) == 1
+# models: C2 for (4, 2, 2); D3 also satisfies a^9 = e; C6 with a = x^3, b = x^2 for (8, 3, 3); V4 for (10, 2, 3)
+xc2 = SMALL["C2"].elts[1]
+C2m = SMALL["C2"]   # a = e, b = the generator: b^2 = e, b a b^-1 = e = a^2, and e, b differ
+assert C2m.e != xc2 and C2m.power(xc2, 2) == C2m.e and C2m.mul(C2m.mul(xc2, C2m.e), C2m.inv(xc2)) == C2m.e
+assert S3g.power(a3, 9) == S3g.e
+C6g = SMALL["C6"]
+x6 = next(x for x in C6g.elts if C6g.order(x) == 6)
+a6, b6 = C6g.power(x6, 3), C6g.power(x6, 2)
+assert C6g.power(a6, 8) == C6g.e and C6g.power(b6, 3) == C6g.e
+assert C6g.mul(C6g.mul(b6, a6), C6g.inv(b6)) == C6g.power(a6, 3)
+assert len({C6g.mul(C6g.power(a6, i), C6g.power(b6, j)) for i in range(2) for j in range(3)}) == 6
+v4g = SMALL["V4"]
+av, bv = v4g.elts[1], v4g.elts[2]
+assert av != bv and v4g.e not in (av, bv)
+assert v4g.power(av, 10) == v4g.e and v4g.power(bv, 2) == v4g.e
+assert v4g.mul(v4g.mul(bv, av), v4g.inv(bv)) == v4g.power(av, 3)
+assert len({v4g.mul(v4g.power(av, i), v4g.power(bv, j)) for i in range(2) for j in range(2)}) == 4
 done("x.grp.free.words-and-relations.18 (instances only)")
 
 # x.grp.free.words-and-relations.19: the template without |G| = 8 (asserted with grp.free.eg-q8-from-a-template)
 assert fitting(3, q8_cond) == ["C1", "C2", "V4", "Q8"]
+assert sorted(len(SMALL[g]) for g in ("C1", "C2", "V4", "Q8")) == [1, 2, 4, 8]   # no two isomorphic
 done("x.grp.free.words-and-relations.19")

@@ -3,7 +3,8 @@
 Run from the repository root:
     python3 lessons/techniques/checks/check-on-generators.py
 
-Plain Python; no library beyond the standard one is needed.
+Plain Python, with sympy for the few identities that hold for every value of a variable
+(Exercise 7 and the infinite dihedral group), which are asserted symbolically.
 
 Conventions. A permutation of 1..n is stored as a tuple p on 0..n-1 with p[i] the image
 of i, and pmul(p, q) is "p after q": the lesson's product pq, composed right to left.
@@ -14,6 +15,8 @@ finite group that already gives the generated subgroup, since inverses are power
 from fractions import Fraction
 from itertools import combinations, product
 from math import factorial, gcd
+
+import sympy as sp
 
 
 def done(unit):
@@ -400,14 +403,16 @@ S3 = pgen(3, perm(3, (1, 2)), perm(3, (2, 3)))
 assert len(S3) == 6
 prod_ = pmul(perm(3, (1, 2)), perm(3, (2, 3)))
 assert prod_ == perm(3, (1, 2, 3)) and order(prod_, pmul, ident(3)) == 3
-# the infinite dihedral group: s(x) = -x, t(x) = 1 - x, st(x) = x - 1
+# the infinite dihedral group: s(x) = -x, t(x) = 1 - x, st(x) = x - 1, asserted for a symbol z
+z_, k_ = sp.symbols("z k")
 s_, t_ = (lambda z: -z), (lambda z: 1 - z)
 st = lambda z: s_(t_(z))
-assert all(st(z) == z - 1 for z in range(-20, 20))
-val = 0
-for k in range(1, 101):
-    val = st(val)
-    assert val == -k != 0
+assert sp.expand(s_(s_(z_)) - z_) == 0 and sp.expand(t_(t_(z_)) - z_) == 0  # both of order 2
+assert s_(z_) != z_ and t_(z_) != z_                                       # neither is the identity
+assert sp.expand(st(z_) - (z_ - 1)) == 0
+# (st)^k is z -> z - k: true for k = 0, and if (st)^k(z) = z - k then (st)^(k+1)(z) = st(z - k) = z - (k + 1);
+# so (st)^k is not the identity for any k >= 1, and st has infinite order
+assert sp.expand(st(z_ - k_) - (z_ - (k_ + 1))) == 0
 # no group of order less than 6 is a witness: C_1, ..., C_5 and V_4
 def cyc_group(m):
     return set(range(m)), (lambda u, v, m=m: (u + v) % m), 0
@@ -585,23 +590,24 @@ img = pmul(pmul(fa, pmul(fb, fb)), pinv(fa))
 assert img == perm(4, (1, 4), (2, 3)) and img not in K
 done("x.tech.check-on-generators.06")
 
-# 07: in GL_2(Q), X = E12(1), Y = diag(3, 1), H = <X> = {E12(t) : t in Z}
-def E12q(t):
-    return ((Fraction(1), Fraction(t)), (Fraction(0), Fraction(1)))
+# 07: in GL_2(Q), X = E12(1), Y = diag(3, 1), H = <X> = {E12(t) : t in Z}; identities in t and u
+# asserted symbolically
+ts, us = sp.symbols("t u")
 
 
-Xm = E12q(1)
-Ym = ((Fraction(3), Fraction(0)), (Fraction(0), Fraction(1)))
-Ymi = ((Fraction(1, 3), Fraction(0)), (Fraction(0), Fraction(1)))
-assert mmul(Ym, Ymi) == mid(2)
-for u in range(-10, 11):
-    for t_ in range(-10, 11):
-        assert mmul(E12q(u), E12q(t_)) == E12q(u + t_)
-for t_ in range(-30, 31):
-    assert mmul(mmul(Ym, E12q(t_)), Ymi) == E12q(3 * t_)
-    assert mmul(mmul(Xm, E12q(t_)), minv2(Xm)) == E12q(t_)
-assert mmul(mmul(Ymi, Xm), Ym) == E12q(Fraction(1, 3))  # not E12(t) for an integer t
-assert 1 not in {3 * t_ for t_ in range(-30, 31)}  # Y H Y^-1 misses E12(1)
+def E12s(x):
+    return sp.Matrix([[1, x], [0, 1]])
+
+
+Xs = E12s(1)
+Ys = sp.Matrix([[3, 0], [0, 1]])
+assert Ys * Ys.inv() == sp.eye(2)
+assert sp.simplify(E12s(us) * E12s(ts) - E12s(us + ts)) == sp.zeros(2)
+assert sp.simplify(Ys * E12s(ts) * Ys.inv() - E12s(3 * ts)) == sp.zeros(2)
+assert sp.simplify(Xs * E12s(ts) * Xs.inv() - E12s(ts)) == sp.zeros(2)
+assert Ys.inv() * Xs * Ys == E12s(sp.Rational(1, 3)) and not sp.Rational(1, 3).is_integer
+# E12(1) = E12(3t) only for t = 1/3, not an integer: so Y H Y^-1 does not contain E12(1)
+assert sp.solve(sp.Eq(3 * ts, 1), ts) == [sp.Rational(1, 3)]
 done("x.tech.check-on-generators.07")
 
 # 08: an instance of the statement proved: V in S_4 with T = {(1 2), (1 2 3 4)}
@@ -679,12 +685,13 @@ c123 = perm(3, (1, 2, 3))
 assert c123 != pinv(c123)
 # in an abelian group inversion is an automorphism: Z/6 under addition
 assert all((-(u + v)) % 6 == ((-u) % 6 + (-v) % 6) % 6 for u in range(6) for v in range(6))
-for n in range(3, 9):
-    r, s, Dn = dihedral(n)
-    rs = pmul(r, s)
-    assert conj(s, r, pmul, pinv) == pinv(r) and conj(s, s, pmul, pinv) == s == pinv(s)
-    assert conj(s, rs, pmul, pinv) == pmul(pinv(r), s) != pinv(rs)
-    assert pinv(rs) == rs
+# the second witness, in D_4
+r, s, Dn = dihedral(4)
+rs = pmul(r, s)
+assert pmul(r, r) != ident(4)
+assert conj(s, r, pmul, pinv) == pinv(r) and conj(s, s, pmul, pinv) == s == pinv(s)
+assert conj(s, rs, pmul, pinv) == pmul(pinv(r), s) != pinv(rs)
+assert pinv(rs) == rs
 done("x.tech.check-on-generators.12")
 
 

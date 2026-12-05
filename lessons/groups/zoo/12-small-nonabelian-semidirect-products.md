@@ -15,7 +15,7 @@ assumes:
   - id: grp.homs.aut-of-cyclic
     reason: The possible actions on C_7 and on C_5 are the multiplications x -> cx of Z/7 and Z/5 by units; the pair, the definitions and Exercise 10 use this.
   - id: grp.homs.kernel-normal
-    reason: The proof of the theorem on the affine group shows that the translations are normal by exhibiting them as the kernel of the multiplier map.
+    reason: The proof of the theorem on the affine group shows that the translations are normal by exhibiting them as the kernel of the multiplier map, and the definition of the Heisenberg group shows that N = {U(0, b, c)} is normal as the kernel of U(a, b, c) -> a.
   - id: grp.homs.first-isomorphism
     reason: The affine group modulo the translations is identified with the units of F_p, and the Heisenberg group modulo its centre with F_p^2.
   - id: grp.abelian.finite-subgroup-of-field-cyclic
@@ -39,15 +39,15 @@ assumes:
   - id: grp.solvable.derived-subgroup
     reason: Each data sheet finds the derived subgroup, using that it is the smallest normal subgroup with abelian quotient and that it contains every commutator.
   - id: grp.solvable.central-commutator-powers
-    reason: The solution of Exercise 16 uses [x^a, y^b] = [x, y]^(ab) when [x, y] commutes with x and y.
+    reason: The solution of Exercise 16 uses [x^a, y^b] = [x, y]^(ab) when [x, y] commutes with x and y, and the comparison after the proofs of the power formula uses its case [v^p, u] = [v, u]^p.
   - id: grp.pgroups.centre-nontrivial
     reason: The solution of Exercise 16 starts from the fact that a group of order p^3 has a non-trivial centre.
   - id: grp.pgroups.order-p-squared
-    reason: The solutions of Exercises 5, 13 and 16 use that a group of order p^2 is abelian.
+    reason: The solutions of Exercises 5 and 16 use that a group of order p^2 is abelian.
   - id: grp.pgroups.order-p-cubed
     reason: The Heisenberg group is one of the two non-abelian groups of order p^3; the connection to the data sheet and Exercise 16 place it there.
   - id: grp.sylow.sylow-of-gl
-    reason: The definition of the Heisenberg group says that it is the Sylow p-subgroup of GL_3(F_p); no proof uses this.
+    reason: The definition of the Heisenberg group says that it is a Sylow p-subgroup of GL_3(F_p); no proof uses this.
   - id: grp.actions.smallest-prime-index
     reason: The solution of Exercise 13 uses that a subgroup of index 3 in a group of order 27 is normal.
   - id: grp.pgroups.normal-meets-centre
@@ -81,7 +81,7 @@ connections:
   - from: grp.zoo.heisenberg-p
     rel: specialises
     to: grp.sylow.sylow-of-gl
-    reason: The Heisenberg group is the group of upper unitriangular 3 x 3 matrices over F_p, the Sylow p-subgroup of GL_3(F_p) in the case n = 3.
+    reason: The Heisenberg group is the group of upper unitriangular 3 x 3 matrices over F_p, which is a Sylow p-subgroup of GL_3(F_p), the case n = 3 of that theorem.
   - from: grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator
     rel: same-idea-as
     to: grp.solvable.power-of-product-with-central-commutator
@@ -108,7 +108,7 @@ connections:
     reason: Centre equal to the derived subgroup, of order p, with quotient C_p x C_p, is what every non-abelian group of order p^3 has; Exercise 16 shows that together with exponent p it determines the Heisenberg group.
 checks:
   scripts: [checks/semidirect_small.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "round 1, one attacker who read the whole lesson: 3 error, 1 gap, 2 unclear, 7 nit; all 13 fixed (the error: a false generalisation to every cyclic N, its echo in Exercise 10, and an untrue claim that the involution count separates the groups of order 20); none open; round 2 pending"}
 ---
 
 # Three small semidirect products: orders 21, 20 and $p^3$
@@ -127,7 +127,7 @@ The commutator of $x$ and $y$ is $[x, y] = x y x^{-1} y^{-1}$ ([[grp.solvable.co
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.zoo.pair-affine-maps-mod-7-and-mod-5 check=script -->
+<!-- unit: kind=pair id=grp.zoo.pair-affine-maps-mod-7-and-mod-5 check=attacked,script -->
 **Two groups of maps $x \mapsto cx + k$.**
 
 *Case 1: two maps of $\mathbb{Z}/7$.* Let $t(x) = x + 1$ and $m(x) = 2x$, maps of $\mathbb{Z}/7$ to itself. The inverse of $m$ is $x \mapsto 4x$, because $2 \cdot 4 = 8 \equiv 1$. Conjugate $t$ by $m$:
@@ -155,7 +155,7 @@ Conjugation by $m_c$ acts on $T \cong \mathbb{Z}/p$ as multiplication by $c$, an
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.zoo.c7-c3 check=script -->
+<!-- unit: kind=definition id=grp.zoo.c7-c3 check=attacked,script -->
 **Definition (the non-abelian group of order $21$, $C_7 \rtimes C_3$).** In the symmetric group on $\lbrace 0, 1, \dots, 6 \rbrace$ let
 
 $$a = (0\,1\,2\,3\,4\,5\,6), \qquad b = (1\,2\,4)(3\,6\,5) .$$
@@ -166,10 +166,10 @@ $$a^i b^j = f_{2^j,\, i} : x \mapsto 2^j x + i, \qquad 0 \le i \le 6,\ 0 \le j \
 
 and $a$ has order $7$, $b$ has order $3$, and $b a b^{-1} = a^2$. It is the semidirect product of $\langle a \rangle \cong C_7$ by $\langle b \rangle \cong C_3$, with $b$ acting on $\langle a \rangle$ as the automorphism $a^i \mapsto a^{2i}$, of order $3$. By [[grp.sylow.order-pq]], every non-abelian group of order $21$ is isomorphic to it; this lesson uses that only to justify the name.
 
-<!-- unit: kind=definition id=grp.zoo.f20 check=script -->
+<!-- unit: kind=definition id=grp.zoo.f20 check=attacked,script -->
 **Definition (the Frobenius group of order $20$, $F_{20}$).** $F_{20}$ is the group of all $20$ maps $f_{c,k}$ of $\mathbb{F}_5$, $c \in \mathbb{F}_5^\times$, $k \in \mathbb{F}_5$, under composition. It is the affine group of $\mathbb{F}_5$, and also the holomorph of $C_5$ ([[grp.products.holomorph]]). With $t = t_1$ and $m = m_2$ it is the semidirect product of the translations $T = \langle t \rangle \cong C_5$ by $\langle m \rangle \cong C_4$, where $m$ acts on $T$ as $t_s \mapsto t_{2s}$, an automorphism of order $4$; so $C_4$ acts faithfully. As permutations of $\lbrace 0, \dots, 4 \rbrace$, $t = (0\,1\,2\,3\,4)$ and $m = (1\,2\,4\,3)$.
 
-<!-- unit: kind=definition id=grp.zoo.heisenberg-p check=none -->
+<!-- unit: kind=definition id=grp.zoo.heisenberg-p check=attacked -->
 **Definition (the Heisenberg group $H_p$).** Let $p$ be a prime. For $a, b, c \in \mathbb{F}_p$ let
 
 $$U(a, b, c) = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix} .$$
@@ -178,13 +178,13 @@ Multiplying out gives
 
 $$U(a, b, c)\, U(a', b', c') = U(a + a',\ b + b',\ c + c' + ab'), \qquad \text{(H1)}$$
 
-so these $p^3$ matrices form a group $H_p$ under multiplication, with identity $U(0, 0, 0) = I$ and $U(a, b, c)^{-1} = U(-a, -b, -c + ab)$. It is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$, which is a Sylow $p$-subgroup of $GL_3(\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]). It is a semidirect product: $N = \lbrace U(0, b, c) \rbrace \cong C_p \times C_p$ is normal, $\langle U(1, 0, 0) \rangle \cong C_p$ meets it only in $I$, and by (H1) and the formula for the inverse
+so these $p^3$ matrices form a group $H_p$ under multiplication, with identity $U(0, 0, 0) = I$ and $U(a, b, c)^{-1} = U(-a, -b, -c + ab)$. It is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$, which is a Sylow $p$-subgroup of $GL_3(\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]). It is a semidirect product. By (H1), $U(a, b, c) \mapsto a$ is a homomorphism from $H_p$ onto the additive group $\mathbb{F}_p$, and its kernel is $N = \lbrace U(0, b, c) : b, c \in \mathbb{F}_p \rbrace$, which is therefore normal ([[grp.homs.kernel-normal]]); by (H1) again, $U(0, b, c)\, U(0, b', c') = U(0, b + b', c + c')$, so $N \cong C_p \times C_p$. The subgroup $\langle U(1, 0, 0) \rangle \cong C_p$ meets it only in $I$, and by (H1) and the formula for the inverse
 
 $$U(1, 0, 0)\, U(0, b, c)\, U(1, 0, 0)^{-1} = U(0,\ b,\ c + b),$$
 
 a shear of $\mathbb{F}_p^2$, of order $p$. For $p = 2$ this is the group of Case 2 of [[grp.zoo.pair-matrices-and-unitriangular]], which is $D_4$.
 
-<!-- unit: kind=theorem id=grp.zoo.affine-group-of-fp check=none -->
+<!-- unit: kind=theorem id=grp.zoo.affine-group-of-fp check=attacked -->
 **Theorem (the affine group of $\mathbb{F}_p$ and its subgroups $G_U$).** Let $p$ be a prime.
 
 1. The maps $f_{c,k}$ ($c \in \mathbb{F}_p^\times$, $k \in \mathbb{F}_p$) are $p(p-1)$ distinct permutations of $\mathbb{F}_p$, and they form a group $\mathrm{Aff}(\mathbb{F}_p)$ under composition, with product (F1) and $f_{c,k}^{-1} = f_{c^{-1},\, -c^{-1}k}$.
@@ -198,7 +198,7 @@ $$t_s\, f_{c,k}\, t_s^{-1} = f_{c,\ k + (1 - c)s} . \qquad \text{(F4)}$$
 
 The case $U = \lbrace 1, 2, 4 \rbrace \le \mathbb{F}_7^\times$ is $C_7 \rtimes C_3$, with $a = t_1$ and $b = m_2$; the case $U = \mathbb{F}_5^\times$ is $F_{20}$.
 
-<!-- unit: kind=theorem id=grp.zoo.c7-c3-data-sheet check=script -->
+<!-- unit: kind=theorem id=grp.zoo.c7-c3-data-sheet check=attacked,script -->
 **Theorem (data sheet of $C_7 \rtimes C_3$).** Let $G = C_7 \rtimes C_3$ with $a$ and $b$ as in [[grp.zoo.c7-c3]], so $a$ has order $7$, $b$ has order $3$, $bab^{-1} = a^2$ and $ba = a^2 b$.
 
 | | |
@@ -213,7 +213,7 @@ The case $U = \lbrace 1, 2, 4 \rbrace \le \mathbb{F}_7^\times$ is $C_7 \rtimes C
 | Subgroups (ten) | $\lbrace e \rbrace$; seven of order $3$, the $\langle a^i b \rangle$ for $0 \le i \le 6$, which are the stabilisers of the seven points of $\mathbb{Z}/7$; $\langle a \rangle$; $G$ |
 | Normal subgroups (three) | $\lbrace e \rbrace$, $\langle a \rangle$, $G$ |
 
-<!-- unit: kind=theorem id=grp.zoo.f20-data-sheet check=script -->
+<!-- unit: kind=theorem id=grp.zoo.f20-data-sheet check=attacked,script -->
 **Theorem (data sheet of $F_{20}$).** In $F_{20}$, the maps $f_{c,k}$ of $\mathbb{F}_5$, let $T = \lbrace t_k \rbrace$ be the translations and $D = \lbrace f_{1,k}, f_{4,k} : k \in \mathbb{F}_5 \rbrace$ the maps $x \mapsto \pm x + k$.
 
 | | |
@@ -228,13 +228,13 @@ The case $U = \lbrace 1, 2, 4 \rbrace \le \mathbb{F}_7^\times$ is $C_7 \rtimes C
 | Subgroups (fourteen) | $\lbrace e \rbrace$; five of order $2$, the $\lbrace e, f_{4,k} \rbrace$; five of order $4$, all cyclic, which are the stabilisers of the five points; $T$; $D$, of order $10$ and isomorphic to $D_5$; $F_{20}$ |
 | Normal subgroups (four) | $\lbrace e \rbrace$, $T$, $D$, $F_{20}$ |
 
-<!-- unit: kind=theorem id=grp.zoo.f20-not-dicyclic check=script -->
-**Theorem ($F_{20}$ and $\mathrm{Dic}_5$: two groups $C_5 \rtimes C_4$).** Let $\mathrm{Dic}_5$ be the dicyclic group of order $20$ ([[grp.zoo.dicn]]). By part 3 of [[grp.zoo.dicn-small-and-odd-cases]], $\mathrm{Dic}_5 = \langle c \rangle \rtimes \langle b \rangle$ with $c$ of order $5$, $b$ of order $4$ and $bcb^{-1} = c^{-1}$: $C_4$ acts on $C_5$ by inversion, an automorphism of order $2$. And $F_{20} = T \rtimes \langle m \rangle$ with $m$ acting by multiplication by $2$, an automorphism of order $4$. Both actions are non-trivial, and the two groups are not isomorphic:
+<!-- unit: kind=theorem id=grp.zoo.f20-not-dicyclic check=attacked,script -->
+**Theorem ($F_{20}$ and $\mathrm{Dic}_5$: two groups $C_5 \rtimes C_4$).** Let $\mathrm{Dic}_5$ be the dicyclic group of order $20$ ([[grp.zoo.dicn]]). By part 3 of [[grp.zoo.dicn-small-and-odd-cases]], $\mathrm{Dic}_5 = \langle \gamma \rangle \rtimes \langle \beta \rangle$ with $\gamma$ of order $5$, $\beta$ of order $4$ and $\beta \gamma \beta^{-1} = \gamma^{-1}$: $C_4$ acts on $C_5$ by inversion, an automorphism of order $2$. (That theorem calls these elements $c$ and $b$; they are renamed here because $c$ is a multiplier and $b$ a generator of $C_7 \rtimes C_3$ in this lesson.) And $F_{20} = T \rtimes \langle m \rangle$ with $m$ acting by multiplication by $2$, an automorphism of order $4$. Both actions are non-trivial, and the two groups are not isomorphic:
 
-1. $Z(F_{20}) = \lbrace e \rbrace$, while $Z(\mathrm{Dic}_5) = \lbrace e, b^2 \rbrace$ has order $2$;
-2. $F_{20}$ has five elements of order $2$, while $\mathrm{Dic}_5$ has one, $b^2$.
+1. $Z(F_{20}) = \lbrace e \rbrace$, while $Z(\mathrm{Dic}_5) = \lbrace e, \beta^2 \rbrace$ has order $2$;
+2. $F_{20}$ has five elements of order $2$, while $\mathrm{Dic}_5$ has one, $\beta^2$.
 
-<!-- unit: kind=theorem id=grp.zoo.heisenberg-p-data-sheet check=none -->
+<!-- unit: kind=theorem id=grp.zoo.heisenberg-p-data-sheet check=attacked -->
 **Theorem (data sheet of $H_p$).** Let $p$ be a prime and let $Z_0 = \lbrace U(0, 0, z) : z \in \mathbb{F}_p \rbrace$, the matrices whose only free entry is the corner.
 
 1. *Commutators.* $[U(a, b, c),\, U(a', b', c')] = U(0,\ 0,\ ab' - a'b)$. Every commutator lies in $Z_0$.
@@ -243,7 +243,7 @@ The case $U = \lbrace 1, 2, 4 \rbrace \le \mathbb{F}_7^\times$ is $C_7 \rtimes C
 4. *Central quotient.* $U(a, b, c) \mapsto (a, b)$ induces an isomorphism $H_p / Z_0 \cong \mathbb{F}_p^2 \cong C_p \times C_p$.
 5. *Classes.* The $p$ elements of $Z_0$ are classes of size $1$. The class of an element $x \notin Z_0$ is the coset $x Z_0$, of size $p$. So $H_p$ has $p + (p^3 - p)/p = p^2 + p - 1$ conjugacy classes.
 
-<!-- unit: kind=theorem id=grp.zoo.heisenberg-p-exponent check=none -->
+<!-- unit: kind=theorem id=grp.zoo.heisenberg-p-exponent check=attacked -->
 **Theorem (powers in $H_p$).** For every $U(a, b, c) \in H_p$ and every integer $n \ge 0$,
 
 $$U(a, b, c)^n = U\!\left(na,\ nb,\ nc + \binom{n}{2} ab\right), \qquad \binom{n}{2} = \frac{n(n-1)}{2} .$$
@@ -255,7 +255,7 @@ Consequently:
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.zoo.affine-group-of-fp.proof-compose-affine-maps of=grp.zoo.affine-group-of-fp check=none -->
+<!-- unit: kind=proof id=grp.zoo.affine-group-of-fp.proof-compose-affine-maps of=grp.zoo.affine-group-of-fp check=attacked -->
 **Proof of the theorem on the affine group.**
 
 *Idea.* Composing two maps $x \mapsto cx + k$ gives another, and the multiplier of the composite is the product of the multipliers. Everything follows from that one formula, (F1).
@@ -275,7 +275,7 @@ Consequently:
 
 The same computation can be done with the matrices $\begin{pmatrix} c & k \\ 0 & 1 \end{pmatrix}$ acting on columns with entries $x, 1$: the product of two such matrices is the matrix of the composite. That is the same idea in other packaging, not a second proof.
 
-<!-- unit: kind=proof id=grp.zoo.c7-c3-data-sheet.proof-conjugate-the-translation of=grp.zoo.c7-c3-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.c7-c3-data-sheet.proof-conjugate-the-translation of=grp.zoo.c7-c3-data-sheet check=attacked,script -->
 **Proof A of the data sheet of $C_7 \rtimes C_3$: conjugate in the model.**
 
 *Idea.* In the model by maps of $\mathbb{Z}/7$, two conjugation formulas give every class: a multiplication scales a translation, (F3), and a translation moves the constant term of any other map through all of $\mathbb{Z}/7$, (F4).
@@ -297,7 +297,7 @@ $G$ is the group $G_U$ of [[grp.zoo.affine-group-of-fp]] for $p = 7$ and $U = \l
 *Uses.* [[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct computation in a model.
 
-<!-- unit: kind=proof id=grp.zoo.c7-c3-data-sheet.proof-centralisers-and-sylow of=grp.zoo.c7-c3-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.c7-c3-data-sheet.proof-centralisers-and-sylow of=grp.zoo.c7-c3-data-sheet check=attacked,script -->
 **Proof B of the numbers on the data sheet: only the order and non-commutativity.**
 
 *Idea.* Use no model at all. In any non-abelian group of order $21$, the Sylow count forces one subgroup of order $7$, the centre must be trivial, and the size of each class is the index of a centraliser, which is pinned down by the element's order.
@@ -319,7 +319,7 @@ Let $G$ be any non-abelian group of order $21$.
 
 **Comparing the two proofs.** They rest on different ideas. Proof A computes inside one concrete group, so it names every class and every subgroup, and identifies the subgroups of order $3$ as point stabilisers; it generalises at once to every group $G_U$ of [[grp.zoo.affine-group-of-fp]] (Exercise 15). Proof B uses only that $G$ has order $21$ and is not abelian, so it shows that the numbers on the sheet are forced for every such group, before anyone knows there is only one; it cannot say which elements lie in which class. Proof B generalises to every non-abelian group of order $pq$ with $p < q$ primes.
 
-<!-- unit: kind=proof id=grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps of=grp.zoo.f20-data-sheet check=script -->
+<!-- unit: kind=proof id=grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps of=grp.zoo.f20-data-sheet check=attacked,script -->
 **Proof of the data sheet of $F_{20}$.**
 
 *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier, and the subgroups it generates are the stabilisers of points.
@@ -348,29 +348,29 @@ In all, $1 + 5 + 5 + 1 + 1 + 1 = 14$ subgroups.
 *Uses.* [[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].
 *Packaging.* Direct; the subgroups are sorted by order.
 
-<!-- unit: kind=proof id=grp.zoo.f20-not-dicyclic.proof-compare-centres of=grp.zoo.f20-not-dicyclic check=script -->
+<!-- unit: kind=proof id=grp.zoo.f20-not-dicyclic.proof-compare-centres of=grp.zoo.f20-not-dicyclic check=attacked,script -->
 **Proof A: compare the centres.**
 
-*Idea.* An isomorphism carries the centre onto the centre. In $\mathrm{Dic}_5$ the element $b^2$ acts on $C_5$ as the identity and commutes with $b$, so it is central; in $F_{20}$ nothing but $e$ is.
+*Idea.* An isomorphism carries the centre onto the centre. In $\mathrm{Dic}_5$ the element $\beta^2$ acts on $C_5$ as the identity and commutes with $\beta$, so it is central; in $F_{20}$ nothing but $e$ is.
 
-$Z(F_{20}) = \lbrace e \rbrace$ by [[grp.zoo.f20-data-sheet]]. In $\mathrm{Dic}_5$, every element is $c^i b^j$ with $0 \le i \le 4$, $0 \le j \le 3$. From $bcb^{-1} = c^{-1}$ we get $b^j c\, b^{-j} = c^{(-1)^j}$. The element $c^i b^j$ commutes with $c$ exactly when $b^j c b^{-j} = c$, that is when $j$ is even. It commutes with $b$ exactly when $b\, c^i b^{-1} = c^i$, that is $c^{-i} = c^i$, that is $c^{2i} = e$, that is $i = 0$, since $c$ has order $5$. An element commuting with the generators $c$ and $b$ commutes with everything, so $Z(\mathrm{Dic}_5) = \lbrace e, b^2 \rbrace$. If there were an isomorphism $\varphi : F_{20} \to \mathrm{Dic}_5$, then $\varphi(Z(F_{20})) = Z(\mathrm{Dic}_5)$, since being central is defined by the multiplication alone; but the two centres have $1$ and $2$ elements. $\blacksquare$
+$Z(F_{20}) = \lbrace e \rbrace$ by [[grp.zoo.f20-data-sheet]]. In $\mathrm{Dic}_5 = \langle \gamma \rangle \rtimes \langle \beta \rangle$, with $\gamma$ of order $5$, $\beta$ of order $4$ and $\beta \gamma \beta^{-1} = \gamma^{-1}$ as in [[grp.zoo.f20-not-dicyclic]], every element is $\gamma^i \beta^j$ with $0 \le i \le 4$, $0 \le j \le 3$. From $\beta \gamma \beta^{-1} = \gamma^{-1}$ we get $\beta^j \gamma\, \beta^{-j} = \gamma^{(-1)^j}$. The element $\gamma^i \beta^j$ commutes with $\gamma$ exactly when $\beta^j \gamma \beta^{-j} = \gamma$, that is when $j$ is even. It commutes with $\beta$ exactly when $\beta\, \gamma^i \beta^{-1} = \gamma^i$, that is $\gamma^{-i} = \gamma^i$, that is $\gamma^{2i} = e$, that is $i = 0$, since $\gamma$ has order $5$. An element commuting with the generators $\gamma$ and $\beta$ commutes with everything, so $Z(\mathrm{Dic}_5) = \lbrace e, \beta^2 \rbrace$. If there were an isomorphism $\varphi : F_{20} \to \mathrm{Dic}_5$, then $\varphi(Z(F_{20})) = Z(\mathrm{Dic}_5)$, since being central is defined by the multiplication alone; but the two centres have $1$ and $2$ elements. $\blacksquare$
 
 *Uses.* [[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].
 *Packaging.* Contradiction, by an invariant.
 
-<!-- unit: kind=proof id=grp.zoo.f20-not-dicyclic.proof-count-involutions of=grp.zoo.f20-not-dicyclic check=script -->
+<!-- unit: kind=proof id=grp.zoo.f20-not-dicyclic.proof-count-involutions of=grp.zoo.f20-not-dicyclic check=attacked,script -->
 **Proof B: count the elements of order $2$.**
 
 *Idea.* An isomorphism carries elements of order $2$ to elements of order $2$; count them.
 
-$F_{20}$ has five, the maps $x \mapsto -x + k$ ([[grp.zoo.f20-data-sheet]]). In $\mathrm{Dic}_5$, take $c^i b^j$. If $j = 0$ its order is $1$ or $5$. If $j = 2$: $b^2$ is central (Proof A) of order $2$, and $c^i$ commutes with it, so $c^i b^2$ has order $2$ when $i = 0$ and order $10$ otherwise. If $j$ is odd: $(c^i b^j)^2 = c^i (b^j c^i b^{-j}) b^{2j} = c^i c^{-i} b^{2j} = b^{2j} = b^2 \ne e$, since $2j \equiv 2$ modulo $4$; so $c^i b^j$ has order $4$. So $b^2$ is the only element of order $2$, and the groups are not isomorphic. $\blacksquare$
+$F_{20}$ has five, the maps $x \mapsto -x + k$ ([[grp.zoo.f20-data-sheet]]). In $\mathrm{Dic}_5$, with $\gamma$ and $\beta$ as in [[grp.zoo.f20-not-dicyclic]], take $\gamma^i \beta^j$. If $j = 0$ its order is $1$ or $5$. If $j = 2$: $\beta^2$ is central (Proof A) of order $2$, and $\gamma^i$ commutes with it, so $\gamma^i \beta^2$ has order $2$ when $i = 0$ and order $10$ otherwise. If $j$ is odd: $(\gamma^i \beta^j)^2 = \gamma^i (\beta^j \gamma^i \beta^{-j}) \beta^{2j} = \gamma^i \gamma^{-i} \beta^{2j} = \beta^{2j} = \beta^2 \ne e$, since $2j \equiv 2$ modulo $4$; so $\gamma^i \beta^j$ has order $4$. So $\beta^2$ is the only element of order $2$, and the groups are not isomorphic. $\blacksquare$
 
 *Uses.* [[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].
 *Packaging.* Contradiction, by an invariant.
 
-**Comparing the two proofs.** Both distinguish the groups by an invariant, so by the standard of this library they are one idea with two invariants. The centre says more about why the groups differ: the elements of the acting group $C_4$ that act on $C_5$ as the identity commute with $C_5$ and, $C_4$ being abelian, with $C_4$, so they are central. Inversion has the kernel $\lbrace e, b^2 \rbrace$, while multiplication by $2$ is faithful. The count of involutions is quicker to read off a table, and it is the invariant that also separates the other groups of order $20$.
+**Comparing the two proofs.** Both distinguish the groups by an invariant, so by the standard of this library they are one idea with two invariants. The centre says more about why the groups differ: the elements of the acting group $C_4$ that act on $C_5$ as the identity commute with $C_5$ and, $C_4$ being abelian, with $C_4$, so they are central. Inversion has the kernel $\lbrace e, \beta^2 \rbrace$, while multiplication by $2$ is faithful. The count of involutions is quicker to read off a table. It does not separate every pair of groups of order $20$: the numbers of elements of order $2$ in $C_{20}$, $C_{10} \times C_2$, $D_{10}$, $\mathrm{Dic}_5$ and $F_{20}$ are $1$, $3$, $11$, $1$ and $5$, so $C_{20}$ and $\mathrm{Dic}_5$ tie. It does single out $F_{20}$ among these five, and together with whether the group is abelian it tells all five apart. (These five are in fact all the groups of order $20$ up to isomorphism; that classification is not proved in this lesson and nothing here depends on it.)
 
-<!-- unit: kind=proof id=grp.zoo.heisenberg-p-data-sheet.proof-commutators-land-in-the-corner of=grp.zoo.heisenberg-p-data-sheet check=none -->
+<!-- unit: kind=proof id=grp.zoo.heisenberg-p-data-sheet.proof-commutators-land-in-the-corner of=grp.zoo.heisenberg-p-data-sheet check=attacked -->
 **Proof of the data sheet of $H_p$.**
 
 *Idea.* By (H1), $xy$ and $yx$ agree except in the corner, and they differ there by $ab' - a'b$. That difference is the commutator, and corner matrices commute with everything.
@@ -390,7 +390,7 @@ Let $x = U(a, b, c)$ and $y = U(a', b', c')$.
 *Uses.* [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.heisenberg-p-exponent.proof-one-plus-nilpotent-binomial of=grp.zoo.heisenberg-p-exponent check=none -->
+<!-- unit: kind=proof id=grp.zoo.heisenberg-p-exponent.proof-one-plus-nilpotent-binomial of=grp.zoo.heisenberg-p-exponent check=attacked -->
 **Proof A of the power formula: one plus a nilpotent matrix.**
 
 *Idea.* Write $U(a, b, c) = I + N$ with $N$ strictly upper triangular. Then $N^3 = 0$ and $I$ commutes with $N$, so the binomial theorem for $(I + N)^n$ stops after three terms.
@@ -403,12 +403,12 @@ which is the formula, entry by entry. (For $n = 0$ and $n = 1$ the coefficient $
 
 *Odd $p$.* Take $n = p$. Then $pa = pb = pc = 0$ in $\mathbb{F}_p$, and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ with $\frac{p-1}{2}$ a whole number, so $\binom{p}{2} ab = 0$ too. So $U(a, b, c)^p = I$, and an element other than $I$ has order dividing $p$ and not $1$, that is order $p$. The group is not abelian: $U(1, 0, 0) U(0, 1, 0) = U(1, 1, 1)$ while $U(0, 1, 0) U(1, 0, 0) = U(1, 1, 0)$.
 
-*$p = 2$.* Take $n = 2$: $2a = 2b = 2c = 0$ and $\binom{2}{2} = 1$, so $U(a, b, c)^2 = U(0, 0, ab)$. This is $I$ unless $a = b = 1$. So $U(1, 1, 0)$ and $U(1, 1, 1)$ have square $U(0, 0, 1) \ne I$ and fourth power $I$, order $4$, and the five other elements other than $I$ have order $2$. $H_2$ is the group $T$ of [[grp.zoo.d4-realisations]], part 3, which is isomorphic to $D_4$. $\blacksquare$
+*$p = 2$.* Take $n = 2$: $2a = 2b = 2c = 0$ and $\binom{2}{2} = 1$, so $U(a, b, c)^2 = U(0, 0, ab)$. This is $I$ unless $a = b = 1$. So $U(1, 1, 0)$ and $U(1, 1, 1)$ have square $U(0, 0, 1) \ne I$ and fourth power $I$, order $4$, and the other five non-identity elements have order $2$. $H_2$ is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_2$ of part 3 of [[grp.zoo.d4-realisations]], which is isomorphic to $D_4$. $\blacksquare$
 
 *Uses.* The binomial theorem for two commuting matrices; [[grp.zoo.heisenberg-p]], [[grp.zoo.d4-realisations]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator of=grp.zoo.heisenberg-p-exponent check=none -->
+<!-- unit: kind=proof id=grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator of=grp.zoo.heisenberg-p-exponent check=attacked -->
 **Proof B of the power formula: collect central commutators.**
 
 *Idea.* Write $U(a, b, c)$ as a power of $Y = U(0, 1, 0)$, times a power of $X = U(1, 0, 0)$, times a central element. Raising to the $n$-th power means moving copies of $X^a$ past copies of $Y^b$; each move costs one central commutator, and there are $\binom{n}{2}$ moves.
@@ -428,11 +428,11 @@ Since $Z^c$ is central, $(Y^b X^a Z^c)^n = (Y^b X^a)^n Z^{nc} = U\!\left(na,\ nb
 *Uses.* [[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].
 *Packaging.* Induction on $k$, then on $n$.
 
-**Comparing the two proofs.** They rest on different ideas. Proof A uses that $H_p$ sits inside a ring: $I$ and $N$ commute and $N$ is nilpotent. It generalises to unitriangular matrices of any size $m$, where $N^m = 0$, even though there commutators are no longer central. Proof B uses only the group: it needs that the commutator is central, and it never mentions matrices beyond the formula (H1). So it applies to every group in which commutators are central, for instance to show that such a group generated by elements of odd prime order $p$ has exponent $p$; that is [[grp.solvable.power-of-product-with-central-commutator]]. Both show why $p = 2$ is exceptional: the factor $\binom{p}{2}$ is a multiple of $p$ only when $p$ is odd.
+**Comparing the two proofs.** They rest on different ideas. Proof A uses that $H_p$ sits inside a ring: $I$ and $N$ commute and $N$ is nilpotent. It generalises to unitriangular matrices of any size $m$, where $N^m = 0$, even though there commutators are no longer central. Proof B uses only the group: it needs that the commutator is central, and it never mentions matrices beyond the formula (H1). So its Step 1 applies to every group in which commutators are central; that step is [[grp.solvable.power-of-product-with-central-commutator]]. With two more facts it shows that such a group, if it is generated by elements of odd prime order $p$, has exponent $p$. First, when commutators are central, $[v, u]^p = [v^p, u]$ ([[grp.solvable.central-commutator-powers]]), which is $e$ when $v^p = e$. Second, every element is a product of generators, since the inverse of a generator of order $p$ is its $(p-1)$-th power; so induct on the length of the product. If $u^p = e$ and $v$ is a generator, Step 1 gives $(uv)^p = u^p v^p [v, u]^{\binom{p}{2}} = \left([v, u]^p\right)^{(p-1)/2} = e$, where $(p - 1)/2$ is a whole number because $p$ is odd. Both show why $p = 2$ is exceptional: the factor $\binom{p}{2}$ is a multiple of $p$ only when $p$ is odd.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.zoo.eg-order-21-in-s7 check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-order-21-in-s7 check=attacked,script -->
 **Example (the relation $ba = a^2 b$ in $S_7$, and the order in which to read it).** In the symmetric group on $\lbrace 0, 1, \dots, 6 \rbrace$ take
 
 $$a = (0\,1\,2\,3\,4\,5\,6), \qquad b = (1\,2\,4)(5\,3\,6) .$$
@@ -447,16 +447,16 @@ As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ tw
 
 *Products left to right, the convention of many books and computer systems.* There $ba$ means "first $b$, then $a$", the map $x \mapsto 2x + 1 = (0\,1\,3)(2\,5\,4)$ with $6$ fixed, and $a^2 b$ means "first $a$ twice, then $b$", the map $x \mapsto 2(x + 2) = 2x + 4 = (0\,4\,5)(1\,6\,2)$ with $3$ fixed. These differ, so read left to right "$ba = a^2 b$" is false. The relation that holds is $ab = ba^2$, and both sides are again the permutation $(0\,2\,6)(1\,4\,3)$, the map "first $a$, then $b$". The permutations are the same in both conventions; only the names of the products change, and each relation is reversed letter by letter. In the same way $bab^{-1} = a^2$ read right to left says what $b^{-1}ab = a^2$ says read left to right.
 
-<!-- unit: kind=example id=grp.zoo.eg-dihedral-inside-affine-group check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-dihedral-inside-affine-group check=attacked,script -->
 **Example (the dihedral group inside the affine group).** Take $U = \lbrace 1, -1 \rbrace$, the subgroup of order $2$ of $\mathbb{F}_p^\times$, for an odd prime $p$. Then $G_U$ is the set of $2p$ maps $x \mapsto \pm x + k$. Put $r = t_1$ and $s = m_{-1}$: $r$ has order $p$, $s$ has order $2$, and $s r s^{-1} = t_{-1} = r^{-1}$ by (F3). Label the vertices of a regular $p$-gon $0, 1, \dots, p - 1$ in order round the polygon; then by [[grp.zoo.dn-vertex-labelling]] the symmetries of the polygon act on the labels exactly as the maps $x \mapsto \pm x + k$, so $G_U \cong D_p$. The $p$ maps $x \mapsto -x + k$ are the reflections; each fixes exactly one label, $k/2$, and the line of the reflection passes through that vertex.
 
 - For $p = 5$ this is the subgroup $D$ of order $10$ of $F_{20}$, with $5$ elements of order $2$ and $4$ of order $5$.
 - For $p = 7$ it is a subgroup of order $14$ of $\mathrm{Aff}(\mathbb{F}_7)$, which has order $42$. It meets $C_7 \rtimes C_3$ only in the translations, because $-1 \notin \lbrace 1, 2, 4 \rbrace$.
 
-<!-- unit: kind=example id=grp.zoo.eg-heisenberg-and-elementary-abelian check=script -->
+<!-- unit: kind=example id=grp.zoo.eg-heisenberg-and-elementary-abelian check=attacked,script -->
 **Example (same element orders, different groups).** $H_3$ and $C_3 \times C_3 \times C_3$ both have order $27$, one element of order $1$ and $26$ of order $3$ ([[grp.zoo.heisenberg-p-exponent]]). But $C_3^3$ is abelian, with $27$ conjugacy classes, while $H_3$ is not, with $3^2 + 3 - 1 = 11$ classes ([[grp.zoo.heisenberg-p-data-sheet]]). So the number of elements of each order does not determine a group. For every odd prime $p$ the same pair, $H_p$ and $C_p^3$, is a witness. Smaller witnesses exist, of order $16$ ([[grp.zoo.false-order-statistics-determine-the-group]]).
 
-<!-- unit: kind=false-statement id=grp.zoo.false-odd-order-groups-are-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-odd-order-groups-are-abelian check=attacked,script -->
 **False: "a group of odd order is abelian."**
 
 *Why it is tempting.* The first non-abelian groups met are $S_3$, $D_4$, $Q_8$, the dihedral groups and $A_4$, all of even order, and in the dihedral groups the non-commutativity comes from a reflection of order $2$ inverting a rotation. A group of odd order has no element of order $2$.
@@ -465,7 +465,7 @@ As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ tw
 
 *Where the argument fails.* Inversion is only one automorphism of a cyclic group. A non-trivial homomorphism from any group $H$ into $\mathrm{Aut}(N)$ gives a non-abelian semidirect product $N \rtimes H$, and $\mathrm{Aut}(C_7) \cong (\mathbb{Z}/7)^\times$ has order $6$ ([[grp.homs.aut-of-cyclic]]), so it contains the automorphism $x \mapsto 2x$ of odd order $3$. What is true of groups of odd order is much weaker and much harder: they are solvable ([[grp.solvable.feit-thompson]]), and $C_7 \rtimes C_3$ is.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-exponent-p-means-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-exponent-p-means-abelian check=attacked,script -->
 **False: "a group in which every non-identity element has order $p$ is abelian."**
 
 *Why it is tempting.* For $p = 2$ it is true: if $x^2 = e$ for all $x$, then $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$.
@@ -474,16 +474,18 @@ As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ tw
 
 *Where the argument fails.* For $p = 2$ the argument uses that each element is its own inverse, which is false for odd $p$. The power rule of Proof B for [[grp.zoo.heisenberg-p-exponent]] shows what happens instead: in a group whose commutators are central, $(xy)^p = x^p y^p [y, x]^{\binom{p}{2}}$. For $p = 2$ the exponent $\binom{2}{2} = 1$, so exponent $2$ forces $[y, x] = e$. For odd $p$ the exponent $\binom{p}{2}$ is a multiple of $p$, so $[y, x]^{\binom{p}{2}} = e$ whatever $[y, x]$ is, and exponent $p$ puts no condition on the commutator.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic check=attacked,script -->
 **False: "if a group $H$ acts on a group $N$ in two ways, neither of them the trivial action, the two semidirect products $N \rtimes H$ are isomorphic."**
 
-*Why it is tempting.* It holds in the first cases met. For $H = C_3$ and $N = C_7$ the two non-trivial actions, by $x \mapsto 2x$ and by $x \mapsto 4x$, give isomorphic groups (Exercise 11), and more generally all non-trivial actions of $C_p$ on a cyclic group give isomorphic products ([[grp.products.unique-nontrivial-action-of-prime]]). And relabelling a generator of $H$ does turn some actions into others.
+*Why it is tempting.* It holds in the first cases met. For $H = C_3$ and $N = C_7$ the two non-trivial actions, by $x \mapsto 2x$ and by $x \mapsto 4x$, give isomorphic groups (Exercise 11). More generally, if $N$ is cyclic of prime order $q$, all non-trivial actions of $C_p$ on $N$ give isomorphic products, because $\mathrm{Aut}(N) \cong (\mathbb{Z}/q)^\times$ is cyclic and so has only one subgroup of order $p$ ([[grp.products.unique-nontrivial-action-of-prime]]). And relabelling a generator of $H$ does turn some actions into others.
 
 *Witness.* $N = C_5$ and $H = C_4$. The generator of $C_4$ may act by multiplication by $2$, giving $F_{20}$, or by multiplication by $4 = -1$, giving $\mathrm{Dic}_5$. Both actions are non-trivial, and the groups are not isomorphic: their centres have orders $1$ and $2$ ([[grp.zoo.f20-not-dicyclic]]).
 
-*Where the argument fails.* Relabelling the generator of $H$ (an automorphism of $H$) and conjugating inside $\mathrm{Aut}(N)$ both keep the size of the image of $H$ in $\mathrm{Aut}(N)$; these are the two moves of [[grp.products.semidirect-isomorphism-criterion]]. Multiplication by $2$ has image of order $4$ and inversion has image of order $2$, so no such move carries one to the other. What is true: two actions of a cyclic group $H$ with the same image, or with conjugate images, give isomorphic products ([[grp.products.semidirect-cyclic-acting-group]]). The two faithful actions of $C_4$ on $C_5$, by multiplication by $2$ and by $3$, have the same image and both give $F_{20}$.
+*Where the argument fails.* Relabelling the generator of $H$ (an automorphism of $H$) and conjugating inside $\mathrm{Aut}(N)$ both keep the size of the image of $H$ in $\mathrm{Aut}(N)$; these are the two moves of [[grp.products.semidirect-isomorphism-criterion]]. Multiplication by $2$ has image of order $4$ and inversion has image of order $2$, so no such move carries one to the other. What is true: two actions of a finite cyclic group $H$ with the same image, or with conjugate images, give isomorphic products ([[grp.products.semidirect-cyclic-acting-group]]). The two faithful actions of $C_4$ on $C_5$, by multiplication by $2$ and by $3$, have the same image and both give $F_{20}$.
 
-<!-- unit: kind=false-statement id=grp.zoo.false-faithful-action-gives-trivial-centre check=script -->
+Images of the same size are not enough. The automorphisms of $\mathbb{Z}/8$ are the multiplications by $1, 3, 5, 7$, and each of $3$, $5$, $7$ has square $1$ modulo $8$, so $C_2$ can act on $C_8$ in three non-trivial ways, each with an image of order $2$. These images are three different subgroups of the abelian group $\mathrm{Aut}(C_8)$, so they are not conjugate, and the three products are not isomorphic: counting the elements of orders $1, 2, 4, 8$ gives $1, 5, 6, 4$ for the action by $3$, $1, 3, 4, 8$ for the action by $5$, and $1, 9, 2, 4$ for the action by $7$ (inversion, which gives $D_8$).
+
+<!-- unit: kind=false-statement id=grp.zoo.false-faithful-action-gives-trivial-centre check=attacked,script -->
 **False: "if $H$ acts faithfully on an abelian group $N$, then $N \rtimes H$ has trivial centre."**
 
 *Why it is tempting.* In $C_7 \rtimes C_3$, in $F_{20}$ and in $S_3 = C_3 \rtimes C_2$ the action is faithful and the centre is trivial. And faithfulness does rule out central elements in $H$: an element of $H$ that commutes with all of $N$ acts on it as the identity.
@@ -492,7 +494,7 @@ As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ tw
 
 *Where the argument fails.* Faithfulness says nothing about elements of $N$. An element $n$ of the abelian group $N$ is central in $N \rtimes H$ exactly when every element of $H$ fixes it. Inversion fixes $r^2 = r^{-2}$, and the shear fixes every $U(0, 0, c)$. In $C_7 \rtimes C_3$ and in $F_{20}$ the action is by multiplications $x \mapsto cx$ with $c \ne 1$, which fix only $0$ in $\mathbb{Z}/p$; that is why their centres are trivial. The general statement is [[grp.products.semidirect-centre]].
 
-<!-- unit: kind=false-statement id=grp.zoo.false-normal-subgroup-of-prime-order-is-central check=script -->
+<!-- unit: kind=false-statement id=grp.zoo.false-normal-subgroup-of-prime-order-is-central check=attacked,script -->
 **False: "a normal subgroup of prime order is central."**
 
 *Why it is tempting.* It is true for order $2$: a normal subgroup $\lbrace e, z \rbrace$ is a union of classes, so the class of $z$ is $\lbrace z \rbrace$. More generally it is true when the prime is the smallest prime dividing the order of the group ([[grp.actions.normal-of-smallest-prime-order-is-central]]).
@@ -503,7 +505,7 @@ As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ tw
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $C_7 \rtimes C_3$, with $a$ of order $7$, $b$ of order $3$ and $ba = a^2 b$, write each of the following as $a^i b^j$ with $0 \le i \le 6$ and $0 \le j \le 2$:
 
 (a) $a^3 b a^5 b^2$; (b) $(ab)^3$; (c) $b^2 a b$.
@@ -527,7 +529,7 @@ From $bab^{-1} = a^2$, conjugating the power $a^k$ gives $b a^k b^{-1} = (bab^{-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $f$ be the map $x \mapsto 2x + 3$ of $\mathbb{F}_5$.
 
 (a) Find every point that $f$ fixes.
@@ -537,7 +539,7 @@ From $bab^{-1} = a^2$, conjugating the power $a^k$ gives $b a^k b^{-1} = (bab^{-
 <details>
 <summary>Solution</summary>
 
-**Answer.** (a) Only $2$. (b) $f^2 = 4x + 4$, $f^3 = 3x + 1$, $f^4 = x$; order $4$. (c) $s = 2$.
+**Answer.** (a) Only $2$. (b) $f^2 : x \mapsto 4x + 4$, $f^3 : x \mapsto 3x + 1$, $f^4 : x \mapsto x$; order $4$. (c) $s = 2$.
 
 (a) $2x + 3 = x$ means $x = -3 = 2$; one solution.
 
@@ -551,23 +553,23 @@ From $bab^{-1} = a^2$, conjugating the power $a^k$ gives $b a^k b^{-1} = (bab^{-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** In $H_3$ let $x = U(1, 0, 2)$ and $y = U(2, 1, 0)$. Compute $xy$, $yx$, $x^{-1}$ and $[x, y] = xyx^{-1}y^{-1}$, and check that $xy = [x, y]\, yx$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** $xy = U(0, 1, 0)$, $yx = U(0, 1, 2)$, $x^{-1} = U(2, 0, 1)$, $[x, y] = U(0, 0, 1)$.
+**Answer.** $xy = U(0, 1, 0)$, $yx = U(0, 1, 2)$, $x^{-1} = U(2, 0, 1)$, $y^{-1} = U(1, 2, 2)$, $[x, y] = U(0, 0, 1)$.
 
-By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 1) = U(0, 1, 0)$ and $yx = U(2 + 1,\ 1 + 0,\ 0 + 2 + 2 \cdot 0) = U(0, 1, 2)$. The inverse is $U(-1, -0, -2 + 1 \cdot 0) = U(2, 0, 1)$; check: $U(1, 0, 2) U(2, 0, 1) = U(0, 0, 3 + 1 \cdot 0) = I$. By part 1 of [[grp.zoo.heisenberg-p-data-sheet]], $[x, y] = U(0, 0, 1 \cdot 1 - 2 \cdot 0) = U(0, 0, 1)$. Check: $U(0, 0, 1)\, U(0, 1, 2) = U(0, 1, 3) = U(0, 1, 0) = xy$.
+By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 1) = U(0, 1, 0)$ and $yx = U(2 + 1,\ 1 + 0,\ 0 + 2 + 2 \cdot 0) = U(0, 1, 2)$. The inverse is $U(-1, -0, -2 + 1 \cdot 0) = U(2, 0, 1)$; check: $U(1, 0, 2) U(2, 0, 1) = U(0, 0, 3 + 1 \cdot 0) = I$. In the same way $y^{-1} = U(-2, -1, -0 + 2 \cdot 1) = U(1, 2, 2)$; check: $U(2, 1, 0)\, U(1, 2, 2) = U(0, 0, 0 + 2 + 2 \cdot 2) = U(0, 0, 6) = I$. Now multiply out the commutator from left to right, by (H1): $xy\, x^{-1} = U(0, 1, 0)\, U(2, 0, 1) = U(2, 1, 0 + 1 + 0 \cdot 0) = U(2, 1, 1)$, and then $[x, y] = U(2, 1, 1)\, U(1, 2, 2) = U(0, 0, 1 + 2 + 2 \cdot 2) = U(0, 0, 7) = U(0, 0, 1)$. This agrees with part 1 of [[grp.zoo.heisenberg-p-data-sheet]], which gives $U(0, 0, 1 \cdot 1 - 2 \cdot 0) = U(0, 0, 1)$. Check: $U(0, 0, 1)\, U(0, 1, 2) = U(0, 1, 3) = U(0, 1, 0) = xy$.
 
-**Techniques.** None from the registry. The products are read off (H1), and the commutator off the data sheet.
+**Techniques.** None from the registry. The products and the commutator are multiplied out with (H1), and the commutator is checked against the data sheet.
 
 **Where else.** The same check, $xy = [x, y]\, yx$ with a central commutator, is the first step of the proof of [[grp.zoo.heisenberg-p-data-sheet]]; for $p = 2$ the same products appear in [[grp.zoo.pair-matrices-and-unitriangular]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false, in $C_7 \rtimes C_3$?
 
 (a) $a$ and $a^2$ are conjugate.
@@ -591,7 +593,7 @@ By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.05 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.05 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 5.** Find a non-abelian group of odd order, with the order as small as possible, and prove that no non-abelian group of smaller odd order exists.
 
 <details>
@@ -609,7 +611,7 @@ By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? $F_{20}$ has a subgroup isomorphic to
 
 (a) $D_5$; (b) $C_{10}$; (c) $V_4$.
@@ -631,7 +633,7 @@ By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $a = (0\,1\,2\,3\,4\,5\,6)$ in $S_7$.
 
 (a) Is there an element $g$ of $C_7 \rtimes C_3$ with $g a g^{-1} = a^{-1}$?
@@ -655,7 +657,7 @@ By (H1) with entries in $\mathbb{F}_3$: $xy = U(1 + 2,\ 0 + 1,\ 2 + 0 + 1 \cdot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.08 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.08 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 8.** Supply the missing expression, and the reasons for the two equalities beside it, in this induction step for the powers of $U(a, b, c) \in H_p$.
 
 > Suppose $U(a, b, c)^n = U\!\left(na,\ nb,\ nc + \binom{n}{2} ab\right)$. Then
@@ -674,7 +676,7 @@ The equality before it is (H1), with first factor $U(na, nb, \ldots)$ and second
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove that the centre of $H_p$ is $\lbrace U(0, 0, z) : z \in \mathbb{F}_p \rbrace$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** Conversely, $U(0, 0, z)\, U(a', b', c') = U(a', b', c' + z) = U(a', b', c')\, U(0, 0, z)$ for every $U(a', b', c')$, since both cross terms are products with a zero entry; so each $U(0, 0, z)$ is central.
@@ -699,7 +701,7 @@ B introduces $x$. C must come before D, because D uses $a = 0$, which C proves. 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.10 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.10 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 10.** The following argument claims that $F_{20} \cong \mathrm{Dic}_5$. Exactly one step is wrong. Which, and why?
 
 > (1) The automorphisms of $\mathbb{Z}/5$ are the four maps $x \mapsto cx$ with $c \ne 0$, and they form a cyclic group of order $4$ generated by $\alpha : x \mapsto 2x$.
@@ -720,11 +722,11 @@ The conclusion is in fact false: $F_{20}$ has trivial centre and $\mathrm{Dic}_5
 
 **Techniques.** [[tech.distinguish-by-an-invariant]].
 
-**Where else.** The size of the image of the acting group is the invariant behind [[grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic]]; with images of the same size and a cyclic acting group the products do agree ([[grp.products.semidirect-cyclic-acting-group]]). Another pair of semidirect products told apart by an invariant is in [[grp.products.false-same-image-same-product]].
+**Where else.** The size of the image of the acting group is the invariant behind [[grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic]]; with the same image, or conjugate images, and a finite cyclic acting group the products do agree ([[grp.products.semidirect-cyclic-acting-group]]), but images of the same size are not enough, as the three actions of $C_2$ on $C_8$ in that false statement show. Another pair of semidirect products told apart by an invariant is in [[grp.products.false-same-image-same-product]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $G$ be a group generated by two elements $a$ and $b$ such that $a$ has order $7$, $b^3 = e$, $b \ne e$ and $bab^{-1} = a^4$. Prove that $G$ has order $21$ and is isomorphic to $C_7 \rtimes C_3$.
 
 <details>
@@ -748,8 +750,8 @@ with exponents of $a$ read modulo $7$ and of $b'$ modulo $3$. In $C_7 \rtimes C_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.12 form=prove marking=judged level=2 check=script -->
-**Exercise 12.** Show that for any two ordered pairs $(x_1, x_2)$ and $(y_1, y_2)$ of distinct elements of $\mathbb{F}_5$ there is exactly one element of $F_{20}$ sending $x_1$ to $y_1$ and $x_2$ to $y_2$. Deduce the order of $F_{20}$ again, without counting maps.
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.12 form=prove marking=judged level=2 check=attacked,script -->
+**Exercise 12.** Let $x_1, x_2, y_1, y_2 \in \mathbb{F}_5$ with $x_1 \ne x_2$ and $y_1 \ne y_2$. Show that there is exactly one element of $F_{20}$ sending $x_1$ to $y_1$ and $x_2$ to $y_2$. Deduce the order of $F_{20}$ again, without counting maps.
 
 <details>
 <summary>Solution</summary>
@@ -766,7 +768,7 @@ The same argument works over every $\mathbb{F}_p$, and shows that $\mathrm{Aff}(
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** How many subgroups of each order does $H_3$ have, and which of them are normal?
 
 <details>
@@ -786,7 +788,7 @@ The same argument works over every $\mathbb{F}_p$, and shows that $\mathrm{Aff}(
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.14 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.14 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 14.** In the symmetric group on $\lbrace 0, 1, 2, 3, 4 \rbrace$ let $P = \langle (0\,1\,2\,3\,4) \rangle$. Find the order of the normaliser $N_{S_5}(P)$, and show that it consists exactly of the permutations $x \mapsto cx + k$ of $\mathbb{Z}/5$ with $c \ne 0$.
 
 <details>
@@ -806,7 +808,7 @@ The same argument works over every $\mathbb{F}_p$, and shows that $\mathrm{Aff}(
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For a prime $p$ and a divisor $d$ of $p - 1$, let $G_{p,d}$ be the group of maps $x \mapsto cx + k$ of $\mathbb{F}_p$ with $c^d = 1$, of order $pd$.
 
 (a) Count the conjugacy classes of $G_{p,d}$ for $(p, d) = (5, 1), (5, 2), (5, 4), (7, 2), (7, 3), (7, 6)$.
@@ -839,19 +841,19 @@ $(5, 1)$ is $C_5$; $(5, 2)$ is $D_5$; $(5, 4)$ is $F_{20}$; $(7, 3)$ is $C_7 \rt
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.zoo.small-nonabelian-semidirect-products.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $p$ be an odd prime and $G$ a non-abelian group of order $p^3$ in which every element other than $e$ has order $p$. Prove that $G \cong H_p$.
 
 <details>
 <summary>Solution</summary>
 
-*The centre.* $Z = Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]). If $|Z|$ were $p^2$ or $p^3$, then $G/Z$ would have order $p$ or $1$, so it would be cyclic, and $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $|Z| = p$.
+*The centre.* The centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]). If $|Z(G)|$ were $p^2$ or $p^3$, then $G/Z(G)$ would have order $p$ or $1$, so it would be cyclic, and $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $|Z(G)| = p$.
 
-*The central quotient.* $G/Z$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]), and it is not cyclic, again by [[grp.cosets.quotient-by-centre-cyclic]]. Choose $x \notin Z$; then $xZ$ has order $p$. Choose $y$ with $yZ \notin \langle xZ \rangle$. Then $\langle xZ \rangle \cap \langle yZ \rangle$ is a proper subgroup of the group $\langle yZ \rangle$ of prime order, so it is trivial, and the $p^2$ cosets $y^b x^a Z$ ($0 \le a, b \le p - 1$) are all different: they are all of $G/Z$.
+*The central quotient.* $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]), and it is not cyclic, again by [[grp.cosets.quotient-by-centre-cyclic]]. Choose $x \notin Z(G)$; then $x Z(G)$ has order $p$. Choose $y$ with $y Z(G) \notin \langle x Z(G) \rangle$. Then $\langle x Z(G) \rangle \cap \langle y Z(G) \rangle$ is a proper subgroup of the group $\langle y Z(G) \rangle$ of prime order, so it is trivial, and the $p^2$ cosets $y^b x^a Z(G)$ ($0 \le a, b \le p - 1$) are all different: they are all of $G/Z(G)$.
 
-*The commutator.* Let $z = [x, y]$. Since $G/Z$ is abelian, $z \in Z$. If $z = e$, then $x$ and $y$ commute; every element of $G$ lies in some coset $y^b x^a Z$, so $G$ is generated by $x$, $y$ and the central subgroup $Z$, and it would be abelian. So $z \ne e$, and $z$ generates $Z$, which has prime order. Since $z$ is central, it commutes with $x$ and $y$, and so $[x^a, y^b] = z^{ab}$ for all integers $a, b$ ([[grp.solvable.central-commutator-powers]]).
+*The commutator.* Let $z = [x, y]$. Since $G/Z(G)$ is abelian, $z \in Z(G)$. If $z = e$, then $x$ and $y$ commute; every element of $G$ lies in some coset $y^b x^a Z(G)$, so $G$ is generated by $x$, $y$ and the central subgroup $Z(G)$, and it would be abelian. So $z \ne e$, and $z$ generates $Z(G)$, which has prime order. Since $z$ is central, it commutes with $x$ and $y$, and so $[x^a, y^b] = z^{ab}$ for all integers $a, b$ ([[grp.solvable.central-commutator-powers]]).
 
-*Normal form.* Every element of $G$ lies in one coset $y^b x^a Z$ and so is $y^b x^a z^c$; the $p^3$ words with $0 \le a, b, c \le p - 1$ give the $p^3$ elements of $G$, so each element is one word in exactly one way. Since $x^p = y^p = z^p = e$, exponents may be read modulo $p$.
+*Normal form.* Every element of $G$ lies in one coset $y^b x^a Z(G)$ and so is $y^b x^a z^c$; the $p^3$ words with $0 \le a, b, c \le p - 1$ give the $p^3$ elements of $G$, so each element is one word in exactly one way. Since $x^p = y^p = z^p = e$, exponents may be read modulo $p$.
 
 *Product rule.* From $[x^a, y^{b'}] = x^a y^{b'} x^{-a} y^{-b'} = z^{ab'}$ we get $x^a y^{b'} = z^{ab'} y^{b'} x^a$. With $z$ central:
 
@@ -859,7 +861,7 @@ $$(y^b x^a z^c)(y^{b'} x^{a'} z^{c'}) = y^b (x^a y^{b'}) x^{a'} z^{c + c'} = y^{
 
 *The isomorphism.* In $H_p$, with $X = U(1, 0, 0)$, $Y = U(0, 1, 0)$ and $Z_0$ generated by $U(0, 0, 1)$, Proof B for [[grp.zoo.heisenberg-p-exponent]] showed $U(a, b, c) = Y^b X^a U(0, 0, 1)^c$, and (H1) says that these words multiply by exactly the rule above. So $U(a, b, c) \mapsto y^b x^a z^c$ is a bijection from $H_p$ to $G$ that preserves products: an isomorphism. $\blacksquare$
 
-Where the hypotheses were used: exponent $p$ lets exponents be read modulo $p$, and non-abelian gives $|Z| = p$ and $z \ne e$. Oddness is needed only because for $p = 2$ exponent $2$ forces $G$ to be abelian. Without exponent $p$, for odd $p$, the other non-abelian group of order $p^3$, which has elements of order $p^2$, satisfies everything else ([[grp.pgroups.order-p-cubed]]).
+Where the hypotheses were used: exponent $p$ lets exponents be read modulo $p$, and non-abelian gives $|Z(G)| = p$ and $z \ne e$. Oddness is needed only because for $p = 2$ exponent $2$ forces $G$ to be abelian. Without exponent $p$, for odd $p$, the other non-abelian group of order $p^3$, which has elements of order $p^2$, satisfies everything else ([[grp.pgroups.order-p-cubed]]).
 
 **Techniques.** [[tech.compute-with-central-commutators]], [[tech.rewrite-to-a-normal-form]].
 
@@ -908,10 +910,26 @@ Exercises 2, 3, 4, 6, 8 and 9 use none of the registered techniques; each says s
 
 ## Check record
 
-No attacker has read this lesson yet. Front matter: `objections: 0, open: 0`, and no unit is marked `attacked`.
+### Round 1 (5 December 2026)
 
-**Script.** `checks/semidirect_small.py` builds the affine groups of $\mathbb{F}_p$ from the composition rule (F1), the Heisenberg groups from (H1) (checked against honest $3 \times 3$ matrix products for $p = 2, 3, 5, 7$), $\mathrm{Dic}_5$ as $C_5 \rtimes C_4$ with inversion, $D_4$ as $C_4 \rtimes C_2$, and permutations of seven and five points with sympy, composed right to left as in the lesson. It prints one line per unit.
+**Attack.** One attacker, given only the lesson file, read the whole lesson, so every unit is marked `attacked`. By hand the attacker re-derived (F1), (F3), (F4) and parts 1 to 5 of [[grp.zoo.affine-group-of-fp]]; the pair; the two inductions in Proof B of the power formula; Exercises 4, 5, 8, 9, 10, 11, 12, 13 and 16; Exercise 15(d) for $p = 5, 7, 13$; and the extension of Proof B of the sheet for order $21$ to every non-abelian group of order $pq$. By script the attacker recomputed $C_7 \rtimes C_3$ (element orders, the five classes, the ten subgroups, the three normal ones, each $\langle a^i b \rangle$ as a stabiliser); $F_{20}$ (element orders, the classes of sizes $1, 4, 5, 5, 5$, the fourteen subgroups by order, the normal subgroups); $\mathrm{Dic}_5$ as $C_5 \rtimes C_4$ (centre, element orders); the involutions of $C_{20}$, $C_{10} \times C_2$ and $D_{10}$; the formulas for $H_p$ against $3 \times 3$ matrix products for $p = 2, 3, 5$ and the power formula for $n \le 2p + 1$; $H_2$ and $H_3$ (element orders, the eleven classes of $H_3$, its nineteen subgroups, seven of them normal); the permutations in $S_7$ under both conventions; Exercises 1, 2, 3, 7, 14 and 15 (class data for $p = 5, 7, 11, 13$); and the actions of $C_2$ on $C_8$ of objection 1. Everything in the main line agreed. Thirteen objections were raised: 3 `error`, 1 `gap`, 2 `unclear`, 7 `nit`. All are fixed; none is open.
 
-- Units marked `script` have every concrete claim asserted: the pair; the definitions of $C_7 \rtimes C_3$ (the two permutations, the group of order $21$ they generate, the normal form $a^i b^j = f_{2^j, i}$, $bab^{-1} = a^2$) and of $F_{20}$; both data sheets in full (element orders, the classes listed by name, centres, derived subgroups, all ten and all fourteen subgroups by brute force, the normal ones, the stabilisers, $D \cong D_5$); both proofs of the sheet for order $21$ and the proof of the sheet for $F_{20}$, including the conjugation formulas, the fixed points and the centralisers; [[grp.zoo.f20-not-dicyclic]] and both its proofs (the two centres, the involution counts, the two actions); the three examples, including both readings of $ba$ and $a^2 b$ in [[grp.zoo.eg-order-21-in-s7]]; the five false statements with their witnesses; and Exercises 1, 2, 3, 4, 6, 7, 12, 13 and 14. For Exercise 7 the script finds all $42$ elements of the normaliser of $\langle a \rangle$ in $S_7$ by search; for Exercise 14 it finds the $24$ five-cycles, the six subgroups of order $5$ and the normaliser of order $20$ in $S_5$; for Exercise 13 it lists all nineteen subgroups of $H_3$.
-- The statements about every prime $p$ ([[grp.zoo.heisenberg-p]], [[grp.zoo.affine-group-of-fp]], [[grp.zoo.heisenberg-p-data-sheet]], [[grp.zoo.heisenberg-p-exponent]]) and their proofs are asserted only for instances: every $p \le 13$ and every $d$ dividing $p - 1$ for the affine groups; $p = 2, 3, 5$ for the Heisenberg data sheet and the power rule of Proof B; $p = 2, 3, 5, 7$ and all $n \le 2p + 1$ for the power formula. An instance check is not a proof, so these units are marked `none`. So is Exercise 15, whose formula is checked for $p \le 13$ only.
-- Exercise 5 rests on quoted classification theorems; the script checks only its arithmetic and its witness. Exercises 8, 9, 10, 11 and 16 are proofs or proof-reading exercises with no concrete claims beyond those asserted elsewhere, and are marked `none`.
+1. **grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic**, `error`. "Why it is tempting" said that all non-trivial actions of $C_p$ on a cyclic group give isomorphic products. That is false: $C_2$ acting on $C_8$ by multiplication by $3$, $5$ and $7$ gives three groups of order $16$ with $1, 5, 6, 4$, then $1, 3, 4, 8$, then $1, 9, 2, 4$ elements of orders $1, 2, 4, 8$ (and $C_2$ on $C_{15}$ gives three groups too). *Fixed:* the sentence now says "cyclic of prime order $q$", with the reason ($\mathrm{Aut}(N) \cong (\mathbb{Z}/q)^\times$ is cyclic, so it has one subgroup of order $p$). The $C_8$ example is added under "Where the argument fails" as a second witness, showing that images of the same size are not enough. The script builds the three products and asserts their element-order counts and their three different images.
+2. **grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic**, `nit`. "Two actions of a cyclic group $H$ with the same image ... give isomorphic products" needs $H$ finite: for $H = \mathbb{Z}$ acting on $C_{11}$ by multiplication by $4$ and by $5 = 4^2$ the images agree and the products differ. *Fixed:* "finite cyclic".
+3. **x.grp.zoo.small-nonabelian-semidirect-products.10**, `error`. "Where else" said that with images of the same size and a cyclic acting group the products agree, which the $C_8$ example of objection 1 refutes. *Fixed:* now "with the same image, or conjugate images, and a finite cyclic acting group", matching the cited theorem, followed by a pointer to the $C_8$ example.
+4. **grp.zoo.f20-not-dicyclic.proof-count-involutions**, comparison paragraph, `error`. It said the count of involutions "is the invariant that also separates the other groups of order $20$"; but $C_{20}$, $C_{10} \times C_2$, $D_{10}$, $\mathrm{Dic}_5$, $F_{20}$ have $1, 3, 11, 1, 5$, so $C_{20}$ and $\mathrm{Dic}_5$ tie. The unit was marked `script` though the script did not assert this sentence. *Fixed:* the paragraph now gives the five counts, says the count singles out $F_{20}$ among the five and, with commutativity, tells all five apart, and says that these five being all the groups of order $20$ is not proved here and not used. The script asserts the five counts, the tie, and that the pair (abelian or not, count) differs across the five.
+5. **Front matter**, `assumes` entry for grp.pgroups.order-p-squared, `nit`. Its reason named Exercise 13, which takes $H_3/Z_0 \cong C_3 \times C_3$ from the data sheet instead. *Fixed:* the reason now names Exercises 5 and 16 only; checked against both solutions.
+6. **Front matter**, `assumes` entry for grp.sylow.sylow-of-gl and the connection from grp.zoo.heisenberg-p, `nit`. "the Sylow $p$-subgroup of $GL_3(\mathbb{F}_p)$": it is not unique. *Fixed:* "a Sylow $p$-subgroup" in both reasons (the definition already said "a").
+7. **grp.zoo.heisenberg-p**, `gap`. $N = \lbrace U(0, b, c) \rbrace$ was said to be normal without a reason. *Fixed:* the definition now shows that $U(a, b, c) \mapsto a$ is a homomorphism onto $\mathbb{F}_p$ by (H1), with kernel $N$, so $N$ is normal ([[grp.homs.kernel-normal]], whose reason in the front matter now names this use), and that $N \cong C_p \times C_p$ by (H1). The script asserts both for $p = 2, 3, 5, 7$.
+8. **grp.zoo.heisenberg-p-exponent.proof-one-plus-nilpotent-binomial**; **grp.zoo.f20-not-dicyclic** with **grp.zoo.f20-not-dicyclic.proof-compare-centres** and **grp.zoo.f20-not-dicyclic.proof-count-involutions**; **x.grp.zoo.small-nonabelian-semidirect-products.16**; `unclear`. Three symbols were reused with new meanings: "the group $T$" of [[grp.zoo.d4-realisations]] where $T$ means the translations; $c$ and $b$ for the generators of $\mathrm{Dic}_5$ beside the multiplier $c$ and the $b$ of $C_7 \rtimes C_3$; $Z$ for the matrix $U(0, 0, 1)$ in Proof B of the power formula and for the centre $Z(G)$ in Exercise 16. *Fixed:* the second use is renamed each time: "the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_2$ of part 3"; $\gamma$ (order $5$) and $\beta$ (order $4$) for $\mathrm{Dic}_5$, with a note that [[grp.zoo.dicn-small-and-odd-cases]] calls them $c$ and $b$; and $Z(G)$ written out in full throughout Exercise 16.
+9. **grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator**, comparison paragraph, `nit`. It said Proof B shows that a group with central commutators generated by elements of odd prime order $p$ has exponent $p$; Step 1 alone does not. *Fixed:* the paragraph now gives the missing steps: $[v, u]^p = [v^p, u] = e$ ([[grp.solvable.central-commutator-powers]], whose reason in the front matter now names this use), and an induction on the length of a product of generators, with $(uv)^p = ([v, u]^p)^{(p-1)/2} = e$ for odd $p$. The script asserts $[v, u]^p = [v^p, u] = e$ in $H_3$ and $H_5$.
+10. **x.grp.zoo.small-nonabelian-semidirect-products.03**, `nit`. The exercise asks to compute $[x, y] = xyx^{-1}y^{-1}$, but the solution read it off the data sheet. *Fixed:* the solution now computes $y^{-1} = U(1, 2, 2)$, $xyx^{-1} = U(2, 1, 1)$ and $U(2, 1, 1)\, U(1, 2, 2) = U(0, 0, 1)$ with (H1), and then checks the result against the data sheet. The script asserts each product.
+11. **x.grp.zoo.small-nonabelian-semidirect-products.02**, `nit`. "$f^2 = 4x + 4$" set a map equal to an expression. *Fixed:* "$f^2 : x \mapsto 4x + 4$", and likewise for $f^3$ and $f^4$.
+12. **x.grp.zoo.small-nonabelian-semidirect-products.12**, `unclear`. "Two ordered pairs ... of distinct elements" could be read as "two distinct ordered pairs". *Fixed:* the statement now says $x_1 \ne x_2$ and $y_1 \ne y_2$.
+13. **grp.zoo.heisenberg-p-exponent.proof-one-plus-nilpotent-binomial**, `nit`. "The five other elements other than $I$". *Fixed:* "the other five non-identity elements".
+
+**Script.** `checks/semidirect_small.py` builds the affine groups of $\mathbb{F}_p$ from the composition rule (F1), the Heisenberg groups from (H1) (checked against honest $3 \times 3$ matrix products for $p = 2, 3, 5, 7$), $\mathrm{Dic}_5$ as $C_5 \rtimes C_4$ with inversion, $D_4$ as $C_4 \rtimes C_2$, the groups $C_{20}$, $C_{10} \times C_2$, $D_{10}$ and the three products $C_8 \rtimes C_2$ from their multiplication rules, and permutations of seven and five points with sympy, composed right to left as in the lesson. It prints one line per unit.
+
+- Units marked `script` have every concrete claim asserted: the pair; the definitions of $C_7 \rtimes C_3$ (the two permutations, the group of order $21$ they generate, the normal form $a^i b^j = f_{2^j, i}$, $bab^{-1} = a^2$) and of $F_{20}$; both data sheets in full (element orders, the classes listed by name, centres, derived subgroups, all ten and all fourteen subgroups by brute force, the normal ones, the stabilisers, $D \cong D_5$); both proofs of the sheet for order $21$ and the proof of the sheet for $F_{20}$, including the conjugation formulas, the fixed points and the centralisers; [[grp.zoo.f20-not-dicyclic]] and both its proofs (the two centres, the involution counts, the two actions, and the involution counts $1, 3, 11, 1, 5$ of $C_{20}$, $C_{10} \times C_2$, $D_{10}$, $\mathrm{Dic}_5$, $F_{20}$ with the claims made about them); the three examples, including both readings of $ba$ and $a^2 b$ in [[grp.zoo.eg-order-21-in-s7]]; the five false statements with their witnesses, including the three products $C_8 \rtimes C_2$, their images in $\mathrm{Aut}(C_8)$ and their element-order counts; and Exercises 1, 2, 3 (including the direct computation of $y^{-1}$, $xyx^{-1}$ and $[x, y]$), 4, 6, 7, 12, 13 and 14. For Exercise 7 the script finds all $42$ elements of the normaliser of $\langle a \rangle$ in $S_7$ by search; for Exercise 14 it finds the $24$ five-cycles, the six subgroups of order $5$ and the normaliser of order $20$ in $S_5$; for Exercise 13 it lists all nineteen subgroups of $H_3$.
+- The statements about every prime $p$ ([[grp.zoo.heisenberg-p]], [[grp.zoo.affine-group-of-fp]], [[grp.zoo.heisenberg-p-data-sheet]], [[grp.zoo.heisenberg-p-exponent]]) and their proofs are asserted only for instances: every $p \le 13$ and every $d$ dividing $p - 1$ for the affine groups; $p = 2, 3, 5, 7$ for the product rule (H1), the inverse and the homomorphism $U(a, b, c) \mapsto a$ with kernel $N$; $p = 2, 3, 5$ for the Heisenberg data sheet and the power rule of Proof B; $p = 3, 5$ for $[v, u]^p = [v^p, u] = e$ in the comparison after Proof B; $p = 2, 3, 5, 7$ and all $n \le 2p + 1$ for the power formula. An instance check is not a proof, so these units are marked `attacked` but not `script`. So is Exercise 15, whose formula is checked for $p \le 13$ only.
+- Exercise 5 rests on quoted classification theorems; the script checks only its arithmetic and its witness. Exercises 8, 9, 10, 11 and 16 are proofs or proof-reading exercises with no concrete claims beyond those asserted elsewhere, and are marked `attacked` but not `script`.

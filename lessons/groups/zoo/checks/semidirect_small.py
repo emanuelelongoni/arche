@@ -190,7 +190,7 @@ F20 = affine_group(5, [1, 2, 3, 4])
 T5 = frozenset((1, d) for d in range(5))   # the translations of Z/5
 H3 = heisenberg(3)
 
-# Dic_5 = C_5 x| C_4, the generator of C_4 inverting C_5: pairs (i, j), (i, j)(k, l) = (i + (-1)^j k, j + l)
+# Dic_5 = C_5 x| C_4 (generators gamma, beta in the lesson), the generator of C_4 inverting C_5: pairs (i, j), (i, j)(k, l) = (i + (-1)^j k, j + l)
 DIC5 = Group([(i, j) for i in range(5) for j in range(4)],
              lambda x, y: ((x[0] + (-1) ** x[1] * y[0]) % 5, (x[1] + y[1]) % 4))
 
@@ -253,6 +253,14 @@ for p in (2, 3, 5, 7):
         a, b, c = x
         assert m(x, ((-a) % p, (-b) % p, (-c + a * b) % p)) == (0, 0, 0)
     assert len(heisenberg(p).els) == p ** 3
+    # U(a, b, c) -> a is a homomorphism onto F_p with kernel N = {U(0, b, c)}, and N is C_p x C_p
+    for x in product(range(p), repeat=3):
+        for y in product(range(p), repeat=3):
+            assert m(x, y)[0] == (x[0] + y[0]) % p
+    Hp = heisenberg(p)
+    Np = frozenset((0, b, c) for b in range(p) for c in range(p))
+    assert Hp.is_normal(Np)
+    assert all(m(x, y) == (0, (x[1] + y[1]) % p, (x[2] + y[2]) % p) for x in Np for y in Np)
 print("instances only (p = 2, 3, 5, 7): grp.zoo.heisenberg-p")
 
 # --- grp.zoo.affine-group-of-fp (instances: every prime p <= 13 and every d dividing p - 1) ---
@@ -378,6 +386,19 @@ for i in range(1, 5):
 for i, j in product(range(5), (1, 3)):
     x = DIC5.mul(DIC5.power(c5, i), DIC5.power(b4, j))
     assert DIC5.power(x, 2) == DIC5.power(b4, 2) and DIC5.order(x) == 4
+# the comparison paragraph: elements of order 2 in C_20, C_10 x C_2, D_10, Dic_5, F_20 are 1, 3, 11, 1, 5;
+# C_20 and Dic_5 tie; the count singles out F_20; with commutativity it separates all five
+C20 = Group(list(range(20)), lambda x, y: (x + y) % 20)
+C10C2 = Group([(i, j) for i in range(10) for j in range(2)], lambda x, y: ((x[0] + y[0]) % 10, (x[1] + y[1]) % 2))
+D10g = Group([(k, j) for k in range(10) for j in range(2)],
+             lambda x, y: ((x[0] + (-1) ** x[1] * y[0]) % 10, (x[1] + y[1]) % 2))
+order20 = [C20, C10C2, D10g, DIC5, F20]
+assert all(len(g.els) == 20 for g in order20)
+inv20 = [g.order_counts().get(2, 0) for g in order20]
+assert inv20 == [1, 3, 11, 1, 5]
+assert inv20.count(5) == 1 and inv20[0] == inv20[3]
+assert [g.is_abelian() for g in order20] == [True, True, False, False, False]
+assert len({(g.is_abelian(), k) for g, k in zip(order20, inv20)}) == 5
 done("grp.zoo.f20-not-dicyclic.proof-count-involutions")
 
 # --- grp.zoo.heisenberg-p-data-sheet (instances p = 2, 3, 5) ----------------------------------
@@ -427,6 +448,12 @@ for p in (2, 3, 5):
             for n in range(0, 2 * p + 1):
                 rhs = H.mul(H.mul(H.power(u, n), H.power(v, n)), H.power(w, n * (n - 1) // 2))
                 assert H.power(H.mul(u, v), n) == rhs
+# the comparison paragraph: [v, u]^p = [v^p, u] when commutators are central (instances p = 3, 5)
+for p in (3, 5):
+    H = heisenberg(p)
+    for u in H.els:
+        for v in H.els:
+            assert H.power(H.comm(v, u), p) == H.comm(H.power(v, p), u) == H.e
 print("instances only (p = 2, 3, 5): grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator")
 
 # --- grp.zoo.eg-order-21-in-s7 ----------------------------------------------------------------
@@ -502,6 +529,25 @@ assert len({DIC5.conj(g, (1, 0)) for g in DIC5.generated([(0, 1)])}) == 2
 assert len(F20.centre()) != len(DIC5.centre())
 # the two faithful actions (generator to x -> 2x or to x -> 3x) give the same subgroup of F20
 assert F20.generated([(2, 0)]) == F20.generated([(3, 0)])
+# images of the same size are not enough: C_2 acting on C_8 by multiplication by 3, 5 or 7
+assert [k for k in range(1, 8) if k % 2 and (k * k) % 8 == 1] == [1, 3, 5, 7]
+c8_profiles = {}
+for k in (3, 5, 7):
+    G16 = Group([(i, j) for i in range(8) for j in range(2)],
+                lambda x, y, k=k: ((x[0] + pow(k, x[1], 8) * y[0]) % 8, (x[1] + y[1]) % 2))
+    assert len(G16.els) == 16 and not G16.is_abelian()
+    # the image of C_2 in Aut(C_8) is {1, k}, a different subgroup of order 2 for each k
+    assert G16.conj((0, 1), (1, 0)) == (k, 0)
+    c8_profiles[k] = [G16.order_counts().get(n, 0) for n in (1, 2, 4, 8)]
+assert c8_profiles == {3: [1, 5, 6, 4], 5: [1, 3, 4, 8], 7: [1, 9, 2, 4]}
+# the Check record also cites C_2 on C_15: the three non-trivial actions (by 4, 11, 14) give three different groups
+assert [k for k in range(2, 15) if (k * k) % 15 == 1] == [4, 11, 14]
+c15_profiles = set()
+for k in (4, 11, 14):
+    G30 = Group([(i, j) for i in range(15) for j in range(2)],
+                lambda x, y, k=k: ((x[0] + pow(k, x[1], 15) * y[0]) % 15, (x[1] + y[1]) % 2))
+    c15_profiles.add(tuple(order_profile(G30)))
+assert len(c15_profiles) == 3
 done("grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic")
 
 # --- grp.zoo.false-faithful-action-gives-trivial-centre ----------------------------------------
@@ -558,6 +604,10 @@ x3, y3 = (1, 0, 2), (2, 1, 0)
 assert H3.mul(x3, y3) == (0, 1, 0) and H3.mul(y3, x3) == (0, 1, 2)
 assert H3.inv(x3) == (2, 0, 1)
 assert H3.comm(x3, y3) == (0, 0, 1)
+assert H3.inv(y3) == (1, 2, 2) and H3.mul(y3, (1, 2, 2)) == (0, 0, 0)
+assert H3.mul(H3.mul(x3, y3), H3.inv(x3)) == (2, 1, 1)
+assert H3.mul((2, 1, 1), (1, 2, 2)) == (0, 0, 1)
+assert (1 * 1 - 2 * 0) % 3 == 1
 assert H3.mul((0, 0, 1), H3.mul(y3, x3)) == H3.mul(x3, y3)
 assert H3.order(x3) == 3 and H3.order(y3) == 3
 done("x.grp.zoo.small-nonabelian-semidirect-products.03")

@@ -8,6 +8,14 @@ techniques:
     name: Pair factors carrying the same power of p
     seen_in: [x.grp.sylow.existence.17]
     note: in a product (N - i)/i over 1 <= i < p^k with p^k dividing N, each N - i carries the same power of p as i, so the quotient is prime to p.
+  - id: tech.put-one-sylow-normaliser-inside-another
+    name: Put one Sylow normaliser inside another
+    seen_in: [grp.sylow.normaliser-inside-normaliser, grp.sylow.eg-orders-324-3393-4095, x.grp.sylow.no-simple-below-60.12, x.grp.sylow.no-simple-below-60.07]
+    near: [tech.narrow-the-sylow-count, tech.normalise-a-sylow-intersection]
+    note: >
+      When n_p is known, N_G(P) has order |G|/n_p; if arithmetic inside N_G(P) gives it a unique Sylow
+      q-subgroup Q of the full q-power order of G, then N_G(P) lies in N_G(Q), so n_q(G) divides n_p(G).
+      It finishes order 4095, where counting elements and factorials do not.
 cross_cluster_proofs:
   - id: grp.classification.order-2p.proof-only-inversion-has-order-two
     of: grp.classification.order-2p

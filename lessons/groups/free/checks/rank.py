@@ -355,6 +355,16 @@ for w in reduced_words("ab", 6):
     assert (ev(w, imgs, 8) in V) == (esum(w, "a") % 2 == 0)
 # the elements b, a^2, a b a^-1 of H map to gamma, alpha^2, alpha gamma alpha^-1, which generate V
 assert closure([gamma, comp(alpha, alpha), comp(comp(alpha, gamma), pinv(alpha))], 8) == V
+# the three images as stated, their pairwise products, and that none is e or the product of the other two
+a2 = comp(alpha, alpha)
+cg = comp(comp(alpha, gamma), pinv(alpha))
+assert a2 == P([[1, 3], [2, 4], [5, 7], [6, 8]], 8)
+assert cg == P([[2, 6], [4, 8]], 8)
+assert all(x in V for x in (gamma, a2, cg)) and len({gamma, a2, cg, ident(8)}) == 4
+assert comp(gamma, a2) == P([[1, 7], [2, 4], [3, 5], [6, 8]], 8)
+assert comp(gamma, cg) == P([[1, 5], [2, 6], [3, 7], [4, 8]], 8)
+assert comp(a2, cg) == P([[1, 3], [2, 8], [4, 6], [5, 7]], 8)
+assert comp(gamma, a2) != cg and comp(gamma, cg) != a2 and comp(a2, cg) != gamma
 # b, a^2, a b a^-1 lie in H = K_(1,0): each has even exponent sum in a
 schreier = {"p": W("b"), "q": W("a^2"), "r": W("a b A")}
 assert all(esum(w, "a") % 2 == 0 for w in schreier.values())

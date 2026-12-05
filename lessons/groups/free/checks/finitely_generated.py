@@ -274,6 +274,11 @@ assert len(H6) == 8 and all(g ** 2 == perm([], 6) for g in H6)
 assert PermutationGroup(H6).is_abelian
 assert max(order_of([u, v]) for u, v in combinations(H6, 2)) == 4
 assert not S6.is_cyclic and 720 // 8 == 90
+# where the argument fails: S meets H only in (1 2), which generates a subgroup of order 2
+S6gens = [perm([[1, 2]], 6), perm([[1, 2, 3, 4, 5, 6]], 6)]
+assert [g for g in S6gens if g in H6] == [perm([[1, 2]], 6)]
+assert all({g(0), g(1)} == {0, 1} for g in H6) and S6gens[1](1) == 2  # 0-based: H keeps {1, 2}; the 6-cycle sends 2 to 3
+assert order_of([perm([[1, 2]], 6)]) == 2
 done("grp.free.false-generator-number-monotone")
 
 # --- x.grp.free.finitely-generated-groups.11 ------------------------------------------------
@@ -416,6 +421,11 @@ d1 = distances(range(6), [(1, 5)], add6, 0)
 assert d1 == {0: 0, 1: 1, 5: 1, 2: 2, 4: 2, 3: 3}
 d23 = distances(range(6), [(2, 4), (3, 3)], add6, 0)
 assert d23 == {0: 0, 2: 1, 4: 1, 3: 1, 5: 2, 1: 2}
+# compared with {1}: largest distance 3 -> 2, sum of distances 9 -> 7, but the distances to 1 and 5 grow 1 -> 2
+assert max(d1.values()) == 3 and max(d23.values()) == 2
+assert sum(d1.values()) == 9 and sum(d23.values()) == 7
+assert d1[1] == d1[5] == 1 and d23[1] == d23[5] == 2
+assert not {1} <= {2, 3}
 # C_6 with {2, 3}: the +2 edges form two triangles, the +3 edges join i to i + 3 in both directions
 assert {frozenset({i, (i + 2) % 6}) for i in range(6)} == {frozenset(p) for p in [(0, 2), (2, 4), (4, 0), (1, 3), (3, 5), (5, 1)]}
 pm = lambda g, h: after(g, h)

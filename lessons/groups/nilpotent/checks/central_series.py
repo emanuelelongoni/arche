@@ -235,22 +235,48 @@ c123, c12 = S3(cyc(3, (1, 2, 3))), S3(cyc(3, (1, 2)))
 assert S3.centre() == S3.one and S3.upper() == [S3.one, S3.one]
 assert {S3.comm(x, y) for x in S3.G for y in S3.G} == set(A3) and len(A3) == 3
 assert S3.comm(c123, c12) == c123                                   # [(1 2 3), (1 2)] = (1 2 3)
+assert S3.m(c12, c123, S3.inv[c12]) == S3(cyc(3, (1, 3, 2)))       # (1 2)(1 2 3)(1 2)^-1 = (1 3 2)
+assert S3.m(c12, c123, c12) == S3(cyc(3, (1, 3, 2)))                # (1 2)(1 2 3)(1 2) = (1 3 2)
+assert S3.m(S3.inv[c123], S3(cyc(3, (1, 3, 2)))) == c123            # (1 3 2)(1 3 2) = (1 2 3)
 assert S3.lower() == [S3.G, A3, A3]
 done("grp.nilpotent.pair-d4-and-s3")
 
 # --- grp.nilpotent.eg-series-of-small-p-groups --------------------------------
 assert Q8.n == 8 and Q8.comm(qi, qj) == qm                         # [i, j] = -1
+assert Q8.comm(qj, qk) == qm and Q8.comm(qk, qi) == qm               # [j, k] = [k, i] = -1
+assert Q8.m(qi, qi) == qm and Q8.m(qj, qj) == qm and Q8.m(qi, qj) == qk  # -1 = i^2 = j^2, k = ij
+assert all(Q8.comm(Q8.m(qm, x), y) == Q8.comm(x, y) for x in Q8.G for y in Q8.G)   # [-x, y] = [x, y]
 assert Q8.centre() == frozenset({Q8.e, qm}) and all(Q8.m(x, x) in (Q8.e, qm) for x in Q8.G)
 Zq = frozenset({Q8.e, qm})
 assert Q8.upper() == [Q8.one, Zq, Q8.G, Q8.G] and Q8.lower() == [Q8.G, Zq, Q8.one, Q8.one]
 D8 = dihedral(8)
 assert D8.n == 16
 assert D8.comm(D(D8, 1), D(D8, 0, 1)) == D(D8, -2)                  # [r, s] = r^-2
+for k in range(8):
+    for j in range(8):
+        assert D8.comm(D(D8, k), D(D8, j)) == D8.e                    # [r^k, r^j] = e
+        assert D8.comm(D(D8, k), D(D8, j, 1)) == D(D8, -2 * k)        # [r^k, r^j s] = r^-2k
+assert [k for k in range(8) if D(D8, k) in D8.centre()] == [0, 4]   # r^k central exactly for k in {0, 4}
+assert all(D8.comm(D(D8, j, 1), D(D8, 1)) == D(D8, 2) for j in range(8))   # [r^j s, r] = r^2
+assert D8.centre() == rot(D8, 4)
 assert D8.upper() == [D8.one, rot(D8, 4), rot(D8, 2), D8.G, D8.G]
 assert D8.lower() == [D8.G, rot(D8, 2), rot(D8, 4), D8.one, D8.one]
+assert all(D8.m(x, x) in rot(D8, 2) for x in D8.G) and len(rot(D8, 2)) == 4      # D_8/<r^2>: order 4, exponent 2
+assert D8.comm(D(D8, -1), D(D8, 0, 1)) == D(D8, 2)                  # [r^-1, s] = r^2
+def mat3(x, p):
+    return ((1, x[0], x[2]), (0, 1, x[1]), (0, 0, 1))
+
+
+def matmul3(A, B, p):
+    return tuple(tuple(sum(A[i][k] * B[k][j] for k in range(3)) % p for j in range(3)) for i in range(3))
+
+
 for p in (2, 3, 5, 7):
     H = heisenberg(p)
     assert H.n == p ** 3
+    for x in H.els:                                                  # the rule (a,b,z)(a',b',z') is matrix multiplication
+        for y in H.els:
+            assert matmul3(mat3(x, p), mat3(y, p), p) == mat3(H.mul_rule(x, y), p)
     for x in H.els:
         for y in H.els:
             assert H.els[H.comm(H(x), H(y))] == (0, 0, (x[0] * y[1] - y[0] * x[1]) % p)
@@ -281,6 +307,26 @@ for v in V4 - A4.one:
 assert A4.quotient_is_abelian(V4) and S4.quotient_is_abelian(A4_in_S4)
 c123_4, c12_4 = S4(cyc(4, (1, 2, 3))), S4(cyc(4, (1, 2)))
 assert S4.comm(c123_4, c12_4) == c123_4                              # [(1 2 3), (1 2)] = (1 2 3) in S_4 too
+
+
+def normal_subgroups(G):
+    closures = {G.sub({G.conj(x, g) for g in G.G}) for x in G.G}
+    found = set(closures)
+    changed = True
+    while changed:
+        changed = False
+        for A in list(found):
+            for B in list(found):
+                C = G.sub(A | B)
+                if C not in found:
+                    found.add(C)
+                    changed = True
+    return found
+
+
+V4_in_S4 = S4.sub({S4(cyc(4, (1, 2), (3, 4))), S4(cyc(4, (1, 3), (2, 4)))})
+assert {N for N in normal_subgroups(S4) if N <= A4_in_S4} == {S4.one, V4_in_S4, A4_in_S4}
+assert S4(cyc(4, (1, 2, 3))) in A4_in_S4 and S4(cyc(4, (1, 2, 3))) not in V4_in_S4
 assert D6.Z(1) == rot(D6, 3) and len(D6.sub({D(D6, 1), D(D6, 0, 1)})) == 12
 assert D6.quotient_is_abelian(rot(D6, 2))                            # D_6/<r^2> has order 4 and is abelian
 done("grp.nilpotent.eg-where-the-series-stall")
@@ -320,6 +366,11 @@ for G in (cyclic(8), direct_product("C_4 x C_2", C4, C2), direct_product("C_2^3"
           D4, Q8):
     c = G.cls()
     assert c is not None and all(G.Z(i) == G.gamma(c + 1 - i) for i in range(c + 1))
+Dic3 = perm_group("Dic_3", [cyc(7, (1, 2, 3)), cyc(7, (2, 3), (4, 5, 6, 7))])
+assert dihedral(5).centre() == dihedral(5).one and dihedral(7).centre() == dihedral(7).one
+for G in (dihedral(5), dihedral(7), A4, D6, Dic3):
+    assert not G.is_abelian() and G.cls() is None                  # none of them has upper series reaching G
+assert len(D6.Z(5)) == 2 and len(Dic3.Z(5)) == 2 and A4.Z(5) == A4.one
 done("grp.nilpotent.false-upper-equals-lower")
 
 # --- grp.nilpotent.false-upper-series-reaches-1-or-g -------------------------
@@ -342,6 +393,14 @@ mmul = lambda x, y: ((x[0] * y[0] + x[1] * y[2]) % P, (x[0] * y[1] + x[1] * y[3]
                      (x[2] * y[0] + x[3] * y[2]) % P, (x[2] * y[1] + x[3] * y[3]) % P)
 SL = Group("SL_2(F_5)", {m for m in product(range(P), repeat=4) if (m[0] * m[3] - m[1] * m[2]) % P == 1}, mmul)
 assert SL.n == 120
+GL5 = [m for m in product(range(P), repeat=4) if (m[0] * m[3] - m[1] * m[2]) % P != 0]
+assert len(GL5) == 480 == 24 * 20
+assert {(m[0] * m[3] - m[1] * m[2]) % P for m in GL5} == {1, 2, 3, 4}
+t1, u1 = (1, 1, 0, 1), (1, 0, 1, 1)
+comm_both = [M for M in product(range(P), repeat=4)
+             if mmul(M, t1) == mmul(t1, M) and mmul(M, u1) == mmul(u1, M)]
+assert sorted(comm_both) == sorted((a_, 0, 0, a_) for a_ in range(P))   # only the scalar matrices
+assert [a_ for a_ in range(P) if a_ * a_ % P == 1] == [1, 4]             # alpha^2 = 1 gives alpha = 1, -1
 assert SL.centre() == frozenset({SL((1, 0, 0, 1)), SL((4, 0, 0, 4))})
 assert SL.bracket(SL.G, SL.G) == SL.G
 d, dinv = SL((2, 0, 0, 3)), SL((3, 0, 0, 2))
@@ -362,10 +421,18 @@ for x in C2S3.els:
 Zc = C2S3.centre()
 assert Zc == frozenset({C2S3((0, S3.els[S3.e])), C2S3((1, S3.els[S3.e]))})
 assert C2S3(f((1, S3.els[S3.e]))) not in Zc
+assert {f(x) for x in C2S3.els} == {(0, S3.els[S3.e]), (0, t)}       # the image is 1 x {e, t}
+et, e13 = C2S3((0, t)), C2S3((0, cyc(3, (1, 3))))
+assert C2S3.m(et, e13) != C2S3.m(e13, et)                             # (e, t) and (e, (1 3)) do not commute
 done("grp.nilpotent.false-centre-is-fully-invariant", "the map checked on all 144 pairs")
 
 # --- grp.nilpotent.false-grun-without-perfect --------------------------------
 assert D4.bracket(D4.G, D4.G) == R2 != D4.G and D4.Z(2) == D4.G != D4.Z(1)
+assert {D4.comm(r, g) for g in D4.G} <= R2
+assert frozenset(g for g in D4.G if D4.comm(r, g) == D4.e) == rot(D4, 1)   # the kernel is <r>
+for g in D4.G:
+    for h in D4.G:
+        assert D4.comm(r, D4.m(g, h)) == D4.m(D4.comm(r, g), D4.comm(r, h))
 done("grp.nilpotent.false-grun-without-perfect")
 
 # --- x.grp.nilpotent.central-series.01 ---------------------------------------
@@ -374,6 +441,10 @@ a, b = Dic(cyc(7, (1, 2, 3))), Dic(cyc(7, (2, 3), (4, 5, 6, 7)))
 assert Dic.n == 12 and Dic.order(a) == 3 and Dic.order(b) == 4
 assert Dic.conj(a, b) == Dic.inv[a]                                 # b^-1 a b = a^-1
 b2 = Dic.m(b, b)
+assert Dic.inv[b] == Dic(cyc(7, (2, 3), (4, 7, 6, 5)))                # b^-1 = (2 3)(4 7 6 5)
+assert b2 == Dic(cyc(7, (4, 6), (5, 7)))                             # b^2 = (4 6)(5 7)
+assert [x for x in Dic.G if Dic.order(x) == 2] == [b2]               # b^2 is the only involution
+assert len({Dic.m(*([a] * i + [b] * j)) for i in range(3) for j in range(4)}) == 12
 assert Dic.centre() == frozenset({Dic.e, b2}) and Dic.upper() == [Dic.one, Dic.centre(), Dic.centre()]
 assert Dic.comm(a, b) == a
 A = Dic.sub({a})
@@ -398,7 +469,7 @@ done("x.grp.nilpotent.central-series.02")
 
 # --- x.grp.nilpotent.central-series.03 ---------------------------------------
 assert S3.centre() == S3.one and S3.gamma(2) != S3.G
-done("x.grp.nilpotent.central-series.03", "the witness in (e)")
+done("x.grp.nilpotent.central-series.03", "the witness in (d); parts (a), (b), (c), (e) are general and argued only")
 
 # --- x.grp.nilpotent.central-series.04 ---------------------------------------
 cosD4 = {frozenset(D4.m(x, z) for z in R2) for x in D4.G}
@@ -410,6 +481,10 @@ done("x.grp.nilpotent.central-series.04")
 Z2q = Q8.Z(2)
 assert Z2q == Q8.G and not Q8.is_abelian(Z2q) and all(Q8.m(x, x) in Zq for x in Q8.G) and len(Q8.G) // len(Zq) == 4
 assert D4.Z(2) == D4.G and not D4.is_abelian()
+assert all(D4.m(x, x) in D4.Z(1) for x in D4.G) and len(D4.G) // len(D4.Z(1)) == 4   # D_4/<r^2>: order 4, exponent 2
+Z1_8, Z2_8 = D8.Z(1), D8.Z(2)
+assert Z1_8 == rot(D8, 4) and Z2_8 == rot(D8, 2) and D8.is_abelian(Z2_8)              # cyclic Z_2/Z_1, abelian Z_2
+assert D(D8, 4) in Z1_8                                                                 # r^4 lies in Z_1
 assert S3.Z(2) == S3.one
 done("x.grp.nilpotent.central-series.07")
 
@@ -449,7 +524,16 @@ done("x.grp.nilpotent.central-series.09", "D_{2^k} has class k for k <= 5")
 # --- x.grp.nilpotent.central-series.10 ---------------------------------------
 Z1, Z2 = D8.Z(1), D8.Z(2)
 assert len(Z2) // len(Z1) == 2 and Z2 != D8.G                  # Z_2/Z_1 cyclic of order 2 in D_8
-done("x.grp.nilpotent.central-series.10", "part (a)")
+C2_ = cyclic(2)
+assert C2_.cls() == 1 and C2_.Z(1) == C2_.G                    # c = 1: the top factor G/Z_0 = C_2 is cyclic
+for G in (D4, Q8, D8, heisenberg(3), C2D4, dihedral(16)):
+    c = G.cls()
+    assert c >= 2
+    top = G.Z(c - 1)
+    cosets_ = {frozenset(G.m(x, z) for z in top) for x in G.G}
+    assert not any(len({frozenset(G.m(G.m(*([x] * k)), z) for z in top) for k in range(len(cosets_))}) == len(cosets_)
+                   for x in G.G)                                # G/Z_{c-1} is not cyclic (instances of (c))
+done("x.grp.nilpotent.central-series.10", "part (a), the remark for c = 1, and instances of (c)")
 
 # --- x.grp.nilpotent.central-series.12 ---------------------------------------
 for n in range(1, 41):
@@ -515,7 +599,33 @@ assert D12.n == 24 and sizes(D12.upper()) == [1, 2, 4, 4]
 assert D12.Z(1) == rot(D12, 6) and D12.Z(2) == rot(D12, 3)
 assert D12.gamma(5) != D12.one and D12.cls() is None
 assert not D12.quotient_is_abelian(D12.Z(2))                    # D_12/Z_2 has order 6 and is not abelian
-done("x.grp.nilpotent.central-series.14")
+
+def dic(n):
+    # a^k x^e as (k, e), with a of order 2n, x^2 = a^n, x^-1 a x = a^-1
+    def mul(u, v):
+        k = u[0] + (-1) ** u[1] * v[0] + (n if u[1] == 1 and v[1] == 1 else 0)
+        return (k % (2 * n), (u[1] + v[1]) % 2)
+    return Group(f"Dic_{n}", {(k, e) for k in range(2 * n) for e in (0, 1)}, mul)
+
+
+def c3_by_d4():
+    # (c, d) with c in C_3 and d = r^k s^e in D_4; r inverts C_3, r^2 and s fix it
+    def mul(u, v):
+        sign = (-1) ** u[1][0]
+        return ((u[0] + sign * v[0]) % 3, D4.mul_rule(u[1], v[1]))
+    return Group("C_3 x| D_4", {(c, d) for c in range(3) for d in D4.els}, mul)
+
+
+Dic6 = dic(6)
+assert Dic6.n == 24 and Dic6.m(*([Dic6((1, 0))] * 12)) == Dic6.e
+assert Dic6.m(Dic6((0, 1)), Dic6((0, 1))) == Dic6((6, 0))                         # x^2 = a^6
+assert Dic6.conj(Dic6((1, 0)), Dic6((0, 1))) == Dic6.inv[Dic6((1, 0))]          # x^-1 a x = a^-1
+C3D4 = c3_by_d4()
+assert C3D4.n == 24
+for G in (D12, Dic6, C3D4):
+    assert G.n == 24 and G.Z(1) != G.one and G.Z(1) != G.Z(2) and G.Z(3) == G.Z(2) != G.G
+    assert len(G.Z(1)) == 2 and len(G.Z(2)) == 4 and not G.quotient_is_abelian(G.Z(2))
+done("x.grp.nilpotent.central-series.14", "D_12, Dic_6 and C_3 x| D_4; minimality is argued, not asserted")
 
 # --- x.grp.nilpotent.central-series.17 ---------------------------------------
 def same_terms(G):
@@ -530,4 +640,13 @@ assert D4D8.cls() == 3 and len(D4D8.Z(1)) == 4 and len(D4D8.gamma(3)) == 2 and n
 for G in (D4, Q8, D8, heisenberg(3), cyclic(6)):
     assert same_terms(G)
 assert not same_terms(S3) and not same_terms(D6)
+for a_ in range(1, 6):
+    G = dihedral(2 ** a_)
+    assert G.cls() == a_ and same_terms(G)
+    for i in range(a_):
+        assert G.Z(i) == rot(G, 2 ** (a_ - i)) == G.gamma(a_ + 1 - i)
+    assert G.Z(a_) == G.G == G.gamma(1)
+for G, p in ((D4, 2), (Q8, 2), (heisenberg(3), 3), (heisenberg(5), 5)):
+    assert G.n == p ** 3 and len(G.centre()) == p and G.centre() == G.gamma(2) and G.cls() == 2
+assert C2D4.n == D8.n == 16 and not same_terms(C2D4) and same_terms(D8)
 done("x.grp.nilpotent.central-series.17", "the groups named in the solution")

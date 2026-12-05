@@ -278,6 +278,26 @@ for (i, k) in D3.el:
 values = [psi(0, 0), psi(0, 1), psi(0, 2), psi(1, 0), psi(1, 1), psi(1, 2)]
 assert values == [e3, perm(3, (1, 2, 3)), perm(3, (1, 3, 2)), perm(3, (2, 3)), perm(3, (1, 3)), perm(3, (1, 2))]
 assert len(set(values)) == 6
+# the D_3 side, in the geometric model of Case 1 (matrices, compared through their corner permutations,
+# which are six different permutations): the normal form, s r^k s^-1 = r^-k, the formula (*),
+# and that psi is the corner map phi on all six elements
+
+
+def M(i, k):
+    out = E2
+    for _ in range(k):
+        out = matmul(out, R)
+    return matmul(S, out) if i else out
+
+
+assert len({to_perm(M(i, k)) for i in range(2) for k in range(3)}) == 6
+assert to_perm(matmul(R, matmul(R, R))) == e3 and to_perm(matmul(S, S)) == e3
+for k in range(3):
+    assert to_perm(matmul(matmul(S, M(0, k)), S)) == to_perm(M(0, (-k) % 3))      # s^-1 = s
+for (i, k) in D3.el:
+    assert to_perm(M(i, k)) == psi(i, k)                                         # phi = psi
+    for (j, l) in D3.el:
+        assert to_perm(matmul(M(i, k), M(j, l))) == to_perm(M((i + j) % 2, ((-1) ** j * k + l) % 3))
 done("grp.homs.d3-is-s3.proof-normal-form-and-relation")
 
 # ===============================================================================================
@@ -412,7 +432,7 @@ for u in Heis.el:
     for v in Heis.el:
         assert mat(hmul(u, v)) == mat3mul(mat(u), mat(v))
     p = (0, 0, 0)
-    for n in range(1, 7):
+    for n in range(1, 31):         # both sides depend only on n modulo 3, so this covers every n >= 1
         p = hmul(p, u)
         x, y, z = u
         assert p == ((n * x) % 3, (n * y) % 3, (n * z + n * (n - 1) // 2 * x * y) % 3)
@@ -569,6 +589,49 @@ assert compose(V[1], V[2]) == V[3]
 assert all(compose(compose(g, h), inverse_perm(g)) in V for g in S4.el for h in V)
 assert prod_perm(perm(4, (2, 3)), perm(4, (1, 2)), perm(4, (2, 3))) == perm(4, (1, 3))
 assert perm(4, (1, 3)) not in W
+# every answer: all subgroups of S_4, found by joining one element at a time to subgroups already found
+e4 = ident(4)
+subs_S4 = {frozenset([e4])}
+frontier = list(subs_S4)
+while frontier:
+    new_subs = []
+    for H in frontier:
+        for g in S4.el:
+            K = frozenset(generate(list(H) + [g], compose, e4))
+            if K not in subs_S4:
+                subs_S4.add(K)
+                new_subs.append(K)
+    frontier = new_subs
+assert len(subs_S4) == 30
+
+
+def normal_in_S4(H):
+    return all(compose(compose(g, h), inverse_perm(g)) in H for g in S4.el for h in H)
+
+
+def isomorphic_small(A, B):
+    """Brute force over all bijections; for groups of at most 4 elements, or of different sizes."""
+    A, B = sorted(A), sorted(B)
+    if len(A) != len(B):
+        return False
+    assert len(A) <= 4
+    return any(all(f[compose(x, y)] == compose(f[x], f[y]) for x in A for y in A)
+               for f in (dict(zip(A, img)) for img in permutations(B)))
+
+
+normals = {H for H in subs_S4 if normal_in_S4(H)}
+assert normals == {frozenset([e4]), frozenset(V), frozenset(S4.el),
+                   frozenset(generate([perm(4, (1, 2, 3)), perm(4, (1, 2), (3, 4))], compose, e4))}
+assert sorted(len(H) for H in normals) == [1, 4, 12, 24]
+for size in (1, 12, 24):
+    assert sum(1 for H in subs_S4 if len(H) == size) == 1
+Ws = {frozenset([e4, perm(4, (i, j)), perm(4, (k, l)), perm(4, (i, j), (k, l))])
+      for (i, j, k, l) in ((1, 2, 3, 4), (1, 3, 2, 4), (1, 4, 2, 3))}
+answers = {(N, K) for N in normals for K in subs_S4 if not normal_in_S4(K) and isomorphic_small(N, K)}
+assert answers == {(frozenset(V), K) for K in Ws} and frozenset(W) in Ws
+for K in Ws:   # each contains two transpositions, and the conjugates of one transposition are all six
+    assert sum(1 for x in K if sum(1 for i in range(4) if x[i] != i + 1) == 2) == 2
+assert len({compose(compose(g, perm(4, (1, 2))), inverse_perm(g)) for g in S4.el}) == 6
 done("x.grp.homs.isomorphisms.10")
 
 # ===============================================================================================

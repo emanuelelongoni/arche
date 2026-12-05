@@ -20,6 +20,12 @@ def done(unit):
     print("ok", unit)
 
 
+def partial(unit, what):
+    # The unit also makes general claims (proofs, characterisations, the step of a
+    # find-flaw) that a script cannot assert; only `what` is asserted here.
+    print("ok", unit, f"({what} only)")
+
+
 # --------------------------------------------------------------------------------
 # A finite group is a triple (elements, mul, e).
 
@@ -343,6 +349,11 @@ for k, A in named.items():
 assert len({image(piD, A) for A in named.values()}) == 5
 assert {k for k, A in named.items() if Z4 <= A} == {"<r^2>", "<r>", "V_s", "V_rs", "D_4"}
 assert subgroups(DQ) == {image(piD, A) for A in named.values()}
+for img in {image(piD, A) for A in named.values()}:                # the largest in each row
+    row = [A for A in named.values() if image(piD, A) == img]
+    top = max(row, key=len)
+    assert all(A <= top for A in row) and Z4 <= top
+    assert all(setmul(D4, A, Z4) == top for A in row)
 done("x.grp.homs.kernels-and-projections.02")
 
 # --- x.grp.homs.kernels-and-projections.03 -------------------------------------------
@@ -366,14 +377,14 @@ done("x.grp.homs.kernels-and-projections.03")
 X = frozenset({tuple(range(3))})
 assert image(sign, frozenset(S3[0]) - X) == {1, -1}
 assert {1, -1} - image(sign, X) == {-1}
-done("x.grp.homs.kernels-and-projections.06")
+partial("x.grp.homs.kernels-and-projections.06", "the witness")
 
 # --- x.grp.homs.kernels-and-projections.07 -------------------------------------------
 L13 = closure(S3, [c13])
 assert preimage(incl, incl_G, L13) == {tuple(range(3))}
 assert image(incl, preimage(incl, incl_G, L13)) == {tuple(range(3))} != L13
 assert L13 & frozenset(incl_G[0]) == {tuple(range(3))}
-done("x.grp.homs.kernels-and-projections.07")
+partial("x.grp.homs.kernels-and-projections.07", "the witness")
 
 # --- x.grp.homs.kernels-and-projections.08 -------------------------------------------
 fS = lambda p: tuple(range(3)) if sign(p) == 1 else c12
@@ -386,7 +397,7 @@ Ns = frozenset({e4, s})
 assert is_normal(VsG, Ns) and is_normal(D4, Vs) and len(D4[0]) == 2 * len(Vs)
 assert w(r, s, r3) == r2s and r2s not in Ns and not is_normal(D4, Ns)
 assert w(s, r3) == w(r, s)                                 # s r^3 = r s
-done("x.grp.homs.kernels-and-projections.08")
+partial("x.grp.homs.kernels-and-projections.08", "the examples in (a) and (b)")
 
 # --- x.grp.homs.kernels-and-projections.09 -------------------------------------------
 Kp = preimage(incl, incl_G, L13)
@@ -403,7 +414,7 @@ for name, G, H, f in maps:                                      # instances of (
         assert inner <= normaliser(G, P), name
         if onto:
             assert inner == normaliser(G, P), name
-done("x.grp.homs.kernels-and-projections.09")
+partial("x.grp.homs.kernels-and-projections.09", "the example in (d), and instances of (a) and (c)")
 
 # --- x.grp.homs.kernels-and-projections.10 -------------------------------------------
 assert image(sign, H12) == {1, -1} and not is_normal(S3, H12) and not A3 <= H12
@@ -412,7 +423,7 @@ for name, G, H, f in maps:                                      # instances of t
     for A in subgroups(G):
         if ker <= A and is_normal_in(H, image(f, G[0]), image(f, A)):
             assert is_normal(G, A), name
-done("x.grp.homs.kernels-and-projections.10")
+partial("x.grp.homs.kernels-and-projections.10", "the witness, and instances of the statement")
 
 # --- x.grp.homs.kernels-and-projections.13 -------------------------------------------
 cosD = [Z4, piD(r), piD(s), piD(rs)]
@@ -425,7 +436,7 @@ assert len(good) == 5 and good == {preimage(piD, D4, S) for S in subgroups(DQ)}
 assert good == {Z4, named["<r>"], named["V_s"], named["V_rs"], named["D_4"]}
 for X in unions:                                                # (b) and (c) for this N
     assert is_subgroup(D4, X) == (len(X) > 0 and is_subgroup(DQ, frozenset(C for C in cosD if C <= X)))
-done("x.grp.homs.kernels-and-projections.13")
+partial("x.grp.homs.kernels-and-projections.13", "parts (a) and (d), and (b) and (c) for this N")
 
 # --- x.grp.homs.kernels-and-projections.14 -------------------------------------------
 for n in range(1, 41):
@@ -491,4 +502,4 @@ for name, G, H, f in maps:
     for L in subsH:
         for M in subsH:
             assert preimage(f, G, setmul(H, L, M)) == setmul(G, preimage(f, G, L), preimage(f, G, M)), name
-done("x.grp.homs.kernels-and-projections.15")
+partial("x.grp.homs.kernels-and-projections.15", "part (b), the witnesses, and instances of the remarks")

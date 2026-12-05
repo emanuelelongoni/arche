@@ -19,15 +19,15 @@ assumes:
   - id: grp.cosets.lagrange
     reason: "The solutions of Exercises 3 and 13 use that the order of a subgroup of a finite group divides the order of the group."
   - id: grp.foundations.subgroups-of-cyclic
-    reason: "The example of reduction modulo 12 and Exercises 1 and 14 use that the subgroups of Z are the sets dZ and that a cyclic group of order n has exactly one subgroup of each order dividing n."
+    reason: "The example of reduction modulo 12 and Exercises 1, 14 and 15(c) use that the subgroups of Z are the sets dZ and that a cyclic group of order n has exactly one subgroup of each order dividing n."
   - id: grp.foundations.even-order-involution
     reason: "Part (c) of Exercise 3 uses that a group of even order has an element of order 2, to show that every non-trivial subgroup of Q_8 contains -1."
   - id: grp.cosets.normaliser
     reason: "Exercise 9 compares the normaliser of a subgroup of H with the normaliser of its preimage."
   - id: grp.cosets.abelian-all-normal
-    reason: "Exercise 11 uses that every subgroup of an abelian group is normal."
+    reason: "Several places use that every subgroup of an abelian group is normal: the opening pair (6Z in Z), Exercise 3(b) (the subgroups of the abelian quotient Q_8/Z), Exercise 8(b) (a subgroup of V), Exercise 11, and three false statements (T normal in the abelian group T, twice; the image normal because the codomain {1, -1} is abelian)."
   - id: grp.permutations.sign
-    reason: "A forward reference, used only as a concrete homomorphism: the example of the sign on S_3, the witnesses of two false statements and Exercises 6, 8, 10 and 15 use that the sign is a surjective homomorphism onto {1, -1} with kernel A_n."
+    reason: "A forward reference, used only as a concrete homomorphism: the example of the sign on S_3, the witness of one false statement and Exercises 6, 8, 10 and 15 use that the sign is a surjective homomorphism onto {1, -1} with kernel A_n."
   - id: grp.products.direct-product
     reason: "A forward reference, used only as a concrete group: part (a) of Exercise 12 maps into G/M x G/N with the product taken coordinate by coordinate."
   - id: grp.zoo.d4
@@ -35,7 +35,7 @@ assumes:
   - id: grp.zoo.s3
     reason: "Most witnesses to false statements live in S_3."
   - id: grp.zoo.v4
-    reason: "The witness that images do not preserve intersections is a homomorphism from V_4 onto a group of order 2."
+    reason: "The witnesses that images do not preserve intersections and that f^{-1}(f(A)) need not be A use a homomorphism from V_4 onto a group of order 2; Exercise 14 contrasts with it."
   - id: grp.zoo.q8
     reason: "Exercise 3 projects Q_8 onto its quotient by the centre."
 techniques: [tech.show-normal-as-a-kernel, tech.fibres-are-cosets, tech.turn-coset-equality-into-membership, tech.lift-from-a-quotient, tech.multiply-by-a-normal-subgroup, tech.map-into-a-product-by-components, tech.dualise-the-statement, tech.drop-a-hypothesis, tech.ask-for-the-converse]
@@ -66,7 +66,7 @@ connections:
     reason: "Preimages carry normal subgroups to normal subgroups for every homomorphism; images do so only onto the image of the map, and the inclusion of a subgroup of order 2 in S_3 shows that surjectivity cannot be dropped."
 checks:
   scripts: [checks/kernels_and_projections.py]
-  attack: {date: 2026-12-04, objections: 10, open: 0}
+  attack: {date: 2026-12-04, objections: 17, open: 0}
 ---
 
 # Kernels are the normal subgroups; images and preimages of subgroups
@@ -206,7 +206,7 @@ where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds b
 
 *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
 
-Write $K = \ker f$, and fix $a \in G$. For $x \in G$:
+Write $K = \ker f$, a subgroup of $G$ ([[grp.homs.homomorphism]]), and fix $a \in G$. For $x \in G$:
 
 - $f(x) = f(a)$ holds if and only if $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is $a^{-1} x \in K$, that is $x \in aK$. (Multiply both sides of $f(x) = f(a)$ on the left by $f(a)^{-1}$ for one direction, by $f(a)$ for the other.)
 - $f(x) = f(a)$ holds if and only if $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is $x a^{-1} \in K$, that is $x \in Ka$. (The same, multiplying on the right.)
@@ -216,7 +216,7 @@ So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, which is 
 *Uses.* [[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They have different ideas. Proof A works one element at a time: it pushes a conjugate through $f$ and uses only that $f$ respects products and inverses; for part 3 it finds the fibre as a left coset and then needs part 1 to make it a right coset as well. Proof B works with whole fibres and runs the other way: it finds every fibre as a left coset and as a right coset directly, and reads normality off that. That stronger fact is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]), since it says that $f(a)$ depends only on the coset $aK$ and that different cosets have different values. Proof A generalises in another direction: the same computation shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]] below). Neither proof can be run for a map that does not respect products, and the set of elements sent to $e$ by such a map need not be a subgroup at all.
+**Comparing the two proofs.** They have different ideas, and both reach part 3, by opposite routes. Proof A works one element at a time: it pushes a conjugate through $f$, using only that $f$ respects products and inverses, and gets normality; then it finds each fibre as a left coset and uses normality to make it a right coset as well. Proof B works with whole fibres: it finds each fibre as a left coset and, separately, as a right coset, and reads normality off the equality of the two. What Proof B shows and Proof A hides is the reason the left and right cosets of a kernel agree: each is the set of elements with one value. Part 3 is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]), and its left-coset form is enough there: it says that $f(a)$ depends only on the coset $aK$ and that different cosets have different values. Proof A generalises in another direction: the same computation shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]] below). Neither proof can be run for a map that does not respect products, and the set of elements sent to $e$ by such a map need not be a subgroup at all.
 
 <!-- unit: kind=proof id=grp.homs.image-preimage-set-rules.proof-chase-elements of=grp.homs.image-preimage-set-rules check=attacked -->
 **Proof of the set rules: chase one element.**
@@ -332,7 +332,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Witness.* The sign $S_3 \to \lbrace 1, -1 \rbrace$ and $A = T = \lbrace e, (1\,2) \rbrace$. The image $\lbrace 1, -1 \rbrace$ is normal, since the codomain is abelian; $T$ is not normal in $S_3$.
 
-*Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$: the step fails because $A$ does not contain the kernel. Exercise 10 asks what rescues the converse.
+*Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$. Exercise 10 asks whether one extra hypothesis on $A$ rescues the converse.
 
 <!-- unit: kind=false-statement id=grp.homs.false-normal-preimage-means-normal check=attacked,script -->
 **False: "if $f^{-1}(L)$ is normal in $G$, then $L$ is normal in $H$" (the converse of part 2 of [[grp.homs.preimage-of-subgroup]]).**
@@ -457,7 +457,7 @@ Each row is the set of subgroups $A$ with one value of $\pi(A)$, and by [[grp.ho
 
 The third line uses nothing else: it replaces the factor $f(g^{-1})$ by $f(g)^{-1}$ and leaves $f(g)$ alone.
 
-The last sentence is enough: if $g K g^{-1} \subseteq K$ for every $g$, then in particular $g^{-1} K g \subseteq K$, and conjugating that inclusion by $g$ gives $K \subseteq g K g^{-1}$. So $g K g^{-1} = K$ for every $g$, which is the definition of normality in [[grp.cosets.normal-subgroup]].
+The last sentence is enough: if $g K g^{-1} \subseteq K$ for every $g$, then in particular $g^{-1} K g \subseteq K$, and conjugating that inclusion by $g$ gives $K \subseteq g K g^{-1}$. So $g K g^{-1} = K$ for every $g$, and multiplying on the right by $g$ gives $gK = Kg$ for every $g$, which is the definition of normality in [[grp.cosets.normal-subgroup]].
 
 **Techniques.** None from the registry. The step is the rule that a homomorphism carries inverses to inverses, applied inside a conjugate.
 
@@ -490,7 +490,7 @@ F must come before A, because A uses the inclusion of $\ker f$ in $f^{-1}(L)$ th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.06 form=true-false marking=rule level=1 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.06 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 6.** True or false: for every map of sets $f : S \to T$ and every subset $X \subseteq S$, $\ f(S \setminus X) = T \setminus f(X)$. If false, give a witness; then, for each of the two inclusions between the two sides, say for which maps $f$ it holds for every $X$, and say for which maps the equality holds for every $X$.
 
 <details>
@@ -512,7 +512,7 @@ So the equality holds for every $X$ exactly when $f$ is a bijection. For preimag
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.07 form=find-flaw marking=rule level=1 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.07 form=find-flaw marking=rule level=1 check=attacked -->
 **Exercise 7.** The following argument claims that $f(f^{-1}(L)) = L$ for every homomorphism $f : G \to H$ and every subgroup $L$ of $H$. Exactly one step is wrong. Which, and why? Give a witness against the claim, and state the correct formula.
 
 > (1) Let $y \in f(f^{-1}(L))$. Then $y = f(x)$ for some $x \in f^{-1}(L)$.
@@ -538,7 +538,7 @@ That $f$ maps $G$ to $H$ says every value of $f$ lies in $H$; it does not say ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.08 form=example-hunt marking=rule level=2 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.08 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 8.** (a) Find a group $G$, a homomorphism $f : G \to G$ and a normal subgroup $N$ of $G$ such that $f(N)$ is not normal in $G$. (b) Find a homomorphism $f : G \to H$ and $N \trianglelefteq G$ such that $f(G)$ is normal in $H$ but $f(N)$ is not. (c) Explain why no example for (a) or (b) can have $f$ surjective.
 
 <details>
@@ -558,7 +558,7 @@ That $f$ maps $G$ to $H$ says every value of $f$ lies in $H$; it does not say ev
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.09 form=prove marking=judged level=2 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $f : G \to H$ be a homomorphism, let $L \le H$ and put $P = f^{-1}(L)$. (a) Prove that $f^{-1}(N_H(L)) \subseteq N_G(P)$. (b) Deduce that $P \trianglelefteq G$ whenever $L \trianglelefteq H$. (c) Prove that equality holds in (a) when $f$ is surjective. (d) Give an example in which the inclusion in (a) is strict.
 
 <details>
@@ -584,7 +584,7 @@ so $f(g) \in N_H(L)$, that is $g \in f^{-1}(N_H(L))$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.10 form=true-false marking=rule level=2 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.10 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 10.** True or false: let $f : G \to H$ be a homomorphism and $A$ a subgroup of $G$ that contains $\ker f$; if $f(A)$ is normal in $H$, then $A$ is normal in $G$. If true, prove it and say whether the hypothesis $\ker f \subseteq A$ can be dropped; if false, give a witness.
 
 <details>
@@ -640,7 +640,7 @@ For the matrices, take $f = \det : GL_2(\mathbb{R}) \to \mathbb{R}^\times$, a ho
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.13 form=prove marking=judged level=3 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection. (a) In $D_4$ with $N = \lbrace e, r^2 \rbrace$, show that the union of the three cosets $N$, $rN$, $sN$ is not a subgroup. (b) Let $\mathcal{S}$ be a subgroup of $G/N$, and let $U$ be the union of the cosets that are elements of $\mathcal{S}$. Prove that $U$ is a subgroup of $G$ containing $N$. (c) Conversely, let $U$ be a union of cosets of $N$ that is a subgroup of $G$. Prove that the set of cosets contained in $U$ is a subgroup of $G/N$. (d) How many of the unions of cosets of $N = \lbrace e, r^2 \rbrace$ in $D_4$ are subgroups?
 
 <details>
@@ -686,7 +686,7 @@ The contrast with [[grp.homs.false-image-of-intersection]] is that there the dom
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.15 form=explore marking=judged level=4 check=attacked,script -->
+<!-- unit: kind=exercise id=x.grp.homs.kernels-and-projections.15 form=explore marking=judged level=4 check=attacked -->
 **Exercise 15.** Call a homomorphism $f : G \to H$ *intersection-preserving* if $f(A \cap B) = f(A) \cap f(B)$ for all subgroups $A$ and $B$ of $G$. (a) Rewrite the condition as a condition on the subgroups of $G$ and on $K = \ker f$ alone. (b) Decide which of these are intersection-preserving: the sign on $S_3$; the sign on $S_4$; the projections of $D_4$ and of $Q_8$ onto their quotients by the centre; the reductions $\mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$, $\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ and $\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$. (c) Find a condition on $K$ that makes $f$ intersection-preserving, prove it, and test whether it is necessary.
 
 <details>
@@ -718,7 +718,7 @@ The inclusion $\subseteq$ always holds; the question is the other one.
 
 **[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism that kills exactly it.** Used in Proof B of [[grp.homs.preimage-of-subgroup]] (the composite $G \to H \to H/L$), in the example of the sign on $S_3$ (where $A_3$ is normal because it is a kernel), in Exercise 11 (a subgroup containing $\ker f$ is the kernel of $G \to M \to M/f(A)$, and the subgroups of $GL_2(\mathbb{R})$ are kernels of the sign and the absolute value of the determinant) and in Exercise 12 (a map into a product, and a restricted projection). Where else: the alternating group as the kernel of the sign ([[grp.permutations.alternating-group]]); the centre as the kernel of the map to inner automorphisms ([[grp.homs.inner-automorphisms]]); $SL_n$ as the kernel of the determinant.
 
-**[[tech.fibres-are-cosets]]: the elements with a given value form a coset of the kernel.** Used in Proof B of [[grp.homs.kernel-normal]], where the fibre is seen as a left coset and a right coset at once, and in the proof of [[grp.homs.image-preimage-formulas]], where it gives $f^{-1}(f(X)) = XK$. Where else: [[grp.homs.first-isomorphism]]; the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]).
+**[[tech.fibres-are-cosets]]: the elements with a given value form a coset of the kernel.** Used in both proofs of part 3 of [[grp.homs.kernel-normal]] (Proof A finds each fibre as a left coset and uses normality to make it a right coset; Proof B finds it as a left coset and a right coset at once and reads normality off), and in the proof of [[grp.homs.image-preimage-formulas]], where it gives $f^{-1}(f(X)) = XK$. Where else: [[grp.homs.first-isomorphism]]; the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]).
 
 **[[tech.turn-coset-equality-into-membership]]: rewrite $aN = bN$ as $a^{-1}b \in N$.** Used in the proof of [[grp.homs.canonical-projection]] (the kernel is $N$, the fibres are the cosets) and in Proof B of [[grp.homs.preimage-of-subgroup]] ($hL = L$ iff $h \in L$). Where else: [[grp.cosets.coset-equality]]; the well-definedness checks of [[grp.homs.first-isomorphism]].
 
@@ -740,7 +740,7 @@ Exercises 1, 4, 5, 7, 9 and 14 use none of these techniques; each says so in its
 
 - **What the lesson uses.** The description of normal subgroups by conjugates and by cosets ([[grp.cosets.normal-subgroup]]), the construction of $G/N$ ([[grp.cosets.quotient-group]]), the criterion for two cosets to be equal ([[grp.cosets.coset-equality]]), and the subgroup test ([[grp.foundations.subgroup]]). Nothing beyond the definition of a homomorphism is needed from the earlier lessons of the cluster. Examples and exercises also use Lagrange's theorem ([[grp.cosets.lagrange]]), that a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]), that a group of even order has an element of order $2$ ([[grp.foundations.even-order-involution]]), normalisers ([[grp.cosets.normaliser]]), that subgroups of abelian groups are normal ([[grp.cosets.abelian-all-normal]]), and, as forward references used only as concrete objects, the sign of a permutation ([[grp.permutations.sign]]) and the direct product ([[grp.products.direct-product]]).
 - **What it adds to normality.** [[grp.homs.kernel-normal]] is one more equivalent description of a normal subgroup: the kernels of homomorphisms out of $G$. It is often the quickest way to prove a subgroup normal (the alternating group, $SL_n$, the preimage of a normal subgroup, an intersection of normal subgroups).
-- **What uses it.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs the kernel to be normal in order to form $G/\ker f$, and it uses the fibres of Proof B. The formulas of [[grp.homs.image-preimage-formulas]], read for the projection $G \to G/N$, are the two halves of the correspondence theorem ([[grp.homs.correspondence]]): a subgroup containing $N$ is recovered from its image, and a subgroup of $G/N$ from its preimage. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) restricts the projection to a subgroup $A$ and uses that the preimage of its image is $AN$.
+- **What uses it.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs the kernel to be normal in order to form $G/\ker f$, and it uses part 3 of [[grp.homs.kernel-normal]], that every fibre is a coset of the kernel. The formulas of [[grp.homs.image-preimage-formulas]], read for the projection $G \to G/N$, are the two halves of the correspondence theorem ([[grp.homs.correspondence]]): a subgroup containing $N$ is recovered from its image, and a subgroup of $G/N$ from its preimage. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) restricts the projection to a subgroup $A$ and uses that the preimage of its image is $AN$.
 - **What it illuminates.** With $f$ the projection, part 4 of [[grp.homs.image-preimage-formulas]] shows that $AN$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) without computing a product of cosets.
 - **What it is easily confused with.** Images behave worse than preimages: preimages of normal subgroups are always normal, images only onto the image of the map; preimages commute with intersections, images do not; $f(f^{-1}(L))$ is $L \cap \operatorname{im} f$, and $f^{-1}(f(A))$ is $A \ker f$. Each of these is a false statement or an exercise above, with a witness. The set rules hold for every map of sets; only the formulas with the kernel use the group structure.
 - No connection outside group theory was looked for, beyond the remark that the set rules are those of any map of sets.
@@ -749,26 +749,37 @@ Exercises 1, 4, 5, 7, 9 and 14 use none of these techniques; each says so in its
 
 **Written** on 4 December 2026.
 
-**Attack, round 1 (4 December 2026).** A second agent, given only this file, re-derived every proof and solution by hand, recomputed the $D_4$ claims (ten subgroups, the images in Exercise 2, the five subgroups among the sixteen unions of cosets in Exercise 13, $r s r^{-1} = r^2 s$), checked the identity of Exercise 14 for $a, b, n < 40$ and the permutation products right to left. It found no false mathematics and no wrong answer. It raised ten objections, about how exercises are posed, the front matter and tags. All ten were fixed; none is open, and no unit is disputed. Every unit was examined and is marked `attacked`.
+**Attack, round 1 (4 December 2026).** A second agent, given only this file, re-derived every proof and solution by hand, recomputed the $D_4$ claims (ten subgroups, the images in Exercise 2, the five subgroups among the sixteen unions of cosets in Exercise 13, $r s r^{-1} = r^2 s$), checked the identity of Exercise 14 for $a, b, n < 40$ and the permutation products right to left. It found no false mathematics and no wrong answer. It raised ten objections, about how exercises are posed, the front matter and tags. All ten were answered by changes to the text; objection 2 was only partly resolved, as round 2 found (round-2 objection 3). Every unit then in the lesson was examined. Part 3 of [[grp.homs.kernel-normal]] and the parts of its two proofs that prove it were added after this round, and were attacked in round 2.
 
 1. **`x.grp.homs.kernels-and-projections.04`, gap.** The fill-step was not determined: between $f(g)\, e\, f(g^{-1})$ and $e$, the expressions $f(g) f(g^{-1})$, $f(g g^{-1})$ and $f(e)$ are correct fills as well as $f(g) f(g)^{-1}$, so rule-marking against one answer would reject correct work. *Fixed:* every line of the chain is now given, and what is missing is the reason for the line $f(g) f(g^{-1}) = f(g) f(g)^{-1}$; that line changes exactly one factor, so the answer is forced to be the equation $f(g^{-1}) = f(g)^{-1}$, which the reader also proves.
-2. **`x.grp.homs.kernels-and-projections.10`, gap.** The answer was printed earlier, in [[grp.homs.false-normal-image-means-normal]] ("with the kernel inside $A$ the converse holds"), and repeated in the Techniques section. *Fixed:* the false statement now ends "Exercise 10 asks what rescues the converse", and the Techniques entry for asking for the converse no longer states the rescue.
+2. **`x.grp.homs.kernels-and-projections.10`, gap.** The answer was printed earlier, in [[grp.homs.false-normal-image-means-normal]] ("with the kernel inside $A$ the converse holds"), and repeated in the Techniques section. *Fixed in part:* the false statement was made to end "Exercise 10 asks what rescues the converse", and the Techniques entry for asking for the converse no longer states the rescue. Round 2 found that the false statement still gave the rescue away; see round-2 objection 3.
 3. **`x.grp.homs.kernels-and-projections.01`, gap.** The exercise repeated [[grp.homs.eg-reduction-mod-12]]: the example lists all six preimages and the case $m = 9$. *Fixed:* the exercise now uses reduction modulo $18$ with $m = 8, 12, 15$; the script was rewritten to assert the new answers.
 4. **Front matter `assumes`, gap.** Six ids used in examples and solutions were missing: [[grp.foundations.subgroups-of-cyclic]], [[grp.permutations.sign]], [[grp.cosets.normaliser]], [[grp.cosets.abelian-all-normal]], [[grp.foundations.even-order-involution]], [[grp.products.direct-product]]; the Connections line "What the lesson uses" was incomplete in the same way. *Fixed:* all six are in `assumes` with reasons (the sign and the direct product marked as forward references used only as concrete objects, as the cluster plan allows), and the Connections line lists them.
 5. **`x.grp.homs.kernels-and-projections.11`, unclear.** The exercise was tagged [[tech.show-normal-as-a-kernel]], but the solution showed the subgroups normal as preimages of normal subgroups, not as kernels. *Fixed:* the solution now exhibits a subgroup $A$ containing $\ker f$ as the kernel of the composite $G \to M \to M/f(A)$, and the two matrix subgroups as the kernels of $X \mapsto \det X / \lvert \det X \rvert$ and $X \mapsto \lvert \det X \rvert$; the Techniques section says so.
-6. **`grp.homs.image-preimage-formulas.proof-same-value-same-coset`, unclear.** The key fact "$f(x) = f(a)$ iff $x \in aK$" was cited from inside Proof B of [[grp.homs.kernel-normal]] and was not stated in any theorem. *Fixed:* it is now part 3 of [[grp.homs.kernel-normal]] (every fibre is $aK = Ka$); Proof A proves it from part 1, Proof B proves it first and derives part 1 from it, the comparison of the two proofs says so, and the proof of the formulas cites part 3. The added part 3 and its two proofs were written after the attack and have not themselves been attacked.
+6. **`grp.homs.image-preimage-formulas.proof-same-value-same-coset`, unclear.** The key fact "$f(x) = f(a)$ iff $x \in aK$" was cited from inside Proof B of [[grp.homs.kernel-normal]] and was not stated in any theorem. *Fixed:* it is now part 3 of [[grp.homs.kernel-normal]] (every fibre is $aK = Ka$); Proof A proves it from part 1, Proof B proves it first and derives part 1 from it, the comparison of the two proofs says so, and the proof of the formulas cites part 3. The added part 3 and its two proofs were written after round 1 and were attacked in round 2 (objections 1 and 2 of that round).
 7. **Front matter, reason for `grp.zoo.d4`, nit.** It said two false-statement witnesses use $D_4$; none does, and Exercise 15 does but was not listed. *Fixed:* "The opening pair and Exercises 2, 8, 13 and 15 use $D_4$".
 8. **`x.grp.homs.kernels-and-projections.06`, nit.** "Say which inclusion can fail in each direction" was muddled. *Fixed:* the exercise now asks, for each of the two inclusions, for which maps it holds for every $X$, which is what the solution answers.
 9. **`x.grp.homs.kernels-and-projections.14`, nit.** Exercise 14 said it used no registry technique while Exercise 15, which makes the same move of deciding an equality of images by comparing preimages, was tagged [[tech.dualise-the-statement]]. *Fixed:* the comparison of preimages is not the registry's dualising move, so neither exercise is tagged for it; Exercise 15 keeps the tag only for its last paragraph, which asks the mirrored question (do preimages preserve products?), and both solutions now say this.
 10. **`x.grp.homs.kernels-and-projections.09`, nit.** In (d), "$f^{-1}(L) = \lbrace e \rbrace \ne G$" compared the right sets only because $N_{S_3}(L) = L$. *Fixed:* it now reads $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
+
+**Attack, round 2 (4 December 2026).** A third agent, given only this file, re-derived the units changed in round 1 and the rest of the lesson: part 3 of [[grp.homs.kernel-normal]] and both of its proofs, the proof of [[grp.homs.image-preimage-formulas]] (checking that its citation of part 3 is not circular), the false statement [[grp.homs.false-normal-image-means-normal]], and Exercises 1, 4, 6, 9, 10, 11, 14 and 15, with throwaway scripts for the cyclic reductions in Exercise 15 and the permutation products right to left. It found no false mathematics and no wrong answer, and judged nine of the ten round-1 objections properly resolved. It raised seven objections. All seven were fixed; none is open, and no unit is disputed. The units changed in round 1 and the units changed now were all examined in this round.
+
+1. **`grp.homs.kernel-normal.proof-left-and-right-fibres`, gap.** Proof B concluded $K \trianglelefteq G$ from $aK = Ka$ without saying that $K$ is a subgroup, and normality is a property of subgroups. *Fixed:* the proof now opens "Write $K = \ker f$, a subgroup of $G$ ([[grp.homs.homomorphism]])".
+2. **Comparison of the proofs of [[grp.homs.kernel-normal]], Connections, and the Techniques entry for [[tech.fibres-are-cosets]], unclear.** Since round 1 both proofs reach part 3, but the comparison still credited Proof B alone with "that stronger fact" needed by the first isomorphism theorem, and Connections and Techniques attributed the fibres to Proof B; the first isomorphism theorem needs only the left-coset form. *Fixed:* the comparison now says that both proofs reach part 3 by opposite routes, that what Proof B adds is the reason the left and right cosets agree, and that the first isomorphism theorem needs part 3 in its left-coset form; Connections cites part 3 of [[grp.homs.kernel-normal]], and the Techniques entry names both proofs.
+3. **[[grp.homs.false-normal-image-means-normal]] with `x.grp.homs.kernels-and-projections.10`, unclear (round-1 objection 2 not fully resolved).** The false statement still gave the answer to Exercise 10 ("the step fails because $A$ does not contain the kernel"), and its pointer said Exercise 10 asks what rescues the converse, while Exercise 10 states the hypothesis and asks only for a verdict. *Fixed:* the paragraph now ends at "which is $T A_3 = S_3$, not $T$", and the pointer reads "Exercise 10 asks whether one extra hypothesis on $A$ rescues the converse".
+4. **Front matter, reason for [[grp.permutations.sign]], nit.** It said the witnesses of two false statements use the sign; only one does. *Fixed:* "the witness of one false statement".
+5. **Front matter, three reasons incomplete, nit.** [[grp.cosets.abelian-all-normal]] is also used in Exercise 3(b) and three false statements; [[grp.zoo.v4]] also supplies the witness of [[grp.homs.false-preimage-of-image]]; [[grp.foundations.subgroups-of-cyclic]] is also used in Exercise 15(c). *Fixed:* all three reasons extended; the reason for [[grp.cosets.abelian-all-normal]] also names the opening pair and Exercise 8(b), which use it too, and that for [[grp.zoo.v4]] names Exercise 14, which contrasts with it.
+6. **Check record, nit.** The round-1 paragraph said every unit was marked `attacked` after examination, while its item 6 said part 3 and its proofs had not been attacked. *Fixed:* the round-1 paragraph and item 6 now say that part 3 and its proofs were added after round 1 and attacked in round 2; item 2 now says it was only partly resolved.
+7. **`x.grp.homs.kernels-and-projections.04`, nit.** The solution called $g K g^{-1} = K$ the definition of normality, while the lesson defines normality by $aN = Na$. *Fixed:* the solution now multiplies on the right by $g$ to reach $gK = Kg$, the definition.
 
 **Script.** `checks/kernels_and_projections.py` (plain Python, no libraries) asserts:
 
 - the concrete claims of the opening pair (the projection $\mathbb{Z} \to \mathbb{Z}/6\mathbb{Z}$ on a window of ten periods: homomorphism, kernel, the preimage $2\mathbb{Z}$; the projection of $D_4$ by $\lbrace e, r^2 \rbrace$: the four cosets, the kernel, the preimage $\langle r \rangle$), with the products $rs$, $r^2 s$, $r^3 s$ computed right to left as in the text;
 - the two examples (reduction modulo $12$; the sign on $S_3$);
 - the witness of each of the seven false statements;
-- the answers to Exercises 1 (reduction modulo $18$, as rewritten in round 1), 2, 3, 6, 7, 8, 13 and 15, the example in part (d) of Exercise 9 and the witness in Exercise 10.
+- the answers to Exercises 1 (reduction modulo $18$, as rewritten in round 1), 2 (from round 2 also the largest subgroup in each row of the table) and 3;
+- the witnesses in Exercises 6, 7 and 10, the examples in parts (a) and (b) of Exercise 8 and in part (d) of Exercise 9, parts (a) and (d) of Exercise 13, and part (b) of Exercise 15 with the witnesses named there.
 
-It also asserts instances only, which do not earn the mark `script`: every part of [[grp.homs.kernel-normal]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.image-preimage-formulas]] and the set rules of [[grp.homs.image-preimage-set-rules]], over all subgroups (and, for groups of order at most $8$, over all subsets) for seven explicit homomorphisms (the sign on $S_3$ and on $S_4$, $D_4$ and $Q_8$ onto their quotients by the centre, $V_4$ onto $C_2$, the inclusion of a subgroup of order $2$ in $S_3$, and $\mathbb{Z}/12\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$); parts (a) and (c) of Exercise 9, the statement of Exercise 10 and the remark on preimages of products in Exercise 15, on the same seven maps; and the identity of Exercise 14 for all $a, b, n \le 40$, with the equality of subsets of $\mathbb{Z}/n\mathbb{Z}$ for $n \le 24$.
+It also asserts instances only: every part of [[grp.homs.kernel-normal]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.image-preimage-formulas]] and the set rules of [[grp.homs.image-preimage-set-rules]], over all subgroups (and, for groups of order at most $8$, over all subsets) for seven explicit homomorphisms (the sign on $S_3$ and on $S_4$, $D_4$ and $Q_8$ onto their quotients by the centre, $V_4$ onto $C_2$, the inclusion of a subgroup of order $2$ in $S_3$, and $\mathbb{Z}/12\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$); parts (a) and (c) of Exercise 9, the statement of Exercise 10, parts (b) and (c) of Exercise 13 for $N = \lbrace e, r^2 \rbrace$ in $D_4$, and the remarks in Exercise 15, on the same maps; and the identity of Exercise 14 for all $a, b, n \le 40$, with the equality of subsets of $\mathbb{Z}/n\mathbb{Z}$ for $n \le 24$. For each exercise of which only part is asserted, the script's output line says which part.
 
-**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it: the opening pair, the two examples, the seven false statements, and Exercises 1, 2, 3, 6, 7, 8, 9, 10, 13 and 15 (for Exercises 9 and 10 the concrete claims are the example in (d) and the witness; their general parts are proofs, checked only on instances). The definition, the theorems, the proofs and Exercises 4, 5, 11, 12 and 14 have no concrete claim of that kind, or only general ones, and are marked `attacked` alone.
+**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it. A general proof, a characterisation of the maps for which something holds, and the answer to a find-flaw or order-lines exercise are not things a script asserts; instances of a general claim may be asserted, and are listed above as instances. So `script` is kept on the opening pair, the two examples, the seven false statements (each claims that a statement fails, and the witness settles it), and Exercises 1, 2 and 3, whose answers are concrete lists. In round 2 the mark `script` was removed from Exercises 6 (the characterisation by injectivity and surjectivity), 7 (the wrong step is a find-flaw answer), 8 (part (c) is a general argument), 9 and 10 (their answers are proofs), 13 (parts (b) and (c) are proofs) and 15 (parts (a) and (c) are proofs): round 1 had marked them `script` for their concrete parts alone. The definition, the theorems, the proofs and Exercises 4 to 15 are marked `attacked` alone.

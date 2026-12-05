@@ -319,8 +319,10 @@ def check_false_simple_has_no_subgroups():
     assert len(A4in5) == 12 and A5.is_subgroup(A4in5)
     V = frozenset({ident(5), cyc(5, (1, 2), (3, 4)), cyc(5, (1, 3), (2, 4)), cyc(5, (1, 4), (2, 3))})
     assert V <= A4in5 and all(A5.conj(g, v) in V for g in A4in5 for v in V)
-    t = cyc(5, (3, 4))
+    t = cyc(5, (3, 4, 5))
+    assert sign(t) == 1 and t in A5.elems
     c = mul(mul(t, x3), inv(t))
+    assert set(A5.gen([x3])) == {ident(5), x3, cyc(5, (1, 3, 2))}
     assert c == cyc(5, (1, 2, 4)) and c not in A5.gen([x3])
     print("grp.homs.false-simple-has-no-subgroups: A_5 simple of order 60, elements of order 2, 3, 5, A_4 inside with V_4 normal")
 

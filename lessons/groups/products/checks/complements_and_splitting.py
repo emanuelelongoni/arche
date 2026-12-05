@@ -457,6 +457,10 @@ def check_examples():
     order6 = [K for K in GL.subgroups() if len(K) == 6 and P <= K and K <= NP]
     assert sorted(order6, key=sorted) == sorted([H, Hp, GL.gen([u, mI])], key=sorted)
     assert GL.gen(Q) == Q and mat_mul3(j_, i_) == GL.inv(k_)
+    # the class of H' also has [Q : C_Q(H')] = 4 members (the gap closed in round 1)
+    assert frozenset(n for n in Q if all(GL.mul(n, h) == GL.mul(h, n) for h in Hp)) == {I, mI}
+    assert len({GL.conj_set(g, Hp) for g in GL.elements}) == 4
+    assert not ({GL.conj_set(g, Hp) for g in GL.elements} & {GL.conj_set(g, H) for g in GL.elements})
     # H' = H_d with d(h) = I or -I according to det h
     assert Hp == frozenset((h if det3(h) == 1 else GL.mul(mI, h)) for h in H)
     done("grp.products.eg-quaternion-in-sl2-and-gl2-f3")
@@ -548,7 +552,6 @@ def check_false_statements():
     assert Zs == {(1, 0, 0, 1), (2, 0, 0, 2)}
     assert [m for m in SL.elements if SL.order(m) == 2] == [(2, 0, 0, 2)]
     assert not SL.complements(Zs)
-    assert not any(len(S) == 12 for S in SL.subgroups())
     done("grp.products.false-centre-has-complement")
 
     # a retraction onto a subgroup that is not normal: S_3 onto <(1 2)>
@@ -628,6 +631,11 @@ def check_exercises():
     for i in range(6):
         x = D.mul(D.power(a, i), b)
         assert D.power(x, 2) == D.power(a, 3) and D.conj(a, x) == D.mul(D.power(a, i + 2), b)
+    # the only rotation of order 2 in D_6 is r^3, so a subgroup of order 4 has at least two reflections
+    assert [x for x in D6.elements if x[1] == 0 and D6.order(x) == 2] == [(3, 0)]
+    for S in D6.subgroups():
+        if len(S) == 4:
+            assert sum(1 for x in S if x[1] == 1) >= 2
     done("x.grp.products.complements-and-splitting.02")
 
     # 03: the seven sequences
@@ -645,6 +653,7 @@ def check_exercises():
     R = D4.gen([(1, 0)])
     assert D4.complements(R) and not any(D4.is_normal(H) for H in D4.complements(R))
     assert not Q.complements(Q.gen([(1, "i")]))
+    assert not Q.complements(Q.gen([(1, "j")])) and not Q.complements(Q.gen([(1, "k")]))
     done("x.grp.products.complements-and-splitting.03")
 
     # 04: the section of S_4 -> S_3 given by the three pairings
@@ -672,6 +681,12 @@ def check_exercises():
     [sigma] = [p for p in stab4 if all(p[i] == swap13[i] for i in range(3))]
     assert sigma == perm([(1, 3)], 4)
     assert act(sigma, pairings[0]) == pairings[2] and act(sigma, pairings[1]) == pairings[1]
+    # the section with image Stab(i) sends the swap of P_1 and P_3 to (1 3) for i = 2, 4 and to (2 4) for i = 1, 3
+    for i, expect in ((1, perm([(2, 4)], 4)), (2, perm([(1, 3)], 4)), (3, perm([(2, 4)], 4)), (4, perm([(1, 3)], 4))):
+        stab = [p for p in S4.elements if p[i - 1] == i - 1]
+        [img] = [p for p in stab if act(p, pairings[0]) == pairings[2] and act(p, pairings[2]) == pairings[0]
+                 and act(p, pairings[1]) == pairings[1]]
+        assert img == expect
     done("x.grp.products.complements-and-splitting.04")
 
     # 05: subgroups K of S_4 containing V_4
@@ -700,6 +715,14 @@ def check_exercises():
     A4s = frozenset(p for p in S4.elements if sign(p) == 1)
     assert S4.gen([perm([(1, 2, 3)], 4)]) in subgroup_of(S4, A4s).complements(V4s)
     assert [p for p in D if p[3] == 3] == sorted([S4.e, perm([(1, 3)], 4)])
+    # K cap Stab(4) for the other two subgroups of order 8
+    for K, t in named.items():
+        fix4 = frozenset(p for p in K if p[3] == 3)
+        assert fix4 in subgroup_of(S4, K).complements(V4s)
+    K2 = S4.gen([perm([(1, 2, 4, 3)], 4), perm([(1, 4)], 4)])
+    K3 = S4.gen([perm([(1, 3, 2, 4)], 4), perm([(1, 2)], 4)])
+    assert frozenset(p for p in K2 if p[3] == 3) == S4.gen([perm([(2, 3)], 4)])
+    assert frozenset(p for p in K3 if p[3] == 3) == S4.gen([perm([(1, 2)], 4)])
     done("x.grp.products.complements-and-splitting.05")
 
     # 06: D_n over <r>: n complements, one class for n odd, two classes of n/2 for n even
@@ -871,6 +894,11 @@ def check_exercises():
         f = (Fraction(2), b)
         assert f[0] * (-b) + f[1] == -b  # fixed point -b
         assert comp(f, (Fraction(1, 2), -b / 2)) == (Fraction(1), Fraction(0))
+    # Z x C_2 over 0 x C_2: <(1, 0)> and <(1, 1)> are different complements (window |k| <= 10)
+    gen10 = {(k, 0) for k in range(-10, 11)}
+    gen11 = {(k, k % 2) for k in range(-10, 11)}
+    assert (1, 1) in gen11 and (1, 1) not in gen10
+    assert all(not (k == 0 and e == 1) for k, e in gen10 | gen11)  # both miss N = {(0, 0), (0, 1)} except at 0
     done("x.grp.products.complements-and-splitting.16", "(instances only)")
 
     # 17 and 19: proofs; 18: the witness S_3 for the flawed step
@@ -880,6 +908,16 @@ def check_exercises():
     # rho(nh) = n: rho((r s)(r s)) should be r r = r^2 if rho were a homomorphism, but (rs)^2 = e
     rs = S3.mul(rr, ss)
     assert S3.mul(rs, rs) == S3.e and S3.mul(rr, rr) != S3.e
+    # S_3 x S_3, N = S_3 x 1, H the diagonal: a complement, not normal, and rho(nh) = n is not a homomorphism
+    G36 = direct(S3, S3)
+    N36 = frozenset((x, S3.e) for x in S3.elements)
+    H36 = frozenset((x, x) for x in S3.elements)
+    assert H36 in G36.complements(N36) and not G36.is_normal(H36)
+    def rho(g):
+        h = (g[1], g[1])
+        return G36.mul(g, G36.inv(h))
+    assert all(rho(g) in N36 for g in G36.elements)
+    assert not all(rho(G36.mul(a, b)) == G36.mul(rho(a), rho(b)) for a in G36.elements for b in G36.elements)
     done("x.grp.products.complements-and-splitting.18")
 
     # 20: explore: N x| C_2 for N in C_4, V_4, C_8 and every action

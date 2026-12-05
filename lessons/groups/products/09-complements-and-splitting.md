@@ -15,7 +15,7 @@ assumes:
   - id: grp.products.semidirect-intermediate-subgroups
     reason: Parts 1 and 3 of the theorem on intermediate subgroups and quotients restate parts 1 and 2 of that theorem in the language of complements; its proof is cited for them.
   - id: grp.products.semidirect-product
-    reason: The remark after the theorem on crossed homomorphisms, the example of the infinite dihedral group, Exercise 9(b), Exercise 8(c) and Exercise 20 use external semidirect products and the notation C_n x|_t C_m.
+    reason: The remark after the theorem on crossed homomorphisms, Exercise 9(b), Exercise 8(c) and Exercise 20 use external semidirect products and the notation C_n x|_t C_m.
   - id: grp.products.semidirect-direct-iff-trivial-action
     reason: The solution of Exercise 9(b) uses that the second factor of N x|_phi H is normal only for the trivial action.
   - id: grp.products.direct-factor
@@ -59,7 +59,7 @@ assumes:
   - id: grp.products.semidirect-structure
     reason: The solution of Exercise 9(b) uses that the second factor of an external semidirect product is a complement of the first.
   - id: grp.classification.order-up-to-7
-    reason: The example on V_4 in S_4 uses that a non-cyclic group of order 6 is a copy of S_3; the minimality claims of two false statements and of Exercise 8(b) check every group of order at most 7.
+    reason: The example on V_4 in S_4 uses that a non-cyclic group of order 6 is a copy of S_3; the minimality claims of the false statement on smaller normal subgroups and of Exercise 8(b) check every group of order at most 7; the solution of Exercise 9(a) takes S_3 from it as the only non-abelian group of order below 8.
   - id: grp.classification.order-8
     reason: The solution of Exercise 9(a) lists the non-abelian groups of order 8.
   - id: grp.classification.order-2p
@@ -78,6 +78,12 @@ assumes:
     reason: The solution of Exercise 14 splits a finite abelian group into its primary parts.
   - id: grp.products.crt-congruences
     reason: The solution of Exercise 14 shows that each primary component of an element is a power of it.
+  - id: grp.zoo.infinite-dihedral
+    reason: The example on the infinite dihedral group takes the group, as maps of Z, from there.
+  - id: grp.actions.cauchy
+    reason: The false statement on centres and the solution of Exercise 15 use that a group of order divisible by a prime p has an element of order p, and the solution of Exercise 2(b) that a group of order 6 has elements of orders 2 and 3.
+  - id: grp.cosets.lagrange
+    reason: The solution of Exercise 15 uses that the order of an element of N divides |N|.
 techniques: [tech.split-with-a-section, tech.choose-a-section-and-measure-its-failure, tech.recognise-a-product-from-inside, tech.apply-dedekind-modular-law, tech.show-normal-as-a-kernel, tech.rule-out-a-complement-by-element-orders, tech.map-into-a-product-by-components, tech.extend-from-a-free-basis, tech.pin-down-a-map-by-generator-images, tech.act-by-conjugation-on-subgroups, tech.do-linear-algebra-over-fp, tech.argue-one-prime-at-a-time, tech.search-the-small-groups-first, tech.tabulate-and-guess, tech.drop-a-hypothesis]
 connections:
   - from: grp.products.complement
@@ -117,12 +123,12 @@ connections:
     to: grp.extensions.free-quotient-splits
     reason: The infinite cyclic group is the free group of rank 1, and both proofs define a section on a free basis with no relation to check.
   - from: grp.products.complements-in-intermediate-and-quotient
-    rel: equivalent-to
+    rel: uses
     to: grp.products.semidirect-intermediate-subgroups
-    reason: Parts 1 and 3 are that theorem read with H as a complement; part 2 is added here.
+    reason: Parts 1 and 3 are that theorem read with H as a complement, and the proof cites it for them; part 2 is not in that theorem and is proved here.
 checks:
   scripts: [checks/complements_and_splitting.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 15, open: 0, note: "one round so far: round 1 read the whole lesson; second round pending"}
 ---
 
 # Complements, sections and split extensions
@@ -131,7 +137,7 @@ Throughout, $G$ is a group with identity $e$ and $N \trianglelefteq G$ is a norm
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.products.pair-c4-and-s3-over-c2 check=script -->
+<!-- unit: kind=pair id=grp.products.pair-c4-and-s3-over-c2 check=attacked,script -->
 **Two quotients of order $2$: can the quotient be found again inside the group?**
 
 *Case 1: the cyclic group of order $4$.* Let $C_4 = \lbrace e, a, a^2, a^3 \rbrace$ with $a$ of order $4$, and let $N = \lbrace e, a^2 \rbrace$. The quotient $C_4 / N$ has two elements, the cosets $N$ and $aN = \lbrace a, a^3 \rbrace$. Try to choose one element from each coset so that the two chosen elements form a subgroup. A subgroup contains $e$, so the choice from $N$ must be $e$. From $aN$ we may choose $a$ or $a^3$. But $\lbrace e, a \rbrace$ is not a subgroup, since $a \cdot a = a^2$ is not in it, and $\lbrace e, a^3 \rbrace$ is not one either, since $a^3 a^3 = a^2$. There is no way to do it. The reason is that both elements of $aN$ have order $4$, while a subgroup with two elements is $\lbrace e, x \rbrace$ with $x$ of order $2$, and the only element of order $2$ in $C_4$ is $a^2$, which lies in $N$.
@@ -153,7 +159,7 @@ For a quotient of order $2$ the whole question is whether the non-identity coset
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.products.complement check=none -->
+<!-- unit: kind=definition id=grp.products.complement check=attacked -->
 **Definition (complement; split; section; retraction).** Let $N \trianglelefteq G$.
 
 1. A *complement* of $N$ in $G$ is a subgroup $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. If $N$ has a complement, $N$ is *complemented*, and $G$ *splits over $N$*: the extension of $G/N$ by $N$ is *split*. Then $G = N \rtimes H$ is an internal semidirect product ([[grp.products.internal-semidirect-product]]).
@@ -162,7 +168,7 @@ For a quotient of order $2$ the whole question is whether the non-identity coset
 
 *A complement is a transversal that is a subgroup.* A subgroup $H$ is a complement of $N$ exactly when it contains exactly one element of each coset of $N$. Indeed, $g \in NH$ holds exactly when $g = nh$ for some $n \in N$, $h \in H$, that is, when $h = n^{-1} g \in Ng$ for some $h \in H$; so $NH = G$ says that every coset meets $H$. And two different elements $h \ne h'$ of $H$ lie in one coset exactly when $h' h^{-1} \in N$, which gives an element $h' h^{-1} \ne e$ of $N \cap H$; conversely a non-identity $m \in N \cap H$ puts $e$ and $m$ in the coset $N$. So $N \cap H = \lbrace e \rbrace$ says that no coset meets $H$ twice.
 
-<!-- unit: kind=definition id=grp.products.crossed-homomorphism check=none -->
+<!-- unit: kind=definition id=grp.products.crossed-homomorphism check=attacked -->
 **Definition (crossed homomorphism).** Let $H$ and $N$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, $h \mapsto \varphi_h$. A *crossed homomorphism* from $H$ to $N$ is a map $d : H \to N$ with
 
 $$d(hk) = d(h)\, \varphi_h\bigl(d(k)\bigr) \qquad \text{for all } h, k \in H .$$
@@ -175,7 +181,7 @@ is a crossed homomorphism, because $\delta_n(h)\, \varphi_h(\delta_n(k)) = n\, \
 
 In this lesson the action is always conjugation inside a group $G$ containing $N$ as a normal subgroup and $H$ as a subgroup: $\varphi_h(n) = h n h^{-1}$. Then $\delta_n(h) = n h n^{-1} h^{-1}$.
 
-<!-- unit: kind=theorem id=grp.products.split-iff-section check=none -->
+<!-- unit: kind=theorem id=grp.products.split-iff-section check=attacked -->
 **Theorem (complements are images of homomorphic sections).** Let $N \trianglelefteq G$.
 
 1. If $H$ is a complement of $N$, the restriction $\pi|_H : H \to G/N$ is an isomorphism, and its inverse $s_H : G/N \to G$ is a homomorphic section with image $H$.
@@ -184,14 +190,14 @@ In this lesson the action is always conjugation inside a group $G$ containing $N
 
 So $G$ splits over $N$ exactly when $\pi$ has a homomorphic section.
 
-<!-- unit: kind=theorem id=grp.products.complements-are-isomorphic check=none -->
+<!-- unit: kind=theorem id=grp.products.complements-are-isomorphic check=attacked -->
 **Theorem (complements: isomorphic, and conjugate only through $N$).** Let $H$ be a complement of $N$ in $G$.
 
 1. $H \cong G/N$. So any two complements of $N$ are isomorphic.
 2. For every $g \in G$, the conjugate $gHg^{-1}$ is a complement of $N$.
 3. If $g = nh$ with $n \in N$ and $h \in H$, then $gHg^{-1} = nHn^{-1}$. Hence the conjugates of $H$ in $G$ are exactly the subgroups $nHn^{-1}$ with $n \in N$, and two complements of $N$ are conjugate in $G$ if and only if they are conjugate by an element of $N$.
 
-<!-- unit: kind=theorem id=grp.products.complements-and-crossed-homomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.products.complements-and-crossed-homomorphisms check=attacked -->
 **Theorem (all complements from one).** Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put
 
 $$H_d = \lbrace d(h)\, h : h \in H \rbrace .$$
@@ -203,7 +209,7 @@ $$H_d = \lbrace d(h)\, h : h \in H \rbrace .$$
 
 By [[grp.products.internal-semidirect-product]] the same holds in an external product $N \rtimes_\varphi H$ for any action $\varphi$: the complements of $\widehat{N}$ are the sets $\lbrace (d(h), h) : h \in H \rbrace$ with $d \in Z^1(H, N)$.
 
-<!-- unit: kind=theorem id=grp.products.retraction-gives-direct-factor check=none -->
+<!-- unit: kind=theorem id=grp.products.retraction-gives-direct-factor check=attacked -->
 **Theorem (retractions and direct factors).** Let $N \trianglelefteq G$. The following are equivalent.
 
 - (a) $N$ is a direct factor of $G$ ([[grp.products.direct-factor]]).
@@ -214,10 +220,10 @@ More precisely, $r \mapsto \ker r$ is a bijection from the retractions of $G$ on
 
 The hypothesis $N \trianglelefteq G$ is used: without it a retraction exists for some subgroups that are not direct factors ([[grp.products.false-retraction-without-normality]]).
 
-<!-- unit: kind=theorem id=grp.products.infinite-cyclic-quotient-splits check=none -->
+<!-- unit: kind=theorem id=grp.products.infinite-cyclic-quotient-splits check=attacked -->
 **Theorem (an infinite cyclic quotient splits).** Let $N \trianglelefteq G$ with $G/N$ infinite cyclic, and let $x \in G$ be such that $xN$ generates $G/N$. Then $\langle x \rangle$ is a complement of $N$, it is infinite cyclic, and $G = N \rtimes \langle x \rangle$. Every complement of $N$ is of this form: it is $\langle y \rangle$ for some $y$ with $yN$ a generator of $G/N$.
 
-<!-- unit: kind=theorem id=grp.products.complements-in-intermediate-and-quotient check=none -->
+<!-- unit: kind=theorem id=grp.products.complements-in-intermediate-and-quotient check=attacked -->
 **Theorem (complements in subgroups and quotients).** Let $H$ be a complement of $N$ in $G$.
 
 1. If $N \le K \le G$, then $K \cap H$ is a complement of $N$ in $K$.
@@ -228,7 +234,7 @@ So being complemented passes from $N$ to $N$ inside a larger subgroup and to $N/
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.products.split-iff-section.proof-invert-the-restricted-projection of=grp.products.split-iff-section check=none -->
+<!-- unit: kind=proof id=grp.products.split-iff-section.proof-invert-the-restricted-projection of=grp.products.split-iff-section check=attacked -->
 **Proof A of the theorem on sections: invert the projection on the complement.**
 
 *Idea.* A complement meets each coset once, so $\pi$ restricted to it is a bijection onto $G/N$; its inverse is the section. Conversely the image of a homomorphic section meets each coset once.
@@ -242,7 +248,7 @@ So being complemented passes from $N$ to $N$ inside a larger subgroup and to $N/
 *Uses.* [[grp.products.complement]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.split-iff-section.proof-through-idempotent-endomorphisms of=grp.products.split-iff-section check=none -->
+<!-- unit: kind=proof id=grp.products.split-iff-section.proof-through-idempotent-endomorphisms of=grp.products.split-iff-section check=attacked -->
 **Proof B of parts 1 and 2: through an idempotent endomorphism.**
 
 *Idea.* Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion of the previous lesson turns such an endomorphism into a semidirect decomposition, and back.
@@ -256,7 +262,7 @@ So being complemented passes from $N$ to $N$ inside a larger subgroup and to $N/
 
 **Comparing the two proofs.** Proof A works with the cosets directly and needs nothing beyond the definition of a complement. Proof B does no work with cosets at all: it moves the question to idempotent endomorphisms, where the previous lesson has already done the work. The two ideas are different: Proof A inverts a bijection, Proof B factors an endomorphism through a quotient. Proof B shows something Proof A hides, that sections, complements and idempotent endomorphisms with kernel $N$ are three descriptions of one thing. Proof A is the one that generalises to sections that are not homomorphisms: every section, homomorphic or not, has as its image a set meeting each coset once, which is where [[tech.choose-a-section-and-measure-its-failure]] starts.
 
-<!-- unit: kind=proof id=grp.products.complements-are-isomorphic.proof-conjugate-by-the-n-part of=grp.products.complements-are-isomorphic check=none -->
+<!-- unit: kind=proof id=grp.products.complements-are-isomorphic.proof-conjugate-by-the-n-part of=grp.products.complements-are-isomorphic check=attacked -->
 **Proof of the theorem on isomorphic complements: conjugate by the $N$-part.**
 
 *Idea.* Write $g = nh$ with $h$ in the complement $H$. Conjugating $H$ by $h$ does nothing, so conjugating by $g$ is conjugating by $n$.
@@ -272,7 +278,7 @@ So being complemented passes from $N$ to $N$ inside a larger subgroup and to $N/
 
 No proof by a different idea is offered. Letting $G$ act on its complements by conjugation and noting that $H$ lies in the stabiliser of $H$ gives the same factorisation $g = nh$ in other words.
 
-<!-- unit: kind=proof id=grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset of=grp.products.complements-and-crossed-homomorphisms check=none -->
+<!-- unit: kind=proof id=grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset of=grp.products.complements-and-crossed-homomorphisms check=attacked -->
 **Proof A of the theorem on crossed homomorphisms: one point in each coset.**
 
 *Idea.* The cosets of $N$ are the sets $Nh$ with $h \in H$, one for each $h$. A complement picks one point $d(h)h$ from each; multiplying two such points and moving $h$ past $d(k)$ gives the crossed rule.
@@ -306,7 +312,7 @@ By [[grp.products.complements-are-isomorphic]], part 3, $H_d$ and $H_{d'}$ are c
 *Uses.* [[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]], [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct, part by part.
 
-<!-- unit: kind=proof id=grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section of=grp.products.complements-and-crossed-homomorphisms check=none -->
+<!-- unit: kind=proof id=grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section of=grp.products.complements-and-crossed-homomorphisms check=attacked -->
 **Proof B of parts 1 and 2: compare every section with the one given by $H$.**
 
 *Idea.* Identify $G/N$ with $H$. Every section is then $h \mapsto d(h)h$ for a map $d : H \to N$, and the failure of this section to be a homomorphism, measured by $\sigma(h)\sigma(k)\sigma(hk)^{-1}$, is exactly the failure of $d$ to be crossed.
@@ -324,7 +330,7 @@ So $\sigma$ is a homomorphism, that is $f(h, k) = e$ for all $h, k$, exactly whe
 
 **Comparing the two proofs.** Both rest on the same computation, $d(h)h \cdot d(k)k = d(h)\varphi_h(d(k)) \cdot hk$, so by the standard of this library they are one idea in two packagings. Proof A works with subsets and gets the bijection of part 2 by hand from unique factorisation. Proof B gets the bijection for free from [[grp.products.split-iff-section]] and shows where crossed homomorphisms come from: they are what is left of the homomorphism condition once one homomorphic section has been fixed and the others are measured against it. That viewpoint is the one that generalises: dropping the requirement that a section be a homomorphism at all, the function $f$ becomes a factor set ([[grp.extensions.factor-set]]). Parts 3 and 4 are proved only in Proof A.
 
-<!-- unit: kind=proof id=grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction of=grp.products.retraction-gives-direct-factor check=none -->
+<!-- unit: kind=proof id=grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction of=grp.products.retraction-gives-direct-factor check=attacked -->
 **Proof A of the theorem on retractions: the kernel is the other factor.**
 
 *Idea.* The kernel $K$ of a retraction is normal, meets $N$ only in $e$, and every $g$ factors as $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$.
@@ -340,19 +346,19 @@ So $\sigma$ is a homomorphism, that is $f(h, k) = e$ for all $h, k$, exactly whe
 *Uses.* [[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].
 *Packaging.* A cycle of implications.
 
-<!-- unit: kind=proof id=grp.products.retraction-gives-direct-factor.proof-map-into-the-product of=grp.products.retraction-gives-direct-factor check=none -->
+<!-- unit: kind=proof id=grp.products.retraction-gives-direct-factor.proof-map-into-the-product of=grp.products.retraction-gives-direct-factor check=attacked -->
 **Proof B of (b) implies (a): map $G$ into $N \times G/N$.**
 
 *Idea.* A retraction and the quotient map are two homomorphisms out of $G$; together they give a homomorphism into the product, and it is an isomorphism.
 
 Let $r$ be a retraction and define $\theta : G \to N \times G/N$ by $\theta(g) = (r(g), gN)$. Both coordinates are homomorphisms, the second because $N$ is normal, so $\theta$ is a homomorphism. If $\theta(g)$ is the identity then $g \in N$ and $g = r(g) = e$; so $\theta$ is injective. Given $(n, xN)$, put $g = n\, r(x)^{-1} x$. Then $r(g) = n\, r(x)^{-1} r(x) = n$, and $gN = xN$ because $g = (n\, r(x)^{-1})\, x \in Nx = xN$. So $\theta$ is surjective, hence an isomorphism. In $N \times G/N$ the subgroups $N \times \lbrace N \rbrace$ and $\lbrace e \rbrace \times G/N$ are normal, meet only in the identity and together give the whole product ([[grp.products.factors-in-product]]). Their preimages under $\theta$ are $N$ (since $\theta(n) = (n, N)$, and $\theta(g) \in N \times \lbrace N \rbrace$ forces $g \in N$) and $\ker r$. An isomorphism carries these three properties back, so $G$ is the internal direct product of $N$ and $\ker r$. $\blacksquare$
 
-*Uses.* [[grp.products.factors-in-product]], [[grp.cosets.quotient-group]].
+*Uses.* [[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct: an explicit isomorphism.
 
 **Comparing the two proofs.** Proof A builds the other factor, $\ker r$, and checks the three conditions inside $G$. Proof B never names the other factor until the end: it shows at once that $G \cong N \times G/N$, which is more than (a) says, since it identifies the direct complement with the quotient. Proof B is the one that generalises to a map into a product of several quotients ([[tech.map-into-a-product-by-components]]); Proof A is the one that shows, when $N$ is not normal, exactly which step breaks, since without normality of $N$ it still gives $G = \ker r \rtimes N$.
 
-<!-- unit: kind=proof id=grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator of=grp.products.infinite-cyclic-quotient-splits check=none -->
+<!-- unit: kind=proof id=grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator of=grp.products.infinite-cyclic-quotient-splits check=attacked -->
 **Proof A of the theorem on infinite cyclic quotients: define the section on a generator.**
 
 *Idea.* A homomorphism out of an infinite cyclic group may send the generator anywhere, so any preimage of a generator defines a homomorphic section.
@@ -364,7 +370,7 @@ If $K$ is any complement, $\pi|_K : K \to G/N$ is an isomorphism by [[grp.produc
 *Uses.* [[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.infinite-cyclic-quotient-splits.proof-exponents-in-the-quotient of=grp.products.infinite-cyclic-quotient-splits check=none -->
+<!-- unit: kind=proof id=grp.products.infinite-cyclic-quotient-splits.proof-exponents-in-the-quotient of=grp.products.infinite-cyclic-quotient-splits check=attacked -->
 **Proof B that $\langle x \rangle$ is a complement: compare exponents in the quotient.**
 
 *Idea.* Read every equation in $G/N$, where $xN$ has infinite order and generates.
@@ -380,7 +386,7 @@ So $\langle x \rangle$ is a complement. If $x$ had finite order $m \ge 1$, then 
 
 **Comparing the two proofs.** Proof B checks the two conditions of a complement elementwise and uses the infinite order of $xN$ in the intersection step. Proof A uses it in the existence of $s$: a homomorphism out of a cyclic group of finite order $m$ may send the generator only to an element $y$ with $y^m = e$. That is exactly where a finite cyclic quotient can fail to split ([[grp.products.false-cyclic-quotient-splits]]). Proof A is the one that generalises: the same argument splits every extension whose quotient is a free group, by sending a free basis anywhere ([[grp.extensions.free-quotient-splits]]). The two proofs have different packagings of one fact, that $k \mapsto x^k N$ is injective, and are close to being one idea.
 
-<!-- unit: kind=proof id=grp.products.complements-in-intermediate-and-quotient.proof-dedekind-on-the-factorisation of=grp.products.complements-in-intermediate-and-quotient check=none -->
+<!-- unit: kind=proof id=grp.products.complements-in-intermediate-and-quotient.proof-dedekind-on-the-factorisation of=grp.products.complements-in-intermediate-and-quotient check=attacked -->
 **Proof of the theorem on subgroups and quotients: intersect the factorisation.**
 
 *Idea.* Dedekind's law lets the factorisation $G = NH$ pass to any subgroup that contains one of the two factors.
@@ -398,7 +404,7 @@ Dedekind's law ([[grp.cosets.dedekind-law]]) says: if $A \le C$ then $A(B \cap C
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.products.eg-complements-of-an-in-sn check=script -->
+<!-- unit: kind=example id=grp.products.eg-complements-of-an-in-sn check=attacked,script -->
 **Example (the complements of $A_n$ in $S_n$).** Let $n \ge 2$. A complement $H$ of $A_n$ is isomorphic to $S_n / A_n$, of order $2$ ([[grp.products.complements-are-isomorphic]]), so $H = \lbrace e, \tau \rbrace$ with $\tau$ an involution, and $H \cap A_n = \lbrace e \rbrace$ says $\tau$ is odd. Conversely, for an odd involution $\tau$, the subgroup $\langle \tau \rangle$ has order $2$, meets $A_n$ only in $e$, and $|A_n| \cdot 2 = |S_n|$, so it is a complement ([[grp.products.semidirect-finite-criterion]]). Different involutions give different subgroups. So the complements of $A_n$ correspond one to one to the odd involutions.
 
 An involution is a product of $k \ge 1$ disjoint transpositions, its sign is $(-1)^k$, and the number with exactly $k$ transpositions is $n! / (2^k\, k!\, (n - 2k)!)$. Two complements $\langle \tau \rangle$, $\langle \tau' \rangle$ are conjugate exactly when $\tau$ and $\tau'$ are, since each is the only non-identity element of its subgroup, that is, when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). So the conjugacy classes of complements correspond to the odd numbers $k$ with $2k \le n$.
@@ -409,7 +415,7 @@ An involution is a product of $k \ge 1$ disjoint transpositions, its sign is $(-
 
 From $n = 6$ on there is a second class, formed by the products of three disjoint transpositions (Exercise 7).
 
-<!-- unit: kind=example id=grp.products.eg-complements-of-klein-in-s4 check=script -->
+<!-- unit: kind=example id=grp.products.eg-complements-of-klein-in-s4 check=attacked,script -->
 **Example (the complements of $V_4$ in $S_4$).** Let $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, normal in $S_4$, and let $\mathrm{Stab}(i)$ be the stabiliser of the point $i$, a copy of $S_3$ of order $6$.
 
 *Each point stabiliser is a complement.* A product of two disjoint transpositions moves every point, so $\mathrm{Stab}(i) \cap V_4 = \lbrace e \rbrace$, and $4 \cdot 6 = 24$; by [[grp.products.semidirect-finite-criterion]] it is a complement.
@@ -418,14 +424,14 @@ From $n = 6$ on there is a second class, formed by the products of three disjoin
 
 *One class.* By [[grp.actions.stabilisers-conjugate]], $v\, \mathrm{Stab}(4)\, v^{-1} = \mathrm{Stab}(v(4))$, and the four elements of $V_4$ send $4$ to $4, 3, 2, 1$. So the four complements are conjugate, as [[grp.products.complements-are-isomorphic]] predicts, by elements of $V_4$ alone. In the language of [[grp.products.complements-and-crossed-homomorphisms]], $V_4$ is abelian, no non-identity element of $V_4$ commutes with every element of $\mathrm{Stab}(4)$, so $C_{V_4}(\mathrm{Stab}(4)) = \lbrace e \rbrace$ and the class has $[V_4 : \lbrace e \rbrace] = 4$ members.
 
-<!-- unit: kind=example id=grp.products.eg-complements-in-d4 check=script -->
+<!-- unit: kind=example id=grp.products.eg-complements-in-d4 check=attacked,script -->
 **Example (the complements of the rotations in $D_4$, by crossed homomorphisms).** Number the corners of a square $1, 2, 3, 4$ anticlockwise and let $r = (1\,2\,3\,4)$, $s = (2\,4)$, so $D_4 = \lbrace r^i s^j \rbrace$. Let $N = \langle r \rangle$, of index $2$, and $H = \langle s \rangle$, a complement. Conjugation by $s$ inverts $N$: $\varphi_s(r^i) = r^{-i}$.
 
 *Crossed homomorphisms.* A crossed homomorphism $d : H \to N$ has $d(e) = e$ and is fixed by $x = d(s) = r^i$. The crossed rule for the pair $(s, s)$ reads $e = d(s^2) = d(s)\, \varphi_s(d(s)) = r^i r^{-i}$, which holds for every $i$; the rule for pairs involving $e$ holds because $d(e) = e$. So all four choices work, and the four complements are $H_d = \lbrace e, r^i s \rbrace = \langle r^i s \rangle$, $i = 0, 1, 2, 3$. In cycles: $s = (2\,4)$ and $r^2 s = (1\,3)$ are the reflections in the diagonals, and $rs = (1\,2)(3\,4)$ and $r^3 s = (1\,4)(2\,3)$ the reflections in the lines through midpoints of opposite edges.
 
 *Classes.* The principal crossed homomorphisms are $\delta_{r^j}(s) = r^j \varphi_s(r^j)^{-1} = r^{2j}$, so $B^1(H, N) = \lbrace d : d(s) \in \lbrace e, r^2 \rbrace \rbrace$ has two elements, and $C_N(H) = \lbrace r^j : r^{-j} = r^j \rbrace = \lbrace e, r^2 \rbrace$ has index $2$ in $N$. By part 4 of [[grp.products.complements-and-crossed-homomorphisms]] there are $4 / 2 = 2$ classes of $2$: $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$. A reflection in a diagonal is never conjugate to a reflection in a line through edge midpoints, as the geometry suggests.
 
-<!-- unit: kind=example id=grp.products.eg-quaternion-in-sl2-and-gl2-f3 check=script -->
+<!-- unit: kind=example id=grp.products.eg-quaternion-in-sl2-and-gl2-f3 check=attacked,script -->
 **Example (a non-abelian normal subgroup with two classes of complements).** Work with $2 \times 2$ matrices over the field $\mathbb{F}_3$ with three elements. $GL_2(\mathbb{F}_3)$ has order $48$ and $SL_2(\mathbb{F}_3)$, the matrices of determinant $1$, has order $24$. Let
 
 $$i = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad k = ij = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix} .$$
@@ -438,17 +444,17 @@ Then $i^2 = j^2 = k^2 = -I$ and $ji = -k$, so $Q = \lbrace \pm I, \pm i, \pm j, 
 
 A second complement is $H' = \langle u, -v \rangle$: since $-I$ is central, $-v$ has order $2$, determinant $-1$, and inverts $u$. In the notation of [[grp.products.complements-and-crossed-homomorphisms]], $H' = H_d$ for the map $d(h) = I$ if $\det h = 1$ and $d(h) = -I$ if $\det h = -1$. If $H'$ were conjugate to $H$, it would be $nHn^{-1} = H_{\delta_n}$ for some $n \in Q$ (parts 2 and 3 of that theorem), so $d = \delta_n$. Then $\delta_n(u) = n u n^{-1} u^{-1} = d(u) = I$ would make $n$ commute with $u$, so $n = \pm I$, and then $\delta_n$ is trivial, contradicting $d(v) = -I$. So $H$ and $H'$ lie in different classes. Note that $Q$ is not abelian, so part 4 of the theorem does not apply; parts 2 and 3 do.
 
-*There are exactly eight complements.* A complement $K$ has order $6$; its elements of determinant $1$ form a subgroup of index at most $2$ that meets $Q$ only in $I$ and lies in $SL_2(\mathbb{F}_3)$, so it has order at most $24/8 = 3$, because $(K \cap SL_2(\mathbb{F}_3))\,Q$ has $8\,|K \cap SL_2(\mathbb{F}_3)|$ elements, all in $SL_2(\mathbb{F}_3)$; and at least $6/2 = 3$. So it is one of the four subgroups of order $3$. Every element of order $3$ in $GL_2(\mathbb{F}_3)$ has determinant $1$ (its determinant $\pm 1$ has cube $1$), so these four are all the subgroups of order $3$, and they are conjugate. The normaliser of $P$ has order $48 / 4 = 12$ ([[grp.actions.orbit-stabiliser]]), and it contains the group $\langle u, v, -I \rangle$ of order $12$, so equals it. A complement $K$ containing $P$ has $P$ as a subgroup of index $2$, hence normal in $K$, so $K$ lies in this normaliser. The subgroups of order $6$ of the normaliser that contain $P$ correspond to the subgroups of order $2$ of the quotient by $P$, which has order $4$ and is generated by the images of $v$ and $-I$, two commuting elements of order $2$; so there are three, namely $H$, $H'$ and $\langle u, -I \rangle$, and the last contains $-I \in Q$. So each subgroup of order $3$ lies in exactly two complements, and there are $4 \times 2 = 8$ complements, in two classes of four. The script confirms the count by listing all subgroups.
+*There are exactly eight complements.* A complement $K$ has order $6$; its elements of determinant $1$ form a subgroup of index at most $2$ that meets $Q$ only in $I$ and lies in $SL_2(\mathbb{F}_3)$, so it has order at most $24/8 = 3$, because $(K \cap SL_2(\mathbb{F}_3))\,Q$ has $8\,|K \cap SL_2(\mathbb{F}_3)|$ elements, all in $SL_2(\mathbb{F}_3)$; and at least $6/2 = 3$. So it is one of the four subgroups of order $3$. Every element of order $3$ in $GL_2(\mathbb{F}_3)$ has determinant $1$ (its determinant $\pm 1$ has cube $1$), so these four are all the subgroups of order $3$, and they are conjugate. The normaliser of $P$ has order $48 / 4 = 12$ ([[grp.actions.orbit-stabiliser]]), and it contains the group $\langle u, v, -I \rangle$ of order $12$, so equals it. A complement $K$ containing $P$ has $P$ as a subgroup of index $2$, hence normal in $K$, so $K$ lies in this normaliser. The subgroups of order $6$ of the normaliser that contain $P$ correspond to the subgroups of order $2$ of the quotient by $P$, which has order $4$ and is generated by the images of $v$ and $-I$, two commuting elements of order $2$; so there are three, namely $H$, $H'$ and $\langle u, -I \rangle$, and the last contains $-I \in Q$. So each subgroup of order $3$ lies in exactly two complements, and there are $4 \times 2 = 8$ complements. The class of $H$ has four of them. The other four form one class too: $C_Q(H')$ lies in $C_Q(u) = \lbrace \pm I \rbrace$ and contains it, since $-I$ is central, so by Exercise 12 the class of $H'$ also has $[Q : C_Q(H')] = 4$ members; it is disjoint from the class of $H$, so it consists of the remaining four. So the eight complements fall into exactly two classes of four. The script confirms the count and the classes by listing all subgroups.
 
-<!-- unit: kind=example id=grp.products.eg-infinite-dihedral-complements check=none -->
+<!-- unit: kind=example id=grp.products.eg-infinite-dihedral-complements check=attacked -->
 **Example (the infinite dihedral group).** Let $D_\infty$ be the group of maps of $\mathbb{Z}$ to itself of the form $x \mapsto x + k$ (translations $t_k$) and $x \mapsto -x + k$ (reflections $\rho_k$), $k \in \mathbb{Z}$, under composition ([[grp.zoo.infinite-dihedral]]). The translations form a normal subgroup $N \cong \mathbb{Z}$ of index $2$: it is the kernel of the homomorphism to $\lbrace \pm 1 \rbrace$ recording the coefficient of $x$. Each reflection has $\rho_k^2 = \mathrm{id}$, so $\langle \rho_k \rangle$ is a complement; and every complement has order $2$, so is generated by an element of order $2$ outside $N$, a reflection. So the complements are the subgroups $\langle \rho_k \rangle$, one for each $k \in \mathbb{Z}$.
 
 Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_m^{-1} = \rho_{2m - k}$, so it keeps $k$ modulo $2$, and translations reach every $k$ of the same parity. So there are two conjugacy classes: the $\rho_k$ with $k$ even, each fixing the integer $k/2$, and those with $k$ odd, which fix no integer. Crossed homomorphisms say the same: $d(\rho_0) = t_k$ may be any translation, since $t_k\, \rho_0 t_k \rho_0^{-1} = t_k t_{-k}$ is the identity; the principal ones have $\delta_{t_m}(\rho_0) = t_m t_m = t_{2m}$. So $Z^1 \cong \mathbb{Z}$, $B^1 \cong 2\mathbb{Z}$, and $Z^1/B^1$ has two elements.
 
-<!-- unit: kind=example id=grp.products.eg-integers-do-not-split check=none -->
+<!-- unit: kind=example id=grp.products.eg-integers-do-not-split check=attacked -->
 **Example (a finite cyclic quotient of $\mathbb{Z}$).** Let $n \ge 2$. The subgroup $n\mathbb{Z}$ of $\mathbb{Z}$ has no complement. A complement $H$ would be $m\mathbb{Z}$ for some $m \ge 0$. If $m \ge 1$ then $nm \in n\mathbb{Z} \cap m\mathbb{Z}$ and $nm \ne 0$; if $m = 0$ then $n\mathbb{Z} + H = n\mathbb{Z} \ne \mathbb{Z}$. Here $\mathbb{Z}/n\mathbb{Z}$ is finite cyclic; compare [[grp.products.infinite-cyclic-quotient-splits]], where the quotient is infinite cyclic and a complement always exists. The quotient, not the subgroup, decides.
 
-<!-- unit: kind=false-statement id=grp.products.false-complements-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-complements-conjugate check=attacked,script -->
 **False statement.** *Any two complements of a normal subgroup are conjugate.*
 
 *Why it is tempting.* Any two complements are isomorphic ([[grp.products.complements-are-isomorphic]]), and in $S_3$, $S_4$ and $SL_2(\mathbb{F}_3)$ above they were all conjugate. The Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) even makes them conjugate whenever $|N|$ and $[G:N]$ are coprime.
@@ -457,7 +463,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 *Where the argument fails.* An isomorphism between two complements $H$ and $K$ is given by sending $h \in H$ to the element of $K$ in the coset $Nh$, that is $h \mapsto d(h)h$; to be conjugation by one element $n$ it would need $d = \delta_n$. In $V_4$ the crossed homomorphisms from $\langle b \rangle$ to $\langle a \rangle$ are the two homomorphisms, while the only principal one is trivial, so the map $b \mapsto ab$ is not conjugation.
 
-<!-- unit: kind=false-statement id=grp.products.false-complement-passes-to-smaller-normal check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-complement-passes-to-smaller-normal check=attacked,script -->
 **False statement.** *If $N$ has a complement in $G$, then so does every normal subgroup of $G$ contained in $N$.*
 
 *Why it is tempting.* A complement passes to every subgroup containing $N$ and to every quotient by a normal subgroup inside $N$ ([[grp.products.complements-in-intermediate-and-quotient]]); one expects it to pass downwards too.
@@ -466,7 +472,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 *Where the argument fails.* To build a complement of $M$ one would combine a complement $H$ of $N$ with a complement $L$ of $M$ inside $N$. In $D_4$ there is no such $L$: $M$ has no complement even in $N = C_4$. And even when $L$ exists, the product $LH$ need not be a subgroup (Exercise 8).
 
-<!-- unit: kind=false-statement id=grp.products.false-cyclic-quotient-splits check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-cyclic-quotient-splits check=attacked,script -->
 **False statement.** *A normal subgroup with cyclic quotient, or of prime index, has a complement.*
 
 *Why it is tempting.* An infinite cyclic quotient always splits ([[grp.products.infinite-cyclic-quotient-splits]]), and a quotient of prime order "is" a cyclic group of that order, which one expects to find inside.
@@ -475,7 +481,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 *Where the argument fails.* Dropping the word "infinite" from the theorem breaks Proof A at its one step: a homomorphism from a cyclic group of order $m$ may send the generator only to an element $y$ with $y^m = e$ ([[grp.homs.homs-from-cyclic]]), and both preimages $a$, $a^3$ of the generator of $C_4/N$ have order $4$, not dividing $2$.
 
-<!-- unit: kind=false-statement id=grp.products.false-complemented-is-direct-factor check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-complemented-is-direct-factor check=attacked,script -->
 **False statement.** *A normal subgroup with a complement is a direct factor.*
 
 *Why it is tempting.* It holds in every abelian group, where the complement is automatically normal, and it holds for central subgroups (Exercise 19).
@@ -484,16 +490,16 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 *Where the argument fails.* From $G = N \rtimes H$ one wants the coordinate $nh \mapsto n$ to be a homomorphism; it is one exactly when every element of $H$ commutes with every element of $N$ (Exercise 18). By [[grp.products.retraction-gives-direct-factor]] what is needed is a retraction onto $N$, and $S_3$ has none onto $A_3$.
 
-<!-- unit: kind=false-statement id=grp.products.false-centre-has-complement check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-centre-has-complement check=attacked,script -->
 **False statement.** *The centre of a group has a complement.*
 
 *Why it is tempting.* The centre is normal and abelian and commutes with everything, and for $D_6$ it does have a complement (Exercise 2): $D_6 \cong C_2 \times S_3$.
 
-*Witness.* $Q_8$, with centre $\lbrace \pm 1 \rbrace$. A complement would have order $4$, but $-1$ is the only element of order $2$, so it lies in every non-trivial subgroup. The same happens in $SL_2(\mathbb{F}_3)$, whose centre is $\lbrace \pm I \rbrace$: $-I$ is its only element of order $2$, a complement of the centre would have order $12$, and every group of even order contains an element of order $2$; in fact $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$ at all. In general: if $G$ has exactly one element $z$ of order $2$, $z$ is central, and when $|G| / |Z(G)|$ is even no complement of $Z(G)$ can exist.
+*Witness.* $Q_8$, with centre $\lbrace \pm 1 \rbrace$. A complement would have order $4$, but $-1$ is the only element of order $2$, so it lies in every non-trivial subgroup. The same happens in $SL_2(\mathbb{F}_3)$, whose centre is $\lbrace \pm I \rbrace$: $-I$ is its only element of order $2$, a complement of the centre would have order $12$, and and every group of even order contains an element of order $2$ (Cauchy's theorem, [[grp.actions.cauchy]]). In general: if $G$ has exactly one element $z$ of order $2$, $z$ is central, and when $|G| / |Z(G)|$ is even no complement of $Z(G)$ can exist.
 
 *Where the argument fails.* "The centre commutes with everything, so $G = Z(G) \times G/Z(G)$" assumes that $G/Z(G)$ can be found as a subgroup of $G$. That is the whole question of this lesson, and [[tech.rule-out-a-complement-by-element-orders]] answers it in the negative here.
 
-<!-- unit: kind=false-statement id=grp.products.false-retraction-without-normality check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-retraction-without-normality check=attacked,script -->
 **False statement.** *If a subgroup $N \le G$ admits a retraction $r : G \to N$, then $N$ is a direct factor of $G$.*
 
 *Why it is tempting.* It is [[grp.products.retraction-gives-direct-factor]] with the hypothesis that $N$ is normal dropped, and no step of Proof A seems to use that hypothesis until the last line.
@@ -504,7 +510,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the groups $A_4$ and $Q_8$, list the proper non-trivial normal subgroups, all complements of each, and their conjugacy classes.
 
 <details>
@@ -522,7 +528,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** (a) For $D_6$, of order $12$, list the proper non-trivial normal subgroups; for each, find all complements and sort them into conjugacy classes.
 
 (b) Do the same for the dicyclic group $\mathrm{Dic}_3 = \langle a, b \rangle$ of order $12$, in which $a$ has order $6$, $b^2 = a^3$ and $b a b^{-1} = a^{-1}$; its elements are $a^i b^j$ with $0 \le i < 6$, $0 \le j \le 1$.
@@ -546,7 +552,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 *$\langle r^3 \rangle$.* A complement has order $6$, hence index $2$, hence is normal, so it is one of the three subgroups of order $6$; $\langle r \rangle$ contains $r^3$, the other two do not. Both complements are normal, so each is its own class, and $D_6$ is the internal direct product of its centre and a copy of $S_3$ in two ways.
 
-*$\langle r^2 \rangle$.* A complement has order $4$. $D_6$ has no element of order $4$, so a subgroup of order $4$ is $\lbrace e, x, y, xy \rbrace$ with $x, y$ commuting involutions. Two reflections $r^i s$, $r^j s$ commute exactly when $r^{i-j} = r^{j-i}$, that is $j = i + 3$, and their product is then $r^3$, which commutes with everything. So the subgroups of order $4$ are $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$, $i = 0, 1, 2$, and each misses $\langle r^2 \rangle$. Conjugation by $r$ sends the one with index $i$ to the one with index $i + 2$, which runs through all three.
+*$\langle r^2 \rangle$.* A complement has order $4$. $D_6$ has no element of order $4$, so a subgroup of order $4$ is $\lbrace e, x, y, xy \rbrace$ with $x, y$ commuting involutions. Its three involutions $x$, $y$, $xy$ are rotations or reflections, and the only rotation of order $2$ is $r^3$, so at least two of them are reflections. Two reflections $r^i s$, $r^j s$ commute exactly when $r^{i-j} = r^{j-i}$, that is $j = i + 3$, and their product is then $r^3$, which commutes with everything. So the subgroups of order $4$ are $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$, $i = 0, 1, 2$, and each misses $\langle r^2 \rangle$. Conjugation by $r$ sends the one with index $i$ to the one with index $i + 2$, which runs through all three.
 
 *$\langle r \rangle$.* By Exercise 6 with $n = 6$: six complements, in two classes of three.
 
@@ -554,7 +560,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 (b) *Element orders.* $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^3 = a^3$, so each $a^i b$ has order $4$, and the only element of order $2$ is $a^3$. The elements of order $3$ are $a^2$ and $a^4$.
 
-*Normal subgroups.* $\langle a^3 \rangle$ and $\langle a^2 \rangle$ are the only subgroups of orders $2$ and $3$, so they are normal. A subgroup of order $6$ contains elements of orders $2$ and $3$, hence $a^3$ and $a^2$, hence $\langle a \rangle$, which has order $6$; so $\langle a \rangle$ is the only one, and it has index $2$. The subgroups of order $4$ are $\langle a^i b \rangle = \lbrace e, a^i b, a^3, a^{i+3} b \rbrace$, $i = 0, 1, 2$, and $a (a^i b) a^{-1} = a^{i+2} b$, so they are conjugate and not normal.
+*Normal subgroups.* $\langle a^3 \rangle$ and $\langle a^2 \rangle$ are the only subgroups of orders $2$ and $3$, so they are normal. A subgroup of order $6$ contains elements of orders $2$ and $3$ ([[grp.actions.cauchy]]), hence $a^3$ and $a^2$, hence $\langle a \rangle$, which has order $6$; so $\langle a \rangle$ is the only one, and it has index $2$. The subgroups of order $4$ are $\langle a^i b \rangle = \lbrace e, a^i b, a^3, a^{i+3} b \rbrace$, $i = 0, 1, 2$, and $a (a^i b) a^{-1} = a^{i+2} b$, so they are conjugate and not normal.
 
 *Complements.* A complement of $\langle a^3 \rangle$ or of $\langle a \rangle$ would have even order, so it would contain $a^3$; none exists. The complements of $\langle a^2 \rangle$ are the subgroups of order $4$, which meet it only in $e$; they form one class. So $\mathrm{Dic}_3 = C_3 \rtimes C_4$, and it is not a semidirect product in any other way with $N$ proper and non-trivial.
 
@@ -564,7 +570,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** In each line a group $G$ is given with a normal subgroup $N$, and the quotient $G/N$ is named. Say whether $G$ splits over $N$, and if it does, whether $N$ is a direct factor.
 
 (a) $N$ of order $2$ in $C_4$; $G/N \cong C_2$.
@@ -582,7 +588,7 @@ Conjugation gives $t_m \rho_k t_m^{-1} = \rho_{k + 2m}$ and $\rho_m \rho_k \rho_
 
 (a) Not split: Case 1 of the pair. (b) Split by $\langle (1\,2) \rangle$; not direct, because $C_3 \times C_2$ is abelian and $S_3$ is not. (c) $C_6 = \lbrace 0, \dots, 5 \rbrace$ written additively, $N = \lbrace 0, 3 \rbrace$: the subgroup $\lbrace 0, 2, 4 \rbrace$ is a complement, and in an abelian group every complement is normal, so it is direct. (d) Split by $\langle (1\,2\,3) \rangle$ (Exercise 1); not direct, because $V_4 \times C_3$ is abelian and $A_4$ is not. (e) A complement would have order $4$ and contain $-1$ (Exercise 1): not split. (f) Split by $\langle s \rangle$; not direct, because $D_4$ is not abelian while $C_4 \times C_2$ is. (g) A complement would have order $2$, so it would be $\lbrace \pm 1 \rbrace$, which lies in $\langle i \rangle$: not split.
 
-In (b), (d) and (f) the reason the extension is not direct is the same: $N$ and $G/N$ are abelian, so a direct product of them would be abelian. (e) and (g) show that $Q_8$ is not a semidirect product with a proper non-trivial normal factor at all, while (f) has the same $N$ and the same quotient as (g) and does split.
+In (b), (d) and (f) the reason the extension is not direct is the same: $N$ and $G/N$ are abelian, so a direct product of them would be abelian. (e), (g) and the same argument for $\langle j \rangle$ and $\langle k \rangle$ (or Exercise 1, which treats all four) show that $Q_8$ is not a semidirect product with a proper non-trivial normal factor at all, while (f) has the same $N$ and the same quotient as (g) and does split.
 
 **Techniques.** [[tech.rule-out-a-complement-by-element-orders]].
 
@@ -590,12 +596,12 @@ In (b), (d) and (f) the reason the extension is not direct is the same: $N$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** The group $S_4$ permutes the three ways of splitting the set with elements $1, 2, 3, 4$ into two pairs,
 
 $$P_1 = \lbrace\lbrace 1, 2 \rbrace, \lbrace 3, 4 \rbrace\rbrace, \quad P_2 = \lbrace\lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace\rbrace, \quad P_3 = \lbrace\lbrace 1, 4 \rbrace, \lbrace 2, 3 \rbrace\rbrace ,$$
 
-and this gives a surjective homomorphism $\pi$ from $S_4$ onto the group $S_3$ of permutations of $\lbrace P_1, P_2, P_3 \rbrace$, with kernel $V_4$. Write down a homomorphism $s : S_3 \to S_4$ with $\pi \circ s$ the identity, say what $s$ does to the permutation exchanging $P_1$ and $P_3$, and find how many such homomorphisms there are.
+and this gives a surjective homomorphism $\pi$ from $S_4$ onto the group $S_3$ of permutations of $\lbrace P_1, P_2, P_3 \rbrace$, with kernel $V_4$. Write down a homomorphism $s : S_3 \to S_4$ with $\pi \circ s$ the identity whose image fixes the point $4$, say what $s$ does to the permutation exchanging $P_1$ and $P_3$, and find how many homomorphisms $s$ with $\pi \circ s$ the identity there are in all.
 
 <details>
 <summary>Solution</summary>
@@ -606,7 +612,7 @@ By [[grp.products.split-iff-section]] the homomorphisms $s$ with $\pi \circ s = 
 
 If $\sigma$ fixes $4$, then $\sigma$ sends the pairing in which $4$ is paired with $i$ to the pairing in which $\sigma(4) = 4$ is paired with $\sigma(i)$. So in the labels above, $\pi(\sigma)$ acts on the labels $1, 2, 3$ exactly as $\sigma$ acts on the points $1, 2, 3$. The inverse of $\pi|_{\mathrm{Stab}(4)}$ therefore sends a permutation of the pairings to the permutation of the labels it induces, fixing $4$. Exchanging $P_1$ (label $3$) and $P_3$ (label $1$) while fixing $P_2$ (label $2$) is the permutation $(1\,3)$ of the labels, so $s$ sends it to $(1\,3)$. Check: $(1\,3)$ sends $P_1$ to $\lbrace\lbrace 3, 2 \rbrace, \lbrace 1, 4 \rbrace\rbrace = P_3$ and fixes $P_2$.
 
-The other three sections are obtained by conjugating this one by the elements of $V_4$, since their images are the conjugates $v\,\mathrm{Stab}(4)\,v^{-1}$.
+The other three sections are obtained by conjugating this one by the elements of $V_4$, since their images are the conjugates $v\,\mathrm{Stab}(4)\,v^{-1}$. They send the same permutation of the pairings to other elements: the section with image $\mathrm{Stab}(2)$ also sends it to $(1\,3)$, and those with images $\mathrm{Stab}(1)$ and $\mathrm{Stab}(3)$ send it to $(2\,4)$. So without the condition that the image fix $4$, both $(1\,3)$ and $(2\,4)$ are correct answers, each for the sections named.
 
 **Techniques.** [[tech.split-with-a-section]].
 
@@ -614,7 +620,7 @@ The other three sections are obtained by conjugating this one by the elements of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** List every subgroup $K$ of $S_4$ that contains $V_4$. For each, give one complement of $V_4$ in $K$, the number of complements and the number of conjugacy classes of complements in $K$.
 
 <details>
@@ -633,7 +639,7 @@ The other three sections are obtained by conjugating this one by the elements of
 
 *The list.* The subgroups of $S_4$ containing $V_4$ correspond to the subgroups of $S_4 / V_4 \cong S_3$ ([[grp.homs.correspondence]]): the trivial one, three of order $2$, one of order $3$ and the whole group. So there are six, of orders $4$, $8$, $8$, $8$, $12$, $24$. The three of order $8$ are $V_4$ together with $V_4 t$ for a transposition $t$, and each contains the two transpositions $t$ and $t'$ with $t t' \in V_4$ and two $4$-cycles; the one of order $12$ is $A_4$.
 
-*One complement.* Since $\mathrm{Stab}(4)$ complements $V_4$ in $S_4$, part 1 of [[grp.products.complements-in-intermediate-and-quotient]] says that $K \cap \mathrm{Stab}(4)$ complements $V_4$ in $K$. For $K = \langle (1\,2\,3\,4), (1\,3) \rangle$ the elements fixing $4$ are $e$ and $(1\,3)$; for $A_4$ they are $e$, $(1\,2\,3)$, $(1\,3\,2)$. For the other two subgroups of order $8$ use a different point stabiliser, or read off a transposition they contain.
+*One complement.* Since $\mathrm{Stab}(4)$ complements $V_4$ in $S_4$, part 1 of [[grp.products.complements-in-intermediate-and-quotient]] says that $K \cap \mathrm{Stab}(4)$ complements $V_4$ in $K$. For $K = \langle (1\,2\,3\,4), (1\,3) \rangle$ the elements fixing $4$ are $e$ and $(1\,3)$; for $A_4$ they are $e$, $(1\,2\,3)$, $(1\,3\,2)$. The same intersection works for the other two subgroups of order $8$: it gives $\langle (2\,3) \rangle$ in $\langle (1\,2\,4\,3), (1\,4) \rangle$ and $\langle (1\,2) \rangle$ in $\langle (1\,3\,2\,4), (1\,2) \rangle$. The table lists $\langle (1\,4) \rangle$ for the first of these, the other complement, generated by the other transposition in that subgroup; any complement is a correct entry.
 
 *All complements.* In a subgroup $K$ of order $8$, a complement has order $2$ and is generated by an involution outside $V_4$. The elements of $K$ outside $V_4$ are two transpositions and two $4$-cycles, so there are two complements, $\langle t \rangle$ and $\langle t' \rangle$. In $\langle (1\,2\,3\,4), (1\,3) \rangle$ they are $\langle (1\,3) \rangle$ and $\langle (2\,4) \rangle$, and $(1\,2\,3\,4)(1\,3)(1\,2\,3\,4)^{-1} = (2\,4)$, so they are conjugate in $K$. For $A_4$ see Exercise 1, and for $S_4$ the example [[grp.products.eg-complements-of-klein-in-s4]].
 
@@ -643,7 +649,7 @@ The other three sections are obtained by conjugating this one by the elements of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $n \ge 3$, and let $N = \langle r \rangle$ in $D_n$. Find all complements of $N$, and the number and sizes of their conjugacy classes, for $n$ odd and for $n$ even.
 
 <details>
@@ -665,7 +671,7 @@ For the regular $n$-gon: when $n$ is odd every axis of reflection passes through
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** For $n = 6$, $7$ and $8$, find the number of complements of $A_n$ in $S_n$ and the number of their conjugacy classes.
 
 <details>
@@ -687,7 +693,7 @@ In each case all complements are isomorphic to $C_2$, yet they fall into two cla
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false? Give a proof or a witness for each.
 
 (a) Let $M \le N$ be normal subgroups of $G$. If $N$ has a complement in $G$ and $M$ has a complement in $N$, then $M$ has a complement in $G$.
@@ -711,7 +717,7 @@ In each case all complements are isomorphic to $C_2$, yet they fall into two cla
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.09 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.09 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 9.** (a) Find a group $G$ of the smallest possible order with a normal subgroup $N$ whose complements fall into exactly two conjugacy classes of different sizes. Show that no smaller group will do.
 
 (b) Find a group $G$ of the smallest possible order with a normal subgroup $N$ and a complement $H$ of $N$ such that $H \cong N$ but $H$ is not normal. Show that no smaller group will do.
@@ -731,7 +737,7 @@ In each case all complements are isomorphic to $C_2$, yet they fall into two cla
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.10 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.10 form=prove marking=judged level=1 check=attacked -->
 **Exercise 10.** (a) Show that any two non-zero subgroups of the additive group $\mathbb{Q}$ have a non-zero element in common, and deduce that the only subgroups of $\mathbb{Q}$ with a complement are $\lbrace 0 \rbrace$ and $\mathbb{Q}$.
 (b) Let $p$ be prime and $k \ge 1$. Show that the only subgroups of $C_{p^k}$ with a complement are the trivial subgroup and the whole group.
 
@@ -750,7 +756,7 @@ The same holds for $\mathbb{Z}$, by [[grp.products.eg-integers-do-not-split]]. A
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.11 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.11 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 11.** True or false? *If $N \trianglelefteq G$ and $G/N$ is isomorphic to $\mathbb{Z} \times \mathbb{Z}$, then $N$ has a complement in $G$.*
 
 <details>
@@ -778,8 +784,8 @@ so $xy \ne yx$, a contradiction.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.12 form=prove marking=judged level=2 check=none -->
-**Exercise 12.** Let $H$ be a complement of $N$ in $G$, with $N$ finite. Prove that the number of conjugates of $H$ in $G$ is $[N : C_N(H)]$, where $C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$. Deduce that when $N$ is abelian it is $|N|$ divided by the number of points of $N$ fixed by every $\varphi_h$, $h \in H$.
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.12 form=prove marking=judged level=2 check=attacked -->
+**Exercise 12.** Let $H$ be a complement of $N$ in $G$, with $N$ finite. Prove that the number of conjugates of $H$ in $G$ is $[N : C_N(H)]$, where $C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$. Deduce that it is $|N|$ divided by the number of elements of $N$ fixed by every $\varphi_h : n \mapsto hnh^{-1}$, $h \in H$.
 
 <details>
 <summary>Solution</summary>
@@ -796,7 +802,7 @@ So $H$ has $[N : C_N(H)]$ conjugates. An element $n \in N$ lies in $C_N(H)$ exac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $p$ be prime. (a) Show that every subgroup of order $p$ of $C_p \times C_p$ has exactly $p$ complements. (b) Show that every subgroup of a finite group $E$ in which every non-identity element has order $p$ and any two elements commute has a complement.
 
 <details>
@@ -816,7 +822,7 @@ More is true: a subspace of dimension $k$ in a space of dimension $n$ has exactl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a finite abelian group. Prove that every subgroup of $G$ has a complement if and only if no element of $G$ has order $p^2$ for any prime $p$, that is, if and only if the exponent of $G$ is a product of distinct primes.
 
 <details>
@@ -830,17 +836,17 @@ So these are exactly the finite abelian groups that are direct products of eleme
 
 **Techniques.** [[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]].
 
-**Where else.** The step "$x^p$ would lie in the complement" is the abelian form of [[tech.rule-out-a-complement-by-element-orders]], as in Exercise 10(b). Groups, abelian or not, in which every subgroup has a complement are called complemented groups. Elementary abelian Sylow subgroups do not suffice for a non-abelian group: in $A_4$ a subgroup of order $2$ would need a complement of order $6$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+**Where else.** The step "$x^p$ would lie in the complement" is the abelian form of [[tech.rule-out-a-complement-by-element-orders]], as in Exercise 10(b). For a subgroup $L$ that need not be normal, call a subgroup $K$ a complement of $L$ when $LK = G$ and $L \cap K = \lbrace e \rbrace$; this extends [[grp.products.complement]], which asks $L$ to be normal. Groups, abelian or not, in which every subgroup has a complement in this wider sense are called complemented groups. Elementary abelian Sylow subgroups do not suffice for a non-abelian group: in $A_4$ a subgroup of order $2$, which is not normal, would need a complement in this sense, of order $6$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Let $G$ be a finite group and $N \trianglelefteq G$ such that $G/N$ is cyclic of order $m$ with $\gcd(m, |N|) = 1$. Prove that $N$ has a complement in $G$. Deduce that a normal subgroup of prime index $p$ whose order is not divisible by $p$ has a complement.
 
 <details>
 <summary>Solution</summary>
 
-Choose $x \in G$ with $xN$ a generator of $G/N$, and let $a$ be the order of $x$. Since $x^a = e$, $(xN)^a = N$, so the order $m$ of $xN$ divides $a$; write $a = mb$. The element $x^m$ lies in $N$, because $(xN)^m = N$, and it has order $b$, because $(x^m)^j = e$ exactly when $a = mb$ divides $mj$. So $b$ divides $|N|$ by Lagrange's theorem, and $\gcd(b, m) = 1$.
+Choose $x \in G$ with $xN$ a generator of $G/N$, and let $a$ be the order of $x$. Since $x^a = e$, $(xN)^a = N$, so the order $m$ of $xN$ divides $a$; write $a = mb$. The element $x^m$ lies in $N$, because $(xN)^m = N$, and it has order $b$, because $(x^m)^j = e$ exactly when $a = mb$ divides $mj$. So $b$ divides $|N|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), and $\gcd(b, m) = 1$.
 
 Put $y = x^b$. Its order is $a / \gcd(a, b) = mb / b = m$ ([[grp.foundations.order-of-power]]), and $yN = (xN)^b$ generates $G/N$ because $\gcd(b, m) = 1$. If $y^k \in N$ then $(yN)^k = N$, so $m$ divides $k$ and $y^k = e$; so $\langle y \rangle \cap N = \lbrace e \rbrace$. Finally $|\langle y \rangle| \cdot |N| = m |N| = |G|$, so $\langle y \rangle$ is a complement ([[grp.products.semidirect-finite-criterion]]).
 
@@ -848,7 +854,7 @@ For the second statement: a group of prime order $p$ is cyclic, and $\gcd(p, |N|
 
 *Example.* In $C_{12}$, written additively, with $N = \langle 4 \rangle$ of order $3$: $x = 1$ has order $12$, $xN$ has order $4$, $b = 3$, and $y = 3$ generates the complement $\langle 3 \rangle$ of order $4$.
 
-The prime index case can also be done with an element of order $p$: by Cauchy's theorem $G$ has one, and it cannot lie in $N$, so it generates a complement.
+The prime index case can also be done with an element of order $p$: by Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has one, and it cannot lie in $N$, so it generates a complement.
 
 **Techniques.** [[tech.recognise-a-product-from-inside]].
 
@@ -856,7 +862,7 @@ The prime index case can also be done with an element of order $p$: by Cauchy's 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.16 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.16 form=compute marking=rule level=2 check=attacked -->
 **Exercise 16.** Let $D = \lbrace m / 2^j : m \in \mathbb{Z},\ j \ge 0 \rbrace$, the dyadic rationals, and let $G$ be the group of maps $f_{k, b} : D \to D$, $x \mapsto 2^k x + b$, with $k \in \mathbb{Z}$ and $b \in D$, under composition. Let $N = \lbrace f_{0, b} : b \in D \rbrace$ be the translations.
 
 (a) Show that $N$ is normal and $G/N \cong \mathbb{Z}$.
@@ -878,11 +884,11 @@ Geometrically, $f_{1, b}$ fixes exactly the point $-b$, and $\langle f_{1, b} \r
 
 **Techniques.** [[tech.show-normal-as-a-kernel]].
 
-**Where else.** The same group is the Baumslag–Solitar group with one relation $t a t^{-1} = a^2$, a standard example in [[grp.free.presentation]]; the classes of complements in [[grp.products.eg-infinite-dihedral-complements]] show that an infinite cyclic quotient may split with more than one class.
+**Where else.** The same group is the Baumslag–Solitar group with one relation $t a t^{-1} = a^2$, a standard example in [[grp.free.presentation]]; the single class here is not forced by the quotient being infinite cyclic. In $G = \mathbb{Z} \times C_2$ with $N = \lbrace 0 \rbrace \times C_2$, so that $G/N \cong \mathbb{Z}$, the subgroups $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ are both complements of $N$, by [[grp.products.infinite-cyclic-quotient-splits]], and they are different subgroups of an abelian group, so they are not conjugate. (In [[grp.products.eg-infinite-dihedral-complements]] there are also two classes, but there the infinite cyclic group is the normal subgroup and the quotient has order $2$.)
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.17 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.17 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 17.** Here is the proof that, for $N \trianglelefteq G$ with a complement $H$ and a map $d : H \to N$, the set $H_d = \lbrace d(h) h : h \in H \rbrace$ is closed under multiplication exactly when $d(hk) = d(h)\, \varphi_h(d(k))$ for all $h, k \in H$, where $\varphi_h(n) = hnh^{-1}$. One step is missing. Supply it, with its reason.
 
 > 1. Let $h, k \in H$. Then $(d(h) h)(d(k) k) = d(h)\, (h\, d(k)\, h^{-1})\, hk = d(h)\, \varphi_h(d(k)) \cdot hk$, where $d(h)\, \varphi_h(d(k)) \in N$ and $hk \in H$.
@@ -904,7 +910,7 @@ Without the step, step 3 would only follow in one direction: the product would v
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.18 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.18 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 18.** The following argument claims to show that if $N \trianglelefteq G$ has a complement $H$, then $G \cong N \times H$. Exactly one step is wrong. Which, and why?
 
 > 1. Every $g \in G$ is $nh$ for exactly one pair $(n, h) \in N \times H$.
@@ -924,7 +930,7 @@ $$nh \cdot n'h' = n\, (h n' h^{-1})\, hh', \qquad \rho(nh \cdot n'h') = n\, \var
 
 This equals $nn'$ for all choices exactly when $\varphi_h$ is the identity for every $h \in H$. A witness: in $S_3$ with $N = A_3$, $H = \langle (2\,3) \rangle$ and $r = (1\,2\,3)$, $\rho(r (2\,3)) = r$, but $(r (2\,3))^2 = e$, so $\rho$ would send the product to $e \ne r^2 = \rho(r(2\,3))\,\rho(r(2\,3))$.
 
-Steps 1, 2 and 3 are correct ([[grp.products.semidirect-unique-factorisation]]), and step 5 would be correct if step 4 were. The map $\rho$ is the retraction that [[grp.products.retraction-gives-direct-factor]] asks for, and it exists only when $N$ is a direct factor.
+Steps 1, 2 and 3 are correct ([[grp.products.semidirect-unique-factorisation]]), and step 5 would be correct if step 4 were. The map $\rho$, built from the given complement $H$, is a homomorphism only when $H$ is normal, that is, when $N$ is a direct factor with direct complement $H$; it is then the retraction that [[grp.products.retraction-gives-direct-factor]] asks for. That $N$ is a direct factor is not enough: in $S_3 \times S_3$ with $N = S_3 \times 1$ and $H$ the diagonal subgroup, $N$ is a direct factor, but $H$ does not commute with $N$ and $\rho$ is not a homomorphism.
 
 **Techniques.** None from the registry. The flaw is found by multiplying two elements in the form $nh$ and comparing.
 
@@ -932,7 +938,7 @@ Steps 1, 2 and 3 are correct ([[grp.products.semidirect-unique-factorisation]]),
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.19 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.19 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 19.** Let $N$ be a subgroup of the centre $Z(G)$ and let $H$ be a complement of $N$ in $G$. The lines below, put in the right order, prove that $H$ is normal and that $G$ is the internal direct product of $N$ and $H$. Two lines do not belong. Give the order.
 
 - A. Let $g \in G$. Since $NH = G$, write $g = nh$ with $n \in N$ and $h \in H$.
@@ -958,7 +964,7 @@ So a central subgroup with a complement is a direct factor; in particular in an 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.20 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.complements-and-splitting.20 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 20.** Let $N$ be a finite abelian group, $\alpha$ an automorphism of $N$ with $\alpha^2 = \mathrm{id}$, and $G = N \rtimes C_2$ with the generator of $C_2$ acting as $\alpha$.
 
 (a) For $N = C_4$ and $N = V_4$, and every possible $\alpha$, count the complements of $N$ in $G$ and their conjugacy classes. Tabulate.
@@ -1041,8 +1047,26 @@ Exercises 7 and 18 use none of these techniques, and Exercise 10(a) uses none; e
 
 ## Check record
 
-**Attack.** No attacker has yet read this lesson. No unit is marked `attacked`, and no objection has been raised or answered.
+**Attack.** One round so far. In round 1 an attacker read the whole lesson, re-derived the proofs and solutions, and checked the concrete claims by brute force over all subgroups (including every minimality claim, over all groups of order at most $7$ and over $D_4$ and $C_4 \times C_2$). Every unit is therefore marked `attacked`. It raised fifteen objections: one error, one gap, three unclear points and ten nits. All fifteen were accepted and fixed; none is open and no unit is disputed.
 
-**Script.** `checks/complements_and_splitting.py` lists all subgroups of each finite group it uses and asserts the concrete claims of: the pair (both cases); the examples on $A_n$ in $S_n$ for $n = 3, 4, 5$, on $V_4$ in $S_4$, on $D_4$ (including the cycles of the four reflections and the crossed homomorphisms), and on $Q_8$ in $SL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_3)$ (the matrices, the element orders, the four and eight complements, the two classes, the normaliser of order $12$ and the two complements through each subgroup of order $3$); the witnesses to all six false statements, including the minimality claims, by checking every group of order at most $7$ (cyclic groups, $V_4$, $S_3$); and the answers to Exercises 1, 2, 3, 4, 5, 7, 8, 9, 11 (by a symbolic computation with sympy), 18 and 20. These units are marked `script`.
+*Round 1.*
 
-It also asserts instances only, which do not earn the mark: the theorems on sections, on isomorphic complements, on crossed homomorphisms (including the brute-force list of crossed homomorphisms for $D_4$ and $S_4$), on retractions and on subgroups and quotients; the conjugation formulas of the example on the infinite dihedral group for $|k|, |m| \le 6$; Exercise 6 for $3 \le n \le 12$; Exercise 10 for $C_4$, $C_8$, $C_9$, $C_{25}$, $C_{27}$ and two pairs of rationals; Exercise 12 on three groups; Exercise 13 for $p = 2, 3, 5, 7$ and on $C_2^3$; Exercise 14 on fifteen abelian groups; Exercise 15 on three groups, including the example in $C_{12}$; Exercise 16 for a few values of $b$ and $c$; and Exercise 19 on $D_6$. Exercise 17 and the unit on $n\mathbb{Z}$ in $\mathbb{Z}$ have nothing finite to compute beyond what is stated; the theorem on infinite cyclic quotients has nothing finite to compute.
+1. x.grp.products.complements-and-splitting.16, **error.** The Where else cited the infinite dihedral group as an infinite cyclic quotient that splits with more than one class, but there the infinite cyclic group is the normal subgroup and the quotient has order $2$. Fixed: the witness is now $\mathbb{Z} \times C_2$ over $\lbrace 0 \rbrace \times C_2$, with the two non-conjugate complements $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$, and the infinite dihedral group is mentioned with its roles stated correctly.
+2. grp.products.eg-quaternion-in-sl2-and-gl2-f3, **gap.** The example counted eight complements and showed that the class of $H$ has four, but did not show that the other four form one class. Fixed: added that $C_Q(H') = \lbrace \pm I \rbrace$, so by Exercise 12 the class of $H'$ has four members, disjoint from the class of $H$; the script now asserts $C_Q(H')$ and the size of the class of $H'$.
+3. x.grp.products.complements-and-splitting.04, unclear. The answer to "what $s$ does to the swap of $P_1$ and $P_3$" depended on the section chosen, and the solution gave only $(1\,3)$. Fixed: the question now asks for the section whose image fixes $4$, and the solution says that the sections with images $\mathrm{Stab}(2)$, $\mathrm{Stab}(4)$ give $(1\,3)$ and those with images $\mathrm{Stab}(1)$, $\mathrm{Stab}(3)$ give $(2\,4)$; the script asserts all four.
+4. x.grp.products.complements-and-splitting.05, unclear. The solution implied that $K \cap \mathrm{Stab}(4)$ fails for two of the subgroups of order $8$; it does not. Fixed: the solution now gives $\langle (2\,3) \rangle$ and $\langle (1\,2) \rangle$ from the same intersection and says why the table's entry $\langle (1\,4) \rangle$ is also correct; the script asserts both intersections.
+5. x.grp.products.complements-and-splitting.14, unclear. The remark on complemented groups and on $A_4$ used "complement" for non-normal subgroups, which the definition does not cover. Fixed: the remark now defines a complement of an arbitrary subgroup and says that it extends [[grp.products.complement]].
+6. x.grp.products.complements-and-splitting.12, nit. The statement assumed $N$ abelian for a deduction that the solution proves without it. Fixed: the hypothesis is removed from the statement, and the action $\varphi_h$ is named there.
+7. x.grp.products.complements-and-splitting.18, nit. The solution said $\rho$ exists only when $N$ is a direct factor; it is a homomorphism exactly when the given $H$ is normal, and $N$ being a direct factor is not sufficient. Fixed, with the witness $S_3 \times S_3$ over $S_3 \times 1$ with $H$ the diagonal, which the script now checks.
+8. grp.products.eg-infinite-dihedral-complements and front matter, nit. The zoo unit for $D_\infty$ was cited but not assumed, and the assumes reason for external semidirect products named this example, which does not use one. Fixed: [[grp.zoo.infinite-dihedral]] added to `assumes`; the example removed from that reason.
+9. Front matter, assumes [[grp.classification.order-up-to-7]], nit. The reason named the wrong minimality claims and omitted Exercise 9(a). Fixed: it now names the false statement on smaller normal subgroups, Exercise 8(b) and Exercise 9(a).
+10. Cauchy's theorem, nit. It was used in Exercises 2(b) and 15 and in grp.products.false-centre-has-complement without being assumed. Fixed: [[grp.actions.cauchy]] added to `assumes` and cited at each use; [[grp.cosets.lagrange]], used by name in Exercise 15, was added as well.
+11. x.grp.products.complements-and-splitting.03, nit. The closing remark drew a conclusion about all of $Q_8$ from line (g), which treats only $\langle i \rangle$. Fixed: it now adds the same argument for $\langle j \rangle$ and $\langle k \rangle$ and points to Exercise 1; the script asserts those two cases.
+12. x.grp.products.complements-and-splitting.02, nit. Part (a) did not say why a subgroup of order $4$ contains two reflections. Fixed: added that $r^3$ is the only rotation of order $2$, so at least two of the three involutions are reflections; the script asserts it.
+13. grp.products.retraction-gives-direct-factor.proof-map-into-the-product, nit. The Uses line omitted the definitions of a retraction and of a direct factor. Fixed: [[grp.products.complement]] and [[grp.products.direct-factor]] added.
+14. Front-matter connection from grp.products.complements-in-intermediate-and-quotient, nit. `equivalent-to` was inaccurate, since part 2 is not in the cited theorem. Fixed: the relation is now `uses`, with the reason saying which parts are cited.
+15. grp.products.false-centre-has-complement, nit. The aside that $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$ was stated without a reason and is not needed. Fixed: the aside is dropped (and its assertion removed from the script).
+
+**Script.** `checks/complements_and_splitting.py` lists all subgroups of each finite group it uses and asserts the concrete claims of: the pair (both cases); the examples on $A_n$ in $S_n$ for $n = 3, 4, 5$, on $V_4$ in $S_4$, on $D_4$ (including the cycles of the four reflections and the crossed homomorphisms), and on $Q_8$ in $SL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_3)$ (the matrices, the element orders, the four and eight complements, the two classes, $C_Q(H)$ and $C_Q(H')$, the normaliser of order $12$ and the two complements through each subgroup of order $3$); the witnesses to all six false statements, including the minimality claims, by checking every group of order at most $7$ (cyclic groups, $V_4$, $S_3$); and the answers to Exercises 1, 2, 3, 4 (all four sections), 5, 7, 8, 9, 11 (by a symbolic computation with sympy), 18 (including the witness in $S_3 \times S_3$) and 20. These units are marked `script`.
+
+It also asserts instances only, which do not earn the mark: the theorems on sections, on isomorphic complements, on crossed homomorphisms (including the brute-force list of crossed homomorphisms for $D_4$ and $S_4$), on retractions and on subgroups and quotients; the conjugation formulas of the example on the infinite dihedral group for $|k|, |m| \le 6$; Exercise 6 for $3 \le n \le 12$; Exercise 10 for $C_4$, $C_8$, $C_9$, $C_{25}$, $C_{27}$ and two pairs of rationals; Exercise 12 on three groups; Exercise 13 for $p = 2, 3, 5, 7$ and on $C_2^3$; Exercise 14 on fifteen abelian groups; Exercise 15 on three groups, including the example in $C_{12}$; Exercise 16 for a few values of $b$ and $c$, and the two complements in $\mathbb{Z} \times C_2$ on a finite window; and Exercise 19 on $D_6$. Exercise 17 and the unit on $n\mathbb{Z}$ in $\mathbb{Z}$ have nothing finite to compute beyond what is stated; the theorem on infinite cyclic quotients has nothing finite to compute.

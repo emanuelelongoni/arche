@@ -283,7 +283,17 @@ for f in (f1, f2):
         assert f(m + m2, (c + c2) % 2) == (f(m, c) + f(m2, c2)) % 2
     assert f(1, 0) == 0
 assert f1(0, 1) != f2(0, 1)
+# (0, 1) has order 2 in Z x C2: it is not (0, 0), and (0, 1) + (0, 1) = (0, 0)
+assert (0, 1) != (0, 0) and (0 + 0, (1 + 1) % 2) == (0, 0)
 done("grp.free.false-free-on-image-of-a-non-injective-map")
+
+# (m, c) -> h^m is a homomorphism Z x C2 -> H sending (1, 0) to h, for H = S3 and every h (instances)
+for h in S3:
+    hp = lambda m: h ** m
+    assert hp(1) == h
+    for (m, c), (m2, c2) in product(product(range(-4, 5), C2), repeat=2):
+        assert hp(m + m2) == after(hp(m), hp(m2))
+done("grp.free.false-free-on-image-of-a-non-injective-map: every map extends", partial=True)
 
 for n in range(-6, 7):
     assert (power(W("a"), n) == ()) == (n == 0)

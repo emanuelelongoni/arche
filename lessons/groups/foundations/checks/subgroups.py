@@ -230,6 +230,9 @@ assert all(D4.mul(x, x) == D4.e for x in refl), u
 assert D4.mul(s, refl[2]) == rp[2] and D4.mul(s, s) == D4.e, u
 assert all(D4.mul(x, y) in rot for x in refl for y in refl), u
 assert D4.e not in refl, u
+refl_e = set(refl) | {D4.e}  # contains e and inverses, but s . rs = r^3 is not in it
+assert D4.e in refl_e and all(D4.inv(x) in refl_e for x in refl_e), u
+assert D4.mul(s, refl[1]) == rp[3] == perm([(1, 4, 3, 2)], 4) and rp[3] not in refl_e, u
 window = range(-60, 61)
 assert all((a + b) % 2 == 0 and (-a) % 2 == 0 for a in window if a % 2 == 0 for b in window if b % 2 == 0), u
 assert all(3 + x >= 3 for x in range(0, 100)), u

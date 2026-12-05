@@ -357,6 +357,25 @@ assert fcomm2(fy, fcomm2(fx ** -1, fz)) == fcomm2(fcomm2(fx ** -1, fz), fy) ** -
 back = {"x": fz, "z": fy, "y": fx, "g": fg}                     # x -> z -> y -> x
 assert fsub(alt1, back) == alt2 and fsub(alt2, back) == alt3
 assert fsub(alt1, cyc_sub) != alt2
+# inverting both sides of the opposite identity gives the answer, factor by factor, in reversed order
+assert alt3 ** -1 == ans1 and alt2 ** -1 == ans2 and alt1 ** -1 == ans3
+assert (alt1 * alt2 * alt3) ** -1 == ans1 * ans2 * ans3
+# the condition on the entries: the degenerate identity holds factor by factor ...
+deg1 = flconj(fy, fcomm2(fcomm2(fx, fx), fz))
+deg2, deg3 = fsub(deg1, cyc_sub), fsub(fsub(deg1, cyc_sub), cyc_sub)
+assert deg2 == flconj(fz, fcomm2(fcomm2(fy, fy), fx)) and deg3 == flconj(fx, fcomm2(fcomm2(fz, fz), fy))
+assert deg1 == fe and deg2 == fe and deg3 == fe
+# ... while no triple commutator with entries x, y, z in some order, each as letter or inverse, is e
+from itertools import permutations as _perms, product as _product
+n_entries = 0
+for order in _perms([fx, fy, fz]):
+    for signs in _product([1, -1], repeat=3):
+        a, b, c = (lt ** sg for lt, sg in zip(order, signs))
+        assert fcomm2(fcomm2(a, b), c) != fe
+        n_entries += 1
+assert n_entries == 48
+# the answer meets the condition: entries y^-1, x, z; z^-1, y, x; x^-1, z, y
+assert ans1 == flconj(fy, fcomm2(fcomm2(fy ** -1, fx), fz))
 # the two forms of rule (C2) in the "Where else" line
 assert fcomm2(fx * fy, fz) == flconj(fx, fcomm2(fy, fz)) * fcomm2(fx, fz)
 done("x.grp.nilpotent.commutator-calculus.03")
@@ -991,6 +1010,8 @@ for a, b, c in [(2, 3, 1), (1, 4, 9), (3, 0, 2), (0, 5, 7)]:      # c - ab may b
     w_part = mat_e(3, 1, 3, c - a * b)                           # (1 + e13)^(c - ab) = 1 + (c - ab) e13
     assert mat_mul(mat_mul(mat_pow(hx, a), mat_pow(hy, b)), w_part) == ((1, a, c), (0, 1, b), (0, 0, 1))
 assert mat_pow(hz, 5) == mat_e(3, 1, 3, 5)
+# a generating set of gamma_2 that is not a single generator: w^3 (w^2)^-1 = w, with (w^2)^-1 = 1 - 2 e13
+assert mat_mul(mat_pow(hz, 3), mat_e(3, 1, 3, -2)) == hz and mat_mul(mat_pow(hz, 2), mat_e(3, 1, 3, -2)) == one3
 print("ok instances: x.grp.nilpotent.commutator-calculus.12 (dihedral groups of order 16, 32, 64; integer matrices of degree 3)")
 
 # x.grp.nilpotent.commutator-calculus.15: [x^n, y] = [x, y]^n [x, y, x]^(n(n-1)/2) when gamma_4 = 1
@@ -1103,6 +1124,17 @@ for c in range(1, 5):
         dl += 1
         cur, nxt = nxt, (csub(nxt, nxt, pts) if len(nxt) > 1 else nxt)
     assert dl == c.bit_length() == {1: 1, 2: 2, 3: 2, 4: 3}[c]
+# over a finite field other than F_2: degree 4 over F_3 has order 3^6, class 3 and derived length 2
+el3, _, _, pts3 = unitriangular(4, 3)
+gens3 = [el3(i, i + 1) for i in range(1, 4)]
+U43 = gen(gens3, pts3)
+assert len(U43) == 3 ** 6
+low3 = [U43]
+while len(low3[-1]) > 1:
+    low3.append(normal_closure({comm(a, g) for a in low3[-1] for g in gens3}, gens3, pts3))
+assert len(low3) - 1 == 3
+d1 = derived(U43, gens3, pts3)
+assert len(d1) > 1 and len(csub(d1, d1, pts3)) == 1
 # the elements 1 + e_{r, r + 2^k} for degree 8 over F_2, as integer matrices reduced mod 2
 def mat_mod(m, p):
     return tuple(tuple(v % p for v in row) for row in m)
@@ -1128,7 +1160,7 @@ for c in range(2, 5):
     assert len(DC) == 2 ** (c + 2)
     ser = lower_series(DC, gens2, m + 2)
     assert len(ser) - 1 == c and len(ser[1]) > 1 and len(csub(ser[1], ser[1], m + 2)) == 1
-print("ok instances: x.grp.nilpotent.commutator-calculus.17 (for c = 1 to 5 only)")
+print("ok instances: x.grp.nilpotent.commutator-calculus.17 (for c = 1 to 5 only, and degree 4 over F_3)")
 
 # Instances for the theorems on series (not a mark of `script` for the theorems)
 C2xD4gens = [cyc(6, (1, 2, 3, 4)), cyc(6, (2, 4)), cyc(6, (5, 6))]

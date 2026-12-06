@@ -27,7 +27,7 @@ assumes:
   - id: grp.homs.aut-of-cyclic
     reason: Every example with N cyclic writes an automorphism of Z/n as multiplication by a unit modulo n.
   - id: grp.homs.homs-from-cyclic
-    reason: The statement on cyclic factors and the solutions of Exercises 6 and 11 use that a homomorphism from C_m is fixed by the image of a generator, which may be any element whose order divides m.
+    reason: The statement on cyclic factors, the example of A_4 and the solutions of Exercises 6 and 11 use that a homomorphism from C_m is fixed by the image of a generator, which may be any element whose order divides m.
   - id: grp.homs.conjugation-automorphism
     reason: Proof B of the theorem on moving powers, the example of A_4 and the solution of Exercise 10 use that conjugation by an element is an automorphism and that g -> (conjugation by g) is a homomorphism.
   - id: grp.homs.kernel-normal
@@ -47,7 +47,7 @@ assumes:
   - id: grp.cosets.centraliser
     reason: The solution of Exercise 14 computes the centraliser of N x 1.
   - id: grp.actions.class-size-is-centraliser-index
-    reason: The solution of Exercise 13 finds the size of a conjugacy class as the index of a centraliser.
+    reason: The solution of Exercise 13 checks that each class size divides the order of the group, being the index of a centraliser.
   - id: grp.actions.class-equation
     reason: The solution of Exercise 13 checks its classes against the class equation.
   - id: grp.solvable.commutator
@@ -61,7 +61,7 @@ assumes:
   - id: grp.products.order-in-product
     reason: The false statement on coordinatewise powers contrasts with the order of an element of a direct product.
   - id: grp.products.centre-of-product
-    reason: The false statement on centres contrasts with the centre of a direct product.
+    reason: The false statement on centres contrasts with the centre of a direct product, and the solution of Exercise 18(b) computes the centres of direct products.
   - id: grp.foundations.transport-of-structure
     reason: Proof B that the semidirect product is a group carries the group laws back along an injective map.
   - id: grp.foundations.subgroups-of-z
@@ -83,7 +83,7 @@ assumes:
   - id: grp.zoo.s3
     reason: The pair and several examples identify C_3 x| C_2 with S_3, the symmetries of a triangle.
   - id: grp.zoo.dn
-    reason: The example of the dihedral groups and the solutions of Exercises 15, 17 and 18 use that D_n is the group of the 2n symmetries of a regular n-gon, of which those outside the rotations are reflections, of order 2.
+    reason: The example of the dihedral groups and the solution of Exercise 18(a) use that D_n is the group of the 2n symmetries of a regular n-gon, of which those outside the rotations are reflections, of order 2.
   - id: grp.zoo.a4
     reason: The example of A_4 uses its three double transpositions and its 3-cycles.
 techniques: [tech.build-a-semidirect-product, tech.realise-inside-a-concrete-group, tech.transport-structure-along-an-isomorphism, tech.check-on-generators, tech.identify-a-quotient-by-a-surjection, tech.show-normal-as-a-kernel, tech.rewrite-to-a-normal-form, tech.pin-down-a-map-by-generator-images, tech.count-elements-by-order, tech.define-on-generators-and-check-relations, tech.drop-a-hypothesis, tech.distinguish-by-an-invariant, tech.tabulate-and-guess]
@@ -95,7 +95,7 @@ connections:
   - from: grp.products.inner-action-gives-direct-product
     rel: contrasts-with
     to: grp.products.semidirect-direct-iff-trivial-action
-    reason: The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner automorphisms that factors through a homomorphism psi from H to N (phi_h = conjugation by psi(h)) gives a group isomorphic to N x H through a different complement, as Exercise 10(b) shows for S_3 x| C_2. Without such a psi this fails, since Q_8 x| C_2 with C_2 acting as conjugation by i is not isomorphic to Q_8 x C_2.
+    reason: The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner automorphisms that factors through a homomorphism psi from H to N (phi_h = conjugation by psi(h)) gives a group isomorphic to N x H through a different complement, as Exercise 10(b) shows for S_3 x| C_2. Without such a psi it can fail; for instance Q_8 x| C_2 with C_2 acting as conjugation by i is not isomorphic to Q_8 x C_2.
   - from: grp.products.semidirect-universal-property
     rel: generalises
     to: grp.products.homs-out-of-product
@@ -118,7 +118,7 @@ connections:
     reason: Proof B places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) these maps form the normaliser of the left translations.
 checks:
   scripts: [checks/semidirect_product.py]
-  attack: {date: 2026-12-05, objections: 9, open: 0, note: "one round so far: round 1 read the whole lesson; second round pending"}
+  attack: {date: 2026-12-05, objections: 15, open: 0, note: "two rounds: round 1 read the whole lesson; round 2 the 8 changed units, the units with an error or gap in round 1, and the assumes and connections"}
 ---
 
 # The external semidirect product
@@ -840,7 +840,7 @@ So $\theta(n, h) = \alpha(n)\beta(h) = (n\, \psi(h),\ h)$ is a homomorphism $N \
 <details>
 <summary>Solution</summary>
 
-**Answer.** $C_{11} \rtimes_3 C_5$, $C_{13} \rtimes_3 C_3$ and $C_{19} \rtimes_7 C_3$. For order $15$, none exists: every such product is $C_5 \times C_3$ or $C_3 \times C_5$, which is abelian. The rule marks the three groups and the verdict "none"; the reason for the verdict is given below.
+**Answer.** For instance $C_{11} \rtimes_3 C_5$, $C_{13} \rtimes_3 C_3$ and $C_{19} \rtimes_7 C_3$. For order $15$, none exists: every such product is $C_5 \times C_3$ or $C_3 \times C_5$, which is abelian. The rule accepts any correctly constructed non-abelian group of each order, for instance $C_p \rtimes_t C_q$ with $t$ of order $q$ modulo $p$: $t \in \lbrace 3, 4, 5, 9 \rbrace$ modulo $11$ for order $55$, $t \in \lbrace 3, 9 \rbrace$ modulo $13$ for order $39$, $t \in \lbrace 7, 11 \rbrace$ modulo $19$ for order $57$; and it marks the verdict "none" for order $15$. The reason for the verdict is given below.
 
 For a prime $p$ and a prime $q$, $C_p \rtimes_t C_q$ is defined when $t$ is a unit modulo $p$ with $t^q \equiv 1$, and it is non-abelian when moreover $t \not\equiv 1$, because the action is then not trivial ([[grp.products.semidirect-abelian-iff]]). Such a $t$ is an element of order $q$ in the unit group modulo $p$, which is cyclic of order $p - 1$ ([[grp.homs.units-mod-p-cyclic]]); it exists exactly when $q$ divides $p - 1$.
 
@@ -1124,7 +1124,7 @@ Exercises 1, 3, 4, 8, 9, 12, 13, 15, 19 and 20 use no technique from the registr
 - every concrete claim of the examples [[grp.products.eg-order-21]], [[grp.products.eg-order-20-affine]], [[grp.products.eg-a4]] (including an explicit isomorphism onto $A_4$) and [[grp.products.eg-c4-by-c4]], and of the six false statements, with their witnesses;
 - the answers to Exercises 1, 4, 5 (symbolically, with sympy, for all real values), 6 (automorphism groups found by brute force), 7, 11, 12 (all homomorphisms to $C_7$ and $C_3$ found by brute force) and 13.
 
-It also checks instances only, which do not earn the mark `script`: the group axioms, the inverse and power formulas, the structure theorem, the theorems on directness, abelianness and the centre, and Proof B's embedding, in ten groups $C_n \rtimes_t C_m$ and one $S_3 \rtimes C_2$; the two theorems on commutation rules in eight groups; the isomorphisms $C_n \rtimes_{-1} C_2 \cong D_n$ for $3 \le n \le 10$ and the composition rule of the infinite dihedral group on samples ([[grp.products.eg-dihedral]]); the coprime cases of [[grp.products.eg-only-the-trivial-action]]; Exercise 2 in $C_7 \rtimes_2 C_3$; Exercise 3's witnesses; Exercise 8 for $1 \le n \le 30$; the falsity of line (e) of Exercise 9 in one group; Exercise 10 for $S_3 \rtimes C_2$; Exercises 14 to 17 in several groups; Exercise 18's isomorphisms, involution counts and centres for $n = 8, 12, 15$, its table, and its criterion for $3 \le n \le 300$; Exercise 19 in five groups; and Exercise 20 on samples. Since round 1 it also asserts the new concrete claims of [[grp.products.eg-a4]] (that $c$ has order $3$ and that conjugation by each $c^j$ maps $V$ onto itself) and of [[grp.products.false-semidirect-centre-is-product]] (that $(1, 0)$ is not central in $C_3 \rtimes_{-1} C_2$, and that $(\tau, c)$ is central in $S_3 \rtimes C_2$ with $c$ acting as conjugation by $\tau = (1\,2)$, while $Z(S_3)$ is trivial; and, on four groups, that a central $(n, e)$ has $n \in Z(N)$), and the claims about $Q_8 \rtimes C_2$ in the Connections section (only $\pm i$ induce conjugation by $i$, both of order $4$; seven involutions against three in $Q_8 \times C_2$). The theorems themselves, and Exercises 2, 3, 8, 9, 10, 14 to 20, carry no `script` mark.
+It also checks instances only, which do not earn the mark `script`: the group axioms, the inverse and power formulas, the structure theorem, the theorems on directness, abelianness and the centre, and Proof B's embedding, in ten groups $C_n \rtimes_t C_m$ and one $S_3 \rtimes C_2$; the two theorems on commutation rules in eight groups; the isomorphisms $C_n \rtimes_{-1} C_2 \cong D_n$ for $3 \le n \le 10$ and the composition rule of the infinite dihedral group on samples ([[grp.products.eg-dihedral]]); the coprime cases of [[grp.products.eg-only-the-trivial-action]]; Exercise 2 in $C_7 \rtimes_2 C_3$; Exercise 3's witnesses; Exercise 8 for $1 \le n \le 30$; the falsity of line (e) of Exercise 9 in one group; Exercise 10 for $S_3 \rtimes C_2$; Exercises 14 to 17 in several groups; Exercise 18's isomorphisms, involution counts and centres for $n = 8, 12, 15$, its table, and its criterion for $3 \le n \le 300$; Exercise 19 in five groups; and Exercise 20 on samples. Since round 1 it also asserts the new concrete claims of [[grp.products.eg-a4]] (that $c$ has order $3$ and that conjugation by each $c^j$ maps $V$ onto itself) and of [[grp.products.false-semidirect-centre-is-product]] (that $(1, 0)$ is not central in $C_3 \rtimes_{-1} C_2$, and that $(\tau, c)$ is central in $S_3 \rtimes C_2$ with $c$ acting as conjugation by $\tau = (1\,2)$, while $Z(S_3)$ is trivial; and, on four groups, that a central $(n, e)$ has $n \in Z(N)$), and the claims about $Q_8 \rtimes C_2$ in the Connections section (only $\pm i$ induce conjugation by $i$, both of order $4$; seven involutions against three in $Q_8 \times C_2$). Since round 2 it also asserts that the values of $t$ listed in the answer to Exercise 11 are exactly the elements of order $q$ modulo $p$, and that each gives a non-abelian group. The theorems themselves, and Exercises 2, 3, 8, 9, 10, 14 to 20, carry no `script` mark.
 
 **Attack, round 1 (2026-12-05).** A second agent, given only this file, read the whole lesson, re-derived every proof and solution, and recomputed with its own script the orders, centres and conjugacy classes, Exercise 1, Exercise 6(e) (by brute force), both order tables of Exercise 7, the table, involution counts and centres of Exercise 18, and $Q_8 \rtimes C_2$ against $Q_8 \times C_2$; all the concrete claims it recomputed were correct. So every unit is marked `attacked`. It raised 9 objections (2 errors, 2 unclear, 5 nits). All were accepted and fixed; none is open, and no unit is disputed.
 
@@ -1138,3 +1138,11 @@ It also checks instances only, which do not earn the mark `script`: the group ax
 8. Front matter, `assumes`; nit. Some reasons were incomplete or inaccurate. Fixed: the reason for `grp.homs.first-isomorphism` now names [[grp.products.eg-only-the-trivial-action]] and Exercise 12; that for `grp.homs.conjugation-automorphism` names Proof B of [[grp.products.commutation-rule-powers]] in place of the universal property, which does not use it; that for `grp.cosets.prime-order-cyclic` names Exercise 16, whose solution now cites it. The cancellation of $u - 1$ in Exercise 16 no longer appeals to $\mathbb{Z}/p$ being a field: the solution says that $u - 1$ is a non-zero residue and so a unit, because the $p - 1$ units modulo $p$ ([[grp.homs.units-mod-p-cyclic]]) are all the non-zero residues, and the reason for that entry names Exercise 16.
 9. [[grp.products.semidirect-structure]], part 3; nit. "For exactly one pair $(n, h)$, namely $(n, h) = (n, e)(e, h)$" used the same symbols for the element and the pair. Fixed: part 3 now says that every $g \in G$ is $(n, e)(e, h)$ for exactly one pair, namely the pair of coordinates of $g$.
 
+**Attack, round 2 (2026-12-05).** A fresh agent examined the eight units changed in round 1 ([[grp.products.semidirect-structure]], [[grp.products.eg-a4]], [[grp.products.eg-only-the-trivial-action]], [[grp.products.false-semidirect-centre-is-product]], and Exercises 9, 11, 16 and 18), which include the one unit with an error in round 1, together with the front-matter `assumes` and `connections`, the Connections bullet changed in round 1, and this record. It recomputed with its own script the table, solutions, involution counts and centres of Exercise 18, the orders of $t$ in Exercise 11, the order counts of Exercise 16 in five groups, the conjugations of the example of $A_4$ and the centre of $S_3 \rtimes C_2$; all were correct, and it confirmed that the nine round-1 fixes were made and are right. It raised 6 objections (1 unclear, 5 nits). All were accepted and fixed; none is open, and no unit is disputed.
+
+1. Front matter, the `connections` entry from [[grp.products.inner-action-gives-direct-product]]; unclear. "Without such a $\psi$ this fails" reads as a general claim that the product is then never isomorphic to $N \times H$, which is false: for $N$ a direct sum of countably many copies each of $Q_8$, $Q_8 \rtimes C_2$ (conjugation by $i$) and $C_2$, with $C_2$ acting as conjugation by $i$ in one copy of $Q_8$, no $\psi$ exists, yet $N \rtimes C_2$ and $N \times C_2$ are both isomorphic to $N$. Fixed: the entry now says "Without such a $\psi$ it can fail; for instance ..." before the $Q_8$ witness, as the Connections bullet already did.
+2. Front matter, `assumes` reason for `grp.zoo.dn`; nit. It named Exercises 15 and 17, whose solutions do not use the description of $D_n$ by rotations and reflections. Fixed: it names the example of the dihedral groups and the solution of Exercise 18(a) only.
+3. Front matter, `assumes` reason for `grp.products.centre-of-product`; nit. It did not name Exercise 18(b), which since round 1 computes centres of direct products with it. Fixed: added.
+4. Front matter, `assumes` reason for `grp.homs.homs-from-cyclic`; nit. It did not name the example of $A_4$, which since round 1 cites it. Fixed: added.
+5. Front matter, `assumes` reason for `grp.actions.class-size-is-centraliser-index`; nit. It said that Exercise 13 finds class sizes as indices of centralisers; the solution finds the classes directly and uses the unit only to check that each class size divides the order. Fixed: the reason now says that.
+6. [[x.grp.products.semidirect-product.11]], Answer; nit. With `marking=rule`, naming one $t$ per order could be read as accepting only those three groups. Fixed: the Answer now says that the rule accepts any correctly constructed non-abelian group of each order and lists every admissible $t$: $3, 4, 5, 9$ modulo $11$, $3, 9$ modulo $13$, $7, 11$ modulo $19$; the script asserts the lists.

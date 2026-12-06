@@ -251,6 +251,23 @@ for p in S4:
 assert type_counts == {(1, 1, 1, 1): 1, (2, 1, 1): 6, (2, 2): 3, (3, 1): 8, (4,): 6}
 expected = {(1, 1, 1, 1): (1, 1), (2, 1, 1): (2, -1), (2, 2): (2, 1), (3, 1): (3, 1), (4,): (4, -1)}
 assert all((order(p), sign(p)) == expected[cycle_type(p)] for p in S4)
+# signs again, by counting inversions (independent of the cycle-type formula used by sign())
+def sign_inv(p):
+    return (-1) ** sum(1 for i in range(len(p)) for j in range(i + 1, len(p)) if p[i] > p[j])
+
+
+assert all(sign_inv(p) == expected[cycle_type(p)][1] for p in S4)
+# (a_1 ... a_r) = (a_1 a_r) ... (a_1 a_3)(a_1 a_2), for every 3-cycle and 4-cycle of S_4
+for p in S4:
+    ct = cycle_type(p)
+    if ct in ((3, 1), (4,)):
+        a = [i for i in range(1, 5) if p[i - 1] != i][0]
+        cyc = [a]
+        while p[cyc[-1] - 1] != a:
+            cyc.append(p[cyc[-1] - 1])
+        trs = [P("(%d %d)" % (a, b)) for b in reversed(cyc[1:])]
+        assert mul(*trs) == p and len(trs) == len(cyc) - 1
+assert mul(P("(1 3)"), P("(1 2)")) == P("(1 2 3)")
 classes = {frozenset(conj(g, x) for g in S4) for x in S4}
 assert sorted(len(c) for c in classes) == [1, 3, 6, 6, 8]
 assert all(len({cycle_type(x) for x in c}) == 1 for c in classes)
@@ -352,6 +369,46 @@ for x in (1, 2, 3, 4):
 assert all(not any(cycle_type(h) == (2, 2) for h in H) for H in six)
 assert all(sum(order(h) == 3 for h in H) == 2 for H in six)
 done("grp.zoo.s4-subgroups-of-order-6")
+# the end of both proofs: G_x holds a transposition moving y for each y != x, and tau G_x tau^-1 = G_tau(x)
+for x in (1, 2, 3, 4):
+    for y in (1, 2, 3, 4):
+        if y != x:
+            assert any(cycle_type(h) == (2, 1, 1) and h[y - 1] != y for h in stab_point(x))
+assert all(conj_sub(t, stab_point(x)) == stab_point(t[x - 1]) for t in S4 for x in (1, 2, 3, 4))
+# the comparison after the two proofs: G_x meets A_4 in <c> for a 3-cycle c fixing x,
+# and every permutation normalising <c> fixes x (so N(<c>) = G_x), for every 3-cycle c
+for c in (p for p in S4 if order(p) == 3):
+    x = next(i for i in (1, 2, 3, 4) if c[i - 1] == i)
+    C3 = closure([c])
+    assert stab_point(x) & A4 == C3
+    assert frozenset(g for g in S4 if conj_sub(g, C3) == C3) == stab_point(x)
+done("grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six")
+
+
+def fixes_a_point(H, n):
+    return any(all(h[i - 1] == i for h in H) for i in range(1, n + 1))
+
+
+def has_long_cycle(H, n):
+    return any(cycle_type(h)[0] == n - 1 for h in H)
+
+
+# the pattern named after Proof B: a cycle of length n - 1 in H and n not dividing |H| force a fixed point
+assert all(fixes_a_point(H, 4) for H in subgroups if has_long_cycle(H, 4) and len(H) % 4 != 0)
+assert not fixes_a_point(V, 4)  # sizes 2 + 2 cover four points: divisibility alone does not force a fixed point
+S5_list = S(5)
+c4s = [g for g in S5_list if cycle_type(g)[0] == 4]
+seen5 = set()
+for g in c4s:
+    for h in S5_list:
+        H = closure([g, h], 5)
+        if H in seen5:
+            continue
+        seen5.add(H)
+        if len(H) % 5 != 0:
+            assert fixes_a_point(H, 5)
+assert {len(H) for H in seen5 if len(H) % 5 != 0} == {4, 8, 24} and {len(H) for H in seen5 if len(H) % 5 == 0} == {20, 120}
+print("ok pattern after Proof B on subgroups of order 6 (tested on S_4 and S_5)")
 
 # --- grp.zoo.s4-normal-series --------------------------------------------------
 sizes = [6, 3, 8, 6]
@@ -371,6 +428,9 @@ done("grp.zoo.s4-normal-series.proof-unions-of-classes")
 assert all(phi(mul(g, h)) == tuple(phi(g)[phi(h)[k] - 1] for k in range(3)) for g in S4 for h in S4)
 assert frozenset(g for g in S4 if phi(g) == (1, 2, 3)) == V
 assert len({phi(g) for g in S4}) == 6
+assert phi(P("(1 2)")) == (2, 1, 3) and phi(P("(1 2 3)")) == (2, 3, 1)  # order 2, order 3 on the splittings
+assert closure([phi(P("(1 2)")), phi(P("(1 2 3)"))], 3) == frozenset(S(3))
+assert sum(phi(g) == (1, 2, 3) for g in S4) == 24 // 6 == len(V)
 for x in (1, 2, 3, 4):
     Gx = stab_point(x)
     assert Gx & V == frozenset({E})
@@ -422,6 +482,9 @@ def derived(G):
 
 
 assert derived(S4) == A4 and derived(A4) == V and derived(V) == frozenset({E})
+x3, y3 = P("(1 2 3)"), P("(1 2 4)")
+assert mul(x3, y3, inv(x3), inv(y3)) == v3 and inv(y3) == P("(1 4 2)") and inv(x3) == P("(1 3 2)")
+assert is_normal(derived(A4)) and sorted((H for H in subgroups if is_normal(H) and H <= V), key=len) == [frozenset({E}), V]
 chain = [frozenset({E}), closure([v1]), V, A4, frozenset(S4)]
 for small, big in zip(chain, chain[1:]):
     assert small <= big and is_normal(small, big) and len(big) // len(small) in (2, 3)
@@ -451,13 +514,18 @@ done("grp.zoo.eg-s4-semidirect")
 t, d = P("(1 2)"), P("(1 2)(3 4)")
 assert order(t) == order(d) == 2 and all(conj(g, t) != d for g in S4)
 assert len(centraliser(t)) == 4 and len(centraliser(d)) == 8
-done("grp.zoo.false-same-order-means-conjugate")
+done("grp.zoo.false-permutations-of-equal-order-are-conjugate")
 K = reps["K"]
 assert K == frozenset(P(x) for x in ("e", "(1 2)", "(3 4)", "(1 2)(3 4)"))
 assert order_stats(K) == order_stats(V) and all(conj_sub(g, V) != K for g in S4)
 assert all(conj_sub(g, closure([t])) != closure([d]) for g in S4)
 done("grp.zoo.false-isomorphic-subgroups-are-conjugate")
 assert is_normal(V) and len(V) == 4 and 24 // len(V) == 6 and is_normal(V, A4)
+assert frozenset(g for g in S4 if phi(g) == (1, 2, 3)) == V and V not in (frozenset({E}), A4, frozenset(S4))
+assert all(N & A4 != frozenset({E}) for N in normal_subs if len(N) > 1) and V & A4 == V != A4
+for n in (3, 4, 5):
+    Sn = S(n)
+    assert [g for g in Sn if all(mul(g, h) == mul(h, g) for h in Sn)] == [ident(n)]
 done("grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two")
 invols = [p for p in S4 if order(p) == 2]
 assert len(invols) == 9 and sum(cycle_type(p) == (2, 1, 1) for p in invols) == 6
@@ -467,6 +535,10 @@ assert set(by_order) == {1, 2, 3, 4, 6, 8, 12, 24}
 assert [p for p in S4 if centraliser(p) == frozenset(S4)] == [E]
 assert all(not is_normal(H) for H in eights)
 assert not any(len(H) == 6 and H <= A4 for H in subgroups)
+# each subgroup of order 6 is some G_x and contains the three transpositions fixing x, which are odd
+for x in (1, 2, 3, 4):
+    tx = {h for h in stab_point(x) if cycle_type(h) == (2, 1, 1)}
+    assert len(tx) == 3 and all(sign(t) == -1 for t in tx)
 done("grp.zoo.false-subgroups-of-every-order-means-nilpotent")
 
 # --- exercises ----------------------------------------------------------------------
@@ -511,6 +583,16 @@ done("x.grp.zoo.symmetric-group-s4.06")
 Kx = closure([v3])
 assert is_normal(Kx, V) and is_normal(V) and not is_normal(Kx)
 assert conj(P("(1 3)"), v3) == v1 and conj(P("(1 2 3)"), v3) == v1 and not is_normal(Kx, A4)
+answers7 = {(H, Kk) for H in subgroups for Kk in subgroups
+            if Kk <= H and is_normal(Kk, H) and is_normal(H) and not is_normal(Kk)}
+assert answers7 == {(V, closure([v])) for v in (v1, v2, v3)}
+in_A4 = [H for H in subgroups if H <= A4]
+assert sorted(len(H) for H in in_A4) == [1, 2, 2, 2, 3, 3, 3, 3, 4, 12]
+assert [H for H in in_A4 if is_normal(H, A4)] == [H for H in in_A4 if is_normal(H)] and \
+    sorted(len(H) for H in in_A4 if is_normal(H, A4)) == [1, 4, 12]
+for c in listed3:
+    x = [i for i in (1, 2, 3, 4) if c[i - 1] == i][0]
+    assert all(conj(v, c) not in closure([c]) and conj(v, c)[v[x - 1] - 1] == v[x - 1] for v in (v1, v2, v3))
 done("x.grp.zoo.symmetric-group-s4.07")
 # Exercise 8
 assert theta(half_edge) == P("(1 2)") and det3(half_edge) == 1
@@ -531,6 +613,11 @@ done("x.grp.zoo.symmetric-group-s4.09")
 # Exercise 10: line F is false (commutators are even); the remark after G (every element of A_4 is a commutator in S_4)
 assert all(sign(c) == 1 for c in commutators) and not any(cycle_type(c) == (2, 1, 1) for c in commutators)
 assert commutators == set(A4)
+# each line may use only lines before it: D needs C; E needs A, B and D; A, B, C need nothing
+needs10 = {"A": set(), "B": set(), "C": set(), "D": {"C"}, "E": {"A", "B", "D"}}
+valid10 = [o for o in permutations("ABCDE") if all(needs10[l] <= set(o[:o.index(l)]) for l in o)]
+assert len(valid10) == 12 and tuple("BACDE") in valid10 and tuple("ACDBE") in valid10
+assert set(valid10) == {o for o in permutations("ABCDE") if o[-1] == "E" and o.index("C") < o.index("D")}
 done("x.grp.zoo.symmetric-group-s4.10")
 # Exercise 11
 assert [n for n in (1, 3) if n % 2 == 1 and 3 % n == 0] == [1, 3] and len(eights) == 3

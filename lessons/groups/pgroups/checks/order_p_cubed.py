@@ -350,7 +350,144 @@ for p in (2, 3, 5):
         assert invol[3:] == [5, 1]
     else:
         assert exps == [p ** 3, p * p, p, p, p * p]
-ok(U, "the five groups have order p^3; the first three are abelian and the last two not; exponents p^3, p^2, p, p, p^2 for p = 3, 5 and 8, 4, 2, 4, 4 for p = 2; D_4 and Q_8 have 5 and 1 involutions")
+
+# Completeness, by brute force, for p = 2, 3, 5. As the Check record explains, every group
+# of order p^3 is built from data (N, phi, n0): N abelian of order p^2 (Z/p^2 or F_p^2),
+# phi an automorphism of N with phi^p = 1, and n0 in N fixed by phi; the elements are the
+# pairs (m, j) standing for m b^j (0 <= j < p), with
+#   (m, i)(m', j) = (m + phi^i(m') [+ n0 if i + j >= p], i + j mod p).
+# We enumerate every such datum and find an explicit isomorphism from exactly one of the five
+# models onto the structure. A bijection f from a group M with f(xy) = f(x) f(y) for all x, y
+# carries the group law of M onto the structure, so this also proves the structure is a group
+# (associativity is in addition checked directly for p = 2, 3).
+
+def signature(order_of, els, commute):
+    stats = {}
+    for x in els:
+        stats[order_of(x)] = stats.get(order_of(x), 0) + 1
+    return (commute, tuple(sorted(stats.items())))
+
+
+def extensions(p):
+    """Yield (description, elements, mul, generators) for every datum (N, phi, n0)."""
+    n = p * p
+    # N = Z/p^2: phi is multiplication by u with u^p = 1 mod p^2
+    for u in range(n):
+        if gcd(u, p) != 1 or pow(u, p, n) != 1:
+            continue
+        upow = [pow(u, i, n) for i in range(p)]
+        for n0 in range(n):
+            if (u * n0) % n != n0:
+                continue
+            def mul(x, y, upow=upow, n0=n0):
+                i, j = x[1], y[1]
+                a = x[0] + upow[i] * y[0] + (n0 if i + j >= p else 0)
+                return (a % n, (i + j) % p)
+            yield (f"Z/{n}, u = {u}, n0 = {n0}", [(a, j) for a in range(n) for j in range(p)],
+                   mul, [(1, 0), (0, 1)])
+    # N = F_p^2: phi is a matrix A with A^p = I
+    def mm(A, B):
+        return ((A[0][0] * B[0][0] + A[0][1] * B[1][0]) % p, (A[0][0] * B[0][1] + A[0][1] * B[1][1]) % p,
+                (A[1][0] * B[0][0] + A[1][1] * B[1][0]) % p, (A[1][0] * B[0][1] + A[1][1] * B[1][1]) % p)
+    def as2(t):
+        return ((t[0], t[1]), (t[2], t[3]))
+    I4 = (1, 0, 0, 1)
+    for t in product(range(p), repeat=4):
+        if (t[0] * t[3] - t[1] * t[2]) % p == 0:
+            continue
+        pows = [I4]
+        for _ in range(p):
+            pows.append(mm(as2(pows[-1]), as2(t)))
+        if pows[p] != I4:
+            continue
+        pows = pows[:p]
+        for v0 in product(range(p), repeat=2):
+            if ((t[0] * v0[0] + t[1] * v0[1]) % p, (t[2] * v0[0] + t[3] * v0[1]) % p) != v0:
+                continue
+            def mul(x, y, pows=pows, v0=v0):
+                i, j = x[2], y[2]
+                A = pows[i]
+                c = 1 if i + j >= p else 0
+                return ((x[0] + A[0] * y[0] + A[1] * y[1] + c * v0[0]) % p,
+                        (x[1] + A[2] * y[0] + A[3] * y[1] + c * v0[1]) % p, (i + j) % p)
+            yield (f"F_{p}^2, A = {t}, n0 = {v0}", [(a, b, j) for a in range(p) for b in range(p) for j in range(p)],
+                   mul, [(1, 0, 0), (0, 1, 0), (0, 0, 1)])
+
+
+def find_iso(M, mgens, els, mul, e):
+    """An isomorphism from the model M onto the structure (els, mul), or None. Images of the
+    generators mgens are searched among elements of the same order; the map is spread along
+    right multiplication by generators and must be well defined and injective; then it is
+    checked to respect every product."""
+    order = {}
+    for x in els:
+        k, y = 1, x
+        while y != e:
+            y, k = mul(y, x), k + 1
+        order[x] = k
+    cands = [[x for x in els if order[x] == M.order(g)] for g in mgens]
+    for imgs in product(*cands):
+        f, used, queue, good = {M.e: e}, {e}, [M.e], True
+        while queue and good:
+            m = queue.pop()
+            for g, h in zip(mgens, imgs):
+                m2, img = M.mul(m, g), mul(f[m], h)
+                if m2 in f:
+                    if f[m2] != img:
+                        good = False
+                        break
+                elif img in used:
+                    good = False
+                    break
+                else:
+                    f[m2] = img
+                    used.add(img)
+                    queue.append(m2)
+        if good and len(f) == len(M) and all(f[M.mul(x, y)] == mul(f[x], f[y]) for x in M.elements for y in M.elements):
+            return f
+    return None
+
+
+MODEL_GENS = {
+    2: [[(1,)], [(1, 0), (0, 1)], [(1, 0, 0), (0, 1, 0), (0, 0, 1)], [(1, 0), (0, 1)], [(1, 0), (0, 1)]],
+}
+for p in (3, 5):
+    MODEL_GENS[p] = [[(1,)], [(1, 0), (0, 1)], [(1, 0, 0), (0, 1, 0), (0, 0, 1)], [(1, 0, 0), (0, 1, 0)], [(1, 0), (0, 1)]]
+COMPLETE = {}
+for p in (2, 3, 5):
+    Ms = GROUPS[p]
+    sigs = [signature(M.order, M.elements, M.is_abelian()) for M in Ms]
+    assert len(set(sigs)) == 5  # the models are pairwise told apart by commutativity and element orders
+    tally = [0] * 5
+    total = 0
+    for desc, els, mul, sgens in extensions(p):
+        total += 1
+        e = els[0]
+        assert all(mul(e, x) == x == mul(x, e) for x in els), desc
+        if p <= 3:
+            for x in els:
+                for y in els:
+                    xy = mul(x, y)
+                    for z in els:
+                        assert mul(xy, z) == mul(x, mul(y, z)), desc
+        order = {}
+        for x in els:
+            k, y = 1, x
+            while y != e:
+                y, k = mul(y, x), k + 1
+            order[x] = k
+        commute = all(mul(g, h) == mul(h, g) for g in sgens for h in sgens)
+        sig = signature(order.get, els, commute)
+        assert sigs.count(sig) == 1, desc
+        i = sigs.index(sig)
+        f = find_iso(Ms[i], MODEL_GENS[p][i], els, mul, e)
+        assert f is not None and len(set(f.values())) == p ** 3, desc
+        tally[i] += 1
+    assert total == {2: 16, 3: 48, 5: 190}[p] and all(t > 0 for t in tally)
+    COMPLETE[p] = (total, tally)
+ok(U, "the five groups have order p^3; the first three are abelian and the last two not; exponents p^3, p^2, p, p, p^2 for p = 3, 5 and 8, 4, 2, 4, 4 for p = 2; D_4 and Q_8 have 5 and 1 involutions; "
+      "completeness: every datum (N, phi, n0) gives a group isomorphic, by an explicit verified isomorphism, to exactly one of the five "
+      + "; ".join(f"(p = {p}: {COMPLETE[p][0]} data, per model {COMPLETE[p][1]})" for p in (2, 3, 5)))
 
 # --- recognition lemmas (instances) ------------------------------------------------------
 U = "grp.pgroups.heisenberg-recognition"
@@ -539,7 +676,14 @@ st = W.mul(s, t)
 assert W.order(st) == 9 and W.exponent() == 9
 K = frozenset(x for x in W.elements if W.power(x, 3) == W.e)
 assert W.gen(K) == W.set and len(K) < 81
-ok(U, "C_3 wr C_3 has order 81 and exponent 9; s and t have order 3 and st has order 9; the solutions of x^3 = e generate the whole group")
+def comm_subgroup(G, A, B):
+    return G.gen({G.comm(x, y) for x in A for y in B})
+g2 = comm_subgroup(W, W.set, W.set)
+g3 = comm_subgroup(W, g2, W.set)
+g4 = comm_subgroup(W, g3, W.set)
+assert len(g3) > 1 and len(g4) == 1  # class exactly 3
+assert not g2 <= W.centre()
+ok(U, "C_3 wr C_3 has order 81 and exponent 9; s and t have order 3 and st has order 9; the solutions of x^3 = e generate the whole group; class 3, with commutators not all central")
 
 # --- exercises ---------------------------------------------------------------------------
 U = "x.grp.pgroups.order-p-cubed.01"
@@ -670,6 +814,18 @@ for p in (2, 3):
             if A.order(u) == p * p and A.power(v, p) == A.e and len(set(f.values())) == p ** 3 and is_hom(A, A, f):
                 cnt += 1
     assert cnt == p ** 3 * (p - 1) ** 2
+    if p == 2:
+        # Aut(C_4 x C_2) is D_4: as permutations of the 8 elements, it is a non-abelian group
+        # of order 8 with 5 involutions
+        idx = {x: i for i, x in enumerate(A.elements)}
+        perms = []
+        for u in A.elements:
+            for v in A.elements:
+                f = {(i, j): A.m(A.power(u, i), A.power(v, j)) for i in range(4) for j in range(2)}
+                if A.order(u) == 4 and A.power(v, 2) == A.e and len(set(f.values())) == 8 and is_hom(A, A, f):
+                    perms.append(tuple(idx[f[x]] for x in A.elements))
+        AutG = perm_group(perms, 8, "Aut(C_4 x C_2)")
+        assert len(AutG) == 8 and not AutG.is_abelian() and AutG.order_stats() == {1: 1, 2: 5, 4: 2}
     # automorphisms of C_(p^3): units mod p^3
     assert sum(1 for k in range(p ** 3) if gcd(k, p) == 1) == p * p * (p - 1)
     # automorphisms of C_p^3: ordered bases of F_p^3
@@ -684,7 +840,7 @@ for p in (5,):
     o2 = sum(1 for u in A.elements if A.order(u) == p * p)
     om = [v for v in A.elements if A.power(v, p) == A.e]
     assert o2 == p ** 3 - p * p and len(om) == p * p
-ok(U, "|Aut(C_(p^2) x C_p)| = p^3 (p - 1)^2 by brute force for p = 2, 3 (8 and 108); |Aut(C_(p^3))| = p^2 (p - 1); |GL_3(F_p)| counted as ordered generating triples for p = 2, 3")
+ok(U, "|Aut(C_(p^2) x C_p)| = p^3 (p - 1)^2 by brute force for p = 2, 3 (8 and 108), and Aut(C_4 x C_2) has the order statistics of D_4 and is non-abelian; |Aut(C_(p^3))| = p^2 (p - 1); |GL_3(F_p)| counted as ordered generating triples for p = 2, 3")
 
 U = "x.grp.pgroups.order-p-cubed.14"
 for p in (2, 3, 5):
@@ -721,6 +877,16 @@ for p in (2, 3, 5):
         assert sizes == [2, 4, 8, 8, 2]
     else:
         assert sizes == [p, p * p, p ** 3, p ** 3, p * p]
+# (c): H_p = <X, Y> with X, Y of order p (p = 2, 3, 5); and for p = 2, 3 no other of the
+# five groups is generated by two elements of order p
+for p in (2, 3, 5):
+    H = heisenberg(p)
+    assert H.order((1, 0, 0)) == H.order((0, 1, 0)) == p and len(H.gen([(1, 0, 0), (0, 1, 0)])) == p ** 3
+for p in (2, 3):
+    for i, G in enumerate(GROUPS[p]):
+        op = [x for x in G.elements if G.order(x) == p]
+        two = any(len(G.gen([u, v])) == p ** 3 for u in op for v in op)
+        assert two == (i == 3)
 # order p^4: C_3 x H_3 has the non-abelian proper subgroup {0} x H_3; M_16 = C_8 x| C_2 (x -> x^5)
 # is non-abelian with every subgroup of order 8 abelian
 H3 = heisenberg(3)
@@ -734,7 +900,7 @@ assert not M16.is_abelian()
 max16 = M16.subgroups_of_order(8)
 assert len(max16) == 3
 assert all(all(M16.mul(a, b) == M16.mul(b, a) for a in H for b in H) for H in max16)
-ok(U, "order of the subgroup generated by the elements of order p: p, p^2, p^3, p^3, p^2 (p = 3, 5) and 2, 4, 8, 8, 2 (p = 2)")
+ok(U, "order of the subgroup generated by the elements of order p: p, p^2, p^3, p^3, p^2 (p = 3, 5) and 2, 4, 8, 8, 2 (p = 2); H_p = <X, Y> with X, Y of order p (p = 2, 3, 5), and among the five groups only H_p is generated by two elements of order p (p = 2, 3); C_3 x H_3 has the non-abelian subgroup H_3; M_16 is non-abelian with its 3 subgroups of order 8 abelian")
 
 U = "x.grp.pgroups.order-p-cubed.17"
 p = 3
@@ -764,7 +930,10 @@ for u in D4.elements:
         if is_iso(D4, D4, f):
             auts += 1
 assert nc == 24 and auts == 8
-ok(U, "|Aut(H_3)| = 432 = 3^2 |GL_2(F_3)|, by checking all 729 pairs (u, v); exactly the 432 non-commuting pairs give automorphisms; D_4 has 24 non-commuting pairs and 8 automorphisms")
+inv_pairs = sum(1 for u in D4.elements for v in D4.elements
+                if D4.order(u) == 2 and D4.order(v) == 2 and D4.order(D4.mul(u, v)) == 4)
+assert inv_pairs == 8
+ok(U, "|Aut(H_3)| = 432 = 3^2 |GL_2(F_3)|, by checking all 729 pairs (u, v); exactly the 432 non-commuting pairs give automorphisms; D_4 has 24 non-commuting pairs, 8 automorphisms and 8 pairs of involutions with product of order 4")
 
 U = "x.grp.pgroups.order-p-cubed.18"
 D4, Q8 = GROUPS[2][3], GROUPS[2][4]

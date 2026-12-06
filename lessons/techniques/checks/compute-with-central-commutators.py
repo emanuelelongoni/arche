@@ -7,6 +7,7 @@ Convention, as in the lesson: [x, y] = x y x^-1 y^-1.
 Prints one line per unit (or opening problem / comparison) checked.
 """
 
+import random
 from itertools import product
 from math import gcd
 
@@ -249,6 +250,23 @@ def unitriangular(n, q):
     return Group(f"U{n}(F{q})", els, lambda A, B: mat_mul(A, B, q), mat_id(n), inv)
 
 
+def heisZ_mul(x, y):
+    return (x[0] + y[0], x[1] + y[1], x[2] + y[2] + x[0] * y[1])
+
+
+def heisZ_inv(x):
+    return (-x[0], -x[1], -x[2] + x[0] * x[1])
+
+
+def heisZ_pw(x, n):
+    if n < 0:
+        x, n = heisZ_inv(x), -n
+    r = (0, 0, 0)
+    for _ in range(n):
+        r = heisZ_mul(r, x)
+    return r
+
+
 def line(uid, text):
     print(f"{uid}: {text}")
 
@@ -258,6 +276,17 @@ def power_of_product_formula(G, x, y, n):
     lhs = G.pw(G.mul(x, y), n)
     rhs = G.mul(G.mul(G.pw(x, n), G.pw(y, n)), G.pw(G.comm(y, x), n * (n - 1) // 2))
     return lhs == rhs
+
+
+def spread(G, k, seed):
+    """All of G if it has at most k elements, else k elements chosen at random (fixed seed) across G."""
+    if len(G) <= k:
+        return list(G.el)
+    return random.Random(seed).sample(G.el, k)
+
+
+def has_non_commuting_pair(G, els):
+    return any(G.mul(x, y) != G.mul(y, x) for x in els for y in els)
 
 
 def order_stats(G):
@@ -288,16 +317,21 @@ for G in CLASS_TWO:
             assert G.comm_other(x, y) == c
             # exchange rule
             assert G.mul(x, y) == G.mul(c, G.mul(y, x))
-    els = G.el if len(G) <= 125 else G.el[::7]
-    for x, y, z in product(els[:25], els[:25], els[:25]):
+    # samples spread across the group (all of it when small), so that they are not inside an abelian subgroup
+    s25, s30 = spread(G, 25, "bilinear " + G.name), spread(G, 30, "powers " + G.name)
+    assert has_non_commuting_pair(G, s25) and has_non_commuting_pair(G, s30), G.name
+    for x, y, z in product(s25, s25, s25):
         assert G.comm(G.mul(x, y), z) == G.mul(G.comm(x, z), G.comm(y, z))
         assert G.comm(x, G.mul(y, z)) == G.mul(G.comm(x, y), G.comm(x, z))
-    for x, y in product(els[:30], els[:30]):
+    for x, y in product(s30, s30):
         for m in range(-3, 5):
             for n in range(-3, 5):
                 assert G.comm(G.pw(x, m), G.pw(y, n)) == G.pw(G.comm(x, y), m * n)
             assert power_of_product_formula(G, x, y, m)
-line("the move", "rules checked on " + ", ".join(G.name for G in CLASS_TWO))
+line("the move", "exchange rule and conventions on all pairs, bilinearity and power rules on samples of 25 and 30 elements spread across each group (all elements when smaller), each sample containing a non-commuting pair, in " + ", ".join(G.name for G in CLASS_TWO))
+
+# What it gives: n(n-1)/2 is a multiple of n for odd n and not for non-zero even n
+assert all(((n * (n - 1) // 2) % n == 0) == (n % 2 == 1) for n in range(-40, 41) if n != 0)
 
 # ---------------------------------------------------------------------------
 # Problem 1: p odd, groups of order p^3: {x : x^p = e} is a subgroup.
@@ -381,8 +415,10 @@ line(uid, "power formula, centre = derived subgroup, exponent p (p = 3, 5, 7) an
 uid = "tech.compute-with-central-commutators.eg-commutator-pairing"
 for G in CLASS_TWO:
     Z = G.centre()
-    for x in G.el[:40]:
-        for y in G.el[:40]:
+    s40 = spread(G, 40, "pairing " + G.name)
+    assert has_non_commuting_pair(G, s40)
+    for x in s40:
+        for y in s40:
             c = G.comm(x, y)
             assert all(G.comm(G.mul(x, z), G.mul(y, w)) == c for z in Z for w in Z)
             assert G.comm(y, x) == G.inv(c)
@@ -412,7 +448,7 @@ for p in (3, 5):
     for x in G.el:
         for y in G.el:
             assert G.comm(x, y) == (0, 0, (x[0] * y[1] - y[0] * x[1]) % p)
-line(uid, "[x,y] depends only on cosets of Z(G), [y,x] = [x,y]^-1, exp G' | exp G/Z(G) in ten groups; G' = <[x,y]> for five 2-generated groups; Heisenberg pairing = ab' - a'b")
+line(uid, "[x,y] depends only on cosets of Z(G), [y,x] = [x,y]^-1 (on 40 elements spread across each group), exp G' | exp G/Z(G) in ten groups; G' = <[x,y]> for five 2-generated groups; Heisenberg pairing = ab' - a'b")
 
 uid = "tech.compute-with-central-commutators.eg-power-map-into-the-centre"
 for G, p in ((H3C9, 3), (M27, 3), (M125, 5), (HEIS[3], 3), (HEIS[5], 5)):
@@ -495,6 +531,7 @@ line(uid, "D8 (x = r^2) and S3 x D4 (x = (e, r)): g -> [x, g] is a homomorphism 
 
 uid = "tech.compute-with-central-commutators.false-odd-exponent-without-centrality"
 assert {S3.order(c) for c in S3.commutators()} == {1, 3}
+assert S3.commutators() <= set(S3.generated([cyc(3, (1, 2, 3))]))  # all commutators lie in A3
 x, y = cyc(3, (1, 2)), cyc(3, (1, 3))
 assert S3.pw(S3.mul(x, y), 3) == S3.e and S3.mul(S3.pw(x, 3), S3.pw(y, 3)) == S3.mul(x, y)
 assert S3.mul(x, y) == cyc(3, (1, 3, 2))
@@ -509,8 +546,24 @@ for G, x, y in ((D4, R4, S4REF), (Q8, QI, QJ)):
     assert G.pw(G.mul(x, y), 2) != G.mul(G.pw(x, 2), G.pw(y, 2))
 assert D4.pw(D4.mul(R4, S4REF), 2) == D4.e and D4.mul(D4.pw(R4, 2), D4.pw(S4REF, 2)) == D4.pw(R4, 2)
 assert Q8.pw(QK, 2) == MINUS and Q8.mul(QI, QJ) == QK and Q8.mul(Q8.pw(QI, 2), Q8.pw(QJ, 2)) == ONE
+assert D4.commutators() == {D4.e, D4.pw(R4, 2)} and set(D4.centre()) == {D4.e, D4.pw(R4, 2)}
+assert Q8.commutators() == {ONE, MINUS} and set(Q8.centre()) == {ONE, MINUS}
 assert S3.class_at_most_two() is False
-line(uid, "D4: (rs)^2 = e, r^2 s^2 = r^2; Q8: (ij)^2 = -1, i^2 j^2 = 1; both of class 2 with G' of order 2; S3 not of class 2")
+assert S3.centre() == [S3.e] and set(S3.derived()) == set(S3.generated([cyc(3, (1, 2, 3))])) and len(S3.derived()) == 3
+# what survives for p = 2: x -> x^4 is an endomorphism when commutators are central of order dividing 2;
+# D4 x C8 makes this non-vacuous (exponent 8); A4 shows that centrality cannot be dropped
+D4C8 = direct(D4, cyclic(8))
+assert D4C8.class_at_most_two() and all(D4C8.pw(c, 2) == D4C8.e for c in D4C8.commutators())
+assert D4C8.is_endo(lambda x: D4C8.pw(x, 4)) and len({D4C8.pw(x, 4) for x in D4C8.el}) == 2
+for G in (D4, Q8, C2D4):
+    assert G.is_endo(lambda x: G.pw(x, 4))
+assert all(A4.order(c) in (1, 2) for c in A4.commutators()) and not A4.class_at_most_two()
+a3, v = cyc(4, (1, 2, 3)), cyc(4, (1, 2), (3, 4))
+V4 = A4.generated([cyc(4, (1, 2), (3, 4)), cyc(4, (1, 3), (2, 4))])
+assert A4.commutators() <= V4 and len(V4) == 4
+assert A4.mul(a3, v) == cyc(4, (1, 3, 4)) and A4.pw(A4.mul(a3, v), 4) == A4.mul(a3, v)
+assert A4.mul(A4.pw(a3, 4), A4.pw(v, 4)) == a3 != A4.mul(a3, v)
+line(uid, "D4: commutators e, r^2, central; (rs)^2 = e, r^2 s^2 = r^2; Q8: commutators +-1, (ij)^2 = -1, i^2 j^2 = 1; S3: trivial centre, S3' = A3; x -> x^4 an endomorphism of D4, Q8, C2xD4, D4xC8 (image of order 2); A4: commutators in V4, not central; (123)(12)(34) = (134), its 4th power is itself, while (123)^4 ((12)(34))^4 = (123)")
 
 uid = "tech.compute-with-central-commutators.false-odd-p-without-exponent-p"
 G = H9
@@ -525,13 +578,32 @@ X, Y = (1, 0, 0), (0, 1, 0)
 c = G.comm(X, Y)
 assert c == (0, 0, 1) and G.order(c) == 9
 assert G.pw(G.mul(X, Y), 3) == (3, 3, 6) and G.mul(G.pw(X, 3), G.pw(Y, 3)) == (3, 3, 0)
+assert G.mul(X, Y) == (1, 1, 1) and G.pw(X, 3) == (3, 0, 0) and G.pw(Y, 3) == (0, 3, 0)
 assert not G.is_endo(lambda t: G.pw(t, 3))
 # the minimality argument on this group: x Z has order >= 9 and y^j in <x> Z only for 9 | j
 XZ = {G.mul(G.pw(X, i), z) for i in range(9) for z in Zs}
 assert len(XZ) == 81
 assert all((G.pw(Y, j) in XZ) == (j % 9 == 0) for j in range(30))
 assert all((G.pw(X, i) in Zs) == (i % 9 == 0) for i in range(30))
-line(uid, "U3(Z/9): order 729, class 2, [X,Y] of order 9, (XY)^3 = (3,3,6) != X^3 Y^3 = (3,3,0); cube map not an endomorphism")
+assert G.exponent() == 9 and G.is_endo(lambda t: G.pw(t, 9))
+# the power formula of eg-heisenberg-exponent over Z/9
+for x in G.el:
+    assert G.pw(x, 3) == ((3 * x[0]) % 9, (3 * x[1]) % 9, (3 * x[2] + 3 * x[0] * x[1]) % 9)
+# a second witness of the same order (named in the Check record, objection 2): Z/9 x Z/9 x Z/9 with a carry term
+def carry(g, h):
+    return (g[0] * h[1] + 3 * ((g[0] + h[0]) // 9)) % 9
+
+
+W2 = Group("W729", [(a, b, z) for a in range(9) for b in range(9) for z in range(9)],
+           lambda x, y: ((x[0] + y[0]) % 9, (x[1] + y[1]) % 9, (x[2] + y[2] + carry(x, y)) % 9), (0, 0, 0))
+PAIRS9 = [(a, b) for a in range(9) for b in range(9)]
+add9 = lambda g, h: ((g[0] + h[0]) % 9, (g[1] + h[1]) % 9)
+assert all((carry(g, h) + carry(add9(g, h), k) - carry(h, k) - carry(g, add9(h, k))) % 9 == 0
+           for g in PAIRS9 for h in PAIRS9 for k in PAIRS9)  # cocycle identity: the product is associative
+assert W2.class_at_most_two() and len(W2.centre()) == 9
+assert W2.order(W2.comm(X, Y)) == 9 and W2.pw(W2.mul(X, Y), 3) == (3, 3, 6) and W2.mul(W2.pw(X, 3), W2.pw(Y, 3)) == (3, 3, 0)
+assert W2.order(X) == 27  # so W2 is not isomorphic to U3(Z/9), which has exponent 9
+line(uid, "U3(Z/9): order 729, centre {(0,0,w)}, class 2, [X,Y] of order 9, (XY)^3 = (3,3,6) != X^3 Y^3 = (3,3,0); cube map not an endomorphism; exponent 9, so x -> x^9 is trivial; a second witness of order 729 (class 2, |Z| = 9, (XY)^3 != X^3 Y^3) has an element of order 27")
 
 # ---------------------------------------------------------------------------
 # Near techniques
@@ -556,7 +628,30 @@ assert U43.mul(C12_23, E34) != U43.mul(E34, C12_23)  # a commutator that is not 
 a3, v = cyc(4, (1, 2, 3)), cyc(4, (1, 2), (3, 4))
 assert A4.generated([A4.comm(a3, v)]) != A4.derived()
 assert len(A4.derived()) == 4 and A4.comm(a3, v) not in A4.centre() and A4.order(A4.comm(a3, v)) == 2
-line("near techniques", "3x3 unitriangular with ones has order 3 over F3, 4 over F2; 4x4 has order 9 over F3, (I+N)^3 = I+N^3 != I; U4(F3) not of class 2; in A4 <[a,b]> is smaller than A4' = V4")
+
+U42 = unitriangular(4, 2)
+
+
+def unit_plus(n, *entries):  # I + sum of E_ij, 1-based
+    M = [list(r) for r in mat_id(n)]
+    for i, j in entries:
+        M[i - 1][j - 1] = 1
+    return tuple(tuple(r) for r in M)
+
+
+QI4, QJ4 = unit_plus(4, (1, 3), (3, 4)), unit_plus(4, (1, 2), (2, 4), (3, 4))
+Q8IN = U42.generated([QI4, QJ4])
+assert len(Q8IN) == 8 and sum(1 for h in Q8IN if U42.order(h) == 2) == 1 and U42.mul(QI4, QJ4) != U42.mul(QJ4, QI4)
+assert U42.pw(QI4, 2) == U42.pw(QJ4, 2) == U42.pw(U42.mul(QI4, QJ4), 2) != U42.e  # i^2 = j^2 = k^2 = -1
+# B = xy with [x, y] commuting with x and y: 81 ways, and in each x or y has order 9
+FACT = []
+for x in U43.el:
+    y = U43.mul(U43.inv(x), B)
+    c = U43.comm(x, y)
+    if U43.mul(c, x) == U43.mul(x, c) and U43.mul(c, y) == U43.mul(y, c):
+        FACT.append((x, y))
+assert len(FACT) == 81 and all(9 in (U43.order(x), U43.order(y)) for x, y in FACT)
+line("near techniques", "3x3 unitriangular with ones has order 3 over F3, 4 over F2; 4x4 has order 9 over F3, (I+N)^3 = I+N^3 != I; U4(F3) not of class 2; B = xy with [x,y] commuting with x, y in 81 ways, each with x or y of order 9; I+E13+E34 and I+E12+E24+E34 generate a copy of Q8 in U4(F2); in A4 <[a,b]> is smaller than A4' = V4")
 
 # ---------------------------------------------------------------------------
 # Exercises
@@ -564,17 +659,34 @@ line("near techniques", "3x3 unitriangular with ones has order 3 over F3, 4 over
 uid = "x.tech.compute-with-central-commutators.01"
 G = HEIS[7]
 g, h = (2, 3, 5), (1, 4, 0)
+assert G.class_at_most_two()
+assert all(G.comm(x, y) == (0, 0, (x[0] * y[1] - y[0] * x[1]) % 7) for x in G.el for y in G.el)
 assert G.comm(g, h) == (0, 0, 5)
 assert G.comm(G.pw(g, 3), G.pw(h, 5)) == (0, 0, 5)
 assert G.pw(G.mul(g, h), 7) == G.e
+assert G.pw(G.comm(g, h), 15) == (0, 0, 75 % 7) == (0, 0, 5)
 assert G.pw(g, 4) == (1, 5, (20 + 6 * 6) % 7) == (1, 5, 0)
-line(uid, "U3(F7): [g,h] = (0,0,5), [g^3,h^5] = (0,0,5), (gh)^7 = I, g^4 = (1,5,0)")
+assert G.exponent() == 7
+line(uid, "U3(F7): commutator formula on all pairs, commutators central, [g,h] = (0,0,5), [g^3,h^5] = [g,h]^15 = (0,0,5), g^4 = (1,5,0), exponent 7, (gh)^7 = I")
 
 uid = "x.tech.compute-with-central-commutators.02"
 assert mat_order(A, 3) == 3 and mat_order(B, 3) == 9 and U43.exponent() == 9
 U33 = unitriangular(3, 3)
-assert U33.exponent() == 3
-line(uid, "3x3 and 4x4 unitriangular matrices with ones above the diagonal over F3: orders 3 and 9; U4(F3) has exponent 9 and is not of class 2")
+assert U33.exponent() == 3 and U33.class_at_most_two()
+ZERO4 = tuple(tuple(0 for _ in range(4)) for _ in range(4))
+assert mat_mul(N, N, 3) == tuple(tuple(int((i, j) in ((0, 2), (1, 3))) for j in range(4)) for i in range(4))  # N^2 = E13 + E24
+assert N3 == tuple(tuple(int((i, j) == (0, 3)) for j in range(4)) for i in range(4))  # N^3 = E14
+assert mat_pw(N, 4, 3) == ZERO4
+I_E14 = unit_plus(4, (1, 4))
+assert mat_pw(B, 3, 3) == I_E14 and mat_pw(I_E14, 3, 3) == mat_id(4) and mat_pw(B, 9, 3) == mat_id(4)
+assert U43.comm(E12, E23) == unit_plus(4, (1, 3))
+E13_ = unit_plus(4, (1, 3))
+assert U43.mul(E13_, E34) == unit_plus(4, (1, 3), (3, 4), (1, 4)) and U43.mul(E34, E13_) == unit_plus(4, (1, 3), (3, 4))
+M_ = tuple(tuple((A[i][j] - int(i == j)) % 3 for j in range(3)) for i in range(3))
+assert mat_pw(M_, 3, 3) == tuple(tuple(0 for _ in range(3)) for _ in range(3)) and A != mat_id(3)
+assert heisZ_pw((1, 1, 0), 3) == (3, 3, 3) and HEIS[3].pw((1, 1, 0), 3) == (0, 0, 0)
+assert len(FACT) == 81 and all(9 in (U43.order(x), U43.order(y)) for x, y in FACT)
+line(uid, "over F3: N^2 = E13+E24, N^3 = E14, N^4 = 0, B^3 = I+E14, B^9 = I, B of order 9; A = (1,1,0), A^3 = (3,3,3) over Z, I over F3; [I+E12, I+E23] = I+E13, which does not commute with I+E34; B = xy with [x,y] commuting with x, y in 81 ways, each with x or y of order 9")
 
 uid = "x.tech.compute-with-central-commutators.03"
 for G, p in ((D4, 2), (Q8, 2), (HEIS[3], 3), (M27, 3), (C2D4, 2), (HEIS[5], 5), (H3C3, 3)):
@@ -623,7 +735,14 @@ assert order_stats(G) == {1: 1, 2: 1, 3: 2, 4: 6, 6: 2}
 assert all(G.order((k, 1)) == 4 for k in range(6))
 assert G.pw(G.mul(a_, x_), 3) == (4, 1)
 assert G.mul(G.mul(G.pw(a_, 3), G.pw(x_, 3)), G.pw(G.comm(x_, a_), 3)) == (0, 1)
-line(uid, "Dic3: [x,a] = a^4 = a^-2 not central; orders 1:1, 2:1, 3:2, 4:6, 6:2; (ax)^3 = a^4 x but the formula gives x")
+assert G.order(a_) == 6 and G.pw(x_, 2) == G.pw(a_, 3) and G.mul(G.mul(x_, a_), G.inv(x_)) == G.inv(a_)
+assert G.mul(G.mul(x_, G.pw(a_, -2)), G.inv(x_)) == G.pw(a_, 2) != G.pw(a_, -2)
+assert all(G.mul(x_, G.pw(a_, k)) == G.mul(G.pw(a_, -k), x_) for k in range(6))
+assert all(G.order(G.pw(a_, k)) == 6 // gcd(k, 6) for k in range(6))
+assert all(G.pw(G.mul(G.pw(a_, k), x_), 2) == G.pw(a_, 3) for k in range(6))
+assert G.pw(x_, 3) == G.mul(G.pw(a_, 3), x_) and G.pw(G.comm(x_, a_), 3) == G.e
+assert {G.pw(a_, k) for k in range(6)} | {G.mul(G.pw(a_, k), x_) for k in range(6)} == set(G.el)
+line(uid, "Dic3: elements a^k, a^k b; [b,a] = a^-2, b a^-2 b^-1 = a^2, not central; b a^k = a^-k b; |a^k| = 6/gcd(k,6), (a^k b)^2 = a^3; orders 1:1, 2:1, 3:2, 4:6, 6:2; b^3 = a^3 b, [b,a]^3 = e; (ab)^3 = a^4 b but a^3 b^3 [b,a]^3 = b")
 
 uid = "x.tech.compute-with-central-commutators.07"
 for G, p in ((D4, 2), (Q8, 2), (HEIS[3], 3), (M27, 3), (HEIS[5], 5), (M125, 5)):
@@ -660,7 +779,12 @@ for p in (3, 5):
     gZ = set(G.centre())
     assert all(G.pw(x, p) in gZ for x in G.el)
     assert G.generated([(1, 0), (0, 1)]) == set(G.el)
-line(uid, "M(27), M(125): elements of order dividing p form a subgroup of order p^2; (1,0) has order p^2; x^p central for all x")
+    if p == 3:  # any two elements whose cosets generate G/Z(G) generate G
+        for x in G.el:
+            for y in G.el:
+                if len({G.mul(G.mul(G.pw(x, i), G.pw(y, j)), z) for i in range(p) for j in range(p) for z in gZ}) == len(G):
+                    assert G.comm(x, y) != G.e and G.generated([x, y]) == set(G.el)
+line(uid, "M(27), M(125): elements of order dividing p form a subgroup of order p^2; (1,0) has order p^2; x^p central for all x; in M(27) any x, y whose cosets generate G/Z(G) have [x,y] != e and generate G")
 
 uid = "x.tech.compute-with-central-commutators.11"
 for G in (D4, HEIS[3], Q8):
@@ -671,24 +795,7 @@ for G in (D4, HEIS[3], Q8):
 x, y = cyc(3, (1, 2)), cyc(3, (1, 2, 3))
 assert S3.comm(S3.pw(x, 2), y) != S3.pw(S3.comm(x, y), 2)
 assert D4.mul(R4, S4REF) != D4.mul(S4REF, R4)
-line(uid, "[x^m, y] = [x,y]^m for -5 <= m <= 5 in D4, Q8, U3(F3); fails in S3; distractor G fails in D4")
-
-
-def heisZ_mul(x, y):
-    return (x[0] + y[0], x[1] + y[1], x[2] + y[2] + x[0] * y[1])
-
-
-def heisZ_inv(x):
-    return (-x[0], -x[1], -x[2] + x[0] * x[1])
-
-
-def heisZ_pw(x, n):
-    if n < 0:
-        x, n = heisZ_inv(x), -n
-    r = (0, 0, 0)
-    for _ in range(n):
-        r = heisZ_mul(r, x)
-    return r
+line(uid, "[x^m, y] = [x,y]^m for -5 <= m <= 5 in D4, Q8, U3(F3); fails in S3; lines C and F fail in D4 for r, s")
 
 
 uid = "x.tech.compute-with-central-commutators.12"
@@ -719,11 +826,27 @@ G = H3C9
 assert G.is_endo(lambda x: G.pw(x, 3)) and len({G.pw(x, 3) for x in G.el}) == 3
 assert G.exponent() == 9 and H9.exponent() == 9 and D4.exponent() == 4 and M27.exponent() == 9
 assert all(S3.is_endo(lambda x: S3.pw(x, n)) == (n % 6 in (0, 1)) for n in range(12))
-line(uid, "x -> x^n is an endomorphism iff exp(G') divides n(n-1)/2, for 0 <= n <= 2 exp(G), in nine groups of class 2")
+assert {S3.order(d) for d in S3.derived()} == {1, 3} and not S3.is_endo(lambda x: S3.pw(x, 3))  # d = 3 divides 3
+# A4: d = exp(A4') = 2; endomorphisms exactly n = 0, 1 mod 6
+assert set(A4.derived()) == set(A4.generated([cyc(4, (1, 2), (3, 4)), cyc(4, (1, 3), (2, 4))])) and len(A4.derived()) == 4
+assert {A4.order(d) for d in A4.derived()} == {1, 2} and A4.exponent() == 6
+assert all(A4.is_endo(lambda x: A4.pw(x, n)) == (n % 6 in (0, 1)) for n in range(13))
+assert all(A4.pw(x, 6) == A4.e for x in A4.el) and (6 * 5 // 2) % 2 == 1
+assert A4.is_endo(lambda x: A4.pw(x, 7)) and (7 * 6 // 2) % 2 == 1
+assert not A4.is_endo(lambda x: A4.pw(x, 4)) and (4 * 3 // 2) % 2 == 0
+# kernel and image of an endomorphism x -> x^n: |kernel| |image| = |G| (finite G)
+for G, n in ((H3C9, 3), (HEIS[3], 3), (M27, 3), (H3C9, 4), (H3C9, 7)):
+    assert G.is_endo(lambda x: G.pw(x, n))
+    assert len([x for x in G.el if G.pw(x, n) == G.e]) * len({G.pw(x, n) for x in G.el}) == len(G)
+line(uid, "x -> x^n is an endomorphism iff exp(G') divides n(n-1)/2, for 0 <= n <= 2 exp(G), in nine groups of class 2 (U3(Z/9) on a sample of pairs); exponents of D4, U3(Z/9), U3(F3)xC9: 4, 9, 9; S3: endomorphisms n = 0, 1 mod 6, n = 3 is not one; A4: d = 2, exponent 6, endomorphisms n = 0, 1 mod 6 (n = 6, 7 with n(n-1)/2 odd; n = 4 not one); |kernel| |image| = |G| in five cases")
 
 uid = "x.tech.compute-with-central-commutators.14"
 G = HEIS[3]
 assert not G.is_abelian()
 assert all(G.pw(G.mul(x, y), 3) == G.mul(G.pw(x, 3), G.pw(y, 3)) for x in G.el for y in G.el)
 assert G.exponent() == 3
-line(uid, "U3(F3) is non-abelian and (xy)^3 = x^3 y^3 for all x, y (exponent 3)")
+assert G.comm((1, 0, 0), (0, 1, 0)) == (0, 0, 1) and G.class_at_most_two()
+assert all(G.comm(x, y) == (0, 0, (x[0] * y[1] - y[0] * x[1]) % 3) for x in G.el for y in G.el)
+assert all(G.pw(c, 3) == G.e for c in G.commutators())
+assert all(G.pw(G.mul(x, y), 3) == G.e == G.mul(G.pw(x, 3), G.pw(y, 3)) for x in G.el for y in G.el)
+line(uid, "U3(F3): commutator of (a,b,z), (a',b',z') is (0,0,ab'-a'b), [(1,0,0),(0,1,0)] = (0,0,1), commutators central of order dividing 3, (xy)^3 = x^3 y^3 = e for all x, y (exponent 3)")

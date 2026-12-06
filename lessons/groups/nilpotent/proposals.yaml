@@ -68,8 +68,51 @@ techniques:
     - tech.choose-an-extremal-object
     - tech.commute-down-a-normal-subgroup
     - tech.induct-along-a-series
+  - id: tech.split-off-hyperbolic-pairs
+    name: Split off a hyperbolic pair of a non-degenerate pairing
+    move: For a non-degenerate alternating pairing on a finite abelian group with values in a cyclic group,
+      take a of largest order and b pairing with it to an element of that order; <a, b> is C_m x C_m and
+      its orthogonal is a complement on which the pairing is again non-degenerate, so induct.
+    instances:
+    - grp.nilpotent.centre-index-square.proof-split-off-hyperbolic-pairs
+    - grp.pgroups.extraspecial-central-product-decomposition
+    - grp.nilpotent.eg-extraspecial-from-a-dot-product
+    near:
+    - tech.split-off-an-element-of-maximal-order
+    - tech.do-linear-algebra-over-fp
+    - tech.induct-on-the-order
+  - id: tech.power-automorphisms-commute
+    name: Power automorphisms commute
+    move: If two automorphisms each send every element x to a power of x, then they commute, since a(b(x))
+      = x^(mk) = b(a(x)); so a group of such automorphisms (the inner automorphisms of a Dedekind group,
+      Aut of a cyclic group) is abelian.
+    instances:
+    - grp.nilpotent.dedekind-groups.proof-power-automorphisms-commute
+    - grp.homs.aut-of-cyclic
+    near:
+    - tech.translate-into-commutator-language
+  - id: tech.build-a-group-from-a-bilinear-map
+    name: Build a group of class two from a bilinear map
+    move: 'On A x W, for abelian A, W and a biadditive beta: A x A -> W, set (a, w)(a'', w'') = (a + a'',
+      w + w'' + beta(a, a'')); this is a group of class at most 2 whose commutator is beta(a, a'') - beta(a'',
+      a), so prescribing beta prescribes the centre, the derived subgroup and the commutator pairing.'
+    instances:
+    - grp.nilpotent.generalised-heisenberg
+    - grp.nilpotent.false-centre-index-square-in-class-two
+    - grp.nilpotent.false-derived-elements-are-commutators-in-class-two
+    - x.grp.nilpotent.class-two.11
+    near:
+    - tech.build-a-semidirect-product
+    - tech.choose-a-section-and-measure-its-failure
 cross_cluster_proofs: []
-cross_links: []
+cross_links:
+  - what: 'grp.pgroups.class-two-identities and grp.pgroups.class-two-commutator-pairing (blueprint of grp.pgroups,
+      lesson class-two-and-order-p-cubed) plan the same statements as grp.nilpotent.class-two-identities
+      and grp.nilpotent.class-two-commutator-pairing. Lesson 07 states and proves them for all groups of
+      class at most 2 (not only p-groups) and records the overlap as an equivalent-to connection. Suggest
+      the pgroups lesson cite the nilpotent units instead of reproving them, or the reverse.
+  
+      '
 disputed: []
 requests:
   - what: >
@@ -127,6 +170,65 @@ requests:
   - what: 'New ids defined in the lesson that the blueprint did not plan: grp.nilpotent.coprime-orders-commute.proof-central-commutator-of-coprime-order,
       grp.nilpotent.p-nilpotent-for-all-p.proof-intersect-the-complements, grp.nilpotent.eg-p-elements-in-a4-and-s4,
       grp.nilpotent.false-coprime-commuting-in-infinite-groups (witness: the infinite dihedral group).
+  
+      '
+  - what: 'Blueprint corrections for the class-two entry of lessons/blueprint/grp.nilpotent.yaml. (1) The
+      identity (xy)^n = x^n y^n [y,x]^{n(n-1)/2} is right under [x,y] = x^-1 y^-1 x y, and it holds for
+      all integers n, not only n >= 0; the lesson states it for all n. (2) The commutator formula (0, 0,
+      b(u,v'') - b(u'',v)) of the generalised Heisenberg group is right under the cluster''s convention.
+      The lesson states the construction more generally, on A x W for any biadditive beta: A x A -> W, with
+      commutator beta(a,a'') - beta(a'',a); U x V x W is the case A = U x V, beta((u,v),(u'',v'')) = b(u,v'').
+      (3) "The exponents of G/Z(G) and of G'' are equal" is stated exactly: for every n >= 1, x^n in Z(G)
+      for all x iff g^n = e for all g in G''; so one has finite exponent iff the other does (H(Z) has neither).
+      (4) The power-map theorem is stated as an equivalence: in class at most 2, x -> x^n is an endomorphism
+      iff g^{n(n-1)/2} = e for all g in G''. (5) "For odd p the smallest witnesses have order p^{p+1}":
+      proved in the lesson for p = 3 (groups of order 27 are not witnesses; C_3 wr C_3 is, with 45 elements
+      of order dividing 3), and C_p wr C_p is shown to be a witness for every odd p; minimality for p >
+      3 rests on P. Hall''s theorem on regular p-groups, which the lesson cites without proof. (6) "Every
+      element of G'' is a commutator when G/Z(G) needs at most three generators" is proved (Exercise 12,
+      by Bezout). (7) The Dedekind proof is checked: power automorphisms commute, so Inn(G) is abelian,
+      so G/Z(G) is abelian and G'' <= Z(G); the classification of Hamiltonian groups is stated as not proved.
+      (8) Witnesses checked by script: C_2 x D_4; the group of order p^5 (32 for p = 2) with centre of index
+      p^3, which is also shown to be of the smallest order possible; the Pfaffian witness, given over Z
+      and over F_p (order 2^10 for p = 2).
+  
+      '
+  - what: 'Departures from the blueprint entry. (1) The pair uses D_4 beside M_27 (the non-abelian group
+      of order 27 and exponent 9) instead of the Heisenberg group of order 27, because in the latter (xy)^3
+      = x^3 y^3 holds only because both sides are e; in M_27 the cube map is a non-trivial homomorphism.
+      The Heisenberg group of order 27 appears in the example on small groups and in Exercises 3 and 14.
+      (2) Technique ids tech.bilinear-commutator and tech.collect-and-count-swaps are replaced by the registry
+      id tech.compute-with-central-commutators, which records both moves; tech.symplectic-form-on-a-quotient
+      by tech.do-linear-algebra-over-fp (and the proposal tech.split-off-hyperbolic-pairs above); tech.power-automorphisms
+      and tech.build-a-group-from-a-cocycle are proposed above under new names and are not used in the lesson.
+  
+      '
+  - what: 'New ids defined in lesson 07 that the blueprint did not plan: grp.nilpotent.alternating-pairing
+      (definition), grp.nilpotent.pair-d4-and-order-27, grp.nilpotent.power-map-in-class-two.proof-read-off-the-power-formula,
+      grp.nilpotent.generalised-heisenberg.proof-check-the-axioms, grp.nilpotent.eg-pairing-in-small-groups,
+      grp.nilpotent.eg-heisenberg-over-rings, grp.nilpotent.eg-extraspecial-from-a-dot-product, grp.nilpotent.eg-centre-larger-than-derived,
+      grp.nilpotent.eg-d8-not-bilinear.
+  
+      '
+  - what: 'Lesson 08 (stability-groups) departs from its blueprint entry as follows. The blueprint''s proof-unitriangular-matrices-over-endomorphisms
+      covered only n = 2 and vector spaces; it is replaced by grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth,
+      valid for every normal chain. The blueprint''s proof-stabilise-a-central-series-through-phi is written
+      as grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi, after its idea.
+      The two-step theorem uses the displacement a(g)g^-1, which agrees with the blueprint''s g^-1 a(g)
+      only when N is central. "Embeds into Hom(G, Z(G))" in central-automorphisms is an injective map of
+      sets, not a homomorphism (witness C_3). The coprime theorem is stated for chains of arbitrary subgroups.
+      Technique ids replaced by registry ids: tech.three-subgroups by tech.rotate-with-three-subgroups-lemma;
+      tech.work-in-the-semidirect-product by tech.put-group-and-automorphisms-in-one-group; tech.count-lifts-of-generators
+      by tech.let-the-group-act and tech.pin-down-a-map-by-generator-images; tech.coprime-action by tech.squeeze-by-coprime-divisibility
+      and tech.count-fixed-points-mod-p.
+  
+      '
+  - what: 'New ids defined in lesson 08 that the blueprint did not plan: grp.nilpotent.stability-group.proof-induct-up-from-the-bottom-term,
+      grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth, grp.nilpotent.stability-group-of-two-steps.proof-record-the-displacement,
+      grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset, grp.nilpotent.action-on-frattini-quotient.proof-fixed-points-in-each-coset-of-phi,
+      grp.nilpotent.false-two-steps-are-homomorphisms, grp.nilpotent.false-central-automorphisms-homomorphic-to-hom,
+      grp.nilpotent.eg-stability-group-of-a-flag, grp.nilpotent.eg-two-step-stability-groups, grp.nilpotent.eg-central-automorphisms-of-small-groups,
+      grp.nilpotent.eg-q8-on-its-frattini-quotient, grp.nilpotent.eg-aut-of-c2-x-c4, grp.nilpotent.pair-unitriangular-and-inner-d4.
   
       '
 notes: []

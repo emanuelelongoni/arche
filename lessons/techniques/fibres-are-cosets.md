@@ -9,7 +9,7 @@ near:
   - tech.compute-order-by-orbit-and-stabiliser
 checks:
   scripts: [checks/fibres-are-cosets.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 20, open: 0}
 ---
 
 # The fibres are cosets
@@ -35,7 +35,7 @@ Only one matrix of determinant $3$ had to be written down.
 
 </details>
 
-**Problem 2** (from [[grp.actions.transporter-is-coset]]). Let $c$ be the $7$-cycle $(0\,1\,2\,3\,4\,5\,6)$, a permutation of the set $\lbrace 0, 1, \dots, 6 \rbrace$. Find every permutation $\sigma$ of this set with $\sigma c \sigma^{-1} = c^2$.
+**Problem 2** (from [[grp.permutations.conjugacy-is-cycle-type]]). Let $c$ be the $7$-cycle $(0\,1\,2\,3\,4\,5\,6)$, a permutation of the set $\lbrace 0, 1, \dots, 6 \rbrace$. Find every permutation $\sigma$ of this set with $\sigma c \sigma^{-1} = c^2$.
 
 <details>
 <summary>Solution</summary>
@@ -52,7 +52,7 @@ The group $S$ of all permutations of the seven points acts on itself by conjugat
 
 </details>
 
-**Problem 3** (from [[grp.homs.fibres-of-homomorphism]]). Find every integer $x$ with $0 \le x \le 34$ and $x^2 \equiv 4 \pmod{35}$.
+**Problem 3** (from [[grp.foundations.units-mod-n]]). Find every integer $x$ with $0 \le x \le 34$ and $x^2 \equiv 4 \pmod{35}$.
 
 <details>
 <summary>Solution</summary>
@@ -93,9 +93,9 @@ There are two forms, one for homomorphisms and one for actions.
 2. *How many.* All the non-empty fibres have the same size, $|N|$ or $|G_x|$. For a finite group, $|G| = |N| \cdot |\operatorname{im} f|$ and $|G| = |G_x| \cdot |G \cdot x|$, so any one of the three numbers is found from the other two.
 3. *A bijection.* The rule $aN \mapsto f(a)$, or $hG_x \mapsto h \cdot x$, is well defined and injective from the cosets to the image. This is the content of [[grp.homs.first-isomorphism]] and of [[grp.actions.orbit-stabiliser]].
 
-**What you need.** A map out of a group that is a homomorphism, or the map $g \mapsto g \cdot x$ of an action. Many maps that are neither become one of them after a small change: composed with a bijection (the fourth and fifth worked instances below), or read as the orbit map of a larger group.
+**What you need.** A map out of a group that is a homomorphism, or the map $g \mapsto g \cdot x$ of an action. Many maps that are neither become one of them after a small change: composed with a bijection (the fifth worked instance below), or recognised as the orbit map of an action of the group it is defined on (the fourth: $H \times K$ acting on $G$ by $(h, k) \cdot g = h g k^{-1}$, with orbit map at $e$).
 
-**What it does not give.** Whether a fibre is empty: the move describes a fibre once one element of it is known, so the image has to be found separately. And in the action form the side matters: the set of elements carrying $x$ to $y$ is a left coset of $G_x$, and a right coset of $G_y$, not of $G_x$.
+**What it does not give.** Whether a fibre is empty: the move describes a fibre once one element of it is known, so the image has to be found separately. And in the action form the side matters: the set of elements carrying $x$ to $y$ is a left coset of $G_x$, and a right coset of $G_y$, and in general not of $G_x$.
 
 ## The cue
 
@@ -119,7 +119,7 @@ What looks like the cue and is not:
 
 The five instances are in order of increasing disguise. In the first the map is a named homomorphism. In the last the map is neither a homomorphism nor an orbit map until it is taken apart.
 
-<!-- unit: kind=example id=tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group check=none -->
+<!-- unit: kind=example id=tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group check=attacked -->
 **Half the permutations are even.** *Serves* [[grp.permutations.alternating-group]] and [[grp.homs.order-of-image]].
 
 *For $n \ge 2$, $|A_n| = n!/2$, and the odd permutations are exactly the products $(1\,2)\sigma$ with $\sigma \in A_n$.*
@@ -130,18 +130,18 @@ In $S_3$: $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and $(1\,2)(1\,2\,3) 
 
 Here the move is the whole argument. Nothing about the sign was used beyond its being a homomorphism onto a group of order $2$.
 
-<!-- unit: kind=example id=tech.fibres-are-cosets.eg-matrices-behind-a-projective-group check=script -->
+<!-- unit: kind=example id=tech.fibres-are-cosets.eg-matrices-behind-a-projective-group check=attacked,script -->
 **How many matrices stand for one projective transformation.** *Serves* [[grp.linear.projective-groups]].
 
-*Each element of $PGL_2(\mathbb{F}_7)$ is the image of exactly $6$ invertible matrices, and each element of $PSL_2(\mathbb{F}_7)$ of exactly $2$. So $|PGL_2(\mathbb{F}_7)| = 336$ and $|PSL_2(\mathbb{F}_7)| = 168$.*
+*Each element of $PGL_2(\mathbb{F}_7)$ is the image of exactly $6$ invertible matrices under $GL_2(\mathbb{F}_7) \to PGL_2(\mathbb{F}_7)$, and each element of $PSL_2(\mathbb{F}_7)$ is the image of exactly $2$ matrices of $SL_2(\mathbb{F}_7)$ under $SL_2(\mathbb{F}_7) \to PSL_2(\mathbb{F}_7)$. So $|PGL_2(\mathbb{F}_7)| = 336$ and $|PSL_2(\mathbb{F}_7)| = 168$.*
 
 The quotient map $\pi \colon GL_2(\mathbb{F}_7) \to PGL_2(\mathbb{F}_7)$ is a surjective homomorphism whose kernel is the centre, the $6$ scalar matrices $aI$ with $a \in \mathbb{F}_7^\times$ ([[grp.linear.centre-of-gl]]). By the move the fibre over $\pi(A)$ is the coset $A \cdot Z$, that is, the six matrices $aA$. Since $|GL_2(\mathbb{F}_7)| = (49 - 1)(49 - 7) = 2016$, there are $2016/6 = 336$ fibres.
 
-For the special linear group, $|SL_2(\mathbb{F}_7)| = 2016/6 = 336$, because the fibres of $\det$ are the $6$ cosets of $SL_2(\mathbb{F}_7)$, as in Problem 1. The centre of $SL_2(\mathbb{F}_7)$ consists of the scalar matrices $aI$ of determinant $a^2 = 1$; in a field $a^2 = 1$ means $(a - 1)(a + 1) = 0$, so $a = \pm 1$, and the centre is $\lbrace I, -I \rbrace$. The quotient map $SL_2(\mathbb{F}_7) \to PSL_2(\mathbb{F}_7)$ has fibres $\lbrace A, -A \rbrace$, so $|PSL_2(\mathbb{F}_7)| = 336/2 = 168$.
+For the special linear group, $|SL_2(\mathbb{F}_7)| = 2016/6 = 336$, because the fibres of $\det$ are the $6$ cosets of $SL_2(\mathbb{F}_7)$, as in Problem 1. The centre of $SL_2(\mathbb{F}_7)$ consists of the scalar matrices $aI$ of determinant $a^2 = 1$ ([[grp.linear.centre-of-gl]], the part on the centre of $SL_n$); in a field $a^2 = 1$ means $(a - 1)(a + 1) = 0$, so $a = \pm 1$, and the centre is $\lbrace I, -I \rbrace$. The quotient map $SL_2(\mathbb{F}_7) \to PSL_2(\mathbb{F}_7)$ has fibres $\lbrace A, -A \rbrace$, so $|PSL_2(\mathbb{F}_7)| = 336/2 = 168$.
 
 The disguise is slight: an element of a quotient group is a coset by definition. The work lies in naming the kernel.
 
-<!-- unit: kind=example id=tech.fibres-are-cosets.eg-three-pairings check=script -->
+<!-- unit: kind=example id=tech.fibres-are-cosets.eg-three-pairings check=attacked,script -->
 **The three ways to split four things into two pairs.** *Serves* [[grp.actions.transitive-is-coset-action]] and [[grp.actions.orbit-stabiliser]].
 
 There are three ways to split $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs: $P_1 = \lbrace\lbrace 1, 2 \rbrace, \lbrace 3, 4 \rbrace\rbrace$, $P_2 = \lbrace\lbrace 1, 3 \rbrace, \lbrace 2, 4 \rbrace\rbrace$ and $P_3 = \lbrace\lbrace 1, 4 \rbrace, \lbrace 2, 3 \rbrace\rbrace$. The group $S_4$ permutes them: $g$ sends a split into the pairs $\lbrace a, b \rbrace, \lbrace c, d \rbrace$ to the split into $\lbrace g(a), g(b) \rbrace, \lbrace g(c), g(d) \rbrace$.
@@ -156,10 +156,10 @@ The transposition $(2\,3)$ sends $P_1$ to $P_2$, so by the move the permutations
 
 The move was used twice, once on an orbit map and once on a homomorphism, with two different subgroups.
 
-<!-- unit: kind=example id=tech.fibres-are-cosets.eg-a-product-set-in-a4 check=script -->
+<!-- unit: kind=example id=tech.fibres-are-cosets.eg-a-product-set-in-a4 check=attacked,script -->
 **The product of two subgroups.** *Serves* [[grp.cosets.product-formula]] and [[grp.cosets.product-fibres]].
 
-Let $H$ and $K$ be subgroups of a group $G$. The map $(h, k) \mapsto hk^{-1}$ from $H \times K$ to $G$ is not a homomorphism, but it is an orbit map. The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$: the identity $(e, e)$ fixes every $g$, and $(h, k) \cdot ((h', k') \cdot g) = h h' g k'^{-1} k^{-1} = (hh', kk') \cdot g$. The orbit of $e$ is the set of all $hk^{-1}$, which is $HK$ because $k^{-1}$ runs through $K$ as $k$ does. The stabiliser of $e$ is the set of pairs with $hk^{-1} = e$, that is, $h = k \in H \cap K$:
+Let $H$ and $K$ be subgroups of a group $G$. The map $(h, k) \mapsto hk^{-1}$ from $H \times K$ to $G$ is not in general a homomorphism (it is one when $G$ is abelian), but it is always an orbit map. The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$: the identity $(e, e)$ fixes every $g$, and $(h, k) \cdot ((h', k') \cdot g) = h h' g k'^{-1} k^{-1} = (hh', kk') \cdot g$. The orbit of $e$ is the set of all $hk^{-1}$, which is $HK$ because $k^{-1}$ runs through $K$ as $k$ does. The stabiliser of $e$ is the set of pairs with $hk^{-1} = e$, that is, $h = k \in H \cap K$:
 
 $$(H \times K)_e = \lbrace (x, x) : x \in H \cap K \rbrace .$$
 
@@ -167,11 +167,11 @@ By the move, the pairs $(h, k)$ with $hk^{-1} = h_0 k_0^{-1}$ form the coset $(h
 
 $$|H| \cdot |K| = |HK| \cdot |H \cap K| .$$
 
-*In $A_4$.* Take $H = \langle (1\,2\,3) \rangle$ and $K = \langle (1\,2\,4) \rangle$, each of order $3$. Their intersection is a subgroup of both, so it has order $1$ or $3$; it is not $H$, because $(1\,2\,4)$ moves $4$ and no element of $H$ does. So $H \cap K = \lbrace e \rbrace$, and the nine products $hk$ are all different. Since $9$ does not divide $12$, the set $HK$ is not a subgroup of $A_4$ ([[grp.cosets.lagrange]]). The subgroup generated by $H$ and $K$ contains the nine elements of $HK$ and has order dividing $12$, so it is $A_4$.
+*In $A_4$.* Take $H = \langle (1\,2\,3) \rangle$ and $K = \langle (1\,2\,4) \rangle$, each of order $3$. Their intersection is a subgroup of both, so it has order $1$ or $3$; it is not $K$, because $(1\,2\,4) \in K$ moves $4$ and no element of $H$ does. So $H \cap K = \lbrace e \rbrace$, and the nine products $hk$ are all different. Since $9$ does not divide $12$, the set $HK$ is not a subgroup of $A_4$ ([[grp.cosets.lagrange]]). The subgroup generated by $H$ and $K$ contains the nine elements of $HK$, so its order is at least $9$; it also divides $12$, so it is $12$, and the subgroup is $A_4$.
 
-The disguise: the pairs of $H \times K$ are not elements of $G$, and the map into $G$ respects no multiplication. The move applies once an action is found whose orbit map it is. [[tech.count-two-ways]] reaches the same formula by sorting the pairs by their product; the move describes each fibre outright.
+The disguise: the pairs of $H \times K$ are not elements of $G$, and the map into $G$ need not respect any multiplication. The move applies once an action is found whose orbit map it is. [[tech.count-two-ways]] reaches the same formula by sorting the pairs by their product; the move describes each fibre outright.
 
-<!-- unit: kind=example id=tech.fibres-are-cosets.eg-commutators-with-a-fixed-element check=none -->
+<!-- unit: kind=example id=tech.fibres-are-cosets.eg-commutators-with-a-fixed-element check=attacked -->
 **Commutators with one fixed element.** *Serves* [[grp.cosets.class-size-is-index]].
 
 *Let $G$ be a finite group and $g \in G$. The map $\kappa(x) = x g x^{-1} g^{-1}$ takes exactly $[G : C_G(g)]$ values, each exactly $|C_G(g)|$ times. Its values are the elements $y g^{-1}$ with $y$ in the conjugacy class of $g$.*
@@ -188,7 +188,7 @@ The disguise is that no subgroup appears in the definition of $\kappa$. It appea
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-squaring-has-equal-fibres check=script -->
+<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-squaring-has-equal-fibres check=attacked,script -->
 **False: "squaring takes each of its values equally often."**
 
 *The claim.* In every finite group $G$, the map $x \mapsto x^2$ takes each of its values the same number of times.
@@ -199,7 +199,7 @@ The disguise is that no subgroup appears in the definition of $\kappa$. It appea
 
 *The step that breaks.* The move needs $x^2 = y^2$ to say something about $x^{-1}y$. In an abelian group $x^2 = y^2$ gives $(x^{-1}y)^2 = e$. Here $x = (1\,2)$ and $y = (1\,3)$ have $x^2 = y^2 = e$, but $x^{-1}y = (1\,2)(1\,3) = (1\,3\,2)$ has order $3$. The set of elements that square to $e$, which has $4$ elements, is not a subgroup of $S_3$ at all.
 
-<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser check=script -->
+<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser check=attacked,script -->
 **False: "the elements carrying $x$ to $y$ form a right coset of $G_x$."**
 
 *The claim.* Let $G$ act on $X$, let $x \in X$ and let $h \cdot x = y$. Then $\lbrace g \in G : g \cdot x = y \rbrace = G_x h$.
@@ -210,7 +210,7 @@ The disguise is that no subgroup appears in the definition of $\kappa$. It appea
 
 *The step that breaks.* The condition $g \cdot x = h \cdot x$ becomes $h^{-1} g \in G_x$, which says $g \in h G_x$; it does not say $g h^{-1} \in G_x$. The set is a right coset, but of the other stabiliser: $g \cdot x = y$ exactly when $g h^{-1}$ fixes $y$, so the set is $G_y h$. In the witness $G_2 = \lbrace e, (1\,3) \rbrace$ and $G_2 (1\,2) = \lbrace (1\,2), (1\,2\,3) \rbrace$, as it should be. The equation $h G_x = G_y h$ is the statement that stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]).
 
-<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-every-fibre-is-non-empty check=script -->
+<!-- unit: kind=false-statement id=tech.fibres-are-cosets.false-every-fibre-is-non-empty check=attacked,script -->
 **False: "every equation $x^n = a$ has as many solutions as $x^n = e$."**
 
 *The claim.* Let $A$ be a finite abelian group and $n \ge 1$. Then for every $a \in A$, the equation $x^n = a$ has exactly as many solutions in $A$ as the equation $x^n = e$.
@@ -223,17 +223,17 @@ The disguise is that no subgroup appears in the definition of $\kappa$. It appea
 
 ## Near techniques
 
-**[[tech.partition-and-compare-sizes]].** Both prove $|A_n| = n!/2$. Partitioning: the even and the odd permutations split $S_n$ into two pieces, and $\sigma \mapsto (1\,2)\sigma$ is a bijection from one to the other, so they have the same size. The move: the sign is a homomorphism onto $\lbrace 1, -1 \rbrace$ with kernel $A_n$ (the first worked instance). The partition needs only the bijection; the move says in addition that the odd permutations are one coset of $A_n$. The partition also works where no map out of the group is in sight. Problem: show that in a finite group the number of elements of prime order $p$ is a multiple of $p - 1$. Sort these elements by the subgroup of order $p$ that each generates. A subgroup of order $p$ is cyclic and contains exactly $p - 1$ elements of order $p$, and two different subgroups of order $p$ meet only in $e$, since their intersection is a subgroup of each and so has order $1$ or $p$ ([[grp.cosets.lagrange]]). So the pieces have $p - 1$ elements each. They are not the fibres of any homomorphism or orbit map out of $G$, and need not be cosets of anything: in $S_5$ the four elements of order $5$ in $\langle (1\,2\,3\,4\,5) \rangle$ are not a coset of any subgroup. (In $S_5$ there are $24$ elements of order $5$ and $20$ of order $3$, multiples of $4$ and of $2$.)
+**[[tech.partition-and-compare-sizes]].** Both prove $|A_n| = n!/2$. Partitioning: the even and the odd permutations split $S_n$ into two pieces, and $\sigma \mapsto (1\,2)\sigma$ is a bijection from one to the other, so they have the same size. The move: the sign is a homomorphism onto $\lbrace 1, -1 \rbrace$ with kernel $A_n$ (the first worked instance). On this problem the two give the same thing, since $\sigma \mapsto (1\,2)\sigma$ carries $A_n$ onto the coset $(1\,2)A_n$; they separate on the next problem. The partition also works where no map out of the group is in sight. Problem: show that in a finite group the number of elements of prime order $p$ is a multiple of $p - 1$. Sort these elements by the subgroup of order $p$ that each generates. A subgroup of order $p$ is cyclic and contains exactly $p - 1$ elements of order $p$, and two different subgroups of order $p$ meet only in $e$, since their intersection is a subgroup of each and so has order $1$ or $p$ ([[grp.cosets.lagrange]]). So the pieces have $p - 1$ elements each. Here each piece is counted directly; the bijections of the partition technique are there too, since for elements $x$ and $y$ of order $p$ the rule $x^k \mapsto y^k$, $1 \le k < p$, carries the piece of $\langle x \rangle$ onto the piece of $\langle y \rangle$. For $p \ge 3$ no piece is a fibre of a homomorphism or of an orbit map out of $G$, because such fibres are cosets and a piece is not. If a set $X$ were a left coset $xL$ of a subgroup $L$, then $X^{-1}X = \lbrace a^{-1}b : a, b \in X \rbrace$ would be $L^{-1}x^{-1}xL = L$, with $|X|$ elements; if it were a right coset $Lx$, then $XX^{-1}$ would be $L$. For the piece $X = \langle x \rangle \setminus \lbrace e \rbrace$ of a subgroup of order $p$, both $X^{-1}X$ and $XX^{-1}$ consist of the powers $x^{j - i}$ with $1 \le i, j \le p - 1$. The exponents $j - i$ run through the $2p - 3$ consecutive integers from $-(p - 2)$ to $p - 2$, and these cover every residue modulo $p$ once $2p - 3 \ge p$, that is, once $p \ge 3$; so $X^{-1}X$ and $XX^{-1}$ are all of $\langle x \rangle$, with $p$ elements, not $p - 1$. (For $p = 2$ each piece is a single element, a coset of $\lbrace e \rbrace$.) In $S_5$, with $c = (1\,2\,3\,4\,5)$, the piece $X = \lbrace c, c^2, c^3, c^4 \rbrace$ of $\langle c \rangle$ has $X^{-1}X = XX^{-1} = \langle c \rangle$, with $5$ elements, not $4$. (In $S_5$ there are $24$ elements of order $5$ and $20$ of order $3$, multiples of $4$ and of $2$.)
 
-**[[tech.identify-a-quotient-by-a-surjection]].** Both start from the determinant $GL_2(\mathbb{F}_5) \to \mathbb{F}_5^\times$, a surjective homomorphism with kernel $SL_2(\mathbb{F}_5)$. The quotient technique concludes that $GL_2(\mathbb{F}_5)/SL_2(\mathbb{F}_5)$ is isomorphic to $\mathbb{F}_5^\times$, a cyclic group of order $4$: a statement about group structure. The move concludes that each of the four values is the determinant of exactly $120$ matrices, which are $D \cdot SL_2(\mathbb{F}_5)$ for any one of them (Problem 1): a statement about sizes and lists. The same three facts (a homomorphism, onto, this kernel) feed both. They separate in both directions. To show that $\mathbb{C}^\times / S^1$ is isomorphic to the positive reals under multiplication, take $z \mapsto |z|$; the fibres are circles, and nothing is to be counted. And in Problem 2 the move works where there is no quotient group to identify: the map $\sigma \mapsto \sigma c \sigma^{-1}$ lands in a conjugacy class, which is only a set, and its fibres are the cosets of $\langle c \rangle$, which is not normal in $S_7$ (it has $120$ conjugates: there are $720$ seven-cycles, and each subgroup of order $7$ contains six of them).
+**[[tech.identify-a-quotient-by-a-surjection]].** Both start from the determinant $GL_2(\mathbb{F}_5) \to \mathbb{F}_5^\times$, a surjective homomorphism with kernel $SL_2(\mathbb{F}_5)$. The quotient technique concludes that $GL_2(\mathbb{F}_5)/SL_2(\mathbb{F}_5)$ is isomorphic to $\mathbb{F}_5^\times$, a cyclic group of order $4$: a statement about group structure. The move concludes that each of the four values is the determinant of exactly $120$ matrices, which are $D \cdot SL_2(\mathbb{F}_5)$ for any one of them (Problem 1): a statement about sizes and lists. The same three facts (a homomorphism, onto, this kernel) feed both. They separate in both directions. To show that $\mathbb{C}^\times / S^1$ is isomorphic to the positive reals under multiplication, take $z \mapsto |z|$; the fibres are circles, and nothing is to be counted. And in Problem 2 the move works where there is no quotient group to identify: the map $\sigma \mapsto \sigma c \sigma^{-1}$ lands in a conjugacy class, which is only a set, and its fibres are the cosets of $\langle c \rangle$, which is not normal in $S_7$: conjugating $c$ by $(0\,1)$ gives $(1\,0\,2\,3\,4\,5\,6)$, which sends $1$ to $0$ and $0$ to $2$, while each power of $c$ is a map $x \mapsto x + k$ and would add the same $k$ to both. In fact $\langle c \rangle$ has $120$ conjugates. A subgroup of order $7$ in $S_7$ is generated by an element of order $7$, which is a $7$-cycle (the order of a permutation is the least common multiple of its cycle lengths; for the prime $7$ to be that multiple, some length must be divisible by $7$, and the lengths are at most $7$), and all $7$-cycles are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]), so every subgroup of order $7$ is conjugate to $\langle c \rangle$; there are $720$ seven-cycles and each such subgroup contains six of them, so there are $120$ such subgroups.
 
-**[[tech.compute-order-by-orbit-and-stabiliser]].** Both work on the group $T$ of rotations of a regular tetrahedron with vertices $1, 2, 3, 4$. To find $|T|$: $T$ acts transitively on the four vertices, and the rotations fixing vertex $1$ are the rotations about the line through vertex $1$ and the centre of the opposite face that carry that face to itself, three of them; so $|T| = 4 \times 3 = 12$. That technique quotes [[grp.actions.orbit-stabiliser]] and multiplies. The move answers a finer question: the rotations carrying vertex $1$ to vertex $2$ are $h T_1$ for any one such rotation $h$, so there are exactly three of them, found from one. (As permutations of the vertices the rotations are the even permutations ([[grp.actions.tetrahedron-is-a4]]), and the three sending $1$ to $2$ are $(1\,2)(3\,4)$, $(1\,2\,3)$ and $(1\,2\,4)$.) The two separate where no transitive action is in view: in Problems 1 and 3 the map is a homomorphism, the order of the group is known, and the move runs the other way, from $|G|$ and the image to the size of a fibre. In the other direction, when only the order of a group of symmetries is asked, quoting the theorem is all that is needed.
+**[[tech.compute-order-by-orbit-and-stabiliser]].** Both work on the group $T$ of rotations of a regular tetrahedron with vertices $1, 2, 3, 4$. To find $|T|$: $T$ acts transitively on the four vertices, and the rotations fixing vertex $1$ are the rotations about the line through vertex $1$ and the centre of the opposite face that carry that face to itself, three of them; so $|T| = 4 \times 3 = 12$. That technique quotes [[grp.actions.orbit-stabiliser]] and multiplies. The move answers a finer question: the rotations carrying vertex $1$ to vertex $2$ are $h T_1$ for any one such rotation $h$, so there are exactly three of them, found from one. (As permutations of the vertices the rotations are the even permutations ([[grp.actions.tetrahedron-is-a4]]), and the three sending $1$ to $2$ are $(1\,2)(3\,4)$, $(1\,2\,3)$ and $(1\,2\,4)$.) The two separate where no transitive action is in view: in Problems 1 and 3 the map is a homomorphism and the order of the group is known; in Problem 1 the move runs from $|G|$ and the size of the image to the size of a fibre ($480/4 = 120$), and in Problem 3 from $|G|$ and the size of the kernel to the size of the image ($24/4 = 6$ squares). In the other direction, when only the order of a group of symmetries is asked, quoting the theorem is all that is needed.
 
 ## Choose the technique
 
 Sixteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In the additive group $\mathbb{Z}/24$, find every $x$ with $9x = 6$, and every $x$ with $9x = 5$.
 
 <details>
@@ -253,7 +253,7 @@ For $9x = 5$: the residue of $9x$ modulo $24$ is $9x - 24t$ for an integer $t$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In the dihedral group $D_5$, find every element $g$ with $g s g^{-1} = rs$.
 
 <details>
@@ -271,7 +271,7 @@ From $s r s = r^{-1}$ follows $s r^k = r^{-k} s$ for every $k$. *One solution.* 
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** What fraction of the matrices in $GL_2(\mathbb{F}_7)$ have a determinant that is a square in $\mathbb{F}_7$?
 
 <details>
@@ -289,27 +289,29 @@ The determinant is a homomorphism $GL_2(\mathbb{F}_7) \to \mathbb{F}_7^\times$ w
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? The $48$ matrices of $GL_2(\mathbb{F}_3)$ are shared equally among the three possible traces $0$, $1$ and $2$.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The trace is a map out of the group, but it is not a homomorphism to anything: the trace of a product is not determined by the traces of the factors. Nor is it an orbit map. So there is no reason for its fibres to have the same size, and they have to be counted.
+*How the choice could be made.* The trace is a map out of the group, but it is not a homomorphism to anything: the trace of a product is not determined by the traces of the factors. The identity $I$ has trace $2$ and $I \cdot I = I$ has trace $2$; but the matrices $A$ with rows $(1, 1), (0, 1)$ and $B$ with rows $(1, 0), (1, 1)$ also both have trace $2$, while $AB$, with rows $(2, 1), (1, 1)$, has trace $0$. And no action of the group is in sight whose orbit map the trace is. So there is no reason for its fibres to have the same size, and they have to be counted.
 
 **Answer.** False: $18$ matrices have trace $0$, and $15$ each have trace $1$ and trace $2$.
 
 A matrix of trace $0$ over $\mathbb{F}_3$ has rows $(a, b)$ and $(c, -a)$; there are $27$ of them, and the determinant is $-a^2 - bc$. Count the singular ones, those with $a^2 + bc = 0$, by first choosing $a$. If $a = 0$, then $bc = 0$: $b = 0$ with $c$ free, or $c = 0$ with $b$ free, which is $3 + 3 - 1 = 5$ pairs. If $a = \pm 1$, then $bc = -1 = 2$, and $(b, c)$ is $(1, 2)$ or $(2, 1)$: $2$ pairs for each of the two values of $a$. So $5 + 4 = 9$ are singular and $27 - 9 = 18$ are invertible.
 
-The other $48 - 18 = 30$ invertible matrices have trace $1$ or $2$. The map $A \mapsto -A$ is a bijection of $GL_2(\mathbb{F}_3)$ to itself, because $\det(-A) = (-1)^2 \det A$, and it sends trace $1$ to trace $-1 = 2$ and back. So $15$ have trace $1$ and $15$ have trace $2$.
+The other $48 - 18 = 30$ invertible matrices have trace $1$ or $2$. The map $A \mapsto -A$ sends $GL_2(\mathbb{F}_3)$ into itself, because $\det(-A) = (-1)^2 \det A$, and it is its own inverse, so it is a bijection of $GL_2(\mathbb{F}_3)$ to itself. It sends trace $1$ to trace $-1 = 2$ and back. So $15$ have trace $1$ and $15$ have trace $2$.
 
-**Techniques.** [[tech.count-by-successive-choices]]: the matrices of trace $0$ are counted by choosing $a$ and then the pair $(b, c)$.
+The unequal counts confirm, after the fact, that the trace is neither a homomorphism nor an orbit map of any action of $GL_2(\mathbb{F}_3)$: by the move, the non-empty fibres of either would all have the same size.
+
+**Techniques.** None from the registry. The solution counts the singular matrices of trace $0$ by splitting into cases by the value of $a$ and adding, and matches trace $1$ with trace $2$ by the bijection $A \mapsto -A$.
 
 **Where else.** [[grp.linear.order-of-gl]]; [[grp.linear.conjugacy-classes-of-gl2]], where the trace and determinant sort the matrices into classes of different sizes.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.05 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.05 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 5.** True or false? If $G$ is a finite group in which no two different elements have the same square, then the order of $G$ is odd.
 
 <details>
@@ -329,7 +331,7 @@ The converse also holds: if $|G| = 2m + 1$ then $x = x^{2m+2} = (x^2)^{m+1}$, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.06 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.06 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 6.** Find groups $G$ and $H$ and a map $f \colon G \to H$ with $f(e) = e$ and $f(g^{-1}) = f(g)^{-1}$ for every $g \in G$, such that two non-empty fibres of $f$ have different sizes; or show that there are none. What is the smallest possible order of $G$?
 
 <details>
@@ -349,7 +351,7 @@ No group of order $1$ or $2$ will do. For $|G| = 1$ there is one fibre. For $G =
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.07 form=example-hunt marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.07 form=example-hunt marking=rule level=1 check=attacked -->
 **Exercise 7.** Find a group of order $24$ acting transitively on a set of $6$ points such that, for some two points $x \ne y$, exactly three elements of the group carry $x$ to $y$; or show that there is none.
 
 <details>
@@ -367,25 +369,31 @@ Let $G$, of order $24$, act transitively on a set $X$ of $6$ points, and let $x,
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.08 form=compute marking=rule level=1 check=script -->
-**Exercise 8.** How many rotations of space carry a regular icosahedron to itself? Take as known that these rotations form a group, that this group can carry any vertex to any other vertex, and that the rotations in it that fix a vertex $v$ are the five rotations about the line through $v$ and the centre through multiples of a fifth of a turn. The icosahedron has $12$ vertices.
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.08 form=compute marking=rule level=1 check=attacked,script -->
+**Exercise 8.** Take as known that the rotations of space that carry a regular icosahedron to itself form a group, that this group can carry any vertex to any other vertex, and that the rotations in it that fix a vertex $v$ are the five rotations about the line through $v$ and the centre through multiples of a fifth of a turn. The icosahedron has $12$ vertices.
+
+(a) How many rotations carry the icosahedron to itself?
+
+(b) Let $v$ and $w$ be two vertices. How many of these rotations carry $v$ to $w$?
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* The order of a group of symmetries is asked, a transitive action on the vertices is given, and so is the stabiliser of a vertex. Only a number is wanted, not a description of which rotations move which vertex, so quoting the orbit–stabiliser theorem is enough.
+*How the choice could be made.* Part (a) asks only for the order of a group of symmetries, and a transitive action on the vertices and the stabiliser of a vertex are given, so quoting the orbit–stabiliser theorem is enough. Part (b) asks which elements carry one point to another, a fibre of the orbit map $g \mapsto g \cdot v$; the order of the group does not answer it by itself, and the move does.
 
-**Answer.** $60$.
+**Answer.** (a) $60$. (b) $5$, for every pair $v$, $w$.
 
-The group $R$ of these rotations acts on the $12$ vertices, transitively, so the orbit of a vertex $v$ has $12$ elements. The stabiliser $R_v$ has $5$ elements. By [[grp.actions.orbit-stabiliser]], $|R| = 12 \times 5 = 60$.
+**(a)** The group $R$ of these rotations acts on the $12$ vertices, transitively, so the orbit of a vertex $v$ has $12$ elements. The stabiliser $R_v$ has $5$ elements. By [[grp.actions.orbit-stabiliser]], $|R| = 12 \times 5 = 60$.
 
-**Techniques.** [[tech.compute-order-by-orbit-and-stabiliser]].
+**(b)** Since the action is transitive, some rotation $h$ carries $v$ to $w$. A rotation $g$ carries $v$ to $w$ exactly when $g \cdot v = h \cdot v$, that is, $h^{-1} g \cdot v = v$, that is, $h^{-1} g \in R_v$. So the rotations carrying $v$ to $w$ form the left coset $h R_v$, which has $|R_v| = 5$ elements. (When $w = v$ the coset is $R_v$ itself.) The count does not follow from (a) alone: (a) says only that the $60$ rotations are shared among the $12$ possible images of $v$; the move says they are shared equally.
 
-**Where else.** [[grp.actions.rotation-group-orders]]; [[grp.linear.rotation-groups-of-the-solids]]; [[grp.actions.dodecahedron-is-a5]].
+**Techniques.** (a) [[tech.compute-order-by-orbit-and-stabiliser]]; (b) [[tech.fibres-are-cosets]].
+
+**Where else.** For (a), [[grp.actions.rotation-group-orders]] and [[grp.linear.rotation-groups-of-the-solids]]; for (b), [[grp.actions.transporter-is-coset]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $B$ be the group of invertible upper triangular $2 \times 2$ real matrices, and $U$ the set of those whose diagonal entries are both $1$. Show that $U$ is a normal subgroup of $B$ and that $B/U$ is isomorphic to $\mathbb{R}^\times \times \mathbb{R}^\times$, where $\mathbb{R}^\times$ is the group of non-zero reals under multiplication.
 
 <details>
@@ -403,7 +411,7 @@ The move would add that each fibre of $\delta$, the set of matrices with given d
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.10 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.10 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 10.** The following proof, that the conjugates of a subgroup $H$ of a group $G$ correspond one to one to the left cosets of $N_G(H)$, has one step missing. Supply it.
 
 1. $G$ acts on the set of its subgroups by $g \cdot K = g K g^{-1}$, and the orbit of $H$ is the set of conjugates of $H$.
@@ -427,7 +435,7 @@ The step gives both halves of step 4: "if" makes the rule well defined, and "onl
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.11 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.11 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 11.** Put lines in order to prove that a subgroup $H$ of index $2$ in a group $G$, which may be infinite, is normal. Two of the lines do not belong.
 
 - (A) Let $g \in G$. The left coset $gH$ and the right coset $Hg$ both contain $g$, and by the previous line each is the one of $H$ and $G \setminus H$ that contains $g$; so $gH = Hg$.
@@ -453,7 +461,7 @@ E describes the left cosets; C does the same for right cosets ([[grp.cosets.left
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $v$ be the vector $(1, 1)$ in $\mathbb{F}_5^2$. How many matrices $A \in GL_2(\mathbb{F}_5)$ satisfy $Av = v$ and $\det A = 2$?
 
 <details>
@@ -473,7 +481,7 @@ E describes the left cosets; C does the same for right cosets ([[grp.cosets.left
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.13 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.13 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 13.** True or false? Whenever a group of order $25$ acts on a set of $11$ points, some point is fixed by every element of the group.
 
 <details>
@@ -491,7 +499,7 @@ The size of each orbit divides $25$ ([[grp.actions.orbit-stabiliser]]), so it is
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $N$ be a normal subgroup of a finite group $G$ such that $|N|$ and $[G : N]$ are coprime. Show that $N$ is the only subgroup of $G$ of order $|N|$.
 
 <details>
@@ -511,7 +519,7 @@ and $|\pi(K)|$ divides $|K| = |N|$. Also $\pi(K)$ is a subgroup of $G/N$, so $|\
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $H$ be a subgroup of a finite group $G$ with $H \ne G$. Show that $G$ is not the union of the conjugates $g H g^{-1}$, $g \in G$.
 
 <details>
@@ -533,7 +541,7 @@ Finiteness is needed: every complex $2 \times 2$ matrix is conjugate to an upper
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.16 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.fibres-are-cosets.16 form=explore marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $p$ be a prime, and let $\pi \colon GL_2(\mathbb{F}_p) \to PGL_2(\mathbb{F}_p)$ be the quotient map by the scalar matrices.
 
 (a) For $p = 2, 3, 5$ and $11$, find the order of $\pi(SL_2(\mathbb{F}_p))$ and its index in $PGL_2(\mathbb{F}_p)$.
@@ -583,16 +591,42 @@ The move is [[tech.fibres-are-cosets]] in the registry. Places where it is used,
 - **Conjugation.** [[grp.cosets.class-size-is-index]], [[grp.actions.class-size]] and [[grp.cosets.conjugates-of-subgroup-count]]: the elements conjugating one thing to another form a coset of a centraliser or a normaliser.
 - **Matrix groups.** [[grp.linear.order-of-sl]] ([[grp.linear.order-of-sl.proof-index-of-the-kernel]]), [[grp.linear.projective-groups]], [[grp.linear.psl-inside-pgl]], [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]] and [[grp.linear.regular-action-on-bases]].
 - **Elsewhere.** [[grp.permutations.alternating-group]] for the order of $A_n$; [[grp.cosets.normal-coprime-index-unique]] for the size of an image.
-- **In this lesson.** Problems 1 to 3; the five worked instances; Exercises 1, 2, 3, 7, 10, 12, 14 and 16.
+- **In this lesson.** Problems 1 to 3; the five worked instances, [[tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group]], [[tech.fibres-are-cosets.eg-matrices-behind-a-projective-group]], [[tech.fibres-are-cosets.eg-three-pairings]], [[tech.fibres-are-cosets.eg-a-product-set-in-a4]] and [[tech.fibres-are-cosets.eg-commutators-with-a-fixed-element]]; the exercises [[x.tech.fibres-are-cosets.01]], [[x.tech.fibres-are-cosets.02]], [[x.tech.fibres-are-cosets.03]], [[x.tech.fibres-are-cosets.07]], [[x.tech.fibres-are-cosets.08]] (part (b)), [[x.tech.fibres-are-cosets.10]], [[x.tech.fibres-are-cosets.12]], [[x.tech.fibres-are-cosets.14]] and [[x.tech.fibres-are-cosets.16]].
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**State.** This lesson was written and scripted, then attacked on 2026-12-05 by a separate agent, given only the lesson file, who re-derived every problem, worked instance and exercise solution before reading it and confirmed every count and witness. The attacker found no false mathematics and raised $11$ objections (no errors, $1$ gap, $4$ unclear, $6$ nits); all $11$ were checked and fixed. A second attacker then reviewed the changed units on the same day, recomputed every count and witness in scope, found that fixes 1, 3, 4, 6, 7, 9, 10 and 11 hold and fixes 2, 5 and 8 only in part, and raised $9$ further objections ($1$ error, $1$ gap, $4$ unclear, $3$ nits). All $9$ were checked and fixed. Of the $20$ objections none is open, and no unit is disputed. Every unit is marked `attacked`. Nothing here has been read by a mathematician.
 
-**Script.** `checks/fibres-are-cosets.py` runs in under a second and prints one line for each unit it checks. It builds each group concretely (permutations as tuples, $2 \times 2$ matrices over $\mathbb{F}_p$ as quadruples, residues) and finds every fibre, coset, stabiliser and count by listing elements; it does not use the formulas the lesson derives, so it tests their conclusions.
+**First attack: objections and what was done.**
 
-**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.fibres-are-cosets.eg-matrices-behind-a-projective-group]], [[tech.fibres-are-cosets.eg-three-pairings]], [[tech.fibres-are-cosets.eg-a-product-set-in-a4]] (its general argument is a proof and has no concrete claim beyond the $A_4$ example), the three false statements, and Exercises 1, 2, 3, 4, 6, 8 and 12. For Exercise 8 the script builds the icosahedron from coordinates, finds its rotations as the orthogonal maps carrying one edge to another, and confirms $60$ of them, $5$ fixing a vertex and a single orbit on the vertices. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, including the $120$ subgroups of order $7$ in $S_7$ and the three rotations of the tetrahedron that send vertex $1$ to vertex $2$.
+1. *Three problems first*, Problems 2 and 3. Unclear. The source labels, [[grp.actions.transporter-is-coset]] and [[grp.homs.fibres-of-homomorphism]], named the move before the attempt. **Fixed:** Problem 2 is now labelled from [[grp.permutations.conjugacy-is-cycle-type]] and Problem 3 from [[grp.foundations.units-mod-n]], so the three problems still come from three clusters (linear groups, permutations, foundations). The statement of the move is cited only inside the solution of Problem 3.
+2. *The move*, "What you need". Unclear. The fourth worked instance (the product set) was credited to composing with a bijection; it is the orbit map of the larger group $H \times K$, and only the fifth (commutators) composes with a bijection. Confirmed. **Fixed** as proposed.
+3. [[tech.fibres-are-cosets.eg-matrices-behind-a-projective-group]], statement. Unclear. "each element of $PSL_2(\mathbb{F}_7)$ of exactly $2$" could be read as "is the image of exactly $2$ invertible matrices", which is false for $PSL_2$ viewed inside $PGL_2$ (there it has $6$). **Fixed:** the statement now names both maps, $GL_2 \to PGL_2$ with $6$ preimages and $SL_2 \to PSL_2$ with $2$ preimages in $SL_2$. The script asserts both fibre sizes.
+4. Same unit, second paragraph. Nit. The centre of $SL_2(\mathbb{F}_7)$ was stated without a reference. **Fixed:** cites [[grp.linear.centre-of-gl]] for its part on the centre of $SL_n$. The script already finds the centre of $SL_2(\mathbb{F}_7)$ directly as $\lbrace I, -I \rbrace$.
+5. [[tech.fibres-are-cosets.eg-a-product-set-in-a4]]. Nit. (a) $(h, k) \mapsto hk^{-1}$ is a homomorphism when $G$ is abelian; (b) "order dividing $12$, so it is $A_4$" skipped "at least $9$". Both confirmed. **Fixed:** "not in general a homomorphism (it is one when $G$ is abelian)", and the order is now "at least $9$ and dividing $12$, so $12$".
+6. *Near techniques*, the paragraph on [[tech.partition-and-compare-sizes]]. Gap. That the four elements of order $5$ in $\langle (1\,2\,3\,4\,5) \rangle$ form no coset was asserted without reason. Confirmed as a gap, and the proposed argument checked: for a left coset $X = xL$, $X^{-1}X = L$ has $|X|$ elements, while here $X^{-1}X = \langle c \rangle$ has $5$; $XX^{-1}$ does the same for right cosets. **Fixed:** that argument is now in the text. The script asserts $X^{-1}X = XX^{-1} = \langle c \rangle$ and checks every left and right coset of every subgroup of order $4$ of $S_5$.
+7. Same paragraph. Nit. The registry's move for [[tech.partition-and-compare-sizes]] shows the pieces equal by bijections, while the problem counted each piece directly. Confirmed. **Fixed:** the text says the pieces are counted directly and also gives the bijection $x^k \mapsto y^k$ between the pieces of two subgroups of order $p$; the script checks that bijection for two subgroups of order $5$ in $S_5$.
+8. *Near techniques*, the paragraph on [[tech.identify-a-quotient-by-a-surjection]]. Nit. "$\langle c \rangle$ has $120$ conjugates" assumed every subgroup of order $7$ in $S_7$ is conjugate to $\langle c \rangle$. Confirmed. **Fixed:** non-normality is now shown directly (conjugating $c$ by $(0\,1)$ gives $(1\,0\,2\,3\,4\,5\,6)$, which is not a power of $c$), and the count of $120$ conjugates now says why every subgroup of order $7$ is conjugate to $\langle c \rangle$ (its generators are $7$-cycles, and all $7$-cycles are conjugate). The script asserts the conjugate, that it lies outside $\langle c \rangle$, that every element of order $7$ is a $7$-cycle, and that the conjugates of $\langle c \rangle$ are exactly the $120$ subgroups of order $7$.
+9. [[x.tech.fibres-are-cosets.04]]. Nit. $\det(-A) = \det A$ shows only that $A \mapsto -A$ maps $GL_2(\mathbb{F}_3)$ into itself. **Fixed:** the solution adds that the map is its own inverse, hence a bijection. The script asserts both and that it swaps traces $1$ and $2$.
+10. [[x.tech.fibres-are-cosets.08]]. Unclear. The statement handed over a transitive action and the stabiliser order, leaving no choice of technique. Accepted. **Fixed:** the exercise now has part (b), how many rotations carry a vertex $v$ to a vertex $w$, which the order alone does not answer and the move does ($5$, a left coset of the stabiliser). The solution says how the choice is made for each part and tags each part with its technique; "Where it lives" now lists Exercise 8. The script asserts, for every pair of vertices, that exactly $5$ rotations carry one to the other and that they form a left coset of the stabiliser.
+11. Check attributes of [[tech.fibres-are-cosets.false-squaring-has-equal-fibres]], [[tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser]] and [[x.tech.fibres-are-cosets.06]]. Nit. Each was marked `script` while a concrete claim was unasserted: the minimality of the squaring witness was checked only on cyclic groups (not $V_4$), the minimality of the right-coset witness not at all, and "the map is not a homomorphism" in Exercise 6 not at all. Confirmed. **Fixed in the script:** it now lists every group of order less than $6$ by brute force over multiplication tables on $\lbrace 0, \dots, n - 1 \rbrace$ with identity $0$ (so both groups of order $4$, $C_4$ and $V_4$, appear), asserts that each is abelian and that squaring has equal fibres in each, asserts that left and right cosets agree in each for the trivial subgroup, the whole group and every cyclic subgroup (which are all the subgroups of a group of order less than $6$), checks $V_4$ explicitly, and asserts $f(a \cdot a) \ne f(a)f(a)$ in Exercise 6. The `script` marks are now true.
 
-**Units marked `none` for which the script checks instances only.** Each of these makes a claim for all groups or all $n$ or $p$. [[tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group]]: $n = 2, \dots, 6$, and the cosets in $S_3$. [[tech.fibres-are-cosets.eg-commutators-with-a-fixed-element]]: the values in $S_4$ for $g = (1\,2)$, and the general claim for every element of $S_3$, $A_4$ and $S_4$. Exercise 5: cyclic groups of order up to $12$, $S_3$, $A_4$, $S_4$, $D_5$ and the group of order $21$. Exercise 7: $S_4$ acting on two-element subsets. Exercise 9: the homomorphism over $\mathbb{F}_5$ in place of the reals. Exercise 10: three subgroups of $S_4$ and one of $A_4$. Exercise 11: three subgroups of index $2$. Exercise 13: the arithmetic. Exercise 14: four groups with a normal subgroup of coprime order and index. Exercise 15: every proper subgroup of $S_3$, $A_4$ and $S_4$. Exercise 16: parts (a) and (c) for $p = 2, 3, 5, 11$, and the index $\gcd(2, p - 1)$ in those cases; the remark on $\gcd(n, q - 1)$ is not checked.
+**Second attack, 2026-12-05: objections and what was done.**
+
+1. *Near techniques*, the paragraph on [[tech.partition-and-compare-sizes]]. Error. "The pieces are not the fibres of any homomorphism or orbit map out of $G$, and need not be cosets of anything" was false for $p = 2$, where each piece $\lbrace x \rbrace$ is a coset of $\lbrace e \rbrace$ (and the fibre of the identity map over $x$), and it did not match its own "need not". Confirmed. **Fixed:** the text now says that for $p \ge 3$ no piece is a fibre of a homomorphism or of an orbit map, because such fibres are cosets and a piece is not, and proves it for every $p \ge 3$: for $X = \langle x \rangle \setminus \lbrace e \rbrace$, $X^{-1}X$ and $XX^{-1}$ are all of $\langle x \rangle$, since the $2p - 3$ exponents $j - i$ cover every residue modulo $p$; the case $p = 2$ is set aside in a parenthesis, and the $S_5$ case with $c = (1\,2\,3\,4\,5)$ is kept as the instance. The script checks the residues for $p = 2, 3, 5, 7, 11, 13$, computes $X^{-1}X$ and $XX^{-1}$ for elements of order $2$, $3$, $5$ and $7$ in $S_7$, and checks directly that the piece of $\langle (1\,2\,3) \rangle$ is no left or right coset of a subgroup of order $2$ of $S_4$.
+2. Same paragraph. Unclear. "The partition needs only the bijection; the move says in addition that the odd permutations are one coset of $A_n$" undersold the partition: the bijection $\sigma \mapsto (1\,2)\sigma$ is left multiplication by $(1\,2)$, so it already shows the odd permutations are $(1\,2)A_n$. Confirmed. **Fixed** as proposed: on this problem the two give the same thing; they separate on the next problem.
+3. *Near techniques*, the paragraph on [[tech.compute-order-by-orbit-and-stabiliser]]. Unclear. "In Problems 1 and 3 the move runs from $|G|$ and the image to the size of a fibre" was wrong for Problem 3, where $|U| = 24$ and $|K| = 4$ gave the $6$ squares, the size of the image. Confirmed. **Fixed** as proposed: Problem 1 runs from the image to a fibre ($480/4 = 120$), Problem 3 from the kernel to the image ($24/4 = 6$).
+4. *The move*, "What you need". Unclear. "Read as the orbit map of a larger group" misdescribed the fourth instance: $(h, k) \mapsto hk^{-1}$ is defined on $H \times K$ and is the orbit map of an action of that same group. Confirmed. **Fixed** as proposed, naming the action $(h, k) \cdot g = h g k^{-1}$ and the orbit map at $e$.
+5. *The move*, "What it does not give". Nit. "A right coset of $G_y$, not of $G_x$" is false when $y = x$, and whenever $h$ normalises $G_x$. Confirmed. **Fixed:** "and in general not of $G_x$".
+6. [[tech.fibres-are-cosets.eg-a-product-set-in-a4]]. Nit. (a) The reason given, that $(1\,2\,4)$ moves $4$ and no element of $H$ does, shows that $H \cap K$ is not $K$, while the text said "not $H$". Confirmed; the intersection has order $3$ only if it is all of $K$, so "not $K$" is the direct statement. **Fixed:** "it is not $K$, because $(1\,2\,4) \in K$ moves $4$ and no element of $H$ does"; the script asserts both halves. (b) "Respects no multiplication" contradicted "it is one when $G$ is abelian". Confirmed. **Fixed:** "need not respect any multiplication".
+7. [[x.tech.fibres-are-cosets.04]]. Gap. (a) "The trace of a product is not determined by the traces of the factors" had no witness and was not asserted, so `script` was not fully true. Confirmed and the proposed witness recomputed: $I \cdot I$ has trace $2$, while $A$ with rows $(1, 1), (0, 1)$ and $B$ with rows $(1, 0), (1, 1)$ both have trace $2$ and $AB$, with rows $(2, 1), (1, 1)$, has trace $0$. **Fixed:** the witness is in the text, and the script asserts it and that over $\mathbb{F}_3$ every pair of factor traces occurs with all three product traces. (b) "Nor is it an orbit map" was unsupported. **Fixed:** it now reads "no action of the group is in sight whose orbit map the trace is", and after the count a sentence notes that the unequal fibres confirm the trace is neither a homomorphism nor an orbit map, since the fibres of either would have one size. (c) The tag [[tech.count-by-successive-choices]] did not fit: the singular matrices of trace $0$ are counted by adding cases ($5 + 2 + 2$), not by multiplying choices, and the bijection $A \mapsto -A$ was not tagged. Confirmed; no registry technique matches either step ([[tech.pair-off-with-an-involution]] is about parity). **Fixed:** "None from the registry", with one sentence on the case count and the bijection.
+8. [[x.tech.fibres-are-cosets.08]]. Unclear. "The count also follows from (a) without naming the coset ... but only the move says that they are shared equally" contradicted itself. Confirmed. **Fixed** as proposed: the count does not follow from (a) alone. Nit: "Where else" listed only places about orders. **Fixed:** it now gives [[grp.actions.rotation-group-orders]] and [[grp.linear.rotation-groups-of-the-solids]] for (a) and [[grp.actions.transporter-is-coset]] for (b); [[grp.actions.dodecahedron-is-a5]] was dropped to keep to three places.
+9. *Where it lives*. Nit. "In this lesson" named exercises by number, while FORMAT asks for places by id. Confirmed. **Fixed:** the five worked instances and nine exercises are listed by id; the opening problems have no ids and stay named.
+
+**Script.** `checks/fibres-are-cosets.py` runs in about a second and prints one line for each unit it checks. It builds each group concretely (permutations as tuples, $2 \times 2$ matrices over $\mathbb{F}_p$ as quadruples, residues, and for orders below $6$ every multiplication table) and finds every fibre, coset, stabiliser and count by listing elements; it does not use the formulas the lesson derives, so it tests their conclusions.
+
+**Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.fibres-are-cosets.eg-matrices-behind-a-projective-group]], [[tech.fibres-are-cosets.eg-three-pairings]], [[tech.fibres-are-cosets.eg-a-product-set-in-a4]] (its general argument is a proof and has no concrete claim beyond the $A_4$ example), the three false statements, and Exercises 1, 2, 3, 4, 6, 8 and 12. For Exercise 8 the script builds the icosahedron from coordinates, finds its rotations as the orthogonal maps carrying one edge to another, and confirms $60$ of them, $5$ fixing each vertex, a single orbit on the vertices, and $5$ carrying any vertex to any vertex, forming a left coset of the stabiliser. The three opening problems and the comparisons under "Near techniques" are not units; their concrete claims are asserted as well, including the $120$ subgroups of order $7$ in $S_7$, all conjugate to $\langle c \rangle$, the coset test in $S_5$ (and its general form, on residues for primes up to $13$ and on elements of order $2$, $3$, $5$ and $7$ in $S_7$), and the three rotations of the tetrahedron that send vertex $1$ to vertex $2$.
+
+**Units marked `attacked` only, for which the script checks instances only.** Each of these makes a claim for all groups or all $n$ or $p$. [[tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group]]: $n = 2, \dots, 6$, and the cosets in $S_3$. [[tech.fibres-are-cosets.eg-commutators-with-a-fixed-element]]: the values in $S_4$ for $g = (1\,2)$, and the general claim for every element of $S_3$, $A_4$ and $S_4$. Exercise 5: cyclic groups of order up to $12$, $S_3$, $A_4$, $S_4$, $D_5$ and the group of order $21$. Exercise 7: $S_4$ acting on two-element subsets. Exercise 9: the homomorphism over $\mathbb{F}_5$ in place of the reals. Exercise 10: three subgroups of $S_4$ and one of $A_4$. Exercise 11: three subgroups of index $2$. Exercise 13: the arithmetic. Exercise 14: four groups with a normal subgroup of coprime order and index. Exercise 15: every proper subgroup of $S_3$, $A_4$ and $S_4$. Exercise 16: parts (a) and (c) for $p = 2, 3, 5, 11$, and the index $\gcd(2, p - 1)$ in those cases; the remark on $\gcd(n, q - 1)$ is not checked.
 
 **Not checked by the script.** The geometric facts taken as known in Exercise 8 and in the comparison with [[tech.compute-order-by-orbit-and-stabiliser]] (the stabiliser of a vertex of the tetrahedron), which the script replaces by coordinates or by $A_4$. The remark in Exercise 15 about $GL_2(\mathbb{C})$.

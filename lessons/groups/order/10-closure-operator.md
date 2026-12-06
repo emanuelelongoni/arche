@@ -16,6 +16,8 @@ assumes:
     reason: Axiom (C2) of a closure operator asks for an order-preserving map, and statement 1 of the theorem on Galois connections proves that both maps reverse order.
   - id: grp.order.eg-power-set-lattice
     reason: The lesson takes the intersection of the empty family of subsets of X to be X, as that example does, and uses that in the subsets of X the infimum of a family is its intersection.
+  - id: grp.order.image-and-preimage
+    reason: The false statement on the closure of a union starts from the fact that the image of a union under a map is the union of the images.
   - id: grp.order.knaster-tarski
     reason: Proof B of generation from below identifies the closure of a set as the least fixed point of one round of rules, using Proof A of the fixed-point theorem for the identification and Case 2 of its Proof B for the iteration.
   - id: grp.order.chains-and-antichains
@@ -23,7 +25,7 @@ assumes:
   - id: grp.order.union-of-chain-of-subgroups
     reason: The theorem on algebraic closure operators names its statement 1 as the case of subgroups; Exercise 15 uses it.
   - id: grp.order.generated-equivalence
-    reason: The equivalence relations on a set are an instance of generation from below, whose stages are the zigzags of that proposition; Exercise 4 uses the zigzag description.
+    reason: The equivalence relations on a set are an instance of generation from below, the union of whose stages is the set of pairs joined by zigzags in that proposition; Exercise 4 uses the zigzag description.
   - id: grp.order.maps-induced-on-subgroups
     reason: Statement 1 of that theorem, f(A) <= B iff A <= f^{-1}(B), is the first example of an order-preserving Galois connection here and the starting point of Exercise 14.
   - id: grp.foundations.subgroup
@@ -35,7 +37,9 @@ assumes:
   - id: grp.cosets.coset-equality
     reason: The example on cosets uses that a left coset of H containing x is xH.
   - id: grp.cosets.lagrange
-    reason: The solutions of Exercises 2(f) and 12 bound the order of a subgroup by the order of the group.
+    reason: The witness to the false statement on one stage and the solutions of Exercises 2(f) and 12 use that the order of a subgroup of a finite group divides the order of the group.
+  - id: grp.cosets.poincare
+    reason: The false statement on subgroups of finite index uses the bound on the index of H cap K by the product of the indices of H and K to show that the family is closed under intersections of two members.
   - id: grp.cosets.normal-subgroup
     reason: Normal subgroups are the closed sets of the second instance of generation from below, and the examples on cores and adjoint pairs use them.
   - id: grp.cosets.normal-closure
@@ -67,14 +71,14 @@ assumes:
   - id: grp.zoo.d4
     reason: The example on fixed points and Exercises 2 and 12 compute in D_4.
   - id: grp.zoo.q8
-    reason: Exercise 12 computes centralisers in Q_8.
+    reason: Exercise 12 computes centralisers in Q_8, and Exercise 5 notes that every subgroup of Q_8 is normal.
   - id: grp.zoo.a4
     reason: Exercise 2(f) computes a normal closure in A_4.
   - id: grp.zoo.s4
     reason: The example on normal closures and Exercise 17 compute in S_4.
   - id: grp.zoo.a5
     reason: Exercise 17(c) uses that A_5 is simple and not abelian.
-techniques: [tech.define-the-smallest-such-object, tech.generate-from-above-and-from-below, tech.double-inclusion, tech.finitely-many-elements-lie-in-one-member, tech.least-fixed-point, tech.dualise-the-statement, tech.iterate-until-the-chain-stabilises, tech.inverse-is-a-power, tech.enumerate-and-build, tech.build-a-set-to-act-on, tech.drop-a-hypothesis]
+techniques: [tech.define-the-smallest-such-object, tech.generate-from-above-and-from-below, tech.double-inclusion, tech.finitely-many-elements-lie-in-one-member, tech.least-fixed-point, tech.dualise-the-statement, tech.iterate-until-the-chain-stabilises, tech.inverse-is-a-power, tech.enumerate-and-build, tech.build-a-set-to-act-on, tech.drop-a-hypothesis, tech.chase-one-element]
 connections:
   - from: grp.order.intersection-structure
     rel: uses
@@ -87,7 +91,7 @@ connections:
   - from: grp.order.generated-equivalence
     rel: specialises
     to: grp.order.generated-from-below
-    reason: With the rules of reflexivity, symmetry and transitivity on pairs, the closed sets are the equivalence relations and the elements of the stages are the pairs joined by zigzags.
+    reason: With the rules of reflexivity, symmetry and transitivity on pairs, the closed sets are the equivalence relations and the union of the stages is the set of pairs joined by zigzags.
   - from: grp.order.union-of-chain-of-subgroups
     rel: specialises
     to: grp.order.algebraic-closure-operator
@@ -114,7 +118,7 @@ connections:
     reason: Topologies and sigma-algebras are intersection-closed families of families like subgroups, but their operations take infinitely many arguments, and a union of a chain of topologies need not be a topology, while a union of a chain of subgroups is a subgroup.
 checks:
   scripts: [checks/closure_operator.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 13, open: 0, note: "two rounds: round 1 read the whole lesson and raised 8 (1 error, 1 gap, 2 unclear, 4 nits), all fixed; round 2 read the 7 units changed in round 1 and the front matter, and raised 5 (2 unclear, 3 nits), all resolved; the round-2 changes are wording only (plus one script assertion) and have not been attacked again"}
 ---
 
 # Intersection-closed families, closure operators and Galois connections
@@ -125,7 +129,7 @@ Throughout, $X$ is a set and $\mathcal{P}(X)$ is the set of its subsets, ordered
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-generated-subgroup-and-normal-closure check=script -->
+<!-- unit: kind=pair id=grp.order.pair-generated-subgroup-and-normal-closure check=attacked,script -->
 **Two smallest objects, each found twice.**
 
 *Case 1: the subgroup of $\mathbb{Z}$ generated by $4$ and $6$.*
@@ -159,7 +163,7 @@ The passage from a set to the smallest member containing it is a map on subsets.
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.order.intersection-structure check=none -->
+<!-- unit: kind=theorem id=grp.order.intersection-structure check=attacked -->
 **Definition and theorem (intersection-closed families).** A family $\mathcal{F}$ of subsets of $X$ is *intersection-closed* if $\bigcap \mathcal{G} \in \mathcal{F}$ for every subfamily $\mathcal{G} \subseteq \mathcal{F}$, the empty subfamily included. Since $\bigcap \varnothing = X$, this says: $X \in \mathcal{F}$, and the intersection of every non-empty subfamily of $\mathcal{F}$ lies in $\mathcal{F}$. (Such a family is also called a *closure system* or a *Moore family*.) Its members are called the *closed* sets.
 
 Let $\mathcal{F}$ be intersection-closed, ordered by inclusion.
@@ -172,7 +176,7 @@ the least member of $\mathcal{F}$ containing the union.
 
 The join of two members need not be their union, so $\mathcal{F}$ is a lattice inside $\mathcal{P}(X)$ that is in general not a sublattice ([[grp.order.false-closure-of-union]]). If $\mathcal{F}$ is finite, it is enough to check that $X \in \mathcal{F}$ and that $C \cap D \in \mathcal{F}$ for any two members, since a non-empty finite intersection is reached two sets at a time. For an infinite family that is not enough ([[grp.order.false-finite-index-intersections]]).
 
-<!-- unit: kind=theorem id=grp.order.closure-operator check=none -->
+<!-- unit: kind=theorem id=grp.order.closure-operator check=attacked -->
 **Definition and theorem (closure operators).** Let $P$ be a poset. A *closure operator* on $P$ is a map $c \colon P \to P$ such that for all $x, y \in P$:
 
 - (C1) $x \le c(x)$;
@@ -189,7 +193,7 @@ so $c(A)$ is the least closed set containing $A$.
 4. In the complete lattice $\mathcal{F}_c$ the join of a subfamily $\mathcal{G}$ is $c\bigl(\bigcup \mathcal{G}\bigr)$.
 5. The same holds with $\mathcal{P}(X)$ replaced by any complete lattice $L$: closure operators on $L$ correspond to the subsets $M \subseteq L$ that contain the infimum of each of their subsets (the empty subset included, whose infimum is the greatest element of $L$), by $c \mapsto \lbrace x : c(x) = x \rbrace$ and $M \mapsto \bigl(x \mapsto \bigwedge \lbrace m \in M : x \le m \rbrace\bigr)$. Dually, interior operators on $L$ correspond to the subsets containing the supremum of each of their subsets.
 
-<!-- unit: kind=theorem id=grp.order.generated-from-below check=none -->
+<!-- unit: kind=theorem id=grp.order.generated-from-below check=attacked -->
 **Theorem (generation from below, by stages).** A *finitary rule* on $X$ is a pair $(F, x)$ with $F$ a finite subset of $X$ and $x \in X$; it reads "if every element of $F$ is present, then $x$ must be". Let $\mathcal{R}$ be a set of finitary rules on $X$. A subset $B \subseteq X$ is *$\mathcal{R}$-closed* if $x \in B$ whenever $(F, x) \in \mathcal{R}$ and $F \subseteq B$. For $B \subseteq X$ write
 
 $$\mathcal{R}(B) = \lbrace x \in X : (F, x) \in \mathcal{R} \text{ for some } F \subseteq B \rbrace ,$$
@@ -205,11 +209,11 @@ Three instances.
 
 - *Subgroups.* In a group $G$ take the product (two arguments), the inverse (one) and the identity (none). The closed sets are the subsets that contain $e$ and are closed under products and inverses, which are the subgroups ([[grp.foundations.subgroup]]). So $\langle S \rangle$ is the union of the stages of $S$; it is the set of products $x_1 x_2 \cdots x_k$ with $k \ge 0$ and each $x_i \in S$ or $x_i^{-1} \in S$, the empty product being $e$ ([[grp.foundations.generated-subgroup]]).
 - *Normal subgroups.* Add, for each $g \in G$, the operation $x \mapsto g x g^{-1}$. The closed sets are the normal subgroups ([[grp.cosets.normal-subgroup]]), and $\operatorname{ncl}_G(S)$ is the set of products of conjugates of elements of $S$ and of their inverses.
-- *Equivalence relations.* On $X = Y \times Y$ take the rules $(\varnothing, (y, y))$, $(\lbrace (y, z) \rbrace, (z, y))$ and $(\lbrace (x, y), (y, z) \rbrace, (x, z))$ for all $x, y, z \in Y$. The closed sets are the equivalence relations on $Y$, the closure of a relation is the equivalence relation it generates, and the pairs in the stages are those joined by zigzags ([[grp.order.generated-equivalence]]). Transitivity is a rule with two premises that is not an operation defined on all pairs of pairs, which is why the theorem is stated for rules.
+- *Equivalence relations.* On $X = Y \times Y$ take the rules $(\varnothing, (y, y))$, $(\lbrace (y, z) \rbrace, (z, y))$ and $(\lbrace (x, y), (y, z) \rbrace, (x, z))$ for all $x, y, z \in Y$. The closed sets are the equivalence relations on $Y$, the closure of a relation is the equivalence relation it generates, and the pairs in the union of the stages are those joined by zigzags ([[grp.order.generated-equivalence]]). Transitivity is a rule with two premises that is not an operation defined on all pairs of pairs, which is why the theorem is stated for rules.
 
-The proofs of the last two descriptions are at the end of [[grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed]].
+The descriptions of $\langle S \rangle$ and of $\operatorname{ncl}_G(S)$ by products are proved at the end of [[grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed]]; the description of the generated equivalence relation by zigzags is proved in [[grp.order.generated-equivalence]].
 
-<!-- unit: kind=theorem id=grp.order.algebraic-closure-operator check=none -->
+<!-- unit: kind=theorem id=grp.order.algebraic-closure-operator check=attacked -->
 **Definition and theorem (algebraic closure operators).** A closure operator $c$ on $X$ is *algebraic* (or *finitary*) if for every $A \subseteq X$
 
 $$c(A) = \bigcup \lbrace c(F) : F \subseteq A,\ F \text{ finite} \rbrace .$$
@@ -226,7 +230,7 @@ Each of them implies
 
 For the closure operator $S \mapsto \langle S \rangle$ on a group, (b) is statement 1 of [[grp.order.union-of-chain-of-subgroups]]. Not every closure operator is algebraic ([[grp.order.false-every-closure-is-finitary]], [[grp.order.eg-topological-closure]]). The converse of the last implication, from (d) to (a), is also true, but its proof needs a transfinite argument; it is not proved or used here.
 
-<!-- unit: kind=definition id=grp.order.galois-connection check=none -->
+<!-- unit: kind=definition id=grp.order.galois-connection check=attacked -->
 **Definition and proposition (Galois connections).** Let $P$ and $Q$ be posets. A *Galois connection* between $P$ and $Q$ is a pair of maps $f \colon P \to Q$ and $g \colon Q \to P$ such that for all $x \in P$ and $y \in Q$
 
 $$y \le f(x) \iff x \le g(y) .$$
@@ -245,7 +249,7 @@ $$f(x) \le y \iff x \le g(y) \qquad \text{for all } x \in P,\ y \in Q$$
 
 is an *adjunction*, or an order-preserving Galois connection; $f$ is the *lower adjoint* and $g$ the *upper adjoint*. It is the same thing as a Galois connection between $P$ and the dual $Q^{\mathrm{op}}$, since $f(x) \le y$ in $Q$ says $y \le f(x)$ in $Q^{\mathrm{op}}$. For a homomorphism $f \colon G \to H$, statement 1 of [[grp.order.maps-induced-on-subgroups]] says that the image map $\operatorname{Sub}(G) \to \operatorname{Sub}(H)$ is lower adjoint to the preimage map.
 
-<!-- unit: kind=theorem id=grp.order.galois-closure check=none -->
+<!-- unit: kind=theorem id=grp.order.galois-closure check=attacked -->
 **Theorem (what a Galois connection gives).** Let $(f, g)$ be a Galois connection between posets $P$ and $Q$.
 
 1. $x \le g(f(x))$ for every $x \in P$ and $y \le f(g(y))$ for every $y \in Q$. Both $f$ and $g$ reverse order.
@@ -255,7 +259,7 @@ is an *adjunction*, or an order-preserving Galois connection; $f$ is the *lower 
 5. If a subset $S$ of $P$ has a supremum $\bigvee S$ in $P$, then $f(\bigvee S)$ is the infimum of $\lbrace f(s) : s \in S \rbrace$ in $Q$. The same holds for $g$. For a relation this reads $\rho\bigl(\bigcup_i A_i\bigr) = \bigcap_i \rho(A_i)$.
 6. *Order-preserving form.* If $f(x) \le y \iff x \le g(y)$ for all $x, y$, then $g \circ f$ is a closure operator on $P$, $f \circ g$ is an interior operator on $Q$, $f \circ g \circ f = f$ and $g \circ f \circ g = g$; $f$ and $g$ restrict to mutually inverse order isomorphisms between the closed elements of $g \circ f$ and the elements fixed by $f \circ g$; $f$ preserves every supremum that exists in $P$, and $g$ every infimum that exists in $Q$.
 
-<!-- unit: kind=theorem id=grp.order.convex-sets check=script -->
+<!-- unit: kind=theorem id=grp.order.convex-sets check=attacked,script -->
 **Theorem (convex sets in the plane).** A subset $K$ of $\mathbb{R}^2$ is *convex* if for all $p, q \in K$ and every real $t$ with $0 \le t \le 1$, the point $(1 - t)p + tq$ lies in $K$: with two points it contains the segment between them.
 
 1. The intersection of every family of convex subsets of $\mathbb{R}^2$ is convex (the empty family giving $\mathbb{R}^2$). So the convex sets form an intersection-closed family, and every $A \subseteq \mathbb{R}^2$ has a least convex superset, its *convex hull* $\operatorname{conv}(A)$.
@@ -264,14 +268,14 @@ is an *adjunction*, or an order-preserving Galois connection; $f$ is the *lower 
 
 Nothing here uses the dimension: the same holds in $\mathbb{R}^n$.
 
-<!-- unit: kind=definition id=grp.order.topology-and-sigma-algebra check=none -->
+<!-- unit: kind=definition id=grp.order.topology-and-sigma-algebra check=attacked -->
 **Definition (topology, $\sigma$-algebra).** A *topology* on $X$ is a family $\mathcal{T}$ of subsets of $X$ such that $\varnothing \in \mathcal{T}$ and $X \in \mathcal{T}$, the union of every subfamily of $\mathcal{T}$ lies in $\mathcal{T}$, and the intersection of any two members of $\mathcal{T}$ lies in $\mathcal{T}$. Its members are the *open* sets. A *$\sigma$-algebra* on $X$ is a family $\Sigma$ of subsets of $X$ such that $X \in \Sigma$, $X \setminus A \in \Sigma$ whenever $A \in \Sigma$, and $\bigcup_{n \ge 1} A_n \in \Sigma$ for every sequence $A_1, A_2, \dots$ of members of $\Sigma$. A $\sigma$-algebra contains $\varnothing = X \setminus X$, and is closed under countable intersections, since $\bigcap_n A_n = X \setminus \bigcup_n (X \setminus A_n)$.
 
 Both are families of subsets closed under operations, like the subgroups of a group; the difference is that their operations take infinitely many arguments ([[grp.order.eg-topologies-and-sigma-algebras]]).
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.intersection-structure.proof-infima-are-intersections of=grp.order.intersection-structure check=none -->
+<!-- unit: kind=proof id=grp.order.intersection-structure.proof-infima-are-intersections of=grp.order.intersection-structure check=attacked -->
 **Proof of the theorem on intersection-closed families.**
 
 *Idea.* In $\mathcal{F}$ the intersection of a subfamily is its greatest lower bound, the empty subfamily giving $X$. A poset in which every subset has an infimum is a complete lattice, and its joins are infima of upper bounds.
@@ -285,7 +289,7 @@ Both are families of subsets closed under operations, like the subgroups of a gr
 *Uses.* [[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.closure-operator.proof-closed-sets-and-back of=grp.order.closure-operator check=none -->
+<!-- unit: kind=proof id=grp.order.closure-operator.proof-closed-sets-and-back of=grp.order.closure-operator check=attacked -->
 **Proof of the theorem on closure operators.**
 
 *Idea.* Order-preservation makes the closed sets closed under intersection; the closure of $A$ is itself closed and contains $A$, and order-preservation puts it inside every closed set containing $A$. Each passage then undoes the other.
@@ -305,7 +309,7 @@ Now let $A \subseteq X$ and let $E$ be the intersection of the closed sets conta
 *Uses.* [[grp.order.intersection-structure]].
 *Packaging.* Direct; statement 3 by composing the two passages each way.
 
-<!-- unit: kind=proof id=grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed of=grp.order.generated-from-below check=none -->
+<!-- unit: kind=proof id=grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed of=grp.order.generated-from-below check=attacked -->
 **Proof A of generation from below: the union of the stages is closed.**
 
 *Idea.* The finitely many premises of a rule, if they lie in the union of the stages, all lie in one stage, so the conclusion lies in the next. And every closed set containing $A$ contains each stage, by induction.
@@ -327,7 +331,7 @@ So $U$ is a closed set containing $A$ and lying in every closed set containing $
 *Uses.* [[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct, with inductions on the stage.
 
-<!-- unit: kind=proof id=grp.order.generated-from-below.proof-least-fixed-point-of-one-round of=grp.order.generated-from-below check=none -->
+<!-- unit: kind=proof id=grp.order.generated-from-below.proof-least-fixed-point-of-one-round of=grp.order.generated-from-below check=attacked -->
 **Proof B of statement 2: the closure is the least fixed point of one round.**
 
 *Idea.* One round of rules, applied to a set and with $A$ added, is an order-preserving map of $\mathcal{P}(X)$. Its pre-fixed points are the closed sets containing $A$, so its least fixed point is $c(A)$; and since rules have finitely many premises, the map preserves unions of increasing sequences, so the least fixed point is reached by iterating from $\varnothing$.
@@ -343,7 +347,7 @@ It remains to compare the iterates with the stages: $A_n \subseteq \Phi^{n+1}(\v
 
 **Comparing the two proofs.** Proof A works by hand: it shows the union of the stages is closed and lies in every closed set containing $A$, the pattern of the pair. Proof B puts the theorem inside [[grp.order.knaster-tarski]]: the closure of $A$ is a least fixed point, and the stages are the climb from the bottom. Both use the finiteness of premises at one point, Proof A to put the premises of a rule in a single stage, Proof B to make $\Phi$ preserve increasing unions, and these are the same step. Proof B shows what happens without it: for rules with infinitely many premises the climb $\Phi^n(\varnothing)$ can stop below the least fixed point, as in the example after Proof B of the fixed-point theorem, and the stages have to be continued past $\omega$. The two proofs have one idea, closure under one round of rules plus induction, in two packagings.
 
-<!-- unit: kind=proof id=grp.order.algebraic-closure-operator.proof-finite-subsets-form-a-directed-family of=grp.order.algebraic-closure-operator check=none -->
+<!-- unit: kind=proof id=grp.order.algebraic-closure-operator.proof-finite-subsets-form-a-directed-family of=grp.order.algebraic-closure-operator check=attacked -->
 **Proof of the theorem on algebraic closure operators.**
 
 *Idea.* The closures of the finite subsets of $A$ form a directed family whose union contains $A$; conversely, a finite subset of a directed union lies in one member.
@@ -361,7 +365,7 @@ It remains to compare the iterates with the stages: $A_n \subseteq \Phi^{n+1}(\v
 *Uses.* [[grp.order.closure-operator]], [[grp.order.generated-from-below]].
 *Packaging.* A cycle of implications, each direct.
 
-<!-- unit: kind=proof id=grp.order.galois-closure.proof-apply-the-maps-three-times of=grp.order.galois-closure check=none -->
+<!-- unit: kind=proof id=grp.order.galois-closure.proof-apply-the-maps-three-times of=grp.order.galois-closure check=attacked -->
 **Proof A of statements 1 to 4 and the first half of 6: apply the maps three times.**
 
 *Idea.* Putting $y = f(x)$ into the defining equivalence gives $x \le g(f(x))$. Applying the order-reversing $f$ to this, and comparing with the same inequality for the element $f(x)$ of $Q$, gives $f(g(f(x))) = f(x)$. Everything else follows.
@@ -379,7 +383,7 @@ It remains to compare the iterates with the stages: $A_n \subseteq \Phi^{n+1}(\v
 *Uses.* [[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).
 *Packaging.* Direct; antisymmetry for statement 2.
 
-<!-- unit: kind=proof id=grp.order.galois-closure.proof-compare-the-upper-bounds of=grp.order.galois-closure check=none -->
+<!-- unit: kind=proof id=grp.order.galois-closure.proof-compare-the-upper-bounds of=grp.order.galois-closure check=attacked -->
 **Proof B of statement 5 and the second half of 6: compare the bounds.**
 
 *Idea.* In the order-preserving form, $f(\bigvee S) \le y$ holds exactly when $\bigvee S \le g(y)$, exactly when each $s \le g(y)$, exactly when each $f(s) \le y$. So $f(\bigvee S)$ and the set of the $f(s)$ have the same upper bounds, and $f(\bigvee S)$ is the least of them.
@@ -397,7 +401,7 @@ Taking $y = f(s^\ast)$, the left side holds, so $f(s^\ast)$ is an upper bound of
 
 **Comparing the two proofs.** They prove different parts of the theorem and use different features of the definition. Proof A uses the equivalence only with the special arguments $y = f(x)$ and $x = g(y)$, which give the two inequalities $x \le gf(x)$ and $y \le fg(y)$; everything in statements 1 to 4 follows from these and the reversal of order. Conversely, two order-reversing maps with these two inequalities form a Galois connection: if $y \le f(x)$ then $x \le g(f(x)) \le g(y)$, and symmetrically. Proof B uses the equivalence for every $y$ at once: it says that $f(s^\ast)$ has the same upper bounds as $f(S)$, and an element is determined by its set of upper bounds. Proof A's move generalises to any setting where a map and a "dual" map stand in the two inequalities; Proof B's move, comparing sets of upper bounds, is the one that shows a lower adjoint preserves every join that exists, and so recognises that image of subgroups commutes with joins while preimage commutes with intersections (Exercise 14).
 
-<!-- unit: kind=proof id=grp.order.convex-sets.proof-segments-and-combinations of=grp.order.convex-sets check=none -->
+<!-- unit: kind=proof id=grp.order.convex-sets.proof-segments-and-combinations of=grp.order.convex-sets check=attacked -->
 **Proof of the theorem on convex sets.**
 
 *Idea.* Each condition for convexity mentions two points of the set, so it survives intersection and fails for unions of two sets that see each other only across a gap. The hull is found from above as an intersection and from below as the convex combinations, which form a convex set and are forced into every convex superset by induction on the number of points.
@@ -419,7 +423,7 @@ By definition, $K$ is convex exactly when it is closed under the rules $(\lbrace
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-closed-families-in-a-group check=none -->
+<!-- unit: kind=example id=grp.order.eg-closed-families-in-a-group check=attacked -->
 **Example (intersection-closed families in a group).** Let $G$ be a group. Each family below contains $G$ and contains the intersection of every non-empty subfamily, so it is intersection-closed, with the closure operator named.
 
 - *Subgroups*; the closure of $S$ is $\langle S \rangle$. An element of every member of a family of subgroups lies in each, so products and inverses of such elements do too.
@@ -430,7 +434,7 @@ By definition, $K$ is convex exactly when it is closed under the rules $(\lbrace
 
 The abelian subgroups, the cyclic subgroups and the finite subgroups are closed under intersections of non-empty subfamilies, but the family need not contain $G$ (Exercise 1). For a family of subgroups to be intersection-closed, $G$ must belong to it.
 
-<!-- unit: kind=example id=grp.order.eg-cosets-with-the-empty-set check=script -->
+<!-- unit: kind=example id=grp.order.eg-cosets-with-the-empty-set check=attacked,script -->
 **Example (cosets, with the empty set).** Let $\mathcal{F}$ be the family of all left cosets $gH$ of all subgroups $H \le G$, together with $\varnothing$. (Every left coset is also a right coset, of a conjugate subgroup: $gH = (gHg^{-1})g$. So the left and right versions give the same family.)
 
 *It is intersection-closed.* $G = eG$ is in $\mathcal{F}$. Let $\mathcal{G}$ be a non-empty subfamily. If its intersection is empty, it is in $\mathcal{F}$. Otherwise take $x$ in the intersection; every member is then a non-empty coset $g_i H_i$ containing $x$, and a left coset of $H_i$ containing $x$ equals $x H_i$ ([[grp.cosets.coset-equality]]). Left multiplication by $x$ is a bijection of $G$, so it carries intersections to intersections: $\bigcap_i x H_i = x \bigcap_i H_i$, a coset of the subgroup $\bigcap_i H_i$.
@@ -441,7 +445,7 @@ $$g \langle g^{-1}A \rangle , \qquad \text{for any } g \in A ,$$
 
 and the closure of $\varnothing$ is $\varnothing$. In $\mathbb{Z}$, the least coset containing $\lbrace 3, 7, 15 \rbrace$ is $3 + \langle 4, 12 \rangle = 3 + 4\mathbb{Z}$. The script checks the formula for every subset of $S_3$ and of $D_4$.
 
-<!-- unit: kind=example id=grp.order.eg-normal-closures check=script -->
+<!-- unit: kind=example id=grp.order.eg-normal-closures check=attacked,script -->
 **Example (normal closures in $S_4$).** By [[grp.order.generated-from-below]], $\operatorname{ncl}_G(S)$ is the set of products of conjugates of elements of $S$ and their inverses.
 
 - $S = \lbrace (1\,2)(3\,4) \rbrace$. Conjugation relabels the cycles ([[grp.permutations.conjugation-relabels]]), so the conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions: $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. Each is its own inverse, and the product of two different ones is the third; for instance $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$. So these three with $e$ form a subgroup, $V_4$, which is a union of conjugacy classes and so normal. Hence $\operatorname{ncl}_{S_4}((1\,2)(3\,4)) = V_4$.
@@ -449,10 +453,10 @@ and the closure of $\varnothing$ is $\varnothing$. In $\mathbb{Z}$, the least co
 
 In $S_3$ the normal closure of $(1\,2)$ is $S_3$, by the pair.
 
-<!-- unit: kind=example id=grp.order.eg-core-as-interior check=script -->
+<!-- unit: kind=example id=grp.order.eg-core-as-interior check=attacked,script -->
 **Example (the core, an interior operator).** On $\operatorname{Sub}(G)$ the map $H \mapsto \operatorname{core}_G(H)$ is an interior operator: $\operatorname{core}_G(H) \le H$; if $H \le K$ then every normal subgroup inside $H$ lies inside $K$, so $\operatorname{core}_G(H) \le \operatorname{core}_G(K)$; and $\operatorname{core}_G(H)$ is normal, so it is its own core. Its fixed elements are the normal subgroups. By the dual of statement 5 of [[grp.order.closure-operator]], this matches the fact that the normal subgroups contain the join of each of their subsets: the subgroup generated by a union of normal subgroups is generated by a set closed under conjugation, so it is normal by the description of normal closures in [[grp.order.generated-from-below]]. For instance $\operatorname{core}_{S_3}(\langle (1\,2) \rangle) = \lbrace e \rbrace$, $\operatorname{core}_{S_3}(A_3) = A_3$, $\operatorname{core}_{D_4}(\langle s \rangle) = \lbrace e \rbrace$ and $\operatorname{core}_{D_4}(\langle s, r^2 \rangle) = \langle s, r^2 \rangle$, a subgroup of index $2$.
 
-<!-- unit: kind=example id=grp.order.eg-adjoint-pairs-of-subgroups check=script -->
+<!-- unit: kind=example id=grp.order.eg-adjoint-pairs-of-subgroups check=attacked,script -->
 **Example (adjoint pairs among subgroups).** Let $\operatorname{Norm}(G)$ be the poset of normal subgroups and $\iota \colon \operatorname{Norm}(G) \to \operatorname{Sub}(G)$ the inclusion. For $H \le G$ and $M$ normal:
 
 $$\operatorname{ncl}_G(H) \le M \iff H \le M , \qquad M \le H \iff M \le \operatorname{core}_G(H) .$$
@@ -463,16 +467,16 @@ $$\operatorname{ncl}_G(\langle H \cup K \rangle) = \langle \operatorname{ncl}_G(
 
 the joins being taken in $\operatorname{Norm}(G)$, where they agree with those in $\operatorname{Sub}(G)$ by [[grp.order.eg-core-as-interior]]. For a homomorphism $f \colon G \to H$, image is lower adjoint to preimage ([[grp.order.maps-induced-on-subgroups]]); Exercise 14 draws the consequences. The script checks the two equivalences and both identities for all subgroups of $S_3$, $D_4$ and $S_4$.
 
-<!-- unit: kind=example id=grp.order.eg-commuting-relation check=script -->
+<!-- unit: kind=example id=grp.order.eg-commuting-relation check=attacked,script -->
 **Example (the commuting relation).** On a group $G$ let $x \mathrel{R} y$ mean $xy = yx$. The relation is symmetric, so $\rho = \lambda$, and both are $A \mapsto C_G(A)$, the centraliser ([[grp.cosets.centraliser]]). By [[grp.order.galois-closure]], $A \mapsto C_G(C_G(A))$ is a closure operator on $G$, $C_G(C_G(C_G(A))) = C_G(A)$, and the closed sets are exactly the centralisers $C_G(B)$ of subsets $B$. They are all subgroups. The greatest closed set is $C_G(\varnothing) = G$ and the least is $C_G(G) = Z(G)$, the centre ([[grp.cosets.centre]]). The centraliser reverses inclusion and is a bijection from the closed sets to themselves that reverses order ([[grp.order.eg-centraliser-reverses-order]]). In $S_3$ every subgroup is a centraliser; in $D_4$ and $Q_8$ only five of the ten and six subgroups are (Exercise 12).
 
-<!-- unit: kind=example id=grp.order.eg-fixed-points-and-stabilisers check=script -->
+<!-- unit: kind=example id=grp.order.eg-fixed-points-and-stabilisers check=attacked,script -->
 **Example (fixed points and pointwise stabilisers).** Let $G$ act on a set $Y$ and let $g \mathrel{R} y$ mean $g \cdot y = y$. For $A \subseteq G$, $\rho(A) = \operatorname{Fix}(A)$ is the set of points fixed by every element of $A$; for $B \subseteq Y$, $\lambda(B) = G_B$ is the *pointwise stabiliser* of $B$, the set of elements fixing every point of $B$, which is the intersection of the stabilisers $G_y$, $y \in B$, and so a subgroup. The closed subsets of $G$ are the pointwise stabilisers, and the closed subsets of $Y$ are the sets of the form $\operatorname{Fix}(A)$.
 
 - $S_3$ on $\lbrace 1, 2, 3 \rbrace$. The closed subgroups are $G_\varnothing = S_3$, $G_{\lbrace 1 \rbrace} = \langle (2\,3) \rangle$, $G_{\lbrace 2 \rbrace} = \langle (1\,3) \rangle$, $G_{\lbrace 3 \rbrace} = \langle (1\,2) \rangle$ and $G_{\lbrace 1, 2 \rbrace} = \lbrace e \rbrace$. The subgroup $A_3$ is not closed: its non-identity elements fix no point, so $\operatorname{Fix}(A_3) = \varnothing$, and $G_\varnothing = S_3$. The closed subsets of $\lbrace 1, 2, 3 \rbrace$ are $\varnothing$, the three singletons and the whole set, matching the five closed subgroups as in statement 4 of [[grp.order.galois-closure]].
 - $D_4$ on the corners $\lbrace 1, 2, 3, 4 \rbrace$. The stabiliser of corner $1$ is $\langle s \rangle = \lbrace e, (2\,4) \rbrace$, which also fixes corner $3$; the stabiliser of corner $2$ is $\langle r^2 s \rangle = \lbrace e, (1\,3) \rbrace$. The closed subgroups are $D_4$, $\langle s \rangle$, $\langle r^2 s \rangle$ and $\lbrace e \rbrace$, and the closed sets of corners are $\varnothing$, $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$ and all four. The closure of $\lbrace 1 \rbrace$ is $\operatorname{Fix}(G_{\lbrace 1 \rbrace}) = \lbrace 1, 3 \rbrace$: any symmetry fixing one corner fixes the opposite one.
 
-<!-- unit: kind=example id=grp.order.eg-topologies-and-sigma-algebras check=script -->
+<!-- unit: kind=example id=grp.order.eg-topologies-and-sigma-algebras check=attacked,script -->
 **Example (topologies and $\sigma$-algebras, families of families).** Let $\operatorname{Top}(X) \subseteq \mathcal{P}(\mathcal{P}(X))$ be the set of topologies on $X$ ([[grp.order.topology-and-sigma-algebra]]).
 
 *It is intersection-closed in $\mathcal{P}(\mathcal{P}(X))$.* The intersection of the empty subfamily is $\mathcal{P}(X)$, which is a topology. Let $(\mathcal{T}_i)_{i \in I}$ be a non-empty family of topologies and $\mathcal{T} = \bigcap_i \mathcal{T}_i$. It contains $\varnothing$ and $X$, which lie in every $\mathcal{T}_i$. A subfamily $\mathcal{S} \subseteq \mathcal{T}$ is a subfamily of each $\mathcal{T}_i$, so $\bigcup \mathcal{S} \in \mathcal{T}_i$ for each $i$, and $\bigcup \mathcal{S} \in \mathcal{T}$; in the same way the intersection of two members of $\mathcal{T}$ is in $\mathcal{T}$. This is the argument that an intersection of subgroups is a subgroup, one level up. So for every family $\mathcal{S}$ of subsets of $X$ there is a least topology containing it, the *topology generated* by $\mathcal{S}$, the intersection of all topologies containing $\mathcal{S}$ ([[grp.order.intersection-structure]]). The same argument shows that the $\sigma$-algebras on $X$ form an intersection-closed family, with $\mathcal{P}(X)$ as the empty intersection, so every family generates a $\sigma$-algebra.
@@ -481,10 +485,10 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *The union of two need not be one.* On $X = \lbrace 1, 2, 3 \rbrace$, $\mathcal{T}_1 = \lbrace \varnothing, \lbrace 1 \rbrace, X \rbrace$ and $\mathcal{T}_2 = \lbrace \varnothing, \lbrace 2 \rbrace, X \rbrace$ are topologies, and $\mathcal{T}_1 \cup \mathcal{T}_2$ is not, since it lacks $\lbrace 1 \rbrace \cup \lbrace 2 \rbrace$. Likewise $\Sigma_1 = \lbrace \varnothing, \lbrace 1 \rbrace, \lbrace 2, 3 \rbrace, X \rbrace$ and $\Sigma_2 = \lbrace \varnothing, \lbrace 2 \rbrace, \lbrace 1, 3 \rbrace, X \rbrace$ are $\sigma$-algebras whose union lacks $\lbrace 1, 2 \rbrace$. The same happens for two subgroups ([[grp.order.false-closure-of-union]]). Unlike subgroups, even the union of a chain of topologies can fail to be one ([[grp.order.false-every-closure-is-finitary]]).
 
-<!-- unit: kind=example id=grp.order.eg-topological-closure check=none -->
+<!-- unit: kind=example id=grp.order.eg-topological-closure check=attacked -->
 **Non-example (topological closure on $\mathbb{R}$ is not algebraic).** For $A \subseteq \mathbb{R}$ let $\operatorname{cl}(A)$ be the set of $x \in \mathbb{R}$ such that every open interval containing $x$ meets $A$. It is a closure operator. (C1): an interval containing $a \in A$ meets $A$. (C2): an interval meeting $A$ meets every superset of $A$. (C3): let $x \in \operatorname{cl}(\operatorname{cl}(A))$ and let $I$ be an open interval containing $x$; then $I$ contains some $y \in \operatorname{cl}(A)$, and $I$ is an open interval containing $y$, so it meets $A$; so $x \in \operatorname{cl}(A)$. Every finite set $F$ is closed: a point outside $F$ has an open interval around it that misses the finitely many points of $F$. So $\bigcup \lbrace \operatorname{cl}(F) : F \subseteq A \text{ finite} \rbrace = A$ for every $A$. But $\operatorname{cl}((0, 1))$ contains $0$, since every open interval containing $0$ contains small positive numbers; so $\operatorname{cl}$ is not algebraic. Accordingly, the closed sets $[1/n, 1]$, $n \ge 1$, form a chain whose union $(0, 1]$ is not closed.
 
-<!-- unit: kind=false-statement id=grp.order.false-closure-of-union check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-closure-of-union check=attacked,script -->
 **False: "$c(A \cup B) = c(A) \cup c(B)$ for every closure operator $c$."**
 
 *Why it is tempting.* An image under a map commutes with unions ([[grp.order.image-and-preimage]]), and $c$ preserves inclusion, which gives one half: $c(A) \cup c(B) \subseteq c(A \cup B)$.
@@ -493,7 +497,7 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *Where the argument fails.* The reverse inclusion would need $c(A) \cup c(B)$ to be closed, so that it contains $c(A \cup B)$. Closed sets are closed under intersection, not union; the closure operators for which it holds are exactly those whose closed sets are also closed under unions of two, such as the invariant subsets of an action ([[grp.order.eg-closed-families-in-a-group]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-closure-of-intersection check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-closure-of-intersection check=attacked,script -->
 **False: "$c(A \cap B) = c(A) \cap c(B)$ for every closure operator $c$."**
 
 *Why it is tempting.* The closed sets are closed under intersection, and one half holds: $A \cap B \subseteq A$ gives $c(A \cap B) \subseteq c(A)$, and likewise for $B$.
@@ -502,16 +506,16 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *Where the argument fails.* An element of $c(A) \cap c(B)$ can be reached from $A$ and from $B$ by different routes, with no route starting inside $A \cap B$: here $g^2 = g \cdot g$ is reached from $A$, and $g = g^2 \cdot g^2$ from $B$.
 
-<!-- unit: kind=false-statement id=grp.order.false-one-stage-is-enough check=script -->
-**False: "$A \mapsto A \cup A^{-1} \cup AA$ is a closure operator on the subsets of a group." In particular, "$HK$ is the join of subgroups $H$ and $K$", and "the union of the conjugates of $H$ is its normal closure".** Here $A^{-1} = \lbrace a^{-1} : a \in A \rbrace$ and $AA = \lbrace ab : a, b \in A \rbrace$.
+<!-- unit: kind=false-statement id=grp.order.false-one-stage-is-enough check=attacked,script -->
+**False: "$A \mapsto A \cup A^{-1} \cup AA$ is a closure operator on the subsets of a group." Two relatives, also false: "$HK$ is the join of subgroups $H$ and $K$", and "the union of the conjugates of $H$ is its normal closure".** Here $A^{-1} = \lbrace a^{-1} : a \in A \rbrace$ and $AA = \lbrace ab : a, b \in A \rbrace$.
 
-*Why it is tempting.* It is one stage of [[grp.order.generated-from-below]] for subgroups, without the identity, and in small examples one stage often suffices; for instance $\langle 8 \rangle$ in $\mathbb{Z}/12$ is reached after one stage (Exercise 3).
+*Why it is tempting.* It is one stage of [[grp.order.generated-from-below]] for subgroups, without the identity, and in small examples one stage often suffices; for instance one stage with the identity reaches $\langle 8 \rangle$ in $\mathbb{Z}/12$ (Exercise 3).
 
-*Witness.* In $C_3 = \langle g \rangle$ the map sends $\lbrace g \rbrace$ to $\lbrace g, g^2 \rbrace$, and that to $\lbrace g, g^2, e \rbrace = C_3$. So it is not idempotent. In $S_3$, the product $\langle (1\,2) \rangle \langle (1\,3) \rangle = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ has four elements, and the union of the conjugates of $\langle (1\,2) \rangle$ is $\lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, also four; a subgroup of $S_3$ has order dividing $6$, so neither is a subgroup.
+*Witness.* In $C_3 = \langle g \rangle$ the map sends $\lbrace g \rbrace$ to $\lbrace g, g^2 \rbrace$, and that to $\lbrace g, g^2, e \rbrace = C_3$. So it is not idempotent. In $S_3$, the product $\langle (1\,2) \rangle \langle (1\,3) \rangle = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ has four elements, and the union of the conjugates of $\langle (1\,2) \rangle$ is $\lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, also four; a subgroup of $S_3$ has order dividing $6$ ([[grp.cosets.lagrange]]), so neither is a subgroup.
 
 *Where the argument fails.* One stage produces products of two elements; the closure needs products of any length. The stages stop only when a stage adds nothing, which may take several steps or infinitely many (Exercise 3).
 
-<!-- unit: kind=false-statement id=grp.order.false-every-closure-is-finitary check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-every-closure-is-finitary check=attacked -->
 **False: "for every closure operator, the union of a chain of closed sets is closed."**
 
 *Why it is tempting.* For subgroups it holds ([[grp.order.union-of-chain-of-subgroups]]), and so for every closure given by finitary rules ([[grp.order.algebraic-closure-operator]]); and the closed sets form a complete lattice, so the chain has a join, which seems as if it should be the union.
@@ -522,7 +526,7 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *Where the argument fails.* The proof that a union of a chain of subgroups is a subgroup puts the finitely many arguments of an operation into one member. Here the closure is forced by a rule with infinitely many premises ("if infinitely many numbers are present, all are"; "the union of any family of open sets is open"), and no single member of the chain holds infinitely many of the premises.
 
-<!-- unit: kind=false-statement id=grp.order.false-double-centraliser check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-double-centraliser check=attacked,script -->
 **False: "$C_G(C_G(H)) = H$ for every subgroup $H$ of $G$."**
 
 *Why it is tempting.* By [[grp.order.galois-closure]], $C_G \circ C_G$ is a closure operator and $C_G$ is a bijection between its closed sets that reverses order. In $S_3$ the equality holds for every subgroup, as the script checks.
@@ -531,7 +535,7 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *Where the argument fails.* The bijection is between the *closed* sets only. $H$ is closed exactly when it is a centraliser; in an abelian group the only centraliser is $G$ itself, since $C_G(A) = G$ for every $A$. What holds for every $H$ is $H \le C_G(C_G(H))$ and $C_G(C_G(C_G(H))) = C_G(H)$.
 
-<!-- unit: kind=false-statement id=grp.order.false-finite-index-intersections check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-finite-index-intersections check=attacked -->
 **False: "the subgroups of finite index in a group form an intersection-closed family."**
 
 *Why it is tempting.* The family contains $G$, and it is closed under intersections of two members, since $[G : H \cap K] \le [G : H][G : K]$ ([[grp.cosets.poincare]]); so it is closed under every finite intersection.
@@ -540,18 +544,18 @@ the joins being taken in $\operatorname{Norm}(G)$, where they agree with those i
 
 *Where the argument fails.* Closure under intersections of two members gives every non-empty finite intersection, by induction, and nothing about infinite subfamilies. For a finite family the two notions agree ([[grp.order.intersection-structure]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-composite-of-closures check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-composite-of-closures check=attacked,script -->
 **False: "the composite of two closure operators on $X$ is a closure operator."**
 
 *Why it is tempting.* A composite of two order-preserving maps that enlarge every set is order-preserving and enlarges every set, so (C1) and (C2) hold for it. And the normal closure is a composite: "close under conjugation, then generate a subgroup".
 
 *Witness.* On the subsets of $S_3$ let $c_1(A) = \langle A \rangle$ and let $c_2(A) = \bigcup_{g} g A g^{-1}$, the union of the conjugates of $A$. Both are closure operators (for $c_2$: $e A e^{-1} = A$; it preserves inclusion; and a conjugate of a conjugate is a conjugate, by $h(gag^{-1})h^{-1} = (hg)a(hg)^{-1}$). The composite $c_1 \circ c_2$ is the normal closure, a closure operator. But $c_2 \circ c_1$ sends $\lbrace (1\,2) \rbrace$ to $c_2(\langle (1\,2) \rangle) = \lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, and applying $c_2 \circ c_1$ again gives $c_2(S_3) = S_3$. So $c_2 \circ c_1$ is not idempotent.
 
-*Where the argument fails.* (C3) for $c_2 \circ c_1$ would need $c_1$ to leave $c_2$-closed sets $c_2$-closed. Generating a subgroup from a set closed under conjugation gives a set closed under conjugation, which is why $c_1 \circ c_2$ works; but taking conjugates of a subgroup need not give a subgroup.
+*Where the argument fails.* (C3) for $c_2 \circ c_1$ holds exactly when $c_2$ leaves $c_1$-closed sets $c_1$-closed, that is, when $c_1(c_2(c_1(A))) = c_2(c_1(A))$ for every $A$ (the sets $c_1(A)$ are the $c_1$-closed sets). If this holds, $c_1$ does nothing to $c_2(c_1(A))$, so $c_2 c_1 c_2 c_1(A) = c_2 c_2 c_1(A) = c_2 c_1(A)$ by (C3) for $c_2$. Conversely, if $c_2 \circ c_1$ satisfies (C3), then (C1) for $c_1$ and for $c_2$ gives $c_2 c_1(A) \subseteq c_1 c_2 c_1(A) \subseteq c_2 c_1 c_2 c_1(A) = c_2 c_1(A)$, so equality holds throughout. With the roles exchanged, $c_1 \circ c_2$ works because generating a subgroup from a set closed under conjugation gives a set closed under conjugation. But $c_2 \circ c_1$ fails because taking the conjugates of a subgroup need not give a subgroup: $c_2(\langle (1\,2) \rangle)$ above has four elements. Note that here $c_1$ does leave $c_2$-closed sets $c_2$-closed, so that condition is not the one that decides $c_2 \circ c_1$.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.01 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.01 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 1.** For each family, say whether it is intersection-closed in the sense of this lesson (the intersection of the empty subfamily being the whole set).
 
 (a) The subgroups of a group $G$. (b) The normal subgroups of $G$. (c) The abelian subgroups of $S_3$. (d) The cyclic subgroups of $V_4$. (e) The finite subgroups of an infinite group $G$. (f) The subgroups of finite index in $\mathbb{Z}$. (g) The subsemigroups of a group $G$: the subsets $B$, the empty set included, with $bb' \in B$ for all $b, b' \in B$. (h) The transitive relations on a set $Y$, as subsets of $Y \times Y$. (i) The partial orders on $Y = \lbrace 1, 2 \rbrace$. (j) The down-sets of a poset $P$.
@@ -587,7 +591,7 @@ The failures in (c), (d), (e) and (i) are only at the empty subfamily: adding th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Compute:
 
 (a) the subgroup of $\mathbb{Z}$ generated by $12$, $18$ and $27$; (b) the subgroup of $\mathbb{Q}$ generated by $\tfrac12$ and $\tfrac13$; (c) the subgroup of $\mathbb{Z}/12$ generated by $8$ and $6$; (d) $\operatorname{ncl}_{S_4}((1\,2)(3\,4))$; (e) $\operatorname{ncl}_{D_4}(s)$; (f) $\operatorname{ncl}_{A_4}((1\,2\,3))$.
@@ -615,7 +619,7 @@ The failures in (c), (d), (e) and (i) are only at the empty subfamily: adding th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Use the rules for subgroups (product, inverse, identity) and compute the stages $A_0, A_1, \dots$ of [[grp.order.generated-from-below]] until they stop, for: (a) $A = \lbrace 8 \rbrace$ in $\mathbb{Z}/12$; (b) $A = \lbrace 1 \rbrace$ in $\mathbb{Z}/12$; (c) $A = \lbrace (1\,2), (1\,2\,3) \rbrace$ in $S_3$. (d) For $A = \lbrace 1 \rbrace$ in $\mathbb{Z}$, show that no stage is the whole closure.
 
 <details>
@@ -639,7 +643,7 @@ In $\mathbb{Z}/12$ the operations are $+$, $x \mapsto -x$ and $0$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** (a) Find the smallest left coset of a subgroup of $S_3$ that contains $(1\,2)$ and $(1\,3)$. (b) Find the smallest coset of a subgroup of $\mathbb{Z}$ that contains $3$, $7$ and $15$. (c) Find the classes of the equivalence relation on $\lbrace 1, \dots, 6 \rbrace$ generated by the pairs $(1, 2)$, $(2, 3)$, $(4, 5)$, and the number of pairs in it. (d) Find the smallest transitive relation on $\lbrace 1, 2, 3 \rbrace$ containing $(1, 2)$, $(2, 3)$ and $(3, 1)$, and the smallest one containing $(1, 2)$ and $(2, 3)$.
 
 <details>
@@ -661,21 +665,21 @@ In $\mathbb{Z}/12$ the operations are $+$, $x \mapsto -x$ and $0$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.05 form=true-false marking=rule level=2 check=script -->
-**Exercise 5.** Which of these maps are closure operators? For each that is not, say which of (C1), (C2), (C3) fails, with a witness.
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.05 form=true-false marking=rule level=2 check=attacked,script -->
+**Exercise 5.** Which of these maps are closure operators for every group $G$ (and, in (e), every normal subgroup $N$ of $G$)? For each that is not, say which of (C1), (C2), (C3) fails, with a witness.
 
 (a) On the subsets of a group $G$: $A \mapsto AA = \lbrace ab : a, b \in A \rbrace$. (b) $A \mapsto \bigcup_{g \in G} g A g^{-1}$. (c) $A \mapsto C_G(A)$. (d) $A \mapsto C_G(C_G(A))$. (e) On $\operatorname{Sub}(G)$, for a fixed normal subgroup $N$: $H \mapsto HN$. (f) On $\operatorname{Sub}(G)$: $H \mapsto \operatorname{core}_G(H)$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** Closure operators: (b), (d), (e). Not: (a), (c), (f).
+**Answer.** Closure operators: (b), (d), (e). Not: (a), where (C1) and (C3) fail; (c), where all three fail; (f), where (C1) fails. Each of these three is still a closure operator for some groups: (a) only on the trivial group, (c) exactly when $G$ is abelian, and (f) exactly when every subgroup of $G$ is normal (see the end of this solution).
 
-(a) Not: (C1) fails. In $C_2 = \lbrace e, g \rbrace$, $A = \lbrace g \rbrace$ gives $AA = \lbrace g^2 \rbrace = \lbrace e \rbrace$, which does not contain $g$.
+(a) Not. (C1) fails: in $C_2 = \lbrace e, g \rbrace$, $A = \lbrace g \rbrace$ gives $AA = \lbrace g^2 \rbrace = \lbrace e \rbrace$, which does not contain $g$. (C3) fails: in $C_3 = \langle g \rangle$, $A = \lbrace g \rbrace$ gives $AA = \lbrace g^2 \rbrace$ and $(AA)(AA) = \lbrace g^4 \rbrace = \lbrace g \rbrace \ne AA$. (In $C_2$, (C3) holds for this map, so $C_3$ is the smallest witness for it.) (C2) holds: if $A \subseteq B$, a product of two elements of $A$ is a product of two elements of $B$.
 
 (b) Yes: [[grp.order.false-composite-of-closures]] checks the three axioms.
 
-(c) Not: (C1) fails, and (C2) too, since the centraliser reverses inclusion. In $S_3$, $C_{S_3}(S_3) = Z(S_3) = \lbrace e \rbrace$ does not contain $S_3$; and $\varnothing \subseteq S_3$ while $C(\varnothing) = S_3 \not\subseteq \lbrace e \rbrace = C(S_3)$.
+(c) Not: all three fail, in $S_3$, writing $C$ for $C_{S_3}$. (C1): $C(S_3) = Z(S_3) = \lbrace e \rbrace$ does not contain $S_3$. (C2), since the centraliser reverses inclusion: $\varnothing \subseteq S_3$ while $C(\varnothing) = S_3 \not\subseteq \lbrace e \rbrace = C(S_3)$. (C3): $C(C(S_3)) = C(\lbrace e \rbrace) = S_3 \ne \lbrace e \rbrace = C(S_3)$.
 
 (d) Yes: it is $\rho \circ \lambda$ for the commuting relation, a closure operator by statement 3 of [[grp.order.galois-closure]] ([[grp.order.eg-commuting-relation]]).
 
@@ -683,13 +687,15 @@ In $\mathbb{Z}/12$ the operations are $+$, $x \mapsto -x$ and $0$.
 
 (f) Not: (C1) fails. In $S_3$, $\operatorname{core}(\langle (1\,2) \rangle) = \lbrace e \rbrace$ does not contain $\langle (1\,2) \rangle$. It satisfies (C2) and (C3) and the reverse of (C1): it is an interior operator ([[grp.order.eg-core-as-interior]]).
 
+*Which groups.* (a) If $A \subseteq AA$ for $A = \lbrace g \rbrace$, then $g = g^2$, so $g = e$; on the trivial group the map sends $\varnothing$ to $\varnothing$ and $\lbrace e \rbrace$ to $\lbrace e \rbrace$, the identity, which is a closure operator. (c) (C1) for $A = G$ says $G \subseteq C_G(G)$, that is, $G$ is abelian; and if $G$ is abelian, $C_G(A) = G$ for every $A$, and the constant map to $G$ satisfies all three axioms. (f) (C1) says $H \le \operatorname{core}_G(H)$, so $\operatorname{core}_G(H) = H$, which holds exactly when $H$ is normal; if every subgroup is normal, the core is the identity map. In $Q_8$ every subgroup is normal, so there (f) is a closure operator.
+
 **Techniques.** For (d), the move proposed below as *apply a Galois map three times*: $C(C(C(A))) = C(A)$ gives idempotence. Otherwise none from the registry: each axiom is tested directly, with the smallest group that breaks it.
 
 **Where else.** [[grp.order.galois-closure.proof-apply-the-maps-three-times]]; Exercise 13.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Prove that a map $c$ from the subsets of $X$ to the subsets of $X$ is a closure operator if and only if, for all $A, B \subseteq X$,
 
 $$A \subseteq c(B) \iff c(A) \subseteq c(B) .$$
@@ -709,7 +715,7 @@ The condition says that $c$, viewed as a map from $\mathcal{P}(X)$ onto the clos
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.07 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.07 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 7.** How many closure operators are there on a set with $1$ element? With $2$? With $3$?
 
 <details>
@@ -744,7 +750,7 @@ Altogether $12 + 33 + 15 + 1 = 61$. The script counts the closure operators dire
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.08 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.08 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 8.** For a subset $S$ of a group $G$, the *subsemigroup generated by $S$* is the smallest subset of $G$ that contains $S$ and is closed under products. (a) Find a group $G$ and a set $S$ for which it is not $\langle S \rangle$. (b) Show that it is $\langle S \rangle$ whenever $S$ is non-empty and every element of $S$ has finite order. (c) What happens for $S = \varnothing$?
 
 <details>
@@ -764,7 +770,7 @@ Altogether $12 + 33 + 15 + 1 = 61$. The script counts the closure operators dire
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** Find the wrong step in this proof.
 
 *Claim.* For every closure operator $c$ on $X$, the union of a chain of closed sets is closed.
@@ -789,7 +795,7 @@ The equality $c(U) = \bigcup_i c(C_i)$ is not available. Order-preservation give
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.10 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.10 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $(f, g)$ be a Galois connection between posets $P$ and $Q$, and assume it is known that $f$ reverses order. Put in order the lines that prove $f(g(f(x))) = f(x)$ for $x \in P$. Two lines do not belong.
 
 - A. The defining equivalence with $y = f(x)$, applied to $f(x) \le f(x)$, gives $x \le g(f(x))$.
@@ -804,7 +810,7 @@ The equality $c(U) = \bigcup_i c(C_i)$ is not available. Order-preservation give
 
 **Answer.** A, C, B, D, or A, B, C, D; E and F do not belong. Both orders are accepted: B uses only the argument of A, and C uses its conclusion.
 
-A puts the special value $y = f(x)$ into the equivalence. C applies $f$ to A's inequality. B repeats A on the other side of the connection. D combines the two inequalities of B and C. Line E argues in a circle: the idempotence of $g \circ f$ is proved from the identity being shown ([[grp.order.galois-closure]], statement 3). Line F is false: in the commuting relation of $C_2$, the centraliser map sends both $\varnothing$ and $\lbrace e \rbrace$ to $C_2$, so it is not injective, and $C(C(\lbrace e \rbrace)) = C_2 \ne \lbrace e \rbrace$ ([[grp.order.false-double-centraliser]]).
+A puts the special value $y = f(x)$ into the equivalence. C applies $f$ to A's inequality. B repeats A on the other side of the connection. D combines the two inequalities of B and C. Line E argues in a circle: the idempotence of $g \circ f$ is proved from the identity being shown ([[grp.order.galois-closure]], statement 3). And idempotence of $g \circ f$ alone does not give it: from $g(f(g(f(x)))) = g(f(x))$, cancelling $g$ needs $g$ injective on the image of $f$, which is statement 4 of [[grp.order.galois-closure]], itself proved from the identity being shown. Line F is false: in the commuting relation of $C_2$, the centraliser map sends both $\varnothing$ and $\lbrace e \rbrace$ to $C_2$, so it is not injective, and $C(C(\lbrace e \rbrace)) = C_2 \ne \lbrace e \rbrace$ ([[grp.order.false-double-centraliser]]).
 
 **Techniques.** None from the registry; the proof is the move proposed below as *apply a Galois map three times*.
 
@@ -812,7 +818,7 @@ A puts the special value $y = f(x)$ into the equivalence. C applies $f$ to A's i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** On $N_6 = \lbrace 1, 2, 3, 4, 5, 6 \rbrace$ let $a \mathrel{R} b$ mean $a \mid b$. With $\rho$ and $\lambda$ as in [[grp.order.galois-connection]], so that $\rho(A)$ is the set of common multiples of $A$ in $N_6$ and $\lambda(B)$ the set of common divisors of $B$ in $N_6$, list the closed subsets on each side and the bijection between them.
 
 <details>
@@ -837,7 +843,7 @@ The bijection is $\rho$: the divisors of $d$ go to the multiples of $d$ in $N_6$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** For the commuting relation ([[grp.order.eg-commuting-relation]]), list the closed sets, that is, the centralisers $C_G(A)$ of subsets $A$, for $G = S_3$, $D_4$ and $Q_8$.
 
 <details>
@@ -861,7 +867,7 @@ In each group the least closed set is the centre, $C_G(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Let $G$ be a group and write $C(A)$ for $C_G(A)$. Prove: (a) $A \subseteq C(C(A))$; (b) $C(C(C(A))) = C(A)$; (c) $C(A) = C(\langle A \rangle)$; (d) $A$ is commutative (any two of its elements commute) if and only if $A \subseteq C(A)$; (e) an abelian subgroup $H$ is maximal among the abelian subgroups of $G$ if and only if $C(H) = H$.
 
 <details>
@@ -873,7 +879,7 @@ In each group the least closed set is the centre, $C_G(G)$.
 
 (d) $A \subseteq C(A)$ says that each $a \in A$ commutes with each element of $A$.
 
-(e) Let $H$ be abelian, so $H \subseteq C(H)$ by (d). Suppose $C(H) = H$ and $H \le K$ with $K$ abelian. Then $K \subseteq C(K) \subseteq C(H) = H$, by (d) and order-reversal, so $K = H$: $H$ is maximal. Conversely, let $H$ be maximal abelian and $x \in C(H)$. The set $H \cup \lbrace x \rbrace$ is commutative ($x$ commutes with $H$ and with itself), so by (c) and (d) $\langle H \cup \lbrace x \rbrace \rangle \subseteq C(H \cup \lbrace x \rbrace) = C(\langle H \cup \lbrace x \rbrace \rangle)$, and $\langle H \cup \lbrace x \rbrace \rangle$ is an abelian subgroup containing $H$. By maximality it equals $H$, so $x \in H$. So $C(H) \subseteq H$, and $C(H) = H$. $\blacksquare$
+(e) Let $H$ be abelian, so $H \subseteq C(H)$ by (d). Suppose $C(H) = H$ and $H \le K$ with $K$ abelian. Then $K \subseteq C(K) \subseteq C(H) = H$, by (d) and order-reversal, so $K = H$: $H$ is maximal. Conversely, let $H$ be maximal abelian and $x \in C(H)$. The set $T = H \cup \lbrace x \rbrace$ is commutative ($H$ is abelian, and $x$ commutes with $H$ and with itself), so $T \subseteq C(T)$ by (d). The centraliser $C(T)$ is a subgroup ([[grp.cosets.centraliser]]) containing $T$, so it contains $\langle T \rangle$; and $C(T) = C(\langle T \rangle)$ by (c). So $\langle T \rangle \subseteq C(\langle T \rangle)$, and by (d) $\langle T \rangle$ is an abelian subgroup containing $H$. By maximality it equals $H$, so $x \in H$. So $C(H) \subseteq H$, and $C(H) = H$. $\blacksquare$
 
 **Techniques.** [[tech.double-inclusion]] in (c) and (e). The move proposed below as *apply a Galois map three times* gives (b), and is used again in (c).
 
@@ -881,7 +887,7 @@ In each group the least closed set is the centre, $C_G(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $f \colon G \to H$ be a homomorphism with kernel $N$. For subgroups $A \le G$ and $B \le H$ prove:
 
 (a) for every family $(A_i)$ of subgroups of $G$, $f\bigl(\langle \bigcup_i A_i \rangle\bigr) = \langle \bigcup_i f(A_i) \rangle$; and for every family $(B_i)$ of subgroups of $H$, $f^{-1}\bigl(\bigcap_i B_i\bigr) = \bigcap_i f^{-1}(B_i)$;
@@ -891,7 +897,7 @@ In each group the least closed set is the centre, $C_G(G)$.
 <details>
 <summary>Solution</summary>
 
-By statement 1 of [[grp.order.maps-induced-on-subgroups]], $f(A) \le B \iff A \le f^{-1}(B)$: image is lower adjoint to preimage, as maps between $\operatorname{Sub}(G)$ and $\operatorname{Sub}(H)$.
+Write $f_\ast \colon \operatorname{Sub}(G) \to \operatorname{Sub}(H)$ for the image map, $f_\ast(A) = f(A)$, and $f^\ast \colon \operatorname{Sub}(H) \to \operatorname{Sub}(G)$ for the preimage map, $f^\ast(B) = f^{-1}(B)$. By statement 1 of [[grp.order.maps-induced-on-subgroups]], $f_\ast(A) \le B \iff A \le f^\ast(B)$: image is lower adjoint to preimage.
 
 (a) By statement 6 of [[grp.order.galois-closure]], the lower adjoint preserves every supremum and the upper adjoint every infimum. In $\operatorname{Sub}(G)$ the supremum of a family is the subgroup generated by the union and the infimum is the intersection ([[grp.order.intersection-structure]]). (For the empty family the identities read $f(\lbrace e \rbrace) = \lbrace e \rbrace$ and $f^{-1}(H) = G$.)
 
@@ -907,7 +913,7 @@ When $f$ is the quotient map $G \to G/N$, (c) is the correspondence between the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** (a) Prove that a subgroup $K$ of $G$ is finitely generated if and only if, whenever $K$ lies in the subgroup generated by the union of a family $(H_i)_{i \in I}$ of subgroups, it lies in the subgroup generated by the union of finitely many of them. (b) Prove that a finitely generated group is not the union of a chain of proper subgroups. (c) Prove that a countable group that is not finitely generated is the union of a chain of proper subgroups.
 
 <details>
@@ -929,7 +935,7 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.16 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.16 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 16.** Let $c_1$ and $c_2$ be closure operators on a set $X$. True or false?
 
 (a) $c_2 \circ c_1$ is a closure operator. (b) $A \mapsto c_1(A) \cap c_2(A)$ is a closure operator. (c) $A \mapsto c_1(A) \cup c_2(A)$ is a closure operator. (d) Every order-preserving map $d$ on the subsets of $X$ with $d \circ d = d$ is a closure operator.
@@ -953,7 +959,7 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.17 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.17 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 17.** A subgroup $P$ is *perfect* if it equals its derived subgroup $[P, P]$ ([[grp.solvable.derived-subgroup]]). (a) Show that in $\operatorname{Sub}(G)$ the join of any family of normal subgroups is normal, the join of any family of characteristic subgroups is characteristic, and the join of any family of perfect subgroups is perfect. (b) Deduce that every subgroup $H$ contains a largest normal subgroup of $G$, a largest characteristic subgroup of $G$, and a largest perfect subgroup, and that each of the three maps $H \mapsto$ (that subgroup) is an interior operator on $\operatorname{Sub}(G)$. (c) Find the largest perfect subgroup of $S_4$ and of $A_5$.
 
 <details>
@@ -973,7 +979,7 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.18 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.18 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 18.** Let $G$ act on a set $Y$, and call a subgroup of $G$ *closed* if it is the pointwise stabiliser $G_B$ of some $B \subseteq Y$ ([[grp.order.eg-fixed-points-and-stabilisers]]). Which subgroups of $S_3$ are closed for its action on $\lbrace 1, 2, 3 \rbrace$? Can you find an action of $S_3$ for which every subgroup is closed? One for which only $S_3$ and $\lbrace e \rbrace$ are? What can be said in general?
 
 <details>
@@ -993,7 +999,7 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.19 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.19 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 19.** Let $X = \lbrace 1, 2, 3 \rbrace$ and $\mathcal{S} = \lbrace \lbrace 1, 2 \rbrace, \lbrace 2, 3 \rbrace \rbrace$. Find (a) the topology on $X$ generated by $\mathcal{S}$, and (b) the $\sigma$-algebra generated by $\mathcal{S}$.
 
 <details>
@@ -1011,7 +1017,7 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.closure-operator.20 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.closure-operator.20 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 20.** In $\mathbb{R}^2$ let $p = (0, 0)$, $q = (3, 0)$, $r = (0, 3)$ and $A = \lbrace p, q, r \rbrace$. Take the rules of [[grp.order.convex-sets]], "with two points, every point of the segment between them", and the stages $A_0 = A$, $A_1$, $A_2$ of [[grp.order.generated-from-below]]. (a) Describe $A_1$. (b) Does $(1, 1)$ lie in $A_1$? In $A_2$? (c) Show that $A_2 = \operatorname{conv}(A)$.
 
 <details>
@@ -1053,6 +1059,8 @@ The statement of (c) also holds for uncountable groups, by listing the elements 
 
 **[[tech.build-a-set-to-act-on]].** Used in Exercise 18. Where else: [[grp.actions.cauchy]]; [[grp.sylow.existence]].
 
+**[[tech.chase-one-element]]: follow one arbitrary element through the definitions.** Proposed in this cluster's `proposals.yaml`. Used in Exercise 14(b), where $x \in f^{-1}(f(A))$ is followed to $x \in AN$ and back, and an element of $B \cap f(G)$ to $f(f^{-1}(B))$. Where else: [[grp.order.image-and-preimage.proof-chase-one-element]]; [[x.grp.order.sets-families-multisets.03]].
+
 **[[tech.drop-a-hypothesis]].** Used in Exercise 16(d), and in the false statements on chains of closed sets and on composites, which drop finitariness and the compatibility of two closure operators. Where else: [[grp.order.false-fixed-point-without-hypotheses]].
 
 Two moves of this lesson are in neither the registry nor this cluster's proposals. *Apply a Galois map three times*: from $x \le g(f(x))$, apply the order-reversing $f$ and compare with the same inequality on the other side, to get $f \circ g \circ f = f$; it is the whole of [[grp.order.galois-closure.proof-apply-the-maps-three-times]], and it is used in Exercises 5(d), 10 and 13(b, c). *Compare the upper bounds*: to show $f(\bigvee S) = \bigvee f(S)$ for a lower adjoint, show that the two have the same upper bounds by a chain of equivalences; it is [[grp.order.galois-closure.proof-compare-the-upper-bounds]], and it is what Exercise 14(a) and [[grp.order.eg-adjoint-pairs-of-subgroups]] rely on. The blueprint also names *generate from below by stages*; this lesson treats it as part of [[tech.generate-from-above-and-from-below]] and of [[tech.iterate-until-the-chain-stabilises]].
@@ -1070,6 +1078,27 @@ Exercises 1, 6, 7, 9, 10, 11 and 12, and all of Exercise 5 except part (d), use 
 
 ## Check record
 
-No attack has happened yet. No second agent has read this lesson, and nothing here has been read by a mathematician. Every unit is marked `none` or `script` accordingly.
+**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson. It examined every unit, so every unit is marked `attacked`, together with `script` where the script asserts its concrete claims. It re-derived every proof line by line except at the places named below, and confirmed every concrete claim, including the counts $2$, $7$ and $61$, the stages in $\mathbb{Z}/12$, the closed sets in $S_3$, $D_4$ and $Q_8$, every witness to a false statement and both chains of topologies on $\mathbb{N}$, and the solutions of Exercises 1 to 4, 6 to 9, 11, 12 and 15 to 20. It raised 8 objections: 1 error, 1 gap, 2 unclear, 4 nits. The writer re-derived each before acting on it and accepted all 8. None is open and no unit is disputed. Nothing here has been read by a mathematician.
 
-**Script.** `checks/closure_operator.py` asserts, by brute force, the concrete claims of the units marked `script`: the pair (the subgroups of $\mathbb{Z}$ containing $4$ and $6$, the numbers $4a + 6b$ in a range, the normal subgroups of $S_3$, the conjugates of $(1\,2)$ and their products, and that one round is not a subgroup); the witness of [[grp.order.convex-sets]]; the finite witnesses in [[grp.order.eg-topologies-and-sigma-algebras]]; the closure formula for cosets on every subset of $S_3$ and $D_4$; the normal closures in $S_4$; the cores and the interior axioms on $\operatorname{Sub}(S_3)$, $\operatorname{Sub}(D_4)$ and $\operatorname{Sub}(S_4)$; the two adjunctions and the identities for normal closure and core in the same groups; the closed sets for the actions of $S_3$ and $D_4$; the witnesses to the false statements on unions, intersections (including that no group of order $1$ or $2$ is a witness), one stage, the double centraliser (and that it holds in $S_3$) and composites; the closed sets of the commuting relation in $S_3$, $D_4$ and $Q_8$ ([[grp.order.eg-commuting-relation]]); and the answers to Exercises 2, 3 (including, for (d), the first six stages in $\mathbb{Z}$), 4, 5, 7 (the counts $2$, $7$, $61$ by enumerating maps, and the split $12 + 33 + 15 + 1$), 11, 12, 16 (including that the pointwise intersection of any two of the $61$ closure operators on three points is one), 17 (the perfect subgroups of $S_4$, and that $A_5$ is perfect), 18, 19 and 20. As checks of the theorems on small cases, not of concrete claims, it also confirms [[grp.order.intersection-structure]] and the bijection of [[grp.order.closure-operator]] on sets of at most three points, statements 1 to 5 of [[grp.order.galois-closure]] for every relation between sets of at most two and at most three points, and [[grp.order.generated-from-below]] for subgroups and normal subgroups generated by at most two elements of $S_3$, $D_4$ and $Q_8$. The mark `script` covers the concrete claims of a unit (numbers, lists and verdicts about named finite objects); the general statements and proofs inside such units are unchecked. Claims about infinite objects ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{N}$, $\mathbb{R}$, $\mathbb{R}^2$) are argued in the text and checked by the script only where a finite computation applies.
+1. **[[grp.order.false-composite-of-closures]]**, "Where the argument fails" (error). It said that (C3) for $c_2 \circ c_1$ "would need $c_1$ to leave $c_2$-closed sets $c_2$-closed". In the unit's own witness that condition holds (the subgroup generated by a set closed under conjugation is closed under conjugation), yet $c_2 \circ c_1$ fails (C3). The attacker brute-forced all $61 \times 61$ pairs of closure operators on a set of three points: the stated condition is not necessary, and the condition with the roles exchanged decides exactly. Checked and confirmed, by hand and by script. If $c_2$ leaves $c_1$-closed sets $c_1$-closed, then $c_1$ fixes $c_2(c_1(A))$ and $c_2 c_1 c_2 c_1(A) = c_2 c_2 c_1(A) = c_2 c_1(A)$; conversely, if $c_2 \circ c_1$ satisfies (C3), then $c_2 c_1(A) \subseteq c_1 c_2 c_1(A) \subseteq c_2 c_1 c_2 c_1(A) = c_2 c_1(A)$ by (C1) for $c_1$ and $c_2$. *Fixed:* the paragraph now states the criterion as an equivalence, "(C3) for $c_2 \circ c_1$ holds exactly when $c_2$ leaves $c_1$-closed sets $c_1$-closed, that is, when $c_1(c_2(c_1(A))) = c_2(c_1(A))$ for every $A$", proves both directions, explains $c_1 \circ c_2$ and $c_2 \circ c_1$ in the witness by it, and notes that the old condition holds in the witness. The script now asserts the criterion, in both forms, on all $61 \times 61$ pairs on three points, that the old condition disagrees with it for some pair, and, in $S_3$, that $c_1$ leaves $c_2$-closed sets $c_2$-closed while $c_2(\langle (1\,2) \rangle)$ is not a subgroup.
+2. **[[x.grp.order.closure-operator.05]]** (gap: the rule-marked answer key was incomplete). The exercise asks which of (C1), (C2), (C3) fails. In (a) only (C1) was named, but (C3) fails too: in $C_3 = \langle g \rangle$ with $A = \lbrace g \rbrace$, $AA = \lbrace g^2 \rbrace$ and $(AA)(AA) = \lbrace g \rbrace$. In (c) only (C1) and (C2) were named, but $C(C(S_3)) = S_3 \ne \lbrace e \rbrace = C(S_3)$. Checked and confirmed; (f) was already complete ((C1) fails, (C2) and (C3) hold), and in (a) (C2) holds and $C_3$ is the smallest witness for (C3), since in $C_2$ the map satisfies (C3). The writer also noticed that "not" can only mean "not for every group": in the trivial group (a) is the identity, in an abelian group (c) is the constant map to $G$, and in $Q_8$ the core is the identity. *Fixed:* the answer and each part now list every failing axiom with a witness for each, and say which axioms hold; a closing paragraph says for which groups (a), (c) and (f) are closure operators (only the trivial group; exactly the abelian groups; exactly the groups whose subgroups are all normal), with proofs. The script asserts each witness, that (C2) holds for (a) on the subsets of $C_3$, that (C3) holds for (a) in $C_2$, that (C2) and (C3) hold for (f) in $S_3$, and the three characterisations on the groups $C_1$, $C_2$, $C_3$, $C_4$, $V_4$, $S_3$, $D_4$ and $Q_8$.
+3. **[[grp.order.false-one-stage-is-enough]]** (unclear). "In particular, '$HK$ is the join …' and 'the union of the conjugates of $H$ is its normal closure'" presented the two claims as consequences of the main false claim, which they are not. Checked and confirmed. *Fixed:* "Two relatives, also false: …".
+4. **[[grp.order.generated-from-below]]** (unclear). "The proofs of the last two descriptions are at the end of Proof A" was wrong: the end of Proof A proves the descriptions of generated subgroups and of normal closures, the first two instances, while the description of the equivalence relation by zigzags is proved in [[grp.order.generated-equivalence]]. Also "the pairs in the stages are those joined by zigzags" should speak of the union of the stages. Checked and confirmed. *Fixed:* both sentences, and the same wording in the reason of the matching connection in the front matter.
+5. **[[x.grp.order.closure-operator.10]]** (nit). Line E was called circular, but it is also simply invalid: $g \circ f \circ g \circ f = g \circ f$ does not give $f \circ g \circ f = f$ unless $g$ is injective. Checked and confirmed. *Fixed:* the solution now says that the inference does not follow in any case, since cancelling $g$ needs $g$ injective, and points to the non-injective centraliser of line F's witness.
+6. **[[x.grp.order.closure-operator.13]]** (nit). In (e), "by (c) and (d) $\langle H \cup \lbrace x \rbrace \rangle \subseteq C(H \cup \lbrace x \rbrace)$" also uses that $C(H \cup \lbrace x \rbrace)$ is a subgroup containing $H \cup \lbrace x \rbrace$. Checked and confirmed. *Fixed:* the step now writes $T = H \cup \lbrace x \rbrace$, gets $T \subseteq C(T)$ from (d), cites [[grp.cosets.centraliser]] for $C(T)$ being a subgroup, so that it contains $\langle T \rangle$, and then uses (c) and (d).
+7. **[[x.grp.order.closure-operator.14]]** (nit). In (c), $f_\ast$ and $f^\ast$ were used without definition. Checked and confirmed. *Fixed:* the solution now defines them at the start as the image and preimage maps between $\operatorname{Sub}(G)$ and $\operatorname{Sub}(H)$.
+8. **[[grp.order.false-closure-of-union]]** and **[[grp.order.false-finite-index-intersections]]** (nit). The first cites [[grp.order.image-and-preimage]] and the second [[grp.cosets.poincare]] (the objection named only the first unit), and neither id was in `assumes`. Checked and confirmed. *Fixed:* both are added to `assumes`, each with the unit that uses it and what for.
+
+**Units whose text changed after round 1.** For the error, the gap and the unclear points (objections 1 to 4): [[grp.order.false-composite-of-closures]], [[x.grp.order.closure-operator.05]], [[grp.order.false-one-stage-is-enough]], [[grp.order.generated-from-below]]. For the nits (objections 5 to 8): [[x.grp.order.closure-operator.10]], [[x.grp.order.closure-operator.13]], [[x.grp.order.closure-operator.14]]. Also the front matter (`assumes`: entries for [[grp.order.image-and-preimage]] and [[grp.cosets.poincare]], and the reason for [[grp.zoo.q8]]; the reason of the connection from [[grp.order.generated-equivalence]]; `checks`), and this record. The script gained the checks of objections 1 and 2. Round 2 attacked these changes.
+
+**Attack, round 2.** On 5 December 2026 a second attacker, given only this file, read the seven units changed in round 1 ([[grp.order.false-composite-of-closures]], [[x.grp.order.closure-operator.05]], [[grp.order.false-one-stage-is-enough]], [[grp.order.generated-from-below]] with Proof A, [[x.grp.order.closure-operator.10]], [[x.grp.order.closure-operator.13]], [[x.grp.order.closure-operator.14]]) and the front matter, relying on [[grp.order.closure-operator]], both proofs of [[grp.order.galois-closure]], [[grp.order.eg-commuting-relation]], [[grp.order.false-double-centraliser]] and Exercise 3. It found no error and no gap. It confirmed the criterion for $c_2 \circ c_1$ in both directions (no disagreement over the $61 \times 61$ pairs on three points), every claim of Exercise 5 on the eight groups, the witnesses of the false statement on one stage, and the fixes to objections 3, 4, 6 and 7. It raised 5 objections: 2 unclear, 3 nits. The writer re-derived each and accepted all 5. None is open and no unit is disputed.
+
+9. **[[x.grp.order.closure-operator.10]]** (unclear; introduced by the fix to objection 5). The solution said that line E's inference "does not follow in any case", since cancelling $g$ needs $g$ injective, "and a Galois map need not be, as the witness to line F shows". But $f(g(f(x))) = f(x)$ holds in every Galois connection, and cancelling $g$ needs $g$ injective only on the image of $f$, which always holds there (statement 4 of [[grp.order.galois-closure]]: $f(x)$ and $f(g(f(x)))$ are both closed, and $g$ is injective on closed elements). The witness to line F is beside the point: in $C_2$ every centraliser is $C_2$, so the image of the centraliser map is the single set $C_2$, on which it is injective. Checked and confirmed. (The attacker said the map is non-injective only on $\varnothing$ and $\lbrace e \rbrace$; in fact it is constant, which strengthens the objection.) What remains true is that idempotence of $g \circ f$ alone does not license the step: for arbitrary maps with $g$ constant, $g \circ f$ is idempotent and $f \circ g \circ f$ is constant, so differs from any non-constant $f$. *Fixed:* the sentence now reads "idempotence of $g \circ f$ alone does not give it: from $g(f(g(f(x)))) = g(f(x))$, cancelling $g$ needs $g$ injective on the image of $f$, which is statement 4, itself proved from the identity being shown"; the appeal to line F's witness is gone. The account of line F itself is unchanged and correct.
+10. **[[x.grp.order.closure-operator.05]]** (unclear: well-posedness). The statement asked "Which of these maps are closure operators?" for "a group $G$" with no quantifier, while the rule-marked answer depends on $G$ ((a) is one on the trivial group, (c) on abelian groups, (f) on $Q_8$). Checked and confirmed. *Fixed:* the statement now asks which maps are closure operators "for every group $G$ (and, in (e), every normal subgroup $N$ of $G$)"; the answer says that each of (a), (c), (f) is still a closure operator for some groups, and keeps the witnesses and the paragraph on which groups.
+11. **[[grp.order.false-one-stage-is-enough]]** (nit). "Why it is tempting" said that $\langle 8 \rangle$ in $\mathbb{Z}/12$ "is reached after one stage (Exercise 3)", but that is a stage of the theorem, which includes the identity; the unit's map $A \mapsto A \cup A^{-1} \cup AA$ sends $\lbrace 8 \rbrace$ to $\lbrace 4, 8 \rbrace$ and only then to $\lbrace 0, 4, 8 \rbrace$. Checked and confirmed. *Fixed:* "one stage with the identity reaches $\langle 8 \rangle$ in $\mathbb{Z}/12$ (Exercise 3)". The script now asserts this for the unit. The unit also now cites [[grp.cosets.lagrange]] where it uses that a subgroup of $S_3$ has order dividing $6$ (see objection 13).
+12. **Front matter**, the reason given for [[grp.order.generated-equivalence]] in `assumes` (nit). It still said "whose stages are the zigzags", the wording corrected elsewhere under objection 4. Checked and confirmed. *Fixed:* "the union of whose stages is the set of pairs joined by zigzags in that proposition".
+13. **Front matter**, the reason for [[grp.cosets.lagrange]], and **[[x.grp.order.closure-operator.14]]** (nit). The witness in [[grp.order.false-one-stage-is-enough]] uses Lagrange's theorem (a subgroup of $S_3$ has order dividing $6$), but the reason named only Exercises 2(f) and 12, and spoke of a bound where divisibility is used. And Exercise 14 tags [[tech.chase-one-element]], which was in neither the front-matter `techniques` nor the Techniques section. Checked and confirmed: the technique is proposed in this cluster's `proposals.yaml`, and the solution of 14(b) does follow one element. *Fixed:* the reason now names the false statement and Exercises 2(f) and 12 and says that the order of a subgroup of a finite group divides the order of the group; [[tech.chase-one-element]] is added to `techniques` and has an entry in the Techniques section, with its use in 14(b) and two places where else.
+
+**Units whose text changed after round 2.** [[x.grp.order.closure-operator.10]], [[x.grp.order.closure-operator.05]] and [[grp.order.false-one-stage-is-enough]]; also the front matter (`assumes` reasons for [[grp.order.generated-equivalence]] and [[grp.cosets.lagrange]], `techniques`, `checks`), the Techniques section and this record. The script gained one assertion for objection 11. The changes are wording only and have not been attacked again.
+
+**Script.** `checks/closure_operator.py` asserts, by brute force, the concrete claims of the units marked `script`: the pair (the subgroups of $\mathbb{Z}$ containing $4$ and $6$, the numbers $4a + 6b$ in a range, the normal subgroups of $S_3$, the conjugates of $(1\,2)$ and their products, and that one round is not a subgroup); the witness of [[grp.order.convex-sets]]; the finite witnesses in [[grp.order.eg-topologies-and-sigma-algebras]]; the closure formula for cosets on every subset of $S_3$ and $D_4$; the normal closures in $S_4$; the cores and the interior axioms on $\operatorname{Sub}(S_3)$, $\operatorname{Sub}(D_4)$ and $\operatorname{Sub}(S_4)$; the two adjunctions and the identities for normal closure and core in the same groups; the closed sets for the actions of $S_3$ and $D_4$; the witnesses to the false statements on unions, intersections (including that no group of order $1$ or $2$ is a witness), one stage (and that one stage with the identity takes $\lbrace 8 \rbrace$ to $\langle 8 \rangle$ in $\mathbb{Z}/12$), the double centraliser (and that it holds in $S_3$) and composites (with the criterion for a composite of two closure operators on all $61 \times 61$ pairs on three points); the closed sets of the commuting relation in $S_3$, $D_4$ and $Q_8$ ([[grp.order.eg-commuting-relation]]); and the answers to Exercises 2, 3 (including, for (d), the first six stages in $\mathbb{Z}$), 4, 5 (every failing axiom and its witness, and for which of eight groups of order at most $8$ each of (a), (c), (f) is a closure operator), 7 (the counts $2$, $7$, $61$ by enumerating maps, and the split $12 + 33 + 15 + 1$), 11, 12, 16 (including that the pointwise intersection of any two of the $61$ closure operators on three points is one), 17 (the perfect subgroups of $S_4$, and that $A_5$ is perfect), 18, 19 and 20. As checks of the theorems on small cases, not of concrete claims, it also confirms [[grp.order.intersection-structure]] and the bijection of [[grp.order.closure-operator]] on sets of at most three points, statements 1 to 5 of [[grp.order.galois-closure]] for every relation between sets of at most two and at most three points, and [[grp.order.generated-from-below]] for subgroups and normal subgroups generated by at most two elements of $S_3$, $D_4$ and $Q_8$. The mark `script` covers the concrete claims of a unit (numbers, lists and verdicts about named finite objects); the general statements and proofs inside such units are unchecked. Claims about infinite objects ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{N}$, $\mathbb{R}$, $\mathbb{R}^2$) are argued in the text and checked by the script only where a finite computation applies.

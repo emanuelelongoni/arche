@@ -471,6 +471,9 @@ HK = {mul(h, k) for h in gen([t12], 3) for k in gen([t13], 3)}
 assert len(HK) == 4 and not is_subgroup(HK, 3)
 UC = set().union(*[{conj(g, h) for h in gen([t12], 3)} for g in S3])
 assert len(UC) == 4 and not is_subgroup(UC, 3)
+# "why it is tempting": one stage with the identity takes {8} to <8> = {0, 4, 8} in Z/12
+one8 = {8} | {0} | {(-x) % 12 for x in {8}} | {(x + y) % 12 for x in {8} for y in {8}}
+assert one8 == {0, 4, 8} and one8 == {(8 * k) % 12 for k in range(12)}
 done(U)
 
 U = "grp.order.false-double-centraliser"
@@ -490,7 +493,31 @@ for A in subsets(S3):
 step1 = conj_union(gen([t12], 3), S3)
 assert step1 == f({e3, t12, t13, t23}) and len(step1) == 4
 assert conj_union(gen(step1, 3), S3) == S3
-done(U)
+assert not is_subgroup(step1, 3)          # c_2 does not leave the c_1-closed <(1 2)> c_1-closed
+# c_1 leaves c_2-closed sets c_2-closed (why c_1 o c_2 works), yet c_2 o c_1 fails (C3):
+# so that condition is not the one that decides c_2 o c_1.
+PS3_ = list(subsets(S3))
+assert all(conj_union(gen(A, 3), S3) == gen(A, 3) for A in PS3_ if conj_union(A, S3) == A)
+assert not is_closure(lambda A: conj_union(gen(A, 3), S3), PS3_)
+# The criterion, on all 61 x 61 pairs of closure operators on three points:
+# c_2 o c_1 is a closure operator iff c_2 leaves c_1-closed sets c_1-closed,
+# iff c_1(c_2(c_1(A))) = c_2(c_1(A)) for every A.
+_X3 = frozenset(range(3))
+_P3 = list(subsets(_X3))
+_OPS = closure_operators(_X3)
+assert len(_OPS) == 61
+_old_cond_differs = False
+for t1 in _OPS:
+    for t2 in _OPS:
+        comp = is_closure(lambda A: t2[t1[A]], _P3)
+        crit = all(t1[t2[B]] == t2[B] for B in _P3 if t1[B] == B)
+        crit2 = all(t1[t2[t1[A]]] == t2[t1[A]] for A in _P3)
+        assert comp == crit == crit2
+        old = all(t2[t1[B]] == t1[B] for B in _P3 if t2[B] == B)
+        if old != comp:
+            _old_cond_differs = True
+assert _old_cond_differs
+done(U, "(the witness in S_3, and the criterion on all 61 x 61 pairs on three points)")
 
 
 # ============================================================================================
@@ -571,10 +598,43 @@ done(U)
 
 U = "x.grp.order.closure-operator.05"
 g2 = cyc(2, (1, 2))
-assert {mul(g2, g2)} == {ident(2)}                       # A -> AA: {g} -> {e}
+assert {mul(g2, g2)} == {ident(2)}                       # (a) (C1): {g} -> {e} in C_2
+
+
+def sq(A):
+    return f(mul(a, b) for a in A for b in A)
+
+
+# (a) (C3) in C_3: {g} -> {g^2} -> {g^4} = {g}; and (C2) holds
+assert sq({g3}) == f({mul(g3, g3)}) and sq(sq({g3})) == f({g3}) and g3 not in sq({g3})
+PC3 = list(subsets(C3))
+assert all(sq(A) <= sq(B) for A in PC3 for B in PC3 if A <= B)
+# in C_2, (C3) holds for A -> AA, so C_3 is the smallest witness for (C3)
+PC2 = list(subsets(C2))
+assert all(sq(sq(A)) == sq(A) for A in PC2)
 PS3 = list(subsets(S3))
 assert is_closure(lambda A: conj_union(A, S3), PS3)
-assert cent(S3, S3) == f([e3])                            # C(S_3) does not contain S_3
+assert cent(S3, S3) == f([e3])                            # (c) (C1): C(S_3) does not contain S_3
+assert cent([], S3) == S3                                 # (c) (C2): C(empty) = S_3, not inside C(S_3)
+assert cent(cent(S3, S3), S3) == S3 != cent(S3, S3)        # (c) (C3)
+# (f): (C1) fails, (C2) and (C3) hold
+assert all(core(core(H, S3), S3) == core(H, S3) for H in SUB_S3)
+assert all(core(H, S3) <= core(K, S3) for H in SUB_S3 for K in SUB_S3 if H <= K)
+# "Not" is "not for every group": (a) only on the trivial group, (c) exactly when G is
+# abelian, (f) exactly when every subgroup is normal; checked on groups of order <= 8.
+E1 = f([ident(1)])
+C4 = gen([cyc(4, (1, 2, 3, 4))], 4)
+SMALL = [(E1, 1), (C2, 2), (C3, 3), (C4, 4), (V4, 4), (S3, 3), (D4, 4), (Q8, 8)]
+for G, n in SMALL:
+    PG = list(subsets(G))
+    abelian = all(mul(x, y) == mul(y, x) for x in G for y in G)
+    assert is_closure(sq, PG) == (len(G) == 1)
+    assert is_closure(lambda A: cent(A, G), PG) == abelian
+    SUBG = subgroups(G, n)
+    core_ok = all(H <= core(H, G) and core(core(H, G), G) == core(H, G) for H in SUBG) and \
+        all(core(H, G) <= core(K, G) for H in SUBG for K in SUBG if H <= K)
+    assert core_ok == all(is_normal(H, G) for H in SUBG)
+assert all(is_normal(H, Q8) for H in subgroups(Q8, 8))   # Q_8: the core is the identity
 assert is_closure(lambda A: cent(cent(A, S3), S3), PS3)
 assert is_closure(lambda A: cent(cent(A, D4), D4), list(subsets(D4)))
 for N in (V4, A4):

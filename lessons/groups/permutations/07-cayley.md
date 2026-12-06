@@ -61,7 +61,7 @@ connections:
   - from: grp.free.rows-closed-test
     rel: same-idea-as
     to: grp.permutations.coherent-table-is-coset
-    reason: Both decide whether a table is the table of a group by reading its rows as permutations and asking whether they are closed under composition.
+    reason: The group-table test checks closure of the rows with the identity conventions in place. Coherence checks the transitions after normalising by a reference row, even for rectangular tables.
   - from: grp.permutations.regular-representations-centralise
     rel: illuminates
     to: grp.products.holomorph-as-normaliser
@@ -72,7 +72,7 @@ connections:
     reason: Conjugation is also a homomorphism from G to Sym(G), but its kernel is the centre, so it is injective only when Z(G) is trivial.
 checks:
   scripts: [checks/cayley.py]
-  attack: {date: 2026-12-04, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-05, objections: 35, open: 0, note: "two rounds: each independently examined the whole lesson, including all 56 units"}
 ---
 
 # Cayley's theorem and the regular representation
@@ -81,7 +81,7 @@ Throughout, $G$ is a group with identity $e$. For a set $X$, $\mathrm{Sym}(X)$ i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-cayley-tables-of-c4-and-v4 check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-cayley-tables-of-c4-and-v4 check=attacked,script -->
 **Two multiplication tables, read row by row.**
 
 *Case 1: the cyclic group of order 4.* Let $C_4 = \lbrace e, a, a^2, a^3 \rbrace$ with $a^4 = e$, and label $e, a, a^2, a^3$ as $1, 2, 3, 4$. The row of $g$ in the multiplication table lists $gx$ as $x$ runs through $e, a, a^2, a^3$. In labels:
@@ -117,12 +117,12 @@ The two groups have the same order but give different groups of permutations of 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.permutations.faithful-representation check=none -->
+<!-- unit: kind=definition id=grp.permutations.faithful-representation check=attacked -->
 **Definition (representation; faithful).** A *representation* of a group $G$ is a homomorphism from $G$ to another group, usually a concrete one whose elements can be computed with. A *permutation representation* is a homomorphism $\varphi : G \to \mathrm{Sym}(X)$ for some set $X$; a *linear representation* is a homomorphism to the group $GL(V)$ of invertible linear maps of a vector space $V$. A representation is *faithful* if it is injective. A faithful representation $\varphi$ makes $G$ isomorphic to its image $\varphi(G)$, so that every question about $G$ can be asked about $\varphi(G)$ instead.
 
 The word is used in the sense of "standing for": an element is represented by what it does. The number $r \ne 0$ is represented by the map $x \mapsto rx$ of the real line, and a matrix by the linear map $v \mapsto Av$ ([[grp.permutations.eg-cayley-numbers-and-matrices]]).
 
-<!-- unit: kind=definition id=grp.permutations.regular-representation check=script -->
+<!-- unit: kind=definition id=grp.permutations.regular-representation check=attacked,script -->
 **Definition (left and right regular representations).** For $g \in G$ define maps $G \to G$ by
 
 $$\lambda(g)(x) = gx, \qquad \rho(g)(x) = x g^{-1} \qquad (x \in G).$$
@@ -131,10 +131,10 @@ $\lambda(g)$ is *left translation by $g$*, and $\rho(g)$ is *right translation b
 
 The inverse in $\rho$ is needed: without it the map reverses products ([[grp.permutations.false-right-multiplication-is-a-homomorphism]]).
 
-<!-- unit: kind=theorem id=grp.permutations.cayley check=script -->
+<!-- unit: kind=theorem id=grp.permutations.cayley check=attacked,script -->
 **Theorem (Cayley).** For every group $G$ the left regular representation $\lambda : G \to \mathrm{Sym}(G)$ is an injective homomorphism. So every group is isomorphic to a group of permutations of some set, namely $\lambda(G) \le \mathrm{Sym}(G)$; and a group of finite order $n$ is isomorphic to a subgroup of $S_n$.
 
-<!-- unit: kind=theorem id=grp.permutations.regular-representations-centralise check=script -->
+<!-- unit: kind=theorem id=grp.permutations.regular-representations-centralise check=attacked,script -->
 **Theorem (left and right translations centralise each other).** For every group $G$:
 
 1. $\lambda(g)\rho(h) = \rho(h)\lambda(g)$ for all $g, h \in G$;
@@ -143,7 +143,7 @@ The inverse in $\rho$ is needed: without it the map reverses products ([[grp.per
 
 Moreover, the inversion map $\iota(x) = x^{-1}$ is a permutation of $G$ with $\iota\,\lambda(g)\,\iota^{-1} = \rho(g)$ for every $g$, so $\lambda(G)$ and $\rho(G)$ are conjugate subgroups of $\mathrm{Sym}(G)$.
 
-<!-- unit: kind=theorem id=grp.permutations.cycle-type-of-a-translation check=script -->
+<!-- unit: kind=theorem id=grp.permutations.cycle-type-of-a-translation check=attacked,script -->
 **Theorem (the cycle type of a translation).** Let $G$ be a finite group of order $n$ and let $g \in G$ have order $m$. Then:
 
 1. the permutation $\lambda(g)$ of $G$ is a product of $n/m$ disjoint cycles, each of length $m$; the cycle through $x$ consists of the elements of the right coset $\langle g \rangle x$;
@@ -152,7 +152,7 @@ Moreover, the inversion map $\iota(x) = x^{-1}$ is a permutation of $G$ with $\i
 
 The same holds for $\rho(g)$, with left cosets $x\langle g \rangle$ in place of right cosets.
 
-<!-- unit: kind=theorem id=grp.permutations.order-twice-odd check=script -->
+<!-- unit: kind=theorem id=grp.permutations.order-twice-odd check=attacked,script -->
 **Theorem (groups of order twice an odd number).** Let $G$ be a finite group of order $2^a m$ with $a \ge 1$ and $m$ odd, and suppose $G$ has an element of order $2^a$. Then
 
 $$K = \lbrace g \in G : \lambda(g) \text{ is an even permutation of } G \rbrace$$
@@ -161,20 +161,20 @@ is a normal subgroup of $G$ of index $2$. In particular, a group of order $2m$ w
 
 The hypothesis on the element of order $2^a$ cannot be dropped: [[grp.permutations.false-order-four-times-odd]].
 
-<!-- unit: kind=definition id=grp.permutations.minimal-degree check=script -->
-**Definition and remarks (minimal degree).** The *minimal degree* of a finite group $G$ is the least $n \ge 1$ such that $G$ is isomorphic to a subgroup of $S_n$; equivalently, the least size of a set on which $G$ has a faithful permutation representation.
+<!-- unit: kind=definition id=grp.permutations.minimal-degree check=attacked,script -->
+**Definition and remarks (minimal degree).** The *minimal degree* of a finite group $G$ is the least $n \ge 1$ such that $G$ is isomorphic to a subgroup of $S_n$; equivalently, the least size of a non-empty set on which $G$ has a faithful permutation representation.
 
 - It is at most $|G|$, by Cayley's theorem ([[grp.permutations.cayley]]).
 - It can be much smaller: $S_n$ has order $n!$ and minimal degree at most $n$.
 - For a cyclic group of prime power order $p^k$ it equals $p^k$. Reason: $C_{p^k}$ embeds in $S_{p^k}$ by Cayley's theorem. Conversely, a subgroup of $S_n$ isomorphic to $C_{p^k}$ contains an element of order $p^k$, and the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). A least common multiple equal to $p^k$ is a least common multiple of divisors of $p^k$, which is the largest of them, so one cycle has length $p^k$ and $n \ge p^k$.
 
-<!-- unit: kind=theorem id=grp.permutations.embeds-in-alternating-and-linear-groups check=script -->
+<!-- unit: kind=theorem id=grp.permutations.embeds-in-alternating-and-linear-groups check=attacked,script -->
 **Theorem (finite groups inside alternating and linear groups).** Let $G$ be a finite group.
 
 1. $G$ is isomorphic to a subgroup of $A_N$ for some $N$; if $|G| = n \ge 2$ one may take $N = n + 2$.
 2. For every field $F$, $G$ is isomorphic to a subgroup of $GL_n(F)$ with $n = |G|$, consisting of permutation matrices.
 
-<!-- unit: kind=definition id=grp.permutations.coherent-table check=none -->
+<!-- unit: kind=definition id=grp.permutations.coherent-table check=attacked -->
 **Definition (table of arrangements; coherent table).** Let $X$ be a finite set with $k \ge 1$ elements. An *arrangement* of $X$ is a list $(x_1, \dots, x_k)$ in which every element of $X$ appears exactly once; we identify it with the bijection $r : \lbrace 1, \dots, k \rbrace \to X$, $r(t) = x_t$. A *table of arrangements* of $X$ is a list of $n \ge 1$ distinct arrangements $r_1, \dots, r_n$, written as the rows of an array with $n$ rows and $k$ columns.
 
 For rows $i$ and $j$ there is exactly one permutation $\pi_{ij}$ of $X$ that turns row $i$ into row $j$ when applied to each entry: $\pi_{ij}(r_i(t)) = r_j(t)$ for every column $t$, that is,
@@ -183,7 +183,7 @@ $$\pi_{ij} = r_j\, r_i^{-1}.$$
 
 The *transition set* of row $i$ is $A_i = \lbrace \pi_{i1}, \pi_{i2}, \dots, \pi_{in} \rbrace \subseteq \mathrm{Sym}(X)$. The table is *coherent* if all its rows have the same transition set: $A_1 = A_2 = \dots = A_n$.
 
-<!-- unit: kind=theorem id=grp.permutations.coherent-table-is-coset check=script -->
+<!-- unit: kind=theorem id=grp.permutations.coherent-table-is-coset check=attacked,script -->
 **Theorem (coherent tables are cosets of subgroups).** For a table of arrangements $r_1, \dots, r_n$ of a finite set $X$ with $k$ elements, the following are equivalent:
 
 (a) the table is coherent;
@@ -197,7 +197,7 @@ If one arrangement $r_0$ is fixed as a reference, $r \mapsto r\, r_0^{-1}$ ident
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.cayley.proof-left-multiplication of=grp.permutations.cayley check=none -->
+<!-- unit: kind=proof id=grp.permutations.cayley.proof-left-multiplication of=grp.permutations.cayley check=attacked -->
 **Proof A of Cayley's theorem: left multiplication.**
 
 *Idea.* Left multiplication by $g$ can be undone by left multiplication by $g^{-1}$, multiplying by $h$ and then by $g$ is multiplying by $gh$, and $g$ can be recovered from where it sends $e$.
@@ -214,7 +214,7 @@ If one arrangement $r_0$ is fixed as a reference, $r \mapsto r\, r_0^{-1}$ ident
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.cayley.proof-right-translation-by-inverses of=grp.permutations.cayley check=none -->
+<!-- unit: kind=proof id=grp.permutations.cayley.proof-right-translation-by-inverses of=grp.permutations.cayley check=attacked -->
 **Proof B of Cayley's theorem: right translation by inverses.**
 
 *Idea.* Do the same on the other side, with $\rho(g)(x) = xg^{-1}$; the inverse makes the order of products come out right.
@@ -225,15 +225,15 @@ If one arrangement $r_0$ is fixed as a reference, $r \mapsto r\, r_0^{-1}$ ident
 
 *$\rho$ is injective.* $\rho(g)(e) = g^{-1}$, so $\rho(g) = \rho(h)$ gives $g^{-1} = h^{-1}$ and $g = h$.
 
-So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A.
+So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism.
 
 *Uses.* [[grp.foundations.group]], [[grp.homs.homomorphism]].
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** They are one idea, the group acting on itself by translation, in two packagings, and should be counted as one. What the second shows that the first hides is where the inverse comes from: on the right, $x \mapsto xg$ followed by $x \mapsto xh$ is $x \mapsto xgh$, so "multiply on the right by $g$" sends $gh$ to the composite in the wrong order, and inverting each element puts the order right again. The two images are different subgroups of $\mathrm{Sym}(G)$ in general (they coincide only for abelian $G$, Exercise 11), but they are conjugate by inversion ([[grp.permutations.regular-representations-centralise]]). A third packaging, as the action of $G$ on the cosets of its trivial subgroup, is the special case of [[grp.actions.coset-action]] in which the core is trivial; it also counts as the same idea. What does generalise is the habit: to see an abstract group as permutations, let it act on a set built from itself.
+**Comparing the two proofs.** They are one idea, the group acting on itself by translation, in two packagings, and should be counted as one. What the second shows that the first hides is where the inverse comes from: on the right, $x \mapsto xg$ followed by $x \mapsto xh$ is $x \mapsto xgh$, so "multiply on the right by $g$" sends $gh$ to the composite in the wrong order, and inverting each element puts the order right again. The two images are different subgroups of $\mathrm{Sym}(G)$ in general (they coincide only for abelian $G$, Exercise 11), but they are conjugate by inversion ([[grp.permutations.regular-representations-centralise]]). A third packaging, as the action of $G$ on the cosets of its trivial subgroup, is the special case of [[grp.actions.coset-action]] with $H=\lbrace e\rbrace$, whose core is trivial; it also counts as the same idea. What does generalise is the habit: to see an abstract group as permutations, let it act on a set built from itself.
 
-<!-- unit: kind=proof id=grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation of=grp.permutations.regular-representations-centralise check=none -->
+<!-- unit: kind=proof id=grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation of=grp.permutations.regular-representations-centralise check=attacked -->
 **Proof A that the translations centralise each other: a map commuting with left translations is a right translation.**
 
 *Idea.* A map $f$ that commutes with every left translation is fixed by its value at $e$: $f(x) = f(xe) = x f(e)$.
@@ -250,7 +250,7 @@ So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A
 
 *Packaging.* Direct; part 3 repeats the computation of part 2 on the other side.
 
-<!-- unit: kind=proof id=grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion of=grp.permutations.regular-representations-centralise check=none -->
+<!-- unit: kind=proof id=grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion of=grp.permutations.regular-representations-centralise check=attacked -->
 **Proof B of part 3: carry part 2 across the inversion map.**
 
 *Idea.* Part 3 is part 2 seen through the relabelling $x \mapsto x^{-1}$ of $G$, which turns left translations into right ones.
@@ -261,9 +261,9 @@ So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A
 
 *Packaging.* Direct, by transport of structure.
 
-**Comparing the two proofs.** Proof A does the same computation twice, once on each side. Proof B does it once and moves the answer along an isomorphism ([[tech.transport-structure-along-an-isomorphism]]); the price is that one must check that conjugation carries centralisers to centralisers. Proof B shows something Proof A hides: anything proved about $\lambda(G)$ inside $\mathrm{Sym}(G)$, from its cycle types to its normaliser, holds for $\rho(G)$ with no new work. Both rest on one fact: a permutation commuting with all left translations is determined by its value at $e$.
+**Comparing the two proofs.** Proof A does the same computation twice, once on each side. Proof B does it once and moves the answer along an isomorphism ([[tech.transport-structure-along-an-isomorphism]]); the price is that one must check that conjugation carries centralisers to centralisers. Proof B shows something Proof A hides: the images have the same cycle types, and inversion conjugates their normalisers to one another. Both proofs use the fact that a permutation commuting with all left translations is determined by its value at $e$.
 
-<!-- unit: kind=proof id=grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets of=grp.permutations.cycle-type-of-a-translation check=none -->
+<!-- unit: kind=proof id=grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets of=grp.permutations.cycle-type-of-a-translation check=attacked -->
 **Proof A of the cycle type of a translation: the cycles are right cosets.**
 
 *Idea.* Applying $\lambda(g)$ again and again to $x$ gives $x, gx, g^2x, \dots$, which is the right coset $\langle g \rangle x$ walked through in order.
@@ -280,23 +280,23 @@ For $\rho(g)$ the same computation with $\rho(g)^k(x) = x g^{-k}$ gives the left
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps of=grp.permutations.cycle-type-of-a-translation check=none -->
+<!-- unit: kind=proof id=grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps of=grp.permutations.cycle-type-of-a-translation check=attacked -->
 **Proof B of the cycle type of a translation: every point returns after exactly $m$ steps.**
 
 *Idea.* The length of the cycle through $x$ is the least $k > 0$ with $\lambda(g)^k(x) = x$, and that equation does not depend on $x$.
 
-*Proof.* The cycle of a permutation $\sigma$ of a finite set through a point $x$ has length equal to the least $k \ge 1$ with $\sigma^k(x) = x$ ([[grp.permutations.cycle-decomposition]]). For $\sigma = \lambda(g)$ and any $x$, $\sigma^k(x) = g^k x$, which equals $x$ exactly when $g^k = e$, by cancelling $x$ on the right; and $g^k = e$ exactly when $m$ divides $k$ ([[grp.foundations.order-of-element]]). So the least such $k$ is $m$, for every $x$. Every cycle of $\lambda(g)$ therefore has length $m$. The cycles partition the $n$ points of $G$, so $m$ divides $n$ and there are $n/m$ cycles. Statements 2 and 3 follow as in Proof A.
+*Proof.* The cycle of a permutation $\sigma$ of a finite set through a point $x$ has length equal to the least $k \ge 1$ with $\sigma^k(x) = x$ ([[grp.permutations.cycle-decomposition]]). For $\sigma = \lambda(g)$ and any $x$, $\sigma^k(x) = g^k x$, which equals $x$ exactly when $g^k = e$, by cancelling $x$ on the right; and $g^k = e$ exactly when $m$ divides $k$ ([[grp.foundations.order-of-element]]). So the least such $k$ is $m$, for every $x$. Every cycle of $\lambda(g)$ therefore has length $m$. The cycles partition the $n$ points of $G$, so $m$ divides $n$ and there are $n/m$ cycles. The points visited are $g^k x$, precisely the right coset $\langle g\rangle x$. For $\rho(g)$ the iterates are $xg^{-k}$, precisely the left coset $x\langle g\rangle$, with the same return time. In either case the sign is $(-1)^{(m-1)n/m}$ by multiplying the signs of the cycles.
 
 *Uses.* [[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement 3 [[grp.permutations.sign-of-a-cycle]].
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A names the cycles (they are the right cosets of $\langle g \rangle$) and takes the count from Lagrange's theorem. Proof B never mentions cosets: it shows that all cycles have the same length because the return condition $g^k x = x$ does not involve $x$, and it gets "$m$ divides $n$" as a by-product. So Proof B, applied to any element $g$, proves Lagrange's theorem for cyclic subgroups, hence that the order of every element divides $|G|$. Proof A is the one that generalises to subgroups that are not cyclic: the orbits of any subgroup $H$ acting by left translation are the right cosets $Hx$ ([[tech.act-on-itself-by-translation]]).
+**Comparing the two proofs.** Proof A names the cycles (they are the right cosets of $\langle g \rangle$) and takes the count from Lagrange's theorem. Proof B counts before identifying the cosets: it shows that all cycles have the same length because the return condition $g^k x = x$ reduces by cancellation to $g^k=e$, independently of $x$, and it gets "$m$ divides $n$" as a by-product. So Proof B, applied to any element $g$, proves Lagrange's theorem for cyclic subgroups, hence that the order of every element divides $|G|$. Proof A is the one that generalises to subgroups that are not cyclic: the orbits of any subgroup $H$ acting by left translation are the right cosets $Hx$ ([[tech.act-on-itself-by-translation]]).
 
-<!-- unit: kind=proof id=grp.permutations.order-twice-odd.proof-sign-of-the-regular-representation of=grp.permutations.order-twice-odd check=none -->
+<!-- unit: kind=proof id=grp.permutations.order-twice-odd.proof-sign-of-the-regular-representation of=grp.permutations.order-twice-odd check=attacked -->
 **Proof of the theorem on groups of order twice an odd number: the sign of the regular representation.**
 
-*Idea.* An element of order $2^a$ acts on $G$ as $m$ cycles of length $2^a$: an odd number of odd cycles, so an odd permutation. Then "$\lambda(g)$ is even" cuts $G$ in half, as the kernel of a homomorphism onto $\lbrace 1, -1 \rbrace$.
+*Idea.* An element of order $2^a$ acts on $G$ as $m$ cycles of length $2^a$: an odd number of even-length cycles, each of negative sign, so an odd permutation. Then "$\lambda(g)$ is even" cuts $G$ in half, as the kernel of a homomorphism onto $\lbrace 1, -1 \rbrace$.
 
 *Proof.* Let $n = |G| = 2^a m$ and let $g$ have order $2^a$. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is a product of $n/2^a = m$ disjoint cycles of length $2^a$. Since $a \ge 1$, each has even length and so is odd ([[grp.permutations.sign-of-a-cycle]]), and $m$ is odd, so $\mathrm{sgn}\,\lambda(g) = (-1)^m = -1$.
 
@@ -308,14 +308,14 @@ Label $G$ by $1, \dots, n$, so that $\lambda$ becomes a homomorphism $G \to S_n$
 
 *Packaging.* Direct. The normality comes from exhibiting the subgroup as a kernel ([[tech.show-normal-as-a-kernel]]).
 
-**Other routes.** Instead of the first isomorphism theorem one may cite [[grp.permutations.subgroup-half-even]]: $\lambda(G)$ is a subgroup of $S_n$ that is not inside $A_n$, so exactly half its elements are even and they form a normal subgroup of index $2$; pulling back along the isomorphism $G \cong \lambda(G)$ gives $K$. That is the same idea. The lesson knows no proof of the case $|G| = 2m$ that avoids a homomorphism onto a group of order $2$; the sign of the regular representation is the natural source of one, since an abstract group of order $2m$ offers no other.
+**Other routes.** Instead of the first isomorphism theorem one may cite [[grp.permutations.subgroup-half-even]]: $\lambda(G)$ is a subgroup of $S_n$ that is not inside $A_n$, so exactly half its elements are even and they form a normal subgroup of index $2$; pulling back along the isomorphism $G \cong \lambda(G)$ gives $K$. That is the same idea.
 
-<!-- unit: kind=proof id=grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices of=grp.permutations.embeds-in-alternating-and-linear-groups check=none -->
+<!-- unit: kind=proof id=grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices of=grp.permutations.embeds-in-alternating-and-linear-groups check=attacked -->
 **Proof A: pad with a transposition, and use permutation matrices.**
 
 *Idea.* An odd permutation of $\lbrace 1, \dots, n \rbrace$ becomes even if it also swaps two new points; a permutation of a basis is an invertible matrix.
 
-*Part 1.* By Cayley's theorem $G$ is isomorphic to a subgroup of $S_n$, $n = |G|$ ([[grp.permutations.cayley]]), so it is enough to embed $S_n$ in $A_{n+2}$ when $n \ge 2$. Let $\tau = (n{+}1\ \ n{+}2) \in S_{n+2}$ and regard each $\sigma \in S_n$ as a permutation of $\lbrace 1, \dots, n+2 \rbrace$ fixing $n+1$ and $n+2$. Define
+*Part 1.* By Cayley's theorem $G$ is isomorphic to a subgroup of $S_n$, $n = |G|$ ([[grp.permutations.cayley]]), so it is enough to embed $S_n$ in $A_{n+2}$ for $n \ge 1$, including the trivial group. Let $\tau = (n{+}1\ \ n{+}2) \in S_{n+2}$ and regard each $\sigma \in S_n$ as a permutation of $\lbrace 1, \dots, n+2 \rbrace$ fixing $n+1$ and $n+2$. Define
 
 $$\theta(\sigma) = \begin{cases} \sigma & \text{if } \sigma \text{ is even,} \\ \sigma\tau & \text{if } \sigma \text{ is odd.} \end{cases}$$
 
@@ -327,23 +327,23 @@ Equivalently $\theta(\sigma) = \sigma\,\tau^{e(\sigma)}$, where $e(\sigma) \in \
 
 *Packaging.* Direct, by explicit embeddings.
 
-<!-- unit: kind=proof id=grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points of=grp.permutations.embeds-in-alternating-and-linear-groups check=none -->
-**Proof B of part 1: double the points.**
+<!-- unit: kind=proof id=grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points of=grp.permutations.embeds-in-alternating-and-linear-groups check=attacked -->
+**A second proof of existence in part 1, with degree $2n$.**
 
 *Idea.* Let each permutation act on two copies of the points at once; it then has every cycle twice, and two copies of anything are even.
 
-*Proof.* Let $n = |G|$ and embed $G$ in $S_n$ by Cayley's theorem. Write the points of $\lbrace 1, \dots, 2n \rbrace$ as $i$ and $i' = i + n$ for $1 \le i \le n$. For $\sigma \in S_n$ let $\delta(\sigma)$ be the permutation with $\delta(\sigma)(i) = \sigma(i)$ and $\delta(\sigma)(i') = \sigma(i)'$. Then $\delta(\sigma) = \sigma\,\sigma'$, where $\sigma'$ is the copy of $\sigma$ acting on the primed points; the two factors have disjoint supports, and $\mathrm{sgn}\,\delta(\sigma) = \mathrm{sgn}(\sigma)^2 = 1$. The map $\delta$ is a homomorphism (it is defined point by point, and $\delta(\sigma)\delta(\sigma')$ sends $i$ to $\sigma\sigma'(i)$ and $i'$ to $\sigma\sigma'(i)'$), and it is injective since $\delta(\sigma)$ restricted to $1, \dots, n$ is $\sigma$. So $G$ embeds in $A_{2n}$.
+*Proof.* Let $n = |G|$ and embed $G$ in $S_n$ by Cayley's theorem. Write the points of $\lbrace 1, \dots, 2n \rbrace$ as $i$ and $i' = i + n$ for $1 \le i \le n$. For $\sigma \in S_n$ let $\delta(\sigma)$ be the permutation with $\delta(\sigma)(i) = \sigma(i)$ and $\delta(\sigma)(i') = \sigma(i)'$. Then $\delta(\sigma) = \sigma\,\sigma'$, where $\sigma'$ is the copy of $\sigma$ acting on the primed points; the two factors have disjoint supports, and $\mathrm{sgn}\,\delta(\sigma) = \mathrm{sgn}(\sigma)^2 = 1$. The map $\delta$ is a homomorphism (it is defined point by point, and for any $\tau \in S_n$, $\delta(\sigma)\delta(\tau)$ sends $i$ to $\sigma\tau(i)$ and $i'$ to $\sigma\tau(i)'$), and it is injective since $\delta(\sigma)$ restricted to $1, \dots, n$ is $\sigma$. So $G$ embeds in $A_{2n}$.
 
 *Uses.* [[grp.permutations.cayley]], [[grp.permutations.sign]].
 
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A spends only two new points but needs the sign as a homomorphism and a correction that depends on it. Proof B spends $n$ new points and needs only that a permutation and its copy have the same sign. Proof B generalises without change: a group acting faithfully on a set $Y$ acts faithfully on $Y \times \lbrace 1, 2 \rbrace$ by even permutations, with no case split. Proof A is the economical one: it shows that $S_n$, the largest group of degree $n$, already sits in $A_{n+2}$.
+**Comparing the two proofs.** Proof A spends only two new points but needs the sign as a homomorphism and a correction that depends on it. Proof B spends $n$ new points and needs only that a permutation and its copy have the same sign. Proof B generalises without change: a group acting faithfully on a finite set $Y$ acts faithfully on $Y \times \lbrace 1, 2 \rbrace$ by even permutations, with no case split. Proof A is the economical one: it shows that $S_n$, the largest group of degree $n$, already sits in $A_{n+2}$.
 
-<!-- unit: kind=proof id=grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates of=grp.permutations.coherent-table-is-coset check=none -->
+<!-- unit: kind=proof id=grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates of=grp.permutations.coherent-table-is-coset check=attacked -->
 **Proof of the theorem on coherent tables: transition sets are translates of the set of rows.**
 
-*Idea.* Writing $R$ for the set of rows, the transition set of row $i$ is $R\, r_i^{-1}$, the set of rows moved by one fixed bijection. So all the transition sets are translates of one set, and a translate of a set by one of its own elements is the set itself exactly when that set is a group.
+*Idea.* Write $R$ for the rows and $B=Rr_1^{-1}$. Each row is $br_1$ for some $b\in B$, so its transition set is $Bb^{-1}$. Coherence says $Bb^{-1}=B$ for every $b\in B$. This gives closure under quotients, the subgroup test.
 
 Let $R = \lbrace r_1, \dots, r_n \rbrace$. By definition $A_i = \lbrace r_j r_i^{-1} : 1 \le j \le n \rbrace = R\, r_i^{-1}$.
 
@@ -367,7 +367,7 @@ Let $R = \lbrace r_1, \dots, r_n \rbrace$. By definition $A_i = \lbrace r_j r_i^
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-small-groups check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-small-groups check=attacked,script -->
 **Example (small groups as permutation groups).**
 
 *$C_3$.* Label $e, a, a^2$ as $1, 2, 3$. Then $\lambda(a) = (1\,2\,3)$ and $\lambda(a^2) = (1\,3\,2)$, so $\lambda(C_3) = A_3$.
@@ -387,7 +387,7 @@ Let $R = \lbrace r_1, \dots, r_n \rbrace$. By definition $A_i = \lbrace r_j r_i^
 
 Each element of order $3$ becomes two $3$-cycles and each element of order $2$ becomes three $2$-cycles, as [[grp.permutations.cycle-type-of-a-translation]] says. The elements of order $2$ give odd permutations, since $6/2 = 3$ is odd, and the even ones, $e$ and the two $3$-cycles, form the subgroup of index $2$ promised by [[grp.permutations.order-twice-odd]].
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-quaternion check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-quaternion check=attacked,script -->
 **Example (the quaternion group in $S_8$).** Let $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ central. Label $1, i, j, k, -1, -i, -j, -k$ as $1, \dots, 8$. Left multiplication by $i$ sends $1 \mapsto i \mapsto -1 \mapsto -i \mapsto 1$ and $j \mapsto k \mapsto -j \mapsto -k \mapsto j$ (for instance $i \cdot k = -j$ and $i \cdot (-k) = j$). So
 
 $$\lambda(i) = (1\,2\,5\,6)(3\,4\,7\,8), \qquad \lambda(j) = (1\,3\,5\,7)(2\,8\,6\,4),$$
@@ -396,7 +396,7 @@ $$\lambda(k) = (1\,4\,5\,8)(2\,3\,6\,7), \qquad \lambda(-1) = (1\,5)(2\,6)(3\,7)
 
 One checks $\lambda(i)\lambda(j) = \lambda(k)$ and $\lambda(i)^2 = \lambda(-1)$, as the homomorphism property requires. Every $\lambda(g)$ is even: elements of order $4$ give two $4$-cycles and $-1$ gives four transpositions. So $Q_8$ is isomorphic to a subgroup of $A_8$. It is not isomorphic to a subgroup of any smaller symmetric group ([[grp.permutations.eg-cayley-minimal-degrees]]).
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-klein-four-in-s4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-klein-four-in-s4 check=attacked,script -->
 **Example (an embedding of $C_2 \times C_2$ in $S_4$).** Let $V = C_2 \times C_2 = \lbrace (1,1), (a,1), (1,b), (a,b) \rbrace$, where $a$ and $b$ have order $2$. Define $f : V \to S_4$ by
 
 $$f(1,1) = e,\quad f(a,1) = (1\,2)(3\,4),\quad f(1,b) = (1\,3)(2\,4),\quad f(a,b) = (1\,4)(2\,3).$$
@@ -407,24 +407,24 @@ $$f(a,1)\,f(a,b) = (1\,2)(3\,4)\,(1\,4)(2\,3) = (1\,3)(2\,4) = f(1,b),$$
 
 computed right to left: $1 \mapsto 4 \mapsto 3$, $3 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 4$, $4 \mapsto 1 \mapsto 2$. The other products are checked in the same way: each non-identity image squares to $e$, as each non-identity element of $V$ does, and the product of any two different non-identity images is the third, as in $V$. So $f$ is an isomorphism of $V$ onto a subgroup of $S_4$. Exercise 17 asks where $f$ came from.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-numbers-and-matrices check=none -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-numbers-and-matrices check=attacked -->
 **Example (representing numbers and matrices by what they do).** The idea of the regular representation is older than group theory: replace an object by the map it induces.
 
 - *Non-zero reals.* For $r \ne 0$ let $\mu_r : \mathbb{R} \to \mathbb{R}$, $\mu_r(x) = rx$. It is a bijection with inverse $\mu_{1/r}$; $\mu_{rs} = \mu_r \mu_s$ since $(rs)x = r(sx)$; and $r = \mu_r(1)$, so $r \mapsto \mu_r$ is a faithful permutation representation of the multiplicative group $\mathbb{R}^\times$ on the set $\mathbb{R}$. For $r = 0$ the map $x \mapsto 0x$ is not a bijection, which is why only the non-zero reals form a group here. The additive group of $\mathbb{R}$ is represented in the same way by the translations $x \mapsto x + r$.
 - *Matrices.* An $n \times n$ matrix $A$ over a field $F$ is represented by the linear map $v \mapsto Av$ of $F^n$; $A$ is recovered from the images of the standard basis vectors, which are its columns. Restricted to invertible matrices this is a faithful representation of $GL_n(F)$ on the set $F^n$, by permutations that happen to be linear.
 - *The group itself.* Cayley's theorem is the case where the object is an element $g$ of a group and the map is $x \mapsto gx$ on the group; $g = \lambda(g)(e)$ is the analogue of $r = \mu_r(1)$.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-integers check=none -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-integers check=attacked -->
 **Example (an infinite group).** For the additive group $\mathbb{Z}$, $\lambda(n)$ is the translation $x \mapsto x + n$ of $\mathbb{Z}$. For $n \ne 0$ it has no fixed point and no finite cycle: the orbit of $x$ under the powers of $\lambda(n)$ is $x + n\mathbb{Z}$, which is infinite. So $\lambda(n)$ splits $\mathbb{Z}$ into $|n|$ infinite orbits, the residue classes modulo $n$, which are the cosets of the subgroup generated by $n$. This is the infinite form of [[grp.permutations.cycle-type-of-a-translation]], and Cayley's theorem holds for infinite groups with the same proof: $\mathbb{Z}$ is isomorphic to the group of translations of $\mathbb{Z}$, a subgroup of $\mathrm{Sym}(\mathbb{Z})$.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-search-in-symmetric-groups check=script -->
-**Example (to find a group with a property, search among permutations).** Suppose we want to know whether there is a group with some property that is preserved by isomorphisms: of order $12$ with no subgroup of order $6$, say. By Cayley's theorem, a finite group has the property exactly when some subgroup of some $S_n$ has it, because every finite group is isomorphic to one and isomorphisms preserve the property. So the search can be made among permutation groups, where elements can be written down and multiplied.
+<!-- unit: kind=example id=grp.permutations.eg-cayley-search-in-symmetric-groups check=attacked,script -->
+**Example (to find a group with a property, search among permutations).** Suppose we want to know whether there is a group with some property that is preserved by isomorphisms: of order $12$ with no subgroup of order $6$, say. By Cayley's theorem, there exists a finite group with the property exactly when some subgroup of some $S_n$ has it, because every finite group is isomorphic to one and isomorphisms preserve the property. So the search can be made among permutation groups, where elements can be written down and multiplied.
 
 Here the search ends quickly. $A_4$, the even permutations of four points, has order $12$ ([[grp.permutations.alternating-group]]), and it has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]], confirmed by the script by trying every $6$-element subset). So the answer is yes, and the question "does every group of order $12$ have a subgroup of order $6$?" is settled by a group of permutations of four points.
 
 The same move finds a non-abelian group of order $21$ in $S_7$ (Exercise 16). In practice one searches in a small $S_n$ first; Cayley's theorem guarantees that $S_{|G|}$ is always large enough, so the search is complete in principle.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-minimal-degrees check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-minimal-degrees check=attacked,script -->
 **Example (minimal degrees of $D_4$ and $Q_8$).** Both groups have order $8$, so Cayley's theorem puts both in $S_8$.
 
 *$D_4$ has minimal degree $4$.* The symmetries of a square permute its four corners and are determined by what they do to the corners: with corners labelled $1, 2, 3, 4$ in order round the square, $D_4 \cong \langle (1\,2\,3\,4), (2\,4) \rangle \le S_4$, a group of order $8$. And $D_4$ is not isomorphic to a subgroup of $S_3$, since $8$ does not divide $6$ ([[grp.cosets.lagrange]]).
@@ -433,10 +433,10 @@ The same move finds a non-abelian group of order $21$ in $S_7$ (Exercise 16). In
 
 So two groups of the same order can have different minimal degrees, and Cayley's bound is attained by $Q_8$ although $Q_8$ is not cyclic.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-conjugation-not-faithful check=script -->
-**Non-example (conjugation is not faithful in general).** Another way for $G$ to permute its own elements is by conjugation: $c(g)(x) = g x g^{-1}$. Each $c(g)$ is a permutation of $G$ with inverse $c(g^{-1})$, and $c(gh)(x) = gh x h^{-1} g^{-1} = c(g)(c(h)(x))$, so $c : G \to \mathrm{Sym}(G)$ is a homomorphism. But $c(g)$ is the identity exactly when $g x g^{-1} = x$ for every $x$, that is, when $g$ lies in the centre $Z(G)$. So the kernel of $c$ is $Z(G)$, and $c$ is faithful exactly when $Z(G)$ is trivial: for $S_3$ it is, for $V_4$, $D_4$ and $Q_8$ it is not. Unlike $\lambda(g)$, every $c(g)$ fixes $e$. Exercise 13 computes the images.
+<!-- unit: kind=example id=grp.permutations.eg-cayley-conjugation-not-faithful check=attacked,script -->
+**Non-example (conjugation is not faithful in general).** Another way for $G$ to permute its own elements is by conjugation: $c(g)(x) = g x g^{-1}$. Each $c(g)$ is a permutation of $G$ with inverse $c(g^{-1})$, and $c(gh)(x) = gh x h^{-1} g^{-1} = c(g)(c(h)(x))$, so $c : G \to \mathrm{Sym}(G)$ is a homomorphism. But $c(g)$ is the identity exactly when $g x g^{-1} = x$ for every $x$, that is, when $g$ lies in the centre $Z(G)$. So the kernel of $c$ is $Z(G)$, and $c$ is faithful exactly when $Z(G)$ is trivial: for $S_3$ it is, for $V_4$, $D_4$ and $Q_8$ it is not. Every $c(g)$ fixes $e$, whereas $\lambda(g)$ fixes $e$ exactly when $g=e$. Exercise 13 computes the images.
 
-<!-- unit: kind=example id=grp.permutations.eg-cayley-tables-of-arrangements check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cayley-tables-of-arrangements check=attacked,script -->
 **Example (coherent and incoherent tables).** Take $X = \lbrace a, b, c \rbrace$ and columns $1, 2, 3$.
 
 *A coherent table.* Rows $abc$, $bca$, $cab$. From row $1$: $\pi_{11} = e$, $\pi_{12} = (a\,b\,c)$ (it sends $a \mapsto b$, $b \mapsto c$, $c \mapsto a$), $\pi_{13} = (a\,c\,b)$. This set is the subgroup $A_3$ of $\mathrm{Sym}(X)$, so the table is coherent ([[grp.permutations.coherent-table-is-coset]], (b) implies (a)), and every row has transition set $A_3$.
@@ -447,18 +447,18 @@ $$A_1 = \lbrace e, (a\,b\,c), (a\,b) \rbrace, \quad A_2 = \lbrace e, (a\,c\,b), 
 
 They differ, and none is a subgroup: a subgroup of order $3$ of $\mathrm{Sym}(X)$ contains no transposition, since $3$ is odd ([[grp.cosets.lagrange]] applied to the subgroup generated by the transposition).
 
-*The multiplication table.* Let $G$ be a finite group and list its elements as a reference row $x_1, \dots, x_n$. The row of $g$ in the multiplication table is $(gx_1, \dots, gx_n)$, which is the arrangement $\lambda(g)\, r_0$, where $r_0(t) = x_t$. So the rows of the multiplication table are the arrangements $\lambda(g) r_0$, $g \in G$, and by [[grp.permutations.coherent-table-is-coset]], (d) implies (a), the table is coherent with transition set $\lambda(G)$. With Cayley's theorem this gives: the transition sets of coherent tables are exactly the subgroups of symmetric groups, and every finite group is isomorphic to the transition set of some coherent table. For $G = S_3$ the script checks that the six rows have transition set $\lambda(S_3)$.
+*The multiplication table.* Let $G$ be a finite group and list its elements as a reference row $x_1, \dots, x_n$. The row of $g$ in the multiplication table is $(gx_1, \dots, gx_n)$, which is the arrangement $\lambda(g)\, r_0$, where $r_0(t) = x_t$. So the rows of the multiplication table are the arrangements $\lambda(g) r_0$, $g \in G$, and by [[grp.permutations.coherent-table-is-coset]], (d) implies (a), the table is coherent with transition set $\lambda(G)$. With Cayley's theorem this gives: the transition sets of coherent tables are exactly the subgroups of symmetric groups on finite non-empty sets, and every finite group is isomorphic to the transition set of some coherent table. For $G = S_3$ the script checks that the six rows have transition set $\lambda(S_3)$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-cayley-degree-is-least check=script -->
-**False statement.** "A group of order $n$ is not isomorphic to a subgroup of $S_m$ for any $m < n$."
+<!-- unit: kind=false-statement id=grp.permutations.false-cayley-degree-is-least check=attacked,script -->
+**False statement.** "A group of order $n$ is not isomorphic to a subgroup of $S_m$ for any positive $m < n$."
 
 *Why it is tempting.* Cayley's theorem produces exactly $n$ points, and for cyclic groups of prime power order $n$ points are needed ([[grp.permutations.minimal-degree]]).
 
 *Witness.* $S_3$ has order $6$ and is a subgroup of $S_3$. Also $C_6$ is isomorphic to the subgroup of $S_5$ generated by $(1\,2)(3\,4\,5)$, which has order $\mathrm{lcm}(2, 3) = 6$. No group of order less than $6$ is a witness: for $n = 2, 3, 4, 5$, $n$ does not divide $(n-1)! = 1, 2, 6, 24$, so by Lagrange's theorem no group of order $n$ is a subgroup of $S_{n-1}$, or of any smaller symmetric group.
 
-*Where the argument fails.* Cayley's theorem gives an upper bound on the minimal degree and nothing more; its proof says nothing about other sets on which $G$ might act faithfully. A smaller faithful action comes from a smaller set, for instance the three points permuted by $S_3$, or the cosets of a subgroup whose core is trivial.
+*Where the argument fails.* Cayley's theorem gives an upper bound on the minimal degree and nothing more; its proof says nothing about other sets on which $G$ might act faithfully. A smaller faithful action comes from a smaller set, for instance the three points permuted by $S_3$, or the cosets of a non-trivial subgroup whose core is trivial.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-right-multiplication-is-a-homomorphism check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-right-multiplication-is-a-homomorphism check=attacked,script -->
 **False statement.** "The map $g \mapsto \varphi(g)$, where $\varphi(g)(x) = xg$, is a homomorphism from $G$ to $\mathrm{Sym}(G)$."
 
 *Why it is tempting.* It is the mirror image of $\lambda$, each $\varphi(g)$ is a permutation, and $\varphi$ is injective.
@@ -467,7 +467,7 @@ They differ, and none is a subgroup: a subgroup of order $3$ of $\mathrm{Sym}(X)
 
 *Where the argument fails.* At the regrouping $x(gh) = (xg)h$: it says "first multiply by $g$, then by $h$", so the composite is $\varphi(h)\varphi(g)$, in that order. The repair is $\rho(g)(x) = xg^{-1}$, or equivalently the map $g \mapsto \varphi(g^{-1})$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-order-four-times-odd check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-order-four-times-odd check=attacked,script -->
 **False statement.** "A group of order $4m$ with $m$ odd has a subgroup of index $2$."
 
 *Why it is tempting.* It looks like the next case of [[grp.permutations.order-twice-odd]], and every group of order $4m$ has an element of order $2$.
@@ -476,7 +476,7 @@ They differ, and none is a subgroup: a subgroup of order $3$ of $\mathrm{Sym}(X)
 
 *Where the argument fails.* The proof needs an element $g$ whose order is the full power of $2$ in $|G|$, here $4$, so that $\lambda(g)$ consists of an odd number of cycles of even length. The elements of $A_4$ have orders $1$, $2$ and $3$. An element of order $2$ gives $12/2 = 6$ transpositions, which is even, and an element of order $3$ gives four $3$-cycles, also even. So $\lambda(A_4)$ lies inside the even permutations of $A_4$, the composite with the sign is trivial, and no subgroup of index $2$ is produced.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-regular-image-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-regular-image-is-normal check=attacked,script -->
 **False statement.** "The image $\lambda(G)$ of the regular representation is a normal subgroup of $\mathrm{Sym}(G)$."
 
 *Why it is tempting.* $\lambda(G)$ is defined from $G$ alone, with no choices, and kernels of homomorphisms are normal.
@@ -485,7 +485,7 @@ They differ, and none is a subgroup: a subgroup of order $3$ of $\mathrm{Sym}(X)
 
 *Where the argument fails.* Images of homomorphisms are subgroups, not normal subgroups; only kernels are guaranteed to be normal. Conjugating $\lambda(G)$ by a permutation $\beta$ of $G$ gives the image of $\lambda$ under the relabelling $\beta$, and different labellings can give different subgroups.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate check=attacked,script -->
 **False statement.** "Two isomorphic subgroups of $S_n$ are conjugate in $S_n$."
 
 *Why it is tempting.* Conjugation in $S_n$ is relabelling the points, and Cayley's theorem suggests that a group sits in a symmetric group in an essentially unique way.
@@ -496,7 +496,7 @@ They differ, and none is a subgroup: a subgroup of order $3$ of $\mathrm{Sym}(X)
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $C_6 = \langle a \rangle$ with $a^6 = e$, and label $a^k$ as $k + 1$ for $k = 0, \dots, 5$. Write $\lambda(a^k)$ as a product of disjoint cycles for each $k$, give its sign, and list the elements $g$ for which $\lambda(g)$ is even.
 
 <details>
@@ -519,11 +519,11 @@ $\lambda(a^k)$ sends $a^j$ to $a^{j+k}$, that is, label $j + 1$ to label $j + k 
 
 **Techniques.** [[tech.act-on-itself-by-translation]].
 
-**Where else.** The same table for $D_4$ is Exercise 2; for $S_3$ it is [[grp.permutations.eg-cayley-small-groups]]; the general pattern is [[grp.permutations.cycle-type-of-a-translation]].
+**Where else.** The corresponding calculation on generators for $D_4$ is Exercise 2; for $S_3$ it is [[grp.permutations.eg-cayley-small-groups]]; the general pattern is [[grp.permutations.cycle-type-of-a-translation]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** Let $D_4 = \langle r, s \rangle$ with $r^4 = s^2 = e$ and $s r = r^{-1} s$. Label $e, r, r^2, r^3, s, rs, r^2 s, r^3 s$ as $1, \dots, 8$. Find $\lambda(r)$ and $\lambda(s)$ as products of disjoint cycles, and decide whether $\lambda(D_4)$ lies in the alternating group on the eight labels.
 
 <details>
@@ -533,7 +533,7 @@ $\lambda(a^k)$ sends $a^j$ to $a^{j+k}$, that is, label $j + 1$ to label $j + k 
 
 $\lambda(r)$ sends $r^k \mapsto r^{k+1}$ and $r^k s \mapsto r^{k+1} s$, giving the two $4$-cycles. For $\lambda(s)$: $s \cdot e = s$, and $s \cdot s = e$, so $1 \leftrightarrow 5$. From $s r = r^{-1} s$ one gets $s r^k = r^{-k} s$ for every $k$, by induction on $k$. So $s \cdot r = r^3 s$ and $s \cdot r^3 s = r s s = r$, giving $2 \leftrightarrow 8$; $s \cdot r^2 = r^2 s$ gives $3 \leftrightarrow 7$; $s \cdot r^3 = r s$ gives $4 \leftrightarrow 6$.
 
-Two $4$-cycles make an even permutation, and so do four transpositions. Since $r$ and $s$ generate $D_4$ and $\lambda$ is a homomorphism, every element of $\lambda(D_4)$ is a product of $\lambda(r)^{\pm 1}$ and $\lambda(s)$, and so is even. Alternatively, every element of $D_4$ has order $1$, $2$ or $4$, and $8/|g|$ is even unless $g = e$, so [[grp.permutations.cycle-type-of-a-translation]] makes every $\lambda(g)$ even.
+Two $4$-cycles make an even permutation, and so do four transpositions. Since $r$ and $s$ generate $D_4$ and $\lambda$ is a homomorphism, every element of $\lambda(D_4)$ is a product of $\lambda(r)^{\pm 1}$ and $\lambda(s)$, and so is even. Alternatively, every element of $D_4$ has order $1$, $2$ or $4$, and $8/|g|$ is even, so [[grp.permutations.cycle-type-of-a-translation]] makes every $\lambda(g)$ even.
 
 **Techniques.** [[tech.act-on-itself-by-translation]].
 
@@ -541,7 +541,7 @@ Two $4$-cycles make an even permutation, and so do four transpositions. Since $r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) If $G$ is finite of odd order $n$, then $\lambda(g)$ is an even permutation of $G$ for every $g \in G$.
@@ -554,7 +554,7 @@ Two $4$-cycles make an even permutation, and so do four transpositions. Since $r
 
 (a) Let $g$ have order $m$. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is a product of $n/m$ cycles of length $m$. Since $m$ divides $n$ and $n$ is odd, $m$ is odd, so each cycle is even, and so is their product.
 
-(b) Take $G = C_8 = \langle a \rangle$. Then $\lambda(a)$ is a single cycle of length $8$, which is odd ([[grp.permutations.sign-of-a-cycle]]). Exercise 2 and [[grp.permutations.eg-cayley-quaternion]] show that for $D_4$ and $Q_8$ the statement is true, so the witness has to be chosen among the groups of order $8$.
+(b) Take $G = C_8 = \langle a \rangle$. Then $\lambda(a)$ is a single cycle of length $8$, hence an odd permutation ([[grp.permutations.sign-of-a-cycle]]). Exercise 2 and [[grp.permutations.eg-cayley-quaternion]] show that for $D_4$ and $Q_8$ the statement is true, so the witness has to be chosen among the groups of order $8$.
 
 **Techniques.** None from the registry. Both parts read the sign off the cycle type given by [[grp.permutations.cycle-type-of-a-translation]].
 
@@ -562,7 +562,7 @@ Two $4$-cycles make an even permutation, and so do four transpositions. Since $r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.04 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.04 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 4.** For which finite groups $G$ does $\lambda(G)$ lie inside the even permutations of $G$?
 
 (a) Decide for $C_2$, $C_4$, $V_4$, $S_3$, $C_8$, $D_4$, $Q_8$, $A_4$ and $S_4$.
@@ -576,11 +576,11 @@ Two $4$-cycles make an even permutation, and so do four transpositions. Since $r
 
 (a) Odd permutations occur for $C_2$, $C_4$, $S_3$ and $C_8$; none occur for $V_4$, $D_4$, $Q_8$, $A_4$ and $S_4$. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is odd exactly when $|g|$ is even and $|G|/|g|$ is odd. In $C_2$, $C_4$ and $C_8$ a generator has order $|G|$, so $|G|/|g| = 1$. In $S_3$ a transposition has order $2$ and $6/2 = 3$. In $V_4$, $D_4$ and $Q_8$ every element of even order $m$ has $8/m$ or $4/m$ even, because no element has order $|G|$. In $A_4$ the orders are $1, 2, 3$, and $12/2 = 6$ is even. In $S_4$ the orders are $1, 2, 3, 4$ (from the cycle types $1^4$, $2\,1^2$, $2^2$, $3\,1$, $4$), and $24/2 = 12$ and $24/4 = 6$ are even. So $\lambda(S_4)$ lies in the even permutations of $S_4$, although $S_4$ itself contains odd permutations of $\lbrace 1, 2, 3, 4 \rbrace$.
 
-(b) In the first list each group has an element whose order is the full power of $2$ dividing $|G|$: $2$, $4$, $2$, $8$. In the second list no group has one: $8$ for $V_4$, $D_4$, $Q_8$; $4$ for $A_4$; $8$ for $S_4$.
+(b) In the first list each group has an element whose order is the full power of $2$ dividing $|G|$: $2$, $4$, $2$, $8$. In the second list no group has one: $4$ for $V_4$, $8$ for $D_4$, $Q_8$; $4$ for $A_4$; $8$ for $S_4$.
 
 (c) Write $|G| = n = 2^a m$ with $m$ odd. Suppose $\lambda(g)$ is odd, with $|g| = d$. Then $d$ is even and $n/d$ is odd. Write $d = 2^b d'$ with $d'$ odd. Since $n/d = 2^{a-b} m / d'$ is odd, $b = a \ge 1$. Then $g^{d'}$ has order $d / \gcd(d, d') = 2^a$ ([[grp.foundations.order-of-power]]). Conversely, if $g$ has order $2^a$ with $a \ge 1$, then $|g|$ is even and $n/|g| = m$ is odd, so $\lambda(g)$ is odd. The two forms of the answer agree, because a cyclic subgroup of order $2^a$ is generated by an element of order $2^a$.
 
-A reader might also notice that the answer does not depend on how $G$ sits in other symmetric groups: $S_4$ contains odd permutations of four points but none of its own $24$ elements. And when $a \ge 1$ the condition is exactly the hypothesis of [[grp.permutations.order-twice-odd]], so for these groups the theorem gives a normal subgroup of index $2$, and for the others the regular representation gives nothing.
+A reader might also notice that the answer does not depend on how $G$ sits in other symmetric groups: $S_4$ contains odd permutations of four points but all its regular permutations on the $24$ group elements are even. And when $a \ge 1$ the condition is exactly the hypothesis of [[grp.permutations.order-twice-odd]], so for these groups the theorem gives a normal subgroup of index $2$, and for the others the regular representation gives nothing.
 
 **Techniques.** [[tech.act-on-itself-by-translation]], [[tech.search-the-small-groups-first]].
 
@@ -588,7 +588,7 @@ A reader might also notice that the answer does not depend on how $G$ sits in ot
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For each of $C_6$, $S_3$, $D_5$ and $D_7$, list the subgroup $K = \lbrace g : \lambda(g) \text{ is even} \rbrace$.
 
 <details>
@@ -596,7 +596,7 @@ A reader might also notice that the answer does not depend on how $G$ sits in ot
 
 **Answer.** $C_6$: $\lbrace e, a^2, a^4 \rbrace$. $S_3$: $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace = A_3$. $D_5$ and $D_7$: the rotations $\langle r \rangle$.
 
-In each group $n = 2m$ with $m$ odd. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is odd exactly when $|g|$ is even and $n/|g|$ is odd. Since $n/|g|$ is odd only if $|g|$ contains the factor $2$ of $n$, this happens exactly when $|g|$ is even.
+In each group $n = 2m$ with $m$ odd. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is odd exactly when $|g|$ is even and $n/|g|$ is odd. Exactly one of $|g|$ and $n/|g|$ is even because their product is divisible by $2$ but not by $4$. Thus $\lambda(g)$ is odd exactly when $|g|$ is even.
 
 - $C_6$: $a, a^3, a^5$ have orders $6, 2, 6$, which are even; $a^2, a^4$ have order $3$ (Exercise 1).
 - $S_3$: the transpositions have order $2$ and the $3$-cycles order $3$.
@@ -606,11 +606,11 @@ In each case $K$ has index $2$, as [[grp.permutations.order-twice-odd]] promises
 
 **Techniques.** [[tech.act-on-itself-by-translation]].
 
-**Where else.** [[grp.permutations.eg-cayley-small-groups]] for $S_3$; [[grp.classification.order-2p]], where every group of order $2p$ is shown to be cyclic or dihedral; [[grp.zoo.dn]].
+**Where else.** [[grp.permutations.eg-cayley-small-groups]] for $S_3$; [[grp.classification.order-2p]], where every group of order $2p$ for an odd prime $p$ is shown to be cyclic or dihedral; [[grp.zoo.dn]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Let $m > 1$ be odd. Prove that no group of order $2m$ is simple.
 
 <details>
@@ -622,11 +622,11 @@ The hypothesis $m > 1$ is needed: $C_2$, of order $2 \cdot 1$, is simple.
 
 **Techniques.** [[tech.show-normal-as-a-kernel]]: the subgroup $K$ is normal because the theorem produces it as the kernel of the sign of the regular representation.
 
-**Where else.** [[grp.permutations.alternating-group]], where $A_n$ is normal as the kernel of the sign; [[grp.classification.simple-up-to-200]], where this exercise disposes of every order $\equiv 2 \pmod 4$ at once; [[grp.actions.smallest-prime-index]], another route to a normal subgroup of index $2$ when $2$ is the smallest prime dividing the order.
+**Where else.** [[grp.permutations.alternating-group]], where $A_n$ is normal as the kernel of the sign; [[grp.classification.simple-up-to-200]], where this exercise disposes of every order greater than $2$ with $|G| \equiv 2 \pmod 4$ at once; [[grp.actions.smallest-prime-index]], which proves normality once a subgroup of index $2$ is known to exist.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.07 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.07 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 7.** Supply the missing step.
 
 *Claim.* Let $G$ be a group of order $4k + 2$ and let $a \in G$ have order $2$. Then $\lambda(a)$ is an odd permutation of $G$.
@@ -646,8 +646,8 @@ Without step (2), step (3) does not follow: a permutation with cycles of length 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.08 form=find-flaw marking=rule level=2 check=script -->
-**Exercise 8.** Find the one wrong step in this proof, and say why it is wrong.
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.08 form=find-flaw marking=rule level=2 check=attacked,script -->
+**Exercise 8.** Find the first unjustified step in this proof, and say why it is wrong.
 
 *Claim.* Every group $G$ is isomorphic to a subgroup of $\mathrm{Sym}(G)$.
 
@@ -658,7 +658,7 @@ Without step (2), step (3) does not follow: a permutation with cycles of length 
 
 **Answer.** Step (3). The expression $(xg)h$ is obtained by first applying $\varphi(g)$ to $x$, giving $xg$, and then applying $\varphi(h)$: so $(xg)h = \varphi(h)(\varphi(g)(x))$, not $\varphi(g)(\varphi(h)(x)) = (xh)g$. The correct conclusion is $\varphi(gh) = \varphi(h)\varphi(g)$, which reverses products. For non-abelian $G$, $\varphi$ is then not a homomorphism: in $S_3$ with $g = (1\,2)$ and $h = (1\,3)$, $\varphi(g)\varphi(h) = \varphi(hg) \ne \varphi(gh)$ because $\varphi$ is injective and $hg \ne gh$ ([[grp.permutations.false-right-multiplication-is-a-homomorphism]]).
 
-The claim is still true. Replacing $\varphi(g)$ by $\varphi(g^{-1}) = \rho(g)$ repairs step (3), since $\varphi(g^{-1}h^{-1})$ is $\varphi$ of $(hg)^{-1}$; or use $\lambda$ ([[grp.permutations.cayley]]).
+Replace step (4) by the following argument. Evaluation at $e$ proves injectivity directly, since $\varphi(g)(e)=g$. This replacement works without a homomorphism assumption, but (5) still fails in general. Put $\rho(g)=\varphi(g^{-1})$. This is injective and $\rho(g)\rho(h)=\varphi(h^{-1}g^{-1})=\rho(gh)$, repairing the proof.
 
 **Techniques.** None from the registry. The flaw is found by evaluating both sides at a point and tracking which map is applied first.
 
@@ -666,7 +666,7 @@ The claim is still true. Replacing $\varphi(g)$ by $\varphi(g^{-1}) = \rho(g)$ r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.09 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.09 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 9.** The lines below, in the right order, prove that a group $G$ of finite order $n$ is isomorphic to a subgroup of $S_n$. Two of them do not belong. Give the order of the others.
 
 - A. If $\lambda(g)$ is the identity, then $g = ge = \lambda(g)(e) = e$, so the kernel of $\lambda$ is trivial.
@@ -691,7 +691,7 @@ C defines the maps; F shows each is a permutation, which H needs in order to spe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.10 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.10 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 10.** Find the minimal degree of each of $C_4$, $V_4$, $S_3$, $D_4$, $C_6$ and $C_2 \times C_2 \times C_2$: give an embedding in $S_n$ for the value of $n$ you claim, and prove that no smaller $n$ works.
 
 <details>
@@ -699,7 +699,7 @@ C defines the maps; F shows each is a permutation, which H needs in order to spe
 
 **Answer.** $C_4$: $4$. $V_4$: $4$. $S_3$: $3$. $D_4$: $4$. $C_6$: $5$. $C_2^3$: $6$.
 
-*$C_4$.* A cyclic group of order $2^2$: [[grp.permutations.minimal-degree]] gives $4$.
+*$C_4$.* A cyclic group of order $2^2$: [[grp.permutations.minimal-degree]] gives $4$. Send a generator to $(1\,2\,3\,4)$, of order $4$.
 
 *$V_4$ and $D_4$.* Both embed in $S_4$: $V_4$ by its regular representation, $D_4$ as the symmetries of a square acting on the corners ([[grp.permutations.eg-cayley-minimal-degrees]]). Neither embeds in $S_3$, since $4$ and $8$ do not divide $6$ ([[grp.cosets.lagrange]]); nor in $S_1$ or $S_2$, which are smaller still.
 
@@ -717,7 +717,7 @@ Now suppose $E \le S_n$ with $n \le 5$ and $E \cong C_2^3$. The orbits of $E$ on
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Prove that $\lambda(G) \cap \rho(G) = \lambda(Z(G))$, and deduce that $\lambda(G) = \rho(G)$ exactly when $G$ is abelian.
 
 <details>
@@ -735,7 +735,7 @@ Now suppose $E \le S_n$ with $n \le 5$ and $E \cong C_2^3$. The orbits of $E$ on
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $\alpha$ be an automorphism of $G$, regarded as a permutation of the set $G$. Prove that $\alpha\,\lambda(g)\,\alpha^{-1} = \lambda(\alpha(g))$ for every $g$, and deduce that the normaliser of $\lambda(G)$ in $\mathrm{Sym}(G)$ contains $\lambda(G)$, $\rho(G)$ and every automorphism of $G$. For $G = S_3$, show that this normaliser has at least $36$ elements.
 
 <details>
@@ -751,7 +751,7 @@ For $G = S_3$: the automorphisms of $G$ include the six inner automorphisms $x \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** For $g \in G$ let $c(g)$ be the permutation $x \mapsto g x g^{-1}$ of $G$. Find the number of distinct permutations $c(g)$, $g \in G$, for $G = S_3$, $D_4$, $Q_8$, $V_4$ and $C_6$.
 
 <details>
@@ -762,7 +762,7 @@ For $G = S_3$: the automorphisms of $G$ include the six inner automorphisms $x \
 $c$ is a homomorphism $G \to \mathrm{Sym}(G)$ with kernel $Z(G)$ ([[grp.permutations.eg-cayley-conjugation-not-faithful]]), so its image is isomorphic to $G/Z(G)$ ([[grp.homs.first-isomorphism]]) and has $|G|/|Z(G)|$ elements.
 
 - $S_3$: the centre is trivial ([[grp.permutations.centre-of-sn]]), so $6$.
-- $D_4$: $r^k$ commutes with $s$ only when $r^{-k} = r^k$, that is $k \in \lbrace 0, 2 \rbrace$, and a reflection $r^k s$ does not commute with $r$ because $r \cdot r^k s = r^{k+1} s$ and $r^k s \cdot r = r^{k-1} s$. So $Z(D_4) = \lbrace e, r^2 \rbrace$ and the answer is $8/2 = 4$.
+- $D_4$: $r^k$ commutes with $s$ only when $r^{-k} = r^k$, that is $k \equiv 0$ or $2 \pmod 4$, and a reflection $r^k s$ does not commute with $r$ because $r \cdot r^k s = r^{k+1} s$ and $r^k s \cdot r = r^{k-1} s$. So $Z(D_4) = \lbrace e, r^2 \rbrace$ and the answer is $8/2 = 4$.
 - $Q_8$: $\pm 1$ are central, and $\pm i$, $\pm j$, $\pm k$ are not, since $ij = -ji$, $jk = -kj$ and $ki = -ik$. So $Z(Q_8) = \lbrace \pm 1 \rbrace$ and the answer is $4$.
 - $V_4$, $C_6$: abelian, so every $c(g)$ is the identity.
 
@@ -772,7 +772,7 @@ $c$ is a homomorphism $G \to \mathrm{Sym}(G)$ with kernel $Z(G)$ ([[grp.permutat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Here are two tables of arrangements of $\lbrace a, b, c, d \rbrace$, each with four rows.
 
 | Table 1 | Table 2 |
@@ -795,11 +795,11 @@ For each, compute the transition sets of the first two rows and decide whether t
 
 **Techniques.** None from the registry. The transition sets are computed from the definition, and the theorem on coherent tables shortens the check for Table 1.
 
-**Where else.** [[grp.permutations.eg-cayley-tables-of-arrangements]]; Exercise 15; [[grp.free.rows-closed-test]], which decides whether a table is a group table by the same closure test.
+**Where else.** [[grp.permutations.eg-cayley-tables-of-arrangements]]; Exercise 15; [[grp.free.rows-closed-test]], which decides whether a table is a group table by a related closure test on the rows themselves.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.15 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.15 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 15.** A *Latin square* of order $n$ is an $n \times n$ array of the symbols $1, \dots, n$ in which each symbol occurs once in each row and once in each column. Its rows are then arrangements of $\lbrace 1, \dots, n \rbrace$. True or false?
 
 (a) The rows of every Latin square of order $4$ form a coherent table.
@@ -826,15 +826,15 @@ $$1\,2\,3\,4\,5, \quad 2\,1\,4\,5\,3, \quad 3\,4\,5\,1\,2, \quad 4\,5\,2\,3\,1, 
 
 Each column contains each symbol once (the columns read $12345$, $21453$, $34521$, $45132$, $53214$). Since row $1$ is $1\,2\,3\,4\,5$, $\pi_{12}$ is row $2$ read as a permutation: $1 \mapsto 2$, $2 \mapsto 1$, $3 \mapsto 4$, $4 \mapsto 5$, $5 \mapsto 3$, that is $(1\,2)(3\,4\,5)$, of order $6$. If the table were coherent, $A_1$ would be a subgroup of order $5$ by the theorem, and by Lagrange's theorem its elements would have orders dividing $5$. So the table is not coherent.
 
-In words: in order $4$ the column condition alone forces a group; from order $5$ on it does not.
+In order $4$ the column condition forces coherence. This already fails at order $5$.
 
 **Techniques.** [[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest order where the argument of part (a) has room to fail.
 
-**Where else.** [[grp.foundations.latin-square]], the converse direction (a group table is a Latin square); [[grp.free.rows-closed-test]]; [[grp.permutations.coherent-table-is-coset]].
+**Where else.** [[grp.foundations.latin-square]], the related fact that every group table is a Latin square; [[grp.free.rows-closed-test]]; [[grp.permutations.coherent-table-is-coset]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.16 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.16 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 16.** Find a non-abelian group of order $21$ as a subgroup of some symmetric group. Give generators, and prove that the subgroup they generate is non-abelian of order $21$.
 
 <details>
@@ -856,7 +856,7 @@ In words: in order $4$ the column condition alone forces a group; from order $5$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.17 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.17 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 17.** The embedding $f$ of $C_2 \times C_2$ in $S_4$ in [[grp.permutations.eg-cayley-klein-four-in-s4]] was given with no indication of how it was found.
 
 (a) Find a labelling of the elements of $C_2 \times C_2$ by $1, 2, 3, 4$ for which $f = \lambda$.
@@ -879,7 +879,7 @@ The non-identity elements of $\lambda(C_2 \times C_2)$ have no fixed points ([[g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.18 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.18 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 18.** True or false: every finite group is isomorphic to a subgroup of a group that can be generated by two elements.
 
 <details>
@@ -887,9 +887,9 @@ The non-identity elements of $\lambda(C_2 \times C_2)$ have no fixed points ([[g
 
 **Answer.** True.
 
-By Cayley's theorem a group of order $n$ is isomorphic to a subgroup of $S_n$, and $S_n$ is generated by the two elements $(1\,2)$ and $(1\,2\,\cdots\,n)$ ([[grp.permutations.generators-of-sn]]). For $n = 1$ the trivial group is generated by no elements at all.
+By Cayley a group of order $n$ embeds in $S_n$. Put $m=\max(3,n)$ and extend each permutation by fixing the extra points. This embeds the group in $S_m$, generated by the distinct elements $(1\,2)$ and $(1\,2\,\cdots\,m)$ ([[grp.permutations.generators-of-sn]]).
 
-The detour through $S_n$ is needed: not every finite group can itself be generated by two elements. In $C_2^3$ every element is its own inverse and the group is abelian, so two elements $x, y$ generate at most $\lbrace e, x, y, xy \rbrace$, four of the eight elements.
+A larger ambient group is sometimes needed: not every finite group can itself be generated by two elements. In $C_2^3$ every element is its own inverse and the group is abelian, so two elements $x, y$ generate at most $\lbrace e, x, y, xy \rbrace$, four of the eight elements.
 
 **Techniques.** [[tech.realise-inside-a-concrete-group]].
 
@@ -897,7 +897,7 @@ The detour through $S_n$ is needed: not every finite group can itself be generat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.19 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.19 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 19.** Label $S_3$ as in [[grp.permutations.eg-cayley-small-groups]], so that $\lambda(S_3)$ and $\rho(S_3)$ are subgroups of $S_6$. Let $T \le S_6$ be the set of permutations that fix $4$, $5$ and $6$, a copy of $S_3$. True or false?
 
 (a) $\lambda(S_3)$ is conjugate to $T$ in $S_6$.
@@ -908,7 +908,7 @@ The detour through $S_n$ is needed: not every finite group can itself be generat
 
 **Answer.** (a) False. (b) True.
 
-(a) Conjugation in $S_6$ preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so a conjugate of $T$ contains elements of cycle type $2\,1^4$, the conjugates of $(1\,2)$. The elements of order $2$ in $\lambda(S_3)$ have cycle type $2^3$ ([[grp.permutations.cycle-type-of-a-translation]]), and its other elements have types $1^6$ and $3^2$. So no conjugate of $T$ equals $\lambda(S_3)$, although the two are isomorphic. The same comparison shows that no conjugate of $T$ is a subgroup without fixed points, whereas $\lambda(S_3)$ moves every point.
+(a) Conjugation in $S_6$ preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so a conjugate of $T$ contains elements of cycle type $2\,1^4$, the conjugates of $(1\,2)$. The elements of order $2$ in $\lambda(S_3)$ have cycle type $2^3$ ([[grp.permutations.cycle-type-of-a-translation]]), and its other elements have types $1^6$ and $3^2$. So no conjugate of $T$ equals $\lambda(S_3)$, although the two are isomorphic. Equivalently, every element of $uTu^{-1}$ fixes the same three points $u(4),u(5),u(6)$, whereas each non-identity left translation fixes no point.
 
 (b) The inversion map $\iota$, read through the labelling, is a permutation of $\lbrace 1, \dots, 6 \rbrace$, and $\iota\,\lambda(g)\,\iota^{-1} = \rho(g)$ for every $g$ ([[grp.permutations.regular-representations-centralise]]). So $\iota\,\lambda(S_3)\,\iota^{-1} = \rho(S_3)$. With the labelling of the example, $\iota$ swaps the labels of $(1\,2\,3)$ and $(1\,3\,2)$ and fixes the others, so $\iota = (2\,3)$.
 
@@ -918,7 +918,7 @@ The detour through $S_n$ is needed: not every finite group can itself be generat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.20 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.20 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 20.** Let $G$ be a finite group of order $2^a m$ with $m$ odd, and suppose $G$ has an element of order $2^a$. Prove that $G$ has a normal subgroup of order $m$.
 
 <details>
@@ -946,7 +946,7 @@ This proves $P(a)$, and with it the exercise. For $G = C_8$ the subgroup is triv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.cayley.21 form=prove marking=judged level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.cayley.21 form=prove marking=judged level=1 check=attacked,script -->
 **Exercise 21.** Prove that for each $n \ge 1$ there are only finitely many groups of order $n$ up to isomorphism, and give an upper bound for their number in terms of $n$.
 
 <details>
@@ -978,7 +978,7 @@ Another bound: a group of order $n$ is isomorphic to one on the set $\lbrace 1, 
 
 **[[tech.orbit-sizes-divide-the-order]]: the set is a sum of orbit sizes, each dividing the order.** Used in Exercise 10, where the orbits of a copy of $C_2^3$ in $S_5$ have sizes $1$, $2$ or $4$ and cannot carry eight elements. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.actions.class-equation]]; [[grp.sylow.counting]].
 
-**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements.** Used in Exercise 10, for the order $6$ of $(1\,2)(3\,4\,5)$, and in [[grp.permutations.false-cayley-degree-is-least]]. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.products.crt]].
+**[[tech.compute-order-as-lcm]]: the order of a product of disjoint cycles.** Used in Exercise 10, for the order $6$ of $(1\,2)(3\,4\,5)$, and in [[grp.permutations.false-cayley-degree-is-least]]. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.products.crt]].
 
 **[[tech.strengthen-the-statement-to-induct]], [[tech.squeeze-by-coprime-divisibility]] and [[tech.show-normal-by-uniqueness]].** All three are used in Exercise 20: uniqueness of the subgroup of order $m$ is added so that the induction can climb from $K$ to $G$; the image of a subgroup of odd order in a group of order $2$ is squeezed to the identity; and the unique subgroup of its order is normal. Where else: [[grp.sylow.containment]]; [[grp.cosets.product-formula]]; [[grp.homs.characteristic-subgroup]].
 
@@ -987,19 +987,58 @@ Exercises 3, 8, 11, 13, 14 and 21 use none of these techniques; each says so in 
 ## Connections
 
 - **What the results use.** Cayley's theorem uses only the group axioms and the definition of a homomorphism. The cycle type of a translation uses cosets and Lagrange's theorem in Proof A and only the order of an element in Proof B. The theorem on groups of order twice an odd number adds the sign homomorphism ([[grp.permutations.sign]]) and the existence of an element of order $2$ ([[grp.foundations.even-order-involution]]).
-- **What it specialises.** Cayley's theorem is the action of $G$ on the cosets of its trivial subgroup ([[grp.actions.coset-action]]), the one coset action whose kernel, the core of the subgroup, is always trivial. The cycles of a translation are the right cosets of a cyclic subgroup, so their count is Lagrange's theorem for that subgroup ([[grp.cosets.lagrange]]).
+- **What it specialises.** Cayley's theorem is the action of $G$ on the cosets of its trivial subgroup ([[grp.actions.coset-action]]), whose kernel is trivial because the core of the trivial subgroup is trivial. The cycles of a translation are the right cosets of a cyclic subgroup, so their count is Lagrange's theorem for that subgroup ([[grp.cosets.lagrange]]).
 - **What uses it.** Every argument that turns a finite group into permutations to compute with: the search for examples ([[grp.permutations.eg-cayley-search-in-symmetric-groups]]), the existence of Sylow subgroups through an embedding in a larger group whose Sylow subgroups are known ([[grp.sylow.existence]]), and the holomorph as the normaliser of $\lambda(G)$ ([[grp.products.holomorph-as-normaliser]]). The theorem on groups of order $4k + 2$ is the first step of the classification of simple groups of small order ([[grp.classification.simple-up-to-200]]).
-- **Tables.** The theorem on coherent tables says that a table of arrangements comes from a group of permutations exactly when its transition sets agree; applied to the multiplication table of $G$, whose rows are the arrangements $\lambda(g) r_0$, it gives back Cayley's theorem. The test of [[grp.free.rows-closed-test]] decides by the same closure argument whether a table is the table of a group.
+- **Tables.** For a finite group the transition from multiplication row $g$ to row $h$ sends $gx$ to $hx$, hence is $\lambda(hg^{-1})$. As $h$ varies this gives all left translations independently of $g$. Coherence therefore gives a subgroup, and $g\mapsto\lambda(g)$ identifies it with $G$ by associativity and evaluation at $e$. Compare [[grp.free.rows-closed-test]], which tests the rows of a proposed group table directly.
 - **What it is easily confused with.** Right multiplication without the inverse, which reverses products; conjugation, which is a homomorphism to $\mathrm{Sym}(G)$ with kernel $Z(G)$ ([[grp.homs.inner-automorphisms]]); the belief that $|G|$ points are always needed ([[grp.permutations.false-cayley-degree-is-least]]), or that the embedding is unique up to conjugacy ([[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]).
 - **What contrasts with it.** $A_4$ has order $4 \cdot 3$ but no element of order $4$, its regular representation is even, and it has no subgroup of index $2$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
 - **Outside group theory.** The representation of a non-zero real number by multiplication and of a matrix by its linear map ([[grp.permutations.eg-cayley-numbers-and-matrices]]) are the same move.
 
 ## Check record
 
-Written by one agent on 4 December 2026. Not yet attacked: no second agent has re-derived any proof or solution, and no unit is marked `attacked`.
+Written on 4 December 2026. On 5 December a fresh Codex agent read only the finished lesson, re-derived the proofs and solutions and checked witnesses and calculations in all 56 units. Round 1 raised the following objections. All were accepted and answered.
 
-**Script.** `checks/cayley.py` (plain Python, no libraries) asserts every concrete claim in the units marked `script`, and prints one line per unit. It builds $23$ groups of order at most $18$ from their multiplication rules and checks, for each, that $\lambda$ and $\rho$ are injective homomorphisms, that $\lambda(g)$ has $n/m$ cycles of length $m$ through the right cosets of $\langle g \rangle$, the sign formula, and that the even part is normal of index $2$ exactly when an element of order the full power of $2$ exists. It computes the full centralisers of $\lambda(G)$ and $\rho(G)$ in the symmetric group for $S_3$, $C_4$, $V_4$, $D_4$ and $Q_8$; checks the two embeddings into alternating groups and the permutation matrices for $S_3$ and $S_4$; checks the four statements of the theorem on coherent tables on every table of arrangements of $2$ and $3$ symbols and on every table of at most $4$ rows of $4$ symbols; and recomputes every permutation, cycle type, sign, count and witness in the examples, false statements and exercises. For Exercises 10, 12 and 15 it checks the claims by search ($S_5$ contains no elementary abelian subgroup of order $8$; the normaliser of $\lambda(S_3)$ in $S_6$ has $36$ elements; all $24$ Latin squares of order $4$ with first row $1\,2\,3\,4$ give coherent tables, and the given square of order $5$ does not).
+1. Error, minimal degree and its false neighbour. The trivial group acts faithfully on the empty set. Specified positive degrees and non-empty sets.
+2. Error, coherent tables proof. Invariance under one member (say the identity) is insufficient. Required invariance under every inverse after normalisation.
+3. Error, doubling proof. Restricted the sign argument to finite sets, distinguished the second permutation from the primed copy and stated the degree actually proved.
+4. Error, Exercise 4. Corrected the full power of two for the Klein group from eight to four.
+5. Gap, Exercise 15. The example proves failure at five. Removed the assertion for every larger order.
+6. Gap, Cayley Proof B. Recovered the stated left representation by conjugating the right one by inversion.
+7. Gap, cycle type Proof B. Identified both cosets, checked the right return time and supplied the sign.
+8. Unclear, Exercise 8. Later steps also need attention. Asked for the first flaw, proved injectivity by evaluation and checked the repaired product in order.
+9. Error, techniques. Commuting factors can cancel. Restricted the least common multiple rule to disjoint cycles.
+10. Error, script description. Required even order for the index test, since the identity supplies the full power at odd order.
+11. Error, table connection. Distinguished normalised transitions from actual rows. Even a single arrangement can be coherent.
+12. Unclear, connections. Explained the trivial core without suggesting uniqueness. Derived coherence directly for finite multiplication tables.
+13. Error, Exercise 6. Excluded order two from the simplicity application and distinguished existence from normality at prime index.
+14. Unclear, sign proof. Specified cycle length and sign separately and dropped the unsupported uniqueness of the construction.
+15. Nit, Exercise 2. Removed the identity exception since eight divided by one is even.
+16. Unclear, Exercise 18. Allowed extra fixed points to obtain two distinct generators even in the smallest degrees.
+17. Unclear, Exercise 19. Distinguished common fixed points from fixed points of each translation.
+18. Nit, Exercise 10. Gave the image of a cyclic generator explicitly.
+19. Unclear, centralisers Proof B. Specified what conjugation preserves and how it transports normalisers.
+20. Nit, Exercise 1. The dihedral calculation covers the generators only. Corrected the reference.
+21. Unclear, Exercise 5. Stated the odd prime hypothesis in the classification reference.
 
-**Units marked `check=script`:** the pair; the definitions [[grp.permutations.regular-representation]] and [[grp.permutations.minimal-degree]]; the theorems [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]], [[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.order-twice-odd]], [[grp.permutations.embeds-in-alternating-and-linear-groups]] and [[grp.permutations.coherent-table-is-coset]] (each on finite instances only; the general proofs are not checked by the script); every example except [[grp.permutations.eg-cayley-numbers-and-matrices]] and [[grp.permutations.eg-cayley-integers]], which concern infinite sets; all five false statements; and every exercise except Exercise 9, whose answer is an order of lines.
+On 5 December a second fresh Codex agent independently checked the whole lesson, including all 56 units. Round 2 raised fourteen further objections, all accepted and answered below. No objection remains open.
 
-**Units marked `check=none`:** the definitions [[grp.permutations.faithful-representation]] and [[grp.permutations.coherent-table]], all proofs, the two examples on infinite sets, and Exercise 9.
+1. Error, table example. Restricted the symmetric groups to finite non-empty underlying sets.
+2. Error, conjugation example. Included the identity translation among the maps fixing the identity.
+3. Unclear, right translation proof. Named the trivial subgroup whose core is being computed.
+4. Gap, padding proof. Extended the same construction to degree one.
+5. Unclear, cycle type comparison. The return condition becomes independent of the point after cancellation.
+6. Unclear, false least degree. Required a non-trivial core-free subgroup for a smaller coset action.
+7. Gap, Exercise 5. Exactly one factor of twice an odd number in the displayed factorisation is even. This supplies the missing implication.
+8. Unclear, Exercise 8. Explicitly replaced step (4) by evaluation at the identity.
+9. Error, Exercise 15. Described the Latin square result as related. Coherence concerns transition sets, while the cited implication starts with a multiplication table.
+10. Unclear, Exercise 18. The example forces a larger ambient group but leaves its choice open.
+11. Nit, Exercise 3. Specified that odd refers to the permutation.
+12. Unclear, search example. Made existence explicit on both sides.
+13. Nit, Exercise 13. Took rotation exponents modulo four.
+14. Unclear, Exercise 4. Distinguished odd permutations on four points from the even regular permutations on twenty-four points.
+
+**Script.** `checks/cayley.py` (plain Python, no libraries) asserts every concrete claim in the units marked `script`, and prints one line per unit. It builds $23$ groups of order at most $18$ from their multiplication rules and checks, for each, that $\lambda$ and $\rho$ are injective homomorphisms, that $\lambda(g)$ has $n/m$ cycles of length $m$ through the right cosets of $\langle g \rangle$, the sign formula, and that the even part is normal of index $2$ exactly when the group has even order and an element of order the full power of $2$ exists. It computes the full centralisers of $\lambda(G)$ and $\rho(G)$ in the symmetric group for $S_3$, $C_4$, $V_4$, $D_4$ and $Q_8$; checks the two embeddings into alternating groups and the permutation matrices for $S_3$ and $S_4$; checks the four statements of the theorem on coherent tables on every table of arrangements of $2$ and $3$ symbols and on every table of at most $4$ rows of $4$ symbols; and recomputes every permutation, cycle type, sign, count and witness in the examples, false statements and exercises. For Exercises 10, 12 and 15 it checks the claims by search ($S_5$ contains no elementary abelian subgroup of order $8$; the normaliser of $\lambda(S_3)$ in $S_6$ has $36$ elements; all $24$ Latin squares of order $4$ with first row $1\,2\,3\,4$ give coherent tables, and the given square of order $5$ does not).
+
+**Units marked `check=attacked,script`:** the pair; the definitions [[grp.permutations.regular-representation]] and [[grp.permutations.minimal-degree]]; the theorems [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]], [[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.order-twice-odd]], [[grp.permutations.embeds-in-alternating-and-linear-groups]] and [[grp.permutations.coherent-table-is-coset]] (each on finite instances only; the general proofs are not checked by the script); every example except [[grp.permutations.eg-cayley-numbers-and-matrices]] and [[grp.permutations.eg-cayley-integers]], which concern infinite sets; all five false statements; and every exercise except Exercise 9, whose answer is an order of lines.
+
+**Units marked `check=attacked`:** the definitions [[grp.permutations.faithful-representation]] and [[grp.permutations.coherent-table]], all proofs, the two examples on infinite sets, and Exercise 9.

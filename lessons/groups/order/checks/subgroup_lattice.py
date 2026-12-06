@@ -797,3 +797,69 @@ assert len({prod_set(H, Vab) for H in SUB["V4"]}) == 2
 assert prod_set(T12, T13) != prod_set(T13, T12) and prod_set(T12, T13) not in SUB["S3"]
 done("x.grp.order.subgroup-lattice.05")
 done("x.grp.order.subgroup-lattice.11")
+
+
+# --- round 1 of the attack (2026-12-05): claims added or changed in answer to objections ----------
+
+# grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly, comparison:
+# for the inclusion f: A_3 -> S_3 (not onto), f^-1 does not preserve the join of T12 and T13
+pre = lambda B: A3 & B                            # f^-1(B) for the inclusion of A_3
+assert join(T12, T13) == S3 and pre(S3) == A3
+assert pre(T12) == E3 == pre(T13) and join(pre(T12), pre(T13)) == E3 != pre(join(T12, T13))
+print("ok (witness only) grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly")
+
+# x.grp.order.subgroup-lattice.05: G = N = C_2, H = {e}, K = C_2 is a smaller witness; V_4 is the
+# smallest witness with H, K incomparable: the subgroups of C_1, C_2, C_3, C_4 form chains
+E2 = closure([], 2)
+assert prod_set(E2, C2) == C2 == prod_set(C2, C2) and E2 != C2
+for n in (1, 2, 3, 4):
+    subsC = subgroups(cyclic_group(n))
+    assert all(H <= K or K <= H for H in subsC for K in subsC), n
+assert not (Va <= Vb or Vb <= Va)
+done("x.grp.order.subgroup-lattice.05 (round 1)")
+
+# x.grp.order.subgroup-lattice.07 (g): in S_{p+1}, <(1 2 ... p)> and <(2 3 ... p+1)> are distinct of
+# order p and their join does not have order a power of p; p^2 does not divide (p+1)!
+from math import factorial
+for p in (2, 3, 5, 7):
+    n = p + 1
+    H = closure([cyc(n, tuple(range(p)))], n)
+    K = closure([cyc(n, tuple(range(1, p + 1)))], n)
+    assert len(H) == p == len(K) and H != K
+    assert all(h[p] == p for h in H) and any(k[p] != p for k in K)
+    J = join(H, K)
+    order = len(J)
+    assert order % p == 0 and order > p and factorial(n) % order == 0
+    m = order
+    while m % p == 0:
+        m //= p
+    assert m != 1, p
+    assert factorial(n) % p == 0 and factorial(n) % (p * p) != 0
+print("ok (part (g) only) x.grp.order.subgroup-lattice.07")
+
+# x.grp.order.subgroup-lattice.08: the valid orders of lines A, B, C, D, E, H are the linear extensions
+# of the dependencies A < B, A < D, C < D, D < E, B < H, E < H; these are the seven of the answer and
+# exactly the orders with A before B and D, C before D, D before E, and H last
+deps = [("A", "B"), ("A", "D"), ("C", "D"), ("D", "E"), ("B", "H"), ("E", "H")]
+valid = {"".join(o) for o in permutations("ABCDEH") if all(o.index(x) < o.index(y) for x, y in deps)}
+rule = {"".join(o) for o in permutations("ABCDEH")
+        if o.index("A") < o.index("B") and o.index("A") < o.index("D") and o.index("C") < o.index("D")
+        and o.index("D") < o.index("E") and o[-1] == "H"}
+assert valid == rule == {"ABCDEH", "ACBDEH", "ACDBEH", "ACDEBH", "CABDEH", "CADBEH", "CADEBH"}
+# line G is false: in V_4 the union of the normal subgroups <a> and <b> is not a subgroup
+assert is_normal(Va, V4) and is_normal(Vb, V4) and (Va | Vb) not in SUB["V4"]
+done("x.grp.order.subgroup-lattice.08")
+
+# x.grp.order.subgroup-lattice.10 (b): D_9 is not cyclic and its normal subgroups are the chain
+# {e} < <r^3> < <r> < D_9
+D9, r9, s9 = dihedral(9)
+nor9 = sorted((H for H in subgroups(D9) if is_normal(H, D9)), key=len)
+assert nor9 == [closure([], 9), closure([pw(r9, 3)], 9), closure([r9], 9), D9]
+assert len(D9) == 18 and not is_abelian(D9) and not is_cyclic(D9)
+assert len(nor9) == len(divisors(9)) + 1
+done("x.grp.order.subgroup-lattice.10 (round 1)")
+
+# x.grp.order.subgroup-lattice.17, Where else: six subgroups of S_4 contain V, in four conjugacy classes
+above_V = [H for H in SUBS4 if V4n <= H]
+assert len(above_V) == 6 and len(conj_classes(above_V, S4)) == 4
+done("x.grp.order.subgroup-lattice.17 (round 1)")

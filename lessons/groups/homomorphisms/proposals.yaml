@@ -48,6 +48,18 @@ cross_links:
     rel: equivalent-to
     to: grp.zoo.units-mod-n-cyclic-criterion
     note: "Same criterion (n = 1, 2, 4, p^e, 2p^e), with two proofs in lesson.grp.homs.aut-of-cyclic; the zoo may cite it."
+  - from: grp.homs.maximal-normal-subgroup
+    rel: equivalent-to
+    to: grp.series.maximal-normal-subgroup
+    note: "lesson.grp.homs.simple-groups proves the statement planned as grp.series.maximal-normal-subgroup (M maximal normal iff G/M simple; a non-trivial finite group has one), and lesson 03 of grp.series already cites the grp.homs id; grp.series may cite it rather than prove it again."
+  - from: grp.homs.unique-maximal-subgroup
+    rel: same-idea-as
+    to: grp.order.one-maximal-subgroup
+    note: "lesson.grp.homs.simple-groups proves: for any group with exactly one maximal subgroup M, M is normal (indeed invariant under automorphisms) and G/M is cyclic of prime order; if G is finitely generated, G is cyclic of prime power order. grp.order.one-maximal-subgroup plans the finite case with the chain condition. Exercise x.grp.homs.simple-groups.09 uses the witness Q x C_2 that grp.order.false-one-maximal-subgroup-infinite plans, citing it."
+  - from: grp.homs.extension-closed-class
+    rel: generalises
+    to: grp.solvable.products-of-solvable-groups
+    note: "Part 2 of the solvable theorem (HK solvable for H solvable, K solvable and normal) is the closed-class theorem for the class of solvable groups; x.grp.homs.simple-groups.15 generalises grp.solvable.solvable-radical to any such class."
 disputed: []
 requests: []
 notes:
@@ -57,3 +69,5 @@ notes:
     note: "The plan gave this lesson the statement id grp.homs.units-mod-p-cyclic (the units modulo a prime are cyclic). The lesson does not define it, because another cluster owns the result: grp.abelian.finite-subgroup-of-field-cyclic is written (with two proofs) and grp.foundations.primitive-root-mod-p is planned. The lesson cites both and takes the fact as known. If the orchestrator wants the id kept, it should be an alias of one of those."
   - from: lesson.grp.homs.aut-of-cyclic
     note: "The gate did not resolve ids that appear only in lessons/groups/foundations/plan.yaml (grp.foundations.generators-of-finite-cyclic, grp.foundations.totient-formula, grp.foundations.units-mod-p-cyclic), although the writer rules say plan ids may be cited. The lesson uses the blueprint ids grp.foundations.generators-of-cyclic, grp.foundations.totient-multiplicative and grp.foundations.primitive-root-mod-p instead; when foundations writes those lessons, the two sets of ids should be reconciled."
+  - from: lesson.grp.homs.simple-groups
+    note: "The plan's gist for grp.homs.unique-maximal-subgroup said 'a finite group with this property is cyclic of prime power order'. The lesson states and proves it for finitely generated groups, and parts 1-2 (M normal, G/M of prime order) for all groups; without finite generation G need not be cyclic (Q x C_2). The plan's gist was kept true, only widened."

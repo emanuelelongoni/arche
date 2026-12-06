@@ -14,7 +14,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 6. `06-alternating-group.md`: the alternating group and its generators.
 7. `07-cayley.md`: Cayley's theorem and the regular representation.
 8. `08-class-splitting.md`: conjugacy classes of A_n (hard).
-9. `09-s4-and-a4.md`: S_4 and A_4 (planned).
+9. `09-s4-and-a4.md`: S_4 and A_4.
 10. `10-a5-simple.md`: A_5 is simple (planned, hard).
 11. `11-an-simple.md`: A_n is simple for n >= 5; normal subgroups of S_n (planned, hard).
 12. `12-small-index.md`: subgroups of small index (planned).
@@ -30,15 +30,18 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 | 01 | 23 | 26 (two rounds) | 0 | none |
 | 02 | 21 | 25 (two rounds) | 0 | none |
 | 03 | 22 | 25 (two rounds) | 0 | none |
-| 04 | 20 | not yet attacked | | |
+| 04 | 21 | 24 (two rounds) | 0 | none |
 | 05 | 21 | 30 (two rounds) | 0 | none |
-| 06 | 19 | not yet attacked | | |
-| 07 | 21 | not yet attacked | | |
-| 08 | 20 | not yet attacked | | |
+| 06 | 19 | 23 (two rounds) | 0 | none |
+| 07 | 21 | 35 (two rounds) | 0 | none |
+| 08 | 20 | 23 (two rounds) | 0 | none |
+| 09 | 16 | not yet attacked | | |
 
 ## Second run (5 December 2026)
 
 The first run was cut off on 4 December; its six pushed lessons were never attacked. In the second run every lesson goes through attack, fix, second attack and fix, two lessons at a time, with every subagent on one model. `coverage.yaml` maps the item numbers of the cluster's private must-cover list to the units that cover them.
+
+On 5 December, independent Codex reviewers completed round 2 of lesson 06 and both rounds of lesson 07. Each read only the lesson under review. The Check records give their objections and the corrections.
 
 ## Departures from the blueprint
 

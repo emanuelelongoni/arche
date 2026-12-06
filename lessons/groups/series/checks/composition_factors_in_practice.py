@@ -491,6 +491,12 @@ assert len(elements_of_order(SL5, 2)) == 1 and len(centre(S5)) == 1 and len(cent
 assert len(elements_of_order(A5xC2, 2)) == 31 and len(elements_of_order(S5, 2)) == 25
 # SL_2(F_5) / Z is simple: Z is a maximal normal subgroup
 assert maximal_normal(SL5) == {Z5}
+# grp.series.eg-three-groups-with-factors-c2-and-a5: the matrices of SL_2(F_5) commuting with
+# [[1,1],[0,1]] and [[1,0],[1,1]] are the scalar matrices +-I, which form the centre
+_inv5 = {m: g for g, m in SL5_mat.items()}
+_u, _l = _inv5[(1, 1, 0, 1)], _inv5[(1, 0, 1, 1)]
+_comm = frozenset(g for g in SL5 if mul(g, _u) == mul(_u, g) and mul(g, _l) == mul(_l, g))
+assert _comm == Z5 and {SL5_mat[z] for z in Z5} == {(1, 0, 0, 1), (4, 0, 0, 4)}
 done("grp.series.eg-three-groups-with-factors-c2-and-a5")
 
 # --- grp.series.false-sn-an-is-always-a-composition-series ------------------------
@@ -550,6 +556,7 @@ assert len(GL4) == 180 == (16 - 1) * (16 - 4) and len(SL4) == 60
 assert is_simple(SL4) and not is_abelian(SL4)
 Z4 = centre(GL4)
 assert len(Z4) == 3 and all(GL4_mat[z][1] == GL4_mat[z][2] == 0 and GL4_mat[z][0] == GL4_mat[z][3] for z in Z4)
+assert len(centre(SL4)) == 1
 assert len(Z4 & SL4) == 1 and SL4 in normal_subgroups(GL4) and Z4 in normal_subgroups(GL4)
 assert composition_factors(GL4) == ["C3", "S60"] and c(GL4) == 2
 assert normal_subgroups(GL4) == {frozenset([ident(15)]), Z4, SL4, GL4}
@@ -606,6 +613,18 @@ done("x.grp.series.composition-factors-in-practice.06")
 minimal = [N for N in normal_subgroups(A4) if len(N) > 1 and not any(1 < len(K) < len(N) and K < N
                                                                        for K in normal_subgroups(A4))]
 assert minimal == [V4] and maximal_normal(A4) == {V4} and c(A4) == 3
+# Where else: among all groups of order at most 12, those with exactly one maximal normal
+# subgroup and more than one composition series are A_4 and Dic_3; A_4 alone also has
+# exactly one minimal normal subgroup, and Dic_3 has two (of orders 3 and 2)
+def minimal_normal(G):
+    ns = normal_subgroups(G)
+    return [N for N in ns if len(N) > 1 and not any(1 < len(K) < len(N) and K < N for K in ns)]
+
+
+top_only_fails = [k for k, G in catalogue.items() if len(maximal_normal(G)) == 1 and c(G) > 1]
+assert top_only_fails == ["A4", "Dic3"]
+assert len(minimal_normal(A4)) == 1
+assert sorted(len(N) for N in minimal_normal(catalogue["Dic3"])) == [2, 3]
 done("x.grp.series.composition-factors-in-practice.07")
 
 # 08: groups with factors C_p, C_p (instances p = 2, 3)

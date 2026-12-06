@@ -365,6 +365,13 @@ done("x.grp.series.groups-with-operators.01")
 assert [len(s) - 1 for s in op_composition_series(V4, ops_A4)] == [1]
 assert [len(s) - 1 for s in op_composition_series(V4, ops_S4)] == [1]
 assert [tuple(len(H) for H in s) for s in op_composition_series(KK, ops_D4)] == [(4, 2, 1)]
+# (a), (b): the permutations of {a, b, c} induced by A_4 and by S_4, and the kernel V_4
+va, vb, vc = cyc(4, [0, 1], [2, 3]), cyc(4, [0, 2], [1, 3]), cyc(4, [0, 3], [1, 2])
+induced = lambda g: tuple(S4.conj(g, x) for x in (va, vb, vc))
+assert len({induced(g) for g in A4.els}) == 3 and len({induced(g) for g in S4.els}) == 6
+assert {g for g in S4.els if induced(g) == (va, vb, vc)} == set(V)
+assert induced(cyc(4, [0, 1, 2])) == (vc, va, vb)    # (1 2 3): a -> c -> b -> a, a cyclic permutation
+assert induced(cyc(4, [0, 1])) == (va, vc, vb)       # (1 2) fixes a and exchanges b and c
 D6, r6, s6 = dihedral(6)
 R = D6.span([r6])
 RR = restrict_group(D6, R)
@@ -422,6 +429,8 @@ assert (tr, minors, det) == (0, 1, 1)    # X^3 - tr X^2 + minors X - det = X^3 +
 assert all((x ** 3 + x + 1) % 2 == 1 for x in (0, 1))
 assert all(tuple((a + b + c) % 2 for a, b, c in zip(T[T[T[x]]], T[x], x)) == (0, 0, 0) for x in C222.els)
 assert all(len(s) - 1 == 3 for s in op_composition_series(C222, []))
+# the marking rule of (a): seven subspaces of dimension 1 and seven of dimension 2
+assert sorted(len(H) for H in C222.subgroups()) == [1] + [2] * 7 + [4] * 7 + [8]
 # (b) the other four groups of order 8 each have a proper non-trivial fully invariant subgroup
 Q8 = Group([((1j, 0), (0, -1j)), ((0, 1), (-1, 0))],
            lambda A, B: tuple(tuple(sum(A[i][k] * B[k][j] for k in range(2)) for j in range(2)) for i in range(2)),
@@ -483,6 +492,30 @@ for name, G in order8.items():
     auts = [f for f in ends if len(set(f.values())) == 8]
     gap = op_subgroups(G, auts) - fully_invariant(G, ends)
     assert (gap != set()) == (name == "D4")
+# the check by hand of the other four groups of order 8
+assert set(C8.subgroups()) <= fully_invariant(C8, ends8["C8"])                     # C_8: every subgroup
+dbl = frozenset(C42.mul(x, x) for x in C42.els)
+E42 = frozenset(x for x in C42.els if C42.mul(x, x) == C42.e)
+assert dbl == frozenset({(0, 0), (2, 0)}) and E42 == frozenset({(0, 0), (2, 0), (0, 1), (2, 1)})
+auts42 = [f for f in ends8["C4xC2"] if len(set(f.values())) == 8]
+ch42 = op_subgroups(C42, auts42)
+assert ch42 == fully_invariant(C42, ends8["C4xC2"]) == {frozenset({C42.e}), dbl, E42, frozenset(C42.els)}
+gam = {x: ((x[0] + 2 * x[1]) % 4, x[1]) for x in C42.els}
+assert is_hom(C42, gam) and all(gam[gam[x]] == x for x in C42.els)
+assert frozenset(al[x] for x in C42.span([(1, 0)])) == C42.span([(1, 1)])
+assert frozenset(gam[x] for x in C42.span([(0, 1)])) == C42.span([(2, 1)])
+qi, qj = ((1j, 0), (0, -1j)), ((0, 1), (-1, 0))
+qk = Q8.mul(qi, qj)
+assert Q8.mul(qj, qk) == qi and Q8.mul(qk, qi) == qj
+autsQ8 = [f for f in ends8["Q8"] if len(set(f.values())) == 8]
+cyc_ijk = next(f for f in autsQ8 if f[qi] == qj and f[qj] == qk)
+assert cyc_ijk[qk] == qi
+assert len(Q8.subgroups()) == 6
+sqQ8 = frozenset(Q8.mul(x, x) for x in Q8.els)
+assert len(sqQ8) == 2
+assert op_subgroups(Q8, autsQ8) == fully_invariant(Q8, ends8["Q8"]) == {frozenset({Q8.e}), sqQ8, frozenset(Q8.els)}
+assert len(set(T.values())) == 8
+assert op_subgroups(C222, [f for f in ends8["C2^3"] if len(set(f.values())) == 8]) == {frozenset({C222.e}), frozenset(C222.els)}
 # the centre of C_2 x S_3 is characteristic and not fully invariant
 C2S3 = Group([((1,), ident(3)), ((0,), cyc(3, [0, 1, 2])), ((0,), cyc(3, [0, 1]))],
              lambda x, y: (((x[0][0] + y[0][0]) % 2,), pmul(x[1], y[1])), ((0,), ident(3)))

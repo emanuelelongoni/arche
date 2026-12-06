@@ -197,6 +197,8 @@ assert prod(2, t(2, 1, 2), t(2, 1, 2)) == ident(2)
 # the identity is the empty product, of n - c(e) = 0 transpositions (round 1, objection 13)
 for n in range(2, 8):
     assert prod(n) == ident(n) and n - ncycles(ident(n)) == 0
+# round 2, objection 8: the empty-product clause holds for n = 1 as well
+assert all_perms(1) == [ident(1)] and prod(1) == ident(1) and 1 - ncycles(ident(1)) == 0
 print("ok grp.permutations.cycle-as-transpositions (instances, n <= 7)")
 
 # --- grp.permutations.eg-generators-splitting-cycles ---------------------------------
@@ -254,6 +256,18 @@ for n in range(2, 8):
     if n <= 5:
         for sg in all_perms(n):
             assert {compose(sg, k) for k in K_n} == {g for g in all_perms(n) if g[n] == sg[n]}
+    # comparison paragraph (round 2, objection 3): Proof B's procedure swaps only out-of-order
+    # neighbours, so it uses exactly inv(sigma) swaps
+    if n <= 6:
+        for sg in all_perms(n):
+            q_, steps = sg, 0
+            for m_ in range(n, 1, -1):
+                p_ = next(i for i in range(1, m_ + 1) if q_[i] == m_)
+                for i in range(p_, m_):
+                    assert q_[i] > q_[i + 1]
+                    q_ = compose(q_, s(n, i))
+                    steps += 1
+            assert q_ == ident(n) and steps == inv_count(sg)
 print("ok grp.permutations.generators-of-sn (instances, n <= 7, and the identities in the proofs)")
 
 # --- grp.permutations.eg-generators-transposition-and-shorter-cycle ------------------
@@ -393,6 +407,13 @@ assert subset_prods == K and len(subset_prods) == 8 and all(order(k) <= 2 for k 
 assert order(c6) == 6
 assert {x for x in C6 if order(x) <= 2} == {ident(6), prod(6, c6, c6, c6)} == K & C6
 assert all(conj(c6, k) in K for k in K)
+# round 2, objection 1: (2 5) and (3 6) are conjugates of (1 4) by rho and rho^2, so K lies in H
+assert conj(c6, t(6, 1, 4)) == t(6, 2, 5) and conj(prod(6, c6, c6), t(6, 1, 4)) == t(6, 3, 6) and K <= H14
+# round 2, objection 2: the three transpositions on {1, 3, 5} (and on {2, 4, 6}) generate all 6
+# permutations of those points, fixing the others
+for pts in ((1, 3, 5), (2, 4, 6)):
+    tri = group(6, [t(6, a, b) for a, b in combinations(pts, 2)])
+    assert len(tri) == 6 and all(g[x] == x for g in tri for x in range(1, 7) if x not in pts)
 done("grp.permutations.eg-generators-six-cycle")
 
 # --- grp.permutations.eg-generators-redundant-set ------------------------------------
@@ -556,6 +577,13 @@ for n in range(2, 8):
         assert len(word) == 2 * (j - i) - 1
         assert prod(n, *word) == t(n, i, j)
         assert inv_count(t(n, i, j)) == 2 * (j - i) - 1
+        # round 2, objection 7: positions p < i hold p, and positions p+1..n hold p+1..n;
+        # positions q > j hold q, and positions 1..q-1 hold 1..q-1
+        r_ = t(n, i, j)
+        for p_ in range(1, i):
+            assert r_[p_] == p_ and {r_[x] for x in range(p_ + 1, n + 1)} == set(range(p_ + 1, n + 1))
+        for q_ in range(j + 1, n + 1):
+            assert r_[q_] == q_ and {r_[x] for x in range(1, q_)} == set(range(1, q_))
 done(X + "05")
 
 # 06

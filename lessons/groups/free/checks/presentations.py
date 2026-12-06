@@ -234,6 +234,12 @@ assert pval("stsTST", img, 3) == e3
 alt = ["", "s", "t", "st", "ts", "sts", "tst"]
 assert pval("sts", img, 3) == pval("tst", img, 3) == P([[1, 3]], 3)
 assert len({pval(w, img, 3) for w in alt}) == 6 == len(S3)
+# the alternating words of length at most 3 are exactly the seven listed
+assert sorted(w for k in range(4) for w in ("".join(x) for x in product("st", repeat=k))
+              if all(w[i] != w[i + 1] for i in range(len(w) - 1))) == sorted(alt)
+# pi_2 is onto: (1 2), (2 3), (1 2 3), its square (1 3 2), (1 3) and e are all six elements
+onto = [s_img, t_img, pval("st", img, 3), pval("stst", img, 3), pval("sts", img, 3), e3]
+assert pval("stst", img, 3) == P([[1, 3, 2]], 3) and set(onto) == set(S3) and len(set(onto)) == 6
 order, tr = enumerate_cosets("st", ["ss", "tt", "ststst"])
 assert order == 6
 for k in range(7):                                    # kernel of pi_2 = normal closure, on all short words
@@ -486,6 +492,9 @@ for m in range(-6, 7):
             for beta in range(-3, 4):
                 p, q = alpha * mp - beta * v, alpha * np_ + beta * u
                 assert phi(p, q) == (alpha % d, beta)
+# the data of (b): explicit bases (f1, f2) of Z^2 with (m, n) = d f1, and the quotients
+for (m, n, f1, f2, d) in ((2, 3, (2, 3), (1, 1), 1), (2, 4, (1, 2), (0, 1), 2), (6, 9, (2, 3), (1, 1), 3)):
+    assert abs(f1[0] * f2[1] - f1[1] * f2[0]) == 1 and (m, n) == (d * f1[0], d * f1[1])
 # <a, b | a^2 b^3> maps onto S_3 with a -> (1 2), b -> (1 2 3): its abelianisation is Z, it is not abelian
 assert pval("aabbb", im15, 3) == e3 and closure([a15, b15], 3) == S3
 done("x.grp.free.presentations.16 (instances only)")

@@ -44,6 +44,30 @@ techniques:
   near:
   - tech.average-over-the-group
   - tech.check-well-definedness
+- id: tech.control-fusion-in-the-normaliser
+  name: Control fusion in the normaliser
+  move: When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the
+    normaliser or centraliser of one of them and conjugate one to the other there, so that the conjugating
+    element can be taken in N_G(P).
+  instances:
+  - grp.extensions.burnside-fusion
+  - grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p
+  - x.grp.extensions.burnside-normal-complement.16
+  near:
+  - tech.frattini-argument
+  - tech.normalise-a-sylow-intersection
+- id: tech.fixed-point-free-action-makes-commutators
+  name: A fixed-point-free action makes everything a commutator
+  move: If an automorphism sigma of a finite abelian group A fixes only e, then x -> sigma(x) x^-1 is
+    a bijection of A, so every element of A is a commutator with an element inducing sigma.
+  instances:
+  - grp.extensions.cyclic-sylow-in-or-out-of-derived.proof-coprime-automorphisms-of-a-cyclic-p-group
+  - grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient
+  - grp.homs.fixed-point-free-automorphism
+  - grp.extensions.coprime-automorphism-of-cyclic-p-group.proof-kernel-of-reduction-is-a-p-group
+  near:
+  - tech.compare-sizes-to-force-equality
+  - tech.act-on-normal-subgroup-by-automorphisms
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement
@@ -81,6 +105,15 @@ cross_links:
   rel: equivalent-to
   to: grp.solvable.schur-zassenhaus-abelian-case
   reason: the same statement planned in two clusters
+- from: grp.extensions.burnside-fusion
+  rel: same-idea-as
+  to: x.grp.sylow.conjugacy-and-counting.15
+  reason: the same fusion argument appears as an exercise in the Sylow cluster
+- from: grp.extensions.cyclic-numbers
+  rel: equivalent-to
+  to: grp.classification.cyclic-orders
+  reason: the same statement (every group of order n is cyclic iff gcd(n, phi(n)) = 1); lesson 09 proves
+    it from the structure of groups with all Sylow subgroups cyclic
 disputed:
 - what: grp.extensions.schur-zassenhaus-abelian-kernel (lesson 05) and grp.solvable.schur-zassenhaus-abelian-case
     (grp.solvable plan) are the same statement with the same two planned proofs. One id should be retired
@@ -99,6 +132,8 @@ requests:
     as an instance, but the proofs of Cauchy in grp.actions act by C_p on p-tuples, by the class equation
     and on subsets; the pairing by inverses is grp.actions.eg-p-equals-two-by-inverses. Cite that example
     instead.
+- what: grp.classification should link grp.classification.cyclic-orders to grp.extensions.cyclic-numbers
+    (equivalent-to), which lesson 09 of grp.extensions proves by a different route.
 notes:
 - 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
   plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'
@@ -108,3 +143,5 @@ notes:
 - Lesson 05 proves grp.extensions.schur-zassenhaus-abelian-kernel twice (proof-average-the-factor-set,
   proof-act-on-classes-of-transversals); both are also proofs of grp.solvable.schur-zassenhaus-abelian-case.
   They keep the grp.extensions ids because a proof id extends the id of the statement it proves.
+- Lesson 08 proves the cyclic-Sylow-2 normal complement theorem, which extends grp.sylow.twice-odd-order
+  from Sylow 2-subgroups of order 2 to any cyclic Sylow 2-subgroup.

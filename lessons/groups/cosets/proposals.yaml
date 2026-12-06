@@ -50,7 +50,24 @@ techniques:
     move: "Follow one element (a conjugate, a square, a product) through the hypotheses until it is forced into the subgroup, rather than reasoning about whole sets."
     instances: [grp.cosets.index-two-normal.proof-chase-a-conjugate]
     near: []
+  - id: tech.bound-the-centre-by-centralisers
+    name: Bound the centre by a few centralisers
+    move: "Intersect the centralisers of a few well-chosen elements to bound the centre from above, then check that the survivors commute with a generating set."
+    instances: [x.grp.cosets.centre-and-centralisers.01, x.grp.cosets.centre-and-centralisers.03, x.grp.cosets.centre-and-centralisers.04]
+    near: [tech.check-on-generators]
+  - id: tech.split-as-product-of-outside-elements
+    name: Write an inside element as a product of two outside elements
+    move: "If H is a proper subgroup and y lies outside it, every h in H is (h y) y^{-1} with both factors outside H; so what is known about the elements outside a proper subgroup can be carried to the elements inside."
+    instances: [grp.cosets.periodic-outside-centre, x.grp.cosets.quotient-by-centre.14, x.grp.cosets.quotient-by-centre.20, grp.cosets.false-periodic-outside-a-proper-subgroup]
+    near: [tech.check-on-generators]
 cross_cluster_proofs:
+  - {statement: grp.pgroups.order-p-squared, where: x.grp.cosets.quotient-by-centre.08, note: "Part (b) proves the abelian half: a group of order p^2 with non-trivial centre is abelian."}
+  - {statement: grp.homs.inner-automorphisms, where: x.grp.cosets.quotient-by-centre.09, note: "The solution identifies the inner automorphism group with G/Z(G)."}
+  - {statement: grp.permutations.centre-of-sn, where: x.grp.cosets.centre-and-centralisers.19, note: "The solution proves that S_n has trivial centre for n >= 3 by centralisers of transpositions."}
+  - {statement: grp.zoo.dn-centre, where: grp.cosets.eg-centre-of-dn, note: "The example computes the centre of D_n from generators."}
+  - {statement: grp.linear.centre-of-gl, where: x.grp.cosets.centre-and-centralisers.04, note: "The solution finds the centres of GL_2 and SL_2 over a field."}
+  - {statement: grp.products.centre-of-product, where: x.grp.cosets.centre-and-centralisers.11, note: "The solution shows Z(G x H) = Z(G) x Z(H)."}
+  - {statement: grp.pgroups.centre-nontrivial, where: x.grp.cosets.centre-and-centralisers.18, note: "The solution counts classes by centraliser indices to show a finite p-group has non-trivial centre."}
   - {statement: grp.actions.smallest-prime-index, where: x.grp.cosets.index-two.21, note: "Part (c) of the solution proves by counting cosets that a subgroup whose index is the smallest prime dividing a finite group's order is normal; it is set as an exercise, not as a proof unit."}
 cross_links: []
 disputed: []

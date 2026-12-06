@@ -32,6 +32,8 @@ The route of the second run follows the blueprint `lessons/blueprint/grp.series.
 | `03-composition-series.md` | 17 | 21 | 0 | none |
 | `04-schreier-refinement.md` | 16 | 26 | 0 | none |
 | `05-jordan-holder.md` | 17 | 22 | 0 | none |
+| `06-composition-factors-in-practice.md` | 15 | 21 | 0 | none |
+| `07-groups-with-operators.md` | 17 | 25 | 0 | none |
 
 ## Departures from the blueprint
 

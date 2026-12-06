@@ -1,6 +1,6 @@
 # Commutators and solvable groups (grp.solvable)
 
-Status: in progress
+Status: complete
 
 ## Source of the route
 
@@ -34,7 +34,7 @@ What the route reduces or leaves out is listed under `cut:` in `plan.yaml`.
 | 07-schur-zassenhaus | 17 | 8 (two rounds) | 0 | 0 |
 | 08-hall-theorems | 18 | 9 (two rounds) | 0 | 0 |
 | 09-supersolvable-groups | 20 | 9 (two rounds) | 0 | 0 |
-| 10-mixed-sheet | 23 | 7 (round 1; round 2 pending) | 0 | 0 |
+| 10-mixed-sheet | 23 | 11 (two rounds) | 0 | 0 |
 
 ## Departures from the blueprint
 
@@ -49,3 +49,5 @@ None: no blueprint exists for this cluster. Departures from `plan.yaml` are list
 - Lesson 08 departs from `plan.yaml`: conjugacy of Sylow systems is proved in full (through families of p-complements, by induction on a minimal normal p-subgroup and the abelian case of Schur–Zassenhaus), not only stated; Hall's converse gets a complete proof that cites Burnside's p^a q^b theorem at one marked step, not an outline (an exercise shows Burnside's theorem is a special case of the converse, so the citation cannot be removed). It adds three false statements, among them a group of order 336 (GL_3(F_2) extended by the inverse-transpose automorphism) on the Frattini argument for Hall subgroups.
 - Lesson 09 departs from `plan.yaml`: the statement that G is supersolvable iff G/N is, for N cyclic and normal, became part 4 of the closure theorem (several proofs need it); a second proof of the theorem on subgroups of every order (Sylow tower and Schur–Zassenhaus) and four false statements were added. Huppert's converse stays stated only; two exercises prove the reductions to a least counterexample, and the step that is not proved is named.
 - `coverage.yaml` maps the must-cover items to unit ids and is updated with every lesson; `proposals.yaml` collects what writers report for other clusters.
+- End of the second run (5 December 2026). All ten lessons of the route are written and each has had two rounds of attack, each round by a fresh attacker given only the lesson file: round 1 read the whole lesson (for 01–04 in the first run), round 2 the units changed in round 1 and the units with an `error` or `gap`, and for the hard lessons 07–09 a full independent re-derivation of their main proofs. No objection is open and no unit is disputed. What changed in each lesson's last round has not been re-examined; each Check record says which units these are. Every must-cover item is mapped in `coverage.yaml`. Requests to the orchestrating session (gate warnings for theorems stated without proof and for a mixed sheet without a pair) and one cross-link to grp.linear are in `proposals.yaml`.
+

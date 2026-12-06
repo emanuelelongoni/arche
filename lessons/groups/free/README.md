@@ -33,8 +33,8 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 | 04-free-group | 17 | 18 | 0 | 0 |
 | 05-cyclic-reduction | 18 | 17 | 0 | 0 |
 | 06-rank | 16 | 20 | 0 | 0 |
-| 07-presentations | not written | | | |
-| 08-von-dyck | not written | | | |
+| 07-presentations | 16 | 20 | 0 | 0 |
+| 08-von-dyck | 16 | 26 | 0 | 0 |
 | 09-presentations-of-standard-groups | not written | | | |
 | 10-tietze | not written | | | |
 | 11-free-products | not written | | | |

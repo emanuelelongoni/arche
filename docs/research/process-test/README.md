@@ -12,7 +12,7 @@ The report is not listed in the index of research reports, which only the orches
 
 1. **The three finished lessons are close.** The judge found no false theorem, invalid proof step or wrong answer in any of them. Scores out of 10 for correctness, explanation, false statements, exercises and format: Fable–Sonnet 8.5, 8.5, 7.5, 9, 8; Fable–Opus 9, 8.5, 7.5, 9, 7.5; Opus–Opus 9, 8, 9, 8, 8. The totals are 41.5, 41.5 and 42. The judge said "all three are close; no lesson is clearly behind", and put the two Fable lessons first only if explanation and exercises count for more than false statements.
 2. **The two writers differ in style more than in quality.** The Fable draft had exercises that do not give the method away, and stronger statements. The Opus draft had better false statements (more of them, smallest witnesses proved, the failing step named each time) and a second proof with a different idea.
-3. **The two writers cost about the same.** $9.60 for the Fable draft and $9.30 for the Opus draft, or $11.30 and $12.00 if cache writes are dearer (see "Cost"). Fable's price per token is twice Opus's, but Opus used more tokens for the same lesson.
+3. **The two drafts were billed about the same, and that parity is partly an accident.** $9.62 for the Fable draft and $9.27 for the Opus draft. About $2.90 of the Opus figure comes from two moments when the writer spent more than five minutes on one long passage, the cache expired, and its whole context was written to cache again. Without those the Opus draft would have cost about $6.50, a third less than Fable's. Whether that happens again depends on the tooling, not on the model.
 4. **The writer is about three quarters of the cost of a lesson.** The two attacks together are 11% to 16%, the two fixes 11% to 12%. The whole pipelines cost $12.44 (Fable–Sonnet), $12.92 (Fable–Opus) and $12.62 (Opus–Opus).
 5. **Sonnet and Opus were comparable as checkers.** On the planted copy all three checkers caught all five clear errors. On the real draft Sonnet and Opus each found something the other missed, of similar weight. Using Sonnet in place of Opus saved 48 cents on a 13-dollar lesson, with no loss measured.
 6. **Each pipeline's leftovers are what its one checker did not raise.** Opus found a false remark about where finiteness is used; Sonnet did not, and the remark is still in the Fable–Sonnet lesson. Sonnet asked that a cited theorem be stated in the exact form the proof uses; Opus did not, and the judge listed that bare citation as the one unclear point of the Fable–Opus lesson (and of the Opus–Opus lesson).
@@ -20,13 +20,13 @@ The report is not listed in the index of research reports, which only the orches
 **What it means for the process.**
 
 - **Fable writing and Sonnet checking is sound on this evidence**, but it saves about 4% against Fable writing and Opus checking. The checker is the wrong place to look for savings. The writer is where the money goes: how much it re-reads, and how long the lessons are.
-- **Opus writing is not cheaper than Fable writing** at these settings, and not clearly worse. The owner's belief that Fable explains better has weak support here: half a point on explanation and one on exercises, against a point and a half lost on false statements.
+- **Opus writing is probably cheaper than Fable writing, by up to a third, and not clearly worse.** This run does not show the saving, for the reason in finding 3. The owner's belief that Fable explains better has weak support here: half a point on explanation and one on exercises, against a point and a half lost on false statements.
 - **A second, different checker is the cheapest improvement this test points to**, though it was not run as a pipeline. One attack costs $1.00 to $1.35 and the two checkers' findings on the same draft did not overlap.
 - **A reviewer from another family, such as GPT, was not tested**, because this environment cannot reach one. The test neither supports nor weakens the case for it. The copy with planted errors made here is a ready first test for any new reviewer.
 
 **Confidence.** Low for any ranking of pipelines or writers: one lesson, one run each, a model judge of the same family as two of the writers. Moderate for the cost shares, which come from measured token counts. Low for "two checkers find more than one", which is one draft.
 
-**Still unknown.** Whether any of this holds on a second lesson. Whether Fable at medium effort matches Opus at extra-high: effort was not set for any agent, so each ran at its default. Whether a GPT reviewer finds what these did not. What a mathematician would find in any of the three lessons.
+**Still unknown.** Whether any of this holds on a second lesson. Whether Fable at medium effort matches Opus at extra-high: effort was not set for any agent, and what the tooling applied was not observed. Opus at lower effort as a checker was not run either. Whether a GPT reviewer finds what these did not. What a mathematician would find in any of the three lessons.
 
 **Not considered before.** Planting errors to measure a checker. Two cheap checkers of different kinds on each lesson in place of one strong one. Having the check scripts compare what the text displays, not only what the script computes (see "The computer algebra checks").
 
@@ -98,20 +98,20 @@ Between the two Fable lessons the judge leaned "by a hair" to Fable–Sonnet for
 
 ### Cost
 
-Prices per million tokens are from the Claude API reference bundled with the tooling (cached 3 November 2026): input and output $8 and $40 for Fable 5.2, $4 and $20 for Opus 5.5, $2 and $10 for Sonnet 5.5; cache reads $0.20, $0.20 and $0.10. The price of cache writes was not looked up. The first figure in each cell costs them at 1.25 times the input price, the second at twice. Token counts and durations are in [`data/usage.json`](data/usage.json). Under a subscription the same work draws on usage limits, not dollars, and the shares need not be the same. The cost of the session that ran the test is not included.
+Prices per million tokens are from the Claude API reference bundled with the tooling (cached 3 November 2026): input and output $8 and $40 for Fable 5.2, $4 and $20 for Opus 5.5, $2 and $10 for Sonnet 5.5; cache reads $0.20, $0.20 and $0.10. Cache writes are costed at 1.25 times the input price; the usage records show every one went to the five-minute cache. Token counts and durations are in [`data/usage.json`](data/usage.json). Under a subscription the same work draws on usage limits, not dollars, and the shares need not be the same. The cost of the session that ran the test is not included.
 
 | Step | Fable–Sonnet | Fable–Opus | Opus–Opus |
 |---|---:|---:|---:|
-| Writer | $9.62 / $11.31 | $9.62 / $11.31 | $9.27 / $12.04 |
-| Attack 1 | $1.03 / $1.28 | $1.25 / $1.55 | $1.35 / $1.65 |
-| Fix 1 | $1.00 / $1.33 | $0.82 / $1.08 | $0.91 / $1.14 |
-| Attack 2 | $0.29 / $0.37 | $0.55 / $0.71 | $0.64 / $0.88 |
-| Fix 2 | $0.50 / $0.67 | $0.68 / $0.89 | $0.45 / $0.57 |
-| **Total** | **$12.44 / $14.96** | **$12.92 / $15.54** | **$12.62 / $16.28** |
+| Writer | $9.62 | $9.62 | $9.27 |
+| Attack 1 | $1.03 | $1.25 | $1.35 |
+| Fix 1 | $1.00 | $0.82 | $0.91 |
+| Attack 2 | $0.29 | $0.55 | $0.64 |
+| Fix 2 | $0.50 | $0.68 | $0.45 |
+| **Total** | **$12.44** | **$12.92** | **$12.62** |
 | Output tokens | 222,000 | 202,000 | 239,000 |
 | Writer's time | 23 minutes | 23 minutes | 26 minutes |
 
-The Opus writer wrote 176,000 output tokens and 924,000 tokens of cache; the Fable writer 148,000 and 282,000. Sonnet as a checker is not much cheaper than Opus in practice: it wrote 53,000 output tokens on the first attack where Opus wrote 33,000. The judge cost $3.30 to $4.34 and the three checks of the planted copy $3.57 to $4.62.
+The Opus writer wrote 176,000 output tokens and 924,000 tokens of cache; the Fable writer 148,000 and 282,000. Of the Opus writer's cache writes, 580,000 tokens are two full rewrites of its context, each straight after a single turn of more than 40,000 output tokens during which the five-minute cache expired. Output and cache reads alone come to $6.80 for Fable and $4.65 for Opus. Sonnet as a checker is not much cheaper than Opus in practice: it wrote 53,000 output tokens on the first attack where Opus wrote 33,000. The judge cost $3.30 and the three checks of the planted copy $3.57.
 
 ## The computer algebra checks
 
@@ -134,7 +134,7 @@ Everything here is our own experiment on models, with no people studied.
 
 | Claim | Kind of evidence | Strength |
 |---|---|---|
-| Cost shares by step | measured token counts, list prices, cache writes under two assumptions | good for this lesson; the writers' use of cache differed threefold, so not safely general |
+| Cost shares by step | measured token counts, list prices | good for this lesson; the writers' cache writes differed threefold through cache expiry, so the writer's share is not safely general |
 | The three finished lessons are of similar quality | one model judge, blind to pipeline, same family as two of the three writers | weak |
 | Sonnet and Opus are comparable as checkers | five planted errors and one real draft | weak |
 | Two checkers find more than one | one draft, one run of each; no pipeline with two checkers was run | anecdote |
@@ -151,6 +151,6 @@ A second agent was asked to show each finding wrong, overstated or unsupported. 
 - One lesson, one run of each pipeline. Two runs of the same pipeline could differ by as much as the pipelines differ here.
 - The judge is a model and shares a family with the writer of two lessons. It read one of the two Fable lessons through a diff, so that lesson's scores largely carry over from the other's. It declined to separate the three and also gave an order.
 - The errors were planted by a session whose model is from one of the families tested, in a draft written by Fable. Errors that such a model thinks of may be errors that such a model finds.
-- Effort was not controlled.
+- Effort was not set, and what the tooling applied was not observed.
 - No pipeline with two checkers, and no reviewer from another family, was run.
 - No mathematician has read any of this. All three lessons are drafts.

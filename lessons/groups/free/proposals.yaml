@@ -35,6 +35,11 @@ techniques:
     move: In a group given by generators and relations, pick a subgroup H of bounded order, list right cosets H, H g_2, ..., H g_k, and use the relations to show that every generator carries each listed coset to a listed coset; then the list holds every coset and the order is at most k |H|.
     instances: [grp.free.coset-count-bound, grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group, grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup, x.grp.free.presentations-of-standard-groups.03]
     near: [tech.rewrite-to-a-normal-form, tech.act-on-cosets]
+  - id: tech.sort-homomorphisms-by-image
+    name: Sort homomorphisms by their image and subtract
+    move: To count the homomorphisms from G onto H, count all homomorphisms from G into H and subtract those onto each proper subgroup, by induction on the order of the image; equal counts of all homomorphisms then give equal counts of surjective ones.
+    instances: [x.grp.free.tietze.17, grp.free.homs-from-a-free-group, grp.free.counting-finite-index-subgroups]
+    near: [tech.count-two-ways, tech.pin-down-a-map-by-generator-images]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

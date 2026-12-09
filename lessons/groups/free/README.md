@@ -58,3 +58,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | Lesson | Exercises | Attack |
 |---|---:|---|
 | `09-presentations-of-standard-groups.md` | 18 | not yet attacked |
+| `10-tietze.md` | 17 | not yet attacked |

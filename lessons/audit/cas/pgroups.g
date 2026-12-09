@@ -2,8 +2,10 @@
 # Run: timeout 900 gap -q pgroups.g < /dev/null
 # Each line prints a unit id (short form) and the value GAP computed; compare with the lesson text
 # (the comparison is recorded in pgroups-findings.md).
-# Conventions (see README.md): D_n of order 2n is DihedralGroup(2n); GAP's x^g is g^-1 x g;
-# GAP's Comm(a,b) is a^-1 b^-1 a b.
+# Conventions (see README.md): D_n of order 2n is DihedralGroup(2n); GAP's x^g is g^-1 x g.
+# The lesson's g x g^-1 is GAP's x^g for permutations (lessons compose right to left) and
+# g*x*g^-1 for pc, fp and matrix groups. GAP's Comm(a,b) is a^-1 b^-1 a b; the lessons'
+# commutator [x,y] = x y x^-1 y^-1 is computed by LC where it matters.
 
 Pr := function(label, val) Print(label, " : ", val, "\n"); end;
 CS := G -> SortedList(List(ConjugacyClasses(G), Size));
@@ -22,7 +24,7 @@ PPOrders := function(maxexp2, maxexp3, maxexp5, maxexp7)
 end;
 # Two settings. Default (BIG unbound or false): sweeps over p-groups of order 2^1..2^5, 3^1..3^4,
 # 5^1..5^3, 7^1..7^3, 11, 121, 1331, 13, 169, 2197 (128 groups) and the shorter non-p-group ranges;
-# about 3.5 minutes of CPU, 7.5 minutes of wall time on a loaded 4-core machine.
+# about 3.5 minutes of CPU (222 s in the last run), 4 to 7.5 minutes of wall time depending on load.
 # BIG := true (run: echo 'BIG := true; Read("pgroups.g");' | gap -q) adds 2^6 (395 groups in all)
 # and the longer ranges recorded in pgroups-findings.md; about 25 minutes of CPU.
 if not IsBound(BIG) then BIG := false; fi;
@@ -129,10 +131,9 @@ Print( "; over nonabelian odd order <=", UpTo(999,300), " : ",
   Maximum(List(Filtered(Concatenation(List(Filtered([1..UpTo(999,300)], IsOddInt), AllSmallGroups)), G->not IsAbelian(G)), G->NrConjugacyClasses(G)/Size(G))), "\n");
 
 # Added: sweeps for theorems of this lesson that had no check of their own
-Pr(Concatenation("p-group-iff-prime-power-order: groups of order <= ", String(UpTo(100,60)), " where 'every element order is a power of one prime p' <> '|G| is a power of p'"),
-  Filtered(Concatenation(List([2..UpTo(100,60)], n -> List(AllSmallGroups(n), G -> [G, n]))), function(Gn) local p;
-    p := PrimeDivisors(Gn[2])[1];
-    return ForAll(Gn[1], x -> Order(x) = 1 or Order(x) = p^LogInt(Order(x), p)) <> (Gn[2] = p^LogInt(Gn[2], p)); end));
+Pr(Concatenation("p-group-iff-prime-power-order: groups of order <= ", String(UpTo(100,60)), " where 'every element order is a power of one and the same prime' <> '|G| is a prime power'"),
+  Filtered(Concatenation(List([2..UpTo(100,60)], n -> List(AllSmallGroups(n), G -> [G, n]))), Gn ->
+    (Length(Set(Concatenation(List(AsList(Gn[1]), x -> PrimeDivisors(Order(x)))))) = 1) <> IsPrimePowerInt(Gn[2])));
 Print("#runtime (ms of CPU) after S01: ", Runtime(), "\n");
 # ===================== 02-order-p-squared.md =====================
 Print("\n##### 02-order-p-squared.md\n");

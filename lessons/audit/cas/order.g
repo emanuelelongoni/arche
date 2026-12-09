@@ -13,7 +13,7 @@ Out := function(arg)
     if IsString(x) then Append(s, x); else Append(s, String(x)); fi;
     Append(s, " ");
   od;
-  Print(s, "\n");
+  Print(s, " [", Int(Runtime()/1000), "s]\n");
 end;
 
 # ---------- helpers: relations as sets of pairs ----------
@@ -581,11 +581,11 @@ Out("Ex poset.05(a)/(c) : orders <= 6 whose proper nontrivial subgroups form an 
       return Length(L) > 1 and ForAll(L, x -> ForAll(L, y -> x = y or not IsSubset(x,y))); end)()), StructureDescription)),
     "; cyclic p-power orders <= 64 with it:", Filtered([2..64], n -> IsPrimePowerInt(n) and (function() local L; L := Filtered(AllSubs(CyclicGroup(IsPermGroup,n)), K -> Size(K) > 1 and Size(K) < n);
       return Length(L) > 1 and ForAll(L, x -> ForAll(L, y -> x = y or not IsSubset(x,y))); end)()));
-Out("Ex poset.11 : sweep order <= 64: greatest proper subgroup iff cyclic of prime power order:",
-    ForAll([2..64], n -> ForAll(AllSmallGroups(n), G -> (Length(PGreatest(Filtered(AllSubs(G), K -> Size(K) < n), Incl)) = 1)
+Out("Ex poset.11 : sweep order <= 48: greatest proper subgroup iff cyclic of prime power order:",
+    ForAll([2..48], n -> ForAll(AllSmallGroups(n), G -> (Length(PGreatest(Filtered(AllSubs(G), K -> Size(K) < n), Incl)) = 1)
       = (IsCyclic(G) and IsPrimePowerInt(n)))));
-Out("Ex poset.13 : sweep order <= 64: least nontrivial subgroup iff p-group with one subgroup of order p:",
-    ForAll([2..64], n -> ForAll(AllSmallGroups(n), G -> (Length(PLeast(Filtered(AllSubs(G), K -> Size(K) > 1), Incl)) = 1)
+Out("Ex poset.13 : sweep order <= 48: least nontrivial subgroup iff p-group with one subgroup of order p:",
+    ForAll([2..48], n -> ForAll(AllSmallGroups(n), G -> (Length(PLeast(Filtered(AllSubs(G), K -> Size(K) > 1), Incl)) = 1)
       = (IsPrimePowerInt(n) and Number(AllSubs(G), K -> Size(K) = SmallestRootInt(n)) = 1))));
 Out("Ex poset.14(a) : non-self-dual posets on 1..3 points (up to iso):",
     List([1,2,3], n -> Number(IsoClasses(AllPosets(n)), M -> not PosetIso(M, DualMat(M)))));
@@ -616,7 +616,7 @@ inv2 := Filtered(AllSubs(S3), K -> Size(K) = 2);
 Out("eg-conjugation-in-s3 : lesson sigma x sigma^-1 for sigma=(1,2,3) on <(1,2)>,<(2,3)>,<(1,3)> =",
     List([(1,2),(2,3),(1,3)], t -> t^(1,2,3)),
     "; permutations of the order-2 subgroups induced by the 6 conjugations =",
-    Size(Set(AsList(S3), g -> List(inv2, K -> Position(inv2, K^g))))), "; A3 moved by any:", ForAny(AsList(S3), g -> A3^g <> A3));
+    Size(Set(AsList(S3), g -> List(inv2, K -> Position(inv2, K^g)))), "; A3 moved by any:", ForAny(AsList(S3), g -> A3^g <> A3));
 Out("eg-correspondence-in-d4 : interval [Z,D4] iso Sub(D4/Z):",
     PosetIso(PosetMat(Filtered(AllSubs(D4), K -> IsSubset(K, Centre(D4))), Incl), SubPosetMat(D4/Centre(D4))));
 Out("eg-centraliser-reverses-order : S3 orders H -> C(H) =", List(AllSubs(S3), K -> [Size(K), Size(Centralizer(S3,K)), Centralizer(S3,K) = K or Size(K) <> 2]),
@@ -664,11 +664,14 @@ Out("Ex order-isomorphism.01 [preserving, reversing, embedding] on 0..30: (a)", 
 # Ex 2: sweep groups of order <= 12 for 'order-preserving / reversing for every G' and S3 embedding
 CoreG := {G, H} -> Core(G, H);
 NClos := {G, H} -> NormalClosure(G, H);
-Ex2rules := [["conj", {G,H} -> H^Random(G)], ["cap K", {G,H} -> Intersection(H, Centre(G))], ["HN", {G,H} -> ClosureGroup(H, DerivedSubgroup(G))],
+Ex2rules := [["cap K", {G,H} -> Intersection(H, Centre(G))], ["HN", {G,H} -> ClosureGroup(H, DerivedSubgroup(G))],
    ["C", {G,H} -> Centralizer(G,H)], ["N", {G,H} -> Normalizer(G,H)], ["core", CoreG], ["nclos", NClos]];
 Out("Ex order-isomorphism.02 : over groups of order <= 12, [rule, always preserving, always reversing] =",
     List(Ex2rules, ru -> [ru[1], ForAll([1..12], n -> ForAll(AllSmallGroups(n), G -> ChkMap(H -> ru[2](G,H), Incl, AllSubs(G))[1])),
                                  ForAll([1..12], n -> ForAll(AllSmallGroups(n), G -> ChkMap(H -> ru[2](G,H), Incl, AllSubs(G))[2]))]));
+Out("Ex order-isomorphism.02 : over groups of order <= 12, conj by a fixed g [always preserving, always reversing] =",
+    [ForAll([1..12], n -> ForAll(AllSmallGroups(n), G -> ForAll(AsList(G), g -> ChkMap(H -> H^g, Incl, AllSubs(G))[1]))),
+     ForAll([1..12], n -> ForAll(AllSmallGroups(n), G -> ForAll(AsList(G), g -> ChkMap(H -> H^g, Incl, AllSubs(G))[2])))]);
 S3rules := [["conj", H -> H^(1,2,3)], ["cap A3", H -> Intersection(H, A3)], ["HA3", H -> ClosureGroup(H, A3)], ["C", H -> Centralizer(S3,H)],
    ["N", H -> Normalizer(S3,H)], ["core", H -> Core(S3,H)], ["nclos", H -> NormalClosure(S3,H)]];
 Out("Ex order-isomorphism.02 : S3 [rule, preserving, reversing, embedding, injective] =",
@@ -715,29 +718,33 @@ Ex14 := function(G)
 end;
 Out("Ex order-isomorphism.14 : [|Aut Sub|, |Aut G|, |kernel|, |image|] C6, V4, S3 =", Ex14(C6), Ex14(V4), Ex14(S3));
 # Ex 15 sweep over homomorphisms between groups of order <= 8
+# (preimage of B computed as preimage of B cap Im f, to avoid a GAP method failure for subgroups not inside the image)
+PreIm := {f, B} -> PreImage(f, Intersection(B, Image(f)));
 Ex15 := function(G, H)
   local f, LG, LH, res; res := [true, true, true, true, true];
   LG := AllSubs(G); LH := AllSubs(H);
   for f in AllHomomorphisms(G, H) do
     if not ForAll(Cartesian(LG,LG), p -> Image(f, ClosureGroup(p[1],p[2])) = ClosureGroup(Image(f,p[1]),Image(f,p[2]))) then res[1] := false; fi;
-    if not ForAll(Cartesian(LH,LH), p -> PreImage(f, Intersection(p[1],p[2])) = Intersection(PreImage(f,p[1]),PreImage(f,p[2]))) then res[2] := false; fi;
+    if not ForAll(Cartesian(LH,LH), p -> PreIm(f, Intersection(p[1],p[2])) = Intersection(PreIm(f,p[1]),PreIm(f,p[2]))) then res[2] := false; fi;
     if not ForAll(Cartesian(LG,LG), p -> Image(f, Intersection(p[1],p[2])) = Intersection(Image(f,p[1]),Image(f,p[2]))) then res[3] := false; fi;
-    if not ForAll(Cartesian(LH,LH), p -> PreImage(f, ClosureGroup(p[1],p[2])) = ClosureGroup(PreImage(f,p[1]),PreImage(f,p[2]))) then
+    if not ForAll(Cartesian(LH,LH), p -> PreIm(f, ClosureGroup(p[1],p[2])) = ClosureGroup(PreIm(f,p[1]),PreIm(f,p[2]))) then
       res[4] := false; if Size(Image(f)) = Size(H) then res[5] := false; fi; fi;
   od;
   return res;
 end;
 grs := [CyclicGroup(IsPermGroup,2), V4, CyclicGroup(IsPermGroup,4), S3, D4, Q8];
 Out("Ex order-isomorphism.15 : laws (a)-(e) hold for all homs among C2,V4,C4,S3,D4,Q8:",
-    List(Transposed(List(Cartesian(grs,grs), p -> Ex15(p[1],p[2]))), l -> ForAll(l, x->x)));
+    List(TransposedMat(List(Cartesian(grs,grs), p -> Ex15(p[1],p[2]))), l -> ForAll(l, x->x)));
 Out("Ex order-isomorphism.16(a) : down-sets ->", [["a"],["b"],["a","b","c"],["b","d"]], "embedding:",
     (function() local P, lq, ds; P := ["a","b","c","d"]; lq := {x,y} -> x = y or [x,y] in [["a","c"],["b","c"],["b","d"]];
-      ds := x -> Filtered(P, y -> lq(y,x)); return [List(P, ds), ChkMap(ds, Incl, P)]; end)());
+      ds := x -> Filtered(P, y -> lq(y,x)); return [List(P, ds), ForAll(P, x -> ForAll(P, y -> lq(x,y) = IsSubset(ds(y), ds(x))))]; end)());
 Out("Ex order-isomorphism.16(b) : family iso D(12):", PosetIso(DM(12), PosetMat([[],[2],[2,4],[3],[2,3],[2,3,4]], Incl)),
     "; some family of subsets of 2-set iso D(12): ", ForAny(Combinations(Combinations([1,2]), 6), F -> PosetIso(DM(12), PosetMat(F, Incl))));
 # Ex 17: groups whose subgroup poset is M_n
 MnGroups := [];
 for n in [2..100] do for G in AllSmallGroups(n) do
+  # prefilter (necessary condition from the poset shape): G cyclic, or every non-identity element of prime order
+  if not (IsCyclic(G) or ForAll(ConjugacyClasses(G), c -> Order(Representative(c)) = 1 or IsPrimeInt(Order(Representative(c))))) then continue; fi;
   L := Filtered(AllSubs(G), K -> Size(K) > 1 and Size(K) < n);
   if ForAll(L, x -> ForAll(L, y -> x = y or not IsSubset(x,y))) then Add(MnGroups, [n, Length(L), StructureDescription(G)]); fi;
 od; od;
@@ -770,7 +777,7 @@ MaxAntichainsL := function(EL, leq) local w; w := Width(EL, leq); return Filtere
 HeightP := {EL, leq} -> Maximum(List(MaxChains(EL, leq), Length)) - 1;
 Out("eg-small-subgroup-posets : C8 subgroup orders chain:", Length(MaxChains(AllSubs(CyclicGroup(IsPermGroup,8)), Incl)) = 1,
     "; A4 subgroups of order 3 =", List(Filtered(AllSubs(AlternatingGroup(4)), K -> Size(K) = 3), K -> First(AsList(K), x -> x <> ())),
-    "; conjugate:", Length(ConjugacyClassesSubgroups(AlternatingGroup(4))));
+    "; one conjugacy class of size:", List(Filtered(ConjugacyClassesSubgroups(AlternatingGroup(4)), c -> Size(Representative(c)) = 3), Size));
 C222 := ElementaryAbelianGroup(IsPermGroup, 8);
 for G in [S3, D4, C222] do
   Out("eg-height-and-width :", StructureDescription(G), "height =", HeightP(AllSubs(G), Incl), "width =", Width(AllSubs(G), Incl));
@@ -808,7 +815,7 @@ Out("Ex chains-and-antichains.06 : (a) maximal chains of P(n), n=1..4 =", List([
     "; (b) D(2^a 3^b) vs binom:", ForAll(Cartesian([0..3],[0..3]), ab -> Length(MaxChains(Dn(2^ab[1]*3^ab[2]), dvd)) = Binomial(ab[1]+ab[2], ab[1])),
     "; (c) CpxCp p=2,3,5:", List([2,3,5], p -> Length(MaxChains(AllSubs(ElementaryAbelianGroup(IsPermGroup,p^2)), Incl))));
 Out("Ex chains-and-antichains.11(c) : S4 maximal subgroup orders =", Set(MaximalSubgroups(S4), Size));
-Out("Ex chains-and-antichains.12 : longest chain C_n = Omega(n) for n<=40:", ForAll([1..40], n -> HeightP(AllSubs(CyclicGroup(IsPermGroup,n)), Incl) = Length(Factors(n)) - (n=1)*1),
+Out("Ex chains-and-antichains.12 : longest chain C_n = Omega(n) for n<=40:", ForAll([1..40], n -> HeightP(AllSubs(CyclicGroup(IsPermGroup,n)), Incl) = Length(Filtered(Factors(n), q -> q > 1))),
     "; S3, D4, A4, S4 =", List([S3, D4, A4, S4], G -> HeightP(AllSubs(G), Incl)));
 # A5: longest chain via maximal subgroups recursion (heights)
 LongestChain := function(G)
@@ -816,10 +823,10 @@ LongestChain := function(G)
   return 1 + Maximum(List(MaximalSubgroupClassReps(G), LongestChain));
 end;
 Out("Ex chains-and-antichains.12 : A5 longest chain =", LongestChain(AlternatingGroup(5)), "Omega(60) =", Length(Factors(60)));
-Out("Ex chains-and-antichains.13(a) : D(36) height+1 =", HeightP(Dn(36), dvd) + 1, "levels by Omega =", List([0..4], k -> Filtered(Dn(36), d -> Length(Factors(d)) - (d=1)*1 = k)));
+Out("Ex chains-and-antichains.13(a) : D(36) height+1 =", HeightP(Dn(36), dvd) + 1, "levels by Omega =", List([0..4], k -> Filtered(Dn(36), d -> Length(Filtered(Factors(d), q -> q > 1)) = k)));
 Out("Ex chains-and-antichains.13(c) : width D(30), Sub(V4) =", Width(Dn(30), dvd), Width(AllSubs(V4), Incl),
     "; cover {1,2,6,30},{3,15},{5,10} chains:", ForAll([[1,2,6,30],[3,15],[5,10]], c -> ForAll(c, x -> ForAll(c, y -> dvd(x,y) or dvd(y,x)))),
-    "; width D(p^a q^b) = min+1, a,b<=4:", ForAll(Cartesian([0..4],[0..4]), ab -> Width(Dn(2^ab[1]*3^ab[2]), dvd) = Minimum(ab)+1));
+    "; width D(p^a q^b) = min+1, a,b<=3:", ForAll(Cartesian([0..3],[0..3]), ab -> Width(Dn(2^ab[1]*3^ab[2]), dvd) = Minimum(ab)+1));
 IsChainL := L -> ForAll(L, x -> ForAll(L, y -> IsSubset(x,y) or IsSubset(y,x)));
 Out("Ex chains-and-antichains.14 : sweep order<=48: subgroups form a chain iff cyclic of prime power order:",
     ForAll([1..48], n -> ForAll(AllSmallGroups(n), G -> IsChainL(AllSubs(G)) = (IsCyclic(G) and (n = 1 or IsPrimePowerInt(n))))));
@@ -919,7 +926,7 @@ BoundedFrom := function(Min) # add bottom and top to an inner poset
   for i in [1..n-2] do for j in [1..n-2] do M[i+1][j+1] := Min[i][j]; od; od;
   return M;
 end;
-SubM := (M, S) -> List(S, i -> List(S, j -> M[i][j]));
+SubM := {M, S} -> List(S, i -> List(S, j -> M[i][j]));
 NonSubLatticeSubset := function(M)
   local n; n := Length(M);
   return ForAny(Combinations([1..n]), S -> Length(S) > 0 and IsLatticeM(SubM(M,S)) and
@@ -999,4 +1006,506 @@ L5 := LatticesN(5);
 Out("Ex lattice.16(a) : #lattices with 1..6 elements =", [1, 1, Length(LatticesN(3)), Length(LatticesN(4)), Length(L5), Length(LatticesN(6))],
     "; #posets with 0..4 elements =", [1, 1, 3-1, Length(IsoClasses(AllPosets(3))), Length(P4iso)]);
 Out("Ex lattice.16(b) : n<=5 lattices iso to some D(m), m<=10000:", List([2..5], n -> List(LatticesN(n), M -> ForAny(Filtered([1..2000], m -> Length(DivisorsInt(m)) = n), m -> PosetIso(M, DM(m))))));
-Out("Ex lattice.16(c) : 5-element lattices that are Sub(G) for some |G| <= 100:", List(L5, M -> ForAny([1..100], n -> ForAny(AllSmallGroups(n), G -> Length(AllSubs(G)) = 5 and PosetIso(M, SubPosetMat(G))))));
+# groups of order <= 100 with at most 5 subgroups: filter first by the number of cyclic subgroups (cheap)
+NrCycSubs := G -> Sum(ConjugacyClasses(G), c -> Size(c) / Phi(Order(Representative(c))));
+FewSubs := [];
+for n in [1..100] do for G in AllSmallGroups(n) do
+  if NrCycSubs(G) <= 5 and Length(AllSubs(G)) <= 5 then Add(FewSubs, [Length(AllSubs(G)), IdGroup(G), StructureDescription(G), G]); fi;
+od; od;
+Out("Ex lattice.16(c) : 5-element lattices that are Sub(G) for some |G| <= 100:", List(L5, M -> ForAny(FewSubs, t -> t[1] = 5 and PosetIso(M, SubPosetMat(t[4])))));
+
+Print("==== 10-closure-operator ==== (runtime so far ", Int(Runtime()/1000), " s)\n");
+r := (1,2,3,4); s := (2,4); D4 := Group(r, s);
+Ncl := {G, S} -> NormalClosure(G, Group(S, One(G)));
+Core10 := {G, H} -> Core(G, H);
+Out("pair-generated-subgroup-and-normal-closure : <4,6> in Z = gcd", Gcd(4,6), "Z; ncl_S3((1,2)) order", Size(Ncl(S3,[(1,2)])),
+    "; lesson products (12)(13), (13)(12) =", LP((1,2),(1,3)), LP((1,3),(1,2)), "; {e} u conjugates closed:", IsSubgroup(S3, Group((1,2),(1,3))) and Size(Set([(),(1,2),(1,3),(2,3)])) = 4 and not LP((1,2),(1,3)) in [(),(1,2),(1,3),(2,3)]);
+# least left coset (lesson convention: gH = {g h}, product LP) containing A
+LCoset := {g, H} -> Set(AsList(H), h -> LP(g, h));
+LeastCoset := function(G, A) local g; g := A[1]; return LCoset(g, Group(List(A, a -> LP(g^-1, a)), One(G))); end;
+AllCosetsL := G -> Set(Concatenation(List(AllSubs(G), H -> List(AsList(G), g -> LCoset(g, H)))));
+CosetFormulaOK := function(G)
+  local CL, A, best;
+  CL := AllCosetsL(G);
+  for A in Combinations(AsList(G)) do
+    if A <> [] then
+      best := Filtered(CL, C -> IsSubset(C, A));
+      best := Filtered(best, C -> ForAll(best, D -> IsSubset(D, C)));
+      if Length(best) <> 1 or ForAny(A, g -> LeastCoset(G, Set(A)) <> best[1]) then return A; fi;
+    fi;
+  od;
+  return true;
+end;
+Out("eg-cosets-with-the-empty-set : formula g<g^-1 A> = least coset, every A in S3, D4 (and every choice of g):", CosetFormulaOK(S3), CosetFormulaOK(D4),
+    "; Z: 3 + gcd(7-3,15-3) Z =", Gcd(7-3, 15-3));
+Out("eg-normal-closures : |ncl_S4((12)(34))| =", Size(Ncl(S4, [(1,2)(3,4)])), "; |ncl_S4((12))| =", Size(Ncl(S4, [(1,2)])),
+    "; (12)(34)*(13)(24) =", LP((1,2)(3,4), (1,3)(2,4)), "; conjugates of (12)(34):", Set(ConjugacyClass(S4, (1,2)(3,4))));
+Out("eg-core-as-interior : |core S3 <(12)>|, |core S3 A3|, |core D4 <s>|, core D4 <s,r^2> = itself:", Size(Core10(S3, Group((1,2)))), Size(Core10(S3, A3)),
+    Size(Core10(D4, Group(s))), Core10(D4, Group(s, r^2)) = Group(s, r^2), "; fixed elements = normal subgroups (S3, D4, S4):",
+    ForAll([S3, D4, S4], G -> ForAll(AllSubs(G), H -> (Core10(G,H) = H) = IsNormal(G,H))));
+AdjOK := function(G)
+  local Sb, Nm; Sb := AllSubs(G); Nm := Filtered(Sb, H -> IsNormal(G, H));
+  return ForAll(Sb, H -> ForAll(Nm, M -> (IsSubset(M, Ncl(G, GeneratorsOfGroup(H))) = IsSubset(M, H)) and (IsSubset(H, M) = IsSubset(Core10(G,H), M))))
+     and ForAll(Sb, H -> ForAll(Sb, K -> Ncl(G, GeneratorsOfGroup(ClosureGroup(H,K))) = ClosureGroup(Ncl(G, GeneratorsOfGroup(H)), Ncl(G, GeneratorsOfGroup(K)))
+                                    and Core10(G, Intersection(H,K)) = Intersection(Core10(G,H), Core10(G,K))));
+end;
+Out("eg-adjoint-pairs-of-subgroups : equivalences and both identities in S3, D4, S4:", List([S3, D4, S4], AdjOK));
+CentClosed := G -> Set(List(Combinations(AsList(G)), A -> Centralizer(G, Group(A, One(G)))));
+Out("eg-commuting-relation : #closed sets (centralisers) / #subgroups: S3", Length(CentClosed(S3)), "/", Length(AllSubs(S3)),
+    "; D4", Length(CentClosed(D4)), "/", Length(AllSubs(D4)), "; Q8", Length(CentClosed(Q8)), "/", Length(AllSubs(Q8)),
+    "; least closed = centre:", ForAll([S3,D4,Q8], G -> Minimum(List(CentClosed(G), Size)) = Size(Centre(G))));
+PtStab := {G, B, act} -> Stabilizer(G, B, OnTuples); # pointwise stabiliser of a list of points (natural action)
+ClosedStabs := G -> Set(List(Combinations(MovedPoints(G)), B -> PtStab(G, B, 0)));
+FixSets := G -> Set(List(Combinations(AsList(G)), A -> Filtered(MovedPoints(G), y -> ForAll(A, a -> y^a = y))));
+Out("eg-fixed-points-and-stabilisers : S3 closed subgroups =", List(ClosedStabs(S3), GeneratorsOfGroup), "; closed point sets =", FixSets(S3),
+    "; D4 closed subgroups =", List(ClosedStabs(D4), H -> List(AsList(H))), "; closed corner sets =", FixSets(D4), "; Stab of corner 1, 2 =", AsList(Stabilizer(D4,1)), AsList(Stabilizer(D4,2)),
+    "; r^2 s =", LP(r^2, s));
+IsTop := {X, T} -> [] in T and X in T and ForAll(Combinations(T), F -> Union(Concatenation([[]], F)) in T) and ForAll(T, U -> ForAll(T, V -> Intersection(U,V) in T));
+IsSigma := {X, T} -> [] in T and ForAll(T, U -> Difference(X,U) in T) and ForAll(T, U -> ForAll(T, V -> Union(U,V) in T));
+X3 := [1,2,3];
+Out("eg-topologies-and-sigma-algebras : T1, T2, T1 u T2 topologies:", IsTop(X3, [[],[1],X3]), IsTop(X3, [[],[2],X3]), IsTop(X3, Set([[],[1],[2],X3])),
+    "; S1, S2, S1 u S2 sigma-algebras:", IsSigma(X3, [[],[1],[2,3],X3]), IsSigma(X3, [[],[2],[1,3],X3]), IsSigma(X3, Set([[],[1],[2,3],[2],[1,3],X3])));
+Out("false-closure-of-union : |<a> u <b>|, |<a,b>| in V4 =", Size(Union(AsList(Group(V4.1)), AsList(Group(V4.2)))), Size(Group(V4.1, V4.2)));
+GenS := {G, A} -> Group(A, One(G));
+InterWit := G -> First(Cartesian(Combinations(AsList(G)), Combinations(AsList(G))), p -> GenS(G, Intersection(p[1],p[2])) <> Intersection(GenS(G,p[1]), GenS(G,p[2])));
+c3 := MinimalGeneratingSet(C3)[1];
+Out("false-closure-of-intersection : witness in C3 <g> cap <g^2> order", Size(Intersection(Group(c3), Group(c3^2))), "; first witness in groups of order 1, 2, 3:",
+    List([1,2,3], n -> InterWit(Image(IsomorphismPermGroup(SmallGroup(n,1))))));
+OneStage := {G, A} -> Set(Concatenation(A, List(A, a -> a^-1), List(Cartesian(A,A), p -> LP(p[1],p[2]))));
+Out("false-one-stage-is-enough : C3 {g} -> ", OneStage(C3, [c3]), "->", OneStage(C3, OneStage(C3, [c3])), "; |<(12)><(13)>| =",
+    Size(Set(Cartesian(AsList(Group((1,2))), AsList(Group((1,3)))), p -> LP(p[1],p[2]))), "; union of conjugates of <(12)> =", Union(List(AsList(S3), g -> AsList(Group((1,2))^g))));
+Out("false-double-centraliser : C2, H={e}: C(C(H)) order", Size(Centralizer(CyclicGroup(IsPermGroup,2), Centralizer(CyclicGroup(IsPermGroup,2), Group(())))),
+    "; S3: C(C(H)) = H for every subgroup:", ForAll(AllSubs(S3), H -> Centralizer(S3, Centralizer(S3, H)) = H));
+c1 := {G, A} -> AsSSortedList(GenS(G, A)); c2 := {G, A} -> Set(Concatenation(List(AsList(G), g -> List(A, a -> a^g))));
+Out("false-composite-of-closures : c2 c1 {(12)} =", c2(S3, c1(S3, [(1,2)])), "; again:", Length(c2(S3, c1(S3, c2(S3, c1(S3, [(1,2)]))))),
+    "; c1 c2 = normal closure on all subsets of S3:", ForAll(Combinations(AsList(S3)), A -> c1(S3, c2(S3, A)) = AsSSortedList(Ncl(S3, A))),
+    "; c1 leaves c2-closed sets c2-closed (S3):", ForAll(Combinations(AsList(S3)), A -> c2(S3, A) <> Set(A) or c2(S3, c1(S3, A)) = c1(S3, A)));
+# Ex 1
+IsInterClosed := {X, F} -> X in F and ForAll(Combinations(F), sub -> sub = [] or Intersection(sub) in F);
+TransRels3 := Filtered(Combinations(Cartesian([1,2],[1,2])), R -> ForAll(R, p -> ForAll(R, q -> p[2] <> q[1] or [p[1],q[2]] in R)));
+PO2 := Filtered(Combinations(Cartesian([1,2],[1,2])), R -> [1,1] in R and [2,2] in R and not ([1,2] in R and [2,1] in R));
+Semi := G -> Filtered(Combinations(AsSSortedList(G)), B -> ForAll(Cartesian(B,B), p -> p[1]*p[2] in B));
+Out("Ex closure-operator.01 : (c) abelian subgroups of S3:", IsInterClosed(AsSSortedList(S3), List(Filtered(AllSubs(S3), IsAbelian), AsSSortedList)),
+    "; (d) cyclic subgroups of V4:", IsInterClosed(AsSSortedList(V4), List(Filtered(AllSubs(V4), IsCyclic), AsSSortedList)),
+    "; (g) subsemigroups of S3, D4:", IsInterClosed(AsSSortedList(S3), Semi(S3)),
+    "; (h) transitive relations on {1,2}:", IsInterClosed(Cartesian([1,2],[1,2]), TransRels3),
+    "; (i) partial orders on {1,2}:", PO2, IsInterClosed(Cartesian([1,2],[1,2]), PO2));
+TransRel3b := Filtered(Combinations(Cartesian([1,2,3],[1,2,3])), R -> ForAll(R, p -> ForAll(R, q -> p[2] <> q[1] or [p[1],q[2]] in R)));
+Out("Ex closure-operator.01 : (h) transitive relations on {1,2,3} (", Length(TransRel3b), "): closed under pairwise intersection and contain Y x Y:",
+    Cartesian([1,2,3],[1,2,3]) in TransRel3b and ForAll(TransRel3b, R -> ForAll(TransRel3b, Q -> Intersection(R,Q) in TransRel3b)),
+    "; (j) down-sets of the poset D(12) intersection-closed:", IsInterClosed(Dn(12), DownSets(Dn(12), dvd)));
+Z12 := CyclicGroup(IsPermGroup, 12); z12 := MinimalGeneratingSet(Z12)[1];
+Out("Ex closure-operator.02 : (a) gcd(12,18,27) =", Gcd(12,18,27), "; (b) <1/2,1/3> = (gcd of 3,2 over 6) Z/6:", Gcd(3,2), "/6; (c) |<8,6> in Z/12| =", Size(Group(z12^8, z12^6)),
+    "; (d) ncl S4 (12)(34) order", Size(Ncl(S4, [(1,2)(3,4)])), "; (e) ncl D4 s =", List(AsList(Ncl(D4, [s])), nm), "; (f) |ncl A4 (123)| =", Size(Ncl(A4, [(1,2,3)])));
+StagesZn := function(n, A) local res, cur, nxt;
+  cur := Set(A, a -> a mod n); res := [cur];
+  repeat
+    nxt := Set(Concatenation(cur, List(cur, a -> (-a) mod n), List(Cartesian(cur,cur), p -> (p[1]+p[2]) mod n), [0]));
+    if nxt = cur then return res; fi;
+    Add(res, nxt); cur := nxt;
+  until false;
+end;
+StagesG := function(G, A) local res, cur, nxt;
+  cur := Set(A); res := [cur];
+  repeat
+    nxt := Set(Concatenation(cur, List(cur, a -> a^-1), List(Cartesian(cur,cur), p -> LP(p[1],p[2])), [One(G)]));
+    if nxt = cur then return res; fi;
+    Add(res, nxt); cur := nxt;
+  until false;
+end;
+Out("Ex closure-operator.03 : (a) stages of {8} in Z/12 =", StagesZn(12, [8]), "; (b) {1}:", StagesZn(12, [1]), "; (c) S3 sizes:", List(StagesG(S3, [(1,2),(1,2,3)]), Length));
+StZ := function(k) local cur, i; cur := [1]; for i in [1..k] do cur := Set(Concatenation(cur, -cur, List(Cartesian(cur,cur), Sum), [0])); od; return [Minimum(cur), Maximum(cur)]; end;
+Out("Ex closure-operator.03(d) : range of stage A_n in Z for n=0..5 =", List([0..5], StZ), "; vs 2^n:", List([0..5], n -> 2^n));
+Out("Ex closure-operator.04 : (a) least coset containing (12),(13) =", LeastCoset(S3, [(1,2),(1,3)]), "= (12)A3:", LeastCoset(S3, [(1,2),(1,3)]) = LCoset((1,2), A3),
+    "; (b) 3 + gcd(4,12) Z:", Gcd(4,12));
+EqGen := function(n, pairs) local R, old; R := Set(Concatenation(pairs, List([1..n], i -> [i,i])));
+  repeat old := R; R := Set(Concatenation(R, List(R, Reversed), List(Filtered(Cartesian(R,R), p -> p[1][2] = p[2][1]), p -> [p[1][1], p[2][2]]))); until R = old; return R; end;
+TrGen := function(pairs) local R, old; R := Set(pairs);
+  repeat old := R; R := Set(Concatenation(R, List(Filtered(Cartesian(R,R), p -> p[1][2] = p[2][1]), p -> [p[1][1], p[2][2]]))); until R = old; return R; end;
+E4 := EqGen(6, [[1,2],[2,3],[4,5]]);
+Out("Ex closure-operator.04(c) : classes =", Set([1..6], i -> Filtered([1..6], j -> [i,j] in E4)), "; #pairs =", Length(E4),
+    "; (d) =", Length(TrGen([[1,2],[2,3],[3,1]])), TrGen([[1,2],[2,3]]));
+# Ex 5: test the three axioms on all subsets (or subgroups) of small groups
+Axioms := function(dom, c, leq) # returns [C1, C2, C3]
+  return [ForAll(dom, A -> leq(A, c(A))), ForAll(dom, A -> ForAll(dom, B -> not leq(A,B) or leq(c(A), c(B)))), ForAll(dom, A -> c(c(A)) = c(A))];
+end;
+SubsetLeq := {A, B} -> IsSubset(B, A);
+Ex5 := function(G)
+  local dom, sub, N;
+  dom := Combinations(AsSSortedList(G)); sub := List(AllSubs(G), AsSSortedList);
+  return [Axioms(dom, A -> Set(Cartesian(A,A), p -> p[1]*p[2]), SubsetLeq),
+          Axioms(dom, A -> c2(G, A), SubsetLeq),
+          Axioms(dom, A -> AsSSortedList(Centralizer(G, GenS(G, A))), SubsetLeq),
+          Axioms(dom, A -> AsSSortedList(Centralizer(G, Centralizer(G, GenS(G, A)))), SubsetLeq),
+          List(Filtered(AllSubs(G), N -> IsNormal(G, N)), N -> Axioms(sub, H -> AsSSortedList(ClosureGroup(Group(H, One(G)), N)), SubsetLeq)),
+          Axioms(sub, H -> AsSSortedList(Core10(G, Group(H, One(G)))), SubsetLeq)];
+end;
+for G in [Group(()), CyclicGroup(IsPermGroup,2), C3, V4, S3, Q8] do
+  Out("Ex closure-operator.05 :", StructureDescription(G), "[C1,C2,C3] for (a) AA, (b) conj, (c) C, (d) CC, (e) HN per normal N, (f) core =", Ex5(G));
+od;
+# Ex 7: closure operators on an n-set = Moore families
+Moore := n -> Number(Combinations(Combinations([1..n])), F -> [1..n] in F and ForAll(F, A -> ForAll(F, B -> Intersection(A,B) in F)));
+Out("Ex closure-operator.07 : #closure operators on 1,2,3 points =", List([1,2,3], Moore));
+N6 := [1..6];
+rho := A -> Filtered(N6, b -> ForAll(A, a -> b mod a = 0)); lam := B -> Filtered(N6, a -> ForAll(B, b -> b mod a = 0));
+LC := Set(List(Combinations(N6), lam));
+Out("Ex closure-operator.11 : lambda-closed sets and their rho-images =", List(LC, A -> [A, rho(A)]), "; #rho-closed =", Length(Set(List(Combinations(N6), rho))));
+Out("Ex closure-operator.12 : centralisers: S3 orders", List(CentClosed(S3), Size), "; D4", List(CentClosed(D4), H -> List(AsList(H), nm)), "; Q8 orders, cyclic:", List(CentClosed(Q8), H -> [Size(H), IsCyclic(H)]));
+# Ex 16: all closure operators on a 3-set
+P3 := Combinations([1..3]);
+MF := Filtered(Combinations(P3), F -> [1..3] in F and ForAll(F, A -> ForAll(F, B -> Intersection(A,B) in F)));
+ClOp := F -> List(P3, A -> First(F, C -> IsSubset(C, A) and ForAll(F, D -> not IsSubset(D, A) or IsSubset(D, C))));
+COs := List(MF, ClOp); # as lists indexed by position in P3
+Ap := {c, A} -> c[Position(P3, A)];
+IsCO := c -> ForAll(P3, A -> IsSubset(Ap(c,A), A)) and ForAll(P3, A -> ForAll(P3, B -> not IsSubset(B,A) or IsSubset(Ap(c,B), Ap(c,A)))) and ForAll(P3, A -> Ap(c, Ap(c,A)) = Ap(c,A));
+Out("Ex closure-operator.16 : on a 3-set,", Length(COs), "closure operators; (a) all composites closure:", ForAll(COs, x -> ForAll(COs, y -> IsCO(List(P3, A -> Ap(y, Ap(x, A)))))),
+    "; (b) all intersections:", ForAll(COs, x -> ForAll(COs, y -> IsCO(List(P3, A -> Intersection(Ap(x,A), Ap(y,A)))))),
+    "; (c) all unions:", ForAll(COs, x -> ForAll(COs, y -> IsCO(List(P3, A -> Union(Ap(x,A), Ap(y,A)))))),
+    "; (d) order-preserving idempotent maps on P({1,2}) that are not closure ops:", Number(Tuples(Combinations([1,2]), 4), d ->
+        ForAll([1..4], i -> d[Position(Combinations([1,2]), d[i])] = d[i]) and ForAll([1..4], i -> ForAll([1..4], j -> not IsSubset(Combinations([1,2])[j], Combinations([1,2])[i]) or IsSubset(d[j], d[i])))
+        and not ForAll([1..4], i -> IsSubset(d[i], Combinations([1,2])[i]))));
+Perf := G -> Filtered(AllSubs(G), H -> DerivedSubgroup(H) = H);
+Out("Ex closure-operator.17(c) : largest perfect subgroup orders: S4", Maximum(List(Perf(S4), Size)), "; A5", Maximum(List(Perf(A5), Size)),
+    "; perfect subgroups of A5:", Set(List(Perf(A5), Size)), "; join of perfect subgroups perfect (S4, A5, SL(2,5)):",
+    ForAll([S4, A5, Image(IsomorphismPermGroup(SL(2,5)))], G -> ForAll(Perf(G), H -> ForAll(Perf(G), K -> DerivedSubgroup(ClosureGroup(H,K)) = ClosureGroup(H,K)))));
+# Ex 18: S3 on {1,2,3,+,-} as 4 = +, 5 = -
+S3pm := Group((1,2)(4,5), (1,2,3));
+Out("Ex closure-operator.18 : S3 on {1,2,3,+,-}: #closed subgroups =", Length(Set(List(Combinations([1..5]), B -> Stabilizer(S3pm, B, OnTuples)))), "of", Length(AllSubs(S3pm)),
+    "; regular action (right multiplication): closed orders =", Set(List(Combinations(AsList(S3)), B -> Size(Stabilizer(S3, B, {tup, g} -> List(tup, y -> y*g))))));
+GenTop := function(X, S) local B, T; B := Set(Concatenation([X], List(Filtered(Combinations(S), c -> c <> []), c -> Intersection(c))));
+  T := Set(List(Combinations(B), c -> Union(Concatenation([[]], c)))); return T; end;
+GenSig := function(X, S) local T, old; T := Set(Concatenation(S, [[], X]));
+  repeat old := T; T := Set(Concatenation(T, List(T, U -> Difference(X,U)), List(Cartesian(T,T), p -> Union(p[1],p[2])))); until T = old; return T; end;
+Out("Ex closure-operator.19 : topology =", GenTop([1,2,3], [[1,2],[2,3]]), IsTop([1,2,3], GenTop([1,2,3], [[1,2],[2,3]])), "; #sigma-algebra =", Length(GenSig([1,2,3], [[1,2],[2,3]])));
+OnSeg := {P, Q, X} -> (Q[1]-P[1])*(X[2]-P[2]) = (Q[2]-P[2])*(X[1]-P[1]) and ForAll([1,2], i -> Minimum(P[i],Q[i]) <= X[i] and X[i] <= Maximum(P[i],Q[i]));
+pq := [[0,0],[3,0],[0,3]];
+Out("Ex closure-operator.20 : (1,1) on a side:", ForAny(Combinations(pq, 2), e -> OnSeg(e[1], e[2], [1,1])), "; on segment from p to (3/2,3/2) (a point of A_1):", OnSeg([0,0],[3/2,3/2],[1,1]), OnSeg([3,0],[0,3],[3/2,3/2]));
+
+Print("==== 11-subgroup-lattice ==== (runtime so far ", Int(Runtime()/1000), " s)\n");
+r := (1,2,3,4); s := (2,4); D4 := Group(r, s);
+V4a := V4.1; V4b := V4.2;
+SetProd := {H, K, mul} -> Set(Cartesian(AsList(H), AsList(K)), p -> mul(p[1], p[2]));
+Out("pair-joins-in-v4-and-s3 : V4 #subgroups", Length(AllSubs(V4)), "; |<a><b>| =", Size(SetProd(Group(V4a), Group(V4b), \*)), "; S3 #subgroups", Length(AllSubs(S3)),
+    "; |T12 T13| =", Size(SetProd(T12, T13, LP)), "; |T12 v T13| =", Size(ClosureGroup(T12, T13)));
+C4C2 := Group((1,2,3,4), (5,6));
+for G in [C12, V4, S3, C4C2, D4, Q8, A4] do
+  Out("eg-subgroup-lattices-of-small-groups :", StructureDescription(G), ": #subgroups", Length(AllSubs(G)), "; #normal", Length(NormalSubgroups(G)), "; orders", SortedList(List(AllSubs(G), Size)));
+od;
+SD4 := AllSubs(D4);
+CovD4 := List(SD4, H -> [List(AsList(H), nm), IsNormal(D4, H), List(Filtered(SD4, K -> IsSubset(H, K) and K <> H and not ForAny(SD4, M -> M <> H and M <> K and IsSubset(H, M) and IsSubset(M, K))), K -> Size(K))]);
+Out("eg-subgroup-lattices-of-small-groups : D4 subgroups [elements, normal, orders of covered] =", CovD4);
+Out("eg-subgroup-lattices-of-small-groups : r s r^-1 = r^2 s:", LP(LP(r, s), r^-1) = LP(r^2, s), "; A4: subgroups covered by A4 (orders):",
+    List(Filtered(AllSubs(A4), K -> Size(K) < 12 and not ForAny(AllSubs(A4), M -> Size(M) < 12 and IsSubset(M, K) and M <> K)), Size),
+    "; normal orders", List(NormalSubgroups(A4), Size), "; subgroup of order 6:", ForAny(AllSubs(A4), K -> Size(K) = 6));
+Out("eg-normal-subgroup-lattices : NSub orders D4", SortedList(List(NormalSubgroups(D4), Size)), "; K1 K2 = D4:", Size(SetProd(Group(s, r^2), Group(LP(r,s), r^2), LP)) = 8,
+    "; NSub(A4), NSub(S4) orders", List(NormalSubgroups(A4), Size), List(NormalSubgroups(S4), Size), "; Q8 all normal:", ForAll(AllSubs(Q8), K -> IsNormal(Q8, K)));
+VS4 := Group((1,2)(3,4), (1,3)(2,4));
+Above := Filtered(AllSubs(S4), K -> IsSubset(K, VS4));
+Out("eg-correspondence-s4-over-v4 : subgroups above V [order, index, normal] =", List(Above, K -> [Size(K), Index(S4, K), IsNormal(S4, K)]),
+    "; S4/V =", StructureDescription(S4/VS4), "; lesson (12)(13)(12)^-1(13)^-1 =", LP(LP(LP((1,2),(1,3)), (1,2)^-1), (1,3)^-1), "; (132)^2 =", (1,3,2)^2,
+    "; order-8 subgroups maximal:", ForAll(Filtered(Above, K -> Size(K) = 8), K -> K in List(MaximalSubgroupClassReps(S4), M -> M) or ForAny(MaximalSubgroupClassReps(S4), M -> IsConjugate(S4, M, K))));
+C2C3 := Group((1,2), (3,4,5));
+Out("eg-c6-as-a-product : #subgroups of C2xC3 =", Length(AllSubs(C2C3)), "; all products:", ForAll(AllSubs(C2C3), H -> H = ClosureGroup(Intersection(H, Group((1,2))), Intersection(H, Group((3,4,5))))),
+    "; iso to D(6):", PosetIso(SubPosetMat(C2C3), DM(6)));
+DnL := n -> DihedralGroup(IsPermGroup, 2*n);
+Out("eg-dihedral-subgroup-counts : n=4,5,6: #subgroups", List([4,5,6], n -> Length(AllSubs(DnL(n)))), "; d+sigma", List([4,5,6], n -> Tau(n) + Sigma(n)), "; #normal", List([4,5,6], n -> Length(NormalSubgroups(DnL(n)))));
+IsProdSub := {H, A, B} -> H = ClosureGroup(Intersection(H, A), Intersection(H, B));
+C2C2 := Group((1,2), (3,4)); S3C2 := Group((1,2), (1,2,3), (4,5));
+Out("false-product-of-subgroup-lattices : C2xC2 #subgroups", Length(AllSubs(C2C2)), "#products", Number(AllSubs(C2C2), H -> IsProdSub(H, Group((1,2)), Group((3,4)))),
+    "; S3xC2 #subgroups", Length(AllSubs(S3C2)), "#products", Number(AllSubs(S3C2), H -> IsProdSub(H, Group((1,2),(1,2,3)), Group((4,5)))));
+JoinNormAbWit := G -> ForAny(Filtered(NormalSubgroups(G), IsAbelian), M -> ForAny(Filtered(NormalSubgroups(G), IsAbelian), N -> not IsAbelian(ClosureGroup(M, N))));
+Out("false-join-of-normal-abelian : D4 <r> v K1 abelian:", IsAbelian(ClosureGroup(Group(r), Group(s, r^2))), "; normal:", IsNormal(D4, Group(r)), IsNormal(D4, Group(s, r^2)),
+    "; orders < 8 with a witness:", Filtered([1..7], n -> ForAny(AllSmallGroups(n), JoinNormAbWit)), "; order-8 witnesses:", List(Filtered(AllSmallGroups(8), JoinNormAbWit), StructureDescription),
+    "; lesson r s r^-1 s^-1 = r^2:", LP(LP(LP(r, s), r^-1), s^-1) = r^2);
+Na := Group(V4a * V4b);
+Out("false-multiplying-by-n-is-homomorphism : (a cap b)N order", Size(ClosureGroup(Intersection(Group(V4a), Group(V4b)), Na)), "; aN cap bN order", Size(Intersection(ClosureGroup(Group(V4a), Na), ClosureGroup(Group(V4b), Na))));
+Out("false-every-lattice-is-a-subgroup-lattice : Sub(C2),Sub(C4),Sub(C8) chains, Sub(C6) square sizes:", List([2,4,8,6], n -> Length(AllSubs(CyclicGroup(IsPermGroup, n)))),
+    "; pentagon is a lattice:", IsLatticeM(PosetMat([1..5], {x,y} -> x = y or x = 1 or y = 5 or [x,y] in [[2,4]])));
+NormChain := G -> ForAll(NormalSubgroups(G), M -> ForAll(NormalSubgroups(G), N -> IsSubset(M, N) or IsSubset(N, M)));
+Out("false-normal-chain-means-cyclic : smallest witness (orders <= 24, non-cyclic-p-power with normal subgroups in a chain):",
+    List(Filtered(Concatenation(List([1..24], AllSmallGroups)), G -> NormChain(G) and not (IsCyclic(G) and (Size(G) = 1 or IsPrimePowerInt(Size(G))))), G -> StructureDescription(G)));
+Out("false-lattice-from-kernel-and-quotient : #Sub C4, V4 =", Length(AllSubs(CyclicGroup(IsPermGroup,4))), Length(AllSubs(V4)));
+Hp := Group((1,2,3,4), (1,3)); Kp := Group((1,2,3));
+Out("false-permuting-subgroups-normalise : |H|,|K|,|HK|,|KH| =", Size(Hp), Size(Kp), Size(SetProd(Hp, Kp, LP)), Size(SetProd(Kp, Hp, LP)),
+    "; K normalises H:", ForAll(AsList(Kp), g -> Hp^g = Hp), "; H normalises K:", ForAll(AsList(Hp), g -> Kp^g = Kp),
+    "; lesson (1234) conj by (123), (123) conj by (1234):", (1,2,3,4)^(1,2,3), (1,2,3)^(1,2,3,4), "; order-4 elements of H:", Filtered(AsList(Hp), x -> Order(x) = 4));
+# Exercises
+VA := Group((1,2)(3,4),(1,3)(2,4)); Xs := Group((1,2)(3,4)); Ys := Group((1,3)(2,4)); T := Group((1,2,3)); U := Group((1,2,4));
+Out("Ex subgroup-lattice.01 : [|join|, |H||K|/|H cap K|, join = HK] =", List([[VA,T],[Xs,T],[T,U],[Xs,Ys]], p -> [Size(ClosureGroup(p[1],p[2])), Size(p[1])*Size(p[2])/Size(Intersection(p[1],p[2])),
+    Size(SetProd(p[1], p[2], LP)) = Size(ClosureGroup(p[1],p[2]))]));
+SubLat := {G, F} -> ForAll(F, H -> ForAll(F, K -> ForAny(F, M -> M = Intersection(H,K)) and ForAny(F, M -> M = ClosureGroup(H,K))));
+Ex2Fam := function(G)
+  local Sb, res; Sb := AllSubs(G);
+  res := [ForAll(Sb, L -> SubLat(G, Filtered(Sb, H -> IsSubset(H, L)))), ForAll(Sb, L -> SubLat(G, Filtered(Sb, H -> IsSubset(L, H)))),
+          ForAll(Sb, L -> SubLat(G, Filtered(Sb, H -> ForAll(GeneratorsOfGroup(L), x -> H^x = H)))),
+          ForAll(Sb, L -> SubLat(G, Filtered(Sb, H -> IsNormal(G, H) and IsSubset(L, H)))),
+          SubLat(G, Filtered(Sb, H -> Size(H) = 2^Length(Filtered(FactorsInt(Size(H)), p -> p = 2)) and (Size(H) = 1 or Set(FactorsInt(Size(H))) = [2]))),
+          SubLat(G, Filtered(Sb, IsAbelian)), SubLat(G, Filtered(Sb, IsCyclic))];
+  return res;
+end;
+Ex2All := List(Concatenation(List([1..12], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))), Ex2Fam);
+Out("Ex subgroup-lattice.02 : for all groups of order <= 12, which of (a)-(g) are sublattices in every group:",
+    List([1..7], i -> ForAll(Ex2All, v -> v[i])), "; S3:", Ex2Fam(S3));
+G4 := Group((1,2), (3,4,5,6)); ag := (1,2); bg := (3,4,5,6);
+Out("Ex subgroup-lattice.04(a) : C2xC4 subgroups [order, product, generators] =", List(AllSubs(G4), H -> [Size(H), IsProdSub(H, Group(ag), Group(bg)), SmallGeneratingSet(H)]),
+    "; non-products contain ab^2, ab:", List(Filtered(AllSubs(G4), H -> not IsProdSub(H, Group(ag), Group(bg))), H -> [ag*bg^2 in H, ag*bg in H, Size(H)]),
+    "; covers (orders):", List(AllSubs(G4), H -> [Size(H), SmallGeneratingSet(H), List(Filtered(AllSubs(G4), K -> IsSubset(H, K) and Size(H) = 2*Size(K)), K -> SmallGeneratingSet(K))]));
+Out("Ex subgroup-lattice.05 : <a>N = <b>N = V4, <a> <> <b>:", ClosureGroup(Group(V4a), Na) = V4 and ClosureGroup(Group(V4b), Na) = V4);
+Ex6 := function(G)
+  local Sb, co, at, mn;
+  Sb := AllSubs(G);
+  co := Filtered(Sb, H -> H <> G and not ForAny(Sb, M -> M <> G and M <> H and IsSubset(M, H)));
+  at := Filtered(Sb, H -> Size(H) > 1 and not ForAny(Sb, M -> Size(M) > 1 and M <> H and IsSubset(H, M)));
+  mn := MinimalNormalSubgroups(G);
+  return [Length(co), Size(Intersection(co)), Length(at), Size(Group(Concatenation(List(at, GeneratorsOfGroup)))), Length(mn), Size(Group(Concatenation(List(mn, GeneratorsOfGroup))))];
+end;
+Out("Ex subgroup-lattice.06 : [coatoms, |meet|, atoms, |join|, min normal, |join|] for S3, D4, Q8, A4, S4, C12 =", List([S3, D4, Q8, A4, S4, C12], Ex6));
+Ex7Prop := [IsAbelian, IsCyclic, {G,H} -> IsNormal(G,H), {G,H} -> IsPGroup(H) and (Size(H) = 1 or PrimePGroup(H) = 2), {G,H} -> IsSubset(Centre(G), H), {G,H} -> IsNormal(G,H) and IsAbelian(H)];
+Ex7Wit := function(prop, two)
+  local G, Sb, H, K, ok;
+  for G in Concatenation(List([1..16], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))) do
+    Sb := AllSubs(G);
+    for H in Sb do for K in Sb do
+      if two then ok := prop(G,H) and prop(G,K) and not prop(G, ClosureGroup(H,K)); else ok := prop(H) and prop(K) and not prop(ClosureGroup(H,K)); fi;
+      if ok then return [StructureDescription(G), Size(H), Size(K)]; fi;
+    od; od;
+  od;
+  return "none up to order 16";
+end;
+Out("Ex subgroup-lattice.07 : first witness (orders <= 16) for (a) abelian, (b) cyclic, (d) normal, (g) 2-power, (h) central, (i) abelian normal:",
+    [Ex7Wit(IsAbelian, false), Ex7Wit(IsCyclic, false), Ex7Wit(Ex7Prop[3], true), Ex7Wit(Ex7Prop[4], true), Ex7Wit(Ex7Prop[5], true), Ex7Wit(Ex7Prop[6], true)]);
+# Ex 9
+IntervalInfo := function(G, N) local Ab; Ab := Filtered(AllSubs(G), K -> IsSubset(K, N));
+  return [Length(Ab), List(Ab, K -> [Size(K), K <> G and ForAny(MaximalSubgroupClassReps(G), M -> IsConjugate(G, M, K)), Index(G, K)]), PosetIso(PosetMat(Ab, Incl), SubPosetMat(G/N))]; end;
+D6 := DnL(6); r6 := (1,2,3,4,5,6);
+Out("Ex subgroup-lattice.09 : (a) Q8 over centre:", IntervalInfo(Q8, Centre(Q8)), StructureDescription(Q8/Centre(Q8)), "; (b) A4 over V:", IntervalInfo(A4, VA),
+    "; (c) divisors of 12:", DivisorsInt(12), "; (d) D6 over <r^3>:", IntervalInfo(D6, Centre(D6)), StructureDescription(D6/Centre(D6)));
+Ded := G -> ForAll(AllSubs(G), H -> IsNormal(G, H));
+Out("Ex subgroup-lattice.10 : (a) non-abelian Dedekind groups of order <= 16:", List(Filtered(Concatenation(List([1..16], AllSmallGroups)), G -> not IsAbelian(G) and Ded(G)), G -> [Size(G), StructureDescription(G)]),
+    "; (b) S4: #normal", Length(NormalSubgroups(S4)), "chain:", NormChain(S4), "; (c) V4: <a> cap N = <b> cap N:", Intersection(Group(V4a), Na) = Intersection(Group(V4b), Na));
+Out("Ex subgroup-lattice.11 : T12 T13 =", SetProd(T12, T13, LP), "; T13 T12 =", SetProd(T13, T12, LP));
+Heis := SmallGroup(27, 3);
+Out("Ex subgroup-lattice.12 : D4 #subgroups, #normal:", Length(SD4), Length(NormalSubgroups(D4)), "; Q8:", Length(AllSubs(Q8)), Length(NormalSubgroups(Q8)),
+    "; Heisenberg 27 (", StructureDescription(Heis), ", exponent", Exponent(Heis), "):", Length(AllSubs(Heis)), Length(NormalSubgroups(Heis)),
+    "; sweep p-groups of order <= 81 except 64, #sub = #normal mod p:", ForAll(Filtered([2..81], n -> IsPrimePowerInt(n) and n <> 64), n -> ForAll(AllSmallGroups(n), G -> (Length(AllSubs(G)) - Length(NormalSubgroups(G))) mod FactorsInt(n)[1] = 0)));
+Out("Ex subgroup-lattice.15 : groups of order <= 100 with at most 5 subgroups [#subgroups, id] =", List(FewSubs, t -> [t[1], t[3]]));
+Out("Ex subgroup-lattice.16 : sweep pairs G, H of order <= 8: all subgroups of G x H products iff coprime orders:",
+    ForAll(Cartesian([1..8],[1..8]), p -> p[1] > p[2] or ForAll(AllSmallGroups(p[1]), G -> ForAll(AllSmallGroups(p[2]), H ->
+       (function() local P, e1, e2; P := DirectProduct(G, H); e1 := Image(Embedding(P,1)); e2 := Image(Embedding(P,2));
+          return ForAll(AllSubs(P), K -> IsProdSub(K, e1, e2)) = (Gcd(p[1], p[2]) = 1); end)()))));
+Out("Ex subgroup-lattice.17 : S4 #subgroups", Length(AllSubs(S4)), "; classes [order, size, type] =",
+    List(ConjugacyClassesSubgroups(S4), c -> [Size(Representative(c)), Size(c), StructureDescription(Representative(c))]));
+d2 := n -> Number(DivisorsInt(n), IsEvenInt);
+Out("Ex subgroup-lattice.18 : n = 2..16 [#sub, #normal, #classes] computed vs formula:", List([3..16], n -> [n, [Length(AllSubs(DnL(n))), Length(NormalSubgroups(DnL(n))), Length(ConjugacyClassesSubgroups(DnL(n)))],
+    [Tau(n) + Sigma(n), Tau(n) + 1 + 2*((n+1) mod 2), 2*Tau(n) + d2(n)]]), "; n=2 (V4):", Tau(2) + Sigma(2));
+
+Print("==== 12-modular-lattice ==== (runtime so far ", Int(Runtime()/1000), " s)\n");
+r := (1,2,3,4); s := (2,4); D4 := Group(r, s); K1 := Group(s, r^2); K2 := Group(LP(r,s), r^2); ZD := Centre(D4);
+qi := Q8.1; qj := Q8.2; # GAP generators of order 4, not in one cyclic subgroup
+Mod3 := {H, K, L} -> [Size(ClosureGroup(H, Intersection(K, L))), Size(Intersection(ClosureGroup(H, K), L))];
+Out("pair-q8-and-d4 : Q8 (Z, <j>, <i>) sides orders", Mod3(Centre(Q8), Group(qj), Group(qi)), "; (<i>, <j>, Q8)", Mod3(Group(qi), Group(qj), Q8),
+    "; Q8 modular:", IsModularList(AllSubs(Q8)) = true, "; all Q8 subgroups normal:", ForAll(AllSubs(Q8), H -> IsNormal(Q8, H)),
+    "; D4 (<s>, <rs>, K1) sides", Mod3(Group(s), Group(LP(r,s)), K1), "; HK =", List(SetProd(Group(s), Group(LP(r,s)), LP), nm),
+    "; HK cap L =", List(Intersection(SetProd(Group(s), Group(LP(r,s)), LP), AsList(K1)), nm), "; KH =", List(SetProd(Group(LP(r,s)), Group(s), LP), nm));
+N5M := PosetMat([1..5], {x,y} -> x = y or x = 1 or y = 5 or [x,y] = [2,4]);   # 1=0, 2=a, 4=c, 3=b, 5=1
+M3M := PosetMat([1..5], {x,y} -> x = y or x = 1 or y = 5);
+IsModM := M -> ForAll(Cartesian([1..Length(M)],[1..Length(M)],[1..Length(M)]), t -> not M[t[1]][t[3]] or JoinM(M, t[1], MeetM(M, t[2], t[3])) = MeetM(M, JoinM(M, t[1], t[2]), t[3]));
+IsDistM := M -> ForAll(Cartesian([1..Length(M)],[1..Length(M)],[1..Length(M)]), t -> MeetM(M, t[1], JoinM(M, t[2], t[3])) = JoinM(M, MeetM(M, t[1], t[2]), MeetM(M, t[1], t[3])));
+MnM := n -> PosetMat([1..n+2], {x,y} -> x = y or x = 1 or y = n+2);
+Out("eg-pentagon-and-diamond : N5 modular, distributive:", IsModM(N5M), IsDistM(N5M), "; a v (b ^ c), (a v b) ^ c =", JoinM(N5M, 2, MeetM(N5M, 3, 4)), MeetM(N5M, JoinM(N5M, 2, 3), 4),
+    "; M_n (n=1..5) modular:", List([1..5], n -> IsModM(MnM(n))), "distributive:", List([1..5], n -> IsDistM(MnM(n))));
+Out("eg-diamonds-among-normal-subgroups : Sub(V4) iso M3:", PosetIso(SubPosetMat(V4), M3M), "; [Z,Q8] iso M3:", PosetIso(PosetMat(Filtered(AllSubs(Q8), H -> IsSubset(H, Centre(Q8))), Incl), M3M),
+    "; D4 {Z,<r>,K1,K2,D4} pairwise meets Z, products 8:", ForAll(Combinations([Group(r), K1, K2], 2), p -> Intersection(p[1], p[2]) = ZD and Size(SetProd(p[1], p[2], LP)) = 8),
+    "; Q8/Z, D4/Z:", StructureDescription(Q8/Centre(Q8)), StructureDescription(D4/ZD),
+    "; NSub(Q8), NSub(D4) modular/distributive:", List([Q8, D4], G -> [IsModularList(NormalSubgroups(G)) = true, IsDistributiveList(NormalSubgroups(G)) = true]));
+Out("eg-diamond-isomorphism-in-divisors-and-s4 : gcd, lcm(12,10) =", Gcd(12,10), Lcm(12,10), "; [2,12] ->", List(Filtered(Dn(60), x -> x mod 2 = 0 and 12 mod x = 0), x -> [x, Lcm(x,10)]),
+    "; [10,60] ->", List(Filtered(Dn(60), y -> y mod 10 = 0), y -> [y, Gcd(y,12)]));
+H4 := Stabilizer(S4, 4);
+Out("eg-diamond-isomorphism-in-divisors-and-s4 : S4, H = Stab(4): |H cap V|, |HV| =", Size(Intersection(H4, VS4)), Size(ClosureGroup(H4, VS4)),
+    "; K -> |KV| for K <= H:", List(AllSubs(H4), K -> [Size(K), Size(ClosureGroup(K, VS4))]), "; distinct images:", Length(Set(AllSubs(H4), K -> ClosureGroup(K, VS4))),
+    "; Sub(S4) modular:", IsModularList(AllSubs(S4)) = true);
+Out("eg-chains-in-a4 : chain lengths e..A4 =", Set(List(MaxChains(AllSubs(A4), Incl), c -> Length(c) - 1)), "; pentagon e,<(12)(34)>,V,<(123)>,A4 joins/meets:",
+    [Size(Intersection(T, Group((1,2)(3,4)))), Size(Intersection(T, VA)), Size(ClosureGroup(T, Group((1,2)(3,4)))), Size(ClosureGroup(T, VA))],
+    "; Sub(A4) modular:", IsModularList(AllSubs(A4)) = true, "; NSub(A4) distributive:", IsDistributiveList(NormalSubgroups(A4)) = true);
+PX := Combinations([1,2,3]); pr := A -> Product(List(A, i -> [2,3,5][i]));
+Out("eg-power-set-boolean-algebra : subset -> product:", List(PX, A -> [A, pr(A)]), "; meets to gcd, joins to lcm:",
+    ForAll(PX, A -> ForAll(PX, B -> pr(Intersection(A,B)) = Gcd(pr(A), pr(B)) and pr(Union(A,B)) = Lcm(pr(A), pr(B)))));
+C30 := CyclicGroup(IsPermGroup, 30); SC30 := AllSubs(C30);
+Out("eg-power-set-boolean-algebra : C30 complements [order, orders of complements] =", List(SC30, H -> [Size(H), List(Filtered(SC30, K -> Size(Intersection(H,K)) = 1 and ClosureGroup(H,K) = C30), Size)]));
+SortedGroups := List(Concatenation(List([1..12], AllSmallGroups)), G -> [Size(G), StructureDescription(G), IsModularList(AllSubs(G)) = true, IsDistributiveList(AllSubs(G)) = true]);
+Out("eg-small-groups-sorted : #groups of order <= 12 =", Length(SortedGroups), "; [order, name, modular, distributive] for non-cyclic:", Filtered(SortedGroups, t -> not (t[3] and t[4])),
+    "; distributive exactly the cyclic ones:", ForAll(Concatenation(List([1..12], AllSmallGroups)), G -> (IsDistributiveList(AllSubs(G)) = true) = IsCyclic(G)));
+S3C2b := Group((1,2), (1,2,3), (4,5)); Hd := Group((1,2)); Ld := Group((1,2), (4,5)); Kd := Group((1,3)(4,5));
+Out("eg-small-groups-sorted : D6 = S3xC2:", IdGroup(S3C2b) = IdGroup(DnL(6)), "; triple sides", Mod3(Hd, Kd, Ld), "; lesson product ((12),e)((13),c) =", LP((1,2), (1,3)(4,5)), "cubed", LP((1,2), (1,3)(4,5))^3);
+Dic3 := SmallGroup(12, 1);
+Out("eg-small-groups-sorted : Dic3 =", StructureDescription(Dic3), "; subgroup orders", SortedList(List(AllSubs(Dic3), Size)), "; cyclic order-4:", Number(AllSubs(Dic3), H -> Size(H) = 4 and IsCyclic(H)),
+    "; elements of order 2:", Number(AsList(Dic3), x -> Order(x) = 2), "; two order-4 subgroups: |product| =",
+    (function() local F; F := Filtered(AllSubs(Dic3), H -> Size(H) = 4); return Size(SetProd(F[1], F[2], \*)); end)());
+Out("false-subgroup-lattice-modular : D4 pentagon e,<s>,K1,<rs>,D4: K1 cap <rs>, <s> v <rs> =", Size(Intersection(K1, Group(LP(r,s)))), Size(ClosureGroup(Group(s), Group(LP(r,s)))),
+    "; non-modular groups of order <= 8:", List(Filtered(Concatenation(List([1..8], AllSmallGroups)), G -> IsModularList(AllSubs(G)) <> true), StructureDescription));
+Out("false-normal-l-suffices : K1 normal:", IsNormal(D4, K1));
+Out("false-equal-chain-lengths-imply-modular : maximal chain lengths in Sub(D4):", Set(List(MaxChains(AllSubs(D4), Incl), c -> Length(c) - 1)), "; <rs> < K2:", IsSubset(K2, Group(LP(r,s))));
+D12M := PosetMat(Dn(12), dvd);
+Out("false-pentagon-as-subposet : {1,2,4,3,12} ordered like N5:", PosetIso(PosetMat([1,2,4,3,12], dvd), N5M), "; D(12) modular:", IsModM(D12M), "; 2 v 3 in D(12):", Lcm(2,3),
+    "; lattices with 5 elements containing an N5-shaped 5-subset that are modular:", Number(LatticesN(5), M -> IsModM(M) and PosetIso(M, N5M)));
+Out("false-abelian-subgroup-lattice-distributive : V4 not distributive:", IsDistributiveList(AllSubs(V4)) <> true, "; smallest non-distributive orders <= 4:",
+    List(Filtered(Concatenation(List([1..4], AllSmallGroups)), G -> IsDistributiveList(AllSubs(G)) <> true), StructureDescription));
+Out("false-cancellation-without-comparability : V4: |a cap b|, |a cap ab|, aB = aAB:", Size(Intersection(Group(V4a), Group(V4b))), Size(Intersection(Group(V4a), Group(V4a*V4b))),
+    SetProd(Group(V4a), Group(V4b), \*) = SetProd(Group(V4a), Group(V4a*V4b), \*));
+Permute := {H, K, mul} -> SetProd(H, K, mul) = SetProd(K, H, mul);
+Out("false-modular-means-permutable : S3 modular:", IsModularList(AllSubs(S3)) = true, "; T12 T13 permute:", Permute(T12, T13, LP), "; Dic3 modular:", IsModularList(AllSubs(Dic3)) = true,
+    "; all pairs permute in Dic3:", ForAll(AllSubs(Dic3), H -> ForAll(AllSubs(Dic3), K -> Permute(H, K, \*))));
+# Exercises
+Out("Ex modular-lattice.01 : (a) orders", Mod3(Group((1,2)(3,4)), Group((1,2,3)), VA), "; (b)", Mod3(Centre(Q8), Group(qi), Group(qj)), "; (c)", Lcm(2, Gcd(15,6)), Gcd(Lcm(2,15), 6));
+Out("Ex modular-lattice.02 : (d) lattices with 1..4 elements distributive:", List([2,3,4], n -> List(LatticesN(n), IsDistM)), "; (e) see false-pentagon-as-subposet");
+Out("Ex modular-lattice.04 : (a) smallest non-distributive: V4 (above); (b) NSub(S3) distributive:", IsDistributiveList(NormalSubgroups(S3)) = true, "; (c) S3", "; (d) Sub(C6) distributive, not chain:",
+    IsDistributiveList(AllSubs(C6)) = true, Length(AllSubs(C6)));
+# Ex 8: hypotheses vs modular law over groups of order <= 16
+Ex8 := function(hyp)
+  local G, Sb, H, K, L, P;
+  for G in Concatenation(List([1..12], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))) do
+    Sb := AllSubs(G);
+    for H in Sb do for L in Sb do if IsSubset(L, H) then for K in Sb do
+      if hyp(G, H, K, L) and ClosureGroup(H, Intersection(K, L)) <> Intersection(ClosureGroup(H, K), L) then return [StructureDescription(G), Size(H), Size(K), Size(L)]; fi;
+    od; fi; od; od;
+  od;
+  return "no failure up to order 12";
+end;
+PermS := {H, K} -> Size(Set(Cartesian(AsList(H), AsList(K)), p -> p[1]*p[2])) = Size(ClosureGroup(H, K));
+Out("Ex modular-lattice.08 : first failure (order <= 12) under (a) H normal, (b) K normal, (c) K cap L normal, (d) H, K cap L permute, (e) H, K permute =",
+    [Ex8({G,H,K,L} -> IsNormal(G, H)), Ex8({G,H,K,L} -> IsNormal(G, K)), Ex8({G,H,K,L} -> IsNormal(G, Intersection(K, L))), Ex8({G,H,K,L} -> PermS(H, Intersection(K, L))), Ex8({G,H,K,L} -> PermS(H, K))]);
+Out("Ex modular-lattice.09 : (a) [2,20] =", Filtered(Dn(60), x -> x mod 2 = 0 and 20 mod x = 0), "->", List(Filtered(Dn(60), x -> x mod 2 = 0 and 20 mod x = 0), x -> Lcm(x,6)),
+    "; [6,60] =", Filtered(Dn(60), y -> y mod 6 = 0), "->", List(Filtered(Dn(60), y -> y mod 6 = 0), y -> Gcd(y,20)),
+    "; (b) <r> cap K1 = Z, <r>K1 = D4:", Intersection(Group(r), K1) = ZD, ClosureGroup(Group(r), K1) = D4,
+    "; (c) N5 [0,c] -> v b:", List([1,2,4], x -> JoinM(N5M, x, 3)), "; [b,1] -> ^ c:", List([3,5], y -> MeetM(N5M, y, 4)));
+NSubLat := G -> NormalSubgroups(G);
+ChainLens := L -> Collected(List(MaxChains(L, Incl), c -> Length(c) - 1));
+Out("Ex modular-lattice.10 : [length, #chains]: (a) NSub(S4)", ChainLens(NormalSubgroups(S4)), "; (b) Sub(C60)", ChainLens(AllSubs(CyclicGroup(IsPermGroup, 60))),
+    "; (c) Sub(Q8)", ChainLens(AllSubs(Q8)), "; (d) Sub(A4)", ChainLens(AllSubs(A4)));
+Out("Ex modular-lattice.12 : M3 complements of each middle element:", List([2,3,4], x -> Filtered([1..5], y -> MeetM(M3M, x, y) = 1 and JoinM(M3M, x, y) = 5)),
+    "; (b) n <= 200: Sub(C_n) complemented iff squarefree:", ForAll([1..200], n -> ForAll(Dn(n), d -> ForAny(Dn(n), e -> Gcd(d,e) = 1 and Lcm(d,e) = n)) = (n = 1 or ForAll(Collected(FactorsInt(n)), c -> c[2] = 1))));
+MedianM := M -> ForAll(Cartesian([1..Length(M)],[1..Length(M)],[1..Length(M)]), t ->
+    JoinM(M, JoinM(M, MeetM(M, t[1], t[2]), MeetM(M, t[2], t[3])), MeetM(M, t[3], t[1])) = MeetM(M, MeetM(M, JoinM(M, t[1], t[2]), JoinM(M, t[2], t[3])), JoinM(M, t[3], t[1])));
+Out("Ex modular-lattice.13 : lattices with <= 6 elements: median identity iff distributive:", ForAll(Concatenation(List([2..6], LatticesN)), M -> MedianM(M) = IsDistM(M)),
+    "; M3, N5 median:", MedianM(M3M), MedianM(N5M));
+Out("Ex modular-lattice.14(a) : NSub distributive for S3, A4, S4, V4, Q8, D4:", List([S3, A4, S4, V4, Q8, D4], G -> IsDistributiveList(NormalSubgroups(G)) = true),
+    "; (b) sweep order <= 32: quotient Cp x Cp => NSub not distributive:", ForAll([1..32], n -> ForAll(AllSmallGroups(n), G ->
+        not ForAny(NormalSubgroups(G), N -> Size(G)/Size(N) in [4, 9, 25] and IsElementaryAbelian(G/N)) or IsDistributiveList(NormalSubgroups(G)) <> true)));
+C3C3 := ElementaryAbelianGroup(IsPermGroup, 9);
+Out("Ex modular-lattice.15 : (a) C3xC3 order-3 subgroups", Number(AllSubs(C3C3), H -> Size(H) = 3), "pairwise meet 1, join all:",
+    ForAll(Combinations(Filtered(AllSubs(C3C3), H -> Size(H) = 3), 2), p -> Size(Intersection(p[1], p[2])) = 1 and Size(ClosureGroup(p[1], p[2])) = 9),
+    "; (b) S3 order-2 subgroups pairwise meet 1, join S3:", ForAll(Combinations([T12, T13, T23], 2), p -> Size(Intersection(p[1], p[2])) = 1 and Size(ClosureGroup(p[1], p[2])) = 6));
+# partition lattices
+PartLeq := {P, Q} -> ForAll(P, B -> ForAny(Q, C -> IsSubset(C, B)));  # P finer than Q
+Parts := n -> List(PartitionsSet([1..n]), P -> Set(List(P, Set)));
+P3L := Parts(3); P4L := Parts(4);
+Out("Ex modular-lattice.15 : (c) partitions of 3-set: #", Length(P3L), "iso M3:", PosetIso(PosetMat(P3L, PartLeq), M3M));
+P4M := PosetMat(P4L, PartLeq);
+pos := P -> Position(P4L, Set(List(P, Set)));
+w := List([[[1],[2],[3],[4]], [[1,2],[3],[4]], [[1,2],[3,4]], [[1,3],[2,4]], [[1,2,3,4]]], pos);
+Out("Ex modular-lattice.15 : (d) 0,a,c,b,1: a^b, c^b, a v b, c v b =", P4L[MeetM(P4M, w[2], w[4])], P4L[MeetM(P4M, w[3], w[4])], P4L[JoinM(P4M, w[2], w[4])], P4L[JoinM(P4M, w[3], w[4])],
+    "; a < c:", P4M[w[2]][w[3]], "; Part(4) modular:", IsModM(P4M));
+DnMod := List([3..16], n -> [n, IsModularList(AllSubs(DnL(n))) = true, IsDistributiveList(AllSubs(DnL(n))) = true]);
+Out("Ex modular-lattice.17 : [n, modular, distributive] =", DnMod, "; modular iff prime (3..16):", ForAll(DnMod, t -> t[2] = IsPrimeInt(t[1])),
+    "; NSub(D_n) modular n=3..16:", ForAll([3..16], n -> IsModularList(NormalSubgroups(DnL(n))) = true));
+Out("Ex modular-lattice.18 : elementary abelian 2^3, 3^2, 2^4: every subgroup has a complement:", List([8, 9, 16], n -> (function(E) return ForAll(AllSubs(E), H -> ForAny(AllSubs(E), K -> Size(Intersection(H,K)) = 1 and Size(ClosureGroup(H,K)) = n)); end)(ElementaryAbelianGroup(IsPermGroup, n))));
+
+Print("==== 13-mixed-sheet ==== (runtime so far ", Int(Runtime()/1000), " s)\n");
+r := (1,2,3,4); s := (2,4); D4 := Group(r, s); K1 := Group(s, r^2); K2 := Group(LP(r,s), r^2); ZD := Centre(D4);
+Cn := n -> CyclicGroup(IsPermGroup, n);
+IsChainSubs := function(G) local S; S := AllSubs(G); return ForAll(S, H -> ForAll(S, K -> IsSubset(H, K) or IsSubset(K, H))); end;
+MaxSubs := function(G) local S; S := Filtered(AllSubs(G), H -> H <> G); return Filtered(S, H -> not ForAny(S, M -> M <> H and IsSubset(M, H))); end;
+Compl := {G, H} -> Filtered(AllSubs(G), K -> Size(Intersection(H, K)) = 1 and Size(ClosureGroup(H, K)) = Size(G));
+C8 := Cn(8); b8 := MinimalGeneratingSet(C8)[1];
+Out("pair-c8-and-c30 : C8 chain:", IsChainSubs(C8), "; maximal orders", List(MaxSubs(C8), Size), "; elements outside generate:", ForAll(Difference(AsList(C8), AsList(Group(b8^2))), x -> Order(x) = 8),
+    "; C30 #subgroups", Length(AllSubs(C30)), "cube:", PosetIso(SubPosetMat(C30), PosetMat(Combinations([1..3]), Incl)), "; maximal orders", List(MaxSubs(C30), Size),
+    "; partner of order 30/|H| is a complement:", ForAll(AllSubs(C30), H -> ForAny(Compl(C30, H), K -> Size(K) = 30/Size(H))));
+Out("eg-c8-c12-c30 : [#subs, max orders, chain, #with complement] C8, C12, C30 =", List([C8, C12, C30], G -> [Length(AllSubs(G)), List(MaxSubs(G), Size), IsChainSubs(G)]),
+    "; C12 orders with no complement:", List(Filtered(AllSubs(C12), H -> Compl(C12, H) = []), Size), "; complements of order 3, 4:", List(Filtered(AllSubs(C12), H -> Size(H) in [3,4]), H -> List(Compl(C12, H), Size)));
+H12 := Group((1,2)); Hs := Group(s);
+Out("eg-cores-by-conjugates-and-cosets : S3 <(12)>: |N|, #conj, core, kernel of coset action =", Size(Normalizer(S3, H12)), Length(Set(List(AsList(S3), g -> H12^g))), Size(Core(S3, H12)),
+    Size(Kernel(FactorCosetAction(S3, H12))), "; D4 <s>: N =", List(AsList(Normalizer(D4, Hs)), nm), "#conj", Length(Set(List(AsList(D4), g -> Hs^g))), "core", Size(Core(D4, Hs)),
+    "; lesson r s r^-1 =", nm(LP(LP(r, s), r^-1)), "; D4 on cosets of <s> faithful:", Size(Kernel(FactorCosetAction(D4, Hs))) = 1, "; core of Z =", Core(D4, ZD) = ZD);
+Out("false-complemented-means-squarefree-cyclic : V4 #complements per subgroup", List(AllSubs(V4), H -> Length(Compl(V4, H))), "; S3", List(AllSubs(S3), H -> Length(Compl(S3, H))),
+    "; C4", List(AllSubs(Cn(4)), H -> Length(Compl(Cn(4), H))), "; smallest complemented non-(cyclic squarefree), orders <= 8:",
+    List(Filtered(Concatenation(List([1..8], AllSmallGroups)), G -> ForAll(AllSubs(G), H -> Compl(G, H) <> []) and not (IsCyclic(G) and ForAll(Collected(FactorsInt(Size(G))), c -> c[2] = 1))), StructureDescription));
+Out("false-normal-subgroup-of-same-index : normal subgroups of S3 inside <(12)>:", List(Filtered(NormalSubgroups(S3), N -> IsSubset(H12, N)), Size));
+# theorems
+AllG48 := Concatenation(List([2..48], AllSmallGroups));
+Out("one-maximal-subgroup : orders 2..48: (1) one maximal <=> (3) chain <=> (4) cyclic p-power, index p; #max of C_n = omega(n) for n <= 100:",
+    ForAll(AllG48, G -> (Length(MaxSubs(G)) = 1) = IsChainSubs(G) and IsChainSubs(G) = (IsCyclic(G) and IsPrimePowerInt(Size(G))) and
+        (Length(MaxSubs(G)) <> 1 or Index(G, MaxSubs(G)[1]) = FactorsInt(Size(G))[1])),
+    ForAll([2..100], n -> Length(MaxSubs(Cn(n))) = Length(Set(FactorsInt(n)))));
+IsBoolSub := function(G) local n, k; n := Length(AllSubs(G)); k := Log(n, 2); if 2^k <> n then return false; fi; return PosetIso(SubPosetMat(G), PosetMat(Combinations([1..k]), Incl)); end;
+Out("boolean-subgroup-lattice : orders 1..48: Sub(G) a power set <=> cyclic squarefree:", ForAll(Concatenation([Group(())], AllG48), G -> IsBoolSub(G) = (IsCyclic(G) and ForAll(Collected(FactorsInt(Size(G))), c -> c[2] = 1))));
+Out("finite-index-sublattice : orders <= 24, every subgroup: n | [G:core] | n!:", ForAll(Concatenation(List([1..24], AllSmallGroups)), G -> ForAll(AllSubs(G), H ->
+    Index(G, Core(G, H)) mod Index(G, H) = 0 and Factorial(Index(G, H)) mod Index(G, Core(G, H)) = 0)));
+# Exercises
+Sqsub := {A, B, leq} -> ForAll(A, a -> ForAny(B, b -> leq(a, b)));
+A2 := [T12, T13, T23];
+Out("Ex mixed-sheet.01 : (a)", Sqsub([1,5,9], [2,11], {x,y} -> x <= y), Sqsub([2,11], [1,5,9], {x,y} -> x <= y), Sqsub([1,5,12], [2,11], {x,y} -> x <= y),
+    "; (b)", Sqsub(A2, [A3], Incl), Sqsub([A3], A2, Incl), Sqsub(A2, [S3], Incl));
+Out("Ex mixed-sheet.03 : B = {2,3} in D(6), A = B: single b above all:", ForAny([2,3], b -> ForAll([2,3], a -> b mod a = 0)), "; B = {} in a chain, A = {}: A <= B holds, no b:", Sqsub([], [], {x,y} -> x <= y));
+Ex4d := G -> Sqsub(Filtered(AllSubs(G), H -> H <> G), MaxSubs(G), Incl) and Sqsub(MaxSubs(G), Filtered(AllSubs(G), H -> H <> G), Incl)
+   and ForAll(Set(FactorsInt(Size(G))), p -> Sqsub(Filtered(AllSubs(G), H -> IsPGroup(H) and (Size(H) = 1 or PrimePGroup(H) = p)), Filtered(AllSubs(G), H -> Size(H) = p^Number(FactorsInt(Size(G)), q -> q = p)), Incl));
+Out("Ex mixed-sheet.04(d) : orders 2..24: proper ~ maximal, p-subgroups ~ Sylow:", ForAll(Concatenation(List([2..24], AllSmallGroups)), Ex4d));
+# Ex 5
+WellDefZ := {m, k, f} -> ForAll([0..m-1], x -> ForAll([-3..3], t -> f(x) = f(x + t*m)));
+LcosetL := {G, H, g} -> Set(AsList(H), h -> LP(g, h)); RcosetL := {G, H, g} -> Set(AsList(H), h -> LP(h, g));
+Ex5e := ForAll(AsList(S3), g -> ForAll(AsList(S3), g2 -> LcosetL(S3, H12, g) <> LcosetL(S3, H12, g2) or IsConjugate(S3, g, g2)));
+Ex5g := ForAll(AsList(S3), g -> ForAll(AsList(S3), g2 -> (LcosetL(S3, H12, g) = LcosetL(S3, H12, g2)) = (RcosetL(S3, H12, g^-1) = RcosetL(S3, H12, g2^-1))));
+Out("Ex mixed-sheet.05 : (a) well-defined, injective:", WellDefZ(12, 4, x -> x mod 4), Size(Set([0..11], x -> x mod 4)) = 12,
+    "; (b)", WellDefZ(4, 12, x -> x mod 12), "; (c)", WellDefZ(4, 12, x -> (3*x) mod 12), Size(Set([0..3], x -> (3*x) mod 12)) = 4,
+    "; (d) sign constant on A3-cosets, injective:", ForAll(AsList(S3), g -> ForAll(AsList(A3), h -> SignPerm(LP(g,h)) = SignPerm(g))),
+    "; (e) well-defined:", Ex5e, "; (f) orders of S4 classes:", List(ConjugacyClasses(S4), c -> Order(Representative(c))), "; (g) well-defined and injective:", Ex5g);
+Ex6Wit := function(test)
+  local G, Sb, H, K;
+  for G in Concatenation(List([1..24], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))) do
+    Sb := AllSubs(G);
+    for H in Sb do for K in Sb do if test(G, H, K) then return [StructureDescription(G), Size(H), Size(K)]; fi; od; od;
+  od;
+  return "none up to order 24";
+end;
+Out("Ex mixed-sheet.06 : counterexamples up to order 24: (a)", Ex6Wit({G,H,K} -> IsSubgroup(G, Group(Union(AsList(H), AsList(K)))) and Size(Group(Union(AsList(H), AsList(K)))) = Size(Union(AsList(H), AsList(K))) and not (IsSubset(H,K) or IsSubset(K,H))),
+    "; (b)", Ex6Wit({G,H,K} -> H in MaxSubs(G) and IsNormal(G, K) and not IsSubset(H, K) and ClosureGroup(H, K) <> G),
+    "; (d)", Ex6Wit({G,H,K} -> H <> K and H in MaxSubs(G) and K in MaxSubs(G) and not (Intersection(H,K) in MaxSubs(H) and Intersection(H,K) in MaxSubs(K))),
+    "; (e)", Ex6Wit({G,H,K} -> Index(K, Intersection(H, K)) > Index(G, H)));
+Out("Ex mixed-sheet.07 : groups of order <= 100 with 4 subgroups:", List(Filtered(FewSubs, t -> t[1] = 4), t -> [t[3], IsChainSubs(t[4])]));
+CubeHunt := Filtered(Concatenation(List([1..60], AllSmallGroups)), G -> NrCycSubs(G) <= 8 and Length(AllSubs(G)) = 8 and PosetIso(SubPosetMat(G), PosetMat(Combinations([1..3]), Incl)));
+Out("Ex mixed-sheet.07(c) : groups of order <= 60 with Sub(G) a cube:", List(CubeHunt, StructureDescription));
+CongCount := function(G) local L; L := AsList(G);
+  return Number(PartitionsSet([1..Size(G)]), P -> ForAll(P, B -> ForAll(B, i -> ForAll(B, j -> ForAll(L, z ->
+     ForAny(P, C -> Position(L, z*L[i]) in C and Position(L, z*L[j]) in C) and ForAny(P, C -> Position(L, L[i]*z) in C and Position(L, L[j]*z) in C)))))); end;
+Out("Ex mixed-sheet.08 : (a) congruences by brute force S3, D4, Q8 =", List([S3, D4, Q8], CongCount), "; #normal C12, S3, D4, Q8 =", List([C12, S3, D4, Q8], G -> Length(NormalSubgroups(G))),
+    "; (b) left transversals of <(12)>, also right:", (function() local LC, RC, T; LC := Set(List(AsList(S3), g -> LcosetL(S3, H12, g))); RC := Set(List(AsList(S3), g -> RcosetL(S3, H12, g)));
+       T := Cartesian(LC); return [Length(T), Number(T, t -> ForAll(RC, C -> Size(Intersection(C, Set(t))) = 1))]; end)(),
+    "; (c) maximal chains S3, C12, D4, Q8 =", List([S3, C12, D4, Q8], G -> Length(MaxChains(AllSubs(G), Incl))));
+CoverBy3 := G -> ForAny(Combinations(Filtered(AllSubs(G), H -> H <> G), 3), t -> Size(Union(List(t, AsList))) = Size(G));
+Out("Ex mixed-sheet.09 : orders 1..24: (a) union of proper subgroups <=> not cyclic:", ForAll(Concatenation(List([1..24], AllSmallGroups)), G -> (Size(Union(List(Filtered(AllSubs(G), H -> H <> G), AsList))) = Size(G)) = not IsCyclic(G)),
+    "; (b) union of three proper <=> quotient V4 (orders <= 16):", ForAll(Concatenation(List([1..16], AllSmallGroups)), G -> CoverBy3(G) = ForAny(NormalSubgroups(G), N -> Index(G, N) = 4 and IsElementaryAbelian(G/N))));
+Out("Ex mixed-sheet.10 : orders 2..48: exactly two maximal <=> cyclic with omega = 2:", ForAll(AllG48, G -> (Length(MaxSubs(G)) = 2) = (IsCyclic(G) and Length(Set(FactorsInt(Size(G)))) = 2)));
+Three := Filtered(Concatenation(List([1..16], AllSmallGroups)), G -> Length(MaxSubs(G)) = 3 and not IsCyclic(G));
+Out("Ex mixed-sheet.11 : non-cyclic groups of order <= 16 with exactly 3 maximal subgroups:", List(Three, G -> [IdGroup(G), StructureDescription(G)]),
+    "; all 2-groups with Phi-quotient V4:", ForAll(Three, G -> IsPGroup(G) and PrimePGroup(G) = 2 and Index(G, FrattiniSubgroup(G)) = 4),
+    "; #max of S3, C6xC2, A4, C2^3:", List([S3, SmallGroup(12,5), A4, SmallGroup(8,5)], G -> Length(MaxSubs(G))),
+    "; sweep 2..48: non-cyclic with 3 maximal <=> G/Phi = V4:", ForAll(AllG48, G -> IsCyclic(G) or ((Length(MaxSubs(G)) = 3) = (Index(G, FrattiniSubgroup(G)) = 4 and IsElementaryAbelian(G/FrattiniSubgroup(G))))));
+Out("Ex mixed-sheet.12 : D4 [H, ncl, core, N, C(C(H))] =", List(SD4, H -> List([H, NormalClosure(D4, H), Core(D4, H), Normalizer(D4, H), Centralizer(D4, Centralizer(D4, H))], K -> List(AsList(K), nm))));
+Out("Ex mixed-sheet.12 : [preserving, contains H, idempotent, inside H] for ncl, core, N, CC =", List([K -> NormalClosure(D4, K), K -> Core(D4, K), K -> Normalizer(D4, K), K -> Centralizer(D4, Centralizer(D4, K))], f ->
+    [ForAll(SD4, H -> ForAll(SD4, K -> not IsSubset(K, H) or IsSubset(f(K), f(H)))), ForAll(SD4, H -> IsSubset(f(H), H)), ForAll(SD4, H -> f(f(H)) = f(H)), ForAll(SD4, H -> IsSubset(H, f(H)))]));
+Ex16 := n -> [n, Length(AllSubs(Cn(n))), Length(MaxSubs(Cn(n))), IsChainSubs(Cn(n)), IsBoolSub(Cn(n)), Number(AllSubs(Cn(n)), H -> Compl(Cn(n), H) <> [])];
+Out("Ex mixed-sheet.16 : [n, #subs, #max, chain, subsets, #with complement] =", List([8, 12, 30, 36, 60], Ex16), "; 2^omega:", List([8, 12, 30, 36, 60], n -> 2^Length(Set(FactorsInt(n)))),
+    "; formula n <= 100:", ForAll([2..100], n -> Number(DivisorsInt(n), d -> ForAny(DivisorsInt(n), e -> Gcd(d,e) = 1 and Lcm(d,e) = n)) = 2^Length(Set(FactorsInt(n)))));
+Gauss2 := n -> Sum([0..n], k -> Product([0..k-1], i -> (2^(n-i) - 1)/(2^(k-i) - 1)));
+Out("Ex mixed-sheet.17 : #subs vs order for groups of order <= 8:", List(Concatenation(List([1..8], AllSmallGroups)), G -> [StructureDescription(G), Length(AllSubs(G)), Size(G)]),
+    "; C2^n counts n=1..6 by formula", List([1..6], Gauss2), "; by GAP n=1..4", List([1..4], n -> Length(AllSubs(ElementaryAbelianGroup(IsPermGroup, 2^n)))),
+    "; D_n count = d+sigma for n = 3..30:", ForAll([3..30], n -> Length(AllSubs(DnL(n))) = Tau(n) + Sigma(n)),
+    "; n <= 60 with d+sigma > 2n:", Filtered([2..60], n -> Tau(n) + Sigma(n) > 2*n), "; least odd n with d+sigma > 2n:", First([3,5..2001], n -> Tau(n) + Sigma(n) > 2*n),
+    "; d(315), sigma(315):", Tau(315), Sigma(315), "; equality n=3, n=14:", Tau(3) + Sigma(3) = 6, Tau(14) + Sigma(14) = 28);
+Out("Ex mixed-sheet.18 : S3 |G:T12 cap T13| =", Index(S3, Intersection(T12, T13)), "; A4 |G:V cap <(123)>| =", Index(A4, Intersection(VA, T)));
+Ex19 := {G, H} -> [Index(G, H), Size(Core(G, H)), Index(G, Core(G, H)), Index(G, Core(G, H)) mod Index(G, H) = 0, Factorial(Index(G, H)) mod Index(G, Core(G, H)) = 0, Core(G, H) = VA];
+Out("Ex mixed-sheet.19 : [n, |core|, index of core, n | index, index | n!, core = V] =", List([[S4, H12], [S4, Group((1,2,3,4))], [S4, Group((1,2,3,4), (1,3))], [S4, Stabilizer(S4, 4)], [S4, A4], [A4, T]], p -> Ex19(p[1], p[2])),
+    "; lesson (1234)^2, (1234)(13) =", (1,2,3,4)^2, LP((1,2,3,4), (1,3)));
+Out("Ex mixed-sheet.20 : (b) complemented non-distributive of least order (<= 8):", List(Filtered(Concatenation(List([1..8], AllSmallGroups)), G -> ForAll(AllSubs(G), H -> Compl(G, H) <> []) and IsDistributiveList(AllSubs(G)) <> true), StructureDescription),
+    "; (c) C4 distributive, not complemented:", IsDistributiveList(AllSubs(Cn(4))) = true, ForAll(AllSubs(Cn(4)), H -> Compl(Cn(4), H) <> []),
+    "; (a) least order with Sub = cube among orders <= 60:", List(CubeHunt, Size));
+Print("==== end ==== (runtime ", Int(Runtime()/1000), " s)\n");

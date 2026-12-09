@@ -480,6 +480,7 @@ for q in [2,3,4,5,7,8,9] do G := SL(2,q); F := GF(q);
 P("x.grp.linear.transvections.17: (a,b) ell [q, counts, conjecture holds]: ", res);
 P("x.grp.linear.transvections.17: (c) ell_e [q, counts, conjecture holds, formula 0,1,2,4]: ", res2);
 P("x.grp.linear.transvections.17: ell_e=4 elements SL2(5): ", Filtered(BFSLen(SL(2,5), Concatenation(List([1..4], c -> [e(1,2,c,F5), e(2,1,c,F5)])))[1], g -> LeFormula(g)=4));
+TT := 0; Tset := 0; V := 0; pairs := 0; Bset := 0; Cset := 0;
 # transvection-properties: build every t_{u,f} = I + u f (u a non-zero column, f a non-zero row form with f(u) = 0)
 # and compare the set with (b) fixed space a hyperplane H and (g-I)v in H, and with (c) rank(g-I)=1, (g-I)^2=0.
 res := [];

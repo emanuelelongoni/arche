@@ -366,6 +366,22 @@ P("grp.products.internal-direct-product / internal-direct-product-equivalents", 
 P("grp.products.direct-factor-quotient", "same pairs: G/H ~ K and G/K ~ H; failures", Set(bDF));
 P("grp.products.quotient-of-internal-product", "same pairs, all N1 normal in H, N2 normal in K: N1N2 normal, G/N1N2 ~ H/N1 x K/N2; failures", Set(bQ));
 P("grp.products.coprime-normal-subgroups", "sweep |G|<=15: H,K normal, coprime, |H||K|=|G| => H cap K = 1, HK = G; failures", Set(bCP));
+# internal-product-of-many, part 1 (ii) <=> (iii), n = 3 normal subgroups, |G| <= 16
+bm := []; nm := 0; nyes := 0;
+for n in [1..16] do for G in AllSmallGroups(n) do
+  nor := NormalSubgroups(G);
+  for t in Tuples(nor, 3) do
+    nm := nm + 1;
+    if Product(List(t, Size)) <> n then continue; fi;   # then (ii) fails, and (iii) fails since trivial intersections force |H1H2H3| = |H1||H2||H3|
+    prods := Set(List(Cartesian(List(t, AsList)), x -> x[1]*x[2]*x[3]));
+    ii := Length(prods) = n and Product(List(t, Size)) = n and
+          ForAll(Combinations([1..3], 2), p -> Commute(t[p[1]], t[p[2]]));
+    iii := Length(prods) = n and Size(Intersection(t[1], t[2])) = 1 and Size(Intersection(ClosureGroup(t[1], t[2]), t[3])) = 1;
+    if ii then nyes := nyes + 1; fi;
+    if ii <> iii then Add(bm, IdGroup(G)); fi;
+  od;
+od; od;
+P("grp.products.internal-product-of-many", Concatenation("sweep |G|<=16, all ", String(nm), " triples of normal subgroups (", String(nyes), " with (ii)): (ii) mult map iso <=> (iii); failures"), Set(bm));
 Print("\n##### 03-crt.md\n");
 P("grp.products.pair-z6-and-z8", "x -> (x mod 2, x mod 3), x=0..5", List([0..5], x -> [x mod 2, x mod 3]));
 P("grp.products.pair-z6-and-z8", "x -> (x mod 2, x mod 4), x=0..7; pairs missed",
@@ -467,6 +483,50 @@ P("x.grp.products.crt.18", "f(a,b)=3a+2b: well defined/hom & f(1,17) mod 36; any
 P("x.grp.products.crt.20", "[m,n,#image, preimage size] for (2,4),(4,6),(6,9),(4,4)",
   List([[2,4],[4,6],[6,9],[4,4]], p -> [p, Length(Set(List([0..p[1]*p[2]-1], x -> [x mod p[1], x mod p[2]]))),
      Set(List(Collected(List([0..p[1]*p[2]-1], x -> [x mod p[1], x mod p[2]])), c -> c[2]))]));
+# --- sweeps of the general theorems of lesson 03
+# crt-congruences (r = 2, 3): Theta bijective for pairwise coprime moduli
+bc := 0; nc := 0;
+for m1 in [1..12] do for m2 in [1..12] do for m3 in [1..6] do
+  if Gcd(m1,m2) = 1 and Gcd(m1,m3) = 1 and Gcd(m2,m3) = 1 then
+    nc := nc + 1; M := m1*m2*m3;
+    if Length(Set([0..M-1], x -> [x mod m1, x mod m2, x mod m3])) <> M then bc := bc + 1; fi;
+  fi;
+od; od; od;
+P("grp.products.crt-congruences", Concatenation("sweep pairwise coprime m1,m2<=12, m3<=6 (", String(nc), " triples): Theta injective (so bijective); failures"), bc);
+# lcm-equals-product: lists of 2 or 3 numbers <= 15
+bl := 0;
+for t in Concatenation(Tuples([1..15], 2), Tuples([1..10], 3)) do
+  if (Lcm(t) = Product(t)) <> ForAll(Combinations(t, 2), p -> Gcd(p) = 1) then bl := bl + 1; fi;
+od;
+P("grp.products.lcm-equals-product", "sweep pairs <= 15 and triples <= 10: lcm = product <=> pairwise coprime; failures", bl);
+# product-of-cyclics-cyclic-iff: G1 x G2 for all groups of order <= 12
+SL12 := Concatenation(List([1..12], n -> List(AllSmallGroups(n), X -> Image(IsomorphismPermGroup(X)))));
+bp := [];
+for G in SL12 do for H in SL12 do
+  if IsCyclic(DirectProduct(G,H)) <> (IsCyclic(G) and IsCyclic(H) and Gcd(Size(G), Size(H)) = 1) then Add(bp, [IdGroup(G), IdGroup(H)]); fi;
+od; od;
+bp3 := 0;
+for t in Tuples([1..8], 3) do
+  W := DirectProduct(List(t, Cy));
+  if IsCyclic(W) <> ForAll(Combinations(t, 2), p -> Gcd(p) = 1) then bp3 := bp3 + 1; fi;
+od;
+P("grp.products.product-of-cyclics-cyclic-iff", "sweep G1 x G2, |Gi|<=12: cyclic <=> both cyclic, coprime orders; C_a x C_b x C_c, a,b,c<=8; failures", [Set(bp), bp3]);
+# cyclic-coprime-splitting and crt-prime-powers, d <= 60
+bs := 0;
+for d in [1..60] do
+  a := CycleFromList([1..d]); if d = 1 then a := (); fi;
+  for dd in Filtered(Combinations(DivisorsInt(d)), c -> Product(c) = d and ForAll(Combinations(c, 2), p -> Gcd(p) = 1) and not 1 in c) do
+    ai := List(dd, di -> a^(d/di));
+    ok := List(ai, Order) = dd and Size(Set(List(Cartesian(List(ai, x -> AsList(Group(x)))), Product))) = d;
+    if not ok then bs := bs + 1; fi;
+  od;
+od;
+bpp := 0;
+for n in [2..200] do
+  pp := List(Collected(FactorsInt(n)), c -> c[1]^c[2]);
+  if Length(Set([0..n-1], x -> List(pp, q -> x mod q))) <> n then bpp := bpp + 1; fi;
+od;
+P("grp.products.cyclic-coprime-splitting / crt-prime-powers", "sweep d<=60, every pairwise coprime factorisation: |a_i| = d_i and products fill <a>; n<=200: x -> (x mod p^a) injective; failures", [bs, bpp]);
 Print("\n##### 04-homs-and-automorphisms-of-products.md\n");
 # Automorphisms of G x H keeping both factors (setwise)
 OnAut := function(K, f) return Image(f, K); end;

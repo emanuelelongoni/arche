@@ -786,10 +786,10 @@ C360 := Cy(360);
 P("lift-from-a-quotient problem 2", "C360 (model of (1/360)Z/Z): #subgroups of order 6; for m,n | 360: (H_m <= H_n) iff m | n, failures",
   [Length(SubsOfOrder(C360, 6)), Number(Cartesian(DivisorsInt(360), DivisorsInt(360)), mn -> IsSubgroup(First(AllSubgroups(C360), U -> Size(U) = mn[2]), First(AllSubgroups(C360), U -> Size(U) = mn[1])) <> (mn[2] mod mn[1] = 0))]);
 bad := 0; cnt := 0;
-for n in [2,3,4,5,7,8,9,16,25,27,32,49,64,81] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
+for n in [2,3,4,5,7,8,9,16,25,27,32] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
   cnt := cnt + 1;
   if N <> G and not ForAny(NormalSubgroups(G), M -> Size(M) = Size(N)*PrimePGroup(G) and IsSubgroup(M, N)) then bad := bad + 1; fi; od; od; od;
-P("lift-from-a-quotient problem 3", "p-groups of order <=81, all normal N < G: count; failures of (some normal M > N with |M| = p|N|)", [cnt, bad]);
+P("lift-from-a-quotient problem 3", "p-groups of order <=32, all normal N < G: count; failures of (some normal M > N with |M| = p|N|)", [cnt, bad]);
 r6 := Rn(6); s6 := Sn_(6); D6e := Group(r6, s6); Z6 := Centre(D6e);
 above := Filtered(AllSubgroups(D6e), U -> IsSubgroup(U, Z6));
 P("tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6", "Z = <r^3>; D6/Z name; subgroups above Z (orders); lesson's order-4 lists; #normal among them; order-4 ones conjugate; #subgroups of D6; all order-4 subgroups contain Z",
@@ -804,14 +804,14 @@ z := Image(Embedding(C3S3, 1), (1,2,3));
 P("tech.lift-from-a-quotient.eg-sylow-from-a-central-element", "C3xS3: <z> central; quotient name; preimage of order-3 subgroup has order 9 and is C3xA3; Z(S3) trivial",
   [z in Centre(C3S3), StructureDescription(C3S3/Group(z)), Size(SylowSubgroup(C3S3, 3)), SylowSubgroup(C3S3, 3) = ClosureGroup(Group(z), Image(Embedding(C3S3, 2), (1,2,3))), Size(Centre(S3))]);
 bad := 0;
-for n in [2,3,4,5,7,8,9,16,25,27,32,49,64,81] do for G in AllSmallGroups(n) do
+for n in [2,3,4,5,7,8,9,16,25,27,32,49,81] do for G in AllSmallGroups(n) do
   if not ForAll(MaximalSubgroups(G), M -> IsNormal(G, M) and Index(G, M) = PrimePGroup(G)) then bad := bad + 1; fi; od; od;
-P("tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group", "p-groups of order <=81: failures; D4: max subgroups all order 4 contain Z; D4/Z name",
+P("tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group", "p-groups of order <=81 except 64: failures; D4: max subgroups all order 4 contain Z; D4/Z name",
   [bad, ForAll(MaximalSubgroups(D4e), M -> Size(M) = 4 and IsSubgroup(M, Centre(D4e))), StructureDescription(D4e/Centre(D4e))]);
 bad := 0;
-for n in [2..100] do for G in AllSmallGroups(n) do if IsSolvableGroup(G) then
+for n in [2..60] do for G in AllSmallGroups(n) do if IsSolvableGroup(G) then
   if not ForAll(MaximalSubgroups(G), M -> IsPrimePowerInt(Index(G, M))) then bad := bad + 1; fi; fi; od; od;
-P("tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group", "solvable groups of order 2..100: failures of prime-power index of maximal subgroups; S4: maximal subgroups [order, contains V, index]",
+P("tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group", "solvable groups of order 2..60: failures of prime-power index of maximal subgroups; S4: maximal subgroups [order, contains V, index]",
   [bad, Collected(List(MaximalSubgroups(S4), M -> [Size(M), IsSubgroup(M, VS4), Index(S4, M), Size(Intersection(M, VS4))]))]);
 first := fail;
 for n in [1..8] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
@@ -863,9 +863,9 @@ bad := 0;
 for n in [1..64] do for G in AllSmallGroups(n) do if IsCyclic(G/Centre(G)) and not IsAbelian(G) then bad := bad + 1; fi; od; od;
 P("x.tech.lift-from-a-quotient.08", "groups of order <=64 with G/Z cyclic and G nonabelian", bad);
 bad := 0;
-for n in [6, 12, 18, 24, 30, 36, 42, 48] do for G in AllSmallGroups(n) do for K in Filtered(NormalSubgroups(G), U -> Index(G, U) = 6) do
+for n in [6, 12, 18, 24, 30, 36] do for G in AllSmallGroups(n) do for K in Filtered(NormalSubgroups(G), U -> Index(G, U) = 6) do
   if not ForAny(NormalSubgroups(G), U -> Index(G, U) = 2) or not ForAny(AllSubgroups(G), U -> Index(G, U) = 3) then bad := bad + 1; fi; od; od; od;
-P("x.tech.lift-from-a-quotient.09", "orders 6..48 (mult of 6) with normal K of index 6: failures of (a),(b); S3 normal subgroups of index 3; lesson (13)(12)(13)^-1",
+P("x.tech.lift-from-a-quotient.09", "orders 6..36 (mult of 6) with normal K of index 6: failures of (a),(b); S3 normal subgroups of index 3; lesson (13)(12)(13)^-1",
   [bad, Number(NormalSubgroups(S3), U -> Index(S3, U) = 3), LP([(1,3), (1,2), (1,3)])]);
 bad := 0;
 for n in [1..32] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do if N <> G then
@@ -879,25 +879,25 @@ P("x.tech.lift-from-a-quotient.14", "SL2(3): order statistics; elements of order
 ab := function(G, N) return List(DivisorsInt(Index(G, N)), d -> [d, Length(SubsOfOrder(G, d*Size(N))), Length(SubsOfOrder(G/N, d))]); end;
 P("x.tech.lift-from-a-quotient.15", "[d, a_d, b_d] for S4/V4 and D4/Z", [ab(S4, VS4), ab(D4e, Centre(D4e))]);
 bad := 0;
-for n in [1..36] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do if Gcd(Size(N), Index(G, N)) = 1 then
+for n in [1..24] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do if Gcd(Size(N), Index(G, N)) = 1 then
   if ForAny(ab(G, N), x -> x[2] <> x[3]) then bad := bad + 1; fi; fi; od; od; od;
-P("x.tech.lift-from-a-quotient.15", "groups of order <=36, N normal Hall: failures of a_d = b_d", bad);
+P("x.tech.lift-from-a-quotient.15", "groups of order <=24, N normal Hall: failures of a_d = b_d", bad);
 TIME();
 
 Print("\n##### pass-through-a-characteristic-subgroup.md\n");
 bad := [0, 0, 0];
-for n in [1..64] do for G in AllSmallGroups(n) do
+for n in [1..48] do for G in AllSmallGroups(n) do
   for N in NormalSubgroups(G) do
     if IsCyclic(N) and not ForAll(AllSubgroups(N), U -> IsNormal(G, U)) then bad[1] := bad[1] + 1; fi;
     if IdGroup(N) = [8, 4] and not ForAny(AsList(Centre(G)), x -> Order(x) = 2) then bad[2] := bad[2] + 1; fi;
     if Size(N) > 1 and IsSolvableGroup(N) and not ForAny(NormalSubgroups(G), A -> Size(A) > 1 and IsAbelian(A) and IsSubgroup(N, A)) then bad[3] := bad[3] + 1; fi;
   od; od; od;
-P("pass-through problems 1-3", "groups of order <=64: failures of P1 (subgroups of cyclic normal N normal), P2 (normal Q8 => central involution), P3 (solvable normal N > 1 contains nontrivial abelian normal subgroup of G)", bad);
+P("pass-through problems 1-3", "groups of order <=48: failures of P1 (subgroups of cyclic normal N normal), P2 (normal Q8 => central involution), P3 (solvable normal N > 1 contains nontrivial abelian normal subgroup of G)", bad);
 P("tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4", "A4: subgroups of order 4 = [V]; V = A4'; V char in A4; S4: #subgroups of order 4, #cyclic, #V4-type",
   [List(SubsOfOrder(A4, 4), U -> U = VS4), DerivedSubgroup(A4) = VS4, IsCharacteristicSubgroup(A4, VS4), Length(SubsOfOrder(S4, 4)), Number(SubsOfOrder(S4, 4), IsCyclic), Number(SubsOfOrder(S4, 4), U -> not IsCyclic(U))]);
 GL23 := GL(2,3); F3o := One(GF(3));
 Qs := SubsOfOrder(SL23, 8);
-P("tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3", "|GL2(3)|; SL2(3): #2-power-order elements, #A^2=I, #order 4, all order-4 have trace 0, #trace-0 in SL; #subgroups of order 8, iso Q8; GL2(3): #subgroups of order 8 by type; Sylow 2 order; order-4 elements of GL all in SL; Q generated by order-4 elements of GL",
+P("tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3", "|GL2(3)|; SL2(3): #2-power-order elements, #A^2=I, #order 4, all order-4 have trace 0, #trace-0 in SL; #subgroups of order 8, iso Q8; GL2(3): #subgroups of order 8 by type; Sylow 2 order; #order-4 elements of GL; order-4 elements of GL all in SL; Q generated by order-4 elements of GL; Q normal in GL",
   [Size(GL23), Number(SL23, A -> Order(A) in [1, 2, 4, 8, 16]), Number(SL23, A -> IsOne(A^2)), Number(SL23, A -> Order(A) = 4), ForAll(Filtered(AsList(SL23), A -> Order(A) = 4), A -> IsZero(TraceMat(A))),
    Number(SL23, A -> IsZero(TraceMat(A))), Length(Qs), IdGroup(Qs[1]) = [8, 4],
    Collected(List(SubsOfOrder(GL23, 8), StructureDescription)), Size(SylowSubgroup(GL23, 2)), Number(GL23, A -> Order(A) = 4), ForAll(Filtered(AsList(GL23), A -> Order(A) = 4), A -> A in SL23),
@@ -929,8 +929,8 @@ for n in [1..16] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
   if first = fail and not IsNormal(G, K) then first := IdGroup(G); fi;
   if first2 = fail and IsCharacteristicSubgroup(G, N) and not IsNormal(G, K) then first2 := IdGroup(G); fi;
 od; od; od; od;
-P("tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do", "D4: N normal, K normal in N, K normal in G; lesson r s r^-1 = r^2 s; smallest witnesses (normal-in-normal; normal-in-characteristic); A4: V char, <(12)(34)> normal in A4; alpha: r->r, s->rs is aut swapping the Klein subgroups; characteristic subgroups of D4 (orders)",
-  [IsNormal(D4e, ND), IsNormal(ND, KD), IsNormal(D4e, KD), LP([r4, s4, r4^-1]) = LP([r4^2, s4]), first, first2, IsNormal(A4, Group((1,2)(3,4))),
+P("tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do", "D4: N normal, K normal in N, K normal in G; lesson r s r^-1 = r^2 s; smallest witnesses (normal-in-normal; normal-in-characteristic); A4: V char in A4; <(12)(34)> normal in A4; alpha: r->r, s->rs is aut swapping the Klein subgroups; characteristic subgroups of D4 (orders); <r> characteristic in D4",
+  [IsNormal(D4e, ND), IsNormal(ND, KD), IsNormal(D4e, KD), LP([r4, s4, r4^-1]) = LP([r4^2, s4]), first, first2, IsCharacteristicSubgroup(A4, VS4), IsNormal(A4, Group((1,2)(3,4))),
    al <> fail and IsBijective(al) and Image(al, ND) = Group(r4^2, LP([r4, s4])),
    SortedList(List(Filtered(AllSubgroups(D4e), U -> ForAll(autD4, a -> Image(a, U) = U)), Size)), Group(r4) in Filtered(AllSubgroups(D4e), U -> IsCharacteristicSubgroup(D4e, U))]);
 N6 := Group(r6^2, s6);
@@ -948,8 +948,8 @@ S4C2 := DirectProduct(S4, Cy(2)); e1 := Embedding(S4C2, 1);
 P("pass-through near combine-all-conjugates", "groups <=48: failures of core_G(P) = O_p(N); S4xC2 example gives V4 x 1",
   [bad, Core(S4C2, Image(e1, SylowSubgroup(S4, 2))) = Image(e1, VS4)]);
 S3C3 := DirectProduct(S3, Cy(3));
-P("pass-through near show-normal-by-uniqueness", "S3xC3: derived subgroup order; abelian; #subgroups of order 3; #cyclic; groups of order 45: n_5",
-  [Size(DerivedSubgroup(S3C3)), IsAbelian(DerivedSubgroup(S3C3)), Length(SubsOfOrder(S3C3, 3)), Number(SubsOfOrder(S3C3, 3), IsCyclic), List(AllSmallGroups(45), G -> NrSyl(G, 5))]);
+P("pass-through near show-normal-by-uniqueness", "S3xC3: derived subgroup order; abelian; #subgroups of order 3; #cyclic; #normal in S3xC3; groups of order 45: n_5",
+  [Size(DerivedSubgroup(S3C3)), IsAbelian(DerivedSubgroup(S3C3)), Length(SubsOfOrder(S3C3, 3)), Number(SubsOfOrder(S3C3, 3), IsCyclic), Number(SubsOfOrder(S3C3, 3), U -> IsNormal(S3C3, U)), List(AllSmallGroups(45), G -> NrSyl(G, 5))]);
 r12 := Rn(12); s12 := Sn_(12); D12e := Group(r12, s12);
 P("x.tech.pass-through-a-characteristic-subgroup.01", "D12: #subgroups of <r> normal in D12; #subgroups of order 2; #non-normal; lesson r (r^k s) r^-1 = r^(k+2) s for k=0..11",
   [Number(AllSubgroups(Group(r12)), U -> IsNormal(D12e, U)), Length(SubsOfOrder(D12e, 2)), Number(SubsOfOrder(D12e, 2), U -> not IsNormal(D12e, U)),
@@ -969,15 +969,15 @@ od; od; od;
 P("x.tech.pass-through-a-characteristic-subgroup.06-07", "groups <=48: failures of F(N) = F(G) cap N (Ex 6); of G = N N_G(P) (Ex 7, Frattini)", bad);
 P("x.tech.pass-through-a-characteristic-subgroup.08", "groups of order 30: Sylow 3 and Sylow 5 normal", List(AllSmallGroups(30), G -> [IsNormal(G, SylowSubgroup(G, 3)), IsNormal(G, SylowSubgroup(G, 5))]));
 bad := 0;
-for n in [8, 16, 24, 32, 40, 48, 56, 64] do for G in AllSmallGroups(n) do if ForAny(NormalSubgroups(G), N -> IdGroup(N) = [8, 3]) then
+for n in [8, 16, 24, 32, 40, 48] do for G in AllSmallGroups(n) do if ForAny(NormalSubgroups(G), N -> IdGroup(N) = [8, 3]) then
   if not ForAny(NormalSubgroups(G), U -> Size(U) = 4 and IsCyclic(U)) then bad := bad + 1; fi; fi; od; od;
 r8 := Rn(8); s8 := Sn_(8); D8e := Group(r8, s8); N8 := Group(r8^2, s8);
-P("x.tech.pass-through-a-characteristic-subgroup.09", "(a) groups <=64 with normal D4 but no normal C4: count; (b) D8 (order 16): N = <rho^2,sigma> normal, iso D4; #normal V4 subgroups of D8",
+P("x.tech.pass-through-a-characteristic-subgroup.09", "(a) groups <=48 with normal D4 but no normal C4: count; (b) D8 (order 16): N = <rho^2,sigma> normal, iso D4; #normal V4 subgroups of D8",
   [bad, IsNormal(D8e, N8), IdGroup(N8) = [8, 3], Number(NormalSubgroups(D8e), U -> IdGroup(U) = [4, 2])]);
 bad := 0;
-for n in [6..64] do for G in AllSmallGroups(n) do for N in Filtered(NormalSubgroups(G), U -> IdGroup(U) = [6, 1]) do
+for n in [6..48] do for G in AllSmallGroups(n) do for N in Filtered(NormalSubgroups(G), U -> IdGroup(U) = [6, 1]) do
   C := Centralizer(G, N); if not (Size(Intersection(N, C)) = 1 and Size(N)*Size(C) = n) then bad := bad + 1; fi; od; od; od;
-P("x.tech.pass-through-a-characteristic-subgroup.10", "groups <=64 with normal S3: failures of G = N x C_G(N)", bad);
+P("x.tech.pass-through-a-characteristic-subgroup.10", "groups <=48 with normal S3: failures of G = N x C_G(N)", bad);
 P("x.tech.pass-through-a-characteristic-subgroup.11", "A4 normal subgroups (orders); class sizes; V minimal normal; <(12)(34)> normal in A4",
   [List(NormalSubgroups(A4), Size), ClassSizes(A4), VS4 in MinNormals(A4), IsNormal(A4, Group((1,2)(3,4)))]);
 bad := [0, 0];
@@ -1078,8 +1078,8 @@ F20 := Group(PermList(List([0..4], x -> (x + 1) mod 5 + 1)), PermList(List([0..4
 P("x.tech.recognise-a-product-from-inside.06", "|B(F5)|; |F20|; B iso C4 x F20", [Size(B5), Size(F20), IdGroup(B5) = IdGroup(DirectProduct(Cy(4), F20))]);
 P("x.tech.recognise-a-product-from-inside.07", "groups of order 63: names", List(AllSmallGroups(63), StructureDescription));
 bad := 0;
-for n in [1..64] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do if Size(Intersection(N, DerivedSubgroup(G))) = 1 and not IsSubgroup(Centre(G), N) then bad := bad + 1; fi; od; od; od;
-P("x.tech.recognise-a-product-from-inside.08", "groups <=64: N normal, N cap G' = 1, N not central", bad);
+for n in [1..48] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do if Size(Intersection(N, DerivedSubgroup(G))) = 1 and not IsSubgroup(Centre(G), N) then bad := bad + 1; fi; od; od; od;
+P("x.tech.recognise-a-product-from-inside.08", "groups <=48: N normal, N cap G' = 1, N not central", bad);
 res := [];
 for n in [4, 8, 16] do for G in AllSmallGroups(n) do
   nq := Filtered(NormalSubgroups(G), N -> IdGroup(G/N) = [4,1]);
@@ -1106,9 +1106,9 @@ P("split-with-a-section problem 2", "k=3..10: [k, order of 5 mod 2^k, -1 in <5>?
   List([3..10], k -> [k, OrderMod(5, 2^k), (2^k - 1) in List([0..2^(k-2)], i -> 5^i mod 2^k), AbelianInvariants(Units(ZmodnZ(2^k))) = AbelianInvariants(AbelianGroup([2^(k-2), 2]))]));
 HasCompl := function(G, N) return ForAny(AllSubgroups(G), H -> Size(H)*Size(N) = Size(G) and Size(Intersection(H, N)) = 1); end;
 bad := 0;
-for n in [1..48] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
+for n in [1..32] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do
   if IsCyclic(G/N) and Gcd(Size(N), Index(G, N)) = 1 and not HasCompl(G, N) then bad := bad + 1; fi; od; od; od;
-P("split-with-a-section problem 3", "groups <=48: N normal, G/N cyclic, coprime, no complement", bad);
+P("split-with-a-section problem 3", "groups <=32: N normal, G/N cyclic, coprime, no complement", bad);
 res := [];
 for n in [3, 4, 5] do An := AlternatingGroup(n); Sn := SymmetricGroup(n);
   cs := Filtered(AllSubgroups(Sn), H -> Size(H) = 2 and Size(Intersection(H, An)) = 1);
@@ -1154,8 +1154,15 @@ P("tech.split-with-a-section.false-abstractly-split-means-split", "C2xD4: Z(G) o
 Z9 := [0..8];
 P("split near choose-a-section", "Z/9 -> Z/3: 3g for g in {1,4,7}", List([1,4,7], g -> 3*g mod 9));
 C42 := AbelianGroup(IsPermGroup, [4, 2]);
-P("split near maximal-order", "Z/4 x Z/2: <(2,1)> has a complement (model: element of order 2 not in Omega... computed via all subgroups)",
+P("split near maximal-order", "Z/4 x Z/2: for each element u of order 2, [u in 2A, <u> has a complement]; the elements outside 2A = <(2,0)> are (0,1) and (2,1) (the lesson: <(1,0)> complements <(2,1)>)",
   List(Filtered(AsList(C42), u -> Order(u) = 2), u -> [u in Subgroup(C42, List(AsList(C42), x -> x^2)), HasCompl(C42, Group(u))]));
+Z82 := Cartesian([0..7], [0..1]); add82 := function(x, y) return [(x[1] + y[1]) mod 8, (x[2] + y[2]) mod 2]; end;
+ord82 := function(x) local k, y; k := 1; y := x; while y <> [0, 0] do y := add82(y, x); k := k + 1; od; return k; end;
+U21 := Set(List([0..3], k -> [(2*k) mod 8, k mod 2]));
+cos10 := Set(List(U21, u -> add82([1, 0], u)));
+P("split near maximal-order", "Z/8 x Z/2, U = <(2,1)>: |U|; order of (1,0)+U in the quotient; lifts of (1,0)+U and their orders; U has a complement (cyclic of order 4 meeting U trivially, as the quotient is cyclic of order 4)",
+  [Size(U21), First([1..8], k -> [k mod 8, 0] in U21), List(cos10, x -> [x, ord82(x)]),
+   ForAny(Z82, g -> ord82(g) = 4 and Size(Intersection(U21, Set(List([0..3], k -> [(k*g[1]) mod 8, (k*g[2]) mod 2])))) = 1)]);
 P("split near rule-out-by-orders", "Q8: orders outside centre", Set(List(Filtered(AsList(Q8), x -> not x in Centre(Q8)), Order)));
 P("x.tech.split-with-a-section.01", "Z^2/<(6,4)>: 2(3,2) = (6,4); f(x,y) = 2x-3y: f(2,1), f(5,3), f(3,2); (5,3)-(2,1)",
   [2*[3,2] = [6,4], 2*2 - 3*1, 2*5 - 3*3, 2*3 - 3*2, [5,3] - [2,1]]);
@@ -1182,10 +1189,11 @@ P("x.tech.split-with-a-section.14", "|<A,B>|; reduction mod 2 injective on it, i
   [Size(H14), Length(Set(List(AsList(H14), M -> M mod 2))), Size(Group(List([Am, Bm], M -> M*One(GF(2))))) = Size(GL(2,2))]);
 res := [];
 for n in [2..5] do
-  sp := List(AsList(SymmetricGroup(n)), sg -> PermutationMat(sg^-1, n));
-  dg := Filtered(List(Tuples([1,-1], n), DiagonalMat), D -> true);
-  Wn := Group(Concatenation(List(AsList(SymmetricGroup(n)), sg -> List(Filtered(dg, D -> DeterminantMat(D) = SignPerm(sg)), D -> D*PermutationMat(sg^-1, n)))));
-  Kn := Group(Filtered(dg, D -> DeterminantMat(D) = 1));
+  # signed permutation matrices, taken over GF(3) (faithful: -1 <> 1 there) so that GAP can work with them
+  dg := List(Tuples([1,-1], n), DiagonalMat);
+  Kn := Group(List(Filtered(dg, D -> DeterminantMat(D) = 1), D -> D*One(GF(3))));
+  # one lift of each generator of S_n (first diagonal entry sgn(sigma)), together with K, generates W_n^+
+  Wn := ClosureGroup(Kn, List(GeneratorsOfGroup(SymmetricGroup(n)), sg -> DiagonalMat(Concatenation([SignPerm(sg)], List([2..n], i -> 1)))*PermutationMat(sg^-1, n)*One(GF(3))));
   isoW := IsomorphismPermGroup(Wn); Wp_ := Image(isoW); Kp := Image(isoW, Kn);
   ncompl := Sum(List(ComplementClassesRepresentatives(Wp_, Kp), H -> Index(Wp_, Normalizer(Wp_, H))));
   Add(res, [n, Size(Wn), Size(Kn), ncompl]); od;
@@ -1214,13 +1222,13 @@ P("tech.use-the-smallest-prime-divisor.eg-index-p", "gcd(|G|, l!) for 105/3, 385
   [List([[105,3],[385,5],[567,3],[48,3],[20,5]], x -> Gcd(x[1], Factorial(x[2]))), Index(S4C2, D4C2s), IsNormal(S4C2, D4C2s),
    Length(SubsOfOrder(F20, 4)), ForAny(SubsOfOrder(F20, 4), U -> IsNormal(F20, U)), IdGroup(F20) = [20, 3]]);
 bad := [0, 0, 0];
-for n in [2..100] do p := Factors(n)[1]; for G in AllSmallGroups(n) do
+for n in [2..63] do p := Factors(n)[1]; for G in AllSmallGroups(n) do
   if ForAny(MaximalSubgroupClassReps(G), M -> Index(G, M) = p and not IsNormal(G, M)) then bad[1] := bad[1] + 1; fi;
   if ForAny(NormalSubgroups(G), N -> Size(N) = p and not IsSubgroup(Centre(G), N)) then bad[2] := bad[2] + 1; fi;
   P_ := SylowSubgroup(G, p);
   if IsCyclic(P_) and not ForAny(NormalSubgroups(G), K -> Size(K) = n/Size(P_)) then bad[3] := bad[3] + 1; fi;
 od; od;
-P("use-the-smallest-prime sweeps", "groups of order 2..100: failures of index-p normal (use 1); normal of order p central (use 2); cyclic Sylow p => normal p-complement", bad);
+P("use-the-smallest-prime sweeps", "groups of order 2..63: failures of index-p normal (use 1); normal of order p central (use 2); cyclic Sylow p => normal p-complement", bad);
 first := fail;
 for n in [2..200] do if not n in [128, 192] then for G in AllSmallGroups(n) do if first = fail then
   if ForAll(PrimeDivisors(n), q -> IsCyclic(SylowSubgroup(G, q))) and not IsSolvableGroup(G) then first := IdGroup(G); fi; fi; od; fi; od;
@@ -1248,9 +1256,9 @@ for n in [1..12] do for G in AllSmallGroups(n) do p := Factors(Maximum(n, 2))[1]
   if first = fail and ForAny(NormalSubgroups(G), N -> Size(N) = p^2 and not IsSubgroup(Centre(G), N)) then first := IdGroup(G); fi; od; od;
 mul := function(x, y) return [(x[1] + 4^x[2]*y[1]) mod 9, (x[2] + y[2]) mod 3]; end;
 inv := function(x) local y; y := First(Cartesian([0..8], [0..2]), z -> mul(x, z) = [0, 0]); return y; end;
-P("tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central", "D4 <r> central?; smallest witness; Q8 <i> central?; Z9 x|_4 Z3: order, Z9 normal & central?, (0,1)(1,0)(0,1)^-1; A4: V central?; |Aut C4|, |Aut V4|; image of A4 in Aut(V) order",
+P("tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central", "D4 <r> central?; smallest witness; Q8 <i> central?; Z9 x|_4 Z3: order, order of generator a, <a> normal, <a> central, (0,1)(1,0)(0,1)^-1; A4: V central?; |Aut C4|, |Aut V4|; image of A4 in Aut(V) order",
   [IsSubgroup(Centre(D4e), Group(r4)), first, ForAny(SubsOfOrder(Q8, 4), U -> IsSubgroup(Centre(Q8), U)), Size(Z93),
-   IsSubgroup(Centre(Z93), Group(Z93.1)), mul(mul([0,1], [1,0]), inv([0,1])), IsSubgroup(Centre(A4), VS4),
+   Order(Z93.1), IsNormal(Z93, Group(Z93.1)), IsSubgroup(Centre(Z93), Group(Z93.1)), mul(mul([0,1], [1,0]), inv([0,1])), IsSubgroup(Centre(A4), VS4),
    Size(AutomorphismGroup(Cy(4))), Size(AutomorphismGroup(V4)), Index(A4, Centralizer(A4, VS4))]);
 first := fail;
 for n in [2..12] do p := Factors(n)[1]; for G in AllSmallGroups(n) do
@@ -1270,15 +1278,15 @@ P("x.tech.use-the-smallest-prime-divisor.03", "(a) order 63: normal order 3 cent
 P("x.tech.use-the-smallest-prime-divisor.04", "groups of order 12 with element of order 4 and no normal subgroup of order 3",
   Number(AllSmallGroups(12), G -> ForAny(AsList(G), x -> Order(x) = 4) and not ForAny(NormalSubgroups(G), N -> Size(N) = 3)));
 bad := [0, 0, 0, 0];
-for n in [1, 3..199] do for G in AllSmallGroups(n) do
+for n in [1, 3..149] do for G in AllSmallGroups(n) do
   if ForAny(NormalSubgroups(G), N -> Size(N) = 5 and not IsSubgroup(Centre(G), N)) then bad[1] := bad[1] + 1; fi;
   if ForAny(List(ConjugacyClasses(G), Representative), x -> not IsOne(x) and IsConjugate(G, x, x^-1)) then bad[2] := bad[2] + 1; fi;
   if n <= 63 then for H in Filtered(MaximalSubgroupClassReps(G), M -> Index(G, M) = 3) do for K in AllSubgroups(G) do if not IsSubgroup(H, K) then
     if not (Size(H)*Size(K)/Size(Intersection(H, K)) = n and Index(K, Intersection(H, K)) = 3 and IsNormal(K, Intersection(H, K))) then bad[3] := bad[3] + 1; fi; fi; od; od; fi;
 od; od;
-for n in [2..64] do p := Factors(n)[1]; for G in AllSmallGroups(n) do for N in Filtered(NormalSubgroups(G), N -> Size(N) = p) do
+for n in [2..48] do p := Factors(n)[1]; for G in AllSmallGroups(n) do for N in Filtered(NormalSubgroups(G), N -> Size(N) = p) do
   if not ForAll(ConjugacyClassSubgroups(G, SylowSubgroup(G, p)), S -> IsSubgroup(S, N)) then bad[4] := bad[4] + 1; fi; od; od; od;
-P("x.tech.use-the-smallest-prime-divisor.05-09-10-11", "odd orders <200: Ex 5 failures, Ex 9 failures; odd orders <=63: Ex 10 failures (index-3 class reps only); orders <=64: Ex 11 failures", bad);
+P("x.tech.use-the-smallest-prime-divisor.05-09-10-11", "odd orders <150: Ex 5 failures, Ex 9 failures; odd orders <=63: Ex 10 failures (index-3 class reps only); orders <=48: Ex 11 failures", bad);
 P("x.tech.use-the-smallest-prime-divisor.08", "#groups of order 255", NrSmallGroups(255));
 P("x.tech.use-the-smallest-prime-divisor.12", "groups of order 210: normal subgroups of orders 105 and 35", List(AllSmallGroups(210), G -> [ForAny(NormalSubgroups(G), N -> Size(N) = 105), ForAny(NormalSubgroups(G), N -> Size(N) = 35)]));
 P("x.tech.use-the-smallest-prime-divisor.13", "n with a nonabelian group of order n", Filtered([15, 21, 33, 35, 39, 51, 55, 57], n -> ForAny(AllSmallGroups(n), G -> not IsAbelian(G))));

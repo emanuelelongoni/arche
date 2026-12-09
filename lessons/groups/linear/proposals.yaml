@@ -15,6 +15,16 @@ techniques:
     move: To show that two objects lie in different orbits (or two elements in different double cosets), find a number or a list of numbers that is unchanged by every element of the acting group, such as a rank or the dimension of an intersection, and compute it on both; to show the invariant is complete, compute it on one representative of each orbit.
     instances: [grp.linear.bruhat.proof-ranks-of-corner-submatrices, grp.linear.bruhat.proof-relative-position-of-two-flags, x.grp.linear.borel-and-bruhat.02, x.grp.linear.borel-and-bruhat.08, grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane, grp.linear.cross-ratio]
     near: [tech.distinguish-by-an-invariant, tech.track-a-parity-invariant, tech.restrict-the-action-to-a-subgroup]
+  - id: tech.iwasawa-criterion
+    name: Reach for Iwasawa's criterion
+    move: To list the normal subgroups of a group or to prove it simple, find a primitive action and an abelian (or solvable) normal subgroup of a point stabiliser whose conjugates generate the group; every normal subgroup then lies in the kernel or contains the derived subgroup, and a perfect group is simple modulo the kernel.
+    instances: [grp.linear.a5-by-iwasawa.proof-check-the-hypotheses, grp.linear.eg-s4-on-three-points, grp.linear.eg-frobenius-group-of-order-20, x.grp.linear.iwasawa.10, x.grp.linear.iwasawa.15, x.grp.linear.iwasawa.16, grp.linear.psl-simple]
+    near: [tech.build-normal-subgroups-from-classes, tech.catch-one-generator-and-conjugate, tech.supplement-a-maximal-subgroup]
+  - id: tech.blocks-are-unions-of-suborbits
+    name: A block is a union of orbits of the point stabiliser
+    move: To decide whether a transitive action is primitive, find the orbits of a point stabiliser G_x; a block containing x is a union of some of them, and it must look the same from each of its points, which leaves few candidates to exclude by size or by a short chain of three points.
+    instances: [x.grp.linear.projective-space.14, x.grp.linear.iwasawa.15, x.grp.linear.iwasawa.16]
+    near: [tech.use-orbits-of-a-normal-subgroup-as-blocks, tech.supplement-a-maximal-subgroup, tech.restrict-the-action-to-a-subgroup]
 cross_cluster_proofs: []
 cross_links:
   - from: x.grp.linear.projective-line.18
@@ -33,6 +43,18 @@ cross_links:
     rel: illuminates
     to: grp.sylow.sylow-of-gl
     reason: The exercise proves, for F_q, that U_n(F_q) is a Sylow p-subgroup of GL_n(F_q), which is the statement of that unit; it could be cited there as a worked instance.
+  - from: grp.linear.normal-subgroups-of-primitive-groups
+    rel: equivalent-to
+    to: grp.permutations.normal-subgroup-of-primitive-group
+    reason: Lesson 09-iwasawa proves, under the grp.linear ids its blueprint entry gives, that a normal subgroup of a primitive group fixes every point or is transitive and that 2-transitive actions are primitive; it also proves grp.permutations.primitive-iff-stabiliser-maximal as grp.linear.primitive-iff-maximal-stabiliser. The orchestrating session may choose one owner for each.
+  - from: grp.linear.transitive-subgroup-factorisation
+    rel: specialises
+    to: grp.actions.transitive-subgroup-factorisation
+    reason: The blueprint entry for iwasawa plans a unit that lesson 04 of grp.actions already owns in a fuller form; lesson 09-iwasawa keeps the planned id with one direction and one proof and cites the actions unit.
+  - from: grp.linear.a5-by-iwasawa
+    rel: equivalent-to
+    to: grp.permutations.a5-simple
+    reason: A third proof that A_5 is simple, by Iwasawa's criterion; Exercises 15 and 16 of lesson 09-iwasawa extend it to A_n for n at least 6 and find the normal subgroups of S_n (grp.permutations.an-simple, grp.permutations.normal-subgroups-of-sn).
 disputed: []
 requests:
   - what: >
@@ -70,4 +92,12 @@ requests:
       cite planned but unwritten units of the cluster by id in backticks rather than in
       double square brackets. Either load a cluster's plan.yaml in the gate or adopt
       plan.yaml as the cluster's blueprint.
+  - what: >
+      Lesson 09-iwasawa adds a convention that is not in the conventions block of plan.yaml
+      and that its writer may not record in the cluster README: in that lesson a primitive
+      action is by definition transitive on a set with at least two points. Without the
+      condition "G/K is simple" fails for the trivial group on one point, and "primitive iff
+      the point stabiliser is maximal" fails too. Lesson 07 states the definition without
+      the condition and uses it only where there are at least two points. Please record the
+      convention in README.md, or rule otherwise.
 notes: []

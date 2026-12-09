@@ -576,7 +576,7 @@ P("grp.homs.false-normal-upstairs-from-relative", "(13)(12)(13)^-1; (34)(123)(34
   [L((1,3),(1,2),(1,3)^-1), L((3,4),(1,2,3),(3,4)^-1), IsNormal(H6, Group((1,2,3))), IsNormal(S4, Group((1,2,3)))]);
 P("grp.homs.false-third-without-containment", "C6: N=<a^3>, M=<a^2>: |MN|, |G/M|", [Size(ClosureGroup(Group(Z6.1^3), Group(Z6.1^2))), 6/3]);
 Md := Group(r6^3, s6);
-P("grp.homs.false-third-without-normal-middle", "D6: N=Z, M={e,r^3,s,r^3 s}: |M|, M normal?, M/N normal in D6/N?, [D6:M], r s r^-1 (lesson) in M?",
+P("grp.homs.false-third-without-normal-middle", "D6: N=Z, M={e,r^3,s,r^3 s}: |M|, M normal?, M/N normal in D6/N?, [D6:M], r s r^-1 (lesson) in M?, r s r^-1 = r^2 s?",
   [Size(Md), IsNormal(D6,Md), IsNormal(Image(NaturalHomomorphismByNormalSubgroup(D6,Centre(D6))), Image(NaturalHomomorphismByNormalSubgroup(D6,Centre(D6)), Md)), Index(D6,Md), L(r6,s6,r6^-1) in Md, L(r6,s6,r6^-1) = L(r6^2,s6)]);
 P("grp.homs.false-third-without-normal-middle", "witness with N nontrivial: smallest |G| (sweep <=12) having N<M, N normal, M/N not normal in G/N",
   First([1..12], n->ForAny(AllSmallGroups(n), G->ForAny(Filtered(NormalSubgroups(G), N->Size(N)>1), function(N) local h, Q;
@@ -1437,7 +1437,7 @@ P("x.grp.homs.simple-groups.04", "(a) least order of witness; (b) least order of
   [First([1..20], n -> ForAny(AllSmallGroups(n), Ex4)), First([1..20], n -> ForAny(AllSmallGroups(n), G -> not IsAbelian(G) and Ex4(G)))]);
 P("x.grp.homs.simple-groups.05", "(a) |Hom(A5,S4)|; (b) image sizes of Hom(A5,S5)",
   [Length(AllHomomorphismClasses(A5, S4c)), Set(List(AllHomomorphismClasses(A5, SymmetricGroup(5)), f -> Size(Image(f))))]);
-P("x.grp.homs.simple-groups.06", "(a) V4 not cyclic; (c) C4 has x^2<>e; (d) C6", [IsCyclic(ElementaryAbelianGroup(4)), ForAll(AsList(CyclicGroup(IsPermGroup,4)), x -> x^2 = ()), IsPrimePowerInt(6)]);
+P("x.grp.homs.simple-groups.06", "(a) is V4 cyclic?; (c) does every x in C4 have x^2 = e?; (d) is 6 a prime power?", [IsCyclic(ElementaryAbelianGroup(4)), ForAll(AsList(CyclicGroup(IsPermGroup,4)), x -> x^2 = ()), IsPrimePowerInt(6)]);
 P("x.grp.homs.simple-groups.10", "(a) S3 max normal count; (b) A5 nonabelian: (123)(12)(45), (12)(45)(123) lesson; (d) finite |G|<=48 with exactly two maximal subgroups noncyclic: count; C6 max sub orders",
   [Length(MaxNormals(SymmetricGroup(3))), L((1,2,3),(1,2)(4,5)), L((1,2)(4,5),(1,2,3)),
    Number(Concatenation(List([1..48], AllSmallGroups)), G -> NrMaxSubs(G) = 2 and not IsCyclic(G)),
@@ -1464,3 +1464,61 @@ P("x.grp.homs.simple-groups.16", "(a) # maximal normal subgroups of D_n, n=1..12
 P("x.grp.homs.simple-groups.16", "S_n n=2..6: # maximal normal subgroups", List([2..6], n -> Length(MaxNormals(SymmetricGroup(n)))));
 P("x.grp.homs.simple-groups.17", "C2xC2 # maximal subgroups; elementary abelian 2^k, k=1..4: # maximal = 2^k-1",
   [NrMaxSubs(ElementaryAbelianGroup(4)), List([1..4], k -> [NrMaxSubs(ElementaryAbelianGroup(2^k)), 2^k-1])]);
+
+# ===== supplementary checks, added after the first review of coverage =====
+Print("\n===== 01-homomorphisms.md =====\n");
+P("grp.homs.pair-reduction-and-determinant", "Case 1: n in [-20..20] with n mod 6 = 2", Filtered([-20..20], n -> n mod 6 = 2));
+P("grp.homs.pair-reduction-and-determinant", "Case 2: det(AB) = det A det B on random rational 2x2 matrices (100 pairs): failures",
+  Number([1..100], i -> function() local A, B; A := RandomMat(2,2,Rationals); B := RandomMat(2,2,Rationals); return DeterminantMat(A*B) <> DeterminantMat(A)*DeterminantMat(B); end()));
+P("x.grp.homs.homomorphisms.09", "(c) groups of order <=12: an endomorphism that is injective but not surjective, or surjective but not injective: count",
+  Number(Concatenation(List([1..12], AllSmallGroups)), G -> ForAny(AllEndomorphisms(G), f -> IsInjective(f) <> IsSurjective(f))));
+
+Print("\n===== 02-isomorphisms.md =====\n");
+S3s := SymmetricGroup(3); S4s := SymmetricGroup(4);
+fC2 := GroupHomomorphismByImages(CyclicGroup(IsPermGroup,2), S3s, [(1,2)], [(1,2)]);
+fS3 := GroupHomomorphismByImages(S3s, S4s, GeneratorsOfGroup(S3s), GeneratorsOfGroup(S3s));
+P("grp.homs.eg-embedding-onto-image", "C2 -> S3, c -> (12): hom, injective, image; S3 -> S4 fixing 4: hom, injective, image = stabiliser of 4, its size",
+  [fC2 <> fail, IsInjective(fC2), AsSet(Image(fC2)), fS3 <> fail, IsInjective(fS3), Image(fS3) = Stabilizer(S4s, 4), Size(Image(fS3))]);
+P("grp.homs.false-monotone-bijection-inverse-monotone", "on {p,q}: identity preserves <=_1 into <=_2; inverse preserves <=_2 into <=_1",
+  [IsSubset([[1,1],[2,2],[1,2]], [[1,1],[2,2]]), IsSubset([[1,1],[2,2]], [[1,1],[2,2],[1,2]])]);
+
+Print("\n===== 03-maps-from-cyclic.md =====\n");
+C2c := CyclicGroup(IsPermGroup, 2); C3c := CyclicGroup(IsPermGroup, 3);
+P("grp.homs.false-generator-image-arbitrary", "homs C2 -> C3 sending the generator to a generator: count; |Hom(C2,C3)|",
+  [Number(AllHomomorphisms(C2c, C3c), f -> Image(f, C2c.1) = C3c.1), Length(AllHomomorphisms(C2c, C3c))]);
+P("x.grp.homs.maps-from-cyclic.05", "instance n=2, H=C3, h=c: c^0, c^2 (images of a^0 = a^2), equal?", [C3c.1^0, C3c.1^2, C3c.1^0 = C3c.1^2]);
+P("grp.homs.false-hom-extends-from-subgroup", "finite range: integers F1 in [-1000..1000] with 2*F1 = 1", Filtered([-1000..1000], F1 -> 2*F1 = 1));
+
+Print("\n===== 04-kernels-and-projections.md =====\n");
+T := Group((1,2));
+P("grp.homs.false-image-of-normal-is-normal", "T=<(12)>: T normal in T; T normal in S3; (13)(12)(13)^-1 lesson", [IsNormal(T,T), IsNormal(S3s,T), L((1,3),(1,2),(1,3)^-1)]);
+sgn := GroupHomomorphismByImages(S3s, C2c, [(1,2),(1,2,3)], [C2c.1, ()]);   # {1,-1} written as C2 = <(1,2)>
+P("grp.homs.false-normal-image-means-normal", "sign on S3 (as C2=<(1,2)>), A=T: sgn hom; image; image normal in C2; T normal in S3; sgn^-1(sgn(T)) = S3",
+  [sgn <> fail, AsSet(Image(sgn, T)), IsNormal(C2c, Image(sgn,T)), IsNormal(S3s, T), PreImage(sgn, Image(sgn, T)) = S3s]);
+inc := GroupHomomorphismByImages(T, S3s, [(1,2)], [(1,2)]);
+P("grp.homs.false-normal-preimage-means-normal", "inclusion T -> S3, L=T: preimage = T; normal in T; L normal in S3", [PreImage(inc, T) = T, IsNormal(T, PreImage(inc,T)), IsNormal(S3s, T)]);
+
+Print("\n===== 05-first-isomorphism.md =====\n");
+Xm := [[3,0],[0,1]]; X2m := [[1,1],[1,4]]; Ym := [[0,2],[1,0]];
+P("grp.homs.pair-determinant-and-winding", "det X, X', Y; det(X^-1 X'); det XY, det X'Y",
+  [DeterminantMat(Xm), DeterminantMat(X2m), DeterminantMat(Ym), DeterminantMat(Xm^-1*X2m), DeterminantMat(Xm*Ym), DeterminantMat(X2m*Ym)]);
+P("grp.homs.pair-determinant-and-winding", "winding: e(k) = E(12)^k: e(3) = i, e(6) = -1, e(9) = -i, e(39) = e(3), e(3)e(6) = e(9)",
+  [E(12)^3 = E(4), E(12)^6 = -1, E(12)^9 = -E(4), E(12)^39 = E(12)^3, E(12)^3*E(12)^6 = E(12)^9]);
+P("grp.homs.eg-cyclic-groups-as-quotients-of-z", "n=1..30: kernel of k -> a^k on [-3n..3n] for a of order n is the multiples of n: failures",
+  Number([1..30], n -> Filtered([-3*n..3*n], k -> (CyclicGroup(IsPermGroup,Maximum(n,1)).1)^k = ()) <> Filtered([-3*n..3*n], k -> k mod n = 0)));
+
+Print("\n===== 08-butterfly.md =====\n");
+V4 := Group((1,2)(3,4), (1,3)(2,4)); a4 := (1,2)(3,4); b4 := (1,3)(2,4);
+Xs := Group(a4*b4); Ys := Group(a4); Zs := Group(b4);
+P("x.grp.homs.butterfly.09", "V4, X=<ab>, Y=<a>, Z=<b>: X cap YZ = X; (X cap Y)(X cap Z) size",
+  [Intersection(Xs, ClosureGroup(Ys,Zs)) = Xs, Size(ClosureGroup(Intersection(Xs,Ys), Intersection(Xs,Zs)))]);
+
+Print("\n===== 10-aut-of-cyclic.md =====\n");
+P("x.grp.homs.aut-of-cyclic.11", "n<=1000 divisible by two different odd primes with (Z/n)^x cyclic: count",
+  Number(Filtered([1..1000], n -> Number(Set(Factors(n)), p -> p > 2) >= 2), n -> IsCyclic(Units(ZmodnZ(n)))));
+
+Print("\n===== 11-characteristic-subgroups.md =====\n");
+P("grp.homs.false-characteristic-through-normal", "V4, H=K=<a>: K normal in V4; H char in K; H char in V4",
+  [IsNormal(V4, Ys), true, ForAll(GeneratorsOfGroup(AutomorphismGroup(V4)), f -> Image(f, Ys) = Ys)]);
+P("x.grp.homs.characteristic-subgroups.08", "sweep |G|<=48: N cyclic normal, some commutator not centralising N: count",
+  Number(Concatenation(List([1..48], AllSmallGroups)), G -> ForAny(NormalSubgroups(G), N -> IsCyclic(N) and not IsSubset(Centralizer(G, N), DerivedSubgroup(G)))));

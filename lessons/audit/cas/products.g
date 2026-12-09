@@ -4,7 +4,7 @@ SizeScreen([4000, 24]);
 # Run: timeout 900 gap -q products.g < /dev/null
 # Each line prints: unit id | what is computed | value.  Compare by eye with the lesson text.
 # Conventions (README): D_n of order 2n = DihedralGroup(2n); lesson sigma*tau = GAP tau*sigma;
-# lesson g x g^-1 = GAP x^(g^-1).
+# lesson g x g^-1 = GAP x^g for permutations (right-to-left), and g*x*g^-1 for pc/matrix groups.
 
 P := function(id, what, val) Print(id, " | ", what, " | ", val, "\n"); end;
 OrderStats := function(G) return Collected(List(AsList(G), Order)); end;
@@ -141,6 +141,41 @@ for n in [1..16] do for m in [1..12] do for Gg in AllSmallGroups(n) do for Hh in
      or IsSolvable(W) <> (IsSolvable(Gg) and IsSolvable(Hh)) then Add(bad, [IdGroup(Gg),IdGroup(Hh)]); fi;
 od; od; od; od;
 P("grp.products.centre-of-product / x...17 / x...15", "sweep |G|<=16,|H|<=12: exp, |Z|, |G'|, #classes multiplicative; failures", bad);
+# --- sweeps of the general theorems of lesson 01 (perm copies to keep families straight)
+PermSmall := function(n) return List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))); end;
+SmallList := Concatenation(List([1..8], PermSmall));
+badO := []; badF := []; badA := []; badC := []; badCA := [];
+for G in SmallList do for H in SmallList do
+  W := DirectProduct(G, H); e1 := Embedding(W,1); e2 := Embedding(W,2);
+  Gi := Image(e1); Hi := Image(e2);
+  # order-in-product
+  for g in AsList(G) do for h in AsList(H) do
+    if Order(Image(e1,g)*Image(e2,h)) <> Lcm(Order(g), Order(h)) then Add(badO, [IdGroup(G),IdGroup(H)]); fi;
+  od; od;
+  # factors-in-product: normal, commute, meet in e, product is W, quotients
+  if not (IsNormal(W,Gi) and IsNormal(W,Hi) and Size(Intersection(Gi,Hi)) = 1 and Size(Gi)*Size(Hi) = Size(W)
+          and ForAll(GeneratorsOfGroup(Gi), x -> ForAll(GeneratorsOfGroup(Hi), y -> x*y = y*x))
+          and IdGroup(W/Gi) = IdGroup(H) and IdGroup(W/Hi) = IdGroup(G)) then Add(badF, [IdGroup(G),IdGroup(H)]); fi;
+  # product-abelian-iff parts 1 and 2
+  if IsAbelian(W) <> (IsAbelian(G) and IsAbelian(H)) then Add(badA, [IdGroup(G),IdGroup(H)]); fi;
+  if IsCyclic(W) and not (IsCyclic(G) and IsCyclic(H)) then Add(badC, [IdGroup(G),IdGroup(H)]); fi;
+  # product-commutative-associative: G x H ~ H x G
+  if IdGroup(W) <> IdGroup(DirectProduct(H, G)) then Add(badCA, [IdGroup(G),IdGroup(H)]); fi;
+od; od;
+P("grp.products.order-in-product", "sweep |G|,|H|<=8: |(g,h)| = lcm(|g|,|h|) failures", Set(badO));
+P("grp.products.factors-in-product", "sweep |G|,|H|<=8: Gx1, 1xH normal, commute, meet in e, product all, quotients H and G; failures", Set(badF));
+P("grp.products.product-abelian-iff", "sweep |G|,|H|<=8: abelian iff both abelian; cyclic => both cyclic; failures", [Set(badA), Set(badC)]);
+SmallList4 := Concatenation(List([1..4], PermSmall)); badAs := [];
+for A in SmallList4 do for B in SmallList4 do for C in SmallList4 do
+  if IdGroup(DirectProduct(DirectProduct(A,B),C)) <> IdGroup(DirectProduct(A,DirectProduct(B,C))) then Add(badAs, 1); fi;
+od; od; od;
+P("grp.products.product-commutative-associative", "sweep: G x H ~ H x G for |G|,|H|<=8; (AxB)xC ~ Ax(BxC) for orders <=4; failures", [Set(badCA), Length(badAs)]);
+# product-universal-property: Hom(K, G x H) counted = Hom(K,G) * Hom(K,H)
+badU := [];
+for K in SmallList4 do for G in SmallList4 do for H in SmallList4 do
+  if NrHoms(K, DirectProduct(G,H)) <> NrHoms(K,G)*NrHoms(K,H) then Add(badU, [IdGroup(K),IdGroup(G),IdGroup(H)]); fi;
+od; od; od;
+P("grp.products.product-universal-property", "sweep orders <=4: #Hom(K, GxH) = #Hom(K,G) * #Hom(K,H); failures", Set(badU));
 Print("\n##### 02-internal-direct-product.md\n");
 # IsIDP: G is internal direct product of H and K
 IsIDP := function(G, H, K)
@@ -265,6 +300,72 @@ pred := n -> not (n in [1,2,4] or (IsPrimeInt(n) and n in fermat) or (n mod 2 = 
 P("x.grp.products.internal-direct-product.20", "n<=300 where splitting <> lesson's answer", Filtered([1..300], n -> splits(n) <> pred(n)));
 P("x.grp.products.internal-direct-product.20", "small cases: invariants of U(n) n in 1..15",
   List([1..15], n -> [n, AbelianInvariants(Units(ZmodnZ(n)))]));
+# Ex8(d): H1,H2 <= G, N1,N2 normal in both, |H1||H2| < 4|N1||N2| => H1/N1 x H2/N2 ~ H1/N2 x H2/N1
+bad := [];
+for n in [1..16] do for G in AllSmallGroups(n) do
+  subs := Concatenation(List(ConjugacyClassesSubgroups(G), AsList));
+  for H1 in subs do for H2 in subs do
+    I := Intersection(H1, H2);
+    Ns := Filtered(subs, N -> IsSubset(I, N) and IsNormal(H1, N) and IsNormal(H2, N));
+    for N1 in Ns do for N2 in Ns do
+      if Size(H1)*Size(H2) < 4*Size(N1)*Size(N2) and
+         IdGroup(DirectProduct(H1/N1, H2/N2)) <> IdGroup(DirectProduct(H1/N2, H2/N1)) then Add(bad, IdGroup(G)); fi;
+    od; od;
+  od; od;
+od; od;
+P("x.grp.products.internal-direct-product.08", "(d) sweep |G|<=16, all H1,H2 and N1,N2 normal in both with |H1||H2| < 4|N1||N2|: failures", Set(bad));
+# Ex8(e): witness in C4: H1=C4, H2=N2=<c^2>, N1=1
+c4 := CyclicGroup(IsPermGroup, 4); cc := c4.1;
+H1 := c4; H2 := Subgroup(c4, [cc^2]); N1 := TrivialSubgroup(c4); N2 := H2;
+P("x.grp.products.internal-direct-product.08", "(e) C4 witness: N1<=N2, ids of H1/N1 x H2/N2 and H1/N2 x H2/N1",
+  [IsSubset(N2,N1), IdGroup(DirectProduct(H1/N1, H2/N2)), IdGroup(DirectProduct(H1/N2, H2/N1))]);
+# internal-direct-product.05: step (5) fails: (1 2) and (1 2 3) do not commute; S3 not abelian
+P("x.grp.products.internal-direct-product.05", "(1 2)(1 2 3) = (1 2 3)(1 2)?, S3 iso C3xC2?",
+  [LC((1,2),(1,2,3)) = LC((1,2,3),(1,2)), IdGroup(SymmetricGroup(3)) = IdGroup(CyclicGroup(6))]);
+P("x.grp.products.internal-direct-product.05", "lesson (1 2)(1 2 3) (claim (2 3)), (1 2 3)(1 2) (claim (1 3))", [LC((1,2),(1,2,3)), LC((1,2,3),(1,2))]);
+# --- sweeps of the general theorems of lesson 02, all groups of order <= 15 (subgroup pairs: <= 12)
+Commute := function(H, K) return ForAll(GeneratorsOfGroup(H), x -> ForAll(GeneratorsOfGroup(K), y -> x*y = y*x)); end;
+bCS := []; bUR := []; bNC := []; bID := []; bDF := []; bCP := []; bQ := []; nPairs := 0; nIDP := 0;
+for n in [1..15] do for G in AllSmallGroups(n) do
+  subs := Concatenation(List(ConjugacyClassesSubgroups(G), AsList));
+  nor := NormalSubgroups(G);
+  if n <= 12 then
+    for H in subs do for K in subs do
+      nPairs := nPairs + 1;
+      prods := Set(List(Cartesian(AsList(H), AsList(K)), p -> p[1]*p[2]));
+      # unique representation iff trivial intersection
+      if (Length(prods) = Size(H)*Size(K)) <> (Size(Intersection(H,K)) = 1) then Add(bUR, IdGroup(G)); fi;
+      # commuting subgroups: HK is a subgroup equal to the join
+      if Commute(H, K) and prods <> AsSet(ClosureGroup(H, K)) then Add(bCS, IdGroup(G)); fi;
+    od; od;
+  fi;
+  for H in nor do for K in nor do
+    if Size(Intersection(H,K)) = 1 then
+      if not Commute(H, K) then Add(bNC, IdGroup(G)); fi;
+      if Size(H)*Size(K) = n then
+        nIDP := nIDP + 1;
+        # internal-direct-product (+ equivalents): G ~ H x K; direct-factor-quotient: G/H ~ K, G/K ~ H
+        if IdGroup(G) <> IdGroup(DirectProduct(H, K)) then Add(bID, IdGroup(G)); fi;
+        if IdGroup(G/H) <> IdGroup(K) or IdGroup(G/K) <> IdGroup(H) then Add(bDF, IdGroup(G)); fi;
+        # quotient-of-internal-product
+        for N1 in NormalSubgroups(H) do for N2 in NormalSubgroups(K) do
+          M := ClosureGroup(N1, N2);
+          if not IsNormal(G, M) or IdGroup(G/M) <> IdGroup(DirectProduct(H/N1, K/N2)) then Add(bQ, IdGroup(G)); fi;
+        od; od;
+      fi;
+    fi;
+    # coprime-normal-subgroups
+    if Gcd(Size(H), Size(K)) = 1 and Size(H)*Size(K) = n and
+       not (Size(Intersection(H,K)) = 1 and Size(ClosureGroup(H,K)) = n) then Add(bCP, IdGroup(G)); fi;
+  od; od;
+od; od;
+P("grp.products.unique-representation-iff-trivial-intersection", Concatenation("sweep |G|<=12, all ", String(nPairs), " ordered subgroup pairs: HK unique rep <=> H cap K = 1; failures"), Set(bUR));
+P("grp.products.commuting-subgroups-product", "sweep |G|<=12: H,K commute elementwise => HK = <H,K>; failures", Set(bCS));
+P("grp.products.normal-trivial-intersection-commute", "sweep |G|<=15: H,K normal, H cap K = 1 => commute; failures", Set(bNC));
+P("grp.products.internal-direct-product / internal-direct-product-equivalents", Concatenation("sweep |G|<=15, ", String(nIDP), " pairs H,K normal, HK=G, H cap K=1: G ~ H x K; failures"), Set(bID));
+P("grp.products.direct-factor-quotient", "same pairs: G/H ~ K and G/K ~ H; failures", Set(bDF));
+P("grp.products.quotient-of-internal-product", "same pairs, all N1 normal in H, N2 normal in K: N1N2 normal, G/N1N2 ~ H/N1 x K/N2; failures", Set(bQ));
+P("grp.products.coprime-normal-subgroups", "sweep |G|<=15: H,K normal, coprime, |H||K|=|G| => H cap K = 1, HK = G; failures", Set(bCP));
 Print("\n##### 03-crt.md\n");
 P("grp.products.pair-z6-and-z8", "x -> (x mod 2, x mod 3), x=0..5", List([0..5], x -> [x mod 2, x mod 3]));
 P("grp.products.pair-z6-and-z8", "x -> (x mod 2, x mod 4), x=0..7; pairs missed",
@@ -501,6 +602,15 @@ P("x.grp.products.homs-and-automorphisms-of-products.17", "C2, C4, V4 rows: [D4 
   List([CyclicGroup(2), CyclicGroup(4), AbelianGroup([2,2])], row));
 P("x.grp.products.homs-and-automorphisms-of-products.18", "line Y witness: hom(C2,D4), divides 8?", [NrHoms(CyclicGroup(2), D4), 8 mod NrHoms(CyclicGroup(2), D4) = 0]);
 P("x.grp.products.homs-and-automorphisms-of-products.21", "C6xC6 ~ (C2xC2)x(C3xC3)", IdGroup(AbelianGroup([6,6])) = IdGroup(AbelianGroup([2,2,3,3])));
+# false-automorphisms-preserve-factors: witnesses
+V := Group((1,2),(3,4)); sw := GroupHomomorphismByImages(V, V, [(1,2),(3,4)], [(3,4),(1,2)]);
+P("grp.products.false-automorphisms-preserve-factors", "C2xC2 swap: bijective hom, image of C2x0 = C2x0?",
+  [IsBijective(sw), Image(sw, Group((1,2))) = Group((1,2))]);
+W := Group((1,2,3),(1,2),(4,5)); S3f := Group((1,2,3),(1,2));
+psi := GroupHomomorphismByImages(W, W, [(1,2,3),(1,2),(4,5)], [(1,2,3),(1,2)(4,5),(4,5)]);
+img := Image(psi, S3f);
+P("grp.products.false-automorphisms-preserve-factors", "S3xC2, psi(g,c)=(g,c+sgn g): hom?, bijective?, psi(S3x1)=S3x1?, psi(S3x1) = graph of sign?, iso type",
+  [psi <> fail, IsBijective(psi), img = S3f, img = Group((1,2,3),(1,2)(4,5)), StructureDescription(img)]);
 Print("\n##### 05-goursat.md\n");
 GData := function(W, L)   # sizes [|A|, |A0|, |B|, |B0|] for L <= W = G x H (GAP DirectProduct)
   local p1, p2, G1, H1;
@@ -631,6 +741,39 @@ A3d := Subgroup(W, [Image(e1,(1,2,3))*Image(e2,(1,2,3))]); A3a := Subgroup(W, [I
 P("x.grp.products.goursat.18", "(b) {(c,c)} and {(c,c^-1)} conjugate; non-product classes with quotient order 2: [order, class size]",
   [IsConjugate(W, A3d, A3a), List(Filtered(cls, c -> (function(L) local d; d := GData(W, L); return d[1]/d[2] = 2; end)(Representative(c))), c -> Size(c))]);
 P("x.grp.products.goursat.20", "(a) witness 1xC2 in C2xC2 is a graph over G? (A = G?)", (function() local W; W := DirectProduct(CyclicGroup(2),CyclicGroup(2)); return GData(W, Image(Embedding(W,2))); end)());
+# goursat.09: right count of subgroups of Z3 x Z3; |Aut(Z3)|
+C33 := ElementaryAbelianGroup(IsPermGroup, 9);
+P("x.grp.products.goursat.09", "#subgroups of Z3xZ3, |Aut(Z3)|", [Sum(ConjugacyClassesSubgroups(C33), Size), Size(AutomorphismGroup(CyclicGroup(IsPermGroup,3)))]);
+# goursat.11: N=<(1 2)> in S3; L_N = {(g,h): g^-1 h in N} (lesson's product st = GAP t*s)
+S3g := SymmetricGroup(3); Nn := Group((1,2));
+LN := Filtered(Cartesian(AsList(S3g), AsList(S3g)), p -> LC(p[1]^-1, p[2]) in Nn);
+pr := [LC((), (1,3)), LC((1,2), (1,3))];
+P("x.grp.products.goursat.11", "|L_N|, product of (e,(12)) and ((13),(13)), its 2nd entry = (1 3 2)?, (13)^-1(132) = (23)?, product in L_N?",
+  [Length(LN), pr, pr[2] = (1,3,2), LC((1,3)^-1, (1,3,2)) = (2,3), pr in LN]);
+# eg-graph-of-a-homomorphism: quintuples of two graphs; graphs <-> homomorphisms (count sweep)
+Quint := function(W, e1, e2, p1, p2, L)
+  local A, B, A0, B0;
+  A := Image(p1, L); B := Image(p2, L);
+  A0 := PreImage(e1, Intersection(L, Image(e1))); B0 := PreImage(e2, Intersection(L, Image(e2)));
+  return [Size(A), Size(A0), Size(B), Size(B0)];
+end;
+S3q := SymmetricGroup(3); C2q := Cy(2); Wq := DirectProduct(S3q, C2q);
+sg := GroupHomomorphismByImages(S3q, C2q, [(1,2,3),(1,2)], [(), C2q.1]);
+Lq := Group(List(GeneratorsOfGroup(S3q), g -> Image(Embedding(Wq,1), g) * Image(Embedding(Wq,2), Image(sg, g))));
+q1 := Quint(Wq, Embedding(Wq,1), Embedding(Wq,2), Projection(Wq,1), Projection(Wq,2), Lq);
+C4q := Cy(4); W4 := DirectProduct(C4q, C2q);
+rd := GroupHomomorphismByImages(C4q, C2q, [C4q.1], [C2q.1]);
+L4 := Group(Image(Embedding(W4,1), C4q.1) * Image(Embedding(W4,2), C2q.1));
+q2 := Quint(W4, Embedding(W4,1), Embedding(W4,2), Projection(W4,1), Projection(W4,2), L4);
+P("grp.products.eg-graph-of-a-homomorphism", "|A|,|A0|,|B|,|B0| for graph of sign S3->C2 (claim 6,3,2,1) and of Z4->Z2 (claim 4,2,2,1)", [q1, q2]);
+bG := [];
+for n in [1..6] do for m in [1..6] do for G in List(AllSmallGroups(n), X -> Image(IsomorphismPermGroup(X))) do
+ for H in List(AllSmallGroups(m), X -> Image(IsomorphismPermGroup(X))) do
+  W := DirectProduct(G, H); e1 := Embedding(W,1); e2 := Embedding(W,2); p1 := Projection(W,1); p2 := Projection(W,2);
+  ng := Number(Concatenation(List(ConjugacyClassesSubgroups(W), AsList)), L -> Size(Image(p1, L)) = n and Size(Intersection(L, Image(e2))) = 1);
+  if ng <> NrHoms(G, H) then Add(bG, [IdGroup(G), IdGroup(H)]); fi;
+ od; od; od; od;
+P("grp.products.eg-graph-of-a-homomorphism", "sweep |G|,|H|<=6: #subgroups with A=G and B0=1 equals #Hom(G,H); failures", Set(bG));
 Print("\n##### 06-infinite-products-and-direct-sums.md\n");
 P("grp.products.pair-binary-sequences", "codes of {1,3}, {4}; |C2^n| n=1..5", [2^0 + 2^2, 2^3, List([1..5], n -> Size(ElementaryAbelianGroup(2^n)))]);
 P("grp.products.eg-functions-into-a-group", "|S3 x S3|", Size(DirectProduct(SymmetricGroup(3), SymmetricGroup(3))));
@@ -692,7 +835,7 @@ P("grp.products.semidirect-inverse-and-powers", "power formula, family, k<=12",
      [Sum([0..k-1], i -> PowerMod(f[2], a[2]*i, f[1])*a[1]) mod f[1], (k*a[2]) mod f[3]]))));
 P("grp.products.commutation-rule-powers", "rationals example: b a b^-1 = x+2; b^-1 a b = x+1/2",
   [List([0, 1, 5/3], x -> 2*((x/2) + 1)), List([0, 1, 5/3], x -> (2*x + 1)/2)]);
-P("grp.products.semidirect-abelian-iff / centre", "centre of C_n x|_t C_m via theorem conditions = brute force, family",
+P("grp.products.semidirect-abelian-iff / semidirect-centre", "centre of C_n x|_t C_m via theorem conditions = brute force, family",
   ForAll(fam, f -> SDCentre(f[1], f[3], SDMul(f[1],f[2],f[3])) = Filtered(SDEls(f[1],f[3]), a ->
     ForAll([0..f[3]-1], k -> (PowerMod(f[2],k,f[1])*a[1] - a[1]) mod f[1] = 0) and PowerMod(f[2], a[2], f[1]) = 1 mod f[1])));
 # eg-dihedral
@@ -1116,3 +1259,7 @@ V4 := Group((1,2),(3,4));
 P("x.grp.products.complements-and-splitting.20", "V4: identity -> C2^3: #complements, classes; swap (1,2)<->(3,4) action: G = V4 x| <(1,3)(2,4)> in S4, #complements, classes, id",
   [(function() local G; G := ElementaryAbelianGroup(IsPermGroup, 8); return [Length(Compls(G, Group(G.1, G.2))), NrComplClasses(G, Group(G.1,G.2))]; end)(),
    (function() local G; G := Group((1,2),(3,4),(1,3)(2,4)); return [IdGroup(G), Length(Compls(G, V4)), NrComplClasses(G, V4)]; end)()]);
+# complements-and-splitting.18 witness: S3, N=A3, H=<(2 3)>, r=(1 2 3); rho(r(2 3)) = r but (r(2 3))^2 = e != r^2
+r := (1,2,3); x := LC(r, (2,3));
+P("x.grp.products.complements-and-splitting.18", "r(2 3), (r(2 3))^2, r^2, H=<(2 3)> normal in S3?",
+  [x, x^2, r^2, IsNormal(SymmetricGroup(3), Group((2,3)))]);

@@ -55,3 +55,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | `11-indecomposable-groups.md` | 17 | not yet attacked |
 | `12-fitting-lemma.md` | 16 | not yet attacked |
 | `13-krull-remak-schmidt.md` | 19 | not yet attacked |
+| `14-mixed-sheet.md` | 23 | not yet attacked |

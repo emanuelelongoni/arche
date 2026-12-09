@@ -779,17 +779,17 @@ Chk("x.grp.cosets.index-two.06", "(a) the three in Z4xZ2 (as subsets of Z/4 x Z/
   Set([Set([[0,0],[2,0],[0,1],[2,1]]), Set([[0,0],[1,0],[2,0],[3,0]]), Set([[0,0],[2,0],[1,1],[3,1]])]));
 Chk("x.grp.cosets.index-two.06", "(b) (1234)^2, (1324)^2, (1243)^2 (lesson products)", [M((1,2,3,4),(1,2,3,4)), M((1,3,2,4),(1,3,2,4)), M((1,2,4,3),(1,2,4,3))]);
 # Ex 8
-Chk("x.grp.cosets.index-two.08", "S3,H=A3,S=S3: S n H = A3?, |S| divides |H|?", [Intersection(S3,A3) = A3, IsInt(6/3) and IsInt(3/6)]);
+Chk("x.grp.cosets.index-two.08", "S3,H=A3,S=S3: S n H = A3 (line D false)?, |S| divides |H| (line G)?", [Intersection(S3,A3) = A3, IsInt(Size(S3)/Size(A3)) and IsInt(Size(A3)/Size(S3))]);
 Chk("x.grp.cosets.index-two.08", "sweep 1..32: [G:H]=2, S not in H => |S n H| = |S|/2",
   ForAll([1..32], n -> ForAll(AllSmallGroups(n), G -> ForAll(Idx2(G), H -> ForAll(List(ConjugacyClassesSubgroups(G), Representative), Sx -> IsSubset(H,Sx) or 2*Size(Intersection(Sx,H)) = Size(Sx))))));
 # Ex 9
 Chk("x.grp.cosets.index-two.09", "gH, Hg, G\\H for H=<(12)>, g=(13)", [LC(Group((1,2)),(1,3)), RC(Group((1,2)),(1,3)), Difference(AsList(S3), AsList(Group((1,2))))]);
-# Ex 14
+# Ex 14  (lesson r^j P r^-j of permutations = GAP P^(r^j), since GAP g^-1*x*g is the map g o x o g^-1)
 D6 := Dn(6); r6 := CycleFromList([1..6]); s6 := PermList([1,6,5,4,3,2]);
 P6 := Group(r6^3, s6);
 Chk("x.grp.cosets.index-two.14", "(a) |P|, index, normal?, r s r^-1 = r^2 s?, #conjugates, conjugates by e,r,r^2 as listed",
   [Size(P6), Index(D6,P6), IsNormal(D6,P6), Cj(r6,s6) = M(r6^2,s6), Size(ConjugacyClassSubgroups(D6,P6)),
-   List([0..2], j -> Set(AsList(P6^(r6^j))))   # GAP P^g = lesson g^-1 P g, so lesson r^j P r^-j = P^(r^j) = [Set([(),r6^3,s6,M(r6^3,s6)]), Set([(),r6^3,M(r6^2,s6),M(r6^5,s6)]), Set([(),r6^3,M(r6^4,s6),M(r6,s6)])]]);
+   List([0..2], j -> Set(AsList(P6^(r6^j)))) = [Set([(),r6^3,s6,M(r6^3,s6)]), Set([(),r6^3,M(r6^2,s6),M(r6^5,s6)]), Set([(),r6^3,M(r6^4,s6),M(r6,s6)])]]);
 Chk("x.grp.cosets.index-two.14", "(a) groups of order 12 with a non-normal index-3 subgroup", List(Filtered(AllSmallGroups(12), G -> ForAny(List(ConjugacyClassesSubgroups(G),Representative), H -> Index(G,H)=3 and not IsNormal(G,H))), StructureDescription));
 St4 := Stabilizer(S4,4);
 Chk("x.grp.cosets.index-two.14", "(b) |Stab(4)|, index, normal?, (34)(123)(34)", [Size(St4), Index(S4,St4), IsNormal(S4,St4), Cj((3,4),(1,2,3))]);
@@ -817,7 +817,7 @@ Print("\n#### 11-quotient-group.md\n");
 Chk("grp.cosets.pair-residues-quaternions-and-s3", "Case 1: (2+5), (8-1), (14+11) mod 6", List([[2,5],[8,-1],[14,11]], p -> (p[1]+p[2]) mod 6));
 qi := First(AsList(Q8), x -> Order(x) = 4); qj := First(AsList(Q8), x -> Order(x) = 4 and x*qi <> qi*x); qk := qi*qj; m1 := qi^2;
 ZQ := Centre(Q8);
-Chk("grp.cosets.pair-residues-quaternions-and-s3", "Case 2: ij, (-i)j, i(-j), (-i)(-j) all in kZ; each coset times itself in Z; i*i = -1, i*(-i) = 1",
+Chk("grp.cosets.pair-residues-quaternions-and-s3", "Case 2: ij, (-i)j, i(-j), (-i)(-j) all in kZ; every square in Z; i*i = -1, i*(-i) = 1",
   [Set([qi*qj, m1*qi*qj, qi*m1*qj, m1*qi*m1*qj]) = Set([qk, m1*qk]), ForAll(AsList(Q8), x -> x*x in ZQ), qi*qi = m1, qi*(m1*qi) = One(Q8)]);
 Chk("grp.cosets.pair-residues-quaternions-and-s3", "Case 2: Q8 cosets of {1,-1} multiply through representatives (well defined)",
   ForAll(Cartesian(AsList(Q8),AsList(Q8)), p -> ForAll(ZQ, z -> ForAll(ZQ, w -> (p[1]*z*p[2]*w)/(p[1]*p[2]) in ZQ))));
@@ -832,7 +832,7 @@ V := Group((1,2)(3,4),(1,3)(2,4));
 Chk("grp.cosets.eg-a4-s4-mod-v4", "V normal in S4, A4/V id, S4/V id, (12)(123), (123)(12), (13)^-1(23)= (13)(23), in V?",
   [IsNormal(S4,V), IdGroup(A4/V), IdGroup(S4/V), StructureDescription(S4/V), M((1,2),(1,2,3)), M((1,2,3),(1,2)), M((1,3),(2,3)), M((1,3),(2,3)) in V]);
 Chk("grp.cosets.eg-gl-mod-sl", "|GL(2,3)|, |SL(2,3)|, index; GL/SL id = C2", [Size(GL(2,3)), Size(SL(2,3)), Index(GL(2,3),SL(2,3)), IdGroup(GL(2,3)/SL(2,3))]);
-Chk("grp.cosets.eg-integer-matrices-mod-even", "2x2 matrices over GF(2) under addition: count, all nonzero have order 2", [Size(GF(2)^[2,2]), 2^4]);
+Chk("grp.cosets.eg-integer-matrices-mod-even", "2x2 matrices over GF(2) under addition: count; every A has A+A = 0", [Size(GF(2)^[2,2]), ForAll(GF(2)^[2,2], A -> IsZero(A+A))]);
 Chk("grp.cosets.eg-squaring-on-residues", "3^2, 5^2; a^2 = a mod 2 (a in -20..20); a^2 mod 4 depends only on a mod 2; 1,3 mod 4",
   [3^2, 5^2, ForAll([-20..20], a -> (a^2 - a) mod 2 = 0), ForAll([-20..20], a -> ForAll([-5..5], k -> ((a+2*k)^2 - a^2) mod 4 = 0)), [1 mod 4, 3 mod 4]]);
 Chk("grp.cosets.eg-partition-of-multiplicative-integers", "0*2, 1*2", [0*2, 1*2]);
@@ -1042,8 +1042,8 @@ Chk("x.grp.cosets.quotient-by-centre.02", "(a),(e) sweep <= 64: G/Z(G) cyclic =>
   [ForAll([1..64], n -> ForAll(AllSmallGroups(n), G -> not CycQ(G) or IsAbelian(G))), IdGroup(D4/ZD), IdGroup(S3/Centre(S3)) = IdGroup(S3),
    [IsCyclic(C4g/Subgroup(C4g, [C4g.1^2])), IsAbelian(C4g)]]);
 # Ex 3
-Chk("x.grp.cosets.quotient-by-centre.03", "orders 21,12,16,30: centre orders of non-abelian groups that occur",
-  List([21,12,16,30], n -> [n, Set(List(Filtered(AllSmallGroups(n), G -> not IsAbelian(G)), G -> Size(Centre(G))))]));
+Chk("x.grp.cosets.quotient-by-centre.03", "orders 21,12,16,30: divisors d with n/d neither 1 nor prime (the answer); centre orders that occur in non-abelian groups",
+  List([21,12,16,30], n -> [n, Filtered(DivisorsInt(n), d -> n/d <> 1 and not IsPrimeInt(n/d)), Set(List(Filtered(AllSmallGroups(n), G -> not IsAbelian(G)), G -> Size(Centre(G))))]));
 # Ex 4
 D6 := Group((1,2,3,4,5,6), PermList([1,6,5,4,3,2])); r6 := (1,2,3,4,5,6); s6 := PermList([1,6,5,4,3,2]); Z6 := Centre(D6);
 Chk("x.grp.cosets.quotient-by-centre.04", "Z(D6) = {e,r^3}; cosets as listed; D6/Z abelian?, id; r^5 s in rsZ?",

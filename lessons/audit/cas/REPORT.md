@@ -137,3 +137,20 @@ One agent checked each cluster, and the technique lessons were split into two ha
 Several agents first raised false alarms. In every case the cause was in the agent's own GAP code, not in a lesson: the conjugation convention, elements taken from two separately built copies of a group, GAP's `FactorsInt(1)`, and a wrong embedding after `AutomorphismGroup`. The findings files record these.
 
 One correction came out of this. The README's first translation of the lessons' $gxg^{-1}$ for permutations was wrong; it is `x^g` in GAP, not `x^(g^-1)`. It was fixed early, and every finding that involved conjugation was rechecked under the correct rule.
+
+### Re-runs
+
+The orchestrating session ran two of the committed files again on the final tree:
+
+| File | Exit code | Wall time | Output lines | GAP errors |
+|---|---|---|---|---|
+| `sylow.g` | 0 | 6 min 36 s | 426 | none |
+| `homomorphisms.g` | 0 | 6 min 10 s | 1,148 | none |
+
+The session compared the `eg-order-twenty` lines of `sylow.g` with the lesson text by hand, and they agree:
+
+- $n_2$ is $1$, $5$ and $5$ for $C_{20}$, $D_{10}$ and $F_{20}$.
+- One Sylow $2$-subgroup acting on all five has orbits of sizes $1, 2, 2$ in $D_{10}$ and $1, 4$ in $F_{20}$.
+- Two Sylow $2$-subgroups meet in the centre in $D_{10}$ and in $e$ in $F_{20}$.
+
+The other output lines of these two files were not compared again. The other eighteen GAP files were not run again.

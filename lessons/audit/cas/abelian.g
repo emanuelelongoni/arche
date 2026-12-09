@@ -434,8 +434,9 @@ w := Image(hom, B.1^6*B.2);;
 P("grp.abelian.eg-split-a-quotient: |Q| = ", Size(Q), " |xbar| = ", Order(xb), " |ybar| = ", Order(yb), "; ybar^2 = xbar^4: ", yb^2 = xb^4, "; ybar in <xbar>: ", yb in Subgroup(Q,[xb]), "; w = xbar^6 ybar order ", Order(w), " w = ybar xbar^-2: ", w = yb*xb^-2, "; Q invariants ", AbelianInvariants(Q), "; complements of <xbar>: ", Length(ComplsOf(Q, Subgroup(Q,[xb]))), " = {<w>, <w xbar^4>}: ", Set(ComplsOf(Q, Subgroup(Q,[xb]))) = Set([Subgroup(Q,[w]), Subgroup(Q,[w*xb^4])]), "; |<ybar> cap <xbar>| = ", Size(Intersection(Subgroup(Q,[yb]), Subgroup(Q,[xb]))), "; max order in Q ", MaxOrd(Q));
 G := AbelianGroup([4,4]);; x := G.1;; y := G.2;;
 C4s := Filtered(AllSubgroups(G), H -> Size(H)=4 and IsCyclic(H));;
-P("grp.abelian.eg-decompositions-of-c4-x-c4: elements of order 4: ", Number(Elements(G), z -> Order(z)=4), "; cyclic subgroups of order 4: ", Length(C4s), "; complements of each: ", List(C4s, H -> Length(ComplsOf(G,H))), " all cyclic: ", ForAll(C4s, H -> ForAll(ComplsOf(G,H), IsCyclic)), "; complements of <x> = <x^j y>: ", Set(ComplsOf(G, Subgroup(G,[x]))) = Set(List([0..3], j -> Subgroup(G,[x^j*y]))), "; unordered decompositions: ", Size(Set(Flat(List(C4s, H -> List(ComplsOf(G,H), K -> Set([H,K])))), )), "; <xy> x <xy^2>: ", Size(Intersection(Subgroup(G,[x*y]), Subgroup(G,[x*y^2]))) = 1);
-P("grp.abelian.false-every-cyclic-subgroup-is-a-factor: C4, complements of <x^2>: ", Length(ComplsOf(CyclicGroup(4), Subgroup(CyclicGroup(4), [CyclicGroup(4).1^2]))));
+P("grp.abelian.eg-decompositions-of-c4-x-c4: elements of order 4: ", Number(Elements(G), z -> Order(z)=4), "; cyclic subgroups of order 4: ", Length(C4s), "; complements of each: ", List(C4s, H -> Length(ComplsOf(G,H))), " all cyclic: ", ForAll(C4s, H -> ForAll(ComplsOf(G,H), IsCyclic)), "; complements of <x> = <x^j y>: ", Set(ComplsOf(G, Subgroup(G,[x]))) = Set(List([0..3], j -> Subgroup(G,[x^j*y]))), "; unordered decompositions: ", Size(Set(Concatenation(List(C4s, H -> List(ComplsOf(G,H), K -> Set([H,K])))))), "; <xy> x <xy^2>: ", Size(Intersection(Subgroup(G,[x*y]), Subgroup(G,[x*y^2]))) = 1);
+C4 := CyclicGroup(4);;
+P("grp.abelian.false-every-cyclic-subgroup-is-a-factor: C4, complements of <x^2>: ", Length(ComplsOf(C4, Subgroup(C4, [C4.1^2]))));
 G := AbelianGroup([8,2]);; x := G.1;; y := G.2;; u := x^2*y;;
 P("grp.abelian.false-maximal-cyclic-subgroup-is-a-factor: C8xC2, |u| = ", Order(u), " <u> in a larger cyclic subgroup: ", ForAny(Elements(G), g -> Order(g) > 4 and u in Subgroup(G,[g])), "; complements of <u>: ", Length(ComplsOf(G, Subgroup(G,[u]))), "; order-4 elements ", Filtered(Elements(G), z -> Order(z)=4), " squares ", Set(List(Filtered(Elements(G), z -> Order(z)=4), z -> z^2)));
 # sweep: maximal cyclic subgroups that are not direct factors, abelian p-groups
@@ -478,16 +479,18 @@ P("x.grp.abelian.p-groups.05: C9xC3: elements of order 3, 9: ", [Number(Elements
 F := FreeGroup("x","y");; B := F/[F.1^9, F.2^9, Comm(F.1,F.2)];;
 hom := NaturalHomomorphismByNormalSubgroup(B, Subgroup(B, [B.1^3*B.2^6]));; Q := Image(hom);; xb := Image(hom, B.1);; yb := Image(hom, B.2);;
 P("x.grp.abelian.p-groups.06: |B/N| = ", Size(Q), " invariants ", AbelianInvariants(Q), "; |xbar| = ", Order(xb), "; ybar^3 = xbar^3: ", yb^3 = xb^3, "; w = xbar^-1 ybar order ", Order(xb^-1*yb), " meets <xbar> trivially: ", Size(Intersection(Subgroup(Q,[xb]), Subgroup(Q,[xb^-1*yb]))) = 1, "; SNF of [[9,0],[0,9],[3,6]]: ", SmithNormalFormIntegerMat([[9,0],[0,9],[3,6]]));
-P("x.grp.abelian.p-groups.08: C4, v = x^2: complements ", Length(ComplsOf(CyclicGroup(4), Subgroup(CyclicGroup(4),[CyclicGroup(4).1^2]))));
+P("x.grp.abelian.p-groups.08: C4, v = x^2: complements ", Length(ComplsOf(C4, Subgroup(C4,[C4.1^2]))));
 ok := [true, true];;
-for n in [2,3,4,5,7,8,9,16,25,27,32,49,64,81] do p := FactorsInt(n)[1];; for G in AbelianOfOrder(n) do
-  allfac := ForAll(AllSubgroups(G), H -> ComplsOf(G,H) <> []);;
+ComplsIn := {subs, G, H} -> Filtered(subs, K -> Size(K)*Size(H) = Size(G) and Size(Intersection(K,H)) = 1);
+for n in [2,3,4,5,7,8,9,16,25,27,32,49,81] do p := FactorsInt(n)[1];; for G in AbelianOfOrder(n) do
+  subs := AllSubgroups(G);;
+  allfac := ForAll(subs, H -> ComplsIn(subs,G,H) <> []);;
   if allfac and Exponent(G) <> p then ok[1] := false; fi;
   Gp := Subgroup(G, List(Elements(G), z -> z^p));;
   for H in Filtered(AllSubgroups(G), H -> Size(H) = p) do
-    if (ComplsOf(G,H) <> []) <> not IsSubgroup(Gp, H) then ok[2] := false; fi; od;
+    if (ComplsIn(subs,G,H) <> []) = IsSubgroup(Gp, H) then ok[2] := false; fi; od;
 od; od;
-P("x.grp.abelian.p-groups.10: abelian p-groups of order <= 81: (a) all subgroups direct factors => exponent p: ", ok[1], "; (b) order-p subgroup direct factor <=> not in A^p: ", ok[2], "; (c) C4/<x^2> cyclic, <x^2> no complement");
+P("x.grp.abelian.p-groups.10: abelian p-groups of order <= 81 except 64: (a) all subgroups direct factors => exponent p: ", ok[1], "; (b) order-p subgroup direct factor <=> not in A^p: ", ok[2], "; (c) C4/<x^2> cyclic, <x^2> no complement");
 # Ex 11: decompositions into nontrivial cyclic subgroups of prime-power order
 Decomps := function(G)
   local cyc, res, rec_;
@@ -508,8 +511,9 @@ for n in [1..16] do for G in AbelianOfOrder(n) do
   D := Decomps(G);;
   if first = fail and ForAny(D, d1 -> ForAny(D, d2 -> Intersection(d1, d2) = [])) and n > 1 then first := [n, AbelianInvariants(G)]; fi;
 od; od;
+D8 := Decomps(AbelianGroup([2,2,2]));;
 G := AbelianGroup([4,2]);; x := G.1;; y := G.2;;
-P("x.grp.abelian.p-groups.11: smallest abelian group with two disjoint cyclic prime-power decompositions: ", first, "; C4xC2 = <xy> x <x^2y>: ", Size(Intersection(Subgroup(G,[x*y]), Subgroup(G,[x^2*y]))) = 1 and Order(x*y)*Order(x^2*y) = 8, "; C2^3 also: ", ForAny(Decomps(AbelianGroup([2,2,2])), d1 -> ForAny(Decomps(AbelianGroup([2,2,2])), d2 -> Intersection(d1,d2) = [])));
+P("x.grp.abelian.p-groups.11: smallest abelian group with two disjoint cyclic prime-power decompositions: ", first, "; C4xC2 = <xy> x <x^2y>: ", Size(Intersection(Subgroup(G,[x*y]), Subgroup(G,[x^2*y]))) = 1 and Order(x*y)*Order(x^2*y) = 8, "; C2^3 also: ", ForAny(D8, d1 -> ForAny(D8, d2 -> Intersection(d1,d2) = [])));
 P("x.grp.abelian.p-groups.13: abelian groups of order p^3 and their max orders, p=2,3,5: ", List([2,3,5], p -> List(AbelianOfOrder(p^3), G -> [AbelianInvariants(G), MaxOrd(G)])), "; order p^4 (p=2): max orders ", List(AbelianOfOrder(16), G -> [AbelianInvariants(G), MaxOrd(G)]));
 P("x.grp.abelian.p-groups.15: k=3..14: [k, ord(5), 2^(k-2), -1 in <5>, max order, invariants] ", List([3..14], k -> [k, OrdMod(5,2^k), 2^(k-2), (2^k-1) in List([0..OrdMod(5,2^k)-1], j -> PowerMod(5,j,2^k)), (function() local m; m := 2^k; return Maximum(List(UnitsMod(m), z -> OrdMod(z,m))); end)(), AbelianInvariants(Units(ZmodnZ(2^k)))]));
 P("  (a) 5^(2^j) = 1 + 2^(j+2) t_j, t_j odd, j = 0..8: ", ForAll([0..8], j -> IsOddInt((5^(2^j)-1)/2^(j+2))));
@@ -641,7 +645,6 @@ IFL := l -> InvFactors(AG(l));
 EDL := l -> SortedList(Filtered(AbelianInvariants(AG(l)), x -> x > 1));
 IsoL := {l1, l2} -> IdGroup(AG(l1)) = IdGroup(AG(l2));
 NAb := n -> Length(AbelianTypes(n));          # number of abelian groups of order n, from partitions
-Omega := n -> Length(FactorsInt(n)) - (function() if n = 1 then return 1; else return 0; fi; end)();
 P("grp.abelian.pair-order-8-and-order-72: abelian groups of order 8 (library): ", Length(AbelianOfOrder(8)), ", involution+e counts ", List([[8],[4,2],[2,2,2]], l -> KillCount(AG(l),2)), "; order 72 (library): ", Length(AbelianOfOrder(72)), "; C2xC4xC3xC9 ~ C6xC36: ", IsoL([2,4,3,9],[6,36]), ", ~ C12xC18: ", IsoL([2,4,3,9],[12,18]), "; max element order of C12xC18: ", MaxOrd(AG([12,18])));
 P("  P(0..8) = ", List([0..8], NrPartitions));
 rows := List(AbelianTypes(72), t -> [SortedList(t), IFL(t), Exponent(AG(t)), Length(IFL(t)), KillCount(AG(t),2), KillCount(AG(t),3)]);;
@@ -668,9 +671,9 @@ P("grp.abelian.false-order-exponent-and-rank-determine: least n <= 256 with two 
 # theorem sweeps
 ok := true;;
 for n in [1..64] do for G in AbelianOfOrder(n) do
-  E := Exponent(G);; u := First(Elements(G), z -> Order(z) = E);; U := Subgroup(G, [u]);;
+  Ex := Exponent(G);; u := First(Elements(G), z -> Order(z) = Ex);; U := Subgroup(G, [u]);;
   for b in Elements(G) do
-    m := First(DivisorsInt(E), k -> b^k in U);;
+    m := First(DivisorsInt(Ex), k -> b^k in U);;
     if not ForAny(Elements(U), x -> (b*x)^m = One(G)) then ok := false; fi;
   od; od; od;
 P("grp.abelian.lift-cosets-mod-exponent-element: abelian order <= 64, u of order exp: ", ok);
@@ -712,10 +715,186 @@ for n in [1..64] do for G in AbelianOfOrder(n) do dG := InvFactors(G);;
 P("x.grp.abelian.invariant-factors.14: (a) subgroups and quotients, abelian order <= 64: ", ok, "; (b) C2xC8 has subgroup ~ C4xC4: ", ForAny(AllSubgroups(AG([2,8])), H -> IdGroup(H) = IdGroup(AG([4,4]))), "; #x^4=e in C4xC4, C2xC8: ", KillCount(AG([4,4]),4), " ", KillCount(AG([2,8]),4), "; C6xC36 has subgroup ~ C3xC18: ", ForAny(AllSubgroups(AG([6,36])), H -> Size(H) = 54 and IdGroup(H) = IdGroup(AG([3,18]))));
 ok := true;;
 for n in [1..2000] do
-  b := 2^(Length(FactorsInt(n)) - Length(PrimeDivisors(n)));;
+  b := 2^(Length(Filtered(FactorsInt(n), q -> q > 1)) - Length(PrimeDivisors(n)));;  # FactorsInt(1) = [1]
   if NAb(n) > b or ((NAb(n) = b) <> ForAll(Collected(FactorsInt(n)), pe -> pe[2] <= 2)) then ok := false; fi; od;
 P("x.grp.abelian.invariant-factors.15: N(n) <= 2^(Omega-omega), equality <=> all a_i <= 2, n <= 2000: ", ok, "; N(72) ", NAb(72), " N(36) ", NAb(36), "; P(a) vs 2^(a-1), a=1..8: ", List([1..8], a -> [NrPartitions(a), 2^(a-1)]));
 vals := List([1..100], NAb);;
 P("x.grp.abelian.invariant-factors.16: (a) N(1..32) ", vals{[1..32]}, "; (c) value counts n<=100 ", Collected(vals), "; max ", Maximum(vals), " at ", Filtered([1..100], n -> vals[n] = Maximum(vals)), "; N=3 at ", Filtered([1..100], n -> vals[n] = 3), "; sum ", Sum(vals), "; (d) least n <= 2000 with N(n)=k, k=1..8: ", List([1..8], k -> First([1..2000], n -> NAb(n) = k)), "; partition numbers <= 15: ", Filtered(List([0..20], NrPartitions), x -> x <= 15));
 P("x.grp.abelian.invariant-factors.17: order 1000 by d(G): ", Collected(List(AbelianTypes(1000), t -> Length(IFL(t)))), "; order 72 by d(G): ", Collected(List(AbelianTypes(72), t -> Length(IFL(t)))));
+P("#time ", Runtime()-T0);
+
+#################################################################
+P("\n===== 08-characters.md");
+Chars := G -> LinearCharacters(G);
+Row := {chi, L} -> List(L, x -> x^chi);
+RootOrd := z -> Order(z);
+ChOrd := {G, chi} -> Lcm(List(Elements(G), x -> Order(x^chi)));
+Ann := {G, H} -> Filtered(Chars(G), chi -> ForAll(Elements(H), h -> h^chi = 1));
+i4 := E(4);;
+C4 := CyclicGroup(4);; g := First(Elements(C4), z -> Order(z) = 4);; L4 := [One(C4), g, g^2, g^3];;
+T4 := List(Chars(C4), chi -> Row(chi, L4));;
+P("grp.abelian.pair-characters-of-c4-and-v4: C4 rows (as a set) = lesson table: ", Set(T4) = Set(List([0..3], j -> List([0..3], k -> i4^(j*k)))), "; #chars ", Length(T4), "; orders ", SortedList(List(Chars(C4), c -> ChOrd(C4,c))), "; row sums ", SortedList(List(T4, Sum)), "; column sums ", List([1..4], k -> Sum(T4, r -> r[k])));
+V4 := AbelianGroup([2,2]);; a := V4.1;; b := V4.2;; LV := [One(V4), a, b, a*b];;
+TV := List(Chars(V4), chi -> Row(chi, LV));;
+P("  V4 rows = lesson table: ", Set(TV) = Set([[1,1,1,1],[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]]), "; psi1*psi2 = psi3 (entrywise): ", List([1..4], k -> [1,1,-1,-1][k]*[1,-1,1,-1][k]) = [1,-1,-1,1], "; all squares trivial: ", ForAll(Chars(V4), c -> ChOrd(V4,c) <= 2), "; row sums ", SortedList(List(TV, Sum)), "; column sums ", List([1..4], k -> Sum(TV, r -> r[k])));
+subs := AllSubgroups(C4);;
+P("grp.abelian.eg-characters-of-c4: |H^perp| for subgroups of orders ", List(subs, Size), ": ", List(subs, H -> Length(Ann(C4,H))), "; |Aut(C4)| = ", Size(AutomorphismGroup(C4)), "; chi_3(g^3) = i^9 = ", i4^9, "; chi_2 order ", ChOrd(C4, First(Chars(C4), c -> g^c = -1)));
+P("grp.abelian.eg-characters-of-v4: column b * column c summed: ", Sum(List([1..4], j -> [1,-1,1,-1][j]*[1,-1,-1,1][j])), "; product ", List([1..4], j -> [1,-1,1,-1][j]*[1,-1,-1,1][j]), "; annihilators of the order-2 subgroups: sizes ", List(Filtered(AllSubgroups(V4), H -> Size(H) = 2), H -> Length(Ann(V4,H))), ", distinct: ", Length(Set(List(Filtered(AllSubgroups(V4), H -> Size(H) = 2), H -> Set(Ann(V4,H))))));
+Q8 := QuaternionGroup(8);; ZQ := Centre(Q8);;
+QA := QuaternionAlgebra(Rationals);; qi := Basis(QA)[2];; qj := Basis(QA)[3];; qk := Basis(QA)[4];;
+P("grp.abelian.false-quotient-is-a-subgroup-nonabelian: Q8/Z id ", IdGroup(Q8/ZQ), " (V4 = [4,2]); subgroups of Q8 ~ V4: ", Number(AllSubgroups(Q8), H -> IdGroup(H) = [4,2]), "; elements of order 2: ", Number(Elements(Q8), z -> Order(z) = 2), "; subgroups order 2 / index 2: ", Number(AllSubgroups(Q8), H -> Size(H) = 2), " / ", Number(AllSubgroups(Q8), H -> Size(H) = 4), "; quotients of order 4: ", List(Filtered(NormalSubgroups(Q8), N -> Size(N) = 2), N -> IdGroup(Q8/N)), "; #characters ", Length(Chars(Q8)), "; i j i^-1 j^-1 = ", qi*qj*qi^-1*qj^-1, ", (ij)^2 = ", (qi*qj)^2, ", i^2 j^2 = ", qi^2*qj^2);
+S3 := SymmetricGroup(3);;
+P("grp.abelian.false-dual-has-order-of-group-nonabelian: #characters of S3 ", Length(Chars(S3)), "; lesson (13)(12) = ", LP([(1,3),(1,2)]), "; sum over characters at (1,2,3): ", Sum(Chars(S3), c -> (1,2,3)^c));
+P("grp.abelian.false-as-many-subgroups-of-order-as-index-nonabelian: S3 order 2: ", Number(AllSubgroups(S3), H -> Size(H) = 2), ", index 2: ", Number(AllSubgroups(S3), H -> Size(H) = 3), "; #subgroups of S3 ", Length(AllSubgroups(S3)));
+C2 := CyclicGroup(2);;
+P("grp.abelian.false-homomorphisms-into-any-group-extend: homs C4 -> C2 sending g^2 to the generator: ", Number(AllHomomorphisms(C4, C2), f -> Image(f, g^2) <> One(C2)), "; squares in C2: ", Set(List(Elements(C2), z -> z^2)));
+P("grp.abelian.false-quotient-is-a-complementary-subgroup: subgroups of order 2 in C4: ", Number(AllSubgroups(C4), H -> Size(H) = 2), "; C4 ~ C2xC2: ", IdGroup(C4) = IdGroup(V4));
+# exercises
+C6 := CyclicGroup(6);; g6 := First(Elements(C6), z -> Order(z) = 6);; w := E(6);;
+J := chi -> First([0..5], j -> g6^chi = w^j);;
+P("x.grp.abelian.characters.01: C6 rows = omega^(jk): ", Set(List(Chars(C6), c -> Row(c, List([0..5], k -> g6^k)))) = Set(List([0..5], j -> List([0..5], k -> w^(j*k)))), "; [j, order, real] ", SortedList(List(Chars(C6), c -> [J(c), ChOrd(C6,c), ForAll(Elements(C6), x -> GaloisCyc(x^c, -1) = x^c)])));
+C12 := CyclicGroup(12);;
+P("x.grp.abelian.characters.02: (a) all C6 values 6th roots: ", ForAll(Chars(C6), c -> ForAll(Elements(C6), x -> (x^c)^6 = 1)), " (b) value i occurs: ", ForAny(Chars(C6), c -> ForAny(Elements(C6), x -> x^c = i4)), " (d) real-valued chars of C12: ", Number(Chars(C12), c -> ForAll(Elements(C12), x -> GaloisCyc(x^c,-1) = x^c)), " (e) V4 takes -i: ", ForAny(Chars(V4), c -> ForAny(Elements(V4), x -> x^c = -i4)));
+U9 := Units(ZmodnZ(9));; two := ZmodnZObj(2,9);;
+real9 := Filtered(Chars(U9), c -> ForAll(Elements(U9), x -> GaloisCyc(x^c,-1) = x^c));;
+P("x.grp.abelian.characters.04: (a) U9 cyclic ", IsCyclic(U9), ", powers of 2 mod 9 ", List([1..6], k -> 2^k mod 9), "; real-valued chars ", Length(real9), "; values of the nontrivial one at 1,2,4,5,7,8: ", List([1,2,4,5,7,8], k -> ZmodnZObj(k,9)^First(real9, c -> two^c = -1)), "; squares mod 9 among units ", Set(List([1,2,4,5,7,8], x -> x^2 mod 9)));
+U12 := Units(ZmodnZ(12));;
+P("  (b) units mod 12 self-inverse: ", ForAll(Elements(U12), x -> x^2 = One(U12)), "; 5*7 mod 12 = ", 35 mod 12, "; table rows on 1,5,7,11 = lesson: ", Set(List(Chars(U12), c -> List([1,5,7,11], k -> ZmodnZObj(k,12)^c))) = Set([[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]]), "; chi5(a) = 1 iff a = 1 mod 3: ", ForAll([1,5,7,11], k -> (k mod 3 = 1) = ([1,-1,1,-1][Position([1,5,7,11],k)] = 1)), "; chi7(a) = 1 iff a = 1 mod 4: ", ForAll([1,5,7,11], k -> (k mod 4 = 1) = ([1,1,-1,-1][Position([1,5,7,11],k)] = 1)));
+G := AbelianGroup([2,4]);;
+P("x.grp.abelian.characters.05: C2xC4 character orders ", Collected(List(Chars(G), c -> ChOrd(G,c))), "; element orders ", OrdersHist(G));
+G := AbelianGroup([4,6]);;
+P("x.grp.abelian.characters.06: C4xC6 real-valued chars ", Number(Chars(G), c -> ForAll(Elements(G), x -> GaloisCyc(x^c,-1) = x^c)), "; chars of order 12 ", Number(Chars(G), c -> ChOrd(G,c) = 12), "; max character order ", Maximum(List(Chars(G), c -> ChOrd(G,c))), " (|G| = 24, so dual cyclic iff 24)");
+P("x.grp.abelian.characters.07: C4, characters with value -1 at x^2: ", Number(Chars(C4), c -> (g^2)^c = -1), ", their values at x: ", Set(List(Filtered(Chars(C4), c -> (g^2)^c = -1), c -> g^c)));
+G := AbelianGroup([3,9]);;
+a := First(GeneratorsOfGroup(G), z -> Order(z) = 3);; b := First(Elements(G), z -> Order(z) = 9 and not a in Subgroup(G,[z]) and z^3 <> One(G));;
+S3s := Set(List([a, b^3, a*b^3, a*b^6], z -> Subgroup(G,[z])));; S9s := Set(Concatenation([Subgroup(G,[a,b^3])], List([b, a*b, a^2*b], z -> Subgroup(G,[z]))));;
+P("x.grp.abelian.characters.09: C3xC9 subgroups of order 3: ", Number(AllSubgroups(G), H -> Size(H) = 3), ", order 9: ", Number(AllSubgroups(G), H -> Size(H) = 9), ", cyclic of order 9: ", Number(AllSubgroups(G), H -> Size(H) = 9 and IsCyclic(H)), "; elements of order 9: ", Number(Elements(G), z -> Order(z) = 9), "; lesson's 4 + 4 generators give all of them: ", Length(S3s) = 4 and ForAll(S3s, H -> Size(H) = 3), " ", Length(S9s) = 4 and ForAll(S9s, H -> Size(H) = 9));
+ok := true;;
+for n in [1..24] do for G in AbelianOfOrder(n) do Xc := Chars(G);; subs := AllSubgroups(G);;
+  for H in subs do for K in subs do
+    if Set(Ann(G, ClosureGroup(H,K))) <> Intersection(Set(Ann(G,H)), Set(Ann(G,K))) then ok := false; fi;
+    if Set(Ann(G, Intersection(H,K))) <> Set(List(Cartesian(Ann(G,H), Ann(G,K)), p -> p[1]*p[2])) then ok := false; fi;
+  od; od; od; od;
+P("x.grp.abelian.characters.11: (HK)^perp = H^perp cap K^perp and (H cap K)^perp = H^perp K^perp, abelian order <= 24: ", ok);
+ok := true;;
+for n in [1..100] do for G in AbelianOfOrder(n) do
+  if IsCyclic(G) <> ForAll(PrimeDivisors(n), p -> Number(AllSubgroups(G), H -> Index(G,H) = p) <= 1) then ok := false; fi; od; od;
+A4 := AlternatingGroup(4);;
+P("x.grp.abelian.characters.12: (a) abelian order <= 100: ", ok, "; (b) A4 subgroups of index 2, 3: ", Number(AllSubgroups(A4), H -> Index(A4,H) = 2), ", ", Number(AllSubgroups(A4), H -> Index(A4,H) = 3), "; order 2: ", Number(AllSubgroups(A4), H -> Size(H) = 2), "; cyclic ", IsCyclic(A4), "; lesson (12)(34)(13)(24) = ", LP([(1,2)(3,4),(1,3)(2,4)]));
+SubNotQuot := function(G) local qs; qs := List(NormalSubgroups(G), N -> IdGroup(G/N)); return ForAny(List(ConjugacyClassesSubgroups(G), Representative), H -> not IdGroup(H) in qs); end;
+QuotNotSub := function(G) local ss; ss := List(List(ConjugacyClassesSubgroups(G), Representative), IdGroup); return ForAny(NormalSubgroups(G), N -> not IdGroup(G/N) in ss); end;
+P("x.grp.abelian.characters.13: least (order, id) with a subgroup not ~ any quotient: ", First(Concatenation(List([1..16], n -> List(AllSmallGroups(n), IdGroup))), id -> SubNotQuot(SmallGroup(id))), "; with a quotient not ~ any subgroup: ", First(Concatenation(List([1..16], n -> List(AllSmallGroups(n), IdGroup))), id -> QuotNotSub(SmallGroup(id))), " (S3 = [6,1], Q8 = [8,4]); groups of order < 6 abelian: ", ForAll([1..5], n -> ForAll(AllSmallGroups(n), IsAbelian)), "; lesson (13)(12)(13)^-1 = ", LP([(1,3),(1,2),(1,3)^-1]));
+ok := true;;
+for n in [1..48] do for G in AbelianOfOrder(n) do Xc := Chars(G);;
+  for m in [1..8] do Gm := Set(List(Elements(G), z -> z^m));;
+    for x in Elements(G) do
+      if (x in Gm) <> ForAll(Filtered(Xc, c -> ForAll(Elements(G), y -> (y^c)^m = 1)), c -> x^c = 1) then ok := false; fi; od; od; od; od;
+G := CyclicGroup(2);;
+P("x.grp.abelian.characters.14: (a) abelian order <= 48, n <= 8: ", ok, "; (b) C2, n=4: chars of order 4: ", Number(Chars(G), c -> ChOrd(G,c) = 4), ", G^4 = ", Size(Set(List(Elements(G), z -> z^4))), "; (c) powers of 2 mod 13 ", List([1..12], k -> 2^k mod 13), "; 6^2 mod 13 = ", 36 mod 13, "; squares mod 13 contain 10: ", 10 in Set(List([1..12], x -> x^2 mod 13)));
+ok := true;;
+for n in [1..32] do for G in AbelianOfOrder(n) do Xc := Chars(G);;
+  for m in [1..6] do Xm := Filtered(Xc, c -> ForAll(Elements(G), y -> (y^c)^m = 1));;
+    for x in Elements(G) do
+      if Number(Elements(G), y -> y^m = x) <> Sum(Xm, c -> x^c) then ok := false; fi; od; od; od; od;
+U13 := Units(ZmodnZ(13));;
+P("x.grp.abelian.characters.15: (a) #{x : x^n = a} = sum over chi^n = 1 of chi(a), abelian order <= 32, n <= 6: ", ok, "; (b) solutions of x^3 = 5 mod 13: ", Filtered([1..12], x -> x^3 mod 13 = 5), ", of x^3 = 2: ", Filtered([1..12], x -> x^3 mod 13 = 2), "; 2^9 mod 13 = ", 2^9 mod 13, "; 2^3, 2^7, 2^11 mod 13: ", List([3,7,11], k -> 2^k mod 13), "; character sums ", List([5,2], k -> Sum(Filtered(Chars(U13), c -> ForAll(Elements(U13), y -> (y^c)^3 = 1)), c -> ZmodnZObj(k,13)^c)));
+ok := true;; Ls := Concatenation(List([1..8], n -> AbelianOfOrder(n)));;
+for G in Ls do for H in Ls do if Length(AllHomomorphisms(G,H)) <> Length(AllHomomorphisms(H,G)) then ok := false; fi; od; od;
+P("x.grp.abelian.characters.16: |Hom(G,H)| = |Hom(H,G)| for abelian G, H of order <= 8: ", ok, "; |Hom(C2,S3)| = ", Length(AllHomomorphisms(C2,S3)), ", |Hom(S3,C2)| = ", Length(AllHomomorphisms(S3,C2)), "; |Hom(C_m,C_n)| = gcd for m,n <= 12: ", ForAll([1..12], m -> ForAll([1..12], n -> Length(AllHomomorphisms(CyclicGroup(m), CyclicGroup(n))) = Gcd(m,n))));
+Compat := function(n) local G, g, X, auts, Phi;
+  G := CyclicGroup(n); g := First(Elements(G), z -> Order(z) = n); X := Chars(G); auts := Elements(AutomorphismGroup(G));
+  Phi := {chi, x} -> chi^First([0..n-1], k -> g^k = x);     # the isomorphism g -> chi
+  return ForAny(Filtered(X, c -> ChOrd(G,c) = n), chi ->
+    ForAll(auts, al -> ForAll(Elements(G), y -> y^Phi(chi, Image(al, g)) = Image(Inverse(al), y)^chi)));
+end;
+P("x.grp.abelian.characters.17: n <= 40 with a compatible isomorphism C_n -> dual (brute force): ", Filtered([1..40], Compat), "; n <= 200 with k^2 = 1 mod n for all units k: ", Filtered([1..200], n -> ForAll(UnitsMod(n), k -> k^2 mod n = 1 mod n)), "; divisors of 24: ", DivisorsInt(24));
+P("#time ", Runtime()-T0);
+
+#################################################################
+P("\n===== 09-free-abelian.md");
+Det := M -> DeterminantMat(M);
+InLat := {v, L} -> SolutionIntMat(L, v) <> fail;          # v an integer combination of the rows of L
+SameLat := {L1, L2} -> ForAll(L1, v -> InLat(v, L2)) and ForAll(L2, v -> InLat(v, L1));
+SNFd := M -> (function() local S; S := SmithNormalFormIntegerMat(M); return List([1..Minimum(Length(S), Length(S[1]))], i -> S[i][i]); end)();
+# abelian group Z^n / <rows of A>, as abelian invariants of a finitely presented group (0 = infinite cyclic)
+FpInv := function(n, A) local F, x, rels;
+  F := FreeGroup(n); x := GeneratorsOfGroup(F);
+  rels := Concatenation(List(A, r -> Product([1..n], i -> x[i]^r[i])), List(Combinations([1..n], 2), c -> Comm(x[c[1]], x[c[2]])));
+  return AbelianInvariants(F / rels); end;
+u := [2,1];; v := [1,1];;
+P("grp.abelian.pair-a-basis-of-z2-and-q: det[u v] ", Det(TransposedMat([u,v])), "; u - v = ", u - v, ", -u + 2v = ", -u + 2*v, "; det[u' v'] ", Det(TransposedMat([[2,0],[0,1]])), "; (1,0) in <u',v'>: ", InLat([1,0], [[2,0],[0,1]]), "; 15*(2/3) - 8*(5/4) = ", 15*(2/3) - 8*(5/4), "; relation 2w - w1 u' - 2 w2 v' = 0 for w = (3,-7): ", 2*[3,-7] - 3*[2,0] - 2*(-7)*[0,1]);
+P("grp.abelian.eg-q-has-no-basis: 2*(2/3) - 5/4 = ", 2*(2/3) - 5/4, "; 2/3 = 8/12, 5/4 = 15/12, gcd(8,15) = ", Gcd(8,15));
+B := [[2,0,0],[1,1,0],[1,0,1]];;
+P("grp.abelian.eg-basis-of-a-subgroup-of-z3: det ", Det(B), "; Z^3/H invariants (H = <basis>) ", FpInv(3, B), "; each basis vector has even coordinate sum: ", ForAll(B, w -> IsEvenInt(Sum(w))), "; formula reproduces every v in H with |coords| <= 4: ", ForAll(Filtered(Tuples([-4..4],3), w -> IsEvenInt(Sum(w))), w -> (w[1]-w[2]-w[3])/2*B[1] + w[2]*B[2] + w[3]*B[3] = w and IsInt((w[1]-w[2]-w[3])/2)), "; generators (1,0,1),(1,1,0),(2,0,0) and (0,1,1) span the same lattice: ", SameLat(B, [[1,0,1],[1,1,0],[0,1,1],[2,0,0]]));
+Fm := [[1,2,3],[0,1,1]];;   # f as a 2x3 matrix acting on columns
+fz := w -> Fm * w;;
+P("grp.abelian.eg-splitting-a-map-onto-z2: f(1,0,0) ", fz([1,0,0]), " f(-3,0,1) ", fz([-3,0,1]), "; kernel basis (GAP) ", NullspaceIntMat(TransposedMat(Fm)), "; det[(1,1,-1),(1,0,0),(-3,0,1)] ", Det(TransposedMat([[1,1,-1],[1,0,0],[-3,0,1]])), "; a=(0,1,0): f(a) ", fz([0,1,0]), ", s(f(a)) ", (function(pq) return [pq[1]-3*pq[2], 0, pq[2]]; end)(fz([0,1,0])), ", a - s(f(a)) ", [0,1,0] - [-1,0,1]);
+P("grp.abelian.false-independent-set-extends-to-basis: (1,0) in <(2,0),(0,1)>: ", InLat([1,0], [[2,0],[0,1]]), "; vectors (c,d) with |c|,|d| <= 20 completing (2,0) to a basis: ", Number(Tuples([-20..20],2), cd -> AbsInt(Det([[2,0],cd])) = 1));
+P("grp.abelian.false-generating-set-contains-a-basis: 3*2 - 2*3 = ", 3*2-2*3, "; gcds of subsets of {2,3}: ", [Gcd(2,2), Gcd(3,3), Gcd(2,3)], "; (2,0),(0,3),(1,1) generate Z^2 (SNF): ", SNFd([[2,0],[0,3],[1,1]]), "; pair dets ", [Det([[2,0],[0,3]]), Det([[2,0],[1,1]]), Det([[0,3],[1,1]])]);
+F2 := FreeGroup(2);;
+C2g := CyclicGroup(2);; hom := GroupHomomorphismByImages(F2, C2g, GeneratorsOfGroup(F2), [C2g.1, C2g.1]);; K := Kernel(hom);;
+P("grp.abelian.false-zn-is-a-free-group: lesson (12)(23) = ", LP([(1,2),(2,3)]), ", (23)(12) = ", LP([(2,3),(1,2)]), "; false-subgroup-rank-bound-nonabelian: index of kernel of F2 -> C2 ", Index(F2, K), ", its abelianization ", AbelianInvariants(K), " (free of rank 3)");
+P("grp.abelian.false-every-surjection-splits: elements t of Z with 2t = 0 in [-100..100]: ", Filtered([-100..100], t -> 2*t = 0));
+# exercises
+P("x.grp.abelian.free-abelian.01: dets (a) ", Det(TransposedMat([[3,5],[1,2]])), " (b) ", Det(TransposedMat([[2,3],[4,5]])), " (d) ", Det(TransposedMat([[1,2,3],[0,1,4],[5,6,0]])), " (e) ", Det(TransposedMat([[1,1,0],[0,1,1],[1,0,1]])), "; (b) (1,0) in span ", InLat([1,0], [[2,3],[4,5]]), "; (c) (1,2)-2(3,4)+(5,6) = ", [1,2]-2*[3,4]+[5,6], "; (e) (1,0,0) in span ", InLat([1,0,0], [[1,1,0],[0,1,1],[1,0,1]]));
+sols := Filtered(Tuples([-40..40],2), xy -> AbsInt(5*xy[2] - 7*xy[1]) = 1);;
+P("x.grp.abelian.free-abelian.02: all v in [-40,40]^2 with (5,7),v a basis are +-(2,3)+t(5,7): ", ForAll(sols, xy -> ForAny([-10..10], t -> xy = [2,3] + t*[5,7] or xy = -[2,3] + t*[5,7])), " (", Length(sols), " found); 3*5 - 2*7 = ", 3*5-2*7);
+P("x.grp.abelian.free-abelian.03/04: nonzero (a,b), |a|,|b| <= 10: in a basis (partner in [-10,10]^2) <=> gcd 1: ", ForAll(Filtered(Tuples([-10..10],2), ab -> ab <> [0,0]), ab -> (Gcd(ab) = 1) = ForAny(Tuples([-10..10],2), cd -> AbsInt(Det([ab, cd])) = 1)), "; det[(6,10,15),(0,1,1),(1,0,1)] ", Det([[6,10,15],[0,1,1],[1,0,1]]), "; Euclid chain gcds ", List([[6,10,15],[6,4,15],[2,4,15],[2,0,15],[2,0,1],[0,0,1]], Gcd));
+L5 := [[1,2,3],[4,5,6],[7,8,9]];;
+P("x.grp.abelian.free-abelian.05: HNF ", HermiteNormalFormIntegerMat(L5), "; same lattice as (1,2,3),(0,3,6): ", SameLat(L5, [[1,2,3],[0,3,6]]), "; rank ", RankMat(L5), "; (2,1,0), (1,1,1), (0,1,2) in H: ", List([[2,1,0],[1,1,1],[0,1,2]], w -> InLat(w, L5)), "; 2(1,2,3) - (0,3,6) = ", 2*[1,2,3] - [0,3,6]);
+P("x.grp.abelian.free-abelian.06: (d) index of 2Z^2: ", Product(FpInv(2, [[2,0],[0,2]])));
+Fm := [[1,1,1,1],[1,-1,2,0]];;
+P("x.grp.abelian.free-abelian.11: SNF of f ", SNFd(Fm), " (onto iff 1,1); f(k1), f(k2) ", Fm*[1,1,0,-2], " ", Fm*[-2,0,1,1], "; kernel lattice = <k1,k2>: ", SameLat(NullspaceIntMat(TransposedMat(Fm)), [[1,1,0,-2],[-2,0,1,1]]), "; det of k1,k2,e4,e1-e4: ", Det([[1,1,0,-2],[-2,0,1,1],[0,0,0,1],[1,0,0,-1]]));
+QnG := {n, A, m} -> Product(FpInv(n, Concatenation(A, List(IdentityMat(n), r -> m*r))));
+P("x.grp.abelian.free-abelian.12: |Z^4/3Z^4| ", QnG(4, [], 3), "; Z x C2: |G/2G| ", QnG(2, [[0,2]], 2), " |G/3G| ", QnG(2, [[0,2]], 3), "; Z^2 x C6: |G/2G| ", QnG(3, [[0,0,6]], 2), " |G/3G| ", QnG(3, [[0,0,6]], 3));
+P("x.grp.abelian.free-abelian.13: (b) gcds of pairs of 6,10,15: ", [Gcd(6,10), Gcd(6,15), Gcd(10,15)], "; 6+10-15 = ", 6+10-15, "; (a) 3(1,1)-(0,3)-(2,0) = ", 3*[1,1]-[0,3]-[2,0]);
+ok := true;;
+for M in Filtered(Tuples(Tuples([-2..2],3),2), M -> SNFd(M) = [1,1]) do if Length(NullspaceIntMat(TransposedMat(M))) <> 1 then ok := false; fi; od;
+P("x.grp.abelian.free-abelian.14: (b) every surjection Z^3 -> Z^2 with entries in [-2,2] has kernel of rank 1: ", ok);
+P("x.grp.abelian.free-abelian.17: subgroups of index n in Z^2 = subgroups of order n of (Z/n)^2, n=1..12: ", List([1..12], n -> Number(AllSubgroups(AbelianGroup(Filtered([n,n], x -> x > 1))), H -> Size(H) = n)), "; sigma(n): ", List([1..12], Sigma));
+P("#time ", Runtime()-T0);
+
+#################################################################
+P("\n===== 10-smith-normal-form.md");
+A := [[2,4],[6,2]];; Pm := [[1,0],[3,-1]];; Qm := [[1,-2],[0,1]];;
+psi := xy -> [xy[1] mod 2, (xy[2] - 2*xy[1]) mod 10];;
+P("grp.abelian.pair-two-relations-and-one-relation: SNF ", SNFd(A), " Fp invariants ", FpInv(2, A), " det ", Det(A), "; after row op ", [A[1], A[2]-3*A[1]], "; (x,y)->(x,y-2x) on (2,4), (0,-10): ", [[2,4-4],[0,-10]], "; case 2 Fp invariants ", FpInv(2, [[2,4]]), "; (1,2) in <(2,4)>: ", InLat([1,2], [[2,4]]), ", 2(1,2) = ", 2*[1,2]);
+P("grp.abelian.eg-two-relations-c2-x-c10: PAQ ", Pm*A*Qm, " det P ", Det(Pm), " det Q ", Det(Qm), " Q^-1 ", Qm^-1, "; (6,2) = 3(2,4) - (0,10): ", 3*[2,4]-[0,10] = [6,2], "; psi kills relations ", [psi([2,4]), psi([6,2])], "; psi injective on 20 reps ", Length(Set(List(Cartesian([0..1],[0..9]), psi))) = 20, "; psi(e1) ", psi([1,0]), " psi(e2) ", psi([0,1]), "; Delta1 ", Gcd(Flat(A)), " Delta2 ", AbsInt(Det(A)), "; orders of classes of e1, e2: ", List([[1,0],[0,1]], w -> First([1..100], k -> InLat(k*w, A))), "; elementary divisors ", AbelianInvariants(AbelianGroup([2,10])));
+psi2 := xy -> [xy[1] mod 2, xy[2] - 2*xy[1]];;
+P("grp.abelian.eg-one-relation-z-x-c2: SNF ", SmithNormalFormIntegerMat([[2,4]]), "; [2,4]*Q ", [[2,4]]*Qm, "; psi(x,y) = 0 exactly on multiples of (2,4) in [-6,6]^2: ", ForAll(Tuples([-6..6],2), w -> (psi2(w) = [0,0]) = InLat(w, [[2,4]])), "; psi(0,1) ", psi2([0,1]), " psi(1,3) ", psi2([1,3]), "; order of class of (1,2): ", First([1..10], k -> InLat(k*[1,2], [[2,4]])));
+A := [[2,4,4],[4,2,8],[6,0,12]];; Pm := [[1,0,0],[2,-1,0],[1,-2,1]];; Qm := [[1,-2,-2],[0,1,0],[0,0,1]];;
+P("grp.abelian.eg-three-relations-rank-one: SNF ", SNFd(A), "; PAQ ", Pm*A*Qm, "; det P, Q ", Det(Pm), " ", Det(Qm), "; Q^-1 ", Qm^-1, "; row1 - 2 row2 + row3 = ", A[1]-2*A[2]+A[3], "; det A ", Det(A), "; (4,2,8) = 2(2,4,4) - (0,6,0): ", 2*[2,4,4]-[0,6,0] = [4,2,8], "; Fp invariants ", FpInv(3, A), "; Delta1 ", Gcd(Flat(A)), " Delta2 ", Gcd(Flat(List(Combinations([1..3],2), r -> List(Combinations([1..3],2), c -> Det(A{r}{c}))))), "; orders of classes of f1, f2, f3: ", List([[1,2,2],[0,1,0],[0,0,1]], w -> First([1..100], k -> InLat(k*w, A))));
+M := [[4,0],[0,6]];; steps := [];;
+M := [M[1]+M[2], M[2]];; Add(steps, M);; M := TransposedMat(M);; M := [M[1], M[2]-M[1]];; M := TransposedMat(M);; Add(steps, M);;
+M := List(M, r -> [r[2], r[1]]);; Add(steps, M);; M := List(M, r -> [r[1], r[2]-2*r[1]]);; Add(steps, M);;
+M := [M[1], M[2]-3*M[1]];; Add(steps, M);; M := [M[1], -M[2]];; Add(steps, M);;
+P("grp.abelian.eg-diagonal-four-six: steps ", steps, "; SNF ", SNFd([[4,0],[0,6]]), "; order hists C4xC6, C2xC12: ", OrdersHist(AbelianGroup([4,6])), " ", OrdersHist(AbelianGroup([2,12])));
+sfun := x -> -x;; tfun := x -> 1 - x;;
+P("grp.abelian.false-torsion-elements-form-subgroup-nonabelian: s(s(x)), t(t(x)) at x=5: ", [sfun(sfun(5)), tfun(tfun(5))], "; (s o t)(x) - x on [-5..5]: ", Set(List([-5..5], x -> sfun(tfun(x)) - x)), "; (t o s)(x) - x: ", Set(List([-5..5], x -> tfun(sfun(x)) - x)));
+P("grp.abelian.false-complement-of-torsion-unique: (1,1) a multiple of (1,0) in Z x C2: false by inspection of the second coordinate; (z,c) = z(1,1) + (0,c-z) for z in [-3..3], c in {0,1}: ", ForAll(Cartesian([-3..3],[0,1]), zc -> [zc[1], (zc[1] + (zc[2]-zc[1])) mod 2] = [zc[1], zc[2]]));
+M := [[2,0],[0,3]];; M := [M[1]+M[2], M[2]];; M := TransposedMat(M);; M := [M[1], M[2]-M[1]];; M := TransposedMat(M);; M := List(M, r -> [r[2], r[1]]);; M := List(M, r -> [r[1], r[2]-2*r[1]]);; M := [M[1], M[2]-3*M[1]];; M := [M[1], -M[2]];;
+P("grp.abelian.false-diagonal-entries-are-invariants: diag(2,3) after the lesson's operations ", M, "; SNF diag(2,3) ", SNFd([[2,0],[0,3]]), "; SNF diag(4,6) ", SNFd([[4,0],[0,6]]));
+P("grp.abelian.false-every-basis-of-h-is-aligned: det ", Det([[2,0],[2,4]]), "; <(2,0),(2,4)> = <(2,0),(0,4)>: ", SameLat([[2,0],[2,4]], [[2,0],[0,4]]), "; aligned forms a f, b f' with a | 2, b | 2 and f, f' a basis: possible? ", ForAny(Cartesian([1,2],[1,2]), ab -> IsInt([2,0]/ab[1]) and IsInt([2,4]/ab[2]) and AbsInt(Det([[2,0]/ab[1], [2,4]/ab[2]])) = 1));
+P("grp.abelian.false-equal-quotients-equal-subgroups: Fp invariants of Z^2/<(2,0)>, Z^2/<(0,2)>: ", FpInv(2, [[2,0]]), " ", FpInv(2, [[0,2]]), "; (0,2) in <(2,0)>: ", InLat([0,2], [[2,0]]));
+P("x.grp.abelian.smith-normal-form.01: SNF ", SNFd([[3,6],[6,3]]), " Fp ", FpInv(2, [[3,6],[6,3]]));
+A := [[4,6,10],[6,4,10]];; Qm := [[-1,3,-1],[1,-2,-1],[0,0,1]];;
+P("x.grp.abelian.smith-normal-form.02: SNF ", SNFd(A), " Fp ", FpInv(3, A), "; Delta2 ", Gcd(List(Combinations([1..3],2), c -> Det(A{[1,2]}{c}))), "; 2x2 minors ", List(Combinations([1..3],2), c -> Det(A{[1,2]}{c})), "; AQ ", A*Qm, "; Q^-1 ", Qm^-1, "; (6,4,10) = 10 f2 - 2 f1: ", 10*[1,1,2]-2*[2,3,5] = [6,4,10], "; orders of 2a+3b+5c, a+b+2c, c: ", List([[2,3,5],[1,1,2],[0,0,1]], w -> First([1..100], k -> InLat(k*w, A))));
+A := [[2,0,2],[0,2,2],[2,2,0]];;
+P("x.grp.abelian.smith-normal-form.03: |det| ", AbsInt(Det(A)), " SNF ", SNFd(A), " Fp ", FpInv(3, A), "; elements of order 2 in C2xC2xC4: ", Number(Elements(AbelianGroup([2,2,4])), z -> Order(z) = 2));
+P("x.grp.abelian.smith-normal-form.04: (a) Fp ", FpInv(2, [[3,5]]), "; 5*2 - 3*3 = ", 5*2-3*3, "; (b) (1,0) + (-1,1) = (0,1) of order 2 in Z x C2; (c) Fp ", FpInv(3, [[2,4,6]]), " det[(1,2,3),e2,e3] ", Det([[1,2,3],[0,1,0],[0,0,1]]));
+ok := [true, true];;
+for ab in Filtered(Tuples([-6..6],2), ab -> ab <> [0,0]) do if SNFd([ab]) <> [Gcd(ab)] then ok[1] := false; fi; od;
+for M in Tuples(Tuples([-2..2],2),2) do d := SNFd(M);;
+  if (Number(d, x -> x <> 1) <= 1) <> (Gcd(Flat(M)) = 1) then ok[2] := false; fi; od;
+P("x.grp.abelian.smith-normal-form.05: (a) SNF of (a,b) = gcd for (a,b) in [-6,6]^2: ", ok[1], "; (b) Fp of 2I: ", FpInv(2, [[2,0],[0,2]]), "; (c) cyclic <=> gcd of entries 1, all 2x2 matrices with entries in [-2,2]: ", ok[2]);
+P("x.grp.abelian.smith-normal-form.11: (a) torsion types of order 72: ", List(AbelianTypes(72), IFL), "; (b) d(Z^2 x T) = 2 + #IF: ", Collected(List(AbelianTypes(72), t -> 2 + Length(IFL(t)))), "; d(Z^2xT) for T=C72 via |G/pG| max: ", Maximum(List([2,3], p -> Length(Filtered(FpInv(3, [[0,0,72]]), x -> x mod p = 0)))));
+Gna := function(n, a) local A, i; A := NullMat(n, n); for i in [1..n] do A[i][i] := 1; A[i][(i mod n)+1] := A[i][(i mod n)+1] + a; od; return A; end;
+ok := true;;
+for n in [2..6] do for a in [-3..3] do Nn := 1 - (-a)^n;; inv := FpInv(n, Gna(n,a));;
+  if Nn = 0 then if inv <> [0] then ok := false; fi; elif AbsInt(Nn) = 1 then if inv <> [] then ok := false; fi;
+  elif Product(inv) <> AbsInt(Nn) or not IsCyclic(AbelianGroup(inv)) then ok := false; fi;
+  if Det(Gna(n,a)) <> Nn then ok := false; fi; od; od;
+P("x.grp.abelian.smith-normal-form.15: (a) G_{n,1}, n=2..5: ", List([2..5], n -> FpInv(n, Gna(n,1))), "; (b) G22 ", FpInv(2, Gna(2,2)), " G32 ", FpInv(3, Gna(3,2)), " G42 ", FpInv(4, Gna(4,2)), " G3,-2 ", FpInv(3, Gna(3,-2)), " G_{n,-1} ", List([2..5], n -> FpInv(n, Gna(n,-1))), "; conjecture and det = 1-(-a)^n for n <= 6, |a| <= 3: ", ok, "; SNF of G_{4,1}: ", SNFd(Gna(4,1)));
+P("x.grp.abelian.smith-normal-form.16: subgroups of index m in Z^2, m=1..12: ", List([1..12], n -> Number(AllSubgroups(AbelianGroup(Filtered([n,n], x -> x > 1))), H -> Size(H) = n)), " sigma ", List([1..12], Sigma));
+P("x.grp.abelian.smith-normal-form.20: G1 ", FpInv(2, [[6,4],[4,6]]), " G2 ", FpInv(2, [[1,3],[3,-11]]), " G3 ", FpInv(2, [[4,0],[0,5]]), " G4 ", FpInv(2, [[2,4],[6,2]]), "; SNFs ", List([[[6,4],[4,6]], [[1,3],[3,-11]], [[4,0],[0,5]], [[2,4],[6,2]]], SNFd));
 P("#time ", Runtime()-T0);

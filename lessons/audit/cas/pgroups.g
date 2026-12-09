@@ -20,8 +20,11 @@ PPOrders := function(maxexp2, maxexp3, maxexp5, maxexp7)
   return Concatenation(List([1..maxexp2], i->2^i), List([1..maxexp3], i->3^i),
                        List([1..maxexp5], i->5^i), List([1..maxexp7], i->7^i), [11,121,1331,13,169,2197]);
 end;
-# BIG := true gives the wide ranges recorded in pgroups-findings.md (several hours of CPU on a loaded
-# machine); the default BIG := false keeps the whole run near 10 minutes.
+# Two settings. Default (BIG unbound or false): sweeps over p-groups of order 2^1..2^5, 3^1..3^4,
+# 5^1..5^3, 7^1..7^3, 11, 121, 1331, 13, 169, 2197 (128 groups) and the shorter non-p-group ranges;
+# about 3.5 minutes of CPU, 7.5 minutes of wall time on a loaded 4-core machine.
+# BIG := true (run: echo 'BIG := true; Read("pgroups.g");' | gap -q) adds 2^6 (395 groups in all)
+# and the longer ranges recorded in pgroups-findings.md; about 25 minutes of CPU.
 if not IsBound(BIG) then BIG := false; fi;
 UpTo := function(big, small) if BIG then return big; else return small; fi; end;
 if BIG then SWEEP := PPOrders(6, 4, 3, 3); else SWEEP := PPOrders(5, 4, 3, 3); fi;
@@ -104,6 +107,33 @@ od;
 Pr("x.centre.17 (a) cp for D4,Q8,D8,C2xD4,H3,S3", List([D4,Q8,D8,C2D4,H3,SymmetricGroup(3)], G->NrConjugacyClasses(G)/Size(G)));
 
 Print("#runtime (ms of CPU) after L01: ", Runtime(), "\n");
+Sweep("SWEEP centre-nontrivial: p divides |Z(G)|", G -> Size(Centre(G)) mod PrimeOf(G) = 0);
+Sweep("SWEEP class-sizes-powers-of-p: noncentral class sizes p^k, 1<=k<=n-2",
+  G -> ForAll(Filtered(CS(G), x->x>1), x -> IsPrimePowerInt(x) and x mod PrimeOf(G)=0 and x <= Size(G)/PrimeOf(G)^2));
+Sweep("SWEEP centre-index-at-least-p-squared: nonabelian => [G:Z]>=p^2",
+  G -> IsAbelian(G) or Index(G, Centre(G)) >= PrimeOf(G)^2);
+Sweep("SWEEP class-number-congruence (1): k(G) = 1 mod p-1",
+  G -> PrimeOf(G)=2 or NrConjugacyClasses(G) mod (PrimeOf(G)-1) = 1);
+Sweep("SWEEP class-number-congruence (2): nonabelian => k <= p^(n-1)+p^(n-2)-p^(n-3), equality iff [G:Z]=p^2",
+  function(G) local p,n,b; if IsAbelian(G) then return true; fi; p:=PrimeOf(G); n:=Expo(G);
+    b := p^(n-1)+p^(n-2)-p^(n-3);
+    return n>=3 and NrConjugacyClasses(G) <= b and ((NrConjugacyClasses(G)=b) = (Index(G,Centre(G))=p^2)); end);
+Sweep("SWEEP x.centre.15(a): #central elements of order p = -1 mod p",
+  G -> Number(Centre(G), z -> Order(z)=PrimeOf(G)) mod PrimeOf(G) = PrimeOf(G)-1);
+Print("x.centre.15(b) sweep all groups of order 2..", UpTo(200,100), ", each prime p | |G|: #elements of order p = -1 mod p : counterexamples ",
+  Filtered(Concatenation(List([2..UpTo(200,100)], n -> List(AllSmallGroups(n), IdGroup))),
+    id -> ForAny(PrimeDivisors(id[1]), p -> Number(SmallGroup(id), x->Order(x)=p) mod p <> p-1)), "\n");
+Print("x.centre.17(d): max cp over nonabelian groups of order <=", UpTo(200,100), ": ",
+  Maximum(List(Filtered(Concatenation(List([1..UpTo(200,100)], AllSmallGroups)), G->not IsAbelian(G)), G->NrConjugacyClasses(G)/Size(G))),"\n");
+Print( "; over nonabelian odd order <=", UpTo(999,300), " : ",
+  Maximum(List(Filtered(Concatenation(List(Filtered([1..UpTo(999,300)], IsOddInt), AllSmallGroups)), G->not IsAbelian(G)), G->NrConjugacyClasses(G)/Size(G))), "\n");
+
+# Added: sweeps for theorems of this lesson that had no check of their own
+Pr(Concatenation("p-group-iff-prime-power-order: groups of order <= ", String(UpTo(100,60)), " where 'every element order is a power of one prime p' <> '|G| is a power of p'"),
+  Filtered(Concatenation(List([2..UpTo(100,60)], n -> List(AllSmallGroups(n), G -> [G, n]))), function(Gn) local p;
+    p := PrimeDivisors(Gn[2])[1];
+    return ForAll(Gn[1], x -> Order(x) = 1 or Order(x) = p^LogInt(Order(x), p)) <> (Gn[2] = p^LogInt(Gn[2], p)); end));
+Print("#runtime (ms of CPU) after S01: ", Runtime(), "\n");
 # ===================== 02-order-p-squared.md =====================
 Print("\n##### 02-order-p-squared.md\n");
 Pr("pair-c9-and-c3-by-c3 C9, C3xC3 element orders", [OrdStat(CyclicGroup(9)), OrdStat(ElementaryAbelianGroup(9))]);
@@ -278,6 +308,9 @@ Sweep("SWEEP minimal-normal-order-p: minimal normal subgroups = subgroups of ord
 Sweep("SWEEP maximal-normal-abelian-self-centralising: each MNA A has C(A)=A; and normal A with C(A)=A is MNA",
   G -> ForAll(MNA(G), A -> Centralizer(G,A)=A) and ForAll(NS(G), A -> Centralizer(G,A)<>A or A in MNA(G)));
 
+# Added: sweeps for theorems of this lesson that had no check of their own
+Sweep("SWEEP normal-of-order-p-central: every normal subgroup of order p lies in Z(G)",
+  G -> ForAll(Filtered(NormalSubgroups(G), N -> Size(N) = PrimeOf(G)), N -> IsSubset(Centre(G), N)));
 Print("#runtime (ms of CPU) after L03: ", Runtime(), "\n");
 # ===================== 04-subgroups-of-every-order.md =====================
 Print("\n##### 04-subgroups-of-every-order.md\n");
@@ -351,6 +384,20 @@ Sweep("SWEEP x.subgroups-of-every-order.10: nonabelian p^3: 1 normal subgroup of
   G -> Expo(G)<>3 or IsAbelian(G) or (Number(NormalSubgroups(G),N->Size(N)=PrimeOf(G))=1 and Number(NormalSubgroups(G),N->Size(N)=PrimeOf(G)^2)=PrimeOf(G)+1
         and ForAll(Filtered(AllSubgroups(G), H->Size(H)=PrimeOf(G)^2), H->IsNormal(G,H))));
 
+# Added: sweeps for theorems of this lesson that had no check of their own
+Sweep("SWEEP abelian-subgroups-of-every-order (abelian swept groups only; others pass trivially): subgroups of every order p^m",
+  G -> not IsAbelian(G) or Set(List(ConjugacyClassesSubgroups(G), c -> Size(Representative(c)))) = DivisorsInt(Size(G)));
+Sweep("SWEEP central-chain: ChiefSeries has |G_i| = p^i and [G_{i+1}, G] <= G_i",
+  function(G) local s, i, n; s := Reversed(ChiefSeries(G)); n := Length(s) - 1;
+    return Size(G) = PrimeOf(G)^n and ForAll([0..n], i -> Size(s[i+1]) = PrimeOf(G)^i)
+      and ForAll([1..n], i -> IsSubset(s[i], CommutatorSubgroup(s[i+1], G))); end);
+Sweep("SWEEP normal-subgroups-around-a-normal-subgroup (3): for every normal N, a chain as in central-chain passing through N",
+  function(G) local N, s, n, i;
+    for N in NormalSubgroups(G) do
+      s := Reversed(ChiefSeriesThrough(G, [N])); n := Length(s) - 1;
+      if not (N in s and ForAll([0..n], i -> Size(s[i+1]) = PrimeOf(G)^i)
+              and ForAll([1..n], i -> IsSubset(s[i], CommutatorSubgroup(s[i+1], G)))) then return false; fi;
+    od; return true; end);
 Print("#runtime (ms of CPU) after L04: ", Runtime(), "\n");
 # ===================== 05-normalisers-grow.md =====================
 Print("\n##### 05-normalisers-grow.md\n");
@@ -413,6 +460,9 @@ Sweep("SWEEP x.normalisers-grow.15(b): #non-normal subgroups of each order divis
   G -> ForAll(Collected(List(Filtered(List(ConjugacyClassesSubgroups(G), c->[Representative(c), Size(c)]), c->c[2]>1), c->[Size(c[1]), c[2]])), x->true)
        and ForAll(Set(List(ConjugacyClassesSubgroups(G), c->Size(Representative(c)))), k -> Sum(Filtered(ConjugacyClassesSubgroups(G), c->Size(Representative(c))=k and Size(c)>1), Size) mod PrimeOf(G) = 0));
 
+# Added: sweeps for theorems of this lesson that had no check of their own
+Sweep("SWEEP subgroups-subnormal: every subgroup (class representatives) is subnormal",
+  G -> ForAll(ConjugacyClassesSubgroups(G), c -> IsSubnormal(G, Representative(c))));
 Print("#runtime (ms of CPU) after L05: ", Runtime(), "\n");
 # ===================== 06-elementary-abelian.md =====================
 Print("\n##### 06-elementary-abelian.md\n");
@@ -511,6 +561,16 @@ Pr("x.elementary-abelian.19 conjecture 'odd iff n=0 or (p=2, n even)' counterexa
 Pr("x.elementary-abelian.19 recursion S(p,n+1)=2S(p,n)+(p^n-1)S(p,n-1) failures p<=7, n<=8",
    Filtered(Cartesian([2,3,5,7],[1..8]), pn -> Spn(pn[1],pn[2]+1) <> 2*Spn(pn[1],pn[2]) + (pn[1]^pn[2]-1)*Spn(pn[1],pn[2]-1)));
 
+# Added: sweeps for theorems of this lesson that had no check of their own
+Sweep("SWEEP elementary-abelian-classification: elementary abelian swept groups are C_p^n (IdGroup) with n = log_p |E|",
+  G -> not (IsElementaryAbelian(G)) or IdGroup(G) = IdGroup(ElementaryAbelianGroup(Size(G))));
+LCMinDist := function(C) local w, d, a, b;
+  w := Minimum(List(Filtered(AsList(C), c -> not IsZero(c)), c -> Number(c, x -> not IsZero(x))));
+  d := Minimum(Concatenation(List(AsList(C), a -> List(Filtered(AsList(C), b -> b <> a), b -> Number(a - b, x -> not IsZero(x))))));
+  return [w, d]; end;
+Pr("linear-code-distance-is-weight: subspaces C of GF(2)^5 and GF(3)^3 of dim >= 1 with min weight <> min distance",
+  [Number(Filtered(Subspaces(GF(2)^5), C -> Dimension(C) >= 1), C -> LCMinDist(C)[1] <> LCMinDist(C)[2]),
+   Number(Filtered(Subspaces(GF(3)^3), C -> Dimension(C) >= 1), C -> LCMinDist(C)[1] <> LCMinDist(C)[2])]);
 Print("#runtime (ms of CPU) after L06: ", Runtime(), "\n");
 # ===================== 07-frattini-and-burnside-basis.md =====================
 Print("\n##### 07-frattini-and-burnside-basis.md\n");
@@ -674,6 +734,14 @@ Sweep("SWEEP x.counting-subgroups.17: exactly one subgroup of order p^k for some
 Pr(Concatenation("x.counting-subgroups.18 Frobenius sweep: groups of order <=", String(UpTo(100,60)), ", every prime power q | |G|: #subgroups of order q = 1 mod p (failures)"),
    Filtered(Concatenation(List([2..UpTo(100,60)], AllSmallGroups)), G -> ForAny(Filtered(DivisorsInt(Size(G)), q -> q>1 and IsPrimePowerInt(q)), q -> SubCount(G,q) mod SmallestRootInt(q) <> 1)));
 
+# Added: sweeps for theorems of this lesson that had no check of their own
+Pr(Concatenation("counting-elements-of-order-p: groups of order <= ", String(UpTo(100,60)), " and primes p | |G| failing #{x^p=e} = 0, #order p = -1, #subgroups of order p = 1 (mod p)"),
+  Filtered(Concatenation(List([2..UpTo(100,60)], n -> List(AllSmallGroups(n), G -> [G, n]))), function(Gn) local G, p, s;
+    G := Gn[1];
+    for p in PrimeDivisors(Gn[2]) do
+      s := Number(G, x -> IsOne(x^p));
+      if s mod p <> 0 or (s - 1) mod p <> p - 1 or ((s - 1) / (p - 1)) mod p <> 1 then return true; fi;
+    od; return false; end));
 Print("#runtime (ms of CPU) after L08: ", Runtime(), "\n");
 # ===================== 09-class-two-and-order-p-cubed.md =====================
 Print("\n##### 09-class-two-and-order-p-cubed.md\n");
@@ -949,25 +1017,3 @@ Pr("x.order-p-cubed.18 b^2 for b outside <a> in D4, Q8", List([D4,Q8], G -> (fun
    return Set(List(Filtered(Elements(G), b -> not b in Group(a)), b -> Position([One(G), a, a^2, a^3], b^2))); end)()));
 
 Print("#runtime (ms of CPU) after L10: ", Runtime(), "\n");
-Sweep("SWEEP centre-nontrivial: p divides |Z(G)|", G -> Size(Centre(G)) mod PrimeOf(G) = 0);
-Sweep("SWEEP class-sizes-powers-of-p: noncentral class sizes p^k, 1<=k<=n-2",
-  G -> ForAll(Filtered(CS(G), x->x>1), x -> IsPrimePowerInt(x) and x mod PrimeOf(G)=0 and x <= Size(G)/PrimeOf(G)^2));
-Sweep("SWEEP centre-index-at-least-p-squared: nonabelian => [G:Z]>=p^2",
-  G -> IsAbelian(G) or Index(G, Centre(G)) >= PrimeOf(G)^2);
-Sweep("SWEEP class-number-congruence (1): k(G) = 1 mod p-1",
-  G -> PrimeOf(G)=2 or NrConjugacyClasses(G) mod (PrimeOf(G)-1) = 1);
-Sweep("SWEEP class-number-congruence (2): nonabelian => k <= p^(n-1)+p^(n-2)-p^(n-3), equality iff [G:Z]=p^2",
-  function(G) local p,n,b; if IsAbelian(G) then return true; fi; p:=PrimeOf(G); n:=Expo(G);
-    b := p^(n-1)+p^(n-2)-p^(n-3);
-    return n>=3 and NrConjugacyClasses(G) <= b and ((NrConjugacyClasses(G)=b) = (Index(G,Centre(G))=p^2)); end);
-Sweep("SWEEP x.centre.15(a): #central elements of order p = -1 mod p",
-  G -> Number(Centre(G), z -> Order(z)=PrimeOf(G)) mod PrimeOf(G) = PrimeOf(G)-1);
-Print("x.centre.15(b) sweep all groups of order 2..", UpTo(200,100), ", each prime p | |G|: #elements of order p = -1 mod p : counterexamples ",
-  Filtered(Concatenation(List([2..UpTo(200,100)], n -> List(AllSmallGroups(n), IdGroup))),
-    id -> ForAny(PrimeDivisors(id[1]), p -> Number(SmallGroup(id), x->Order(x)=p) mod p <> p-1)), "\n");
-Print("x.centre.17(d): max cp over nonabelian groups of order <=", UpTo(200,100), ": ",
-  Maximum(List(Filtered(Concatenation(List([1..UpTo(200,100)], AllSmallGroups)), G->not IsAbelian(G)), G->NrConjugacyClasses(G)/Size(G))),"\n");
-Print( "; over nonabelian odd order <=", UpTo(999,300), " : ",
-  Maximum(List(Filtered(Concatenation(List(Filtered([1..UpTo(999,300)], IsOddInt), AllSmallGroups)), G->not IsAbelian(G)), G->NrConjugacyClasses(G)/Size(G))), "\n");
-
-Print("#runtime (ms of CPU) after S01: ", Runtime(), "\n");

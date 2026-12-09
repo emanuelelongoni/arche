@@ -19,6 +19,7 @@ SubsOfOrder := function(G, d) return Concatenation(List(Filtered(ConjugacyClasse
 NrSubs := G -> Sum(ConjugacyClassesSubgroups(G), Size);
 NrNormal := G -> Length(NormalSubgroups(G));
 ClassSizes := G -> SortedList(List(ConjugacyClasses(G), Size));
+CT := function(g, n) return SortedList(CycleLengths(g, [1..n])); end;
 
 Print("\n===== 01-cyclic-groups-and-integers.md =====\n");
 id := "grp.zoo.pair-subgroups-of-z12-and-z";
@@ -751,10 +752,10 @@ Out(id, "S3 vs C6 class sizes, D4 vs abelian order 8", [ClassSizes(SymmetricGrou
 id := "grp.zoo.false-every-quotient-is-isomorphic-to-a-subgroup";
 Out(id, "Q8 has a V4 subgroup?; Sn/An ~ <(12)>", [ForAny(SubsOfOrder(Q8m,4), H -> not IsCyclic(H))]);
 id := "grp.zoo.false-unique-subgroup-of-order-p-means-cyclic";
-Out(id, "sweep p-groups |G|<=243 (p odd) and abelian 2-groups <=128: unique subgroup of order p => cyclic; Q8 order-2 subgroups",
-  [ForAll([3,5,7,9,25,27,49,81,125,243], n -> ForAll(AllSmallGroups(n), G -> IsCyclic(G) or NrSubsOfOrder(G, FactorsInt(n)[1]) > 1)),
-   ForAll([2,4,8,16,32,64,128], n -> ForAll(AllSmallGroups(n, IsAbelian, true), G -> IsCyclic(G) or NrSubsOfOrder(G,2) > 1)), NrSubsOfOrder(Q8m, 2)]);
-Out(id, "2-groups <=64 with unique subgroup of order 2", List(Filtered(Concatenation(List([2,4,8,16,32,64], AllSmallGroups)), G -> NrSubsOfOrder(G,2) = 1), SD));
+Out(id, "sweep p-groups of orders 3,5,7,9,25,27,49,81,125,243 and abelian 2-groups <=128: unique subgroup of order p => cyclic; Q8 order-2 subgroups",
+  [ForAll([3,5,7,9,25,27,49,81,125,243], n -> ForAll(AllSmallGroups(n), G -> IsCyclic(G) or NrOrd(G, FactorsInt(n)[1]) > FactorsInt(n)[1] - 1)),
+   ForAll([1..7], k -> ForAll(Partitions(k), pa -> Length(pa) = 1 or NrOrd(AbelianGroup(List(pa, e -> 2^e)), 2) > 1)), NrSubsOfOrder(Q8m, 2)]);
+Out(id, "2-groups <=32 with unique subgroup of order 2", List(Filtered(Concatenation(List([2,4,8,16,32], AllSmallGroups)), G -> NrOrd(G,2) = 1), SD));
 id := "grp.zoo.false-nonabelian-group-is-a-semidirect-product";
 Out(id, "Q8: normal N<>1 with a complement?", ForAny(NormalSubgroups(Q8m), N -> Size(N) > 1 and Size(N) < 8 and ForAny(AllSubgroups(Q8m), H -> Size(Intersection(N,H)) = 1 and Size(N)*Size(H) = 8)));
 Out(id, "A4 = V4 x| C3, S3, D_n split", [Length(ComplementClassesRepresentatives(AlternatingGroup(4), Group((1,2)(3,4),(1,3)(2,4)))) > 0]);
@@ -805,3 +806,397 @@ Out(id, "(b) T closed under products; |T|", [ForAll(Tq, x -> ForAll(Tq, y -> x*y
 TG := Group(List(Tq, q -> PermList(List(Tq, x -> Position(Tq, q*x)))));
 Out(id, "(c) order counts of T; T ~ SL(2,3); Q8 normal, T/Q8", [Collected(List(Tq, OrdQ)), IdGroup(TG) = IdGroup(SL(2,3)), SD(TG/Group(List([h1,-h1,hi,-hi,hj,-hj,hk,-hk], q -> PermList(List(Tq, x -> Position(Tq, q*x))))))]);
 Out(id, "(c) traces in SL(2,3): counts of 0,1,2; involutions in S4, C2xA4", [Collected(List(SL(2,3), g -> IntFFE(TraceMat(g)))), NrOrd(SymmetricGroup(4),2), NrOrd(DirectProduct(CyclicGroup(2),AlternatingGroup(4)),2)]);
+
+Print("\n===== 08-dicyclic-groups.md =====\n");
+# Dic_n from the presentation <a,b | a^(2n), a^n b^-2, b a b^-1 a>, as a permutation group.
+# Abstract-group products: the lesson's xy is GAP's x*y here.
+DicFP := function(n) local Fd; Fd := FreeGroup("a","b"); return Fd / [Fd.1^(2*n), Fd.1^n*Fd.2^-2, Fd.2*Fd.1*Fd.2^-1*Fd.1]; end;
+DicP := function(n) local G, iso; G := DicFP(n); iso := IsomorphismPermGroup(G);
+  return rec(G := Image(iso), a := Image(iso, G.1), b := Image(iso, G.2)); end;
+DNF := function(x, D, n) local i, j; for i in [0..2*n-1] do for j in [0,1] do if x = D.a^i*D.b^j then return [i,j]; fi; od; od; return fail; end;
+id := "grp.zoo.pair-eight-and-twelve-matrices";
+MB := [[0,-1],[1,0]];
+for n in [2,3] do
+  z := E(2*n); MA := [[z,0],[0,z^-1]];
+  Out(id, Concatenation("n=", String(n), ": ord A, B^2=-I, B^-1=-B, BA = A^-1 B, |<A,B>|, A^k B zero diagonal, (A^k B)^2 = -I, #order 2"),
+    [Order(MA), MB^2 = -MB^0, MB^-1 = -MB, MB*MA = MA^-1*MB, Size(Group(MA,MB)), ForAll([0..2*n-1], k -> (MA^k*MB)[1][1] = 0 and (MA^k*MB)[2][2] = 0), ForAll([0..2*n-1], k -> (MA^k*MB)^2 = -MB^0), NrOrd(Group(MA,MB),2)]);
+od;
+z := E(4); MA := [[z,0],[0,-z]];
+Out(id, "n=2: AB, A^2 B, A^3 B, BA", [MA*MB, MA^2*MB, MA^3*MB, MB*MA = MA^3*MB, MB*MA]);
+z := E(6); Out(id, "zeta = 1/2 + sqrt3/2 i = E(6)?; zeta^3, zeta^6", [z = 1/2 + ER(3)/2*E(4), z^3, z^6]);
+Out(id, "involutions in D4, D6", [NrOrd(DihedralGroup(8),2), NrOrd(DihedralGroup(12),2)]);
+id := "grp.zoo.dicn-uniqueness";
+Out(id, "n=1..12: |Dic_n| from presentation = 4n; normal forms distinct; <a> index 2; <a> cap <b> = {e,b^2}; product rule", List([1..12], n -> ForAll([DicP(n)], D ->
+   Size(D.G) = 4*n and Size(Set(List(Cartesian([0..2*n-1],[0,1]), ij -> D.a^ij[1]*D.b^ij[2]))) = 4*n and Index(D.G, Group(D.a)) = 2 and Size(Intersection(Group(D.a), Group(D.b))) = 2
+   and Order(D.a) = 2*n and Order(D.b) = 4 and ForAll(Tuples([0..2*n-1],2), ik -> ForAll(Tuples([0,1],2), jl ->
+      D.a^ik[1]*D.b^jl[1]*D.a^ik[2]*D.b^jl[2] = D.a^(ik[1] + (-1)^jl[1]*ik[2] + n*jl[1]*jl[2]) * D.b^((jl[1]+jl[2]) mod 2))))));
+Out(id, "n=2..12: Dic_n ~ QuaternionGroup(4n) (GAP's dicyclic group)", ForAll([2..12], n -> IdGroup(DicP(n).G) = IdGroup(QuaternionGroup(4*n))));
+id := "grp.zoo.dicn-existence";
+KFP := function(n) local Fd; Fd := FreeGroup("a","b"); return Fd / [Fd.1^(2*n), Fd.2^4, Fd.2*Fd.1*Fd.2^-1*Fd.1]; end;
+KP := function(n) local G, iso; G := KFP(n); iso := IsomorphismPermGroup(G); return rec(G := Image(iso), a := Image(iso, G.1), b := Image(iso, G.2)); end;
+Out(id, "n=1..10: |K| = 8n; n>=2: Z(K) = {e,a^n,b^2,a^n b^2} ~ V4; n=1 abelian; K/<a^n b^2> ~ Dic_n with orders of aN, bN", List([1..10], n -> ForAll([KP(n)], K ->
+   Size(K.G) = 8*n and (n = 1 and IsAbelian(K.G) or Set(Centre(K.G)) = Set([(), K.a^n, K.b^2, K.a^n*K.b^2])) and IdGroup(K.G / Group(K.a^n*K.b^2)) = IdGroup(DicP(n).G)
+   and Order(Image(NaturalHomomorphismByNormalSubgroup(K.G, Group(K.a^n*K.b^2)), K.a)) = 2*n and Order(Image(NaturalHomomorphismByNormalSubgroup(K.G, Group(K.a^n*K.b^2)), K.b)) = 4)));
+id := "grp.zoo.dicn-matrix-model";
+Out(id, "n=1..12: <A,B> with zeta=E(2n): order 4n, ord A = 2n, ord B = 4, BAB^-1 = A^-1, ~ Dic_n; same with B^-1", ForAll([1..12], n -> ForAll([[[E(2*n),0],[0,E(2*n)^-1]]], A -> ForAll([MB, MB^-1], B ->
+   Size(Group(A,B)) = 4*n and Order(A) = 2*n and Order(B) = 4 and B*A*B^-1 = A^-1 and IdGroup(Group(A,B)) = IdGroup(DicP(n).G)))));
+id := "grp.zoo.dicn-element-orders";
+DicOrdFormula := function(n, d) if d = 4 then return 2*n + 2*((n+1) mod 2); elif (2*n) mod d = 0 then return Phi(d); else return 0; fi; end;
+Out(id, "n=1..16: (a^i b)^2 = a^n, (a^i b)^-1 = a^(i+n) b; one involution; order counts", ForAll([1..16], n -> ForAll([DicP(n)], D ->
+   ForAll([0..2*n-1], i -> (D.a^i*D.b)^2 = D.a^n and (D.a^i*D.b)^-1 = D.a^(i+n)*D.b) and NrOrd(D.G,2) = 1 and ForAll([1..4*n], d -> NrOrd(D.G, d) = DicOrdFormula(n, d) or (n = 1 and d in [2,4])))));
+Out(id, "n=1: order counts (C4)", OrdStat(DicP(1).G));
+Out(id, "n=2..16: non-abelian, Z = <a^n>, G/Z ~ D_n (n>=3), V4 (n=2)", ForAll([2..16], n -> ForAll([DicP(n)], D -> not IsAbelian(D.G) and Centre(D.G) = Group(D.a^n) and IdGroup(D.G/Centre(D.G)) = IdGroup(DihedralGroup(2*n)))));
+id := "grp.zoo.dicn-classes";
+Out(id, "n=2..16: classes as listed; n+3 classes", ForAll([2..16], n -> ForAll([DicP(n)], D -> Set(List(ConjugacyClasses(D.G), c -> Set(AsList(c)))) =
+   Set(Concatenation([[()], [D.a^n]], List([1..n-1], k -> Set([D.a^k, D.a^-k])), [Set(List([0,2..2*n-2], i -> D.a^i*D.b)), Set(List([1,3..2*n-1], i -> D.a^i*D.b))])) and Length(ConjugacyClasses(D.G)) = n+3)));
+id := "grp.zoo.dicn-small-and-odd-cases";
+Out(id, "n=1: cyclic, generated by b, a = b^2; n=2: ~ Q8", [IsCyclic(DicP(1).G) and Group(DicP(1).b) = DicP(1).G and DicP(1).a = DicP(1).b^2, IdGroup(DicP(2).G) = [8,4]]);
+Out(id, "n odd 1..15: c=a^2 order n, <c> normal, <c> cap <b> = e, semidirect; converse pair (c^((n+1)/2) b^2, b) standard with a^2 = c", ForAll([1,3..15], n -> ForAll([DicP(n)], D ->
+   Order(D.a^2) = n and IsNormal(D.G, Group(D.a^2)) and Size(Intersection(Group(D.a^2), Group(D.b))) = 1 and ForAll([(D.a^2)^((n+1)/2)*D.b^2], a2 -> Order(a2) = 2*n and D.b*a2*D.b^-1 = a2^-1 and a2^2 = D.a^2))));
+Out(id, "n odd 1..15: groups of order 4n = <c,b>, |c|=n, |b|=4, bcb^-1=c^-1 are Dic_n (sweep SmallGroups)", ForAll([1,3..15], n -> ForAll(AllSmallGroups(4*n), G -> not ForAny(Filtered(AsList(G), c -> Order(c) = n), c -> ForAny(Filtered(AsList(G), b -> Order(b) = 4), b -> b*c*b^-1 = c^-1 and Size(Group(c,b)) = 4*n)) or IdGroup(G) = IdGroup(DicP(n).G))));
+Out(id, "n=1..12: no two subgroups of even order meeting trivially", ForAll([1..12], n -> ForAll([DicP(n).G], G -> ForAll(Combinations(Filtered(AllSubgroups(G), H -> Size(H) mod 2 = 0), 2), p -> Size(Intersection(p)) > 1))));
+id := "grp.zoo.dic3-data-sheet";
+D3c := DicP(3); a := D3c.a; b := D3c.b; G := D3c.G;
+Out(id, "orders of a^i (i=0..5), a^i b", [List([0..5], i -> Order(a^i)), List([0..5], i -> Order(a^i*b)), OrdStat(G)]);
+Out(id, "classes", Set(List(ConjugacyClasses(G), c -> Set(List(AsList(c), x -> DNF(x, D3c, 3))))));
+Out(id, "centre = <a^3>, G/Z, derived = <a^2>, G/G', #subgroups, order-4 subgroups = <b>,<ab>,<a^2 b>, conjugate, normal", [Centre(G) = Group(a^3), SD(G/Centre(G)), DerivedSubgroup(G) = Group(a^2), SD(G/DerivedSubgroup(G)), NrSubs(G),
+   Set(List(SubsOfOrder(G,4), Set)) = Set(List([b, a*b, a^2*b], x -> Set(Group(x)))), Size(ConjugacyClassSubgroups(G, Group(b))), Set(List(NormalSubgroups(G), Set)) = Set(List([Group(()), Group(a^3), Group(a^2), Group(a), G], Set))]);
+Out(id, "non-abelian groups of order 12; Dic3 ~ D6? A4?", [List(Filtered(AllSmallGroups(12), H -> not IsAbelian(H)), SD), IdGroup(G) = IdGroup(DihedralGroup(12)), IdGroup(G) = IdGroup(AlternatingGroup(4))]);
+id := "grp.zoo.dic3-power-formula";
+c := a^2;
+Out(id, "|c|=3, bc = c^2 b, normal forms c^i b^j distinct; power formula m=1..12", [Order(c), b*c = c^2*b, Size(Set(List(Cartesian([0..2],[0..3]), ij -> c^ij[1]*b^ij[2]))),
+   ForAll(Cartesian([0..2],[0..3],[1..12]), t -> (c^t[1]*b^t[2])^t[3] = c^(t[1]*Sum([0..t[3]-1], q -> 2^(q*t[2]))) * b^(t[3]*t[2]))]);
+Out(id, "(a^i b)^(2k) = a^(3k), (a^i b)^(2k+1) = a^(i+3k) b", ForAll(Cartesian([0..5],[0..6]), ik -> (a^ik[1]*b)^(2*ik[2]) = a^(3*ik[2]) and (a^ik[1]*b)^(2*ik[2]+1) = a^(ik[1]+3*ik[2])*b));
+id := "grp.zoo.generalised-quaternion-groups";
+Out(id, "n=1..12: abelian subgroups cyclic; abelian subgroups not in <a> are <a^i b> of order 4", ForAll([1..12], n -> ForAll([DicP(n)], D -> ForAll(Filtered(AllSubgroups(D.G), IsAbelian), H -> IsCyclic(H) and (IsSubset(Group(D.a), H) or Size(H) = 4 or n = 1)))));
+Out(id, "Q_2^k, k=3..7: order counts vs 1,1,2^(k-1)+2, 2^(i-1)", List([3..7], k -> [OrdStat(DicP(2^(k-2)).G), Concatenation([[1,1],[2,1],[4,2^(k-1)+2]], List([3..k-1], i -> [2^i, 2^(i-1)]))]));
+id := "grp.zoo.eg-quaternion-group-is-dicyclic";
+D2 := DicP(2);
+Out(id, "abab = a^2, a^2 = b^2 = (ab)^2", [D2.a*D2.b*D2.a*D2.b = D2.a^2, D2.a^2 = D2.b^2, (D2.a*D2.b)^2 = D2.a^2]);
+MA := [[E(4),0],[0,-E(4)]]; Bi := MB^-1;
+Out(id, "A^4 = I, Bi^2 = A^2 = -I, Bi A = A^3 Bi, <A,Bi> = 8 matrices of case 1", [MA^4 = MA^0, Bi^2 = MA^2, MA^2 = -MA^0, Bi*MA = MA^3*Bi, Set(AsList(Group(MA,Bi))) = Set(AsList(Group(MA,MB)))]);
+id := "grp.zoo.eg-three-quotients-of-a-group-of-order-16";
+K2 := KP(2);
+Out(id, "Z(K), quotients by <a^2 b^2>, <b^2>, <a^2>: orders of aN, bN, group", [Size(Centre(K2.G)), List([K2.a^2*K2.b^2, K2.b^2, K2.a^2], z -> ForAll([NaturalHomomorphismByNormalSubgroup(K2.G, Group(z))], h -> true) and
+   [Order(Image(NaturalHomomorphismByNormalSubgroup(K2.G, Group(z)), K2.a)), Order(Image(NaturalHomomorphismByNormalSubgroup(K2.G, Group(z)), K2.b)), SD(K2.G/Group(z))])]);
+id := "grp.zoo.false-inverting-element-outside-cyclic-index-two-means-dihedral";
+Out(id, "involutions Dic3, D6; sweep |G|<=60: cyclic index-2 subgroup <x> of odd order with inverting element outside => dihedral", [NrOrd(G,2), NrOrd(DihedralGroup(12),2),
+   ForAll([2..60], m -> ForAll(AllSmallGroups(m), H -> ForAll(Filtered(AsList(H), x -> Order(x) = m/2 and Order(x) mod 2 = 1), x -> ForAll(Filtered(AsList(H), y -> not y in Group(x) and y*x*y^-1 = x^-1), y -> IdGroup(H) = IdGroup(DihedralGroup(m))))))]);
+id := "grp.zoo.false-dropping-a-relation-keeps-the-order";
+Out(id, "n=1..8: K satisfies |a|=2n, |b|=4, bab^-1=a^-1, |K| = 8n, a^n <> b^2; K(1) ~ C2xC4", [ForAll([1..8], n -> ForAll([KP(n)], K -> Order(K.a) = 2*n and Order(K.b) = 4 and K.b*K.a*K.b^-1 = K.a^-1 and Size(K.G) = 8*n and K.a^n <> K.b^2)), SD(KP(1).G)]);
+id := "grp.zoo.false-dicyclic-is-always-cn-by-c4";
+Out(id, "Q8: subgroups of orders 2 and 4 meeting trivially?; Dic_n ~ C_n x| C4 for n=1..10 (has normal C_n with C4 complement)", [ForAny(SubsOfOrder(QuaternionGroup(8),2), A -> ForAny(SubsOfOrder(QuaternionGroup(8),4), B -> Size(Intersection(A,B)) = 1)),
+   List([1..10], n -> ForAny(Filtered(NormalSubgroups(DicP(n).G), N -> Size(N) = n and IsCyclic(N)), N -> ForAny(SubsOfOrder(DicP(n).G, 4), H -> IsCyclic(H) and Size(Intersection(N,H)) = 1)))]);
+id := "grp.zoo.false-unique-involution-means-cyclic-or-two-group";
+Out(id, "Dic_n, n=2..16: non-abelian, one involution; Sylow-2 of Dic3, Dic6", [ForAll([2..16], n -> not IsAbelian(DicP(n).G) and NrOrd(DicP(n).G,2) = 1), SD(SylowSubgroup(G,2)), SD(SylowSubgroup(DicP(6).G,2))]);
+id := "grp.zoo.false-same-class-sizes-means-isomorphic";
+Out(id, "class sizes Dic3, D6; involutions", [ClassSizes(G), ClassSizes(DihedralGroup(12)), NrOrd(G,2), NrOrd(DihedralGroup(12),2)]);
+id := "x.grp.zoo.dicyclic-groups.01";
+Out(id, "orders a^i, a^i b in Dic3", [List([0..5], i -> Order(a^i)), List([0..5], i -> Order(a^i*b)), NrOrd(G,2)]);
+id := "x.grp.zoo.dicyclic-groups.02";
+D5c := DicP(5); a5 := D5c.a; b5 := D5c.b;
+Out(id, "(a)-(d) in Dic5", [DNF(a5^3*b5*a5^7*b5, D5c, 5), DNF((a5^7*b5)^-1, D5c, 5), DNF(b5*a5^4*b5^-1, D5c, 5), DNF(a5^4*b5*a5^7*b5^3, D5c, 5)]);
+id := "x.grp.zoo.dicyclic-groups.03";
+Out(id, "n=2..12: # order 4 in Dic_n vs 2n", List([2..12], n -> [n, NrOrd(DicP(n).G,4), 2*n]));
+id := "x.grp.zoo.dicyclic-groups.04";
+Out(id, "n even 2..12: |<a^2,b>| = 2n, dicyclic", ForAll([2,4..12], n -> ForAll([DicP(n)], D -> Size(Group(D.a^2, D.b)) = 2*n and IdGroup(Group(D.a^2,D.b)) = IdGroup(DicP(n/2).G))));
+id := "x.grp.zoo.dicyclic-groups.05";
+Out(id, "n=1..10: centre of K = {e,a^n,a^n b^2,b^2} of order 4", List([1..10], n -> ForAll([KP(n)], K -> Set(Centre(K.G)) = Set([(), K.a^n, K.a^n*K.b^2, K.b^2]))));
+id := "x.grp.zoo.dicyclic-groups.06";
+Out(id, "sweep |G|=4n<=48: |a|=2n, |b|=4 => b^2 = a^n", ForAll([1..12], n -> ForAll(AllSmallGroups(4*n), H -> ForAll(Filtered(AsList(H), x -> Order(x) = 2*n), x -> ForAll(Filtered(AsList(H), y -> Order(y) = 4), y -> y^2 = x^n)))));
+id := "x.grp.zoo.dicyclic-groups.07";
+Out(id, "n=2..12: a^n is a power of a^2 iff n even", List([2..12], n -> [n, DicP(n).a^n in Group(DicP(n).a^2)]));
+id := "x.grp.zoo.dicyclic-groups.08";
+D4c := DicP(4);
+Out(id, "Q16 classes; class equation; |Z|, |G'|", [Set(List(ConjugacyClasses(D4c.G), cc -> Set(List(AsList(cc), x -> DNF(x, D4c, 4))))), ClassSizes(D4c.G), Size(Centre(D4c.G)), Size(DerivedSubgroup(D4c.G))]);
+id := "x.grp.zoo.dicyclic-groups.09";
+Out(id, "(d) |<a,b | a^n = b^2, bab^-1 = a^-1>|, n=1..12", List([1..12], n -> Size(F/[fa^n*fb^-2, fb*fa*fb^-1*fa])));
+id := "x.grp.zoo.dicyclic-groups.10";
+Out(id, "n=1..24: normal cyclic C of odd part order m, dicyclic Q of order 2^(s+2), C cap Q = 1; Dic6 ~ C3 x| Q8", [ForAll([1..24], n -> ForAll([DicP(n)], D -> ForAny(NormalSubgroups(D.G), C -> IsCyclic(C) and Size(C) = n/2^Valuation(n,2) and
+   ForAny([SylowSubgroup(D.G,2)], Q -> Size(Q) = 2^(Valuation(n,2)+2) and IdGroup(Q) = IdGroup(DicP(2^Valuation(n,2)).G) and Size(Intersection(C,Q)) = 1)))), SD(DicP(6).G)]);
+id := "x.grp.zoo.dicyclic-groups.11";
+Out(id, "non-abelian groups with exactly one involution: order 20; order 18", [List(Filtered(AllSmallGroups(20), H -> not IsAbelian(H) and NrOrd(H,2) = 1), H -> IdGroup(H) = IdGroup(DicP(5).G)), Number(AllSmallGroups(18), H -> not IsAbelian(H) and NrOrd(H,2) = 1)]);
+id := "x.grp.zoo.dicyclic-groups.12";
+Out(id, "|Aut(Dic_n)| vs 2n phi(2n), n=2..12", List([2..12], n -> [n, Size(AutomorphismGroup(DicP(n).G)), 2*n*Phi(2*n)]));
+Out(id, "Q8: cyclic subgroups of order 4", Number(SubsOfOrder(QuaternionGroup(8),4), IsCyclic));
+id := "x.grp.zoo.dicyclic-groups.13";
+MinDeg := H -> Minimum(List(Filtered(List(ConjugacyClassesSubgroups(H), Representative), K -> Size(Core(H,K)) = 1), K -> Index(H,K)));
+Out(id, "smallest transitive faithful degree of Dic3; faithful perm reps of degree <=6 (intransitive): subgroup of S6 ~ Dic3?", [MinDeg(G), ForAny(SubsOfOrder(SymmetricGroup(6),12), H -> IdGroup(H) = IdGroup(G)), ForAny(SubsOfOrder(SymmetricGroup(7),12), H -> IdGroup(H) = IdGroup(G))]);
+id := "x.grp.zoo.dicyclic-groups.14";
+W := DirectProduct(CyclicGroup(3), QuaternionGroup(8));
+Out(id, "C3xQ8: not cyclic, has cyclic subgroup of index 2, one involution, ~ Dic6?", [IsCyclic(W), ForAny(SubsOfOrder(W,12), IsCyclic), NrOrd(W,2), IdGroup(W) = IdGroup(DicP(6).G)]);
+id := "x.grp.zoo.dicyclic-groups.15";
+Out(id, "n=1..10: K/<a^n b^2> ~ Dic_n, K/<b^2> ~ D_2n (V4 for n=1), K/<a^n> ~ C_n x| C4; involution counts of the three", List([1..10], n -> ForAll([KP(n)], K -> true) and
+   ForAll([KP(n)], K -> IdGroup(K.G/Group(K.a^n*K.b^2)) = IdGroup(DicP(n).G) and IdGroup(K.G/Group(K.b^2)) = IdGroup(DihedralGroup(4*n))) and
+   [n, List([KP(n)], K -> [NrOrd(K.G/Group(K.a^n*K.b^2),2), NrOrd(K.G/Group(K.b^2),2), NrOrd(K.G/Group(K.a^n),2), IdGroup(K.G/Group(K.a^n)) = IdGroup(K.G/Group(K.a^n*K.b^2))])]));
+id := "x.grp.zoo.dicyclic-groups.16";
+NormDicFormula := function(n) if n mod 2 = 0 then return Tau(2*n) + 3; else return Tau(2*n) + 1; fi; end;
+Out(id, "n=1..16: #subgroups = tau(2n)+sigma(n); all cyclic or dicyclic; #normal (n>=2) = tau(2n)+1 or +3", [List([1..16], n -> NrSubs(DicP(n).G) = Tau(2*n) + Sigma(n)),
+   ForAll([1..12], n -> ForAll(AllSubgroups(DicP(n).G), H -> IsCyclic(H) or (Size(H) mod 4 = 0 and IdGroup(H) = IdGroup(DicP(Size(H)/4).G)))), List([2..16], n -> NrNormal(DicP(n).G) = NormDicFormula(n))]);
+Out(id, "Q16: #subgroups, #normal", [NrSubs(DicP(4).G), NrNormal(DicP(4).G)]);
+
+Print("\n===== 09-alternating-group-a4.md =====\n");
+# Conventions: composition right to left (RL); lesson g h g^-1 = GAP h^g.
+A4 := AlternatingGroup(4); S4 := SymmetricGroup(4);
+a := (1,2)(3,4); b := (1,3)(2,4); c := (1,4)(2,3); x := (1,2,3);
+V := Group(a, b);
+PP := List([1..4], i -> Stabilizer(A4, i));
+id := "grp.zoo.pair-cycle-types-and-tetrahedron-axes";
+Out(id, "even perms by cycle type", Collected(List(AsList(A4), g -> CT(g, 4))));
+tv := [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+Out(id, "pairwise squared distances of the vertices", Set(Combinations(tv, 2), p -> (p[1]-p[2])*(p[1]-p[2])));
+BoolToIntZ := function(bb) if bb then return 1; else return 0; fi; end;
+SignedPerms := List(Cartesian(AsList(SymmetricGroup(3)), Tuples([1,-1], 3)),
+   t -> List([1..3], i -> List([1..3], j -> t[2][i] * BoolToIntZ(j = i^t[1]))));
+# Rotations permuting the vertices (orthogonal maps permuting a spanning set preserving 0 are among signed permutation matrices here)
+TRot := Filtered(SignedPerms, M -> DeterminantMat(M) = 1 and Set(tv, v -> M*v) = Set(tv));
+RhoT := M -> PermList(List(tv, v -> Position(tv, M*v)));
+Out(id, "number of rotations of tetrahedron (among signed perm matrices)", Length(TRot));
+Out(id, "half turn about x gives", RhoT([[1,0,0],[0,-1,0],[0,0,-1]]));
+Out(id, "half turns about y,z give", [RhoT([[-1,0,0],[0,1,0],[0,0,-1]]), RhoT([[-1,0,0],[0,-1,0],[0,0,1]])]);
+Out(id, "(x,y,z)->(z,x,y) gives (v1 fixed, v2->v3->v4)", RhoT([[0,0,1],[1,0,0],[0,1,0]]));
+Out(id, "image of rho = A4; rho hom (M*N -> rho(M) after rho(N))", [Set(TRot, RhoT) = Set(AsList(A4)),
+   ForAll(Cartesian(TRot, TRot), p -> RhoT(p[1]*p[2]) = RL([RhoT(p[1]), RhoT(p[2])]))]);
+# all orthogonal det-1 maps permuting the vertices: a linear map is fixed by the images of v1,v2,v3 (a basis)
+Bv := [tv[1], tv[2], tv[3]];
+AllT := List(Arrangements([1..4], 3), im -> TransposedMat(TransposedMat([tv[im[1]], tv[im[2]], tv[im[3]]]) * Inverse(TransposedMat(Bv))));
+AllT := Filtered(AllT, M -> M * TransposedMat(M) = IdentityMat(3) and DeterminantMat(M) = 1 and Set(tv, v -> M*v) = Set(tv));
+Out("grp.zoo.a4-tetrahedron", "|T| over all linear maps fixed by vertex images; T = TRot", [Length(AllT), Set(AllT) = Set(TRot)]);
+id := "grp.zoo.a4";
+Out(id, "order; order stats; exponent", [Size(A4), OrdStat(A4), Exponent(A4)]);
+Out(id, "class sizes; centre size", [ClassSizes(A4), Size(Centre(A4))]);
+Out(id, "nr subgroups; subgroup orders", [NrSubs(A4), Collected(List(AllSubgroups(A4), Size))]);
+Out(id, "normal subgroup orders", SortedList(List(NormalSubgroups(A4), Size)));
+Out(id, "derived subgroup = V; A4/V", [DerivedSubgroup(A4) = V, SD(A4/V)]);
+Out(id, "|Aut|, Aut ~ S4, |Inn|", [Size(AutomorphismGroup(A4)), IdGroup(AutomorphismGroup(A4)) = IdGroup(S4), Size(InnerAutomorphismsAutomorphismGroup(AutomorphismGroup(A4)))]);
+Out(id, "V Klein: product of two distinct of a,b,c is the third", [RL([a,b]) = c, RL([b,c]) = a, RL([a,c]) = b, IsAbelian(V)]);
+Out(id, "P4 = {e,x,x^2}", PP[4] = Group(x));
+id := "grp.zoo.a4-elements-and-classes";
+K := Set([(1,2,3),(1,4,2),(1,3,4),(2,4,3)]); Kp := Set([(1,3,2),(1,2,4),(1,4,3),(2,3,4)]);
+Out(id, "classes of A4 as sets equal {e},{a,b,c},K,K'", Set(ConjugacyClasses(A4), cl -> Set(AsList(cl))) = Set([[()], Set([a,b,c]), K, Kp]));
+Out(id, "K' = inverses of K; each of K,K' has one 3-cycle fixing each point", [Set(K, g -> g^-1) = Kp,
+   ForAll([K, Kp], S -> SortedList(List(S, g -> Difference([1..4], MovedPoints(g))[1])) = [1..4])]);
+Out(id, "C(a) = V; C(x) = P4; Z trivial", [Centralizer(A4, a) = V, Centralizer(A4, x) = PP[4], Size(Centre(A4)) = 1]);
+id := "grp.zoo.index-two-subgroup-contains-squares";
+Out(id, "sweep |G|<=48: every index-2 subgroup contains all squares", ForAll([2,4..48], n -> ForAll(AllSmallGroups(n), G ->
+   ForAll(Filtered(NormalSubgroups(G), N -> Index(G, N) = 2), H -> ForAll(G, g -> g^2 in H)))));
+id := "grp.zoo.a4-subgroup-lattice";
+Out(id, "P1..P4 generators", [PP[1] = Group((2,3,4)), PP[2] = Group((1,3,4)), PP[3] = Group((1,2,4)), PP[4] = Group((1,2,3))]);
+Out(id, "maximal subgroup orders", SortedList(List(MaximalSubgroups(A4), Size)));
+Out(id, "subgroups of order 6", NrSubsOfOrder(A4, 6));
+Out(id, "each order-2 subgroup is contained only in V and A4 (among larger)", List([a,b,c], t -> Number(AllSubgroups(A4), H -> Size(H) > 2 and t in H)));
+id := "grp.zoo.a4-derived-subgroup-and-quotient";
+Out(id, "V meet P4 trivial; |V P4| = 12", [Size(Intersection(V, PP[4])), Size(ClosureGroup(V, x))]);
+Out(id, "x a x^-1, x c x^-1, x b x^-1 (lesson) = c, b, a", [a^x, c^x, b^x] = [c, b, a]);
+Out(id, "  computed x a x^-1, x c x^-1, x b x^-1", [a^x, c^x, b^x]);
+Out("grp.zoo.a4-unique-subgroup-of-order-12-in-s4", "subgroups of order 12 in S4", NrSubsOfOrder(S4, 12));
+id := "grp.zoo.a4-generators-and-presentation";
+Out(id, "3-cycle + double transposition always generate A4", ForAll(Filtered(AsList(A4), g -> Order(g) = 3), t -> ForAll([a,b,c], s -> Size(Group(t, s)) = 12)));
+Out(id, "two 3-cycles generate A4 unless equal or inverse", ForAll(Cartesian(Filtered(AsList(A4), g -> Order(g) = 3), Filtered(AsList(A4), g -> Order(g) = 3)),
+   p -> (Size(Group(p[1], p[2])) = 12) = (not (p[2] in [p[1], p[1]^-1]))));
+y := (1,2)(3,4);
+Out(id, "xy (RL); x^3, y^2, (xy)^3", [RL([x, y]), x^3, y^2, RL([x,y])^3]);
+FA := FreeGroup("X", "Y"); PA := FA / [FA.1^3, FA.2^2, (FA.1*FA.2)^3];
+Out(id, "|<X,Y|X^3,Y^2,(XY)^3>|", Size(PA));
+Out(id, "X->x, Y->y extends to an isomorphism (RL: GAP image of word w is reversed)", IsBijective(GroupHomomorphismByImages(PA, A4, GeneratorsOfGroup(PA), [x^-1, y^-1])));
+id := "grp.zoo.a4-automorphisms";
+AA4 := AutomorphismGroup(A4);
+Out(id, "S4 -> Aut(A4) by conjugation injective; |Aut|", [Size(Group(List(GeneratorsOfGroup(S4), g -> ConjugatorAutomorphism(A4, g)))), Size(AA4)]);
+Out(id, "gamma_(12)((123))", (1,2,3)^(1,2));
+Out(id, "odd g swaps K and K': all transpositions", ForAll([(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)], t -> Set(K, g -> g^t) = Kp));
+id := "grp.zoo.eg-a4-as-psl2-f3";
+SL23 := SL(2, 3);
+LinesF3 := [[1,0],[0,1],[1,1],[1,2]] * One(GF(3));
+LineOf := v -> First([1..4], i -> RankMat([v, LinesF3[i]]) = 1);
+ActL := M -> PermList(List(LinesF3, v -> LineOf(M * v)));
+Out(id, "|GL2(F3)|, |SL2(F3)|, number of lines", [Size(GL(2,3)), Size(SL23), Length(Set(Filtered(Tuples(AsList(GF(3)), 2), v -> not IsZero(v)), v -> LineOf(v)))]);
+ImL := Group(List(GeneratorsOfGroup(SL23), ActL));
+Out(id, "kernel of action on lines; image = A4", [Filtered(AsList(SL23), M -> ActL(M) = ()) = [One(SL23), -One(SL23)], ImL = A4]);
+Out(id, "PSL2(F3) ~ A4", IdGroup(SL23 / Centre(SL23)) = IdGroup(A4));
+id := "grp.zoo.eg-order-statistics-of-order-12";
+Out(id, "SmallGroup(12,i): name, counts of orders 1,2,3,4,6,12", List(AllSmallGroups(12), G -> [SD(G), List([1,2,3,4,6,12], d -> NrOrd(G, d))]));
+Out(id, "groups of order 12 with >1 subgroup of order 3", List(Filtered(AllSmallGroups(12), G -> NrSubsOfOrder(G, 3) > 1), SD));
+id := "grp.zoo.false-subgroup-of-every-divisor-order";
+Out(id, "smallest order of group lacking a subgroup of some divisor order (sweep <=24)", First([1..24], n -> ForAny(AllSmallGroups(n), G -> ForAny(DivisorsInt(n), d -> NrSubsOfOrder(G, d) = 0))));
+Out(id, "in A4 an order-2 and order-3 element always generate A4", ForAll(Filtered(AsList(A4), g -> Order(g) = 3), t -> ForAll([a,b,c], s -> Size(Group(s,t)) = 12)));
+id := "grp.zoo.false-conjugate-in-sn-means-conjugate-in-an";
+Out(id, "x, x^-1 conjugate in A4? in S4?", [IsConjugate(A4, x, x^-1), IsConjugate(S4, x, x^-1)]);
+Out(id, "(2 3) x (2 3)^-1", x^(2,3));
+Conj := Filtered(AsList(S4), g -> x^g = x^-1);
+Out(id, "conjugators x->x^-1 in S4: all odd; = (23)<x>", [ForAll(Conj, g -> SignPerm(g) = -1), Set(Conj) = Set(List(AsList(Group(x)), h -> RL([(2,3), h])))]);
+id := "grp.zoo.false-even-order-group-has-index-two-subgroup";
+Out(id, "A4 index-2 subgroups; squares of A4 = e + 3-cycles", [Number(AllSubgroups(A4), H -> Index(A4, H) = 2), Set(AsList(A4), g -> g^2) = Union([()], K, Kp)]);
+Out(id, "smallest even order with a group lacking index 2 subgroup (sweep <=24)", First([2,4..24], n -> ForAny(AllSmallGroups(n), G -> ForAll(NormalSubgroups(G), N -> Index(G, N) <> 2))));
+id := "grp.zoo.false-a4-normality-is-transitive";
+Out(id, "<a> normal in V, V normal in A4, <a> normal in A4?; x<a>x^-1 = <c>", [IsNormal(V, Group(a)), IsNormal(A4, V), IsNormal(A4, Group(a)), Group(a)^x = Group(c)]);
+id := "grp.zoo.false-a4-maximal-subgroups-have-prime-index";
+Out(id, "P4 maximal? index; conjugates", [ForAny(MaximalSubgroups(A4), M -> M = PP[4]), Index(A4, PP[4]), Index(A4, Normalizer(A4, PP[4]))]);
+id := "grp.zoo.false-a4-two-relations-suffice";
+c3 := -1/2; s3 := Sqrt(3)/2;
+XM := [[c3, -s3, 0], [s3, c3, 0], [0, 0, 1]]; YM := [[-1, 0, 2], [0, -1, 0], [0, 0, 1]];
+Tr := YM * XM * YM * XM^-1;
+Out(id, "X^3, Y^2 identity; Y*XYX^-1 (as affine matrix)", [XM^3 = IdentityMat(3), YM^2 = IdentityMat(3), Tr]);
+Out(id, "it is a translation by 2((1,0)-q), q = X(1,0)", [Tr{[1,2]}{[1,2]} = IdentityMat(2), [Tr[1][3], Tr[2][3]] = 2*([1,0] - [c3, s3])]);
+id := "x.grp.zoo.alternating-group-a4.01";
+Out(id, "orders stat; exponent; element of order exponent?", [OrdStat(A4), Exponent(A4), ForAny(A4, g -> Order(g) = Exponent(A4))]);
+Out("x.grp.zoo.alternating-group-a4.02", "(c) elements of order 2", NrOrd(A4, 2));
+id := "x.grp.zoo.alternating-group-a4.03";
+Out(id, "subgroups by order 1,2,3,4,6,12", List([1,2,3,4,6,12], d -> NrSubsOfOrder(A4, d)));
+Out(id, "listed subgroup element sets match", Set(AllSubgroups(A4), H -> Set(AsList(H))) = Set([[()], Set([(),a]), Set([(),b]), Set([(),c]),
+   Set([(),(2,3,4),(2,4,3)]), Set([(),(1,3,4),(1,4,3)]), Set([(),(1,2,4),(1,4,2)]), Set([(),(1,2,3),(1,3,2)]), Set([(),a,b,c]), Set(AsList(A4))]));
+id := "x.grp.zoo.alternating-group-a4.04";
+Out(id, "(a) normal orders; (b) proper normals generate; (c) <V,(123)>", [SortedList(List(NormalSubgroups(A4), Size)),
+   Size(Group(Concatenation(Concatenation(List(Filtered(NormalSubgroups(A4), N -> N <> A4), GeneratorsOfGroup)), [()]))), Size(ClosureGroup(V, x))]);
+id := "x.grp.zoo.alternating-group-a4.05";
+E3 := Filtered(AsList(A4), g -> 3 mod Order(g) = 0);
+Out(id, "size of {g : order | 3}; closed?; (1 2 3)(1 2 4) RL", [Length(E3), ForAll(Cartesian(E3, E3), p -> p[1]*p[2] in E3), RL([(1,2,3),(1,2,4)])]);
+id := "x.grp.zoo.alternating-group-a4.06";
+Out(id, "each non-identity element in exactly one maximal subgroup", ForAll(Difference(AsList(A4), [()]), g -> Number(MaximalSubgroups(A4), M -> g in M) = 1));
+id := "x.grp.zoo.alternating-group-a4.07";
+Out(id, "(a) <(123),(124)>; (b) <(123),(12)(34)>; (c) max |<s,t>| for s,t order 2; (d) <(123),(132)>",
+   [Size(Group((1,2,3),(1,2,4))), Size(Group((1,2,3),(1,2)(3,4))), Maximum(List(Cartesian([a,b,c],[a,b,c]), p -> Size(Group(p[1],p[2])))), Size(Group((1,2,3),(1,3,2)))]);
+id := "x.grp.zoo.alternating-group-a4.08";
+Out(id, "D = V; is some commutator of two 3-cycles a 3-cycle? (line F)", [DerivedSubgroup(A4) = V,
+   ForAny(Cartesian(Union(K, Kp), Union(K, Kp)), p -> Order(Comm(p[1], p[2])) = 3)]);
+Out("x.grp.zoo.alternating-group-a4.09", "homs A4 -> C2 count", Number(Tuples(AsList(CyclicGroup(IsPermGroup, 2)), 2), p -> p[1]^3 = () and p[2]^2 = () and (p[1]*p[2])^3 = ()));
+id := "x.grp.zoo.alternating-group-a4.10";
+Out(id, "n3(A4); n3 over groups of order 12", [NrSubsOfOrder(A4, 3), List(AllSmallGroups(12), G -> NrSubsOfOrder(G, 3))]);
+id := "x.grp.zoo.alternating-group-a4.11";
+Out(id, "per subgroup: [order, normaliser order, nr conjugates]", Set(AllSubgroups(A4), H -> [Size(H), Size(Normalizer(A4, H)), Index(A4, Normalizer(A4, H))]));
+Out(id, "N(<a>) = V; N(P_i) = P_i; classes of subgroups", [Normalizer(A4, Group(a)) = V, ForAll(PP, P -> Normalizer(A4, P) = P), Length(ConjugacyClassesSubgroups(A4))]);
+id := "x.grp.zoo.alternating-group-a4.12";
+CLA4 := List(ConjugacyClasses(A4), cl -> Set(AsList(cl)));
+Out(id, "(a) every aut maps classes onto classes; (b) every aut fixes each class", [
+   ForAll(AA4, f -> ForAll(CLA4, C -> Set(C, g -> Image(f, g)) in CLA4)),
+   ForAll(AA4, f -> ForAll(CLA4, C -> Set(C, g -> Image(f, g)) = C))]);
+id := "x.grp.zoo.alternating-group-a4.13";
+NrHomA4 := T -> Number(Cartesian(AsList(T), AsList(T)), p -> IsOne(p[1]^3) and IsOne(p[2]^2) and IsOne((p[1]*p[2])^3));
+Out(id, "homs A4 -> C6, S3, C2", [NrHomA4(CyclicGroup(IsPermGroup, 6)), NrHomA4(SymmetricGroup(3)), NrHomA4(CyclicGroup(IsPermGroup, 2))]);
+id := "x.grp.zoo.alternating-group-a4.14";
+Out(id, "[index, number of classes of subgroups of that index]", Collected(List(ConjugacyClassesSubgroups(A4), cl -> Index(A4, Representative(cl)))));
+id := "x.grp.zoo.alternating-group-a4.15";
+Out(id, "groups of order 12 with >1 subgroup of order 3 are A4", List(Filtered(AllSmallGroups(12), G -> NrSubsOfOrder(G, 3) > 1), IdGroup));
+id := "x.grp.zoo.alternating-group-a4.16";
+Out(id, "n=1..9: A_n has index 2 subgroup?", List([1..9], n -> 2 in AbelianInvariants(AlternatingGroup(Maximum(n,1)))));
+Out(id, "n=1..7: number of index 2 subgroups of S_n", List([1..7], n -> Number(NormalSubgroups(SymmetricGroup(n)), N -> Index(SymmetricGroup(n), N) = 2)));
+
+Print("\n===== 10-symmetric-group-s4.md =====\n");
+# Conventions: composition right to left (RL); lesson g h g^-1 = GAP h^g.
+# v_k = (k 4)(other two); Pi_k = splitting {k,4}/{other two}.
+S4 := SymmetricGroup(4); A4 := AlternatingGroup(4);
+v1 := (1,4)(2,3); v2 := (2,4)(1,3); v3 := (3,4)(1,2); V := Group(v1, v2);
+Gx := List([1..4], i -> Stabilizer(S4, i));
+SplitOf := k -> Set([Set([k,4]), Set(Difference([1,2,3], [k]))]);
+Splits := List([1..3], SplitOf);
+ActSplit := g -> PermList(List(Splits, P -> Position(Splits, Set(P, pr -> OnSets(pr, g)))));
+id := "grp.zoo.pair-diagonals-and-pairings";
+Diags := [[1,1,1],[-1,1,1],[1,-1,1],[1,1,-1]];
+DiagOf := w -> First([1..4], i -> w = Diags[i] or w = -Diags[i]);
+ActDiag := M -> PermList(List(Diags, w -> DiagOf(M*w)));
+CubeR := Filtered(List(Cartesian(AsList(SymmetricGroup(3)), Tuples([1,-1], 3)),
+   t -> List([1..3], i -> List([1..3], j -> t[2][i] * BoolToIntZ(j = i^t[1])))), M -> DeterminantMat(M) = 1);
+Out(id, "number of cube rotations; distinct diagonal perms; image = S4", [Length(CubeR), Length(Set(CubeR, ActDiag)), Set(CubeR, ActDiag) = Set(AsList(S4))]);
+Out(id, "quarter (-y,x,z); half (-x,-y,z); third (z,x,y); edge half (-x,z,y)", List([[[0,-1,0],[1,0,0],[0,0,1]], [[-1,0,0],[0,-1,0],[0,0,1]], [[0,0,1],[1,0,0],[0,1,0]], [[-1,0,0],[0,0,1],[0,1,0]]], ActDiag));
+Out(id, "hom: ActDiag(M*N) = ActDiag(M) after ActDiag(N)", ForAll(Cartesian(CubeR, CubeR), p -> ActDiag(p[1]*p[2]) = RL([ActDiag(p[1]), ActDiag(p[2])])));
+Out(id, "kinds: [trace, perm cycle type, #fixed diagonals] collected", Collected(List(CubeR, M -> [TraceMat(M), CT(ActDiag(M), 4), 4 - NrMovedPoints(ActDiag(M))])));
+Out(id, "(1 2 3) on splittings: Pi3->?, Pi1->?, Pi2->? (as indices)", List([3,1,2], k -> k^ActSplit((1,2,3))));
+Out(id, "action on splittings by cycle type: [type, perm on splittings, #fixed]", Set(AsList(S4), g -> [CT(g, 4), CT(ActSplit(g), 3)]));
+Out(id, "examples: (14)(23), (12), (1234), (123) on splittings", List([(1,4)(2,3), (1,2), (1,2,3,4), (1,2,3)], ActSplit));
+Out(id, "kernel = {e} + double transpositions; each of 6 perms hit by 4", [Set(Filtered(AsList(S4), g -> ActSplit(g) = ())) = Set(AsList(V)), Collected(List(Collected(List(AsList(S4), ActSplit)), p -> p[2]))]);
+id := "grp.zoo.s4";
+Out(id, "order; class sizes; order stats; exponent; |Z|", [Size(S4), ClassSizes(S4), OrdStat(S4), Exponent(S4), Size(Centre(S4))]);
+Out(id, "#subgroups; #classes of subgroups; orders present", [NrSubs(S4), Length(ConjugacyClassesSubgroups(S4)), Set(AllSubgroups(S4), Size)]);
+Out(id, "subgroups of order 6 = point stabilisers, all ~S3; normal orders; derived = A4", [Set(SubsOfOrder(S4,6)) = Set(Gx), ForAll(Gx, H -> SD(H) = "S3"), SortedList(List(NormalSubgroups(S4), Size)), DerivedSubgroup(S4) = A4]);
+Out(id, "Sylow: #order 8, ~D8; #order 3; |Aut|, all inner", [NrSubsOfOrder(S4,8), List(SubsOfOrder(S4,8), SD), NrSubsOfOrder(S4,3), Size(AutomorphismGroup(S4)), Size(InnerAutomorphismsAutomorphismGroup(AutomorphismGroup(S4)))]);
+Out(id, "v1 v2 (RL) and lesson's step-by-step; v2 v3; v3 v1", [RL([v1,v2]) = v3, RL([v2,v3]) = v1, RL([v3,v1]) = v2]);
+id := "grp.zoo.s4-cycle-types";
+Out(id, "[cycle type, number, order, sign]", Collected(List(AsList(S4), g -> [CT(g, 4), Order(g), SignPerm(g)])));
+Out(id, "centraliser orders of e,(12),(12)(34),(123),(1234)", List([(), (1,2), (1,2)(3,4), (1,2,3), (1,2,3,4)], g -> Size(Centralizer(S4, g))));
+Out(id, "centralisers as listed", [Set(Centralizer(S4,(1,2))) = Set([(),(1,2),(3,4),(1,2)(3,4)]),
+   Set(Centralizer(S4,(1,2)(3,4))) = Set([(),(1,2),(3,4),(1,2)(3,4),(1,3)(2,4),(1,4)(2,3),(1,3,2,4),(1,4,2,3)]),
+   Centralizer(S4,(1,2,3)) = Group((1,2,3)), Centralizer(S4,(1,2,3,4)) = Group((1,2,3,4))]);
+id := "grp.zoo.s4-subgroups-of-order-6";
+Out(id, "#order 6, conjugate, cyclic?", [NrSubsOfOrder(S4,6), Length(ConjugacyClassesSubgroups(S4)) > 0 and Size(ConjugacyClassSubgroups(S4, Gx[4])) = 4, ForAny(Gx, IsCyclic)]);
+id := "grp.zoo.s4-normal-series";
+Out(id, "normal subgroups = 1,V,A4,S4; quotients", [Set(NormalSubgroups(S4)) = Set([TrivialSubgroup(S4), V, A4, S4]), SD(V), SD(A4/V), SD(S4/A4)]);
+id := "grp.zoo.s4-quotient-by-v4";
+Out(id, "phi surjective; kernel V", [Size(Group(List(GeneratorsOfGroup(S4), ActSplit))) = 6, Set(Filtered(AsList(S4), g -> ActSplit(g) = ())) = Set(V)]);
+Out(id, "G_x cap V = 1, G_x V = S4 for all x", ForAll(Gx, H -> Size(Intersection(H, V)) = 1 and Size(ClosureGroup(H, V)) = 24));
+Vk := [v1, v2, v3];
+Out(id, "sigma in G4: phi(sigma)(Pi_k) = Pi_sigma(k); sigma v_k sigma^-1 = v_sigma(k)", ForAll(Gx[4], g -> ForAll([1..3], k -> k^ActSplit(g) = k^g and Vk[k]^g = Vk[k^g])));
+id := "grp.zoo.s4-cube";
+Out(id, "diagonal action injective hom onto S4", [Length(Set(CubeR, ActDiag)) = 24, ForAll(Cartesian(CubeR, CubeR), p -> ActDiag(p[1]*p[2]) = RL([ActDiag(p[1]), ActDiag(p[2])]))]);
+id := "grp.zoo.s4-sylow-subgroups";
+Pk := List([1..3], k -> Stabilizer(S4, Splits[k], function(P, g) return Set(P, pr -> OnSets(pr, g)); end));
+Out(id, "P_k = stabiliser of Pi_k = C(v_k); order 8; contain V; pairwise meet V; ~D8", [List([1..3], k -> Pk[k] = Centralizer(S4, Vk[k])), List(Pk, Size), ForAll(Pk, P -> IsSubgroup(P, V)),
+   ForAll(Combinations(Pk, 2), p -> Intersection(p) = V), List(Pk, SD), Set(SubsOfOrder(S4,8)) = Set(Pk)]);
+Out(id, "P3 as listed; = V u (12)V", [Set(Pk[3]) = Set([(), v1, v2, v3, (1,2), (3,4), (1,3,2,4), (1,4,2,3)]), Set(Pk[3]) = Union(Set(V), Set(List(AsList(V), w -> RL([(1,2), w]))))]);
+Out(id, "P3 preserves square 1-3-2-4 (adjacent pairs)", ForAll(Pk[3], g -> Set([[1,3],[3,2],[2,4],[4,1]], e -> Set(OnTuples(e, g))) = Set([[1,3],[3,2],[2,4],[4,1]], Set)));
+Out(id, "4 subgroups of order 3; <3-cycle fixing x> in G_x", [NrSubsOfOrder(S4,3), ForAll([1..4], x -> ForAll(Filtered(AsList(Gx[x]), g -> Order(g) = 3), g -> IsSubgroup(Gx[x], Group(g))))]);
+id := "grp.zoo.s4-subgroups";
+Out(id, "subgroups by order 1,2,3,4,6,8,12,24", List([1,2,3,4,6,8,12,24], d -> NrSubsOfOrder(S4, d)));
+Out(id, "classes: [order, SD, conjugates, normal]", List(ConjugacyClassesSubgroups(S4), cl -> [Size(Representative(cl)), SD(Representative(cl)), Size(cl), IsNormal(S4, Representative(cl))]));
+Out(id, "listed reps lie in distinct classes", Length(Set(List([Group(()), Group((1,2)), Group((1,2)(3,4)), Group((1,2,3)), Group((1,2,3,4)), V, Group((1,2),(3,4)), Gx[4], Pk[3], A4, S4],
+   H -> First([1..11], i -> H in ConjugacyClassesSubgroups(S4)[i])))));
+id := "grp.zoo.eg-s4-series";
+Out(id, "derived series sizes; [ (123),(124) ] lesson commutator xyx^-1y^-1", [List(DerivedSeriesOfGroup(S4), Size), Comm((1,2,4), (1,2,3))]);
+Out(id, "composition series 1<<v1><V<A4<S4: each normal in next; <v1> conjugates in S4", [IsNormal(V, Group(v1)), IsNormal(A4, V), IsNormal(S4, A4), Set(List(AsList(S4), g -> Group(v1)^g)) = Set([Group(v1), Group(v2), Group(v3)]),
+   IsSolvable(S4), List(CompositionSeries(S4), Size)]);
+Out(id, "V minimal normal in S4", ForAll(NormalSubgroups(S4), N -> not (Size(N) > 1 and Size(N) < 4 and IsSubgroup(V, N))));
+id := "grp.zoo.eg-s4-semidirect";
+Out(id, "G4 -> Aut(V) by conjugation is bijective; S4 ~ AGL(2,2)", [Size(Group(List(GeneratorsOfGroup(Gx[4]), g -> PermList(List(Vk, w -> Position(Vk, w^g)))))) = 6,
+   IdGroup(S4) = IdGroup(Group(Concatenation(List(GeneratorsOfGroup(GL(2,2)), A -> PermList(List(AsList(GF(2)^2), w -> Position(AsList(GF(2)^2), A*w)))),
+       [PermList(List(AsList(GF(2)^2), w -> Position(AsList(GF(2)^2), w + [1,0]*Z(2)^0)))])))]);
+id := "grp.zoo.false-permutations-of-equal-order-are-conjugate";
+Out(id, "(12),(12)(34): orders, conjugate?, centraliser orders", [Order((1,2)), Order((1,2)(3,4)), IsConjugate(S4, (1,2), (1,2)(3,4)), Size(Centralizer(S4,(1,2))), Size(Centralizer(S4,(1,2)(3,4)))]);
+id := "grp.zoo.false-isomorphic-subgroups-are-conjugate";
+KK := Group((1,2),(3,4));
+Out(id, "V ~ K ~ V4, conjugate?; <(12)>,<(12)(34)> conjugate?; Aut(S4) all inner", [SD(V), SD(KK), IsConjugate(S4, V, KK), IsConjugate(S4, Group((1,2)), Group((1,2)(3,4))), Size(AutomorphismGroup(S4)) = 24]);
+id := "grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two";
+Out(id, "n=3..6: nontrivial proper normal subgroup orders of S_n", List([3..6], n -> List(Filtered(NormalSubgroups(SymmetricGroup(n)), N -> Size(N) > 1 and Size(N) < Factorial(n)), Size)));
+id := "grp.zoo.false-involutions-in-sn-are-transpositions";
+Out(id, "S4: involutions, transpositions; n with only transpositions (n=1..6)", [NrOrd(S4,2), Number(AsList(S4), g -> CT(g, 4) = [1,1,2] or CT(g, 4) = [2,1,1]),
+   Filtered([2..6], n -> NrOrd(SymmetricGroup(n),2) = Binomial(n,2))]);
+id := "grp.zoo.false-subgroups-of-every-order-means-nilpotent";
+Out(id, "S4 has subgroups of all divisor orders; nilpotent?; A4 order 6?; sweep <=48 smallest such non-nilpotent", [ForAll(DivisorsInt(24), d -> NrSubsOfOrder(S4,d) > 0), IsNilpotent(S4), NrSubsOfOrder(A4,6),
+   First([1..48], n -> ForAny(AllSmallGroups(n), G -> not IsNilpotent(G) and ForAll(DivisorsInt(n), d -> NrSubsOfOrder(G,d) > 0)))]);
+Out("x.grp.zoo.symmetric-group-s4.01", "elements of order 3", Filtered(AsList(S4), g -> Order(g) = 3));
+Out("x.grp.zoo.symmetric-group-s4.02", "sigma^2 = e, sigma <> e", Filtered(AsList(S4), g -> Order(g) = 2));
+Out("x.grp.zoo.symmetric-group-s4.03", "every non-identity element is a cycle or two disjoint transpositions", ForAll(AsList(S4), g -> g = () or Length(CycleLengths(g, MovedPoints(g))) = 1 or CT(g, 4) = [2,2]));
+Out("x.grp.zoo.symmetric-group-s4.04", "(b) G4 cap V; |G4 V|", [Size(Intersection(Gx[4], V)), Size(ClosureGroup(Gx[4], V)), ForAll([v1,v2,v3], w -> 4^w <> 4)]);
+id := "x.grp.zoo.symmetric-group-s4.05";
+O4 := Filtered(AsList(S4), g -> Order(g) = 4);
+Out(id, "(a) order 6? (b) all order-4 normal? (c) all order-12 normal? (d) order-3 elements generate S4? (e) product of two order 4 never order 4?", [NrOrd(S4,6) > 0,
+   ForAll(SubsOfOrder(S4,4), H -> IsNormal(S4,H)), ForAll(SubsOfOrder(S4,12), H -> IsNormal(S4,H)), Size(Group(Filtered(AsList(S4), g -> Order(g) = 3))) = 24,
+   ForAll(Cartesian(O4, O4), p -> Order(p[1]*p[2]) <> 4)]);
+Out("x.grp.zoo.symmetric-group-s4.06", "subgroups of order 6 = G_x; G4 elements", [Set(SubsOfOrder(S4,6)) = Set(Gx), Set(Gx[4]) = Set([(), (1,2,3), (1,3,2), (1,2), (1,3), (2,3)])]);
+id := "x.grp.zoo.symmetric-group-s4.07";
+Sol7 := Filtered(Cartesian(AllSubgroups(S4), AllSubgroups(S4)), p -> IsSubgroup(p[2], p[1]) and IsNormal(p[2], p[1]) and IsNormal(S4, p[2]) and not IsNormal(S4, p[1]));
+Out(id, "all pairs (K,H): K normal in H normal in S4, K not normal in S4; = (<v_k>, V)", [Length(Sol7), Set(Sol7) = Set(List(Vk, w -> [Group(w), V]))]);
+id := "x.grp.zoo.symmetric-group-s4.08";
+Out(id, "(-x,z,y) acts as; rotations acting as (12)(34)", [ActDiag([[-1,0,0],[0,0,1],[0,1,0]]), Filtered(CubeR, M -> ActDiag(M) = (1,2)(3,4))]);
+Out(id, "(0,1,1) is midpoint of (-1,1,1)-(1,1,1); axis fixed by the matrix", [([-1,1,1] + [1,1,1]) / 2, [[-1,0,0],[0,0,1],[0,1,0]] * [0,1,1]]);
+id := "x.grp.zoo.symmetric-group-s4.09";
+Out(id, "N(<(123)>) = G4; conjugates; N(<(1234)>) = P2 as listed; conjugates", [Normalizer(S4, Group((1,2,3))) = Gx[4], Index(S4, Normalizer(S4, Group((1,2,3)))),
+   Normalizer(S4, Group((1,2,3,4))) = Pk[2], Set(Pk[2]) = Set([(), v1, v2, v3, (1,3), (2,4), (1,2,3,4), (1,4,3,2)]), Index(S4, Normalizer(S4, Group((1,2,3,4))))]);
+id := "x.grp.zoo.symmetric-group-s4.10";
+Out(id, "(C) lesson commutator (12)(13)(12)^-1(13)^-1 = ((12)(13))^2 = (123)", [RL([(1,2),(1,3),(1,2)^-1,(1,3)^-1]), RL([(1,2),(1,3)])^2]);
+Out(id, "(F) every transposition a commutator?; (G) every element of A4 a commutator in S4?", [ForAll(Filtered(AsList(S4), g -> Order(g) = 2 and SignPerm(g) = -1), t -> ForAny(Cartesian(AsList(S4), AsList(S4)), p -> Comm(p[1],p[2]) = t)),
+   ForAll(A4, t -> ForAny(Cartesian(AsList(S4), AsList(S4)), p -> Comm(p[1],p[2]) = t))]);
+Out(id, "orders of A..E with E last and C before D", Number(PermutationsList(["A","B","C","D","E"]), L -> L[5] = "E" and Position(L,"C") < Position(L,"D")));
+id := "x.grp.zoo.symmetric-group-s4.11";
+Out(id, "n2; normal orders; (12) conj by (23) in P3?", [NrSubsOfOrder(S4,8), SortedList(List(NormalSubgroups(S4), Size)), (1,2)^(2,3), (1,2)^(2,3) in Pk[3]]);
+id := "x.grp.zoo.symmetric-group-s4.12";
+S3t := SymmetricGroup(3);
+HomS4S3 := Filtered(Cartesian(AsList(S3t), AsList(S3t)), p -> GroupHomomorphismByImages(S4, S3t, [(1,2), (1,2,3,4)], [p[1], p[2]]) <> fail);
+Out(id, "homs S4 -> S3; surjective", [Length(HomS4S3), Number(HomS4S3, p -> Size(Group(p[1], p[2])) = 6)]);
+Out("x.grp.zoo.symmetric-group-s4.13", "SL(2,3) ~ S4?; |Z(SL(2,3))|; #involutions", [IdGroup(SL(2,3)) = IdGroup(S4), Size(Centre(SL(2,3))), NrOrd(SL(2,3),2)]);
+Out("x.grp.zoo.symmetric-group-s4.14", "index-2 subgroups of S4", Number(NormalSubgroups(S4), N -> Index(S4,N) = 2));
+id := "x.grp.zoo.symmetric-group-s4.15";
+S6 := SymmetricGroup(6);
+PairSplits := Set(List(AsList(S6), g -> Set([Set([1^g,2^g]), Set([3^g,4^g]), Set([5^g,6^g])])));
+TripSplits := Set(List(Combinations([1..6], 3), T -> Set([T, Difference([1..6], T)])));
+Out(id, "(c) #pair splittings, #triple splittings, kernel sizes", [Length(PairSplits), Length(TripSplits),
+   Size(Kernel(ActionHomomorphism(S6, PairSplits, function(P, g) return Set(P, B -> OnSets(B, g)); end))), Size(Kernel(ActionHomomorphism(S6, TripSplits, function(P, g) return Set(P, B -> OnSets(B, g)); end)))]);
+Out(id, "(a)/(b) n=2..7: n where S_n has a homomorphism to S_m (m<n) with image of size > 2", Filtered([2..7], n -> ForAny(NormalSubgroups(SymmetricGroup(n)), N -> Index(SymmetricGroup(n), N) > 2 and
+   ForAny([1..n-1], m -> Size(N) > 1 and Factorial(m) mod Index(SymmetricGroup(n), N) = 0 and ForAny(SubsOfOrder(SymmetricGroup(m), Index(SymmetricGroup(n), N)), H -> IdGroup(H) = IdGroup(SymmetricGroup(n)/N))))));

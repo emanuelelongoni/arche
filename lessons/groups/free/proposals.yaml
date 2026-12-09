@@ -65,6 +65,21 @@ techniques:
     move: To show that a product of group elements is not the identity, turn it into a walk in a tree that never turns straight back; such a walk never returns to its starting vertex, so the product moves a vertex and is not the identity.
     instances: [grp.free.free-action-implies-free.proof-tile-the-tree-by-translates, grp.free.walks-in-a-tree, x.grp.free.nielsen-schreier.17, x.grp.free.nielsen-schreier.20, grp.free.reduced-words.proof-walk-in-the-tree, grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree]
     near: [tech.play-ping-pong, tech.induct-on-word-length, tech.let-the-group-act]
+  - id: tech.fold-a-labelled-graph
+    name: Fold a labelled graph
+    move: To compute with a finitely generated subgroup of a free group, draw one loop for each generator at a base vertex and identify two edges whenever they have the same label and the same start or the same end, until none are left; in the folded graph reading a word is deterministic, and a reduced word lies in the subgroup exactly when it is read along a closed walk at the base.
+    instances: [grp.free.folding.proof-map-to-the-coset-graph, grp.free.folding.proof-lift-walks-through-a-fold, grp.free.eg-folding-two-loops, x.grp.free.schreier-index-formula.07, x.grp.free.schreier-index-formula.08, x.grp.free.schreier-index-formula.09]
+    near: [tech.rewrite-along-a-transversal, tech.walk-in-a-tree, tech.diamond-lemma]
+  - id: tech.count-edges-and-vertices
+    name: Count edges and vertices of a graph for the rank
+    move: To find the rank of a subgroup of a free group from a finite connected folded graph, choose a spanning tree; it uses one edge for each vertex other than the base, and each remaining edge gives one basis element, so the rank is edges minus vertices plus one.
+    instances: [grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph, grp.free.intersection-of-fg-subgroups.proof-fibre-product-of-core-graphs, x.grp.free.schreier-index-formula.07, x.grp.free.schreier-index-formula.09, x.grp.free.schreier-index-formula.16]
+    near: [tech.rewrite-along-a-transversal, tech.count-two-ways, tech.fold-a-labelled-graph]
+  - id: tech.extend-a-partial-permutation
+    name: Extend a partial permutation
+    move: An injective map from a subset of a finite set into the set extends to a permutation of the whole set, because the points where it is not defined and the points that are not values are equal in number and can be matched; use this to complete a finite partial action of a free group to an action, one generator at a time.
+    instances: [grp.free.finite-index-completion.proof-extend-partial-permutations, grp.free.eg-completing-a-core, x.grp.free.schreier-index-formula.14]
+    near: [tech.build-a-set-to-act-on, tech.extend-from-a-free-basis, tech.partition-and-compare-sizes]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

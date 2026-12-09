@@ -62,3 +62,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | `11-free-products.md` | 18 | not yet attacked |
 | `12-ping-pong.md` | 18 | not yet attacked |
 | `13-nielsen-schreier.md` | 20 | not yet attacked |
+| `14-schreier-index-formula.md` | 22 | not yet attacked |

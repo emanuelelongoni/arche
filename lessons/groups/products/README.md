@@ -57,3 +57,11 @@ Test lessons for the cluster `grp.products`, written by one cluster session from
 - Order of work: lessons 01 and 02, pushed unattacked in the first run, are attacked, fixed and attacked again first; new lessons follow in route order, two lessons in the loop at a time.
 - A lesson that does not yet pass the gate is committed under `drafts/` with its script, and moved back when it passes.
 - `coverage.yaml` maps each item of the session's private must-cover list to the units that cover it, by number and id only.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `10-semidirect-families.md` | 21 | not yet attacked |

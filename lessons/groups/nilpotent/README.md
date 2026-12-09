@@ -43,3 +43,11 @@ Lessons 05 to 14 are planned and are written in the second run; this list is upd
 - There is no must-cover list for this cluster; `coverage.yaml` is an empty mapping.
 - 4 December 2026, about 18:20 UTC: the stronger model named for hard writers and for every attacker hit its usage limit, which resets after this session's deadline. From then on, hard lessons were written and every attack was run on the session's own model, each attacker still a fresh subagent given only the lesson file. Lesson Check records name the attacks as they were run.
 - 5 December 2026, second run: every subagent (writers, attackers, fixers) runs on the one model named for the run. Two lessons are kept in the loop at once: the attacks of lessons 01 to 04, which were written but not attacked in the first run, run alongside the new lessons 05 onward in route order. The check scripts `checks/normaliser_condition.py` and `checks/finite_characterisation.py` were pushed in the first run without their lessons; the writers of lessons 05 and 06 complete them.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `09-frattini-subgroup.md` | 17 | not yet attacked |

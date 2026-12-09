@@ -47,3 +47,11 @@ On 5 December, independent Codex reviewers completed round 2 of lesson 06 and bo
 
 - No blueprint was available at the start (17:44 UTC), so a local route was planned. The blueprint arrived at 18:02 UTC, before any lesson was started, so the local route was discarded and the blueprint is followed from lesson 1.
 - The session brief asked for lessons marked `hard` to be written, and every lesson to be attacked, by a stronger model. That model's allowance ran out at 18:15 UTC and does not reset before this session ends, so from then on hard lessons were written, and all attacks run, by the session's own model. The lesson on the sign was begun by the stronger model and finished by the session's own model.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `10-a5-simple.md` | 19 | not yet attacked |

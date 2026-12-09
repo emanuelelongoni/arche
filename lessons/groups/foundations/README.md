@@ -47,3 +47,11 @@ The table is regenerated from the lesson files.
 - Writers and fixers run on the session's own model. The plan was to give the lessons marked hard in `plan.yaml` (6, 10, 11) to a stronger writer and to run every attacker on that stronger model. At 18:18 UTC its allowance ran out until after this session ends, and the first attacks of lessons 2 and 4 and the first writer of lesson 6 stopped before producing anything. From then on, hard lessons and all attacks run on the session's own model. The attacker never shares context with the writer: each is a fresh agent given only the lesson file.
 - Second run (5 December 2026): every subagent (writers, attackers, fixers, checkers) runs on one model, the one named for the run. No lesson is given to a different writer, including the one the blueprint marks hard. The attacker never shares context with the writer: each is a fresh agent given only the lesson file.
 - Second run: two lessons are in the loop at a time. Lessons 1 and 2, not attacked in the first run, go first; lesson 3 gets its second round on its changed and `error` or `gap` units; then lessons 5 to 15 in route order.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `13-coprime-orders.md` | 20 | not yet attacked |

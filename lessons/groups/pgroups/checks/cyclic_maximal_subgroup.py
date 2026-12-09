@@ -492,6 +492,53 @@ for p, n in ((2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (5, 3)):
                     rhs = G.m(G.power(x, c * sigma), G.power(y, j))
                     assert lhs == rhs
             count += 1
+# part 6: centre, derived subgroup and |Z| |G'| = N for every admissible data with r != 1
+for p, n in ((2, 3), (2, 4), (2, 5), (3, 3), (3, 4), (5, 3)):
+    N = p ** (n - 1)
+    for r in range(1, N):
+        if gcd(r, N) != 1 or pow(r, p, N) != 1:
+            continue
+        for s in range(N):
+            if (s * (r - 1)) % N:
+                continue
+            G = ext(p, n, r, s, check_assoc=False)
+            if r == 1:
+                assert G.is_abelian()
+                continue
+            assert G.centre() == frozenset((a, 0) for a in range(N) if (a * (r - 1)) % N == 0)
+            assert G.derived() == G.gen([((r - 1) % N, 0)])
+            assert G.comm((0, 1), (1, 0)) == ((r - 1) % N, 0)
+            assert len(G.centre()) * len(G.derived()) == N
+            # part 5: the pairs (x, x^c y) and (x, y^j)
+            sigma = sum(pow(r, i, N) for i in range(p)) % N
+            for c in range(N):
+                g = (c, 1)
+                assert G.conj(g, (1, 0)) == (r, 0) and G.power(g, p) == ((c * sigma + s) % N, 0)
+            for j in range(1, p):
+                g = G.power((0, 1), j)
+                assert G.conj(g, (1, 0)) == (pow(r, j, N), 0) and G.power(g, p) == ((j * s) % N, 0)
+# part 4: the construction S / <W>, S = Z/N x| Z/pN, W = X^-s T^p
+built = 0
+for p, n in ((2, 3), (2, 4), (3, 3)):
+    N = p ** (n - 1)
+    for r in range(1, N):
+        if gcd(r, N) != 1 or pow(r, p, N) != 1:
+            continue
+        for s in range(N):
+            if (s * (r - 1)) % N:
+                continue
+            S = Group([(a, k) for a in range(N) for k in range(p * N)],
+                      lambda u, v, r=r, N=N, p=p: ((u[0] + pow(r, u[1], N) * v[0]) % N, (u[1] + v[1]) % (p * N)),
+                      "S", check_assoc=False)
+            W = ((-s) % N, p)
+            assert W in S.centre()
+            C = S.gen([W])
+            assert len(C) == N
+            Qt = quotient(S, C, "S/C")
+            xb = frozenset(S.mul((1, 0), c) for c in C)
+            yb = frozenset(S.mul((0, 1), c) for c in C)
+            assert standard_pair_iso(Qt, p, n, r, s, xb, yb)
+            built += 1
 # the conditions are needed: one bad pair of data gives a non-associative rule
 bad = False
 try:
@@ -499,8 +546,10 @@ try:
 except AssertionError:
     bad = True
 assert bad
-instances(U, f"the rule is associative exactly for admissible data and (x^c y)^j = x^(c sigma_j) y^j, {count} data sets "
-             "with p^n in {8, 16, 32, 27, 81, 125}; the inadmissible data r = 3, s = 1 at order 8 is not associative")
+instances(U, f"the rule is associative for admissible data and (x^c y)^j = x^(c sigma_j) y^j, {count} data sets "
+             "with p^n in {8, 16, 32, 27, 81, 125}; centre, derived subgroup, |Z||G'| = N and the data of (x, x^c y), "
+             f"(x, y^j) for the same data sets; the construction S/<W> of part 4 for {built} data sets at orders 8, 16, 27; "
+             "the inadmissible data r = 3, s = 1 at order 8 is not associative")
 
 # ======================================================================================
 # The main theorem
@@ -708,7 +757,11 @@ C44 = Group([(a, b) for a in range(4) for b in range(4)],
 assert len(C44) == 16 and not C44.is_abelian()
 assert max(C44.order_stats()) == 4 and C44.order_stats() == {1: 1, 2: 3, 4: 12}
 for i in range(4):
-    assert C44.power((i, 1), 2) == (0, 2)
+    for j in (1, 3):
+        assert C44.power((i, j), 2) == (0, 2)
+assert C44.conj((0, 1), (1, 0)) == (3, 0)
+H44 = C44.gen([(1, 0), (0, 2)])
+assert len(H44) == 8 and sub_group(C44, H44, "H").is_abelian() and sub_group(C44, H44, "H").order_stats() == {1: 1, 2: 3, 4: 4}
 ok(U, "C_4 x| C_4: order 16, not abelian, exponent 4 (orders 1, 3, 12 of orders 1, 2, 4), (a^i b)^2 = b^2")
 
 # ======================================================================================
@@ -768,7 +821,8 @@ assert G30.centre() == frozenset({(0, 0), (5, 0), (10, 0)})
 assert len(G30.involutions()) == 5
 D15 = Group([(a, b) for a in range(15) for b in range(2)],
             lambda u, v: ((u[0] + v[0] * pow(-1, u[1], 15)) % 15, (u[1] + v[1]) % 2), "D_15", check_assoc=False)
-assert len(D15.centre()) == 1
+assert len(D15.centre()) == 1 and len(D15.involutions()) == 15 and not D15.is_abelian()
+assert all(G30.power((a, 1), 2) == ((5 * a) % 15, 0) for a in range(15))
 ok(U, "the involutions modulo 15 are 4, 11, 14; C_15 x| C_2 with x -> x^4 is non-abelian of order 30 with centre "
       "<x^5> of order 3 and 5 involutions, while D_15 has trivial centre")
 
@@ -804,7 +858,29 @@ SD16 = fam["SD_16"]
 assert iso_type_order_8(sub_group(SD16, SD16.gen([(2, 0), (1, 1)]), "H")) == "Q_8"
 assert iso_type_order_8(sub_group(SD16, SD16.gen([(2, 0), (0, 1)]), "H")) == "D_4"
 assert SD16.power((1, 1), 2) == (4, 0) and fam["M_16"].power((1, 1), 2) == (6, 0) and fam["M_16"].order((1, 1)) == 8
-ok(U, "maximal subgroups of the four groups of order 16 as in the example; in SD_16 (xy)^2 = x^4, in M_16 (xy)^2 = x^6")
+for n in (4, 5, 6):
+    fam = family(2, n)
+    N = 2 ** (n - 1)
+    want = {f"D_{N}": (f"D_{N // 2}", f"D_{N // 2}"), f"Q_{2 ** n}": (f"Q_{N}", f"Q_{N}"),
+            f"SD_{2 ** n}": (f"D_{N // 2}", f"Q_{N}")}
+    for name, G in fam.items():
+        maxes = hom_to_c2_kernels(G, 2, n)
+        H0, H1, H2 = G.gen([(1, 0)]), G.gen([(2, 0), (0, 1)]), G.gen([(2, 0), (1, 1)])
+        assert maxes == {H0, H1, H2} and len(maxes) == 3 and all(len(H) == N for H in maxes)
+        # every subgroup of index 2: brute force over the subgroups generated by two elements
+        if n == 4:
+            idx2 = {G.gen([a, b]) for a in G.elements for b in G.elements}
+            idx2 |= {G.gen(list(H) + [c]) for H in list(idx2) if len(H) < N for c in G.elements}
+            assert {H for H in idx2 if len(H) == N} == maxes
+        if name.startswith("M_"):
+            S1 = sub_group(G, H1, "H1")
+            assert S1.is_abelian() and S1.order_stats() == abelian(N // 2, 2).order_stats()
+            assert G.order((1, 1)) == N and H2 == G.gen([(1, 1)])
+        else:
+            assert identify(sub_group(G, H1, "H1"), 2, n - 1) == [want[name][0]]
+            assert identify(sub_group(G, H2, "H2"), 2, n - 1) == [want[name][1]]
+ok(U, "maximal subgroups of the four groups of order 16 as in the example; in SD_16 (xy)^2 = x^4, in M_16 (xy)^2 = x^6; "
+      "for n = 4, 5, 6 the subgroups of index 2 are <x>, <x^2, y>, <x^2, xy> with the types of the table")
 
 U = "x.grp.pgroups.cyclic-maximal-subgroup.04"
 for n in (3, 4, 5, 6):
@@ -827,8 +903,18 @@ for n in (4, 5, 6):
     fam = family(2, n)
     c4 = [fam[k].order_stats().get(4, 0) for k in (f"D_{2 ** (n - 1)}", f"Q_{2 ** n}", f"SD_{2 ** n}", f"M_{2 ** n}")]
     assert c4 == [2, 2 ** (n - 1) + 2, 2 ** (n - 2) + 2, 4] and len(set(c4)) == 4
+for n in (3, 4, 5):
+    Q = family(2, n)[f"Q_{2 ** n}"]
+    subs = {Q.gen([a, b]) for a in Q.elements for b in Q.elements}
+    for H in subs:
+        if any(Q.order(h) == len(H) for h in H):
+            continue                                                  # cyclic
+        k = len(H).bit_length() - 1
+        assert len(H) == 2 ** k and k >= 3
+        assert identify(sub_group(Q, H, "H"), 2, k) == [f"Q_{2 ** k}"]
 ok(U, "<y> is not normal in M_27, M_81, M_125, M_16, M_32 (x y x^-1 = x^(1-r) y); elements of order 4: "
-      "2, 2^(n-1)+2, 2^(n-2)+2, 4 for n = 4, 5, 6")
+      "2, 2^(n-1)+2, 2^(n-2)+2, 4 for n = 4, 5, 6; every subgroup of Q_8, Q_16, Q_32 generated by two elements "
+      "is cyclic or generalised quaternion")
 
 U = "x.grp.pgroups.cyclic-maximal-subgroup.06"
 for p, n in ((3, 3), (3, 4), (5, 3), (2, 4), (2, 5)):
@@ -836,10 +922,16 @@ for p, n in ((3, 3), (3, 4), (5, 3), (2, 4), (2, 5)):
     N = p ** (n - 1)
     cyc = {G.gen([g]) for g in G.elements if G.order(g) == N}
     assert len(cyc) == p
-    C1, C2 = list(cyc)[:2]
-    assert (C1 & C2) <= G.centre() and len(C1 & C2) == N // p
-ok(U, "M_(p^n) has exactly p cyclic subgroups of index p, any two meeting in a central subgroup of index p^2: "
-      "M_27, M_81, M_125, M_16, M_32")
+    Z = G.centre()
+    maxes = hom_to_c2_kernels(G, p, n)
+    assert len(maxes) == p + 1 and cyc <= maxes and all(Z <= H for H in maxes)
+    for H1 in maxes:
+        for H2 in maxes:
+            assert H1 == H2 or (H1 & H2) == Z
+    (rest,) = maxes - cyc
+    assert rest == G.gen([G.power((1, 0), p), (0, 1)]) and sub_group(G, rest, "H").is_abelian()
+ok(U, "M_(p^n) has exactly p + 1 subgroups that are kernels of maps onto C_p, p of them cyclic and one equal to "
+      "the abelian <x^p, y>, any two meeting in the centre: M_27, M_81, M_125, M_16, M_32")
 
 U = "x.grp.pgroups.cyclic-maximal-subgroup.07"
 for n in (3, 4, 5, 6):
@@ -931,6 +1023,17 @@ two = frozenset(X for X in SL if GL.order(X) in (1, 2, 4, 8))
 assert len(two) == 8
 T = sub_group(GL, two, "SL Sylow")
 assert len(T.involutions()) == 1 and not T.is_abelian() and identify(T, 2, 3) == ["Q_8"]
+yy = ((1, 0), (0, 2))
+g3 = matmul(matmul(g8, g8, 3), g8, 3)
+assert g3 == ((1, 2), (1, 1)) and GL.conj(yy, g8) == g3 and GL.order(yy) == 2 and yy not in GL.gen([g8])
+P2 = GL.gen([g8, yy])
+assert len(P2) == 16 and standard_pair_iso(sub_group(GL, P2, "P"), 2, 4, 3, 0, g8, yy)
+assert det(g8) == 2 and det(yy) == 2
+gy = matmul(g8, yy, 3)
+u2 = matmul(g8, g8, 3)
+K2 = frozenset(X for X in P2 if det(X) == 1)
+assert K2 == GL.gen([u2, gy]) == two and len(K2) == 8
+assert GL.conj(gy, u2) == GL.inv(u2) and matmul(gy, gy, 3) == matmul(u2, u2, 3) == ((2, 0), (0, 2))
 assert matmul(g8, g8, 3) == ((0, 2), (1, 0))
 assert matmul(matmul(g8, g8, 3), matmul(g8, g8, 3), 3) == ((2, 0), (0, 2))
 ok(U, "GL_2(F_3) has order 48, [[1,1],[2,1]] has order 8, a Sylow 2-subgroup is non-abelian with 5 involutions and is SD_16; "
@@ -974,6 +1077,9 @@ for n in (4, 5, 6):
     # the split of the order-4 subgroups into cyclic and Klein
     klein = [sum(1 for H in G.subgroups_of_order(4) if all(G.order(h) <= 2 for h in H)) for G in (D, Q, SD, M)]
     assert klein == [2 ** (n - 2), 0, 2 ** (n - 3), 1]
+    assert [a - b for a, b in zip(s4, klein)] == [1, 2 ** (n - 2) + 1, 2 ** (n - 3) + 1, 2]
+    if n == 5:
+        assert s2 == [17, 1, 9, 3] and s4 == [9, 9, 9, 3] and klein == [8, 0, 4, 1]
 ok(U, "subgroups of order 2: 2^(n-1)+1, 1, 2^(n-2)+1, 3; of order 4: 2^(n-2)+1, 2^(n-2)+1, 2^(n-2)+1, 3 "
       "(Klein: 2^(n-2), 0, 2^(n-3), 1); all odd; n = 4, 5, 6 (n = 5 is order 32)")
 
@@ -993,5 +1099,94 @@ D4, Q8 = family(2, 3)["D_4"], family(2, 3)["Q_8"]
 assert len(D4.classes()) == len(Q8.classes()) == 5
 ok(U, "class numbers 2^(n-2) + 3 for D, Q, SD and 5 * 2^(n-3) for M_(2^n), n = 4, 5, 6; p^(n-1) + p^(n-2) - p^(n-3) "
       "for M_27, M_81, M_125; 5 for D_4 and Q_8")
+
+U = "x.grp.pgroups.cyclic-maximal-subgroup.18"
+u = 1
+for j in range(0, 12):
+    assert 5 ** (2 ** j) == 1 + 2 ** (j + 2) * u and u % 2 == 1
+    u = u + 2 ** (j + 1) * u * u
+assert mult_order(5, 64) == 16 and pow(5, 8, 64) == 33 and pow(5, 16, 64) == 1
+ok(U, "5^(2^j) = 1 + 2^(j+2) u_j with u_j odd and u_(j+1) = u_j + 2^(j+1) u_j^2, j <= 11; 5 has order 16 modulo 64, 5^8 = 33")
+
+U = "x.grp.pgroups.cyclic-maximal-subgroup.19"
+for p in (3, 5, 7):
+    for m in range(2, 5):
+        Nn = p ** m
+        sols = [r for r in range(Nn) if pow(r, p, Nn) == 1]
+        assert sols == [1 + k * p ** (m - 1) for k in range(p)]
+    for j in range(1, 4):
+        for uu in range(1, 2 * p):
+            if uu % p == 0:
+                continue
+            r = 1 + p ** j * uu
+            assert (r ** p - 1) % p ** (j + 1) == 0 and (r ** p - 1) % p ** (j + 2) != 0
+            assert (r ** p - 1 - p ** (j + 1) * uu) % p ** (j + 2) == 0
+assert (3 ** 2 - 1) % 8 == 0
+for m in range(3, 9):
+    assert [r for r in range(2 ** m) if r % 4 == 1 and pow(r, 2, 2 ** m) == 1] == [1, 1 + 2 ** (m - 1)]
+ok(U, "r^p = 1 mod p^m exactly for r = 1 mod p^(m-1), p = 3, 5, 7, m = 2, 3, 4; r = 1 + p^j u gives r^p = 1 + p^(j+1) u "
+      "mod p^(j+2); 3^2 = 1 mod 8; for r = 1 mod 4, r^2 = 1 mod 2^m only for r = 1 mod 2^(m-1), m = 3..8")
+
+U = "x.grp.pgroups.cyclic-maximal-subgroup.20"
+
+
+def aut_pairs(G, p, n, r, s):
+    N = p ** (n - 1)
+    out = []
+    for x1 in G.elements:
+        if G.order(x1) != N:
+            continue
+        A1 = G.gen([x1])
+        xr, xs = G.power(x1, r % N), G.power(x1, s % N)
+        for y1 in G.elements:
+            if y1 not in A1 and G.conj(y1, x1) == xr and G.power(y1, p) == xs:
+                out.append((x1, y1))
+    return out
+
+
+for n in (4, 5):
+    N = 2 ** (n - 1)
+    want = {f"D_{N}": 2 ** (2 * n - 3), f"Q_{2 ** n}": 2 ** (2 * n - 3), f"SD_{2 ** n}": 2 ** (2 * n - 4),
+            f"M_{2 ** n}": 2 ** n}
+    for name, G in family(2, n).items():
+        r, s = family_data(2, n)[name]
+        pairs = aut_pairs(G, 2, n, r, s)
+        assert len(pairs) == want[name], (name, len(pairs))
+        if n == 4:
+            # independent count: every map x^a y^b -> u^a v^b that is an automorphism
+            autos = 0
+            for u_ in G.elements:
+                for v_ in G.elements:
+                    f = {(a, b): G.m(G.power(u_, a), G.power(v_, b)) for (a, b) in G.elements}
+                    if is_iso(G, G, f):
+                        autos += 1
+                        assert (u_, v_) in pairs
+            assert autos == want[name]
+        if name.startswith("M_"):
+            assert sum(1 for g in G.elements if G.order(g) == N) == 2 ** (n - 1)
+            assert all(y1 in ((0, 1), (N // 2, 1)) for _, y1 in pairs)
+assert len(aut_pairs(family(2, 3)["Q_8"], 2, 3, 3, 2)) == 24 and len(aut_pairs(family(2, 3)["D_4"], 2, 3, 3, 0)) == 8
+ok(U, "|Aut| = 2^(2n-3), 2^(2n-3), 2^(2n-4), 2^n for D, Q, SD, M of order 2^n, n = 4, 5, as the number of pairs with the "
+      "same data; for n = 4 also by testing all 256 maps x^a y^b -> u^a v^b; |Aut(Q_8)| = 24, |Aut(D_4)| = 8")
+
+U = "x.grp.pgroups.cyclic-maximal-subgroup.21"
+for n in (3, 4, 5):
+    Q = family(2, n)[f"Q_{2 ** n}"]
+    zq = (2 ** (n - 2), 0)
+    assert Q.involutions() == [zq]
+    assert all(zq in Q.gen([g]) for g in Q.elements if g != Q.e)       # every non-trivial subgroup contains z
+for n in (4, 5):
+    N = 2 ** (n - 1)
+    D = family(2, n)[f"D_{N}"]
+    k = 2 ** n // 8
+    normal = [H for H in ({D.gen([a, b]) for a in D.elements for b in D.elements}) if len(H) == k and D.is_normal(H)]
+    assert normal
+    for H in normal:
+        assert iso_type_order_8(quotient(D, H, "D/H")) != "Q_8"
+    Q = family(2, n)[f"Q_{2 ** n}"]
+    H = Q.gen([(4, 0)])
+    assert len(H) == k and Q.is_normal(H) and iso_type_order_8(quotient(Q, H, "Q/H")) == "D_4"
+ok(U, "Q_8, Q_16, Q_32: one involution, contained in every non-trivial subgroup; D_8 and D_16 have no quotient Q_8 "
+      "(all normal subgroups of index 8 generated by two elements); Q_16 and Q_32 have the quotient D_4 by <x^4>")
 
 print("all checks passed")

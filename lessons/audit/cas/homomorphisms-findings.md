@@ -34,6 +34,7 @@ Units of other kinds not checked:
 Sweeps:
 - Ex2(b): groups of order at most 12.
 - Ex16: groups of order at most 48.
+- Ex9(c): endomorphisms of all groups of order at most 12.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -283,6 +284,7 @@ Sweeps:
 - Ex15: |G| at most 15. Reduced from 16, where enumerating the endomorphisms did not finish; order 16 was not checked.
 - Ex18: a and b at most 12 in absolute value.
 - False-statement witnesses: minimal witnesses searched among all groups of order at most 8.
+- Kernel of k -> a^k: n from 1 to 30, on the integers from -3n to 3n.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -613,6 +615,7 @@ Sweeps (among others; each output row names its range):
 - Ex13: n at most 2000.
 - Ex18 and the cyclicity criterion for (Z/n)^x: n at most 1000.
 - Ex8: n at most 10000.
+- Ex11: n at most 1000.
 
 These ranges were trimmed for time. The statements are about all n, which is not CAS-checkable.
 
@@ -684,6 +687,7 @@ Sweeps:
 - Ex13: |G| at most 16, except C2^4. Its 2^16 endomorphisms made the fully-invariant test too slow, so C2^4 was not checked.
 - Ex15(c): |G| at most 32.
 - Ex16: abelian groups of order at most 64.
+- Ex8: |G| at most 48.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|

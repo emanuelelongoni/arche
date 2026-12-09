@@ -59,5 +59,5 @@ How far the lessons were checked:
 
 - 179 of the 184 cluster lessons have had at least one attack by an agent that saw only the finished lesson; 165 of them record a second round. Objections recorded as open: 0. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
 - The twelve lessons listed in the previous snapshot have now been attacked. Five lessons written later have not yet been attacked: `classification/10`, `cosets/13`, `foundations/12`, `order/12`, `permutations/09`. Their Check records say so, and none of their units claims the `attacked` mark.
-- Units marked disputed: 0.
+- Units marked disputed: 1, Exercise 11 of the technique lesson `define-on-generators-and-check-relations`, found by the GAP check of 9 December 2026 ([`audit/cas/REPORT.md`](audit/cas/REPORT.md)). One sentence of its solution is false; the answer stands.
 

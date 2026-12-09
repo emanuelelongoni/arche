@@ -36,6 +36,34 @@ techniques:
   instances: [grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem,
     grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent, grp.series.krull-remak-schmidt]
   near: [tech.expand-one-plus-nilpotent-binomially, tech.evaluate-a-product-two-ways]
+- id: tech.exchange-one-factor-at-a-time
+  name: Exchange one factor at a time
+  move: To compare two decompositions of one object into pieces that cannot be split further, replace
+    the pieces of the first by pieces of the second, one at a time, keeping a decomposition at every step;
+    a lemma must guarantee that each replacement is possible, and the count and the pairing are read off
+    at the end.
+  instances: [grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism, grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time,
+    grp.series.remak-decompositions-and-central-automorphisms.proof-assemble-the-exchange-isomorphisms,
+    grp.series.eg-exchange-in-c2-times-c4]
+  near: [tech.induct-along-a-series, tech.strengthen-the-statement-to-induct, tech.slide-across-the-diamond]
+- id: tech.sum-to-the-identity-forces-an-automorphism
+  name: A sum equal to the identity forces an automorphism
+  move: When normal endomorphisms of an indecomposable group with both chain conditions on normal subgroups
+    add up to the identity (or to any automorphism), one of them is an automorphism; apply this to the
+    projections of a decomposition, restricted to an indecomposable factor and projected back.
+  instances: [grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time, grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism,
+    grp.series.eg-exchange-in-c2-times-c4, x.grp.series.fitting-lemma.13]
+  near: [tech.expand-a-power-of-a-sum-of-commuting-nilpotents, tech.project-onto-a-factor]
+- id: tech.homomorphisms-to-the-centre
+  name: Write a central automorphism as the identity plus a homomorphism to the centre
+  move: Describe the endomorphisms that move each element by a central element as x -> x z(x) with z a
+    homomorphism from G to Z(G); count them, decide which are bijective (no central c other than e with
+    z(c) = c^-1), or exclude them, by working with the homomorphisms z, which factor through the quotient
+    of G by its derived subgroup.
+  instances: [grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate, grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre,
+    grp.series.eg-two-decompositions-of-d6, x.grp.series.krull-remak-schmidt.02, x.grp.series.krull-remak-schmidt.11,
+    x.grp.series.krull-remak-schmidt.16, x.grp.series.krull-remak-schmidt.19, x.grp.series.fitting-lemma.04]
+  near: [tech.abelianise, tech.project-onto-a-factor, tech.measure-the-failure-with-a-subgroup]
 cross_cluster_proofs: []
 cross_links:
 - from: x.grp.series.subnormal-series.15

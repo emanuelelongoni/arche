@@ -104,6 +104,32 @@ techniques:
   - tech.act-on-itself-by-translation
   - tech.act-by-conjugation-on-elements
   note: Named in the blueprint of grp.products for the lesson on the holomorph; not in the registry. The double cosets of grp.cosets.double-coset are orbits of the same two-sided action.
+- id: tech.change-the-generator
+  name: Change the generator of the acting group
+  move: When a cyclic group acts through a generator x, replace x by another generator x^k (k prime to the order); the automorphism attached to the generator changes to its k-th power while the group stays the same, so multipliers generating the same subgroup give isomorphic semidirect products.
+  instances:
+  - grp.products.semidirect-cyclic-acting-group.proof-change-the-generator
+  - grp.products.pair-c7-by-c3-and-c8-by-c2
+  - grp.products.eg-c5-by-c4-actions
+  - x.grp.products.semidirect-isomorphism-criterion.02
+  - x.grp.products.semidirect-isomorphism-criterion.08
+  near:
+  - tech.classify-actions-up-to-equivalence
+  - tech.pin-down-a-map-by-generator-images
+  note: Named in the blueprint of grp.products for lessons 12 and 13; not in the registry. grp.classification.twist-up-to-generator-change is the same move.
+- id: tech.shear-the-complement
+  name: Shear the complement
+  move: In a semidirect product of N by H, replace the complement H by the set of elements d(h) h for a suitable map d from H to N; when H acts as conjugation by t(h) for a homomorphism t, the choice d = t^-1 gives a complement that commutes with N, and the product is direct.
+  instances:
+  - grp.products.inner-action-gives-direct-product.proof-shear-the-complement
+  - grp.products.false-isomorphic-forces-equivalent-actions
+  - x.grp.products.semidirect-isomorphism-criterion.05
+  - x.grp.products.semidirect-isomorphism-criterion.13
+  - x.grp.products.semidirect-isomorphism-criterion.19
+  near:
+  - tech.recognise-a-product-from-inside
+  - tech.lift-from-a-quotient
+  note: Named in the blueprint of grp.products for lesson 12; not in the registry. The general form, all complements as sheared copies of one, is grp.products.complements-and-crossed-homomorphisms.
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

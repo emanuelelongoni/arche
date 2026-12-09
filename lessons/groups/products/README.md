@@ -66,3 +66,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 |---|---:|---|
 | `10-semidirect-families.md` | 21 | not yet attacked |
 | `11-holomorph.md` | 20 | not yet attacked |
+| `12-semidirect-isomorphism-criterion.md` | 20 | not yet attacked |

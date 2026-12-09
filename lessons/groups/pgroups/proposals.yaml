@@ -32,6 +32,20 @@ techniques:
     near: [tech.do-linear-algebra-over-fp, tech.compute-with-central-commutators, tech.translate-into-commutator-language]
     from: lesson.grp.pgroups.extraspecial
     note: "The blueprint of grp.nilpotent names tech.bilinear-commutator and tech.symplectic-form-on-a-quotient for the same move; one registry entry could serve both clusters."
+  - id: tech.act-freely-and-divide
+    name: Act with trivial stabilisers and divide
+    move: "To prove that the order of a finite group A divides a number N, let A permute a set of N elements so that only the identity fixes a point; every orbit then has |A| elements, so |A| divides N, and N/|A| is the number of orbits."
+    instances: [grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples, grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples, x.grp.pgroups.automorphisms.02, x.grp.pgroups.automorphisms.11, grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis]
+    near: [tech.partition-and-compare-sizes, tech.orbit-sizes-divide-the-order, tech.compute-order-by-orbit-and-stabiliser, tech.pin-down-a-map-by-generator-images]
+    from: lesson.grp.pgroups.automorphisms
+    note: "Lagrange's theorem (a subgroup acting on the group by translation) and the count of ordered bases for |GL_n| are the same move; the registry's tech.partition-and-compare-sizes is close but does not name the free action."
+  - id: tech.shear-by-a-central-homomorphism
+    name: Shear by a homomorphism into a central subgroup
+    move: "Build an automorphism g -> g f(g) from a homomorphism f of G into a central subgroup N that f kills; conversely, measure an automorphism that moves every g inside its coset gN, N central, by the homomorphism g -> g^-1 b(g). Composition of such automorphisms is multiplication of the homomorphisms."
+    instances: [grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement, grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain, grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup, x.grp.pgroups.automorphisms.10, x.grp.pgroups.automorphisms.12, grp.nilpotent.stability-group-of-two-steps.proof-record-the-displacement]
+    near: [tech.compute-with-central-commutators, tech.act-on-normal-subgroup-by-automorphisms, tech.choose-a-section-and-measure-its-failure]
+    from: lesson.grp.pgroups.automorphisms
+    note: "The cluster grp.nilpotent uses the same displacement for stability groups of two steps and for central automorphisms; one registry entry could serve both."
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -66,4 +80,8 @@ requests:
     from: lesson.grp.pgroups.extraspecial
   - what: "Lesson 13 adds the theorems grp.pgroups.central-product-of-extraspecial-groups, grp.pgroups.extraspecial-normal-form (the data of a symplectic family determine the group; needed for 'at most two' in the classification) and grp.pgroups.extraspecial-power-form (x -> x^p on G/Z; the count of its zeros), and defines the central product for any pair of isomorphic central subgroups, since the blueprint's example C_4 o D_4 does not glue whole centres. It overlaps the planned lesson central-products of grp.products (grp.products.central-product, central-product-recognition, d4-d4-is-q8-q8, central-product-of-order-p-cubed): the statements proved here could be cited there instead of proved again. The blueprint header of grp.pgroups writes [x, y] = x^-1 y^-1 x y; lessons 09, 10 and 13 use x y x^-1 y^-1."
     from: lesson.grp.pgroups.extraspecial
+  - what: "The blueprint of grp.pgroups names tech.frattini-quotient, tech.count-generating-tuples and tech.characteristic-in-normal for the lesson automorphisms; none is in the registry. Lesson 14 uses tech.do-linear-algebra-over-fp and tech.pin-down-a-map-by-generator-images for the first two, proposes tech.act-freely-and-divide and tech.shear-by-a-central-homomorphism, and does not make the move of the third."
+    from: lesson.grp.pgroups.automorphisms
+  - what: "Lesson 14 restates, under the ids the blueprint gives it (grp.pgroups.aut-acts-on-frattini-quotient, grp.pgroups.order-of-aut-divides, grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient), the three parts of grp.nilpotent.action-on-frattini-quotient, which lesson 08 of grp.nilpotent already proves. The orchestrator may want one cluster to own the statement. Lesson 14 also adds grp.pgroups.central-shear-automorphisms, which the blueprint does not list, and corrects the blueprint's idea for proof-stabiliser-of-a-chain, which presupposes that the kernel acts as the identity on chain factors below Phi(G)."
+    from: lesson.grp.pgroups.automorphisms
 notes: []

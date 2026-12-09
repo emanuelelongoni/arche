@@ -55,3 +55,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | `07-projective-space.md` | 19 | not yet attacked |
 | `08-borel-and-bruhat.md` | 21 | not yet attacked |
 | `09-iwasawa.md` | 19 | not yet attacked |
+| `10-psl-simple.md` | 20 | not yet attacked |

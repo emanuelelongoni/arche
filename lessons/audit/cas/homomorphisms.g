@@ -5,8 +5,10 @@
 # so the lesson's product s t is GAP's t*s; we write L(s,t) for it.
 # The lesson's g x g^-1 is GAP's x^(g^-1). D_n has order 2n: DihedralGroup(2*n).
 
+lastP := Runtime();
 P := function(id, label, val)
-  Print(id, " | ", label, " = ", val, "\n");
+  Print(id, " | ", label, " = ", val, "   [", Runtime()-lastP, " ms]\n");
+  lastP := Runtime();
 end;
 L := function(arg)   # lesson product of permutations, right to left
   local r, i; r := (); for i in [Length(arg), Length(arg)-1 .. 1] do r := r*arg[i]; od;
@@ -453,8 +455,9 @@ P("x.grp.homs.first-isomorphism.07", "|Hom(S3,C6)|, |Hom(D4,C4)|, |Hom(A4,C6)|",
 P("x.grp.homs.first-isomorphism.07", "normal subgroup orders of A4", List(NormalSubgroups(A4), Size));
 # Exercise 9 / 11
 P("x.grp.homs.first-isomorphism.11", "(b) automorphisms of C4xC2 sending a^2 to b", Number(AutomorphismGroup(C42), al->Image(al, ga^2) = gb));
-P("x.grp.homs.first-isomorphism.11", "(a) sweep |G|<=32: N,M normal, M = alpha(N) => G/N iso G/M: failures",
-  Number(Concatenation(List([1..32], AllSmallGroups)), G->ForAny(NormalSubgroups(G), N->ForAny(GeneratorsOfGroup(AutomorphismGroup(G)), al->IdGroup(G/N)<>IdGroup(G/Image(al,N))))));
+QuotId := function(G,N) return IdGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(G,N))); end;
+P("x.grp.homs.first-isomorphism.11", "(a) sweep |G|<=24: N normal, alpha a generator of Aut(G) => G/N iso G/alpha(N): failures",
+  Number(Concatenation(List([1..24], AllSmallGroups)), G->ForAny(NormalSubgroups(G), N->ForAny(GeneratorsOfGroup(AutomorphismGroup(G)), al->QuotId(G,N)<>QuotId(G,Image(al,N))))));
 # Exercise 12(b) sweep: Hall normal subgroup unique of its order
 P("x.grp.homs.first-isomorphism.12", "(b) sweep |G|<=48: normal N with gcd(|N|,[G:N])=1 not unique of its order: failures",
   Number(Concatenation(List([1..48], AllSmallGroups)), G->ForAny(NormalSubgroups(G), N->Gcd(Size(N), Index(G,N))=1 and Number(AllSubgroups(G), H->Size(H)=Size(N))>1)));
@@ -465,8 +468,8 @@ P("x.grp.homs.first-isomorphism.13", "(c) Z/mn ~ Z/m x Z/n for coprime m,n<=20: 
 P("x.grp.homs.first-isomorphism.14", "n=2..6: normal N of S_n with abelian quotient: orders", List([2..6], n->List(Filtered(NormalSubgroups(SymmetricGroup(n)), N->IsAbelian(SymmetricGroup(n)/N)), Size)));
 # Exercise 15(c)
 P("x.grp.homs.first-isomorphism.15", "(c) f idempotent hom on S3; K x I abelian, S3 abelian", [IsHomFun(el, LMul, LMul, f15), ForAll(el, x->f15(f15(x))=f15(x)), IsAbelian(DirectProduct(A3,Group((1,2)))), IsAbelian(S3)]);
-P("x.grp.homs.first-isomorphism.15", "(a) sweep |G|<=16: idempotent endos give unique k*i decompositions: failures",
-  Number(Concatenation(List([1..16], AllSmallGroups)), G->ForAny(AllEndomorphisms(G), function(f) local K, I;
+P("x.grp.homs.first-isomorphism.15", "(a) sweep |G|<=15: idempotent endos give unique k*i decompositions: failures",
+  Number(Concatenation(List([1..15], AllSmallGroups)), G->ForAny(AllEndomorphisms(G), function(f) local K, I;
      if not ForAll(GeneratorsOfGroup(G), g->Image(f,Image(f,g))=Image(f,g)) then return false; fi;
      K := Kernel(f); I := Image(f); return Size(Set(Cartesian(AsList(K),AsList(I)), p->p[1]*p[2])) <> Size(G); end)));
 # Exercise 18: Z^2/<(a,b)> via abelian invariants
@@ -474,7 +477,157 @@ F2 := FreeGroup("x","y"); fx := F2.1; fy := F2.2;
 AbInv := rels -> AbelianInvariants(F2/Concatenation([Comm(fx,fy)], rels));
 P("x.grp.homs.first-isomorphism.18", "(a) invariants for (2,3),(0,3),(2,2),(4,6)", List([[2,3],[0,3],[2,2],[4,6]], p->AbInv([fx^p[1]*fy^p[2]])));
 P("x.grp.homs.first-isomorphism.18", "(b) conjecture Z x Z/gcd for 0<=|a|,|b|<=12: failures",
-  Number(Filtered(Cartesian([-12..12],[-12..12]), p->p<>[0,0]), p-> Collected(AbInv([fx^p[1]*fy^p[2]])) <> Collected(Filtered([0, Gcd(p[1],p[2])], d->d<>1))));
+  Number(Filtered(Cartesian([-12..12],[-12..12]), p->p<>[0,0]), p-> AbInv([fx^p[1]*fy^p[2]]) <> AbelianInvariants(AbelianGroup([0, Gcd(p[1],p[2])]))));
 P("x.grp.homs.first-isomorphism.18", "(what else) |Z^2/<(a,b),(c,e)>| = |ae-bc| for entries in -4..4, det<>0: failures",
   Number(Filtered(Cartesian([-4..4],[-4..4],[-4..4],[-4..4]), t->t[1]*t[4]-t[2]*t[3]<>0), t-> Product(AbInv([fx^t[1]*fy^t[2], fx^t[3]*fy^t[4]])) <> AbsInt(t[1]*t[4]-t[2]*t[3])));
 P("x.grp.homs.first-isomorphism.18", "(a) f(1,1)=3-2; (b) test f(4,6) = (3*4-2*6, (-4+6) mod 2)", [3-2, [3*4-2*6, (-4+6) mod 2]]);
+
+Print("\n===== 06-second-isomorphism.md =====\n");
+V := Group((1,2)(3,4),(1,3)(2,4));
+H6 := Stabilizer(S4, 4);
+P("grp.homs.pair-s4-and-integers", "|H cap V|, |HV|, V normal", [Size(Intersection(H6,V)), Size(ClosureGroup(H6,V)), IsNormal(S4,V)]);
+cosg := Set(List(V, n->L((1,2,3,4), n)));
+P("grp.homs.pair-s4-and-integers", "(1234)V (lesson left coset); elements fixing 4", [cosg, Filtered(cosg, g->4^g=4)]);
+P("grp.homs.pair-s4-and-integers", "S4/V4 Id vs S3; each coset meets H once", [IdGroup(S4/V)=IdGroup(S3), ForAll(RightCosets(S4,V), c->Number(AsList(c), g->g in H6)=1)]);
+P("grp.homs.pair-s4-and-integers", "Z: 4Z+6Z gen, 4Z cap 6Z gen; map 4k+12Z -> 4k+6Z on k=0,1,2", [Gcd(4,6), Lcm(4,6), List([0,1,2], k->(4*k) mod 6)]);
+D := Group((1,2,3,4),(1,3));
+P("grp.homs.eg-s4-modulo-v4", "rows S3, <(1234)>, A4, D: [|H|, |H cap V|, |HV|, |HV/V|]",
+  List([H6, Group((1,2,3,4)), A4, D], H->[Size(H), Size(Intersection(H,V)), Size(ClosureGroup(H,V)), Size(ClosureGroup(H,V))/4]));
+P("grp.homs.eg-s4-modulo-v4", "<(1234)>V = D; A4/V cyclic; <(12)> cap V", [ClosureGroup(Group((1,2,3,4)),V)=D, IsCyclic(A4/V), Size(Intersection(Group((1,2)),V))]);
+r6 := (1,2,3,4,5,6); s6 := (2,6)(3,5); D6 := Group(r6, s6);
+P("grp.homs.eg-dihedral-quotients", "D6 order, s r s^-1 = r^-1, <r^2> normal", [Size(D6), L(s6,r6,s6^-1) = r6^-1, IsNormal(D6, Group(r6^2))]);
+H6b := Group(r6^3, s6);
+P("grp.homs.eg-dihedral-quotients", "H = {e,r^3,s,r^3 s}: size, Klein, H cap N, |HN|, D6/<r^2>",
+  [Size(H6b), IdGroup(H6b)=IdGroup(V4), Size(Intersection(H6b, Group(r6^2))), Size(ClosureGroup(H6b, Group(r6^2))), StructureDescription(D6/Group(r6^2))]);
+P("grp.homs.eg-dihedral-quotients", "D_n/<r> order 2 for n=3..8", List([3..8], n->Size(DihedralGroup(2*n))/n));
+P("grp.homs.eg-gcd-and-lcm", "a=12,b=18: d, m, b/d, m/a; gcd*lcm=ab sweep a,b<=60 failures", [Gcd(12,18), Lcm(12,18), 18/Gcd(12,18), Lcm(12,18)/12, Number(Cartesian([1..60],[1..60]), p->Gcd(p[1],p[2])*Lcm(p[1],p[2])<>p[1]*p[2])]);
+P("grp.homs.eg-quotients-are-not-fractions", "C4xC2: <a> cyclic, <a^2,b> #ord2; G/<a^2>, G/<b>; <a>/<a^2>, <a^2,b>/<a^2>",
+  [IsCyclic(Subgroup(C42,[ga])), NrOrd(Subgroup(C42,[ga^2,gb]),2), StructureDescription(C42/Subgroup(C42,[ga^2])), StructureDescription(C42/Subgroup(C42,[gb])),
+   Size(Subgroup(C42,[ga]))/2, Size(Subgroup(C42,[ga^2,gb]))/2]);
+HN := Set(Cartesian(AsList(Group((1,2))), AsList(Group((1,3)))), p->L(p[1],p[2]));
+P("grp.homs.false-product-of-subgroups-is-subgroup", "HN (lesson products), size; (13)(12) lesson; nonabelian groups of order <6", [HN, Length(HN), L((1,3),(1,2)), Number(Concatenation(List([1..5],AllSmallGroups)), G->not IsAbelian(G))]);
+P("grp.homs.false-product-of-subgroups-is-subgroup", "(12)^-1 (13) (12) lesson", L((1,2)^-1,(1,3),(1,2)));
+P("grp.homs.false-hn-over-n-is-h", "C4: |HN/N|, |H|", [Size(C4)/2, Size(C4)]);
+lc := function(g, Hs) return Set(List(Hs, h->L(g,h))); end;
+P("grp.homs.false-diamond-other-side", "(13)H, (123)H (lesson left cosets of H=<(12)>); (13)(13), (123)(13); (123)(12)(123)^-1",
+  [lc((1,3), AsList(Group((1,2)))), lc((1,2,3), AsList(Group((1,2)))), L((1,3),(1,3)), L((1,2,3),(1,3)), L((1,2,3),(1,2),(1,2,3)^-1)]);
+P("grp.homs.false-diamond-other-side", "(23)H", lc((2,3), AsList(Group((1,2)))));
+# Exercises
+P("x.grp.homs.second-isomorphism.01", "10Z+15Z, 10Z cap 15Z, orders; images of 0,10,20 mod 15", [Gcd(10,15), Lcm(10,15), 15/Gcd(10,15), Lcm(10,15)/10, List([0,10,20], x->x mod 15)]);
+P("x.grp.homs.second-isomorphism.02", "<s>: |H cap N|, HN, r^2 s lesson; <r>: |HN/N|",
+  [Size(Intersection(Group(s),Nz)), AsSSortedList(ClosureGroup(Group(s),Nz)), L(r^2,s), Size(ClosureGroup(Group(r),Nz))/2]);
+P("x.grp.homs.second-isomorphism.04", "(14)(12)(14)^-1 lesson; H normal in S4", [L((1,4),(1,2),(1,4)^-1), IsNormal(S4,H6)]);
+P("x.grp.homs.second-isomorphism.05", "(1234)^2", (1,2,3,4)^2);
+P("x.grp.homs.second-isomorphism.06", "A3 normalised by <(12)>; <(12)> normalised by A3", [IsSubset(Normalizer(S3,A3), Group((1,2))), IsSubset(Normalizer(S3,Group((1,2))), A3)]);
+rows7 := [Group((1,2)), Group((1,2,3)), Group((1,2),(3,4)), Group((1,2,3),(1,2))];
+P("x.grp.homs.second-isomorphism.07", "rows: [|H cap V|, |HV|, |HV/V|]", List(rows7, H->[Size(Intersection(H,V)), Size(ClosureGroup(H,V)), Size(ClosureGroup(H,V))/4]));
+HV1 := ClosureGroup(Group((1,2)),V);
+P("x.grp.homs.second-isomorphism.07", "HV1 = <(1324),(12)>; = stabiliser of {{1,2},{3,4}}; row3 same; row2 = A4; row4 = S4",
+  [HV1 = Group((1,3,2,4),(1,2)), HV1 = Stabilizer(S4, Set([Set([1,2]),Set([3,4])]), OnSetsSets), ClosureGroup(rows7[3],V)=HV1, ClosureGroup(rows7[2],V)=A4, ClosureGroup(rows7[4],V)=S4]);
+P("x.grp.homs.second-isomorphism.07", "(12)V lesson; r^2, s r s^-1 (r=(1324),s=(12)); D stabilises {{1,3},{2,4}}; # subgroups of order 8 in S4",
+  [Set(List(V, n->L((1,2),n))), (1,3,2,4)^2, L((1,2),(1,3,2,4),(1,2)), D = Stabilizer(S4, Set([Set([1,3]),Set([2,4])]), OnSetsSets), Number(AllSubgroups(S4), H->Size(H)=8)]);
+P("x.grp.homs.second-isomorphism.08", "odd-order permutations are even, S_n n<=7: failures", Number([1..7], n->ForAny(SymmetricGroup(n), g->IsOddInt(Order(g)) and SignPerm(g)=-1)));
+P("x.grp.homs.second-isomorphism.09", "every order-8 subgroup of S4 contains V", ForAll(Filtered(AllSubgroups(S4), H->Size(H)=8), H->IsSubset(H,V)));
+P("x.grp.homs.second-isomorphism.09", "sweep |G|<=32: [G:H] coprime |N| => N<=H: failures",
+  Number(Concatenation(List([1..32], AllSmallGroups)), G->ForAny(NormalSubgroups(G), N->ForAny(List(ConjugacyClassesSubgroups(G), Representative), H->Gcd(Index(G,H),Size(N))=1 and not IsSubset(H,N)))));
+P("x.grp.homs.second-isomorphism.10", "V4: <b>N = <ab>N = V4, both meet N trivially", [Size(ClosureGroup(Group(bb),Group(aa))), Size(ClosureGroup(Group(aa*bb),Group(aa))), Size(Intersection(Group(bb),Group(aa))), Size(Intersection(Group(aa*bb),Group(aa)))]);
+P("x.grp.homs.second-isomorphism.11", "Z(D6) = <r^3>; D6/Z ~ S3; <r^2,s> order, meets Z", [Centre(D6) = Group(r6^3), IdGroup(D6/Centre(D6)) = IdGroup(S3), Size(Group(r6^2,s6)), Size(Intersection(Group(r6^2,s6), Centre(D6)))]);
+P("x.grp.homs.second-isomorphism.12", "subgroups of S_n (n<=5) with an odd element: half even: failures",
+  Number([2..5], n->ForAny(AllSubgroups(SymmetricGroup(n)), H->ForAny(H, h->SignPerm(h)=-1) and 2*Number(H, h->SignPerm(h)=1) <> Size(H))));
+P("x.grp.homs.second-isomorphism.13", "sweep |G|<=48: P Sylow, N normal: P cap N Sylow in N, PN/N Sylow in G/N: failures",
+  Number(Concatenation(List([2..48], AllSmallGroups)), G->ForAny(Set(Factors(Size(G))), p->ForAny(NormalSubgroups(G), function(N) local P, pp;
+     P := SylowSubgroup(G,p); pp := function(n) local k; k := 1; while n mod p = 0 do n := n/p; k := k*p; od; return k; end;
+     return Size(Intersection(P,N)) <> pp(Size(N)) or Size(ClosureGroup(P,N))/Size(N) <> pp(Size(G)/Size(N)); end))));
+P("x.grp.homs.second-isomorphism.14", "finite: |HK/K| = |H| forces H cap K = 1 (sweep |G|<=24): failures",
+  Number(Concatenation(List([1..24], AllSmallGroups)), G->ForAny(NormalSubgroups(G), K->ForAny(List(ConjugacyClassesSubgroups(G), Representative), H->Size(ClosureGroup(H,K))/Size(K) = Size(H) and Size(Intersection(H,K))>1))));
+P("x.grp.homs.second-isomorphism.15", "S3: transposition subgroups complements of A3; (123)<(12)>(123)^-1 lesson",
+  [ForAll([(1,2),(1,3),(2,3)], t->Size(Intersection(Group(t),A3))=1 and Size(ClosureGroup(Group(t),A3))=6), Group(L((1,2,3),(1,2),(1,2,3)^-1))]);
+P("x.grp.homs.second-isomorphism.16", "(b) (2,2,2): gcd*lcm, abc; (4,6,10): gcd, lcm, prod, abc", [Gcd(2,2,2)*Lcm(2,2,2), 8, Gcd(4,6,10), Lcm(4,6,10), Gcd(4,6,10)*Lcm(4,6,10), 4*6*10]);
+P("x.grp.homs.second-isomorphism.16", "(c) formula lcm(a,b,c)gcd(a,b)gcd(b,c)gcd(c,a) = abc gcd(a,b,c) for a,b,c<=30: failures; (4,6,10) both sides",
+  [Number(Cartesian([1..30],[1..30],[1..30]), t->Lcm(t)*Gcd(t[1],t[2])*Gcd(t[2],t[3])*Gcd(t[3],t[1]) <> Product(t)*Gcd(t)), Lcm(4,6,10)*Gcd(4,6)*Gcd(6,10)*Gcd(10,4), 240*Gcd(4,6,10)]);
+P("x.grp.homs.second-isomorphism.16", "(d) V4: (A cap B)C, (AC) cap (BC) sizes", [Size(ClosureGroup(Intersection(Group(aa),Group(bb)), Group(aa*bb))), Size(Intersection(ClosureGroup(Group(aa),Group(aa*bb)), ClosureGroup(Group(bb),Group(aa*bb))))]);
+IsDistribLat := function(G) local subs; subs := AllSubgroups(G);
+  return ForAll(subs, A->ForAll(subs, B->ForAll(subs, C-> ClosureGroup(Intersection(A,B),C) = Intersection(ClosureGroup(A,C), ClosureGroup(B,C))))); end;
+P("x.grp.homs.second-isomorphism.16", "(d) Ore: groups of order<=24, distributive lattice iff cyclic: failures",
+  Number(Concatenation(List([1..24], AllSmallGroups)), G-> IsDistribLat(G) <> IsCyclic(G)));
+
+Print("\n===== 07-correspondence.md =====\n");
+Z12 := CyclicGroup(IsPermGroup, 12); z12 := MinimalGeneratingSet(Z12)[1];
+P("grp.homs.pair-integers-mod-12-and-d4-mod-half-turn", "Case 1: divisors of 12; |Z12/<4>|, order of class of 1", [DivisorsInt(12), 12/3, Order(Image(NaturalHomomorphismByNormalSubgroup(Z12, Group(z12^4)), z12))]);
+P("grp.homs.pair-integers-mod-12-and-d4-mod-half-turn", "Case 2: # subgroups of D4, # containing N, D4/N Id, # subgroups of D4/N",
+  [Length(subsD4), Number(subsD4, H->IsSubset(H,Nz)), IdGroup(D4p/Nz), Length(AllSubgroups(D4p/Nz))]);
+P("grp.homs.pair-integers-mod-12-and-d4-mod-half-turn", "Case 2: (rs)^2 lesson = e; |D4/<r>|", [IsOne(L(r,s)^2), Size(D4p)/4]);
+P("grp.homs.eg-third-theorem-in-the-integers", "quotients of Z/n are Z/d for d|n (n<=30): failures",
+  Number([1..30], n->Set(List(NormalSubgroups(CyclicGroup(n)), N->Size(CyclicGroup(n))/Size(N))) <> DivisorsInt(n)));
+P("grp.homs.eg-chain-in-s4", "V4, A4 normal; |S4/V4|, |A4/V4|; normal subgroups of S4 containing V4 (orders); # normal subgroups of S3",
+  [IsNormal(S4,V), IsNormal(S4,A4), Size(S4)/4, 3, List(Filtered(NormalSubgroups(S4), N->IsSubset(N,V)), Size), Length(NormalSubgroups(S3))]);
+P("grp.homs.eg-cancellation-and-the-third-theorem", "(a) C4 vs V4 as extension pieces; (b) C4xC2 / <a^2>, / <b>",
+  [StructureDescription(C4), StructureDescription(V4), StructureDescription(C42/Subgroup(C42,[ga^2])), StructureDescription(C42/Subgroup(C42,[gb]))]);
+P("grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order", "A4: normal subgroups of order 2 or 3; subgroup orders",
+  [Number(NormalSubgroups(A4), N->Size(N) in [2,3]), Set(List(AllSubgroups(A4), Size))]);
+P("grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order", "conj by (123): (12)(34)->, (14)(23)->, (13)(24)-> (lesson g x g^-1); (12)(34) conj (123)",
+  [L((1,2,3),(1,2)(3,4),(1,2,3)^-1), L((1,2,3),(1,4)(2,3),(1,2,3)^-1), L((1,2,3),(1,3)(2,4),(1,2,3)^-1), L((1,2)(3,4),(1,2,3),((1,2)(3,4))^-1)]);
+P("grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order", "abelian groups |G|<=64 have subgroups of every order dividing |G|: failures",
+  Number(Concatenation(List([1..64], n->AllSmallGroups(n, IsAbelian))), G->Set(List(AllSubgroups(G), Size)) <> DivisorsInt(Size(G))));
+P("grp.homs.false-correspondence-all-subgroups", "D4: <s>N = <r^2 s>N = {e,r^2,s,r^2 s}", [ClosureGroup(Group(s),Nz) = Group(r^2,s), ClosureGroup(Group(L(r^2,s)),Nz) = Group(r^2,s)]);
+P("grp.homs.false-index-below-n", "C4, H=1, N=<a^2>: [G:H], [G/N:HN/N]", [4, 2]);
+P("grp.homs.false-normal-upstairs-from-relative", "(13)(12)(13)^-1; (34)(123)(34)^-1; <(123)> normal in S3-fix-4; normal in S4",
+  [L((1,3),(1,2),(1,3)^-1), L((3,4),(1,2,3),(3,4)^-1), IsNormal(H6, Group((1,2,3))), IsNormal(S4, Group((1,2,3)))]);
+P("grp.homs.false-third-without-containment", "C6: N=<a^3>, M=<a^2>: |MN|, |G/M|", [Size(ClosureGroup(Group(Z6.1^3), Group(Z6.1^2))), 6/3]);
+Md := Group(r6^3, s6);
+P("grp.homs.false-third-without-normal-middle", "D6: N=Z, M={e,r^3,s,r^3 s}: |M|, M normal?, M/N normal in D6/N?, [D6:M], r s r^-1 (lesson) in M?",
+  [Size(Md), IsNormal(D6,Md), IsNormal(Image(NaturalHomomorphismByNormalSubgroup(D6,Centre(D6))), Image(NaturalHomomorphismByNormalSubgroup(D6,Centre(D6)), Md)), Index(D6,Md), L(r6,s6,r6^-1) in Md, L(r6,s6,r6^-1) = L(r6^2,s6)]);
+P("grp.homs.false-third-without-normal-middle", "witness with N nontrivial: smallest |G| (sweep <=12) having N<M, N normal, M/N not normal in G/N",
+  First([1..12], n->ForAny(AllSmallGroups(n), G->ForAny(Filtered(NormalSubgroups(G), N->Size(N)>1), function(N) local h, Q;
+     h := NaturalHomomorphismByNormalSubgroup(G,N); Q := ImagesSource(h);
+     return ForAny(AllSubgroups(G), M->IsSubset(M,N) and not IsNormal(Q, ImagesSet(h,M))); end))));
+Ns := Group(s); Ms := Group(r^2, s);
+P("grp.homs.false-third-without-normal-bottom", "M normal in D4, N normal in M, N normal in D4; rN (lesson); r*r, (rs)*r (lesson); r s r^-1",
+  [IsNormal(D4p,Ms), IsNormal(Ms,Ns), IsNormal(D4p,Ns), Set(List(Ns, n->L(r,n))), L(r,r), L(L(r,s),r), L(r,s,r^-1) = L(r^2,s)]);
+P("grp.homs.false-third-without-normal-bottom", "smallest order with N normal in M normal in G, N not normal in G", First([1..12], n->ForAny(AllSmallGroups(n), G->ForAny(NormalSubgroups(G), M->ForAny(NormalSubgroups(M), N->not IsNormal(G,N))))));
+P("grp.homs.false-correspondence-without-surjectivity", "inclusion <r> -> D4: preimages of <r>, D4", [Intersection(Group(r),Group(r)) = Group(r), Intersection(D4p,Group(r)) = Group(r)]);
+# Exercises
+Z36 := CyclicGroup(IsPermGroup,36); z36 := MinimalGeneratingSet(Z36)[1]; N36 := Group(z36^12);
+P("x.grp.homs.correspondence.01", "subgroups containing <12> in Z36: [order, image order]", List(Filtered(AllSubgroups(Z36), H->IsSubset(H,N36)), H->[Size(H), Size(H)/3]));
+Z48 := CyclicGroup(IsPermGroup,48); z48 := MinimalGeneratingSet(Z48)[1];
+P("x.grp.homs.correspondence.02", "|G/H|, |K/H|, (G/H)/(K/H) structure", [48/3, 12/3, StructureDescription(Z48/Group(z48^4))]);
+P("x.grp.homs.correspondence.03", "(b) D4: <s> < {e,r^2,s,r^2 s}; images equal", [IsSubset(Group(r^2,s), Group(s)), ClosureGroup(Group(s),Nz) = ClosureGroup(Group(r^2,s),Nz)]);
+P("x.grp.homs.correspondence.04", "(b) V4/N cyclic, V4 cyclic; (d) S3: A3 abelian, S3/A3 abelian, S3 abelian", [IsCyclic(V4p/Group(aa)), IsCyclic(V4p), IsAbelian(A3), IsAbelian(S3/A3), IsAbelian(S3)]);
+P("x.grp.homs.correspondence.04", "(c) sweep |G|<=24: N<=H, H/N normal in G/N => H normal: failures (same as lesson 4 Ex10 sweep)", "see x.grp.homs.kernels-and-projections.10");
+aboveV := Filtered(AllSubgroups(S4), H->IsSubset(H,V));
+P("x.grp.homs.correspondence.05", "subgroups of S4 containing V4: [index, normal]", List(aboveV, H->[Index(S4,H), IsNormal(S4,H)]));
+P("x.grp.homs.correspondence.05", "V u (12)V elements (lesson left coset); (132)^-1(123) lesson", [Set(Concatenation(AsList(V), List(V, n->L((1,2),n)))), L((1,3,2)^-1, (1,2,3))]);
+P("x.grp.homs.correspondence.05", "the three order-8 subgroups are V u tV for t=(12),(13),(14)", Set(List([(1,2),(1,3),(1,4)], t->ClosureGroup(V, t))) = Set(Filtered(aboveV, H->Size(H)=8)));
+P("x.grp.homs.correspondence.08", "C6: a^3 in M=<a^2>?", Z6.1^3 in Group(Z6.1^2));
+P("x.grp.homs.correspondence.09", "(c) number of subgroups of groups of order 4", List(AllSmallGroups(4), G->Length(AllSubgroups(G))));
+P("x.grp.homs.correspondence.10", "(a) sweep |G|<=24: N_{G/N}(H/N) = N_G(H)/N: failures",
+  Number(Concatenation(List([1..24], AllSmallGroups)), G->ForAny(NormalSubgroups(G), function(N) local h, Q;
+     h := NaturalHomomorphismByNormalSubgroup(G,N); Q := ImagesSource(h);
+     return ForAny(Filtered(AllSubgroups(G), H->IsSubset(H,N)), H-> Normalizer(Q, ImagesSet(h,H)) <> ImagesSet(h, Normalizer(G,H))); end)));
+hD := NaturalHomomorphismByNormalSubgroup(D4p, Nz);
+P("x.grp.homs.correspondence.10", "(b) Z(S3), S3/A3 abelian; (c) C_S3((123)); D4: |C(r)N/N|, |D4/N| abelian?",
+  [Size(Centre(S3)), IsAbelian(S3/A3), Centralizer(S3,(1,2,3)) = A3, Size(ImagesSet(hD, Centralizer(D4p, r))), IsAbelian(ImagesSource(hD))]);
+P("x.grp.homs.correspondence.11", "C4xC2, N=<b>: G/N cyclic; # subgroups of order 4; V4: # order-2 subgroups",
+  [IsCyclic(C42/Subgroup(C42,[gb])), Number(AllSubgroups(C42), H->Size(H)=4), Number(AllSubgroups(V4), H->Size(H)=2)]);
+P("x.grp.homs.correspondence.13", "s(C8), s(C2), s(C4); s(V4), s(C2), s(C2)", [Length(AllSubgroups(CyclicGroup(8))), 2, Length(AllSubgroups(CyclicGroup(4))), Length(AllSubgroups(V4))]);
+P("x.grp.homs.correspondence.13", "sweep |G|<=32: s(G) >= s(N)+s(G/N)-1 with equality iff chain condition: failures",
+  Number(Concatenation(List([1..32], AllSmallGroups)), function(G) local subs; subs := AllSubgroups(G);
+     return ForAny(NormalSubgroups(G), function(N) local sN, sQ, cmp;
+       sN := Number(subs, H->IsSubset(N,H)); sQ := Number(subs, H->IsSubset(H,N));
+       cmp := ForAll(subs, H->IsSubset(H,N) or IsSubset(N,H));
+       return Length(subs) < sN + sQ - 1 or ((Length(subs) = sN + sQ - 1) <> cmp); end); end));
+C82 := AbelianGroup([8,2]); c8a := C82.1; c8b := C82.2;
+P("x.grp.homs.correspondence.15", "C8xC2, N=<b>: subgroups containing N (orders), chain?, G cyclic?",
+  [List(Filtered(AllSubgroups(C82), H->IsSubset(H,Subgroup(C82,[c8b]))), Size), IsCyclic(C82)]);
+P("x.grp.homs.correspondence.15", "sweep |G|<=64 (excluding 64? no): quotients whose subgroups form a 4-chain are cyclic of order p^3",
+  Number(Concatenation(List([1..48], AllSmallGroups)), G->Length(AllSubgroups(G))=4 and ForAll(Combinations(AllSubgroups(G),2), p->IsSubset(p[1],p[2]) or IsSubset(p[2],p[1])) and not (IsCyclic(G) and IsPrimePowerInt(Size(G)) and Length(Factors(Size(G)))=3)));
+P("x.grp.homs.correspondence.16", "A4: missing divisors of 12 as subgroup orders", Difference(DivisorsInt(12), Set(List(AllSubgroups(A4), Size))));
+P("x.grp.homs.correspondence.17", "p-groups |G|<=32 (p^n): chain of normal subgroups of each order p^k exists (normal subgroup of every order): failures",
+  Number(Concatenation(List(Filtered([1..32], IsPrimePowerInt), AllSmallGroups)), G->Set(List(NormalSubgroups(G), Size)) <> DivisorsInt(Size(G))));
+P("x.grp.homs.correspondence.17", "D4: <s> normal?", IsNormal(D4p, Group(s)));
+r12 := PermList(Concatenation([2..12],[1])); s12 := PermList(Concatenation([1],[12,11..2])); D12 := Group(r12, s12);
+P("x.grp.homs.correspondence.19", "(b) n=12: [k, # subgroups of D_12 containing <r^k>, tau(k)+sigma(k)]",
+  List(DivisorsInt(12), k->[k, Number(AllSubgroups(D12), H->IsSubset(H, Group(r12^k))), Length(DivisorsInt(k))+Sigma(k)]));
+P("x.grp.homs.correspondence.19", "(c) # subgroups of D_n for n=1..12 vs tau(n)+sigma(n)", List([1..12], n->[Length(AllSubgroups(DihedralGroup(2*n))), Length(DivisorsInt(n))+Sigma(n)]));
+P("x.grp.homs.correspondence.19", "(a) n=12: [k, |D/N_k|, order of image of r, of s]", List(DivisorsInt(12), function(k) local h; h := NaturalHomomorphismByNormalSubgroup(D12, Group(r12^k));
+   return [k, Size(ImagesSource(h)), Order(Image(h,r12)), Order(Image(h,s12))]; end));

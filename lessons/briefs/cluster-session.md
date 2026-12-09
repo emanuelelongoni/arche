@@ -19,6 +19,7 @@ The owner set these on 9 December 2026. Where they differ from anything below, i
   ```
 
   This is GAP, called from Python as `libgap` (for example `libgap.SymmetricGroup(4).Size()`, `libgap.SmallGroup(16, 3)`, `libgap.NrSmallGroups(16)`); sympy is there as well. If the install fails, the checker uses sympy alone and says so in its report.
+- **Conventions.** Before comparing GAP's output with a lesson, the checker reads `lessons/audit/cas/README.md`, sections "Conventions" and "Procedure for one cluster". GAP composes permutations left to right and conjugates on the right, and `DihedralGroup(2*n)` is the lessons' $D_n$. Most false alarms come from these differences. In `libgap` the same functions are called as methods, for example `libgap.DihedralGroup(8)`.
 - **How the checker uses it.** The checker still sees only the lesson file, never the writer's script. It writes its own scripts in its scratchpad, outside the repository, and recomputes with them every concrete claim: orders, counts, lists of subgroups and classes, class equations, isomorphism types, and every witness to a false statement. Each objection says whether it was found by computation or by reading. Its report ends with the list of units whose claims it recomputed by machine.
 - **What is committed does not change.** Scripts in `checks/` stay plain Python with sympy, since that is what the gate is known to run. The fixer records in the Check record which units the attacker recomputed with the computer algebra system. The `check=` marks keep their meaning in `lessons/FORMAT.md`.
 

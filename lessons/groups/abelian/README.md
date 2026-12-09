@@ -57,3 +57,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | Lesson | Exercises | Attack |
 |---|---:|---|
 | `11-divisible.md` | 19 | not yet attacked |
+| `12-not-sums-of-cyclics.md` | 18 | not yet attacked |

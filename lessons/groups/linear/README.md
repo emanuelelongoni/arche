@@ -46,3 +46,10 @@ Numbers are file numbers. The blueprint's sixteen lessons become eighteen: its `
 - Second run (5 December 2026). The first run's other lessons were lost, so lessons 2 to 12 and 14 to 18 follow the blueprint, with the blueprint's slugs and ids, numbered around the two pushed lessons, whose file names are kept. `13-plane-isometries` is fixed at 13, so the blueprint's `unitriangular-and-heisenberg` moves forward to lesson 5, after transvections, and `affine-groups` comes after the plane isometries as their generalisation. Lesson 2 owns the blueprint units of `general-linear-groups` that lesson 1 does not define; lesson 15 owns all the units of `orthogonal-groups` and cites lesson 13 for the plane. `plan.yaml` is kept only for its `conventions:` block and for the ids the two pushed lessons cite.
 - Second run: all subagents, writers and attackers alike, run on one model, as the prompt for this run directs. At the start the two pushed lessons were attacked alongside the writing of lesson 2, so three lessons were in the loop for that first step.
 
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `07-projective-space.md` | 19 | not yet attacked |

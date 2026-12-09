@@ -1,5 +1,15 @@
 # Proposals from the grp.linear cluster to the orchestrating session.
-techniques: []
+techniques:
+  - id: tech.extend-to-a-basis
+    name: Extend to a basis and map basis to basis
+    move: Turn points or subspaces in general position into the first vectors of a basis, complete the basis, and take the one matrix carrying one basis to another; rescale a basis vector that the configuration does not see to correct the determinant.
+    instances: [grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant, grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane, grp.linear.projective-frames.proof-rescale-the-basis-vectors, x.grp.linear.projective-space.14, grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line]
+    near: [tech.act-on-lines, tech.stabilise-a-flag]
+  - id: tech.duality-by-transpose
+    name: Move hyperplanes as rows, by the inverse transpose
+    move: Write a hyperplane as the kernel of a row f, so that g carries it to the kernel of f g^(-1); a question about hyperplanes under g becomes the same question about points under the inverse transpose of g.
+    instances: [grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose, x.grp.linear.projective-space.07, x.grp.linear.projective-space.18, x.grp.linear.gl-and-sl.14]
+    near: [tech.dualise-the-statement, tech.act-on-lines]
 cross_cluster_proofs: []
 cross_links:
   - from: x.grp.linear.projective-line.18

@@ -325,6 +325,16 @@ for n in [2..4] do for q in [2,3,4,5,7,8,9] do if Size(GL(n,q)) < 10^9 then
 P("grp.linear.sl-perfect / x.grp.linear.centres-and-projective-groups.16: non-perfect SL_n(q): ", List(Filtered(res, t -> not t[3]), t -> t{[1,2]}),
   "; PGL_n(q)/PGL' = C_d fails at: ", List(Filtered(res, t -> Product(t[4]) <> t[5] or Length(t[4]) > 1), t -> [t[1],t[2],t[4],t[5]]));
 P("x.grp.linear.centres-and-projective-groups.16(c): (1 2 3) = [(1 2),(1 3)] lesson convention: ", LCp((1,2),(1,3)) = (1,2,3));
+P("grp.linear.centraliser-of-elementary-matrices: all matrices (not only invertible) commuting with every E_ij(1) are scalar, n=2 q=2,3,5; n=3 q=2,3: ",
+  List([[2,2],[2,3],[2,5],[3,2],[3,3]], t -> (function(n,q) local F, Es; F := GF(q); Es := Concatenation(List([1..n], i -> List(Filtered([1..n], j -> j <> i), j -> Eij(n,i,j,1,F))));
+    return ForAll(Tuples(AsList(F), n*n), v -> (function(A) return not ForAll(Es, e -> A*e = e*A) or IsScalarMat(A) and true or IsZero(A); end)(List([1..n], i -> v{[(i-1)*n+1..i*n]}))); end)(t[1],t[2])));
+P("grp.linear.kernel-on-lines: kernel of GL_n(q) on points of P^{n-1} = scalars, (n,q) in (2,3),(2,4),(3,2),(3,3),(2,5): ",
+  List([[2,3],[2,4],[3,2],[3,3],[2,5]], t -> Size(Kernel(ActionHomomorphism(GL(t[1],t[2]), NormedRowVectors(GF(t[2])^t[1]), OnLines))) = t[2]-1));
+P("grp.linear.eg-diagonal-matrices-not-central: q=3,5: diag(t,1)E12(1) has (1,2) entry t, E12(1)diag(t,1) has 1: ",
+  ForAll([3,5], q -> ForAll(Filtered(AsList(GF(q)), t -> not IsZero(t) and not IsOne(t)), t -> (Dg([t,1],GF(q))*Eij(2,1,2,1,GF(q)))[1][2] = t and (Eij(2,1,2,1,GF(q))*Dg([t,1],GF(q)))[1][2] = One(GF(q)))), "; T_n(F2) trivial: ", Size(Tgrp(3,2)));
+P("x.grp.linear.centres-and-projective-groups.13: (c) over F_q, Z(SL_n) trivial iff PSL_n = PGL_n (as images in PGL), n=2..4, q<=9: ",
+  ForAll(Filtered(Cartesian([2..4],[2,3,4,5,7,8,9]), t -> Size(GL(t[1],t[2])) < 10^8), t -> (Size(Centre(SL(t[1],t[2]))) = 1) = (Size(PSL(t[1],t[2])) = Size(PGL(t[1],t[2])))));
+P("x.grp.linear.centres-and-projective-groups.08: (F_q part only) [q, |PGL2(q)|/|PSL2(q)|, gcd(2,q-1)], q<=16: ", List([2,3,4,5,7,8,9,11,13,16], q -> [q, Size(PGL(2,q))/Size(PSL(2,q)), Gcd(2,q-1)]));
 P("===== 04-transvections.md");
 F5 := GF(5); F7 := GF(7); F3 := GF(3); F2 := GF(2);
 e := function(i,j,c,F) return Eij(2,i,j,c,F); end;
@@ -470,6 +480,29 @@ for q in [2,3,4,5,7,8,9] do G := SL(2,q); F := GF(q);
 P("x.grp.linear.transvections.17: (a,b) ell [q, counts, conjecture holds]: ", res);
 P("x.grp.linear.transvections.17: (c) ell_e [q, counts, conjecture holds, formula 0,1,2,4]: ", res2);
 P("x.grp.linear.transvections.17: ell_e=4 elements SL2(5): ", Filtered(BFSLen(SL(2,5), Concatenation(List([1..4], c -> [e(1,2,c,F5), e(2,1,c,F5)])))[1], g -> LeFormula(g)=4));
+TT := 0; Tset := 0; V := 0; pairs := 0; Bset := 0; Cset := 0;
+# transvection-properties: build every t_{u,f} = I + u f (u a non-zero column, f a non-zero row form with f(u) = 0)
+# and compare the set with (b) fixed space a hyperplane H and (g-I)v in H, and with (c) rank(g-I)=1, (g-I)^2=0.
+res := [];
+for t in [[2,2],[2,3],[2,4],[2,5],[3,2],[3,3]] do n := t[1]; q := t[2]; p := SmallestRootInt(q);
+  V := Filtered(AsList(GF(q)^n), v -> not IsZero(v));
+  pairs := Filtered(Cartesian(V, V), uf -> IsZero(uf[2]*uf[1]));
+  TT := List(pairs, uf -> IdentityMat(n, GF(q)) + TransposedMat([uf[1]])*[uf[2]]);
+  Tset := Set(TT);
+  Bset := Set(Filtered(GL(n,q), g -> not IsOne(g) and Length(NullspaceMat(TransposedMat(g - One(g)))) = n-1
+            and ForAll(V, v -> IsZero((g - One(g)) * ((g - One(g)) * v)))));
+  Cset := Set(Filtered(GL(n,q), g -> not IsOne(g) and RankMat(g - One(g)) = 1 and IsZero((g - One(g))^2)));
+  Add(res, [t, Tset = Bset, Tset = Cset,
+    ForAll(Tset, g -> Number(TT, h -> h = g) = q-1),
+    ForAll(Tset, g -> IsOne(DeterminantMat(g)) and Order(g) = p),
+    ForAll(pairs, uf -> ForAll(Filtered(V, f -> IsZero(f*uf[1]) and f <> -uf[2]), f -> (IdentityMat(n,GF(q)) + TransposedMat([uf[1]])*[uf[2]]) * (IdentityMat(n,GF(q)) + TransposedMat([uf[1]])*[f]) = IdentityMat(n,GF(q)) + TransposedMat([uf[1]])*[uf[2]+f])),
+    Group(Concatenation(List(Filtered(Cartesian([1..n],[1..n]), ij -> ij[1] <> ij[2]), ij -> List(FGens(q), c -> Eij(n,ij[1],ij[2],c,GF(q)))))) = SL(n,q),
+    Group(Tset) = SL(n,q)]); od;
+P("grp.linear.transvection-properties / transvections-generate: [[n,q], {I+uf} = (b) set, {I+uf} = (c) set, each transvection from exactly q-1 pairs (u,f), det 1 and order p, (I+uf)(I+uf') = I+u(f+f'), E_ij(c) generate SL, transvections generate SL]: ", res);
+P("grp.linear.row-reduction-in-gl: GL_n(q) = <E_ij(c), diag(1,..,1,d)>, (n,q) = (2,3),(2,5),(3,3),(2,4): ", List([[2,3],[2,5],[3,3],[2,4]], t -> ClosureGroup(SL(t[1],t[2]), [Dg(Concatenation(List([1..t[1]-1], i -> 1), [0]) + Concatenation(List([1..t[1]-1], i -> 0), [1]) * Z(t[2]), GF(t[2]))]) = GL(t[1],t[2])));
+P("grp.linear.eg-row-swap-not-a-product-of-transvections: det diag(-1,1), det swap over F3: ", [DeterminantMat(Dg([-1,1],GF(3))), DeterminantMat(Mat([[0,1],[1,0]],GF(3)))], "; char 2 swap = Omega: ", Mat([[0,1],[1,0]],GF(2)) = Mat([[0,1],[-1,0]],GF(2)));
+P("x.grp.linear.transvections.10: exists a in F* with a^2<>1 exactly when |F|>3, q<=9: ", List([2,3,4,5,7,8,9], q -> [q, ForAny(Filtered(AsList(GF(q)), a -> not IsZero(a)), a -> not IsOne(a^2))]),
+  "; [D,E12(x)] = E12((a^2-1)x) and [D,E21(x)] = E21((a^-2-1)x), q=5,7: ", ForAll([5,7], q -> ForAll(Filtered(AsList(GF(q)), a -> not IsZero(a)), a -> ForAll(AsList(GF(q)), x -> LC(Dg([a,a^-1],GF(q)), e(1,2,x,GF(q))) = e(1,2,(a^2-1)*x,GF(q)) and LC(Dg([a,a^-1],GF(q)), e(2,1,x,GF(q))) = e(2,1,(a^-2-1)*x,GF(q))))));
 P("===== 05-unitriangular-and-heisenberg.md");
 HM := function(a,b,c,R) return [[1,a,c],[0,1,b],[0,0,1]]*One(R); end;
 HT := M -> [M[1][2], M[2][3], M[1][3]];
@@ -602,6 +635,16 @@ P("x.grp.linear.unitriangular-and-heisenberg.15: (a) U3(F_p) vs C_p^3 order stat
 P("x.grp.linear.unitriangular-and-heisenberg.16: (a) J4,J5,J9 over F2: ", List([4,5,9], n -> Order(J(n,F2))), " J4,J10 over F3: ", List([4,10], n -> Order(J(n,F3))),
   "; (b) exponent U_n(F_p): p=2 n=2..5 ", List([2..5], n -> Exponent(Ugrp(n,2))), " p=3 n=2..4 ", List([2..4], n -> Exponent(Ugrp(n,3))),
   "; J_n order = least p^e >= n, n<=30, p=2,3,5: ", ForAll([2,3,5], p -> ForAll([2..30], n -> Order(J(n,GF(p))) = p^First([0..10], e -> p^e >= n))));
+P("grp.linear.false-unitriangular-has-exponent-p: (1,1,0) in U3(F2) order ", Order(HM(1,1,0,GF(2))), "; J4 over F3 order ", Order(J(4,GF(3))), "; exponent of U_n(F_p) = p exactly when n<=p, p=2,3, n<=4: ",
+  List([2,3], p -> List([2..4], n -> Exponent(Ugrp(n,p)) = p)));
+P("grp.linear.orders-of-unipotent-matrices: unipotent g in GL3(F2), GL3(F3), GL2(F5): order = least p^m with (g-I)^(p^m)=0 and g^(p^k) = I+(g-I)^(p^k): ",
+  List([[3,2],[3,3],[2,5]], t -> (function(n,q) local p; p := SmallestRootInt(q); return ForAll(Filtered(GL(n,q), g -> IsZero((g-One(g))^n)), g ->
+     Order(g) = p^First([0..5], m -> IsZero((g-One(g))^(p^m))) and ForAll([0..2], k -> g^(p^k) = One(g) + (g-One(g))^(p^k))); end)(t[1],t[2])),
+  "; unipotent iff charpoly (t-1)^n, GL3(F2): ", ForAll(GL(3,2), g -> IsZero((g-One(g))^3) = (CharacteristicPolynomial(g) = (Indeterminate(GF(2))-1)^3)));
+P("x.grp.linear.unitriangular-and-heisenberg.09 (line H witness): n=4 over Z, x=E12(1), y=E23(1)E34(1): B = y-I ", Eij(4,2,3,1,Integers)*Eij(4,3,4,1,Integers) - IdentityMat(4), " AB-BA ",
+  (Eij(4,1,2,1,Integers)-IdentityMat(4))*(Eij(4,2,3,1,Integers)*Eij(4,3,4,1,Integers)-IdentityMat(4)) - (Eij(4,2,3,1,Integers)*Eij(4,3,4,1,Integers)-IdentityMat(4))*(Eij(4,1,2,1,Integers)-IdentityMat(4)),
+  " [x,y] = E13(1): ", LC(Eij(4,1,2,1,Integers), Eij(4,2,3,1,Integers)*Eij(4,3,4,1,Integers)) = Eij(4,1,3,1,Integers),
+  "; x.08 witness N=e12+e23 over F2: N^2=e13 ", Mat([[0,1,0],[0,0,1],[0,0,0]],GF(2))^2 = Mat([[0,0,1],[0,0,0],[0,0,0]],GF(2)), " order of I+N ", Order(Mat([[1,1,0],[0,1,1],[0,0,1]],GF(2))));
 P("===== 06-projective-line.md");
 Pts := function(q) local F; F := GF(q);
   if IsPrimeInt(q) then return Concatenation(List([0..q-1], i -> i*One(F)), [infinity]); fi;
@@ -685,7 +728,8 @@ P("grp.linear.false-psl2-three-transitive: |PSL2(3)| ", Size(PSLp(3)), " only g 
   "; |PSL2(q)| = half of triples q odd: ", List([3,5,7,9], q -> 2*Size(PSLp(q)) = (q+1)*q*(q-1)));
 P("grp.linear.false-pgl2-four-transitive: cr(inf,0,1,w) = w ", CR(infinity, Zero(F4), One(F4), w) = w, " cr(inf,0,1,w^2) = w^2 ", CR(infinity, Zero(F4), One(F4), w^2) = w^2, " 120 quadruples vs 60 ");
 P("grp.linear.false-every-mobius-map-has-a-fixed-point: F2 1/(z+1) ", CycL(PermOf(Mat([[0,1],[1,1]],F2),p2),p2), " charpoly roots in F2 ", RootsOfUPol(F2, CharacteristicPolynomial(Mat([[0,1],[1,1]],F2))));
-P("grp.linear.false-fixing-a-point-means-diagonalisable / three-fixed-lines: z+1 fixes only inf over F5: ", Filtered(p5, z -> MAct(Mat([[1,1],[0,1]],F5),z) = z), "; -I in GL2(3) fixes all points ", ForAll(p3, z -> MAct(-One(GL(2,3)), z) = z));
+P("grp.linear.false-fixing-a-point-means-diagonalisable: z+1 fixes only inf over F5: ", Filtered(p5, z -> MAct(Mat([[1,1],[0,1]],F5),z) = z), "; nu*[[1,1],[0,1]] not diagonalisable (min poly degree 2) over F5: ", ForAll([1..4], nu -> Degree(MinimalPolynomial(GF(5), nu*Mat([[1,1],[0,1]],F5))) = 2));
+P("grp.linear.false-three-fixed-lines-means-identity-matrix: -I in GL2(3) fixes all points ", ForAll(p3, z -> MAct(-One(GL(2,3)), z) = z), "; matrices of GL2(q) fixing 0,1,inf = scalars, q=3,4,5: ", List([3,4,5], q -> ForAll(Filtered(GL(2,q), A -> ForAll([Zero(GF(q)), One(GF(q)), infinity], z -> MAct(A,z) = z)), IsScalarMat)));
 # exercises
 p7 := Pts(7);
 P("x.grp.linear.projective-line.01: (a) images ", List(p5, z -> Lab(MAct(Mat([[1,2],[1,0]],F5), z))), " cycles ", CycL(PermOf(Mat([[1,2],[1,0]],F5),p5),p5), " order ", Order(PermOf(Mat([[1,2],[1,0]],F5),p5)),
@@ -740,6 +784,8 @@ P("x.grp.linear.projective-line.17: [q, {[|Stab z|, cyclic]} for z off F_q, fixe
 H := PGLp(5);
 P("x.grp.linear.projective-line.18: |H| ", Size(H), " index in S6 ", 720/Size(H), " transitive ", IsTransitive(H,[1..6]), " 2z odd ", SignPerm(PermOf(Mat([[2,0],[0,1]],F5),p5)) = -1, " |H cap A6| ", Size(Intersection(H, AlternatingGroup(6))),
   " = PSL image ", Intersection(H, AlternatingGroup(6)) = PSLp(5));
+P("grp.linear.eg-real-mobius-maps: (az+b)/(cz+d) = translate by a/c o dilate by (ad-bc)/c^2 o j o translate by d/c, j = -1/z, as maps on P^1(F7), all A in GL2(7) with c<>0: ",
+  ForAll(Filtered(GL(2,7), A -> not IsZero(A[2][1])), A -> (function(a,b,c,d) return PermOf(A,p7) = PermOf([[1,a/c],[0,1]]*[[(a*d-b*c)/c^2,0],[0,1]]*[[0,-1],[1,0]]*[[1,d/c],[0,1]]*One(F7), p7); end)(A[1][1],A[1][2],A[2][1],A[2][2])));
 P("===== 13-plane-isometries.md (angles k*pi/24, exact cyclotomics; affine 3x3 matrices, column vectors (x1,x2,1))");
 Cs := k -> (E(48)^k + E(48)^-k)/2;  Sn := k -> (E(48)^k - E(48)^-k)/(2*E(4));
 Rot := k -> [[Cs(k), -Sn(k), 0], [Sn(k), Cs(k), 0], [0, 0, 1]];
@@ -760,7 +806,7 @@ P("grp.linear.o2-rotations-and-reflections: Rot(k)=Rot(k') iff k-k' = 0 mod 48 (
 P("grp.linear.rotation-reflection-rules: R1 ", ForAll(Kg, a -> ForAll(Kg, b -> Rot(a)*Rot(b) = Rot(a+b))), " R2 ", ForAll(Kg, p -> ForAll(Kg, q -> Ref(p)*Ref(q) = Rot(2*(p-q)))),
   " R3 ", ForAll(Kg, p -> ForAll(Kg, t -> Ref(p)*Rot(t)*Ref(p) = Rot(-t))), " (all angles k*pi/24, k=0..47); non-abelian: Rot(12)Ref(0) <> Ref(0)Rot(12) ", Rot(12)*Ref(0) <> Ref(0)*Rot(12));
 Gs := Concatenation(List(Kg, Rot), List([0..23], Ref));
-P("grp.linear.translations-normal-in-euclidean-group (1): s t_a s^-1 = t_{s(a)} for all 72 grid elements s of O2 and a in {-2..2}^2: ", ForAll(Gs, s -> ForAll(Cartesian([-2..2],[-2..2]), a -> s*Tr(a)*s^-1 = Tr(Ap(s,a)))),
+P("grp.linear.translations-normal-in-euclidean-group (1) / euclidean-group-decomposition (product rule): s t_a s^-1 = t_{s(a)} for all 72 grid elements s of O2 and a in {-2..2}^2: ", ForAll(Gs, s -> ForAll(Cartesian([-2..2],[-2..2]), a -> s*Tr(a)*s^-1 = Tr(Ap(s,a)))),
   "; (t_a s)(t_b r) = t_{a+s(b)} sr: ", ForAll(Gs{[1,5,13,50,60]}, s -> ForAll(Gs{[2,7,55]}, r -> ForAll([[1,0],[1,2]], a -> ForAll([[0,1],[-1,3]], b -> Tr(a)*s*Tr(b)*r = Tr(a + Ap(s,b))*s*r)))));
 P("grp.linear.eg-rotation-about-another-point: t_c Rot t_-c = t_{c-Rot c} Rot (grid): ", ForAll(Kg, k -> ForAll([[1/2,1/2],[1,-2],[0,3]], c -> Tr(c)*Rot(k)*Tr(-c) = Tr(c - Ap(Rot(k),c))*Rot(k))),
   "; c=(1/2,1/2), pi/2: translation part ", List([1,2], i -> (Tr([1/2,1/2])*Rot(12)*Tr([-1/2,-1/2]))[i][3]), " equals f ", Tr([1/2,1/2])*Rot(12)*Tr([-1/2,-1/2]) = f,
@@ -782,10 +828,11 @@ for k in [0,3,8,12,17,30] do for be in [0,1/2,1] do for la in [1,-2] do
      and ForAll([-1,0,2], xi -> Ap(gg, xi*uu(k) + be*vv(k)) = xi*uu(k) + be*vv(k) + w)) then res := false; fi; od; od; od;
 P("grp.linear.eg-glide-reflection: decomposition, commuting, square t_2w, axis slides by w (sampled phi, beta, lambda): ", res, "; phi=0, lambda=1, mu=0: ", List([[0,0],[1,2]], x -> Ap(Tr([1,0])*Ref(0), x)),
   "; no fixed point: g(x)-x has u-component lambda (symbolic), not CAS-checked beyond samples");
-P("grp.linear.false-every-isometry-is-linear: t_(1,0)(0) = ", Ap(Tr([1,0]),[0,0]), "; false-two-points: Ref(0) fixes 0,e1,2e1 and sends e2 to ", List([[0,0],[1,0],[2,0],[0,1]], x -> Ap(Ref(0),x)),
-  "; false-product-of-reflections: Ref(0)Ref(pi/4) = ", Lin(Ref(0)*Ref(6)), " = Rot(-pi/2) ", Ref(0)*Ref(6) = Rot(-12),
-  "; false-direct-product: Rot(pi)t_e1 = t_-e1 Rot(pi) ", Rot(24)*Tr([1,0]) = Tr([-1,0])*Rot(24), " and t_e1 Rot(pi) (0) = ", Ap(Tr([1,0])*Rot(24),[0,0]),
-  "; false-length-preserving: fold e2,-e2 -> ", [[0,AbsInt(1)],[0,AbsInt(-1)]]);
+P("grp.linear.false-every-isometry-is-linear: t_(1,0)(0) = ", Ap(Tr([1,0]),[0,0]));
+P("grp.linear.false-two-points-determine-an-isometry: Ref(0) fixes 0,e1,2e1 and sends e2 to ", List([[0,0],[1,0],[2,0],[0,1]], x -> Ap(Ref(0),x)));
+P("grp.linear.false-product-of-reflections-is-a-reflection: Ref(0)Ref(pi/4) = ", Lin(Ref(0)*Ref(6)), " = Rot(-pi/2) ", Ref(0)*Ref(6) = Rot(-12));
+P("grp.linear.false-euclidean-group-is-a-direct-product: Rot(pi)t_e1 = t_-e1 Rot(pi) ", Rot(24)*Tr([1,0]) = Tr([-1,0])*Rot(24), " and t_e1 Rot(pi) (0) = ", Ap(Tr([1,0])*Rot(24),[0,0]));
+P("grp.linear.false-length-preserving-map-is-orthogonal: fold e2,-e2 -> ", [[0,AbsInt(1)],[0,AbsInt(-1)]]);
 P("x.grp.linear.plane-isometries.03: (a) Ref(p)Rot(t) = Ref(p - t/2), Rot(t)Ref(p) = Ref(p + t/2) (grid, t even multiples): ", ForAll(Kg, p -> ForAll([0,2..46], t -> Ref(p)*Rot(t) = Ref(p - t/2) and Rot(t)*Ref(p) = Ref(p + t/2))),
   " (b) phi=theta=pi/2: ", [Ref(12)*Rot(12) = Ref(6), Rot(12)*Ref(12) = Ref(18), Ref(6) = Ref(18)], " equal for every phi iff theta multiple of pi: ", ForAll([0,2..94], t -> ForAll(Kg, p -> Ref(p)*Rot(t) = Rot(t)*Ref(p)) = (t mod 24 = 0)),
   " (c) Ref(pi/3)Ref(pi/12) = Rot(pi/2): ", Ref(8)*Ref(2) = Rot(12));

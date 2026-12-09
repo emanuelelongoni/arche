@@ -1,7 +1,9 @@
 """Checks of the concrete claims in 10-semidirect-families.md.
 
 Run from the cluster directory: python3 checks/semidirect_families.py
-Plain Python, standard library only. Points are numbered from 0 here and, for
+Plain Python, standard library only. Each block names the unit whose claims it asserts.
+Where the unit's claim is general (all n, all q, all abelian A) the block checks instances
+only, and the lesson's Check record says so. Points are numbered from 0 here and, for
 permutations of 1..n, from 1 in the lesson. Permutations compose right to left, as in
 the lesson: pmul(s, t) is s after t.
 """
@@ -420,7 +422,25 @@ for q, F in FIELDS.items():
             assert G.order((a, b)) == F.mult_order(a)
         elif b != 0:
             assert G.order((a, b)) == F.p
-done("grp.products.affine-group-classes", "(q = 2, 3, 4, 5, 7, 8, 9, 11)")
+    # Proof B: the centraliser of a map with multiplier a != 1 is the stabiliser of its fixed point,
+    # of order q - 1 and abelian; the centraliser of a non-identity translation is T
+    T = frozenset((1, b) for b in F.elts)
+    for f in G.elts:
+        a, b = f
+        cent = frozenset(g for g in G.elts if G.mul(g, f) == G.mul(f, g))
+        if a != 1:
+            x0 = F.mul(b, F.inv(F.sub(1, a)))
+            stab = frozenset(g for g in G.elts if apply_aff(F, g, x0) == x0)
+            assert cent == stab and len(stab) == q - 1
+            assert all(G.mul(g, h) == G.mul(h, g) for g in stab for h in stab)
+        elif b != 0:
+            assert cent == T
+    # the composition rule gives f_{a,0} t_b f_{a,0}^{-1} = t_{ab} and f_{a,b} = t_b f_{a,0}
+    for (a, b) in G.elts:
+        assert G.mul((1, b), (a, 0)) == (a, b)
+        assert G.conj((a, 0), (1, b)) == (1, F.mul(a, b))
+        assert G.inv((a, b)) == (F.inv(a), F.neg(F.mul(F.inv(a), b)))
+done("grp.products.affine-group-classes", "(both proofs; q = 2, 3, 4, 5, 7, 8, 9, 11)")
 
 # =====================================================================================
 # grp.products.sn-as-semidirect and its proofs
@@ -502,7 +522,20 @@ for n in range(1, 7):
         assert orders == {1, len(elts) // 2, len(elts)} and n not in orders
     else:
         assert n in orders
-done("grp.products.point-stabiliser-normal-complement", "(n = 1..6)")
+# Proof B, the steps that make sense for n = 3, 4: beta(k) = k(n) is a bijection K -> points,
+# conjugation by sigma in P_n corresponds to sigma on points, and every permutation of K - {e}
+# coming from P_n is an automorphism of K
+for n, K in ((3, [p for p in permutations(range(3)) if sign(p) == 1]), (4, list(V))):
+    stab = [p for p in permutations(range(n)) if p[n - 1] == n - 1]
+    beta = {k: k[n - 1] for k in K}
+    assert sorted(beta.values()) == list(range(n)) and beta[ident(n)] == n - 1
+    pinv = lambda g: tuple(sorted(range(n), key=lambda i: g[i]))
+    for sg in stab:
+        for k in K:
+            ck = pmul(pmul(sg, k), pinv(sg))
+            assert ck in beta and beta[ck] == sg[beta[k]]
+    assert len({tuple(pmul(pmul(sg, k), pinv(sg)) for k in K) for sg in stab}) == len(stab)
+done("grp.products.point-stabiliser-normal-complement", "(n = 1..6; Proof B steps for n = 3, 4)")
 
 # =====================================================================================
 # examples
@@ -516,8 +549,18 @@ for n in range(3, 13):
             phi = sum(1 for i in range(1, d + 1) if gcd(i, d) == 1)
             assert stats.get(d, 0) == phi + (n if d == 2 else 0)
     assert stats[2] == n + (1 if n % 2 == 0 else 0)
-assert dihedral(4)[0].order_stats()[2] == 5 and dihedral(5)[0].order_stats()[2] == 5
-assert dihedral(6)[0].order_stats()[2] == 7
+assert dihedral(4)[0].order_stats() == {1: 1, 2: 5, 4: 2}
+assert dihedral(5)[0].order_stats() == {1: 1, 2: 5, 5: 4}
+assert dihedral(6)[0].order_stats() == {1: 1, 2: 7, 3: 2, 6: 2}
+G, r, s = dihedral(4)
+assert sorted(g for g in G.elts if G.order(g) == 4) == sorted([r, power(G, r, 3)])
+G, r, s = dihedral(6)
+assert {g for g in G.elts if G.order(g) == 3} == {power(G, r, 2), power(G, r, 4)}
+assert {g for g in G.elts if G.order(g) == 6} == {r, power(G, r, 5)}
+# the square: s and r^2 s fix two corners each, r s and r^3 s fix none
+G, r, s = dihedral(4)
+fixed_corners = lambda g: [x for x in range(4) if g[x] == x]
+assert [len(fixed_corners(rs(G, r, s, i, 1))) for i in range(4)] == [2, 0, 2, 0]
 done("grp.products.eg-dihedral-element-orders")
 
 # grp.products.eg-generalised-dihedral-small
@@ -543,7 +586,9 @@ done("grp.products.eg-generalised-dihedral-small")
 G = affine(FIELDS[5])
 assert G.class_sizes() == [1, 4, 5, 5, 5]
 assert G.centre() == {(1, 0)}
-assert len(G.derived()) == 5
+assert len(G.derived()) == 5 and G.derived() == frozenset((1, b) for b in range(5))
+assert all(G.order((4, b)) == 2 and G.order((2, b)) == 4 and G.order((3, b)) == 4 for b in range(5))
+assert len(affine(FIELDS[2])) == 2 and len(affine(FIELDS[7])) == 42
 done("grp.products.eg-affine-group-of-f5")
 
 # grp.products.eg-affine-maps-of-z4: maps x -> a x + b of Z/4 with a = 1, 3 form D_4
@@ -564,6 +609,10 @@ done("grp.products.false-affine-fixed-point-over-rings")
 # =====================================================================================
 D3 = dihedral(3)[0]
 assert not D3.is_abelian()
+for n in range(3, 9):
+    G, r, s = dihedral(n)
+    assert G.conj(r, s) == rs(G, r, s, 2, 1) and G.conj(r, s) not in (G.e, s)
+    assert G.mul(s, r) == rs(G, r, s, n - 1, 1) != G.mul(r, s)
 done("grp.products.false-dihedral-is-direct")
 D4 = dihedral(4)[0]
 C2cube, *_ = gen_dihedral([2, 2])  # = C_2^3, abelian of exponent 2
@@ -580,6 +629,8 @@ for n in range(1, 9):
 done("grp.products.false-d2n-is-dn-times-c2", "(n = 1..8)")
 S3 = sym(3)
 assert S3.centre() == {ident(3)}
+assert S3.conj(P(3, (1, 3)), P(3, (1, 2))) == P(3, (2, 3))
+assert S3.conj(P(3, (1, 2)), P(3, (1, 2, 3))) == P(3, (1, 3, 2))
 done("grp.products.false-sn-is-an-times-c2")
 G, *_ = gen_dihedral([2])
 assert G.is_abelian()
@@ -707,11 +758,13 @@ for n in range(3, 13):
     assert expected == subs
 assert [len(dihedral(n)[0].subgroups()) for n in (4, 5, 6)] == [10, 8, 16]
 assert [len(dihedral(n)[0].normal_subgroups()) for n in (4, 5, 6)] == [6, 3, 7]
+for n in range(3, 13):
+    orders = {len(H) for H in dihedral(n)[0].subgroups()}
+    assert orders == {d for d in range(1, 2 * n + 1) if (2 * n) % d == 0}
 done("x.grp.products.semidirect-families.05")
 
 # 06: true-false
 D15 = dihedral(15)[0]
-D5C3 = gen_dihedral([5, 3])  # not a dihedral group: inversion on C_3 is non-trivial; build D_5 x C_3 directly
 D5 = dihedral(5)[0]
 D5xC3 = Group(None, lambda x, y: (pmul(x[0], y[0]), (x[1] + y[1]) % 3), (ident(5), 0),
               elts=[(g, k) for g in D5.elts for k in range(3)])
@@ -721,9 +774,26 @@ for m in (1, 3, 5, 7):
     DmC2 = gen_dihedral([m, 2])[0]
     assert is_iso_by_invariants(D2m, DmC2)
 assert affine(FIELDS[2]).is_abelian() and all(not affine(FIELDS[q]).is_abelian() for q in (3, 4, 5, 7, 8, 9))
-G, A, add, neg, zero = gen_dihedral([4])
-assert len({frozenset(G.conj(g, (a, 1)) for g in G.elts) for a in A}) == 2
+for q, F in FIELDS.items():
+    if q >= 3:
+        G = affine(F)
+        a = 2  # an element other than 0 and 1 in every field of the table with q >= 3
+        assert G.mul((a, 0), (1, 1)) == (a, a) and G.mul((1, 1), (a, 0)) == (a, 1)
+G, r, s = dihedral(4)
+assert rs(G, r, s, 1, 1) not in {G.conj(g, s) for g in G.elts}
+for n in range(3, 13):
+    G, r, s = dihedral(n)
+    one_class = {G.conj(g, s) for g in G.elts} == {rs(G, r, s, i, 1) for i in range(n)}
+    assert one_class == (n % 2 == 1)
 done("x.grp.products.semidirect-families.06")
+
+# 07 (b): C_4 x C_2 has the abelian subgroup C_4 x 0 of index 2 and the element (0, 1) of order 2
+# outside it, but is abelian, while Dih(C_4) is not; (1, 1) is outside and has order 4
+C4C2 = Group(None, lambda x, y: ((x[0] + y[0]) % 4, (x[1] + y[1]) % 2), (0, 0),
+             elts=[(a, b) for a in range(4) for b in range(2)])
+assert C4C2.is_abelian() and C4C2.order((0, 1)) == 2 and C4C2.order((1, 1)) == 4
+assert not gen_dihedral([4])[0].is_abelian()
+done("x.grp.products.semidirect-families.07", "(the witness of part (b))")
 
 # 08: Dih(C_3^2) and D_9
 G18, A, add, neg, zero = gen_dihedral([3, 3])
@@ -744,6 +814,10 @@ G = affine(F7)
 T7 = frozenset((1, b) for b in range(7))
 over = sorted(len(K) for K in G.subgroups() if T7 <= K)
 assert over == [7, 14, 21, 42]
+H21 = frozenset(f for f in G.elts if f[0] in (1, 2, 4))
+assert len(H21) == 21 and all(G.mul(x, y) in H21 for x in H21 for y in H21)
+assert G.conj((2, 0), (1, 1)) == (1, 2)
+assert len(gen_dihedral([3, 3])[0].centre()) == 1 and len(dihedral(9)[0].centre()) == 1
 assert G18.order_stats() != D9.order_stats()
 done("x.grp.products.semidirect-families.09")
 
@@ -811,6 +885,13 @@ for b in (Fr(0), Fr(1, 3), Fr(5, 2)):
         assert -(-x + c) + b == x + (b - c)
 for b in (Fr(0), Fr(1, 3), Fr(5, 2)):
     assert -(b / 2) + b == b / 2
+    for d in (Fr(1), Fr(-3, 7)):
+        x = Fr(7, 11)
+        assert -((x - d)) + b + d == -x + (b + 2 * d)
+for k in range(-3, 4):
+    x = Fr(7, 11)
+    assert -((-x + Fr(1, 4)) + k) + Fr(1, 4) == x - k      # rho t_k rho^{-1} = t_{-k}
+    assert -x + Fr(1, 4) + k == -x + (k + Fr(1, 4))        # t_k rho = rho_{k + 1/4}
 X = {Fr(k) for k in range(-20, 21)} | {Fr(k) + Fr(1, 4) for k in range(-20, 21)}
 inner = {x for x in X if abs(x) <= 10}
 for k in range(-3, 4):
@@ -825,7 +906,7 @@ for t in (Fr(1, 4), Fr(1, 2), Fr(3, 4)):
     assert not all(x + t in X for x in inner)
 done("x.grp.products.semidirect-families.15")
 
-# 16: det(I - A) = 2 - 2 cos(theta) for a rotation A; checked symbolically on a few angles
+# 16: det(I - A) = 2 - 2 cos(theta) for a rotation A; checked in floating point at sample angles
 import math
 for th in (0.3, 1.0, 2.0, math.pi, 5.0):
     c_, s_ = math.cos(th), math.sin(th)
@@ -898,9 +979,6 @@ for n in range(3, 7):
         G = Group(None, pmul, ident(n), elts=grp_elts)
         stab = frozenset(p for p in grp_elts if p[n - 1] == n - 1)
         has_complement = False
-        if len(G) % n == 0:
-            for C in G.classes() if False else []:
-                pass
         # search normal subgroups of order n by unions of classes
         cls = [Cc for Cc in G.classes() if G.e not in Cc]
         found = []
@@ -920,5 +998,18 @@ for n in range(3, 10):
     R_ = G.gen(r)
     assert {g[0] for g in R_} == set(range(n)) and all(g[0] != 0 for g in R_ if g != G.e)
 done("x.grp.products.semidirect-families.20")
+
+# 21: instances. In Aff(F_q) the stabiliser of 0 carries any non-zero point to any other, T is a
+# normal complement of it, and T is abelian with every non-identity element of order p
+for q, F in FIELDS.items():
+    G = affine(F)
+    T = frozenset((1, b) for b in F.elts)
+    M = frozenset((a, 0) for a in F.elts[1:])
+    assert G.is_normal(T) and T & M == {(1, 0)} and len(T) * len(M) == len(G)
+    assert all(any(apply_aff(F, m, x) == y for m in M) for x in F.elts[1:] for y in F.elts[1:])
+    assert all(G.mul(x, y) == G.mul(y, x) for x in T for y in T)
+    assert all(G.order(x) == F.p for x in T if x != (1, 0))
+    assert q == F.p ** F.k
+done("x.grp.products.semidirect-families.21", "(instances: the affine groups)")
 
 print("all checks passed")

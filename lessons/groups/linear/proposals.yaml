@@ -25,6 +25,11 @@ techniques:
     move: To decide whether a transitive action is primitive, find the orbits of a point stabiliser G_x; a block containing x is a union of some of them, and it must look the same from each of its points, which leaves few candidates to exclude by size or by a short chain of three points.
     instances: [x.grp.linear.projective-space.14, x.grp.linear.iwasawa.15, x.grp.linear.iwasawa.16]
     near: [tech.use-orbits-of-a-normal-subgroup-as-blocks, tech.supplement-a-maximal-subgroup, tech.restrict-the-action-to-a-subgroup]
+  - id: tech.label-by-the-projective-line
+    name: Label a set by the projective line
+    move: To show that a group acting on q + 1 things is PGL_2(F_q) or PSL_2(F_q), label the things by the points of the projective line so that the stabiliser of one of them acts as z -> az + b, then check that one further generator acts by a Moebius map; the group then lies in the group of Moebius maps and orders finish.
+    instances: [grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups, grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups, grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points]
+    near: [tech.identify-by-a-faithful-action-and-order, tech.transport-structure-along-an-isomorphism, tech.conjugate-by-relabelling]
 cross_cluster_proofs: []
 cross_links:
   - from: x.grp.linear.projective-line.18

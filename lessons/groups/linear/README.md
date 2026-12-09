@@ -56,3 +56,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | `08-borel-and-bruhat.md` | 21 | not yet attacked |
 | `09-iwasawa.md` | 19 | not yet attacked |
 | `10-psl-simple.md` | 20 | not yet attacked |
+| `11-exceptional-isomorphisms.md` | 16 | not yet attacked |

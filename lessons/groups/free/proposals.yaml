@@ -50,6 +50,16 @@ techniques:
     move: To show that a piece embeds in a larger group and to compute modulo the rest, build a homomorphism from the larger group back onto the piece that is the identity on it; injectivity of the inclusion, trivial intersection with what the map kills, and the kernel as a normal closure all follow.
     instances: [grp.free.free-product-factors-embed.proof-retract-onto-a-factor, x.grp.free.free-products.10, grp.free.maps-between-free-groups]
     near: [tech.split-with-a-section, tech.project-onto-a-factor]
+  - id: tech.conjugate-to-a-convenient-form
+    name: Conjugate to a convenient form
+    move: An element is the identity exactly when each of its conjugates is; so before testing a word, conjugate it by a short element chosen so that the word begins and ends in the block (or the factor) for which the argument at hand works.
+    instances: [grp.free.ping-pong.proof-follow-a-point-through-the-word, grp.free.ping-pong-for-free-products.proof-conjugate-to-start-and-end-in-the-larger-group, x.grp.free.ping-pong.06, x.grp.free.reduced-words.16]
+    near: [tech.cyclically-reduce-first, tech.play-ping-pong]
+  - id: tech.reduce-mod-p
+    name: Clear denominators and reduce modulo a prime
+    move: To show that a product of matrices with a common denominator d is not the identity, multiply each factor by d and show that the integer product has an entry not divisible by a prime p dividing d; modulo p the factors often have rank one, and the product is then a product of numbers times one fixed matrix.
+    instances: [grp.free.free-subgroup-of-so3.proof-reduce-mod-3, x.grp.free.ping-pong.17]
+    near: [tech.do-linear-algebra-over-fp, tech.detect-in-a-concrete-model]
 cross_cluster_proofs: []
 cross_links: []
 disputed: []

@@ -60,3 +60,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | `09-presentations-of-standard-groups.md` | 18 | not yet attacked |
 | `10-tietze.md` | 17 | not yet attacked |
 | `11-free-products.md` | 18 | not yet attacked |
+| `12-ping-pong.md` | 18 | not yet attacked |

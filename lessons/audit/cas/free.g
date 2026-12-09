@@ -663,8 +663,8 @@ P("x.grp.free.rank.14: (b) M(alpha) = ", Ma, " M(beta) = ", Mb, " M(gamma) = ", 
   " |GL(2,2)| = ", Size(GL(2,2)), " ; (d) exponent sums of a^2b^2 mod 2: ", ExponentSums(a^2*b^2) mod 2);
 J := n -> Number(Tuples([0..n-1],2), t -> Gcd(t[1], t[2], n) = 1);;
 P("x.grp.free.rank.16: (a) J(n), n=1..12: ", List([1..12], J), " formula n^2 prod(1-1/p^2): ",
-  List([1..12], n -> n^2*Product(Set(Factors(n)), p -> 1 - 1/p^2))  ,
-  " (J(1) formula prints 0 only because GAP gives Factors(1) = [1]) (b) J/phi for n=2,3,4,6: ", List([2,3,4,6], n -> J(n)/Phi(n)));
+  List([1..12], n -> n^2*Product(PrimeDivisors(n), p -> 1 - 1/p^2))  ,
+  " (b) J/phi for n=2,3,4,6: ", List([2,3,4,6], n -> J(n)/Phi(n)));
 S33 := DirectProduct(S3, S3);; e1 := Embedding(S33, 1);; e2 := Embedding(S33, 2);;
 gg := Image(e1, (1,2))*Image(e2, (1,2,3));; hh := Image(e1, (1,2,3))*Image(e2, (1,2));;
 P("  (c) |<g,h>| in S3 x S3 = ", Size(Group(gg, hh)), " ; g^3 = ((12),e) ", gg^3 = Image(e1,(1,2)), " h^2 = ((132),e) ", hh^2 = Image(e1,(1,3,2)),
@@ -827,7 +827,8 @@ P("  G(7,3,4) -> G(7,3,2) by a->a, b->b^2 : relators of G(7,3,2) hold in G(7,3,4
   ForAll(RelatorsOfFpGroup(Meta(7,3,2)), w -> IsOne(MappedWord(w, FreeGeneratorsOfFpGroup(Meta(7,3,2)), [M734.1, M734.2^2]))));
 P("grp.free.eg-largest-abelian-quotients: D_n^ab, n=1..8: ", List([1..8], n -> AbelianInvariants(DnP(n))),
   " ; Q8^ab: ", AbelianInvariants(Q8P), " ; with commutators added, orders: ", List([1..8], n -> Size(Fr/[r^n, s^2, s*r*s*r, LComm(r,s)])));
-P("grp.free.false-any-map-on-generators-extends: Hom(C2, Z) via a->1: relator a^2 -> 2 ; Hom(C2,C_100) (no element of order 2 in Z) trivially: ok");
+P("grp.free.false-any-map-on-generators-extends: value of relator a^2 in Z under a -> 1 (exponent sum): ", ExponentSums(xa^2)[1]*1,
+  " ; elements of order dividing 2 in Z/N for N = 3, 5, 7 (stand-ins for Z): ", List([3,5,7], N -> Number([0..N-1], k -> (2*k) mod N = 0)));
 P("grp.free.false-relations-hold-implies-isomorphism: |<a|a^4>| = ", Size(CycP(4)), " ; <a|a^3> -> S3, a -> (123): image order ", Size(Group((1,2,3))));
 P("grp.free.false-order-is-the-product-of-exponents: orders (3,3,2), (5,2,2), (9,2,2): ", List([[3,3,2],[5,2,2],[9,2,2]], x -> Size(Meta(x[1],x[2],x[3]))),
   " ; t^n mod m: ", List([[3,3,2],[5,2,2],[9,2,2]], x -> x[3]^x[2] mod x[1]), " ; t=1 orders mn: ", List([[3,3],[5,2],[9,2]], x -> Size(Meta(x[1],x[2],1))),
@@ -865,7 +866,7 @@ M645 := Meta(6,4,5);;
 P("  (f): image of b^2 commutes with a: ", IsOne(LComm(M645.2^2, M645.1)) , " ; 5^4-1 = ", 5^4-1, " gcd(6,624) = ", Gcd(6,624));
 P("x.grp.free.von-dyck.04: (a) |<a,b|a^2,b^2,(ab)^3>| = ", Size(F/[a^2,b^2,(a*b)^3]), " (b) |<a|a^4,a^6>| = ", Size(Fa/[xa^4,xa^6]),
   " (c) C4xC6 cyclic? ", IsCyclic(PG(F/[a^4,b^6,LComm(a,b)])), " exponent ", Exponent(PG(F/[a^4,b^6,LComm(a,b)])), " order ", Size(F/[a^4,b^6,LComm(a,b)]),
-  " (e) a->0,b->1 in Z: relator a gives 0, relator b gives 1");
+  " (e) a->0,b->1 in Z: value of relator a = ", ExponentSums(a)*[0,1], " value of relator b = ", ExponentSums(b)*[0,1]);
 P("x.grp.free.von-dyck.05: (a) rho,sigma satisfy D4 relators ", Ext(DnP(4), [rh, sg]), " Q8 relators ", Ext(Q8P, [rh, sg]),
   " ; C8 <a,b|a^8,b> order ", Size(F/[a^8,b]), " C4xC2 ", IdGroup(PG(F/[a^4,b^2,LComm(a,b)])),
   " ; (b) D4^ab, Q8^ab: ", AbelianInvariants(DnP(4)), AbelianInvariants(Q8P),
@@ -928,14 +929,27 @@ P("grp.free.eg-non-examples: Z^2 -> S3 with (12),(123): images commute? ", (1,2)
 P("grp.free.false-relation-free-subset-is-a-basis: a^n <> e in F2 for 0<|n|<=10: ", ForAll(Difference([-10..10],[0]), n -> not IsOne(a^n)),
   " ; b a power of a (|n|<=10)? ", ForAny([-10..10], n -> b = a^n));
 P("\n===== 05-cyclic-reduction.md");
-P("grp.free.false-free-times-z-is-free: (a,0),(b,0) commute? ", a*b = b*a, " (central (e,1) commutes with both by construction)");
+P("grp.free.false-free-times-z-is-free: (a,0),(b,0) commute? ", a*b = b*a, "");
 P("x.grp.free.cyclic-reduction.09: ab, ba equal? ", a*b = b*a, " conjugate? ", (a^-1)*(a*b)*a = b*a);
 P("\n===== 06-rank.md");
 P("grp.free.eg-f3-onto-f2: F3 onto C2^3: ", NEpi(FF3, ElementaryAbelianGroup(IsPermGroup, 8)) > 0, " F2 onto C2^3: ", NEpi(FF2, ElementaryAbelianGroup(IsPermGroup, 8)) > 0,
-  " ; c -> ab: image contains a, b (so onto): true by construction");
+  "");
 P("grp.free.false-injective-endomorphism-is-surjective: a -> a^2 on F(a): a in image <a^2>? ", ForAny([-10..10], n -> xa^(2*n) = xa));
 P("\n===== 07-presentations.md");
 G74 := F/[a^2];;
 P("x.grp.free.presentations.04: b a^2 b^-1 trivial in <a,b|a^2>: ", IsOne(G74.2*G74.1^2*G74.2^-1),
   " ; b a^2 b^-1 a power of a in F2 (|n|<=10)? ", ForAny([-10..10], n -> b*a^2*b^-1 = a^n));
 P("x.grp.free.presentations.08: (c) <a|> abelian invariants ", AbelianInvariants(Fa/[]), " ; (f) <a|a^2> order ", Size(Fa/[xa^2]));
+P("\n===== 04-free-group.md");
+P("grp.free.free-group-small-rank.proof-map-onto-a-non-abelian-group: f(xy) = (12)(123) lesson = ", LP([(1,2),(1,2,3)]), " f(yx) = (123)(12) lesson = ", LP([(1,2,3),(1,2)]),
+  " ; f(x^n) = n for x -> 1 in Z, n = -3..3: ", List([-3..3], n -> ExponentSums(xa^n)[1]));
+P("\n===== 08-von-dyck.md");
+# Proof B: points a^i b^j (i mod 4, j in 0,1) numbered 1 + i + 4j; maps act as functions
+Pt := function(i, j) return 1 + (i mod 4) + 4*j; end;;
+alB := PermList(List([0..7], p -> Pt((p mod 4) + 1, QuoInt(p, 4))));;
+beB := PermList(List([0..7], function(p) local i, j; i := p mod 4; j := QuoInt(p, 4);
+  if j = 0 then return Pt(-i, 1); else return Pt(2 - i, 0); fi; end));;
+P("grp.free.quaternion-presentation.proof-act-on-the-normal-forms: alpha^4 = id ", IsOne(alB^4), " beta^2 = alpha^2 ", beB^2 = alB^2,
+  " beta alpha = alpha^-1 beta (as functions) ", LP([beB, alB]) = LP([alB^-1, beB]),
+  " ; alpha^i beta^j (a^0) = a^i b^j for all 8: ", ForAll(Cartesian([0..3],[0..1]), ij -> Pt(0,0)^LP([alB^ij[1], beB^ij[2]]) = Pt(ij[1], ij[2])),
+  " ; |<alpha,beta>| = ", Size(Group(alB, beB)), " ", StructureDescription(Group(alB, beB)));

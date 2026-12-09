@@ -49,3 +49,11 @@ State of each lesson: 01, 02, 03 and 04 attacked twice and fixed twice (done; th
 - **Models.** The session prompt asked for every attacker, and the writers of lessons marked `hard`, to run on a stronger model. That model's usage limit was reached at about 18:15 UTC and resets after this session's deadline, so from then on attackers and hard-lesson writers ran on the session's own model, each as a fresh subagent that saw only the lesson file. Lessons whose attackers ran on the session's own model are listed in the status table.
 - **Lesson 07.** The planned ids `grp.abelian.eg-order-16` and `grp.abelian.eg-order-540` are kept but carry different content (which classes of order 16 are unit groups; conversions for order 540), because listing all groups of orders 16 and 540 is set as exercises and an example before them would give the answers away. Proof B of the invariant factors goes through a new lemma, `grp.abelian.lift-cosets-mod-exponent-element`, rather than the prime-by-prime route of `x.grp.abelian.p-groups.14`.
 - **Lesson 06.** Uniqueness of the type of a p-group became its own theorem, `grp.abelian.type-of-p-group-unique`, so that it could carry two proofs; `grp.abelian.finite-structure` is proved from it one prime at a time.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `11-divisible.md` | 19 | not yet attacked |

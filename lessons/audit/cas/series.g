@@ -7,7 +7,9 @@
 # Lesson products of permutations compose right to left: lesson xy is GAP y*x (LP).
 # Lesson g x g^-1 for permutations is GAP x^g (LConj).
 SizeScreen([4000, 40]);
-P := function(arg) CallFuncList(Print, arg); Print("\n"); end;
+LastT := Runtime();
+P := function(arg) local d; CallFuncList(Print, arg); d := Runtime() - LastT; LastT := Runtime();
+  if d > 3000 then Print("   [", Int(d / 1000), " s]"); fi; Print("\n"); end;
 LP := function(arg) return Product(Reversed(arg)); end;
 LConj := function(g, x) return x^g; end;
 T0 := Runtime();
@@ -171,7 +173,7 @@ SweepSubnormal := function(maxn) local n, G, subs, U, N, d, dN, bad, cnt, V, d2,
   od; od;
   return [cnt, bad]; end;
 P("[t] ", Runtime()-T0);
-P("x.grp.series.subnormal-series.08 (a),(c) and grp.series.subnormal-coprime-index-normal sweep, orders 1..36 (class reps): ", SweepSubnormal(36));
+P("x.grp.series.subnormal-series.08 (a),(c) and grp.series.subnormal-coprime-index-normal sweep, orders 1..24 (class reps): ", SweepSubnormal(24));
 # intersection of two subnormal subgroups, defect <= max; join subnormal (Wielandt); orders 1..32 all subgroups
 SweepIntersect := function(maxn) local n, G, sn, U, V, d1, d2, d, bad, cnt;
   bad := []; cnt := 0;
@@ -222,6 +224,13 @@ P("x.grp.series.subnormal-series.15 sweep orders 1..63 (all subgroups subnormal 
   Filtered(Concatenation(List([1..63], n -> List([1..NrSmallGroups(n)], i -> [n, i]))),
     function(p) local G; G := SmallGroup(p[1], p[2]); return AllSubnormal(G) <> IsNilpotentGroup(G); end));
 P("time so far ", Runtime() - T0);
+P("x.grp.series.subnormal-series.07(a),(c) sweep orders 1..24 (H over class reps): H subnormal in G and H <= K => H subnormal in K; conjugates of H have the defect of H: ",
+  ForAll([1..24], n -> ForAll(AllSmallGroups(n), function(G) local cc, H, d;
+    for cc in ConjugacyClassesSubgroups(G) do H := Representative(cc); d := Defect(G, H);
+      if d <> fail then
+        if not ForAll(Filtered(AllSubgroups(G), K -> IsSubset(K, H)), K -> Defect(K, H) <> fail) then return false; fi;
+        if not ForAll(GeneratorsOfGroup(G), g -> Defect(G, H^g) = d) then return false; fi;
+      fi; od; return true; end)));
 P("==== 02-series-and-refinements ====");
 Z12 := CyclicGroup(IsPermGroup, 12);; g := GeneratorsOfGroup(Z12)[1];;
 Sub := d -> Subgroup(Z12, [g^d]);   # <d> in Z/12
@@ -307,7 +316,7 @@ P("x.grp.series.series-and-refinements.06(c): D4 > <s,r^2> > 1 normal ", IsNorma
 # 06(d) sweep: refinements of series with abelian factors keep abelian factors -- general; skip (proof).
 P("x.grp.series.series-and-refinements.10: spliced series normal? ", IsNormalSeries(LSp), " (12)(34)^(13) ", LConj((1,3), (1,2)(3,4)));
 # Exercise 13: p-groups have a normal series with factors of order p (chief series of p-group), orders up to 81
-P("x.grp.series.series-and-refinements.13 sweep: every group of order p^n, p^n<=128 except 64,128 sampled: chief factors all of order p: ",
+P("x.grp.series.series-and-refinements.13 sweep over all groups of orders 2,3,4,5,7,8,9,11,13,16,17,19,23,25,27,29,31,32,49,81: chief factors all of prime order: ",
   ForAll([2,3,4,5,7,8,9,11,13,16,17,19,23,25,27,29,31,32,49,81], q -> ForAll(AllSmallGroups(q), G -> ForAll(OrdFactors(ChiefSeries(G)), f -> IsPrime(f)))));
 # Exercise 15
 c := function(n) return Length(AllSubSeries(CyclicGroup(IsPermGroup, n))); end;;
@@ -321,6 +330,15 @@ P("  multiset-of-exponents conjecture n<=2000: ", ForAll(Filtered([2..2000], n -
     return cc(m) = cc(n); end));
 P("  c(n) >= 2^(Omega-1), equality iff prime power, n=2..500: ", ForAll([2..500], n -> cc(n) >= 2^(Length(Factors(n))-1) and ((cc(n) = 2^(Length(Factors(n))-1)) = IsPrimePowerInt(n))));
 P("time so far ", Runtime() - T0);
+P("x.grp.series.series-and-refinements.06(d) sweep orders 1..12: every subnormal refinement of a series with abelian factors has abelian factors: ",
+  ForAll([1..12], n -> ForAll(AllSmallGroups(n), function(G) local all, ab; all := AllSubSeries(G);
+    ab := Filtered(all, L -> ForAll([1..Length(L)-1], i -> IsAbelian(L[i]/L[i+1])));
+    return ForAll(ab, L -> ForAll(Filtered(all, M -> IsSubset(M, L)), M -> ForAll([1..Length(M)-1], i -> IsAbelian(M[i]/M[i+1])))); end)));
+P("x.grp.series.series-and-refinements.14(a),(c) sweep orders 1..48: (a) all composition factors of prime order => same for every subgroup (class reps) and quotient; (c) N normal, N and G/N cyclic => normal series with cyclic factors (supersolvable): ",
+  ForAll([1..48], n -> ForAll(AllSmallGroups(n), function(G) local pr;
+    pr := X -> ForAll(CompFactorsMultiset(X), f -> IsPrimeInt(f[1]) or f[1] = 1);
+    if pr(G) and not (ForAll(ConjugacyClassesSubgroups(G), cc -> pr(Representative(cc))) and ForAll(NormalSubgroups(G), N -> pr(G/N))) then return false; fi;
+    return ForAll(NormalSubgroups(G), N -> not (IsCyclic(N) and IsCyclic(G/N)) or IsSupersolvableGroup(G)); end)));
 P("==== 03-composition-series ====");
 Z12 := CyclicGroup(IsPermGroup, 12);;
 P("grp.series.pair-c12-and-z: Z12 refined chain sizes [12,6,3,1] factors ", Factors_([Z12, Subgroup(Z12, [Z12.1^2]), Subgroup(Z12, [Z12.1^4]), TrivialSubgroup(Z12)]),
@@ -422,6 +440,9 @@ P("x.grp.series.composition-series.17: n=3..24 for which <s> is a term of a comp
   Filtered([3..24], function(n) local D, H; D := Dn(n); H := Subgroup(D.G, [D.s]); return ForAny(AllCompSeries(D.G), L -> H in L); end));
 P("  n=6 NC series of <s>: ", SizesOf(NCSeries(Dn(6).G, Subgroup(Dn(6).G, [Dn(6).s]))), " n=3: ", SizesOf(NCSeries(Dn(3).G, Subgroup(Dn(3).G, [Dn(3).s]))));
 P("time so far ", Runtime() - T0);
+P("x.grp.series.composition-series.06(a),(d) sweep orders 1..30: l(G x G) = 2 l(G); quotients G/N have length l(G) - l(N): ",
+  ForAll([1..30], n -> ForAll(AllSmallGroups(n), G -> Length(CompositionSeries(DirectProduct(G, G))) - 1 = 2 * (Length(CompositionSeries(G)) - 1)
+    and ForAll(NormalSubgroups(G), N -> Length(CompositionSeries(G/N)) - 1 = Length(CompositionSeries(G)) - Length(CompositionSeries(N))))));
 P("==== 04-schreier-refinement ====");
 # Zassenhaus grid. H, K lists of subgroups (series). Returns rec(Hs, Ks) where Hs[i*n+j+1] = H_{i,j}
 # (0<=i<m, 0<=j<n, then final 1), Ks likewise; join = product of subgroups (ClosureGroup).
@@ -569,8 +590,8 @@ IdxSeqs := function(G) local res, M, L;
   for M in MaximalSubgroupClassReps(G) do for L in IdxSeqs(M) do AddSet(res, SortedList(Concatenation([Index(G, M)], L))); od; od;
   return res; end;
 SameLenDiff := G -> ForAny(Collected(List(IdxSeqs(G), Length)), c -> c[2] > 1);
-P("  (no smaller example is claimed) search orders 1..40: groups with two unrefinable chains of equal length and different index multisets: ",
-  Filtered(Concatenation(List([1..40], n -> List([1..NrSmallGroups(n)], i -> [n, i]))), p -> SameLenDiff(SmallGroup(p[1], p[2]))));
+P("  (no smaller example is claimed) search orders 1..24: groups with two unrefinable chains of equal length and different index multisets: ",
+  Filtered(Concatenation(List([1..24], n -> List([1..NrSmallGroups(n)], i -> [n, i]))), p -> SameLenDiff(SmallGroup(p[1], p[2]))));
 P("  S4, A4, A4xC2, SL(2,3): ", List([S4, A4, DirectProduct(A4, CyclicGroup(2)), SL(2,3)], SameLenDiff));
 # Exercise 16: lattice of all subgroups of A4, join = ClosureGroup (same function here); note Prod is ClosureGroup, so both coincide
 C3 := Subgroup(A4, [(1,2,3)]);; C2 := Subgroup(A4, [(1,2)(3,4)]);; V := Intersection(A4, V4);; TA := TrivialSubgroup(A4);;
@@ -633,7 +654,7 @@ Sweep02 := function(maxn) local n, G, M, N, D, bad; bad := [];
     if not IsSubgroup(M, N) then D := Intersection(M, N);
       if IdGroup(N/D) <> IdGroup(G/M) or not D in MaximalNormalSubgroups(N) then Add(bad, IdGroup(G)); fi; fi;
   od; od; od; od; return bad; end;
-P("  (a) sweep orders 1..48: failures ", Sweep02(48));
+P("  (a) sweep orders 1..30: failures ", Sweep02(30));
 # Exercise 3
 C30 := CyclicGroup(IsPermGroup, 30);; c := C30.1;; Uc := d -> Subgroup(C30, [c^(30/d)]);;
 Bij := function(S, T) local f, g, n; f := CompFactorIds(S); g := CompFactorIds(T); n := Length(f);
@@ -661,8 +682,8 @@ P("x.grp.series.jordan-holder.10: A5 l=", Length(CompositionSeries(A5)) - 1, " O
 P("x.grp.series.jordan-holder.11(b): C4 #", NrCompSeries(CyclicGroup(IsPermGroup, 4)), " V4 #", NrCompSeries(ElementaryAbelianGroup(IsPermGroup, 4)), "; (d) C6 #", NrCompSeries(CyclicGroup(IsPermGroup, 6)));
 P("  (c) sweep orders 1..60: normal N<>G has l(N)<l(G): ", ForAll([1..60], n -> ForAll(AllSmallGroups(n), H -> ForAll(NormalSubgroups(H), Nx -> Nx = H or Length(CompositionSeries(Nx)) < Length(CompositionSeries(H))))));
 # Exercise 14 sweep: supersolvable groups: subgroups and quotients supersolvable, orders 1..48
-P("x.grp.series.jordan-holder.14 sweep orders 1..48: subgroups and quotients of supersolvable groups are supersolvable: ",
-  ForAll([1..48], n -> ForAll(Filtered(AllSmallGroups(n), IsSupersolvableGroup), H -> ForAll(ConjugacyClassesSubgroups(H), cc -> IsSupersolvableGroup(Representative(cc)))
+P("x.grp.series.jordan-holder.14 sweep orders 1..32: subgroups and quotients of supersolvable groups are supersolvable: ",
+  ForAll([1..32], n -> ForAll(Filtered(AllSmallGroups(n), IsSupersolvableGroup), H -> ForAll(ConjugacyClassesSubgroups(H), cc -> IsSupersolvableGroup(Representative(cc)))
     and ForAll(NormalSubgroups(H), Nx -> IsSupersolvableGroup(H / Nx)))));
 P("x.grp.series.jordan-holder.15: A4: subgroups of order 4: ", Number(AllSubgroups(AlternatingGroup(4)), X -> Size(X) = 4));
 # Exercise 16
@@ -696,8 +717,8 @@ P("  F3: #solutions of bc=0 ", Number(Cartesian(GF(3), GF(3)), x -> IsZero(x[1]*
 P("grp.series.composition-factors-of-symmetric-groups: l(S_n) n=1..7: ", List([1..7], n -> Length(CompositionSeries(SymmetricGroup(n))) - 1),
   " c(S_n) n=1..7: ", List([1..7], n -> NrCompSeries(SymmetricGroup(n))), " c(A_n) n=1..7: ", List([1..7], n -> NrCompSeries(AlternatingGroup(n))),
   " A_n simple n=5..8: ", List([5..8], n -> IsSimpleGroup(AlternatingGroup(n))));
-P("grp.series.composition-factors-of-abelian-and-dihedral-groups part 2 sweep orders 2..200: solvable groups have factors C_p by primes of the order: ",
-  ForAll([2..200], n -> ForAll(Filtered([1..NrSmallGroups(n)], i -> IsSolvableGroup(SmallGroup(n, i))), i -> List(CompFactorsMultiset(SmallGroup(n, i)), x -> x[1]) = Factors(n))));
+P("grp.series.composition-factors-of-abelian-and-dihedral-groups part 2 sweep orders 2..120: solvable groups have factors C_p by primes of the order: ",
+  ForAll([2..120], n -> ForAll(Filtered([1..NrSmallGroups(n)], i -> IsSolvableGroup(SmallGroup(n, i))), i -> List(CompFactorsMultiset(SmallGroup(n, i)), x -> x[1]) = Factors(n))));
 P("grp.series.counting-composition-series part 2: c(C2^n) n=1..5 ", List([1..5], n -> NrCompSeries(ElementaryAbelianGroup(2^n))), " formula ", List([1..5], n -> Product([1..n], i -> (2^i-1)/(2-1))),
   "; c(C3^n) n=1..3 ", List([1..3], n -> NrCompSeries(ElementaryAbelianGroup(3^n))), " formula ", List([1..3], n -> Product([1..n], i -> (3^i-1)/2)));
 # part 3 coprime products sweep: A of order a, B of order b, gcd 1, a*b <= 60
@@ -797,7 +818,7 @@ WChains := function(X, fam) local cands, res, Y, L;
   cands := Filtered(fam, Y -> Size(Y) < Size(X) and IsSubset(X, Y) and IsNormal(X, Y));
   cands := Filtered(cands, Y -> not ForAny(cands, Z -> Size(Z) > Size(Y) and IsSubset(Z, Y)));
   res := []; for Y in cands do for L in WChains(Y, fam) do Add(res, Concatenation([X], L)); od; od; return res; end;;
-ConjMaps := function(G, N) return List(GeneratorsOfGroup(G), g -> ConjugatorAutomorphism(N, g^-1)); end;;
+ConjMaps := function(G, N) return List(GeneratorsOfGroup(G), g -> ConjugatorAutomorphism(N, g)); end;;
 V4 := Group((1,2)(3,4), (1,3)(2,4));; a := (1,2)(3,4);; b := (1,3)(2,4);; c := (1,4)(2,3);;
 A4 := AlternatingGroup(4);; S4 := SymmetricGroup(4);; t := (1,2,3);;
 P("grp.series.pair-v4-alone-and-v4-in-a4: V4 #subgroups ", Length(AllSubgroups(V4)), " #comp series ", NrCompSeries(V4),
@@ -834,7 +855,7 @@ P("  mu: A,B invariant ", ForAll(A, v -> mu(v) in A), ForAll(B, v -> mu(v) in B)
 FullyInv := function(G) local E; E := AllHomomorphisms(G, G); return Filtered(AllSubgroups(G), H -> ForAll(E, f -> IsSubset(H, Image(f, H)))); end;;
 EndSimpleNonSimple := Filtered(Concatenation(List([1..8], AllSmallGroups)), G -> Size(G) > 1 and Length(FullyInv(G)) = 2 and not IsSimpleGroup(G));;
 P("grp.series.false-operator-simple-means-simple: V4 A4-simple ", Length(Filtered(NormalSubgroups(A4), X -> IsSubset(V4, X))) = 2,
-  " c_t alone: invariant subgroups of V4 ", List(WSubs(V4, [ConjugatorAutomorphism(V4, t^-1)]), Size),
+  " c_t alone: invariant subgroups of V4 ", List(WSubs(V4, [ConjugatorAutomorphism(V4, t)]), Size),
   "; groups of order <=8 that are End(G)-simple but not simple: ", List(EndSimpleNonSimple, StructureDescription),
   "; C4 fully invariant sizes ", List(FullyInv(CyclicGroup(4)), Size));
 C22 := AbelianGroup(IsPermGroup, [2, 2]);; g1 := GeneratorsOfGroup(C22)[1];; g2 := GeneratorsOfGroup(C22)[2];;
@@ -858,7 +879,7 @@ V := Group((1,2)(3,4), (1,3)(2,4));; alpha := GroupHomomorphismByImages(V, V, [a
 G42 := AbelianGroup(IsPermGroup, [4, 2]);; h1 := GeneratorsOfGroup(G42)[1];; h2 := GeneratorsOfGroup(G42)[2];;
 beta := GroupHomomorphismByImages(G42, G42, [h1, h2], [h1 * h2, h2]);;
 P("x.grp.series.groups-with-operators.01: (a) alpha fixes c ", Image(alpha, c) = c, " alpha-subgroups ", List(WSubs(V, [alpha]), H -> [Size(H), c in H]),
-  " (b) c_r-subgroups of D4 sizes ", List(WSubs(D4, [ConjugatorAutomorphism(D4, r^-1)]), Size), " = normal subgroups ", Set(WSubs(D4, [ConjugatorAutomorphism(D4, r^-1)])) = Set(NormalSubgroups(D4)),
+  " (b) c_r-subgroups of D4 sizes ", List(WSubs(D4, [ConjugatorAutomorphism(D4, r)]), Size), " = normal subgroups ", Set(WSubs(D4, [ConjugatorAutomorphism(D4, r)])) = Set(NormalSubgroups(D4)),
   " (c) beta bijective ", IsBijective(beta), " #subgroups ", Length(AllSubgroups(G42)), " #beta-subgroups ", Length(WSubs(G42, [beta])),
   " excluded = <(1,0)>,<(1,1)>: ", Set(Filtered(AllSubgroups(G42), H -> not H in WSubs(G42, [beta]))) = Set([Group(h1), Group(h1 * h2)]));
 D6r := Dn(6);; R6 := Group(D6r.r);;

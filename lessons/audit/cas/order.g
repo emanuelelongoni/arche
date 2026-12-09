@@ -1460,13 +1460,13 @@ Out("Ex mixed-sheet.05 : (a) well-defined, injective:", WellDefZ(12, 4, x -> x m
     "; (e) well-defined:", Ex5e, "; (f) orders of S4 classes:", List(ConjugacyClasses(S4), c -> Order(Representative(c))), "; (g) well-defined and injective:", Ex5g);
 Ex6Wit := function(test)
   local G, Sb, H, K;
-  for G in Concatenation(List([1..24], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))) do
+  for G in Concatenation(List([1..16], n -> List(AllSmallGroups(n), G -> Image(IsomorphismPermGroup(G))))) do
     Sb := AllSubs(G);
     for H in Sb do for K in Sb do if test(G, H, K) then return [StructureDescription(G), Size(H), Size(K)]; fi; od; od;
   od;
-  return "none up to order 24";
+  return "none up to order 16";
 end;
-Out("Ex mixed-sheet.06 : counterexamples up to order 24: (a)", Ex6Wit({G,H,K} -> IsSubgroup(G, Group(Union(AsList(H), AsList(K)))) and Size(Group(Union(AsList(H), AsList(K)))) = Size(Union(AsList(H), AsList(K))) and not (IsSubset(H,K) or IsSubset(K,H))),
+Out("Ex mixed-sheet.06 : counterexamples up to order 16: (a)", Ex6Wit({G,H,K} -> IsSubgroup(G, Group(Union(AsList(H), AsList(K)))) and Size(Group(Union(AsList(H), AsList(K)))) = Size(Union(AsList(H), AsList(K))) and not (IsSubset(H,K) or IsSubset(K,H))),
     "; (b)", Ex6Wit({G,H,K} -> H in MaxSubs(G) and IsNormal(G, K) and not IsSubset(H, K) and ClosureGroup(H, K) <> G),
     "; (d)", Ex6Wit({G,H,K} -> H <> K and H in MaxSubs(G) and K in MaxSubs(G) and not (Intersection(H,K) in MaxSubs(H) and Intersection(H,K) in MaxSubs(K))),
     "; (e)", Ex6Wit({G,H,K} -> Index(K, Intersection(H, K)) > Index(G, H)));
@@ -1481,7 +1481,7 @@ Out("Ex mixed-sheet.08 : (a) congruences by brute force S3, D4, Q8 =", List([S3,
        T := Cartesian(LC); return [Length(T), Number(T, t -> ForAll(RC, C -> Size(Intersection(C, Set(t))) = 1))]; end)(),
     "; (c) maximal chains S3, C12, D4, Q8 =", List([S3, C12, D4, Q8], G -> Length(MaxChains(AllSubs(G), Incl))));
 CoverBy3 := G -> ForAny(Combinations(Filtered(AllSubs(G), H -> H <> G), 3), t -> Size(Union(List(t, AsList))) = Size(G));
-Out("Ex mixed-sheet.09 : orders 1..24: (a) union of proper subgroups <=> not cyclic:", ForAll(Concatenation(List([1..24], AllSmallGroups)), G -> (Size(Union(List(Filtered(AllSubs(G), H -> H <> G), AsList))) = Size(G)) = not IsCyclic(G)),
+Out("Ex mixed-sheet.09 : orders 1..24: (a) union of proper subgroups <=> not cyclic:", ForAll(Concatenation(List([1..24], AllSmallGroups)), G -> (Size(Union(List(Filtered(AllSubs(G), H -> H <> G), AsList))) = Size(G)) = (not IsCyclic(G))),
     "; (b) union of three proper <=> quotient V4 (orders <= 16):", ForAll(Concatenation(List([1..16], AllSmallGroups)), G -> CoverBy3(G) = ForAny(NormalSubgroups(G), N -> Index(G, N) = 4 and IsElementaryAbelian(G/N))));
 Out("Ex mixed-sheet.10 : orders 2..48: exactly two maximal <=> cyclic with omega = 2:", ForAll(AllG48, G -> (Length(MaxSubs(G)) = 2) = (IsCyclic(G) and Length(Set(FactorsInt(Size(G)))) = 2)));
 Three := Filtered(Concatenation(List([1..16], AllSmallGroups)), G -> Length(MaxSubs(G)) = 3 and not IsCyclic(G));

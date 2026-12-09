@@ -1,33 +1,35 @@
 # solvable: findings
 
-Cluster: `lessons/groups/solvable/`, lessons 01 to 10. GAP 4.12 with the SmallGroups library. The code is `solvable.g` in this directory. Run it with `timeout 900 gap -q solvable.g < /dev/null`. A full run of that command took 7 minutes 12 seconds of wall time (7 minutes 8 seconds of CPU time, on a machine shared with other GAP runs) and ended normally, with no GAP error. While reading the file GAP prints some "Syntax warning: Unbound global variable" notes. They come from function bodies and loops that use a global name bound later, and they do not affect the values. Lines starting `#time` print GAP's cumulative runtime in milliseconds at the end of each lesson.
+Cluster: `lessons/groups/solvable/`, lessons 01 to 10. GAP 4.12 with the SmallGroups library. The code is `solvable.g` in this directory. Run it with `timeout 900 gap -q solvable.g < /dev/null`. A full run of that command took 8 minutes 4 seconds of wall time (7 minutes 59 seconds of CPU time, on a machine shared with other GAP runs) and ended normally, with no GAP error. While reading the file GAP prints some "Syntax warning: Unbound global variable" notes. They come from function bodies and loops that use a global name bound later, and they do not affect the values. Lines starting `#time` print GAP's cumulative runtime in milliseconds at the end of each lesson.
 
 Every check prints the unit id, then a short label and the computed values. Where one computation serves several units, the line names them all, joined by ` / `; the line counts once as a claim and once for each unit named. Indented continuation lines belong to the unit above. The values were compared with the lesson text after GAP printed them; no assertion was written first and tuned.
 
-**Summary.** No discrepancy found in 335 claims across 263 units of the ten lessons. Every lesson script in `checks/*.py` runs and passes. The script comparison below found no place where a script and its lesson disagree. It was a targeted comparison, not a line-by-line audit of every script.
+**Summary.** No discrepancy found in 356 claims across 290 units of the ten lessons. Every lesson script in `checks/*.py` runs and passes. The script comparison below found no place where a script and its lesson disagree. It was a targeted comparison, not a line-by-line audit of every script.
 
 | Lesson | Claims checked | Units with a check | Units not CAS-checkable | Units not examined | Discrepancies |
 |---|---|---|---|---|---|
-| 01-commutators.md | 49 | 23 | 13 | 4 | 0 |
-| 02-derived-subgroup.md | 40 | 22 | 7 | 5 | 0 |
-| 03-derived-series.md | 28 | 20 | 14 | 4 | 0 |
-| 04-closure-properties.md | 20 | 21 | 10 | 5 | 0 |
-| 05-orders-and-symmetric-groups.md | 31 | 31 | 15 | 4 | 0 |
-| 06-minimal-normal-and-maximal-subgroups.md | 30 | 31 | 14 | 5 | 0 |
-| 07-schur-zassenhaus.md | 40 | 26 | 11 | 4 | 0 |
-| 08-hall-theorems.md | 36 | 28 | 13 | 3 | 0 |
-| 09-supersolvable-groups.md | 32 | 33 | 17 | 3 | 0 |
+| 01-commutators.md | 52 | 26 | 14 | 0 | 0 |
+| 02-derived-subgroup.md | 44 | 26 | 7 | 1 | 0 |
+| 03-derived-series.md | 30 | 23 | 15 | 0 | 0 |
+| 04-closure-properties.md | 21 | 24 | 12 | 0 | 0 |
+| 05-orders-and-symmetric-groups.md | 33 | 34 | 16 | 0 | 0 |
+| 06-minimal-normal-and-maximal-subgroups.md | 33 | 35 | 15 | 0 | 0 |
+| 07-schur-zassenhaus.md | 42 | 29 | 12 | 0 | 0 |
+| 08-hall-theorems.md | 38 | 30 | 14 | 0 | 0 |
+| 09-supersolvable-groups.md | 34 | 35 | 18 | 0 | 0 |
 | 10-mixed-sheet.md | 29 | 28 | 5 | 0 | 0 |
-| total | 335 | 263 | 119 | 37 | 0 |
+| total | 356 | 290 | 128 | 1 | 0 |
 
 **What the counts mean.**
 
 - A "claim" is one printed line. Many lines hold several numbers or a whole table, for example a list of chief series or a table of Hall subgroups. Some lines are finite sweeps of a general theorem over `AllSmallGroups`; such a line states its range, and a count of 0 failures is evidence over that range only.
 - "Units with a check" counts the distinct unit ids named on the printed lines.
 - "Not CAS-checkable" counts definitions, proofs, `prove` and `explore` exercises without a line of their own, and false statements whose witness is an infinite group ($\mathbb{Q}$, $\mathbb{Z}$, restricted direct products of the groups $P_n$, the affine group of $\mathbb{Q}$).
-- "Not examined" counts the remaining units without a line: theorems that were not swept (mostly universal properties and statements about functoriality), and `fill-step`, `find-flaw` and `order-lines` exercises without a line. These exercises were not read for computations, so priority (e) of the brief is covered only where a line exists.
+- "Not CAS-checkable" also counts the `fill-step`, `find-flaw` and `order-lines` exercises that were read and found to be arguments with no computation to check; each lesson's section names them and says why. Every such exercise of the cluster was read. Where the flaw or the missing step is a concrete computation (a witness group, a false line with a small counterexample), the exercise has a line of its own.
+- "Not examined" counts the remaining units without a line. Only one is left: the theorem `grp.solvable.abelianisation-universal-property` (lesson 02), which is finite and decidable for finite groups but was not swept.
 - Concrete numbers inside proofs (priority (d)) were checked where they repeat a number of an example, exercise or theorem sweep (derived series and derived lengths, chief series, Hall subgroups and their counts, supersolvability, orders where every group is solvable). Proof units were not read line by line, and none is counted as checked.
-- One `explore` exercise of lesson 09 (`x.grp.solvable.supersolvable-groups.13`) and several of lesson 10 have lines; they count as checked for the concrete facts printed, not for the marking of the exercise.
+- Some `prove` and `explore` exercises have lines, for example `x.grp.solvable.supersolvable-groups.13`, `x.grp.solvable.schur-zassenhaus.06` and most of lesson 10. They count as units with a check for the concrete facts or the finite sweep printed, never for the proof the exercise asks for or for its marking.
+- Every theorem of the cluster except one has a sweep or an instance on a line of its own. The sweeps of the theorems that are general statements about all groups (lesson 01's commutator criteria, the functoriality of the derived subgroup and series, the solvable residual, the reduction to simple groups, the action on a minimal normal subgroup, the abelian case of Schur–Zassenhaus) run over small orders only; each line states its range. The odd order theorem is swept over odd orders below 1000 except 729, by the library's solvability filter, which is a check of the library's data and the statement there, not of the theorem.
 
 ## Conventions used
 
@@ -41,18 +43,23 @@ Every check prints the unit id, then a short label and the computed values. Wher
 
 ## Computations dropped or limited
 
-- **Limited for run time.** A first full run took about 14 minutes of CPU time and was stopped by the 900-second timeout. These sweeps were cut, and each printed line states the range that ran:
+- **Limited for run time.** A first assembly of all ten lessons used about 14.5 minutes of CPU time (25 minutes of wall time on the loaded machine), far over the budget, and was stopped before it finished lesson 09. These sweeps were cut, and each printed line states the range that ran:
   - Lesson 01: exercise 3 (b) to odd orders up to 63 (first draft 135); the "what is true" line of exercise 9 and exercise 12 (b) to orders up to 48 (first drafts 60 and 100).
   - Lesson 04: exercise 4 to groups of order at most 48 (first draft 96).
   - Lesson 06: the sweeps for minimal normal subgroups, chief factors, and exercises 3, 5 and 17 to order 48 (first draft 64); the maximal-subgroup sweeps run to order 32, one subgroup per conjugacy class.
   - Lesson 07: the normal Hall subgroup sweep (Schur–Zassenhaus, conjugacy, counting) to orders 2 to 48 that are not prime powers (first draft 80, then 60); exercise 2 to order 48 (first draft 64); Hall subgroups in normal subgroups and quotients to order 40.
   - Lesson 08: Hall existence, containment and Sylow systems to solvable groups of order up to 48 (first draft 60); exercise 3 to 48; the Frattini argument to 36 (first draft 48); "solvable groups lacking a $p$-complement" to 60 (first draft 100).
-  - Lesson 09: the main sweep of the supersolvable theorems to solvable groups of order up to 48 (first draft 100, then 64); the closure sweeps to 32 and 48; exercise 16's search to 64.
+  - Lesson 09: the main sweep of the supersolvable theorems to solvable groups of order up to 48 (first draft 100, then 64); the closure sweeps to 32 and 48.
   - Lesson 10: the sweeps to 48 (exercise 21 (b) from 64); exercise 15 to 24; exercise 22 (b) to 32.
 - **Replaced by a construction.** Lesson 10, exercise 20 (a): a sweep calling `CharacteristicSubgroups` was too slow. The line instead builds the subgroup $E$ of the solution (the elements of order dividing $p$ in the last non-trivial derived term of $N$) and tests that it is a non-trivial elementary abelian $p$-group normal in $G$. Characteristic-ness in $N$ is therefore not tested by GAP; part (b) for $V_4$ is.
 - **Not CAS-checkable because the groups are infinite.** The witnesses of `false-solvable-has-series-with-cyclic-factors` and `false-solvable-has-composition-series` (lesson 03), `false-infinite-group-has-solvable-radical` (04), `false-infinite-p-group-is-solvable` (05), `false-infinite-abelian-minimal-normal-is-elementary` and `false-solvable-group-has-normal-subgroup-of-prime-index` (06). The finite groups $P_n$ behind the infinite products of lessons 04 and 05 were checked for $n \le 5$ (`false-infinite-product-of-solvable-is-solvable`).
 - **False alarms from bugs in my own tests,** all fixed before the final run: the gcd test for Hall subgroups above; `IsNormal` called on two separately built copies of the same dihedral group; a placeholder `true` in a first draft of lesson 10, exercise 3; and two lines that printed a literal string instead of computing (lesson 04, exercise 8, and lesson 09, exercise 13), now replaced by computations.
-- **An observation, not a discrepancy.** Lesson 09, exercise 16 gives a non-supersolvable group of order 200 that is the product of two proper normal supersolvable subgroups. A first draft swept orders 2 to 100 and found 2 ordered pairs $(A, B)$ of this kind, so smaller examples exist (between orders 65 and 100; the final sweep to 64 finds none). The lesson does not claim that 200 is the smallest order.
+- **An observation, not a discrepancy.** Lesson 09, exercise 16 gives a non-supersolvable group of order 200 that is the product of two proper normal supersolvable subgroups. The sweep of orders 2 to 100 in `solvable.g` finds one smaller group of this kind: `SmallGroup(72,40)`, $(S_3 \times S_3) \rtimes C_2$, with two normal supersolvable subgroups of order 36 (one unordered pair, printed as two ordered pairs). The lesson does not claim that 200 is the smallest order. Standalone snippet:
+
+  ```gap
+  G := SmallGroup(72, 40);; L := Filtered(NormalSubgroups(G), N -> Size(N) = 36 and IsSupersolvableGroup(N));;
+  Print(IsSupersolvableGroup(G), " ", Length(L), " ", Size(ClosureGroup(L[1], L[2])), "\n");   # false 2 72
+  ```
 
 ## Scripts (`checks/*.py`)
 
@@ -64,11 +71,13 @@ These were read only after the claims had been taken and checked. All ten script
 
 ## 01-commutators.md
 
-Checked: 49 claims in 23 units. Not CAS-checkable: 13 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 4 units. No discrepancy found in 49 claims.
+Checked: 52 claims in 26 units. Not CAS-checkable: 14 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 52 claims.
 
-Units without a check (2 definition, 1 exercise/order-lines, 4 exercise/prove, 7 proof, 3 theorem): `grp.solvable.commutator`, `grp.solvable.commutator-trivial-iff-commute`, `grp.solvable.commutator-of-subgroups`, `grp.solvable.commutator-subgroup-criteria`, `grp.solvable.normal-subgroup-without-commutators-central`, `grp.solvable.commutator-trivial-iff-commute.proof-multiply-out`, `grp.solvable.commutator-identities.proof-expand-the-definition`, `grp.solvable.commutator-subgroup-criteria.proof-check-on-generators`, `grp.solvable.normal-subgroup-without-commutators-central.proof-the-commutator-lies-in-n`, `grp.solvable.central-commutator-powers.proof-induct-on-the-exponents`, `grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism`, `grp.solvable.power-of-product-with-central-commutator.proof-move-the-xs-to-the-front`, `x.grp.solvable.commutators.02`, `x.grp.solvable.commutators.04`, `x.grp.solvable.commutators.06`, `x.grp.solvable.commutators.07`, `x.grp.solvable.commutators.10`.
+Units without a check (2 definition, 1 exercise/order-lines, 4 exercise/prove, 7 proof): `grp.solvable.commutator`, `grp.solvable.commutator-of-subgroups`, `grp.solvable.commutator-trivial-iff-commute.proof-multiply-out`, `grp.solvable.commutator-identities.proof-expand-the-definition`, `grp.solvable.commutator-subgroup-criteria.proof-check-on-generators`, `grp.solvable.normal-subgroup-without-commutators-central.proof-the-commutator-lies-in-n`, `grp.solvable.central-commutator-powers.proof-induct-on-the-exponents`, `grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism`, `grp.solvable.power-of-product-with-central-commutator.proof-move-the-xs-to-the-front`, `x.grp.solvable.commutators.02`, `x.grp.solvable.commutators.04`, `x.grp.solvable.commutators.06`, `x.grp.solvable.commutators.07`, `x.grp.solvable.commutators.10`.
 
-Not examined, though not excluded in principle: `grp.solvable.commutator-trivial-iff-commute` (theorem), `grp.solvable.commutator-subgroup-criteria` (theorem), `grp.solvable.normal-subgroup-without-commutators-central` (theorem), `x.grp.solvable.commutators.10` (exercise/order-lines).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.commutators.10` (exercise/order-lines): read; the ordering is an argument, and its formulas $(xy)^n = x^n y^n d^{n(n-1)/2}$ and $[y^n,x] = d^n$ are swept under `grp.solvable.power-of-product-with-central-commutator` and `grp.solvable.central-commutator-powers`.
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -121,6 +130,9 @@ Not examined, though not excluded in principle: `grp.solvable.commutator-trivial
 | x.grp.solvable.commutators.15 |  | n=6 \|<x,y>\| in Heis(Z/6)=216 n^3=216 [x,y] central true #elements of order 2 5 ((C3 x C3) : C3) x D8 | agrees |
 | x.grp.solvable.commutators.16 | smallest order with a witness (sweep 1..24) | [ 24, [ 24, 12 ], "S4" ]; S4 x=(1,2,3,4),y=(1,3): xyx^-1=(2,4) c=(1,3)(2,4) =x^2 true cy=yc true (1,2)c(1,2)=(1,4)(2,3) #groups of order 24 with a witness 1 | agrees |
 | grp.solvable.central-commutator-powers / grp.solvable.power-of-product-with-central-commutator | failures over orders 1..32, exponents -3..3 / -4..4 | 0 | agrees |
+| grp.solvable.commutator-trivial-iff-commute | groups of order 1..24, all pairs | ab = [a,b]ba and ([a,b]=e iff ab=ba) failures 0, abelian iff all commutators e failures 0 | agrees |
+| grp.solvable.commutator-subgroup-criteria | all ordered pairs (H,K) of subgroups of groups of order 1..16 (10682 pairs) | failures of (a)..(f) [ 0, 0, 0, 0, 0, 0 ] | agrees |
+| grp.solvable.normal-subgroup-without-commutators-central | groups of order 1..32, normal N meeting the commutators only in e but not central | 0 | agrees |
 
 ### Discrepancies
 
@@ -128,11 +140,11 @@ None found.
 
 ## 02-derived-subgroup.md
 
-Checked: 40 claims in 22 units. Not CAS-checkable: 7 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 5 units. No discrepancy found in 40 claims.
+Checked: 44 claims in 26 units. Not CAS-checkable: 7 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 1 units. No discrepancy found in 44 claims.
 
-Units without a check (3 definition, 1 exercise/fill-step, 1 exercise/order-lines, 4 proof, 3 theorem): `grp.solvable.derived-subgroup`, `grp.solvable.abelian-quotient-criterion`, `grp.solvable.derived-subgroup-functorial`, `grp.solvable.abelianisation`, `grp.solvable.abelianisation-universal-property`, `grp.solvable.perfect-group`, `grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient`, `grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels`, `grp.solvable.derived-subgroup-functorial.proof-image-of-generators`, `grp.solvable.abelianisation-universal-property.proof-kernel-contains-commutators`, `x.grp.solvable.derived-subgroup.02`, `x.grp.solvable.derived-subgroup.07`.
+Units without a check (3 definition, 4 proof, 1 theorem): `grp.solvable.derived-subgroup`, `grp.solvable.abelianisation`, `grp.solvable.abelianisation-universal-property`, `grp.solvable.perfect-group`, `grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient`, `grp.solvable.abelian-quotient-criterion.proof-intersect-all-abelian-kernels`, `grp.solvable.derived-subgroup-functorial.proof-image-of-generators`, `grp.solvable.abelianisation-universal-property.proof-kernel-contains-commutators`.
 
-Not examined, though not excluded in principle: `grp.solvable.abelian-quotient-criterion` (theorem), `grp.solvable.derived-subgroup-functorial` (theorem), `grp.solvable.abelianisation-universal-property` (theorem), `x.grp.solvable.derived-subgroup.02` (exercise/fill-step), `x.grp.solvable.derived-subgroup.07` (exercise/order-lines).
+Not examined, though not excluded in principle: `grp.solvable.abelianisation-universal-property` (theorem).
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -176,6 +188,10 @@ Not examined, though not excluded in principle: `grp.solvable.abelian-quotient-c
 | x.grp.solvable.derived-subgroup.14 | conjecture sweep orders 1..64 | non-abelian Dedekind groups 8, without a Q8 subgroup 0; candidates D5,D6,A4,Dic3,D7 Dedekind? [ false, false, false, false, false ] aba^-1=(2,3)(4,5,6,7) A4: (1,2,3)(1,2)(3,4)(1,2,3)^-1=(1,4)(2,3); Q8xC4 Dedekind false Q8xC2 true Q8xC3 true | agrees |
 | x.grp.solvable.derived-subgroup.09 | (b) G/Z abelian => exp(G') \| exp(G/Z), failures over orders 1..64 | 0 | agrees |
 | x.grp.solvable.derived-subgroup.08 | N normal, N cap G' = 1 => N <= Z(G) and Z(G/N)=Z(G)/N, failures over orders 1..48 | 0; D4: Z(D4/Z(D4)) order 4 | agrees |
+| x.grp.solvable.derived-subgroup.02 | [g,h]h = ghg^-1 for all g,h in S4 (lesson product) | true | agrees |
+| x.grp.solvable.derived-subgroup.07 | line F | [b,a] = [a,b]^-1 for all a,b in S4 true; pairs with [b,a] <> [a,b]: 288 of 576; e.g. [(1,2),(1,2,3)]=(1,2,3) [(1,2,3),(1,2)]=(1,3,2) | agrees |
+| grp.solvable.abelian-quotient-criterion / grp.solvable.derived-subgroup-functorial | groups of order 1..32 | G' not normal 0, (G/N abelian iff G' <= N) failures 0, H >= G' not normal or G/H not abelian 0, (G/N)' <> image of G' or H' not in G' 0 | agrees |
+| grp.solvable.abelian-quotient-criterion | part 4 | (G x H)' = G' x H' for all G, H of order <= 8, failures 0 | agrees |
 
 ### Discrepancies
 
@@ -183,13 +199,15 @@ None found.
 
 ## 03-derived-series.md
 
-Checked: 28 claims in 20 units. Not CAS-checkable: 14 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 4 units. No discrepancy found in 28 claims.
+Checked: 30 claims in 23 units. Not CAS-checkable: 15 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 30 claims.
 
-Units without a check (3 definition, 1 exercise/find-flaw, 2 exercise/prove, 2 false-statement, 7 proof, 3 theorem): `grp.solvable.derived-series`, `grp.solvable.derived-series-functorial`, `grp.solvable.derived-series-descends-fastest`, `grp.solvable.solvable-group`, `grp.solvable.metabelian-group`, `grp.solvable.solvable-simple-is-prime-order`, `grp.solvable.derived-series-functorial.proof-image-of-a-commutator`, `grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic`, `grp.solvable.derived-series-descends-fastest.proof-induct-down-the-series`, `grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest`, `grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order`, `grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal`, `grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series`, `grp.solvable.false-solvable-has-series-with-cyclic-factors`, `grp.solvable.false-solvable-has-composition-series`, `x.grp.solvable.derived-series.09`, `x.grp.solvable.derived-series.12`, `x.grp.solvable.derived-series.13`.
+Units without a check (3 definition, 1 exercise/find-flaw, 2 exercise/prove, 2 false-statement, 7 proof): `grp.solvable.derived-series`, `grp.solvable.solvable-group`, `grp.solvable.metabelian-group`, `grp.solvable.derived-series-functorial.proof-image-of-a-commutator`, `grp.solvable.derived-series-functorial.proof-characteristic-in-characteristic`, `grp.solvable.derived-series-descends-fastest.proof-induct-down-the-series`, `grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest`, `grp.solvable.solvable-equivalent-definitions.proof-refine-abelian-factors-to-prime-order`, `grp.solvable.solvable-simple-is-prime-order.proof-derived-subgroup-is-normal`, `grp.solvable.solvable-simple-is-prime-order.proof-shortest-abelian-series`, `grp.solvable.false-solvable-has-series-with-cyclic-factors`, `grp.solvable.false-solvable-has-composition-series`, `x.grp.solvable.derived-series.09`, `x.grp.solvable.derived-series.12`, `x.grp.solvable.derived-series.13`.
 
 Of these, false statements with an infinite witness (not CAS-checkable): `grp.solvable.false-solvable-has-series-with-cyclic-factors`, `grp.solvable.false-solvable-has-composition-series`.
 
-Not examined, though not excluded in principle: `grp.solvable.derived-series-functorial` (theorem), `grp.solvable.derived-series-descends-fastest` (theorem), `grp.solvable.solvable-simple-is-prime-order` (theorem), `x.grp.solvable.derived-series.09` (exercise/find-flaw).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.derived-series.09` (exercise/find-flaw): read; argument only, about the infinite groups $\mathbb{Z}$ and $\mathbb{Z}/2 \times \mathbb{Z}$.
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -221,6 +239,8 @@ Not examined, though not excluded in principle: `grp.solvable.derived-series-fun
 | x.grp.solvable.derived-series.14 | h u_x h^-1 = u_{tx} and [h,u_x]=u_{(t-1)x} for all t<>0,1, x in GF(q), q=3,4,5,7 | true | agrees |
 | x.grp.solvable.derived-series.15 | (a) DL B_n over GF(3), n=2..5 | [ 2, 3, 3, 4 ] over GF(4) n=2..4: [ 2, 3, 3 ] U_n over GF(3) n=2..6: [ 1, 2, 2, 3, 3 ] ceil(log2 n): [ 1, 2, 2, 3, 3 ]; (d) U_n over GF(2) n=2..8: [ 1, 2, 2, 3, 3, 3, 3 ] ceil(log2 n) [ 1, 2, 2, 3, 3, 3, 3 ]; nilpotency class of U_n(GF(3)) n=2..5: [ 1, 2, 3, 4 ] | agrees |
 | grp.solvable.solvable-equivalent-definitions | (a) <=> (c) (one composition series from GAP), disagreements over orders 1..63 and 120 | 0 | agrees |
+| grp.solvable.derived-series-functorial / grp.solvable.derived-series-descends-fastest | groups of order 1..24 | f(G^(i)) <> f(G)^(i) for quotient maps 0, H^(i) not in G^(i) (subgroup classes) 0, a chief, composition or abelian-factor lower central series with G^(i) not in G_i (solvable G) 0 | agrees |
+| grp.solvable.solvable-simple-is-prime-order | simple groups of order 2..120 and 168 [n, solvable, n prime, perfect or abelian] with solvable <> n prime | [  ]; non-abelian ones [ [ 60, false, false, true ], [ 168, false, false, true ] ]; all perfect or abelian true | agrees |
 
 ### Discrepancies
 
@@ -228,13 +248,15 @@ None found.
 
 ## 04-closure-properties.md
 
-Checked: 20 claims in 21 units. Not CAS-checkable: 10 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 5 units. No discrepancy found in 20 claims.
+Checked: 21 claims in 24 units. Not CAS-checkable: 12 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 21 claims.
 
-Units without a check (1 exercise/fill-step, 1 exercise/order-lines, 2 exercise/prove, 1 false-statement, 7 proof, 3 theorem): `grp.solvable.products-of-solvable-groups`, `grp.solvable.solvable-residual`, `grp.solvable.nonsolvable-section-criterion`, `grp.solvable.closure-properties.proof-derived-series-functorial`, `grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series`, `grp.solvable.products-of-solvable-groups.proof-componentwise-commutators`, `grp.solvable.products-of-solvable-groups.proof-by-extensions`, `grp.solvable.solvable-radical.proof-largest-order`, `grp.solvable.solvable-residual.proof-chain-stabilises`, `grp.solvable.nonsolvable-section-criterion.proof-simple-sections`, `grp.solvable.false-infinite-group-has-solvable-radical`, `x.grp.solvable.closure-properties.03`, `x.grp.solvable.closure-properties.06`, `x.grp.solvable.closure-properties.07`, `x.grp.solvable.closure-properties.09`.
+Units without a check (1 exercise/fill-step, 1 exercise/order-lines, 2 exercise/prove, 1 false-statement, 7 proof): `grp.solvable.closure-properties.proof-derived-series-functorial`, `grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series`, `grp.solvable.products-of-solvable-groups.proof-componentwise-commutators`, `grp.solvable.products-of-solvable-groups.proof-by-extensions`, `grp.solvable.solvable-radical.proof-largest-order`, `grp.solvable.solvable-residual.proof-chain-stabilises`, `grp.solvable.nonsolvable-section-criterion.proof-simple-sections`, `grp.solvable.false-infinite-group-has-solvable-radical`, `x.grp.solvable.closure-properties.03`, `x.grp.solvable.closure-properties.06`, `x.grp.solvable.closure-properties.07`, `x.grp.solvable.closure-properties.09`.
 
 Of these, false statements with an infinite witness (not CAS-checkable): `grp.solvable.false-infinite-group-has-solvable-radical`.
 
-Not examined, though not excluded in principle: `grp.solvable.products-of-solvable-groups` (theorem), `grp.solvable.solvable-residual` (theorem), `grp.solvable.nonsolvable-section-criterion` (theorem), `x.grp.solvable.closure-properties.03` (exercise/fill-step), `x.grp.solvable.closure-properties.09` (exercise/order-lines).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.closure-properties.03` (exercise/fill-step): read; argument only (the identity $f([x,y]) = [f(x), f(y)]$ is swept for quotient maps under `grp.solvable.derived-series-functorial`); `x.grp.solvable.closure-properties.09` (exercise/order-lines): read; argument only (the bound it proves is swept under `grp.solvable.closure-properties`).
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -258,6 +280,7 @@ Not examined, though not excluded in principle: `grp.solvable.products-of-solvab
 | x.grp.solvable.closure-properties.14 | groups of order 2m, m odd, 2m<=238 | 309, not solvable: 0; reflection by left multiplication [sign, #2-cycles]: D5 [ -1, 5 ] D15 [ -1, 15 ] | agrees |
 | x.grp.solvable.closure-properties.15 | nonsolvable groups above without a non-trivial perfect subgroup | 0; groups of order <=48 (all solvable) with one: 0 | agrees |
 | grp.solvable.closure-properties | dl bounds for subgroups, quotients, extensions, failures over orders 1..32 | 0 | agrees |
+| grp.solvable.products-of-solvable-groups / grp.solvable.solvable-residual / grp.solvable.nonsolvable-section-criterion | dl(G x H) <> max for \|G\|,\|H\| <= 8 | 0; HK not a subgroup of the right order or dl(HK) > dl(H)+dl(K) (H subgroup class, K normal, \|G\| <= 20): 0; groups of order <= 24 and non-solvable groups of order 60, 120 where G^(inf) is not perfect, not the least normal N with G/N solvable, misses a perfect subgroup, or (solvable iff composition factors of prime order) fails: 0 | agrees |
 
 ### Discrepancies
 
@@ -265,13 +288,15 @@ None found.
 
 ## 05-orders-and-symmetric-groups.md
 
-Checked: 31 claims in 31 units. Not CAS-checkable: 15 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 4 units. No discrepancy found in 31 claims.
+Checked: 33 claims in 34 units. Not CAS-checkable: 16 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 33 claims.
 
-Units without a check (1 exercise/fill-step, 2 exercise/prove, 1 false-statement, 12 proof, 3 theorem): `grp.solvable.solvable-orders-reduce-to-simple`, `grp.solvable.feit-thompson`, `grp.solvable.odd-order-equivalent-forms`, `grp.solvable.p-groups-solvable.proof-induct-through-the-centre`, `grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order`, `grp.solvable.orders-pq-p2q-pqr-solvable.proof-normal-sylow-and-small-quotient`, `grp.solvable.solvable-orders-reduce-to-simple.proof-induct-on-the-order`, `grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order`, `grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple`, `grp.solvable.an-perfect.proof-three-cycle-identity`, `grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an`, `grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor`, `grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients`, `grp.solvable.smallest-nonsolvable-group.proof-reduce-to-a-simple-group-of-order-60`, `grp.solvable.odd-order-equivalent-forms.proof-apply-the-reduction`, `grp.solvable.false-infinite-p-group-is-solvable`, `x.grp.solvable.orders-and-symmetric-groups.02`, `x.grp.solvable.orders-and-symmetric-groups.09`, `x.grp.solvable.orders-and-symmetric-groups.14`.
+Units without a check (1 exercise/fill-step, 2 exercise/prove, 1 false-statement, 12 proof): `grp.solvable.p-groups-solvable.proof-induct-through-the-centre`, `grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order`, `grp.solvable.orders-pq-p2q-pqr-solvable.proof-normal-sylow-and-small-quotient`, `grp.solvable.solvable-orders-reduce-to-simple.proof-induct-on-the-order`, `grp.solvable.order-below-60-solvable.proof-composition-factors-have-smaller-order`, `grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple`, `grp.solvable.an-perfect.proof-three-cycle-identity`, `grp.solvable.sn-not-solvable.proof-derived-series-stalls-at-an`, `grp.solvable.sn-not-solvable.proof-an-is-a-simple-composition-factor`, `grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients`, `grp.solvable.smallest-nonsolvable-group.proof-reduce-to-a-simple-group-of-order-60`, `grp.solvable.odd-order-equivalent-forms.proof-apply-the-reduction`, `grp.solvable.false-infinite-p-group-is-solvable`, `x.grp.solvable.orders-and-symmetric-groups.02`, `x.grp.solvable.orders-and-symmetric-groups.09`, `x.grp.solvable.orders-and-symmetric-groups.14`.
 
 Of these, false statements with an infinite witness (not CAS-checkable): `grp.solvable.false-infinite-p-group-is-solvable`.
 
-Not examined, though not excluded in principle: `grp.solvable.solvable-orders-reduce-to-simple` (theorem), `grp.solvable.feit-thompson` (theorem), `grp.solvable.odd-order-equivalent-forms` (theorem), `x.grp.solvable.orders-and-symmetric-groups.09` (exercise/fill-step).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.orders-and-symmetric-groups.09` (exercise/fill-step): read; argument only (the facts it uses are printed under `grp.solvable.smallest-nonsolvable-group` and `grp.solvable.solvable-orders-reduce-to-simple`).
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -306,6 +331,8 @@ Not examined, though not excluded in principle: `grp.solvable.solvable-orders-re
 | x.grp.solvable.orders-and-symmetric-groups.17 | non-solvable groups of order 63,66,88,96,150,156,165,168 | [ 0, 0, 0, 0, 0, 0, 0, 1 ] n_11 order 88 [ 1 ] n_13 order 156 [ 1 ] n_2 order 96 [ 1, 3 ] n_7 order 168 [ 1, 8 ] | agrees |
 | x.grp.solvable.orders-and-symmetric-groups.18 |  | S4 class of (1,2,3) 8 Sylow2 = <(1,2,3,4),(1,3)> centre Group( [ (1,3)(2,4) ] ) class of (1,3)(2,4) 3 A5 class sizes [ 1, 12, 12, 15, 20 ] | agrees |
 | x.grp.solvable.orders-and-symmetric-groups.18 | (a) sweep orders <=200 with two prime divisors, both choices of q | failures 0 | agrees |
+| grp.solvable.solvable-orders-reduce-to-simple | n <= 200 with a non-solvable group [ 60, 120, 168, 180 ], with a non-abelian simple group [ 60, 168 ]; S = divisors of N, N <= 200 | (1) <> (2) for 0 N; S = {1..m}, m <= 200: (1) <> (2) for 0 m | agrees |
+| grp.solvable.feit-thompson / grp.solvable.odd-order-equivalent-forms | odd orders <= 999 (except 729) with a non-solvable group | [  ]; non-abelian simple groups of order <= 200: even order and an involution [ [ [ 60, true, true ] ], [ [ 168, true, true ] ] ] | agrees |
 
 ### Discrepancies
 
@@ -313,13 +340,15 @@ None found.
 
 ## 06-minimal-normal-and-maximal-subgroups.md
 
-Checked: 30 claims in 31 units. Not CAS-checkable: 14 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 5 units. No discrepancy found in 30 claims.
+Checked: 33 claims in 35 units. Not CAS-checkable: 15 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 33 claims.
 
-Units without a check (1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 1 exercise/prove, 2 false-statement, 11 proof, 2 theorem): `grp.solvable.nontrivial-normal-p-subgroup`, `grp.solvable.minimal-normal-irreducible-action`, `grp.solvable.abelian-minimal-normal-prime-exponent.proof-elements-of-order-dividing-p`, `grp.solvable.abelian-minimal-normal-prime-exponent.proof-pth-powers-form-a-proper-subgroup`, `grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal`, `grp.solvable.minimal-normal-elementary-abelian.proof-product-of-simple-groups`, `grp.solvable.nontrivial-normal-p-subgroup.proof-smallest-normal-subgroup-and-last-derived-term`, `grp.solvable.minimal-normal-irreducible-action.proof-invariant-subspaces-are-normal-subgroups`, `grp.solvable.chief-factors-elementary-abelian.proof-chief-factors-are-minimal-normal`, `grp.solvable.maximal-normal-prime-index.proof-simple-solvable-quotient`, `grp.solvable.maximal-subgroup-complements-minimal-normal.proof-intersection-is-normal`, `grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup`, `grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core`, `grp.solvable.false-infinite-abelian-minimal-normal-is-elementary`, `grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.06`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.07`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.08`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.15`.
+Units without a check (1 exercise/fill-step, 1 exercise/prove, 2 false-statement, 11 proof): `grp.solvable.abelian-minimal-normal-prime-exponent.proof-elements-of-order-dividing-p`, `grp.solvable.abelian-minimal-normal-prime-exponent.proof-pth-powers-form-a-proper-subgroup`, `grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal`, `grp.solvable.minimal-normal-elementary-abelian.proof-product-of-simple-groups`, `grp.solvable.nontrivial-normal-p-subgroup.proof-smallest-normal-subgroup-and-last-derived-term`, `grp.solvable.minimal-normal-irreducible-action.proof-invariant-subspaces-are-normal-subgroups`, `grp.solvable.chief-factors-elementary-abelian.proof-chief-factors-are-minimal-normal`, `grp.solvable.maximal-normal-prime-index.proof-simple-solvable-quotient`, `grp.solvable.maximal-subgroup-complements-minimal-normal.proof-intersection-is-normal`, `grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup`, `grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core`, `grp.solvable.false-infinite-abelian-minimal-normal-is-elementary`, `grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.08`, `x.grp.solvable.minimal-normal-and-maximal-subgroups.15`.
 
 Of these, false statements with an infinite witness (not CAS-checkable): `grp.solvable.false-infinite-abelian-minimal-normal-is-elementary`, `grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index`.
 
-Not examined, though not excluded in principle: `grp.solvable.nontrivial-normal-p-subgroup` (theorem), `grp.solvable.minimal-normal-irreducible-action` (theorem), `x.grp.solvable.minimal-normal-and-maximal-subgroups.06` (exercise/find-flaw), `x.grp.solvable.minimal-normal-and-maximal-subgroups.07` (exercise/order-lines), `x.grp.solvable.minimal-normal-and-maximal-subgroups.08` (exercise/fill-step).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.minimal-normal-and-maximal-subgroups.08` (exercise/fill-step): read; argument only.
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -353,6 +382,9 @@ Not examined, though not excluded in principle: `grp.solvable.nontrivial-normal-
 | x.grp.solvable.minimal-normal-and-maximal-subgroups.16 |  | SL(2,3) maximal [index, structure] [ [ [ 3, "Q8" ], 1 ], [ [ 4, "C6" ], 4 ] ] element orders [ [ 1, 1 ], [ 2, 1 ], [ 3, 8 ], [ 4, 6 ], [ 6, 8 ] ] minimal normal [ 2 ] subgroups of order 12 0 SL/Z maximal indices [ [ 3, 1 ], [ 4, 4 ] ] | agrees |
 | x.grp.solvable.minimal-normal-and-maximal-subgroups.17 | (c) minimal normal N of order >= p^2 with [G:C_G(N)] a power of p (incl. 1), orders 2..48 | 0 (b) p-groups <=64 with a minimal normal subgroup not of order p or not central: 0 A4: [A4:C(V4)] 3 | agrees |
 | x.grp.solvable.minimal-normal-and-maximal-subgroups.18 | groups 2..32, minimal normal N | 'in every maximal' and 'has a complement' both or neither: 0; Q8: {±1} in every maximal true; S4: V4 not in Stab(4) true | agrees |
+| x.grp.solvable.minimal-normal-and-maximal-subgroups.06 |  | A5 minimal normal in S5 true M = Stab(5) maximal true M cap A5 = A4 true normal in A5 false [G:M] 5 \|N\| 60 | agrees |
+| x.grp.solvable.minimal-normal-and-maximal-subgroups.07 | line D | C6' order 1 maximal normal subgroup orders of C6 [ 2, 3 ] | agrees |
+| grp.solvable.nontrivial-normal-p-subgroup / grp.solvable.minimal-normal-irreducible-action | solvable groups of order 2..32 | G^(dl-1) not non-trivial abelian normal 0; elementary abelian normal N with (G acts irreducibly on N) <> (N minimal normal) 0 | agrees |
 
 ### Discrepancies
 
@@ -360,11 +392,13 @@ None found.
 
 ## 07-schur-zassenhaus.md
 
-Checked: 40 claims in 26 units. Not CAS-checkable: 11 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 4 units. No discrepancy found in 40 claims.
+Checked: 42 claims in 29 units. Not CAS-checkable: 12 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 42 claims.
 
-Units without a check (1 definition, 1 exercise/fill-step, 1 exercise/order-lines, 3 exercise/prove, 7 proof, 2 theorem): `grp.solvable.hall-subgroup`, `grp.solvable.complement-of-normal-hall-subgroup-by-order`, `grp.solvable.schur-zassenhaus-abelian-case`, `grp.solvable.complement-of-normal-hall-subgroup-by-order.proof-squeeze-the-intersection`, `grp.solvable.normal-hall-subgroup-unique.proof-orders-in-the-quotient`, `grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients.proof-the-index-divides-the-index`, `grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section`, `grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals`, `grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument`, `grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow`, `x.grp.solvable.schur-zassenhaus.07`, `x.grp.solvable.schur-zassenhaus.10`, `x.grp.solvable.schur-zassenhaus.12`, `x.grp.solvable.schur-zassenhaus.13`, `x.grp.solvable.schur-zassenhaus.16`.
+Units without a check (1 definition, 1 exercise/fill-step, 3 exercise/prove, 7 proof): `grp.solvable.hall-subgroup`, `grp.solvable.complement-of-normal-hall-subgroup-by-order.proof-squeeze-the-intersection`, `grp.solvable.normal-hall-subgroup-unique.proof-orders-in-the-quotient`, `grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients.proof-the-index-divides-the-index`, `grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section`, `grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals`, `grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument`, `grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow`, `x.grp.solvable.schur-zassenhaus.07`, `x.grp.solvable.schur-zassenhaus.12`, `x.grp.solvable.schur-zassenhaus.13`, `x.grp.solvable.schur-zassenhaus.16`.
 
-Not examined, though not excluded in principle: `grp.solvable.complement-of-normal-hall-subgroup-by-order` (theorem), `grp.solvable.schur-zassenhaus-abelian-case` (theorem), `x.grp.solvable.schur-zassenhaus.10` (exercise/order-lines), `x.grp.solvable.schur-zassenhaus.12` (exercise/fill-step).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.schur-zassenhaus.12` (exercise/fill-step): read; argument only (Dedekind's law).
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -408,6 +442,8 @@ Not examined, though not excluded in principle: `grp.solvable.complement-of-norm
 | x.grp.solvable.schur-zassenhaus.14 |  | smallest witness (sweep 1..24) [ 24, [ 24, 3 ], "SL(2,3)" ] all witnesses of order 24 [ "SL(2,3)" ] \|Aut(D8)\| 8 Aut(Q8) has order-3 elements true | agrees |
 | x.grp.solvable.schur-zassenhaus.15 |  | (a) D4 [\|N\|, contains r, #complements, #classes] [ [ 2, false, 0, 0 ], [ 4, false, 2, 1 ], [ 4, false, 2, 1 ], [ 4, true, 4, 2 ] ] r(rs)r^-1 = r^3 s true (b) E8, N of order 2: complements 4 Hom(E8/N, N) 4 | agrees |
 | x.grp.solvable.schur-zassenhaus.17 | S3xC3, H=<((1,2),0)> | normal false \|N_G(H)\| 6 N_G(H) = H x C3 true | agrees |
+| x.grp.solvable.schur-zassenhaus.10 | line Y | G = C7 x S3 x C5, \|N\| 42 N = C7 x S3 C7 x S3 index 5 P normal in G true Z(P) = P true N/Z S3 abelian false | agrees |
+| grp.solvable.complement-of-normal-hall-subgroup-by-order / grp.solvable.schur-zassenhaus-abelian-case | groups of non-prime-power order 2..36 | subgroups of order m that are not complements 0; abelian normal Hall N (103): not exactly one class of complements 0, complements not all N-conjugate 0 | agrees |
 
 ### Discrepancies
 
@@ -415,11 +451,13 @@ None found.
 
 ## 08-hall-theorems.md
 
-Checked: 36 claims in 28 units. Not CAS-checkable: 13 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 3 units. No discrepancy found in 36 claims.
+Checked: 38 claims in 30 units. Not CAS-checkable: 14 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 38 claims.
 
-Units without a check (2 definition, 1 exercise/fill-step, 2 exercise/order-lines, 4 exercise/prove, 7 proof): `grp.solvable.p-complement`, `grp.solvable.sylow-system`, `grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus`, `grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument`, `grp.solvable.hall-containment.proof-conjugate-inside-km`, `grp.solvable.hall-frattini-argument.proof-conjugacy-in-n`, `grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply`, `grp.solvable.sylow-systems-exist.proof-intersect-p-complements`, `grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside`, `x.grp.solvable.hall-theorems.04`, `x.grp.solvable.hall-theorems.05`, `x.grp.solvable.hall-theorems.06`, `x.grp.solvable.hall-theorems.13`, `x.grp.solvable.hall-theorems.14`, `x.grp.solvable.hall-theorems.15`, `x.grp.solvable.hall-theorems.17`.
+Units without a check (2 definition, 1 exercise/order-lines, 4 exercise/prove, 7 proof): `grp.solvable.p-complement`, `grp.solvable.sylow-system`, `grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus`, `grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument`, `grp.solvable.hall-containment.proof-conjugate-inside-km`, `grp.solvable.hall-frattini-argument.proof-conjugacy-in-n`, `grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply`, `grp.solvable.sylow-systems-exist.proof-intersect-p-complements`, `grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside`, `x.grp.solvable.hall-theorems.04`, `x.grp.solvable.hall-theorems.13`, `x.grp.solvable.hall-theorems.14`, `x.grp.solvable.hall-theorems.15`, `x.grp.solvable.hall-theorems.17`.
 
-Not examined, though not excluded in principle: `x.grp.solvable.hall-theorems.05` (exercise/fill-step), `x.grp.solvable.hall-theorems.06` (exercise/order-lines), `x.grp.solvable.hall-theorems.17` (exercise/order-lines).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.hall-theorems.17` (exercise/order-lines): read; argument only (line b is the general fact that a Hall $\pi$-subgroup meets a normal $p$-subgroup trivially for $p \notin \pi$; line g refers to exercise 11).
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -459,6 +497,8 @@ Not examined, though not excluded in principle: `x.grp.solvable.hall-theorems.05
 | grp.solvable.hall-existence / grp.solvable.hall-containment / grp.solvable.sylow-systems-exist | solvable groups of order 2..48 | Hall pi-subgroups not exactly one class 0, pi-subgroup in no Hall pi-subgroup 0, Sylow systems missing or not one orbit 0 | agrees |
 | grp.solvable.hall-frattini-argument | failures G = N N_G(H), groups of order <=36 (all solvable) | 0 | agrees |
 | grp.solvable.hall-converse / grp.solvable.hall-subgroups-from-p-complements | non-solvable groups of order 60,120,168,180 with the primes lacking a p-complement | [ [ 60, 5, [ 2, 3 ] ], [ 120, 5, [ 2, 3 ] ], [ 120, 34, [ 2, 3 ] ], [ 120, 35, [ 2, 3 ] ], [ 168, 42, [ 3 ] ], [ 180, 19, [ 2, 3 ] ] ]; solvable groups <=60 lacking some p-complement: 0 | agrees |
+| x.grp.solvable.hall-theorems.05 | solvable groups of order 2..48, pairs p<q | [G : H_p cap H_q] <> n_p n_q in 0 of 173 | agrees |
+| x.grp.solvable.hall-theorems.06 | line B | N = A4, H = <(1,2,3)> Hall {3}-subgroup of N true normal in S4 false G = N N_G(H) true | agrees |
 
 ### Discrepancies
 
@@ -466,11 +506,13 @@ None found.
 
 ## 09-supersolvable-groups.md
 
-Checked: 32 claims in 33 units. Not CAS-checkable: 17 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 3 units. No discrepancy found in 32 claims.
+Checked: 34 claims in 35 units. Not CAS-checkable: 18 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 34 claims.
 
-Units without a check (1 definition, 1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 4 exercise/prove, 12 proof): `grp.solvable.supersolvable-group`, `grp.solvable.supersolvable-chief-factors.proof-restrict-and-project`, `grp.solvable.supersolvable-chief-factors.proof-refine-and-compare`, `grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series`, `grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre`, `grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central`, `grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order`, `grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors`, `grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime`, `grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor`, `grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series`, `grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus`, `grp.solvable.supersolvable-subgroups-of-every-order.proof-sylow-tower-and-a-complement`, `x.grp.solvable.supersolvable-groups.02`, `x.grp.solvable.supersolvable-groups.05`, `x.grp.solvable.supersolvable-groups.08`, `x.grp.solvable.supersolvable-groups.09`, `x.grp.solvable.supersolvable-groups.10`, `x.grp.solvable.supersolvable-groups.14`, `x.grp.solvable.supersolvable-groups.15`.
+Units without a check (1 definition, 1 exercise/fill-step, 4 exercise/prove, 12 proof): `grp.solvable.supersolvable-group`, `grp.solvable.supersolvable-chief-factors.proof-restrict-and-project`, `grp.solvable.supersolvable-chief-factors.proof-refine-and-compare`, `grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series`, `grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre`, `grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central`, `grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order`, `grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors`, `grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime`, `grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor`, `grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series`, `grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus`, `grp.solvable.supersolvable-subgroups-of-every-order.proof-sylow-tower-and-a-complement`, `x.grp.solvable.supersolvable-groups.02`, `x.grp.solvable.supersolvable-groups.05`, `x.grp.solvable.supersolvable-groups.10`, `x.grp.solvable.supersolvable-groups.14`, `x.grp.solvable.supersolvable-groups.15`.
 
-Not examined, though not excluded in principle: `x.grp.solvable.supersolvable-groups.08` (exercise/find-flaw), `x.grp.solvable.supersolvable-groups.09` (exercise/order-lines), `x.grp.solvable.supersolvable-groups.10` (exercise/fill-step).
+Read and found to be arguments without a computation to check (counted as not CAS-checkable): `x.grp.solvable.supersolvable-groups.10` (exercise/fill-step): read; argument only.
+
+Not examined, though not excluded in principle: none.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -501,11 +543,13 @@ Not examined, though not excluded in principle: `x.grp.solvable.supersolvable-gr
 | x.grp.solvable.supersolvable-groups.12 |  | [q, \|AGL1\|, SS] [ [ 2, 2, true ], [ 3, 6, true ], [ 4, 12, false ], [ 5, 20, true ], [ 7, 42, true ], [ 8, 56, false ], [ 9, 72, false ], [ 11, 110, true ], [ 13, 156, true ], [ 16, 240, false ], [ 25, 600, false ], [ 27, 702, false ] ] AGL1(4) = A4 A4 even true | agrees |
 | x.grp.solvable.supersolvable-groups.13 | S4 (L), (S) | [ true, false ] A4 (R), (L): [ true, false ] A4 subgroups of order 6: 0; groups of order <=60: (S) without (L) 0, (L) without (R) 0 | agrees |
 | x.grp.solvable.supersolvable-groups.16 |  | i^2=j^2=-I true ij true ji=-ij true <i,j> Q8 \|G\| 200 \|A\|,\|B\| [ 100, 100 ] normal [ true, true ] \|A cap B\| 50 SS A,B,G [ true, true, false ] minimal normal orders of G [ 25 ] j(1,2)=2(1,2) true | agrees |
-| x.grp.solvable.supersolvable-groups.16 | groups of order 2..64 | ordered pairs (A,B) of proper normal SS subgroups with non-SS G = AB: 0 (lesson's example has order 200; no claim of minimality) | agrees |
+| x.grp.solvable.supersolvable-groups.16 | groups of order 2..100 | [n, IdGroup, \|A\|, \|B\|] for ordered pairs (A,B) of proper normal SS subgroups with non-SS G = AB: [ [ 72, [ 72, 40 ], 36, 36 ], [ 72, [ 72, 40 ], 36, 36 ] ] (the lesson does not claim that its example of order 200 is the smallest) | agrees; see the observation under "Computations dropped or limited" |
 | x.grp.solvable.supersolvable-groups.17 | SS subgroups of S4 | 28 of 30 counts by order [ [ 1, 1 ], [ 2, 9 ], [ 3, 4 ], [ 4, 7 ], [ 6, 4 ], [ 8, 3 ], [ 12, 1 ], [ 24, 1 ] ] | agrees |
 | x.grp.solvable.supersolvable-groups.18 |  | (a) S3xS3 SS true (b) \|G36\| 36 SS false Sylow 3 normal true minimal normal [ 9 ] (c) order-36 groups with normal cyclic Sylow 3 all SS true order-36 groups with normal Sylow 3 not SS [ "(C3 x C3) : C4" ] | agrees |
 | x.grp.solvable.supersolvable-groups.19 |  | groups of order 30 all SS true | agrees |
 | x.grp.solvable.supersolvable-groups.20 | non-SS groups of order <24 | [ [ [ 12, 3 ], false, [ 4 ] ] ] | agrees |
+| x.grp.solvable.supersolvable-groups.08 | subgroups of order 2 of V4 normal in A4 | 0 of 3; <(1,2)(3,4)> normal in V4 true A4 SS false | agrees |
+| x.grp.solvable.supersolvable-groups.09 | S3 | <(1,2)> maximal true normal false contains A3 false | agrees |
 
 ### Discrepancies
 
@@ -513,7 +557,7 @@ None found.
 
 ## 10-mixed-sheet.md
 
-Checked: 29 claims in 28 units. Not CAS-checkable: 5 units (definitions, proofs, `prove` and `explore` exercises, and false statements whose witness is an infinite group). Not examined: 0 units. No discrepancy found in 29 claims.
+Checked: 29 claims in 28 units. Not CAS-checkable: 5 units (definitions, proofs, `prove` and `explore` exercises, false statements whose witness is an infinite group, and exercises read and found to be arguments only). Not examined: 0 units. No discrepancy found in 29 claims.
 
 Units without a check (1 exercise/prove, 4 proof): `grp.solvable.abelian-normal-subgroup-inside-normal.proof-last-term-of-the-derived-series-of-n`, `grp.solvable.abelian-normal-subgroup-inside-normal.proof-intersect-with-the-derived-series-of-g`, `grp.solvable.triangular-matrices-solvable.proof-filtration-by-superdiagonals`, `grp.solvable.triangular-matrices-solvable.proof-induct-on-the-size-through-the-last-column`, `x.grp.solvable.mixed-sheet.08`.
 

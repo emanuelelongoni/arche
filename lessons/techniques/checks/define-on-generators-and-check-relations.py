@@ -355,7 +355,7 @@ done("tech.define-on-generators-and-check-relations.eg-sign-from-a-presentation 
 # ======================================================================================
 # Where it fails
 # ======================================================================================
-# tech.define-on-generators-and-check-relations.false-the-relations-i-know-are-enough
+# tech.define-on-generators-and-check-relations.false-some-relations-are-enough
 a, b = perm(3, (1, 2)), perm(3, (1, 2, 3))
 C3 = cyclic(3)
 assert order(a, pmul, S3[2]) == 2 and order(b, pmul, S3[2]) == 3
@@ -370,15 +370,15 @@ assert closure([a4, b4], pmul, A4[2]) == A4[0]
 x1, x2 = perm(3, (1, 2)), perm(3, (1, 3))          # V_4 -> S_3: the forgotten relation ab = ba
 assert pmul(x1, x2) != pmul(x2, x1)
 assert hom([a_, b_], [x1, x2], V4, S3) is None
-done("tech.define-on-generators-and-check-relations.false-the-relations-i-know-are-enough")
+done("tech.define-on-generators-and-check-relations.false-some-relations-are-enough")
 
-# tech.define-on-generators-and-check-relations.false-relations-hold-so-the-copy-is-faithful
+# tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective
 C2 = cyclic(2)
 f = hom([a_, b_], [1, 1], V4, C2)
 assert f is not None and order(a_, V4[1], V4[2]) == 2 == order(b_, V4[1], V4[2]) == order(1, C2[1], 0)
 assert kernel(f, 0) == {(0, 0), (1, 1)} and set(f.values()) == {0, 1}
 assert sorted(len(Gp[0]) for Gp in (V4, C2)) == [2, 4]
-done("tech.define-on-generators-and-check-relations.false-relations-hold-so-the-copy-is-faithful")
+done("tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective")
 
 # tech.define-on-generators-and-check-relations.false-relations-up-to-the-centre
 assert hom([1], [1], C2, C4) is None and (1 + 1) % 4 == 2 != 0

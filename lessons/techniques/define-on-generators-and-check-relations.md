@@ -484,12 +484,14 @@ So the one relator of $G$ has value the identity at $x \mapsto X$, $y \mapsto Y$
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.define-on-generators-and-check-relations.11 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.define-on-generators-and-check-relations.11 form=order-lines marking=rule level=2 check=script,disputed -->
 **Exercise 11.** $Q_8$ has the presentation $\langle a, b \mid a^4 = e,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$, with $a = i$ and $b = j$. The lines below, put in the right order and with the lines that do not belong removed, prove:
 
 *there is an automorphism $\varphi$ of $Q_8$ with $\varphi(a) = b$ and $\varphi(b) = ab$, and $\varphi$ has order $3$ in $\operatorname{Aut}(Q_8)$.*
 
 The proof checks the relations in the order in which the presentation lists them. Give the order of the lines, and say which lines do not belong.
+
+> **Disputed.** A check with GAP on 9 December 2026 (`lessons/audit/cas/techniques-b-findings.md`) found one false sentence in the solution, under "Why H does not belong". It says the witness of [[tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective]] has a kernel "whenever its two generators are sent to different places in a larger target as well". That is false: a homomorphism from $V_4$ that sends $a$ and $b$ to two different elements of order $2$ is injective (none of the $24$ such maps into $S_4$ has a kernel). The witness has a kernel only because $a$ and $b$ go to the same element. The answer to the exercise is not affected, since line H is still wrong: the quotient map $Q_8 \to Q_8/\lbrace \pm 1 \rbrace$ sends $i$ and $j$ to different elements and has a kernel of order $2$. Also, the cited unit is the lesson's second false statement, not "the first false statement of this lesson's second kind".
 
 - **A.** The image of $\varphi$ contains $b$ and $ab$, hence also $a = (ab) b^{-1}$, so $\varphi$ is onto. A map from a finite set onto itself is a bijection, so $\varphi$ is an automorphism.
 - **B.** The elements $b$ and $ab$ have order $4$, as $a$ and $b$ do, and so there is a homomorphism $\varphi \colon Q_8 \to Q_8$ with $\varphi(a) = b$ and $\varphi(b) = ab$.

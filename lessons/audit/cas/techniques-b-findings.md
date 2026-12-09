@@ -1,8 +1,8 @@
 # techniques-b: findings
 
-Lessons: the last eleven technique lessons of `lessons/techniques/` in alphabetical order, from `count-two-ways.md` to `use-the-smallest-prime-divisor.md`. GAP 4.12.1 with the SmallGroups library. The code is `techniques-b.g` in this directory. Run it with `timeout 900 gap -q techniques-b.g < /dev/null`. A full run took 313 seconds of wall time and about 306 seconds of CPU time. The machine was shared with other GAP runs at a load average of 6 to 10. The run ended normally (exit code 0) with no GAP error. While reading the file GAP prints 20 "Syntax warning: Unbound global variable" notes. They come from function bodies that name a global bound later, and they do not affect the values. A line `##### <lesson>.md` opens each lesson. A line `#time <ms>` closes it and gives GAP's CPU time for that lesson in milliseconds. Every check prints one line: a label (the unit id where there is one), a short description of what is computed, and the computed value. The values were compared with the lesson text after GAP printed them.
+Lessons: the last eleven technique lessons of `lessons/techniques/` in alphabetical order, from `count-two-ways.md` to `use-the-smallest-prime-divisor.md`. GAP 4.12.1 with the SmallGroups library. The code is `techniques-b.g` in this directory. Run it with `timeout 900 gap -q techniques-b.g < /dev/null`. A full run took 318 seconds of wall time and about 313 seconds of CPU time. The machine was shared with other GAP runs at a load average of 6 to 10. The run ended normally (exit code 0) with no GAP error. While reading the file GAP prints 20 "Syntax warning: Unbound global variable" notes. They come from function bodies that name a global bound later, and they do not affect the values. A line `##### <lesson>.md` opens each lesson. A line `#time <ms>` closes it and gives GAP's CPU time for that lesson in milliseconds. Every check prints one line: a label (the unit id where there is one), a short description of what is computed, and the computed value. The values were compared with the lesson text after GAP printed them.
 
-**Summary.** No discrepancy in the mathematics was found in the 333 claims of the run, across 231 units of the eleven lessons. Reading the solutions alongside the run found one false sentence in a solution, in `x.tech.define-on-generators-and-check-relations.11`. The answer of that exercise is right. The script comparison found one script disagreement: `checks/define-on-generators-and-check-relations.py` labels two of its assertions with unit ids that do not exist in the lesson. Every lesson script in `checks/*.py` of this batch runs and exits 0.
+**Summary.** No discrepancy in the mathematics was found in the 334 claims of the run, across 231 units of the eleven lessons. Reading the solutions alongside the run found one false sentence in a solution, in `x.tech.define-on-generators-and-check-relations.11`. The answer of that exercise is right. The script comparison found one script disagreement: `checks/define-on-generators-and-check-relations.py` labels two of its assertions with unit ids that do not exist in the lesson. Every lesson script in `checks/*.py` of this batch runs and exits 0.
 
 | Lesson | Claims checked | Units with a check | Units not CAS-checkable | Units not examined | Discrepancies |
 |---|---|---|---|---|---|
@@ -15,9 +15,9 @@ Lessons: the last eleven technique lessons of `lessons/techniques/` in alphabeti
 | lift-from-a-quotient.md | 28 | 21 | 0 | 2 | 0 |
 | pass-through-a-characteristic-subgroup.md | 26 | 23 | 0 | 1 | 0 |
 | recognise-a-product-from-inside.md | 27 | 20 | 3 | 1 | 0 |
-| split-with-a-section.md | 24 | 16 | 6 | 0 | 0 |
+| split-with-a-section.md | 25 | 16 | 6 | 0 | 0 |
 | use-the-smallest-prime-divisor.md | 24 | 24 | 1 | 0 | 0 |
-| total | 333 | 231 | 25 | 8 | 2 |
+| total | 334 | 231 | 25 | 8 | 2 |
 
 **What the counts mean.**
 
@@ -54,7 +54,7 @@ These computations were dropped or replaced:
 
 ## count-two-ways.md
 
-Checked: 42 claims in 22 units. Not CAS-checkable: 1 unit (`x.tech.count-two-ways.12` (prove)). Not examined: 0 units. Units in the lesson: 23. GAP CPU time: 18.0 s.
+Checked: 42 claims in 22 units. Not CAS-checkable: 1 unit (`x.tech.count-two-ways.12` (prove)). Not examined: 0 units. Units in the lesson: 23. GAP CPU time: 18.7 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -107,7 +107,7 @@ None found. No discrepancy found in 42 claims.
 
 ## define-on-generators-and-check-relations.md
 
-Checked: 33 claims in 22 units. Not CAS-checkable: 2 units (`x.tech.define-on-generators-and-check-relations.06` (prove); `x.tech.define-on-generators-and-check-relations.10` (prove)). Not examined: 0 units. Units in the lesson: 24. GAP CPU time: 7.0 s.
+Checked: 33 claims in 22 units. Not CAS-checkable: 2 units (`x.tech.define-on-generators-and-check-relations.06` (prove); `x.tech.define-on-generators-and-check-relations.10` (prove)). Not examined: 0 units. Units in the lesson: 24. GAP CPU time: 6.1 s.
 
 The two false-statement units marked `check=script` were checked in GAP under the ids that the lesson uses.
 
@@ -175,7 +175,9 @@ true 2
 
 The same count with target $C_2$ gives 0 homomorphisms that send $a$ and $b$ to different non-identity elements; with target $D_4$ it gives 12, none with a kernel.
 
-Classification: **error**, minor. The sentence makes a false mathematical statement about the cited witness. It sits in a supporting remark, and the answer and the rest of the solution are right. A fix would cite an example such as $Q_8 \to V_4$, or drop the second half of the sentence. "The first false statement of this lesson's second kind" is also unclear, since the lesson does not define kinds of false statement and the cited unit is its second false statement. That part is a slip.
+The sentence is false under the weaker reading too, where the images may have any order (`techb_snip4.g`). Among the homomorphisms from $V_4$ that send $a$ and $b$ to different elements, those with a kernel are exactly the ones that send $a$ or $b$ to the identity: 2 of 2 into $C_2$, 10 of 22 into $D_4$, and 18 of 42 into $S_4$. So "whenever" fails in every target larger than $C_2$. The only homomorphisms with a kernel are the ones that break the unit's hypothesis of "the right orders".
+
+Classification: **error**, minor. It is not a slip, a typo or a wrong number: the sentence states a property of the cited witness, and that property is false under either reading. The sentence makes a false mathematical statement about the cited witness. It sits in a supporting remark, and the answer and the rest of the solution are right. A fix would cite an example such as $Q_8 \to V_4$, or drop the second half of the sentence. "The first false statement of this lesson's second kind" is also unclear, since the lesson does not define kinds of false statement and the cited unit is its second false statement. That part is a slip.
 
 #### tech.define-on-generators-and-check-relations.false-some-relations-are-enough and .false-relations-hold-so-the-map-is-injective: the script labels its assertions with ids the lesson does not have
 
@@ -198,7 +200,7 @@ Classification: **script disagreement**. The ids were probably renamed in the le
 
 ## define-the-smallest-such-object.md
 
-Checked: 31 claims in 19 units. Not CAS-checkable: 5 units (`tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index` (witness $\mathbb{Z}$); `x.tech.define-the-smallest-such-object.03` (prove); `x.tech.define-the-smallest-such-object.07` (prove); `x.tech.define-the-smallest-such-object.09` (example $D_\infty$, infinite); `x.tech.define-the-smallest-such-object.11` (prove)). Not examined: 0 units. Units in the lesson: 24. GAP CPU time: 35.4 s.
+Checked: 31 claims in 19 units. Not CAS-checkable: 5 units (`tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index` (witness $\mathbb{Z}$); `x.tech.define-the-smallest-such-object.03` (prove); `x.tech.define-the-smallest-such-object.07` (prove); `x.tech.define-the-smallest-such-object.09` (example $D_\infty$, infinite); `x.tech.define-the-smallest-such-object.11` (prove)). Not examined: 0 units. Units in the lesson: 24. GAP CPU time: 35.6 s.
 
 Note on `x.tech.define-the-smallest-such-object.14`: in GAP, `fail` in the second line marks a case with no smallest kernel. That happens for the cyclic class in $V_4$ and in $D_4$, which is the lesson's answer to part (b).
 
@@ -242,7 +244,7 @@ None found. No discrepancy found in 31 claims.
 
 ## distinguish-by-an-invariant.md
 
-Checked: 29 claims in 18 units. Not CAS-checkable: 5 units (`tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations` (infinite); `tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions` (infinite); `tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup` (witness $\mathbb{Z}$); `x.tech.distinguish-by-an-invariant.02` ($\mathbb{Z} \cong 3\mathbb{Z}$, infinite); `x.tech.distinguish-by-an-invariant.16` (prove)). Not examined: 1 unit (`x.tech.distinguish-by-an-invariant.09` (order-lines)). Units in the lesson: 24. GAP CPU time: 4.1 s.
+Checked: 29 claims in 18 units. Not CAS-checkable: 5 units (`tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations` (infinite); `tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions` (infinite); `tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup` (witness $\mathbb{Z}$); `x.tech.distinguish-by-an-invariant.02` ($\mathbb{Z} \cong 3\mathbb{Z}$, infinite); `x.tech.distinguish-by-an-invariant.16` (prove)). Not examined: 1 unit (`x.tech.distinguish-by-an-invariant.09` (order-lines)). Units in the lesson: 24. GAP CPU time: 3.7 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -282,7 +284,7 @@ None found. No discrepancy found in 29 claims.
 
 ## do-linear-algebra-over-fp.md
 
-Checked: 39 claims in 25 units. Not CAS-checkable: 1 unit (`x.tech.do-linear-algebra-over-fp.02` (prove)). Not examined: 1 unit (`x.tech.do-linear-algebra-over-fp.13` (order-lines)). Units in the lesson: 27. GAP CPU time: 41.5 s.
+Checked: 39 claims in 25 units. Not CAS-checkable: 1 unit (`x.tech.do-linear-algebra-over-fp.02` (prove)). Not examined: 1 unit (`x.tech.do-linear-algebra-over-fp.13` (order-lines)). Units in the lesson: 27. GAP CPU time: 37.4 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -332,7 +334,7 @@ None found. No discrepancy found in 39 claims.
 
 ## fibres-are-cosets.md
 
-Checked: 30 claims in 21 units. Not CAS-checkable: 1 unit (`x.tech.fibres-are-cosets.09` (prove)). Not examined: 2 units (`x.tech.fibres-are-cosets.10` (fill-step); `x.tech.fibres-are-cosets.11` (order-lines)). Units in the lesson: 24. GAP CPU time: 31.7 s.
+Checked: 30 claims in 21 units. Not CAS-checkable: 1 unit (`x.tech.fibres-are-cosets.09` (prove)). Not examined: 2 units (`x.tech.fibres-are-cosets.10` (fill-step); `x.tech.fibres-are-cosets.11` (order-lines)). Units in the lesson: 24. GAP CPU time: 31.5 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -373,7 +375,7 @@ None found. No discrepancy found in 30 claims.
 
 ## lift-from-a-quotient.md
 
-Checked: 28 claims in 21 units. Not CAS-checkable: 0 units. Not examined: 2 units (`x.tech.lift-from-a-quotient.03` (fill-step); `x.tech.lift-from-a-quotient.10` (find-flaw)). Units in the lesson: 23. GAP CPU time: 36.9 s.
+Checked: 28 claims in 21 units. Not CAS-checkable: 0 units. Not examined: 2 units (`x.tech.lift-from-a-quotient.03` (fill-step); `x.tech.lift-from-a-quotient.10` (find-flaw)). Units in the lesson: 23. GAP CPU time: 39.2 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -412,23 +414,23 @@ None found. No discrepancy found in 28 claims.
 
 ## pass-through-a-characteristic-subgroup.md
 
-Checked: 26 claims in 23 units. Not CAS-checkable: 0 units. Not examined: 1 unit (`x.tech.pass-through-a-characteristic-subgroup.12` (fill-step)). Units in the lesson: 24. GAP CPU time: 68.5 s.
+Checked: 26 claims in 23 units. Not CAS-checkable: 0 units. Not examined: 1 unit (`x.tech.pass-through-a-characteristic-subgroup.12` (fill-step)). Units in the lesson: 24. GAP CPU time: 75.3 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
 | `pass-through problems 1-3` | groups of order <=48: failures of P1 (subgroups of cyclic normal N normal), P2 (normal Q8 => central involution), P3 (solvable normal N > 1 contains nontrivial abelian normal subgroup of G) | `[ 0, 0, 0 ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-klein-four-in-s4` | A4: subgroups of order 4 = [V]; V = A4'; V char in A4; S4: #subgroups of order 4, #cyclic, #V4-type | `[ [ true ], true, true, 7, 3, 4 ]` | agrees |
-| `tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3` | \|GL2(3)\|; SL2(3): #2-power-order elements, #A^2=I, #order 4, all order-4 have trace 0, #trace-0 in SL; #subgroups of order 8, iso Q8; GL2(3): #subgroups of order 8 by type; Sylow 2 order; order-4 elements of GL all in SL; Q generated by order-4 elements of GL | `[ 48, 8, 2, 6, true, 6, 1, true, [ [ "C8", 3 ], [ "D8", 3 ], [ "Q8", 1 ] ], 16, 6, true, true, true ]` | agrees |
+| `tech.pass-through-a-characteristic-subgroup.eg-quaternion-subgroup-of-gl2-f3` | \|GL2(3)\|; SL2(3): #2-power-order elements, #A^2=I, #order 4, all order-4 have trace 0, #trace-0 in SL; #subgroups of order 8, iso Q8; GL2(3): #subgroups of order 8 by type; Sylow 2 order; #order-4 elements of GL; order-4 elements of GL all in SL; Q generated by order-4 elements of GL; Q normal in GL | `[ 48, 8, 2, 6, true, 6, 1, true, [ [ "C8", 3 ], [ "D8", 3 ], [ "Q8", 1 ] ], 16, 6, true, true, true ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian` | minimal normal subgroups: A4, S4 (= V?); GL2(3) (order, = {+-I}); A5 perfect | `[ [ true ], [ true ], [ true ], true ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian` | groups of order 2..60: solvable minimal normal subgroups that are not elementary abelian | `0` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup` | F(S4) = V; F(GL2(3)) = Q | `[ true, true ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-order-pqr` | orders pqr <= 400 (count); groups with non-normal Sylow r; identity pq(r-1)+r(q-1)+q(p-1)+1 = pqr+(q-1)(r-1) on these | `[ 43, 0, true ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser` | S4, P = <(123)>: N(P) = S3 on {1,2,3}; N(N(P)) = N(P); sweep groups <=64 failures | `[ true, true, 0 ]` | agrees |
-| `tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do` | D4: N normal, K normal in N, K normal in G; lesson r s r^-1 = r^2 s; smallest witnesses (normal-in-normal; normal-in-characteristic); A4: V char, <(12)(34)> normal in A4; alpha: r->r, s->rs is aut swapping the Klein subgroups; characteristic subgroups of D4 (orders) | `[ true, true, false, true, [ 8, 3 ], [ 12, 3 ], false, true, [ 1, 2, 4, 8 ], true ]` | agrees |
+| `tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do` | D4: N normal, K normal in N, K normal in G; lesson r s r^-1 = r^2 s; smallest witnesses (normal-in-normal; normal-in-characteristic); A4: V char in A4; <(12)(34)> normal in A4; alpha: r->r, s->rs is aut swapping the Klein subgroups; characteristic subgroups of D4 (orders); <r> characteristic in D4 | `[ true, true, false, true, [ 8, 3 ], [ 12, 3 ], true, false, true, [ 1, 2, 4, 8 ], true ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do` | D6: N = <r^2,s> normal, iso S3; <s> Sylow 2 of N; normal in D6?; lesson r s r^-1 = r^2 s; smallest witness with N proper; S3 with N = G; S4/A4/<(123)> | `[ true, true, true, false, true, [ 12, 4 ], false, false ]` | agrees |
 | `tech.pass-through-a-characteristic-subgroup.false-the-middle-group-need-not-be-normal` | S3: <(12)> normal?, N(<(12)>) = <(12)>; S4: P = <(123)> unique order 3 in N(P), N(P) iso S3, P normal in S4 | `[ false, true, 1, true, false ]` | agrees |
 | `pass-through near combine-all-conjugates` | groups <=48: failures of core_G(P) = O_p(N); S4xC2 example gives V4 x 1 | `[ 0, true ]` | agrees |
-| `pass-through near show-normal-by-uniqueness` | S3xC3: derived subgroup order; abelian; #subgroups of order 3; #cyclic; groups of order 45: n_5 | `[ 3, true, 4, 4, [ 1, 1 ] ]` | agrees |
+| `pass-through near show-normal-by-uniqueness` | S3xC3: derived subgroup order; abelian; #subgroups of order 3; #cyclic; #normal in S3xC3; groups of order 45: n_5 | `[ 3, true, 4, 4, 2, [ 1, 1 ] ]` | agrees |
 | `x.tech.pass-through-a-characteristic-subgroup.01` | D12: #subgroups of <r> normal in D12; #subgroups of order 2; #non-normal; lesson r (r^k s) r^-1 = r^(k+2) s for k=0..11 | `[ 6, 13, 12, true ]` | agrees |
 | `x.tech.pass-through-a-characteristic-subgroup.02` | groups of order 45: normal subgroup of order 5 | `[ true, true ]` | agrees |
 | `x.tech.pass-through-a-characteristic-subgroup.03` | D4: <s> normal | `false` | agrees |
@@ -449,7 +451,7 @@ None found. No discrepancy found in 26 claims.
 
 ## recognise-a-product-from-inside.md
 
-Checked: 27 claims in 20 units. Not CAS-checkable: 3 units (`tech.recognise-a-product-from-inside.eg-plane-isometries` ($E_2$, infinite); `tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement` (witness in $\mathbb{Z}^2$; the lesson notes there is no finite witness); `x.tech.recognise-a-product-from-inside.13` (prove)). Not examined: 1 unit (`x.tech.recognise-a-product-from-inside.12` (fill-step)). Units in the lesson: 24. GAP CPU time: 14.2 s.
+Checked: 27 claims in 20 units. Not CAS-checkable: 3 units (`tech.recognise-a-product-from-inside.eg-plane-isometries` ($E_2$, infinite); `tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement` (witness in $\mathbb{Z}^2$; the lesson notes there is no finite witness); `x.tech.recognise-a-product-from-inside.13` (prove)). Not examined: 1 unit (`x.tech.recognise-a-product-from-inside.12` (fill-step)). Units in the lesson: 24. GAP CPU time: 15.0 s.
 
 Note: the lesson gives order 16 as the smallest order for its one-factor witness and names no group. GAP finds `SmallGroup(16,3)` first.
 
@@ -489,7 +491,7 @@ None found. No discrepancy found in 27 claims.
 
 ## split-with-a-section.md
 
-Checked: 24 claims in 16 units. Not CAS-checkable: 6 units (`tech.split-with-a-section.eg-torsion-splits-off` (finitely generated abelian groups in general); `tech.split-with-a-section.false-elementwise-coprime-kernel-splits` (witness $\mathbb{Z} \to \mathbb{Z}/2$); `x.tech.split-with-a-section.04` (prove); `x.tech.split-with-a-section.08` (prove); `x.tech.split-with-a-section.11` (prove); `x.tech.split-with-a-section.13` ($\mathbb{Q}/\mathbb{Z}$, infinite)). Not examined: 0 units. Units in the lesson: 22. GAP CPU time: 20.3 s.
+Checked: 25 claims in 16 units. Not CAS-checkable: 6 units (`tech.split-with-a-section.eg-torsion-splits-off` (finitely generated abelian groups in general); `tech.split-with-a-section.false-elementwise-coprime-kernel-splits` (witness $\mathbb{Z} \to \mathbb{Z}/2$); `x.tech.split-with-a-section.04` (prove); `x.tech.split-with-a-section.08` (prove); `x.tech.split-with-a-section.11` (prove); `x.tech.split-with-a-section.13` ($\mathbb{Q}/\mathbb{Z}$, infinite)). Not examined: 0 units. Units in the lesson: 22. GAP CPU time: 22.3 s.
 
 | Unit | Computed (claim as checked) | GAP | Verdict |
 |---|---|---|---|
@@ -503,7 +505,8 @@ Checked: 24 claims in 16 units. Not CAS-checkable: 6 units (`tech.split-with-a-s
 | `tech.split-with-a-section.false-generators-lift-to-their-orders` | <a,b\|a^4,b^4,bab^-1=a^-1>: order; IdGroup; N = <a^2b^2> normal of order 2; complement?; every element of G/N lifts to its order | `[ 16, [ 16, 4 ], true, 2, false, true ]` | agrees |
 | `tech.split-with-a-section.false-abstractly-split-means-split` | C2xD4: Z(G) order, iso V4; G/Z iso V4; Z complemented; M normal V4, K V4, M cap K, M x\| K; #groups of order <=15; witnesses of order <=16 [G, \|N\|] | `[ 4, true, true, false, true, true, 1, 16, 28, [ [ [ 16, 11 ], 4 ] ], [ 16, 11 ] ]` | agrees |
 | `split near choose-a-section` | Z/9 -> Z/3: 3g for g in {1,4,7} | `[ 3, 3, 3 ]` | agrees |
-| `split near maximal-order` | Z/4 x Z/2: <(2,1)> has a complement (model: element of order 2 not in Omega... computed via all subgroups) | `[ [ false, true ], [ true, false ], [ false, true ] ]` | agrees |
+| `split near maximal-order` | Z/4 x Z/2: for each element u of order 2, [u in 2A, <u> has a complement]; the elements outside 2A = <(2,0)> are (0,1) and (2,1) (the lesson: <(1,0)> complements <(2,1)>) | `[ [ false, true ], [ true, false ], [ false, true ] ]` | agrees |
+| `split near maximal-order` | Z/8 x Z/2, U = <(2,1)>: \|U\|; order of (1,0)+U in the quotient; lifts of (1,0)+U and their orders; U has a complement (cyclic of order 4 meeting U trivially, as the quotient is cyclic of order 4) | `[ 4, 4, [ [ [ 1, 0 ], 8 ], [ [ 3, 1 ], 8 ], [ [ 5, 0 ], 8 ], [ [ 7, 1 ], 8 ] ], false ]` | agrees |
 | `split near rule-out-by-orders` | Q8: orders outside centre | `[ 4 ]` | agrees |
 | `x.tech.split-with-a-section.01` | Z^2/<(6,4)>: 2(3,2) = (6,4); f(x,y) = 2x-3y: f(2,1), f(5,3), f(3,2); (5,3)-(2,1) | `[ true, 1, 1, 0, [ 3, 2 ] ]` | agrees |
 | `x.tech.split-with-a-section.01` | abelian invariants of Z^2/<(6,4)> | `[ 0, 2 ]` | agrees |
@@ -520,11 +523,11 @@ Checked: 24 claims in 16 units. Not CAS-checkable: 6 units (`tech.split-with-a-s
 
 ### Discrepancies
 
-None found. No discrepancy found in 24 claims.
+None found. No discrepancy found in 25 claims.
 
 ## use-the-smallest-prime-divisor.md
 
-Checked: 24 claims in 24 units. Not CAS-checkable: 1 unit (`x.tech.use-the-smallest-prime-divisor.14` (explore, infinite groups)). Not examined: 0 units. Units in the lesson: 25. GAP CPU time: 29.0 s.
+Checked: 24 claims in 24 units. Not CAS-checkable: 1 unit (`x.tech.use-the-smallest-prime-divisor.14` (explore, infinite groups)). Not examined: 0 units. Units in the lesson: 25. GAP CPU time: 28.2 s.
 
 Note on `eg-all-sylow-cyclic-solvable`: the value `fail` means the search found no group with all Sylow subgroups cyclic that is not solvable in its range, which is what the lesson claims.
 
@@ -541,7 +544,7 @@ Note on `eg-all-sylow-cyclic-solvable`: the value `fail` means the search found 
 | `tech.use-the-smallest-prime-divisor.eg-order-pqr` | order 30: [name, Sylow 5 normal, normal of order 15]; order 105: same with 7, 35; C5xF21: #subgroups of order 3 | `[ [ [ "C5 x S3", true, true ], [ "C3 x D10", true, true ], [ "D30", true, true ], [ "C30", true, true ] ], [ [ "C5 x (C7 : C3)", true, true ], [ "C105", true, true ] ], 7 ]` | agrees |
 | `tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement` | order 12 with cyclic Sylow 2 (names); order 20 with cyclic Sylow 2 (names); Dic5, F20 ids; F20: n_2, N(P) = C(P) = P | `[ [ "C3 : C4", "C12" ], [ [ 20, 1 ], [ 20, 2 ], [ 20, 3 ] ], [ 20, 1 ], [ 20, 3 ], 5, true ]` | agrees |
 | `tech.use-the-smallest-prime-divisor.false-index-p-squared` | D4: <s> normal; lesson r s r^-1 = r^2 s; smallest witness; A4: core of <(123)>; gcd(8,24), gcd(12,24) | `[ false, true, [ 8, 3 ], 1, 8, 12 ]` | agrees |
-| `tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central` | D4 <r> central?; smallest witness; Q8 <i> central?; Z9 x\|_4 Z3: order, Z9 normal & central?, (0,1)(1,0)(0,1)^-1; A4: V central?; \|Aut C4\|, \|Aut V4\|; image of A4 in Aut(V) order | `[ false, [ 8, 3 ], false, 27, false, [ 4, 0 ], false, 2, 6, 3 ]` | agrees |
+| `tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central` | D4 <r> central?; smallest witness; Q8 <i> central?; Z9 x\|_4 Z3: order, order of generator a, <a> normal, <a> central, (0,1)(1,0)(0,1)^-1; A4: V central?; \|Aut C4\|, \|Aut V4\|; image of A4 in Aut(V) order | `[ false, [ 8, 3 ], false, 27, 9, true, false, [ 4, 0 ], false, 2, 6, 3 ]` | agrees |
 | `tech.use-the-smallest-prime-divisor.false-abelian-sylow-complement` | smallest group, abelian Sylow p (smallest p), no normal p-complement; A4 #order 3; S3 normal of order 2; \|N(V)/C(V)\| in A4 | `[ [ 12, 3 ], 4, 0, 3 ]` | agrees |
 | `smallest-prime near act-on-normal` | groups of order 105: normal N of order 3, 5, 7 central? (per group) | `[ [ true, true, false ], [ true, true, true ] ]` | agrees |
 | `smallest-prime near n-factorial` | S4 Sylow 2 normal; groups of order 15 all cyclic | `[ false, true ]` | agrees |
@@ -563,7 +566,12 @@ None found. No discrepancy found in 24 claims.
 
 After the claims had been taken and checked in GAP, each of the eleven scripts `lessons/techniques/checks/<lesson>.py` was run with `python3`. All eleven ran and exited 0. Then the scripts were compared with their lessons in two ways:
 
-- **Every unit id named in a script was checked against the unit ids of its lesson.** Only the two ids reported under `define-on-generators-and-check-relations` are missing.
-- **Targeted reading.** For the units where GAP and a script compute the same thing, the values were compared. Examples: the false-statement witnesses, the counts of subgroups and homomorphisms, the groups of order 16 in `split-with-a-section`, and the order-$pqr$ data. No other disagreement was found. This was a targeted comparison, not a line-by-line audit of every script.
+- **In both directions.**
+  - Every unit id named in a script was checked against the unit ids of its lesson. Only the two ids reported under `define-on-generators-and-check-relations` are missing.
+  - Every unit marked `check=...script` in a lesson was checked for its id in the script. Only the same two units are missing.
+- **Targeted reading.** Only these comparisons were made by reading:
+  - The `define-on-generators-and-check-relations` script's assertions for the two false statements were compared with the lesson's witnesses, and they agree.
+  - The lesson's statements that the script checks "the 28 groups of order at most 15" were compared with the scripts. Those statements are `split-with-a-section` lines 175 and 199, and the attack record of `recognise-a-product-from-inside`. The scripts assert `len(SMALL) == 28` in `checks/split-with-a-section.py` and `len(below16) == 28` in `checks/recognise-a-product-from-inside.py`. GAP also counts 28 groups of order at most 15, and finds no witness below order 16; see the lines for `false-abstractly-split-means-split` and `false-generators-lift-to-their-orders`.
+  - Nothing else in the scripts was read line by line. This is not an audit of the scripts.
 
 Several scripts also assert facts for units that are not marked `check=script` in the lesson. This does no harm and is not counted as a discrepancy.

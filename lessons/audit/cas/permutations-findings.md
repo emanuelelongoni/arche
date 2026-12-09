@@ -1,22 +1,27 @@
 # permutations: findings
 
-Cluster: `lessons/groups/permutations/`, lessons 01 to 09. GAP 4.12 with the SmallGroups library. The code is `permutations.g` in this directory. Run it with `timeout 900 gap -q permutations.g < /dev/null`. A full run took 45 seconds. Each check prints `unit id | what was computed | GAP value`. The values were compared with the lesson text after GAP printed them.
+Cluster: `lessons/groups/permutations/`, lessons 01 to 09. GAP 4.12 with the SmallGroups library. The code is `permutations.g` in this directory. Run it with `timeout 900 gap -q permutations.g < /dev/null`. A full foreground run of that command took 75 seconds and ended normally. An earlier foreground run stopped with "Terminated" after 14 seconds. That is probably explained by another agent's `pkill -f gap` at about that time. Three later full runs did not repeat it. Each check prints `unit id | what was computed | GAP value`. The values were compared with the lesson text after GAP printed them.
 
-**Summary.** No discrepancy found in 636 claims across 326 units of the nine lessons. Every lesson script in `checks/*.py` runs and passes. No asserted value in them disagrees with its lesson or with GAP.
+**Summary.** No discrepancy found in 677 claims across 363 units of the nine lessons. Every lesson script in `checks/*.py` runs and passes. The script comparison below found no place where a script and its lesson disagree. It was a targeted comparison, not a line-by-line audit of every script.
 
 | Lesson | Claims checked | Units with a check | Units not CAS-checkable | Discrepancies |
 |---|---|---|---|---|
-| 01-cycles.md | 96 | 30 | 21 | 0 |
-| 02-order-and-cycle-type.md | 76 | 38 | 8 | 0 |
-| 03-conjugacy.md | 85 | 40 | 15 | 0 |
-| 04-generators-of-sn.md | 71 | 38 | 12 | 0 |
-| 05-sign.md | 62 | 35 | 17 | 0 |
-| 06-alternating-group.md | 76 | 38 | 14 | 0 |
-| 07-cayley.md | 62 | 40 | 16 | 0 |
-| 08-class-splitting.md | 64 | 37 | 13 | 0 |
-| 09-s4-and-a4.md | 44 | 30 | 14 | 0 |
+| 01-cycles.md | 99 | 32 | 19 | 0 |
+| 02-order-and-cycle-type.md | 81 | 42 | 4 | 0 |
+| 03-conjugacy.md | 87 | 42 | 13 | 0 |
+| 04-generators-of-sn.md | 79 | 46 | 4 | 0 |
+| 05-sign.md | 66 | 39 | 13 | 0 |
+| 06-alternating-group.md | 81 | 42 | 10 | 0 |
+| 07-cayley.md | 63 | 41 | 15 | 0 |
+| 08-class-splitting.md | 68 | 40 | 10 | 0 |
+| 09-s4-and-a4.md | 53 | 39 | 5 | 0 |
+| total | 677 | 363 | 93 | 0 |
 
-A "claim" is one printed line. Some lines are one number or one permutation. Others are a finite sweep, for example of a theorem over all $n \le 8$ or over all groups of order at most 40. The label says which. "Not CAS-checkable" counts the proof units, the `prove`, `explore`, `order-lines` and `fill-step` exercises whose point is an argument rather than a computation, the definitions, and the examples about infinite groups. Each lesson's section lists them. Several of these units still got a finite sweep, under their own id or under the theorem they use. One example: the claim of the `fill-step` exercise `x.grp.permutations.cayley.07` is swept under `grp.permutations.order-twice-odd`, for all groups of order $4k+2 \le 50$.
+A "claim" is one printed line. Some lines are one number or one permutation. Others are a finite sweep, for example of a theorem over all $n \le 8$ or over all groups of order at most 40. The label says which. Concrete computations inside proofs (identities such as $(x\,u)(a\,x) = (a\,u)(u\,x)$, relabellings, class sizes and normaliser orders) are checked under the proof's own id, often as a sweep over all choices of the points. "Not CAS-checkable" counts the proof units whose argument is general and holds no concrete computation beyond those checked elsewhere (the proof sections of all nine lessons were extracted with grep and read through for such lines), the `prove`, `explore`, `order-lines` and `fill-step` exercises whose point is an argument rather than a computation, the definitions, and the examples about infinite groups. Each lesson's section lists them. Several of these units still got a finite sweep, under their own id or under the theorem they use. One example: the claim of the `fill-step` exercise `x.grp.permutations.cayley.07` is swept under `grp.permutations.order-twice-odd`, for all groups of order $4k+2 \le 50$.
+
+One check was corrected during the run. The first draft of the check for `grp.permutations.sign.proof-identity-is-not-an-odd-product` swapped the two expected 3-cycles $(a\,u\,x)$ and $(a\,x\,u)$ and printed `false`. It was rewritten against the lesson text, cases 3 and 4, and then printed `true`. The lesson was right, so this is not a lesson discrepancy.
+
+Rows where GAP prints `false` or `fail` were each compared with the lesson: they are false-statement witnesses or exercise parts whose answer is "no".
 
 ## Conventions used, and one correction to the README table
 
@@ -41,11 +46,18 @@ A "claim" is one printed line. Some lines are one number or one permutation. Oth
 
 ## Scripts (`checks/*.py`)
 
-These were read only after the claims had been taken and checked. All nine scripts compose right to left, `compose(s, t)[i] = s[t[i]]`, and conjugate as $g x g^{-1}$, which matches the lessons. Each script was run with `python3 -I` and passed. Every assertion that compares with a literal value (`assert ... == [...]`, `{...}` or `(...)`, about 260 of them) was compared with the lesson text and with the GAP output above, and none disagrees. Some script checks are narrower than the lesson's claim. Examples are "instances $n \le 6$" for `x.grp.permutations.alternating-group.05` and `.12`, and "not a full check" for `x.grp.permutations.s4-and-a4.16`. The scripts say so themselves. The GAP sweeps here cover those claims over larger ranges.
+These were read only after the claims had been taken and checked. All nine scripts compose right to left, `compose(s, t)[i] = s[t[i]]`, and conjugate as $g x g^{-1}$, which matches the lessons. Each script was run with `python3 -I` and passed. What was compared:
 
+- Every assertion against a literal value (`assert ... == [...]`, `{...}` or `(...)`) was found with grep. Its value was compared with the GAP output above. None disagrees.
+- Every unit a lesson marks `check=...,script` is named in its script, and each script prints `ok` for the units it checks. No marked unit is missing.
+- The reverse does not hold, by design. Several scripts also report units that are not marked `script`. Examples are the general theorems of lessons 01, 03, 04 and 08, and exercises 08.13, 08.15 and 08.18 to 08.20. Lessons 06 and 08 say why: the script checks those units only on instances, and that does not earn the mark. This is not a mathematical disagreement.
+- Each sentence in a lesson body that says what its script checks was matched with the code in the script. There are eight outside the attack reports: 03 line 917, 04 lines 116 and 444, 07 lines 423, 432, 450 and 746, and 08 line 332. Each has a matching assertion.
+- Not done: a full reading of each script's logic against each sentence of its lesson.
+
+Some script checks are narrower than the lesson's claim. Examples are "instances $n \le 6$" for `x.grp.permutations.alternating-group.05` and `.12`, and "not a full check" for `x.grp.permutations.s4-and-a4.16`. The scripts say so themselves. The GAP sweeps here cover those claims over larger ranges.
 ## 01-cycles.md
 
-Checked: 96 claims in 30 units. Not CAS-checkable: 21 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 96 claims.
+Checked: 99 claims in 32 units. Not CAS-checkable: 19 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 99 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -145,6 +157,9 @@ Checked: 96 claims in 30 units. Not CAS-checkable: 21 units (prove/explore exerc
 | x.grp.permutations.cycles.23 | (b) claim (1,5,8,3)(2,6,4,7) | (1,5,8,3) (2,6,4,7) | agrees |
 | x.grp.permutations.cycles.23 | (c) claims (1,4,2)(3,5), (1,3,4,5,2) | [ (1,4,2)(3,5), (1,3,4,5,2) ] | agrees |
 | x.grp.permutations.cycles.23 | (d) sigma^2, sigma^3, sigma tau, tau sigma; claims (1,2,4),(3,5),(1,5)(2,4,3),(1,5,4)(2,3) | [ (1,2,4), (3,5), (1,5)(2,4,3), (1,5,4)(2,3) ] | agrees |
+| grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point | (12)(13), (13)(12) lesson product; claim (1 3 2), (1 2 3) | [ (1,3,2), (1,2,3) ] | agrees |
+| grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point | (x y)(x z) sends x to z, (x z)(x y) sends x to y, all distinct x,y,z in 1..6 | true | agrees |
+| grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser | T_i = {sigma: sigma(n)=i} has (n-1)! elements and equals h Stab(n) for any h in T_i (lesson product), n=2..6 | true | agrees |
 
 Not CAS-checkable, by kind:
 
@@ -152,7 +167,7 @@ Not CAS-checkable, by kind:
 - exercise (fill-step): x.grp.permutations.cycles.10
 - exercise (prove): x.grp.permutations.cycles.18
 - false-statement: grp.permutations.false-infinite-decomposition
-- proof: grp.permutations.symmetric-group.proof-check-the-axioms, grp.permutations.order-of-sn.proof-choose-images-one-at-a-time, grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser, grp.permutations.sym-depends-only-on-cardinality.proof-relabel, grp.permutations.orbits-of-a-permutation.proof-least-return-time, grp.permutations.disjoint-permutations-commute.proof-check-pointwise, grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels, grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup, grp.permutations.cycle-decomposition.proof-induction-on-support, grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point
+- proof: grp.permutations.symmetric-group.proof-check-the-axioms, grp.permutations.order-of-sn.proof-choose-images-one-at-a-time, grp.permutations.sym-depends-only-on-cardinality.proof-relabel, grp.permutations.orbits-of-a-permutation.proof-least-return-time, grp.permutations.disjoint-permutations-commute.proof-check-pointwise, grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels, grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup, grp.permutations.cycle-decomposition.proof-induction-on-support
 - theorem: grp.permutations.order-of-sn, grp.permutations.sym-depends-only-on-cardinality, grp.permutations.orbits-of-a-permutation, grp.permutations.disjoint-permutations-commute, grp.permutations.cycle-decomposition, grp.permutations.sn-nonabelian
 
 ### Discrepancies
@@ -161,7 +176,7 @@ None.
 
 ## 02-order-and-cycle-type.md
 
-Checked: 76 claims in 38 units. Not CAS-checkable: 8 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 76 claims.
+Checked: 81 claims in 42 units. Not CAS-checkable: 4 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 81 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -241,10 +256,15 @@ Checked: 76 claims in 38 units. Not CAS-checkable: 8 units (prove/explore exerci
 | x.grp.permutations.order-and-cycle-type.20 | n<=40 with g(n)>n, claim 5 and all n>=7 | [ 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 ] | agrees |
 | x.grp.permutations.order-and-cycle-type.21 | (a) tau^5 claim (12)(34)(56)(78)(9 10) | ( 1, 2)( 3, 4)( 5, 6)( 7, 8)( 9,10) | agrees |
 | x.grp.permutations.order-and-cycle-type.21 | (b) types of powers of a 10-cycle (all 10-cycles are conjugate, so this decides it) | [ [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ], [ 2, 2, 2, 2, 2 ], [ 5, 5 ], [ 10 ] ] | agrees |
+| grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point | comparison: x,y,z commute, orders 2, pairwise trivial intersections, xyz | [ true, [ 2, 2, 2 ], true, () ] | agrees |
+| grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point | x=(1234)(56): x^2, \|x*x^2\|, lcm(4,2) | [ (1,3)(2,4), 4, 4 ] | agrees |
+| grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide | #k-cycles in S_n = binom(n,k)(k-1)! = n!/(k (n-k)!), n<=8 | true | agrees |
+| grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave | (c^u)^2 = c with u=(L+1)/2 and c^u an L-cycle, odd L<=15 | true | agrees |
+| grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k | c^m = product of the cycles (a_x a_{x+m} ...), x=0..d-1, k<=12, 1<=m<=2k | true | agrees |
 
 Not CAS-checkable, by kind:
 
-- proof: grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k, grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power, grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately, grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point, grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide, grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn, grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave
+- proof: grp.permutations.power-of-a-cycle.proof-sigma-permutes-the-cycles-of-its-power, grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately, grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn
 - theorem: grp.permutations.order-from-cycle-type
 
 ### Discrepancies
@@ -253,7 +273,7 @@ None.
 
 ## 03-conjugacy.md
 
-Checked: 85 claims in 40 units. Not CAS-checkable: 15 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 85 claims.
+Checked: 87 claims in 42 units. Not CAS-checkable: 13 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 87 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -342,12 +362,14 @@ Checked: 85 claims in 40 units. Not CAS-checkable: 15 units (prove/explore exerc
 | x.grp.permutations.conjugacy.21 | (b) S3: elements that are products of two involutions | [ (), (1,2,3), (1,3,2) ] | agrees |
 | x.grp.permutations.conjugacy.21 | (c) (123) product of two commuting involutions in S6? | false | agrees |
 | x.grp.permutations.conjugacy.22 | class sizes; claim 420, 1260, 15120 | [ 420, 1260, 15120 ] | agrees |
+| grp.permutations.centre-of-sn.proof-classes-of-size-one | i^m m! <= (im)!, equality exactly for i=1 or (i,m)=(2,1); i,m<=10 | true | agrees |
+| grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition | rho=(b c), b=sigma(a): rho sigma rho^-1 differs from sigma, all sigma<>e in S5 | true | agrees |
 
 Not CAS-checkable, by kind:
 
 - exercise (fill-step): x.grp.permutations.conjugacy.09
 - exercise (prove): x.grp.permutations.conjugacy.10, x.grp.permutations.conjugacy.19
-- proof: grp.permutations.conjugation-relabels.proof-chase-one-point, grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off, grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions, grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments, grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size, grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle, grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle, grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles, grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition, grp.permutations.centre-of-sn.proof-classes-of-size-one, grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type
+- proof: grp.permutations.conjugation-relabels.proof-chase-one-point, grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off, grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions, grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments, grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size, grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle, grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle, grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles, grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type
 - theorem: grp.permutations.conjugacy-is-cycle-type
 
 ### Discrepancies
@@ -356,7 +378,7 @@ None.
 
 ## 04-generators-of-sn.md
 
-Checked: 71 claims in 38 units. Not CAS-checkable: 12 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 71 claims.
+Checked: 79 claims in 46 units. Not CAS-checkable: 4 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 79 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -431,11 +453,19 @@ Checked: 71 claims in 38 units. Not CAS-checkable: 12 units (prove/explore exerc
 | x.grp.permutations.generators-of-sn.21 | (a) alpha, beta, factorisation of beta | [ (1,6)(2,4)(5,8), (1,5,8,3)(2,6,4,7), true ] | agrees |
 | x.grp.permutations.generators-of-sn.21 | (b) 8 - c; claim 3, 6 | [ 3, 6 ] | agrees |
 | x.grp.permutations.generators-of-sn.21 | (c) inversions; claim 15, 16 | [ 15, 16 ] | agrees |
+| grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point | (a1..ak) = (a1 ak)(a1 a_{k-1})...(a1 a2) and = (a1..a_{k-1})(a_{k-1} a_k), all arrangements of k points in 1..6, k=2..6 | true | agrees |
+| grp.permutations.generators-of-sn.proof-split-each-cycle | (1a)(1b)(1a) = (a b); s_k(1k)s_k = (1 k+1); n<=8 | [ true, true ] | agrees |
+| grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps | (1k)(1 k+1)(1k) = (k k+1), k=2..7 | true | agrees |
+| grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser | h_j=(1j)(1n) sends n to j, h_1=(1n), n=3..8 | true | agrees |
+| grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators | rho^j (12) rho^-j = (1+j 2+j), j<=n-2; delta^j (1k) delta^-j = (1 delta^j(k)); n=3..8 | true | agrees |
+| grp.permutations.transposition-graph.proof-conjugate-along-a-path | (b c)(a b)(b c) = (a c), distinct a,b,c in 1..6 | true | agrees |
+| grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks | (12) does not preserve the residue classes mod d, d\|n, 1<d<n, n<=12 | true | agrees |
+| grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles | gamma(a b) split/join formulas, 0<=r,s<=4 | true | agrees |
 
 Not CAS-checkable, by kind:
 
 - exercise (fill-step): x.grp.permutations.generators-of-sn.12
-- proof: grp.permutations.cycle-as-transpositions.proof-follow-each-point, grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point, grp.permutations.generators-of-sn.proof-split-each-cycle, grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps, grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser, grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators, grp.permutations.transposition-graph.proof-conjugate-along-a-path, grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks, grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles, grp.permutations.minimal-transposition-length.proof-count-cycles-step-by-step, grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one
+- proof: grp.permutations.cycle-as-transpositions.proof-follow-each-point, grp.permutations.minimal-transposition-length.proof-count-cycles-step-by-step, grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one
 
 ### Discrepancies
 
@@ -443,7 +473,7 @@ None.
 
 ## 05-sign.md
 
-Checked: 62 claims in 35 units. Not CAS-checkable: 17 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 62 claims.
+Checked: 66 claims in 39 units. Not CAS-checkable: 13 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 66 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -509,6 +539,10 @@ Checked: 62 claims in 35 units. Not CAS-checkable: 17 units (prove/explore exerc
 | x.grp.permutations.sign.20 | sum sgn x^c = x(x-1)...(x-n+1), n=1..7 | true | agrees |
 | x.grp.permutations.sign.20 | sum x^c = x(x+1)...(x+n-1), n=1..7 | true | agrees |
 | x.grp.permutations.sign.21 | mu_a even iff a is a square mod p, odd p <= 31 | true | agrees |
+| grp.permutations.sign.proof-identity-is-not-an-odd-product | cases 3 and 4: [(x u)(a x) = (a u)(u x), = (a u x); (a u)(a x) = (a x)(x u), = (a x u)], all distinct a,x,u in 1..5 | true | agrees |
+| grp.permutations.sign.proof-count-inversions | (a b) = s_a..s_{b-2} s_{b-1} s_{b-2}..s_a, 2(b-a)-1 factors, n<=9 | true | agrees |
+| grp.permutations.sign-of-a-cycle.proof-count-the-inversions-of-a-standard-cycle | inv((1..k)) in S_n = k-1, k<=n<=9 | true | agrees |
+| grp.permutations.sign.proof-act-on-the-difference-product | row of (12) has one inversion; pi(12)pi^-1 = (a b) when pi(1)=a, pi(2)=b, S5 | [ 1, true ] | agrees |
 
 Not CAS-checkable, by kind:
 
@@ -516,7 +550,7 @@ Not CAS-checkable, by kind:
 - exercise (fill-step): x.grp.permutations.sign.14
 - exercise (order-lines): x.grp.permutations.sign.13
 - exercise (prove): x.grp.permutations.sign.04, x.grp.permutations.sign.18
-- proof: grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation, grp.permutations.sign.proof-identity-is-not-an-odd-product, grp.permutations.sign.proof-count-cycles, grp.permutations.sign.proof-count-inversions, grp.permutations.sign.proof-act-on-the-difference-product, grp.permutations.sign-of-a-cycle.proof-write-the-cycle-as-transpositions, grp.permutations.sign-of-a-cycle.proof-count-the-inversions-of-a-standard-cycle, grp.permutations.sign-formulas.proof-evaluate-on-a-cycle, grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering, grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate
+- proof: grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation, grp.permutations.sign.proof-count-cycles, grp.permutations.sign-of-a-cycle.proof-write-the-cycle-as-transpositions, grp.permutations.sign-formulas.proof-evaluate-on-a-cycle, grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering, grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate
 - theorem: grp.permutations.parity-reduces-to-the-identity, grp.permutations.sign-on-a-finite-set
 
 ### Discrepancies
@@ -525,7 +559,7 @@ None.
 
 ## 06-alternating-group.md
 
-Checked: 76 claims in 38 units. Not CAS-checkable: 14 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 76 claims.
+Checked: 81 claims in 42 units. Not CAS-checkable: 10 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 81 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -570,7 +604,7 @@ Checked: 76 claims in 38 units. Not CAS-checkable: 14 units (prove/explore exerc
 | x.grp.permutations.alternating-group.01 | (c) perm, (d) perm, (e) product | [ (1,3,2)(4,7,6,5), (1,8)(2,7)(3,6)(4,5), (1,2)(3,4,5) ] | agrees |
 | x.grp.permutations.alternating-group.02 | A6 shapes | [ [ [ 1, 1, 1, 1, 1, 1 ], 1 ], [ [ 2, 2, 1, 1 ], 45 ], [ [ 3, 1, 1, 1 ], 40 ], [ [ 3, 3 ], 40 ], [ [ 4, 2 ], 90 ], [ [ 5, 1 ], 144 ] ] | agrees |
 | x.grp.permutations.alternating-group.02 | #partitions of 6, #even types | [ 11, 6 ] | agrees |
-| x.grp.permutations.alternating-group.03 | (c) (12)(23); (d) S2 odd+e is group | [ (1,2,3), true ] | agrees |
+| x.grp.permutations.alternating-group.03 | (c) (12)(23); (d) odd perms of S2 with e: closed under products, equal to S2 | [ (1,2,3), true, true ] | agrees |
 | x.grp.permutations.alternating-group.03 | (f) sweep S5: any product of three 3-cycles odd? | false | agrees |
 | x.grp.permutations.alternating-group.05 | (c) A4 has no index-2 subgroup; (d) sweep: all subgroups of S5 of order 2k k odd containing odd perm: even = odd-order | [ 0, true ] | agrees |
 | x.grp.permutations.alternating-group.05 | (b) sweep S6: odd-order subgroups lie in A6 | true | agrees |
@@ -600,16 +634,21 @@ Checked: 76 claims in 38 units. Not CAS-checkable: 14 units (prove/explore exerc
 | x.grp.permutations.alternating-group.17 | n=3..10 generation | [ [ 3, true ], [ 4, true ], [ 5, true ], [ 6, true ], [ 7, true ], [ 8, true ], [ 9, true ], [ 10, true ] ] | agrees |
 | x.grp.permutations.alternating-group.17 | even n=4..10: (123),(1..n) gen S_n | [ true, true, true, true ] | agrees |
 | x.grp.permutations.alternating-group.17 | (b) conjugation u^-1 (1 2 j) u = (1 2 j+1)^-1, j=3..8 | [ true, true, true, true, true, true ] | agrees |
-| x.grp.permutations.alternating-group.18 | n=3..6: transitive groups gen by 3-cycles = A_n (all subsets of 3-cycles up to size 3) | [ true, true, true, true ] | agrees |
+| x.grp.permutations.alternating-group.18 | n=3..6: transitive groups gen by 3-cycles = A_n (every set of 1, 2 or 3 three-cycles) | [ true, true, true, true ] | agrees |
 | x.grp.permutations.alternating-group.18 | Case 2 computation t s^-1 with t=(a x y), s=(b x y): a,x,y,b=1,4,5,2 | (1,4,2) | agrees |
 | x.grp.permutations.alternating-group.19 | (c) n=1..6 squares generate A_n | [ true, true, true, true, true, true ] | agrees |
 | x.grp.permutations.alternating-group.19 | (d) K, H, K cap A4 | [ 4, [ (), (1,2)(3,4) ] ] | agrees |
 | x.grp.permutations.alternating-group.19 | (e) A5 subgroups of order 30; (b) normal subgroups of S_n (n=2..6) with a transposition = S_n | [ 0, true ] | agrees |
+| grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions | (a b)(a c) = (a c b); (a b)(c d) = (a c b)(a c d), all distinct points in 1..5 | [ true, true ] | agrees |
+| grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle | part 1 conjugations: (12i)(12j)(12i)^-1 = (2 i j); (12i)(2 j i)(12i)^-1 = (1 i j); (1 i 2)(1 j k)(1 i 2)^-1 = (i j k); distinct i,j,k in 3..7 | true | agrees |
+| grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle | part 2: c2^-1 = (2 4 3), c2^-1 c1 c2 = (1 4 2) = (1 2 4)^-1; c_{k-1} (1 2 k) c_{k-1}^-1 = (1 2 k+1), k=4..8; part 3: (ab)(cd)(ab)(de) = (cde), all distinct in 1 ... | [ (2,4,3), (1,4,2), true, true, true ] | agrees |
+| grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements | (a b c) = (a c b)^2, distinct in 1..6 | true | agrees |
+| grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition | every 3-cycle y of S5 is sigma (123) sigma^-1 for some sigma with sigma or sigma(45) even, and then that even element also carries (123) to y | true | agrees |
 
 Not CAS-checkable, by kind:
 
 - exercise (prove): x.grp.permutations.alternating-group.04
-- proof: grp.permutations.alternating-group.proof-kernel-of-the-sign, grp.permutations.alternating-group.proof-multiply-by-a-transposition, grp.permutations.subgroup-half-even.proof-restrict-the-sign, grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element, grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions, grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct, grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle, grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square, grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign, grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements, grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition
+- proof: grp.permutations.alternating-group.proof-kernel-of-the-sign, grp.permutations.alternating-group.proof-multiply-by-a-transposition, grp.permutations.subgroup-half-even.proof-restrict-the-sign, grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element, grp.permutations.an-generated-by-3-cycles.proof-fix-a-point-and-induct, grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square, grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign
 - theorem: grp.permutations.alternating-group, grp.permutations.subgroup-half-even
 
 ### Discrepancies
@@ -618,7 +657,7 @@ None.
 
 ## 07-cayley.md
 
-Checked: 62 claims in 40 units. Not CAS-checkable: 16 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 62 claims.
+Checked: 63 claims in 41 units. Not CAS-checkable: 15 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 63 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -642,7 +681,7 @@ Checked: 62 claims in 40 units. Not CAS-checkable: 16 units (prove/explore exerc
 | grp.permutations.eg-cayley-quaternion | basis check i*j = k | true | agrees |
 | grp.permutations.eg-cayley-quaternion | lambda(i), lambda(j), lambda(k), lambda(-1) | [ (1,2,5,6)(3,4,7,8), (1,3,5,7)(2,8,6,4), (1,4,5,8)(2,3,6,7), (1,5)(2,6)(3,7)(4,8) ] | agrees |
 | grp.permutations.eg-cayley-quaternion | lambda(i)lambda(j)=lambda(k), lambda(i)^2=lambda(-1), all even | [ true, true, true ] | agrees |
-| grp.permutations.eg-cayley-klein-four-in-s4 | f(a,1)f(a,b); squares; products | [ (1,3)(2,4), 4 ] | agrees |
+| grp.permutations.eg-cayley-klein-four-in-s4 | f(a,1)f(a,b); images distinct; f is a hom on all 16 pairs (C2xC2 as pairs mod 2); \|image group\| | [ (1,3)(2,4), 4, true, 4 ] | agrees |
 | grp.permutations.eg-cayley-search-in-symmetric-groups | A4 order, #6-subsets that are subgroups | [ 12, 0 ] | agrees |
 | grp.permutations.eg-cayley-minimal-degrees | \|<(1234),(24)>\|, MinDeg D8, MinDeg Q8 | [ 8, 4, 8 ] | agrees |
 | grp.permutations.eg-cayley-conjugation-not-faithful | \|Z\| for S3, V4, D4, Q8 | [ 1, 4, 2, 2 ] | agrees |
@@ -684,6 +723,7 @@ Checked: 62 claims in 40 units. Not CAS-checkable: 16 units (prove/explore exerc
 | x.grp.permutations.cayley.20 | unique normal subgroup of order m: orders 1..60 except 32 | true | agrees |
 | x.grp.permutations.cayley.20 | Dic3 = SmallGroup(12,1): has order-4 elt, normal subgroups of order 3; A4 normal subgroups of order 3 | [ "C3 : C4", true, 1, 0 ] | agrees |
 | x.grp.permutations.cayley.21 | binom(6,3), 3^9, #groups of order 3 | [ 20, 19683, 1 ] | agrees |
+| grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points | delta(sigma)=sigma sigma' on 2n points is an injective hom into A_{2n}, n=2..5 | true | agrees |
 
 Not CAS-checkable, by kind:
 
@@ -691,7 +731,7 @@ Not CAS-checkable, by kind:
 - example: grp.permutations.eg-cayley-numbers-and-matrices, grp.permutations.eg-cayley-integers
 - exercise (fill-step): x.grp.permutations.cayley.07
 - exercise (order-lines): x.grp.permutations.cayley.09
-- proof: grp.permutations.cayley.proof-left-multiplication, grp.permutations.cayley.proof-right-translation-by-inverses, grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation, grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion, grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets, grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps, grp.permutations.order-twice-odd.proof-sign-of-the-regular-representation, grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices, grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points, grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates
+- proof: grp.permutations.cayley.proof-left-multiplication, grp.permutations.cayley.proof-right-translation-by-inverses, grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation, grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion, grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets, grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps, grp.permutations.order-twice-odd.proof-sign-of-the-regular-representation, grp.permutations.embeds-in-alternating-and-linear-groups.proof-pad-with-a-transposition-and-use-permutation-matrices, grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates
 
 ### Discrepancies
 
@@ -699,7 +739,7 @@ None.
 
 ## 08-class-splitting.md
 
-Checked: 64 claims in 37 units. Not CAS-checkable: 13 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 64 claims.
+Checked: 68 claims in 40 units. Not CAS-checkable: 10 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 68 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -767,13 +807,17 @@ Checked: 64 claims in 37 units. Not CAS-checkable: 13 units (prove/explore exerc
 | x.grp.permutations.class-splitting.19 | self-transposed partitions of 8, 9 | [ [ [ 3, 3, 2 ], [ 4, 2, 1, 1 ] ], [ [ 3, 3, 3 ], [ 5, 1, 1, 1, 1 ] ] ] | agrees |
 | x.grp.permutations.class-splitting.19 | d(n)=s(n) for n=1..30 | true | agrees |
 | x.grp.permutations.class-splitting.20 | (a) sweep n=2..6: S_n-conjugate x,y in A_n are A_{n+2}-conjugate; (b) (123),(132) conjugate in A4 | [ true, false ] | agrees |
+| grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type | g=(25)(34): g x g^-1 = x^4, sign; sigma=(2354): sigma x sigma^-1 = x^2, sign; \|N_S5(<x>)\|, \|N_A5(<x>)\| | [ true, 1, true, -1, 20, 10 ] | agrees |
+| grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type | #partitions of 6, 7 and odd types of 6; counts 45, 40 | [ 11, 15, [ [ 2, 1, 1, 1, 1 ], [ 2, 2, 2 ], [ 3, 2, 1 ], [ 4, 1, 1 ], [ 6 ] ], 45, 40, 7 ] | agrees |
+| grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation | sign of the reversing permutation of a k-cycle = (-1)^((k-1)/2), odd k<=13 | true | agrees |
+| grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type | S_n class sizes of types 3 (n=3), 3,1 (n=4), 5,1 (n=6), 7 (n=7); #even types n=3,4,6,7; #classes of A_n | [ 2, 8, 144, 720, [ 2, 3, 6, 8 ], [ 3, 4, 7, 9 ] ] | agrees |
 
 Not CAS-checkable, by kind:
 
 - definition: grp.permutations.conjugate-by-even-or-odd
 - exercise (fill-step): x.grp.permutations.class-splitting.11
 - exercise (order-lines): x.grp.permutations.class-splitting.10
-- proof: grp.permutations.conjugators-of-one-parity.proof-cosets-of-the-centraliser, grp.permutations.at-most-two-classes.proof-two-odd-conjugations-make-an-even-one, grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element, grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices, grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count, grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type, grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type, grp.permutations.number-of-classes-of-an.proof-count-split-types-twice, grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation
+- proof: grp.permutations.conjugators-of-one-parity.proof-cosets-of-the-centraliser, grp.permutations.at-most-two-classes.proof-two-odd-conjugations-make-an-even-one, grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element, grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices, grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count, grp.permutations.number-of-classes-of-an.proof-count-split-types-twice
 - theorem: grp.permutations.at-most-two-classes
 
 ### Discrepancies
@@ -782,7 +826,7 @@ None.
 
 ## 09-s4-and-a4.md
 
-Checked: 44 claims in 30 units. Not CAS-checkable: 14 units (prove/explore exercises, general proofs, definitions, infinite groups). No discrepancy found in 44 claims.
+Checked: 53 claims in 39 units. Not CAS-checkable: 5 units (prove/explore exercises, general arguments, definitions, infinite groups; the proofs listed below were read for concrete computations and hold none beyond those checked elsewhere). No discrepancy found in 53 claims.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -830,11 +874,20 @@ Checked: 44 claims in 30 units. Not CAS-checkable: 14 units (prove/explore exerc
 | x.grp.permutations.s4-and-a4.14 | \|Aut(V4)\|, iso S3; c_sigma kernel = V; Centralizer(S4,V) = V; c_(12), c_(123) on d-indices | [ 6, true, true, true, (2,3), (1,3,2) ] | agrees |
 | x.grp.permutations.s4-and-a4.15 | order counts [1,2,3,4,6,12] for all groups of order 12 | [ [ "C3 : C4", [ 1, 1, 2, 6, 2, 0 ] ], [ "C12", [ 1, 1, 2, 2, 2, 4 ] ], [ "A4", [ 1, 3, 8, 0, 0, 0 ] ], [ "D12", [ 1, 7, 2, 0, 2, 0 ] ], [ "C6 x C2", [ 1, 3, 2, 0, 6, 0 ] ] ] | agrees |
 | x.grp.permutations.s4-and-a4.16 | (b) subgroup orders of S4, A4; (c) see eg-subgroups; (d) SL(2,3) order counts and subgroup orders | [ [ 1, 2, 3, 4, 6, 8, 12, 24 ], [ 1, 2, 3, 4, 12 ], [ 1, 1, 8, 6, 8, 0 ], [ 1, 2, 3, 4, 6, 8, 24 ], [ [ 1, 1 ], [ 2, 1 ], [ 3, 8 ], [ 4, 6 ], [ 6, 8 ] ] ] | agrees |
+| grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products | d1 d2, d2 d1, d1 d3, d3 d1, d2 d3, d3 d2 (lesson product) | [ (1,4)(2,3), (1,4)(2,3), (1,3)(2,4), (1,3)(2,4), (1,2)(3,4), (1,2)(3,4) ] | agrees |
+| grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain | (1234)(1243) lesson product; claim (1 3 2) | (1,3,2) | agrees |
+| grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings | phi((12)), phi((123)) on pairing indices; orders | [ (2,3), (1,3,2), 2, 3 ] | agrees |
+| grp.permutations.s4-modulo-v4.proof-s3-is-a-complement | A = Stab(4) cap A4; A cap V; \|VA\| | [ [ (), (1,2,3), (1,3,2) ], 1, 12 ] | agrees |
+| grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square | #distinct squares in A4 (with e); each 3-cycle (abc) = (acb)^2 | [ 9, true ] | agrees |
+| grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group | (123) d1 (123)^-1 | (1,4)(2,3) | agrees |
+| grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits | (12)(13), (13)(12); elements of order 2 in A4 commute pairwise | [ (1,3,2), (1,2,3), true ] | agrees |
+| grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders | #3-cycles in A4 / 2 = #subgroups of order 3; total subgroups | [ 4, 10 ] | agrees |
+| grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes | S4 class sizes; subset sums of 3,6,6,8; 1+sums dividing 24; A4 class sizes; 1+subset sums of 3,4,4; those dividing 12 | [ [ 1, 3, 6, 6, 8 ], [ 0, 3, 6, 8, 9, 11, 12, 14, 15, 17, 20, 23 ], [ 1, 4, 12, 24 ], [ 1, 3, 4, 4 ], [ 1, 4, 5, 8, 9, 12 ], [ 1, 4, 12 ] ] | agrees |
 
 Not CAS-checkable, by kind:
 
 - exercise (order-lines): x.grp.permutations.s4-and-a4.09
-- proof: grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition, grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products, grp.permutations.klein-four-in-s4.proof-kernel-of-a-map-to-s3, grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes, grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain, grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup, grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings, grp.permutations.s4-modulo-v4.proof-s3-is-a-complement, grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square, grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes, grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group, grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits, grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders
+- proof: grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition, grp.permutations.klein-four-in-s4.proof-kernel-of-a-map-to-s3, grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup, grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes
 
 ### Discrepancies
 

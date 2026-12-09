@@ -154,6 +154,11 @@ Out(id, "(b) claim (1,5,8,3)(2,6,4,7)", OL([5,6,1,7,8,4,2,3]));
 sg := OL([4,1,5,2,3]); ta := OL([3,1,4,5,2]);
 Out(id, "(c) claims (1,4,2)(3,5), (1,3,4,5,2)", [sg, ta]);
 Out(id, "(d) sigma^2, sigma^3, sigma tau, tau sigma; claims (1,2,4),(3,5),(1,5)(2,4,3),(1,5,4)(2,3)", [sg^2, sg^3, RL([sg,ta]), RL([ta,sg])]);
+
+Out("grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point", "(12)(13), (13)(12) lesson product; claim (1 3 2), (1 2 3)", [RL([(1,2),(1,3)]), RL([(1,3),(1,2)])]);
+Out("grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point", "(x y)(x z) sends x to z, (x z)(x y) sends x to y, all distinct x,y,z in 1..6", ForAll(Arrangements([1..6],3), t -> t[1]^RL([(t[1],t[2]),(t[1],t[3])]) = t[3] and t[1]^RL([(t[1],t[3]),(t[1],t[2])]) = t[2]));
+Out("grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser", "T_i = {sigma: sigma(n)=i} has (n-1)! elements and equals h Stab(n) for any h in T_i (lesson product), n=2..6", ForAll([2..6], function(n) local G, St; G := SymmetricGroup(n); St := Stabilizer(G, n); return ForAll([1..n], function(i) local T, h; T := Set(Filtered(Elements(G), s -> n^s = i)); return Size(T) = Factorial(n-1) and ForAll(T, h -> T = Set(List(Elements(St), k -> RL([h, k])))); end); end));
+
 Print("\n===== 02-order-and-cycle-type.md =====\n");
 TypeCount := function(n) return Collected(List(SymmetricGroup(n), p -> Shape(p,n))); end;
 OrderCount := function(n) return Collected(List(SymmetricGroup(n), Order)); end;
@@ -292,6 +297,14 @@ Out(id, "n<=40 with g(n)>n, claim 5 and all n>=7", Filtered([1..40], n -> Landau
 id := "x.grp.permutations.order-and-cycle-type.21";
 t := (1,3,5,7,9,2,4,6,8,10); Out(id, "(a) tau^5 claim (12)(34)(56)(78)(9 10)", t^5);
 Out(id, "(b) types of powers of a 10-cycle (all 10-cycles are conjugate, so this decides it)", Set(List([1..10], k -> Shape(CycleFromList([1..10])^k,10))));
+
+xx := (1,2)(3,4); yy := (1,3)(2,4); zz := (1,4)(2,3);
+Out("grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point", "comparison: x,y,z commute, orders 2, pairwise trivial intersections, xyz", [xx*yy = yy*xx and yy*zz = zz*yy and xx*zz = zz*xx, List([xx,yy,zz], Order), ForAll(Combinations([xx,yy,zz],2), p -> Size(Intersection(Group(p[1]), Group(p[2]))) = 1), RL([xx,yy,zz])]);
+Out("grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point", "x=(1234)(56): x^2, |x*x^2|, lcm(4,2)", [((1,2,3,4)(5,6))^2, Order(RL([(1,2,3,4)(5,6), ((1,2,3,4)(5,6))^2])), Lcm(4,2)]);
+Out("grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide", "#k-cycles in S_n = binom(n,k)(k-1)! = n!/(k (n-k)!), n<=8", ForAll([1..8], n -> ForAll([2..n], k -> Number(Elements(SymmetricGroup(n)), g -> NrMovedPoints(g) = k and Order(g) = k) = Binomial(n,k)*Factorial(k-1) and Binomial(n,k)*Factorial(k-1) = Factorial(n)/(k*Factorial(n-k)))));
+Out("grp.permutations.squares-in-sn.proof-square-each-cycle-then-interleave", "(c^u)^2 = c with u=(L+1)/2 and c^u an L-cycle, odd L<=15", ForAll([1,3..15], L -> (CycleFromList([1..L])^((L+1)/2))^2 = CycleFromList([1..L]) and (L = 1 or Order(CycleFromList([1..L])^((L+1)/2)) = L)));
+Out("grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k", "c^m = product of the cycles (a_x a_{x+m} ...), x=0..d-1, k<=12, 1<=m<=2k", ForAll([1..12], k -> ForAll([1..2*k], function(m) local d, L; d := Gcd(k,m); L := k/d; return CycleFromList([1..k])^m = Product(List([0..d-1], x -> CycleFromList(List([0..L-1], j -> ((x + j*m) mod k) + 1))), ()); end)));
+
 Print("\n===== 03-conjugacy.md =====\n");
 S6 := SymmetricGroup(6); S7 := SymmetricGroup(7);
 Conjugators := function(G, t, r) return Filtered(AsList(G), s -> LConj(s, t) = r); end;
@@ -445,6 +458,10 @@ Out(id, "(b) S3: elements that are products of two involutions", ProdTwoInv(Symm
 Out(id, "(c) (123) product of two commuting involutions in S6?", ForAny(Cartesian(Inv(S6),Inv(S6)), p -> p[1]*p[2] = p[2]*p[1] and p[1]*p[2] = (1,2,3)));
 id := "x.grp.permutations.conjugacy.22";
 Out(id, "class sizes; claim 420, 1260, 15120", [Size(ConjugacyClass(SymmetricGroup(8), OL([6,4,3,2,8,1,7,5]))), Size(ConjugacyClass(SymmetricGroup(8), OL([5,6,1,7,8,4,2,3]))), Size(ConjugacyClass(SymmetricGroup(9),(1,5,9,2)(3,7,4)(6,8)))]);
+
+Out("grp.permutations.centre-of-sn.proof-classes-of-size-one", "i^m m! <= (im)!, equality exactly for i=1 or (i,m)=(2,1); i,m<=10", ForAll([1..10], i -> ForAll([1..10], m -> i^m*Factorial(m) <= Factorial(i*m) and ((i^m*Factorial(m) = Factorial(i*m)) = (i = 1 or (i = 2 and m = 1))))));
+Out("grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition", "rho=(b c), b=sigma(a): rho sigma rho^-1 differs from sigma, all sigma<>e in S5", ForAll(Difference(Elements(S5), [()]), function(s) local a, b, c; a := First([1..5], i -> i^s <> i); b := a^s; c := First([1..5], i -> i <> a and i <> b); return LConj((b,c), s) <> s; end));
+
 Print("\n===== 04-generators-of-sn.md =====\n");
 S6 := SymmetricGroup(6);
 # word length of every element of <gens> w.r.t. the generators (lesson products; since gens are closed
@@ -612,6 +629,21 @@ a := OL([6,4,3,2,8,1,7,5]); b := OL([5,6,1,7,8,4,2,3]);
 Out(id, "(a) alpha, beta, factorisation of beta", [a, b, RL([(1,3),(1,8),(1,5),(2,7),(2,4),(2,6)]) = b]);
 Out(id, "(b) 8 - c; claim 3, 6", [8 - Size(CycleLengths(a,[1..8])), 8 - Size(CycleLengths(b,[1..8]))]);
 Out(id, "(c) inversions; claim 15, 16", [Inv(a,8), Inv(b,8)]);
+
+Out("grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point", "(a1..ak) = (a1 ak)(a1 a_{k-1})...(a1 a2) and = (a1..a_{k-1})(a_{k-1} a_k), all arrangements of k points in 1..6, k=2..6", ForAll([2..6], k -> ForAll(Arrangements([1..6], k), a -> CycleFromList(a) = RL(List([k, k-1..2], j -> (a[1], a[j]))) and (k = 2 or CycleFromList(a) = RL([CycleFromList(a{[1..k-1]}), (a[k-1], a[k])])))));
+Out("grp.permutations.generators-of-sn.proof-split-each-cycle", "(1a)(1b)(1a) = (a b); s_k(1k)s_k = (1 k+1); n<=8", [ForAll(Arrangements([2..8],2), p -> RL([(1,p[1]),(1,p[2]),(1,p[1])]) = (p[1],p[2])), ForAll([2..7], k -> RL([(k,k+1),(1,k),(k,k+1)]) = (1,k+1))]);
+Out("grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps", "(1k)(1 k+1)(1k) = (k k+1), k=2..7", ForAll([2..7], k -> RL([(1,k),(1,k+1),(1,k)]) = (k,k+1)));
+Out("grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser", "h_j=(1j)(1n) sends n to j, h_1=(1n), n=3..8", ForAll([3..8], n -> n^(1,n) = 1 and ForAll([2..n-1], j -> n^RL([(1,j),(1,n)]) = j)));
+Out("grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators", "rho^j (12) rho^-j = (1+j 2+j), j<=n-2; delta^j (1k) delta^-j = (1 delta^j(k)); n=3..8", ForAll([3..8], n -> ForAll([0..n-2], j -> LConj(CycleFromList([1..n])^j, (1,2)) = (1+j, 2+j)) and ForAll([2..n], k -> ForAll([0..n-2], j -> LConj(CycleFromList([2..n])^j, (1,k)) = (1, k^(CycleFromList([2..n])^j))))));
+Out("grp.permutations.transposition-graph.proof-conjugate-along-a-path", "(b c)(a b)(b c) = (a c), distinct a,b,c in 1..6", ForAll(Arrangements([1..6],3), t -> RL([(t[2],t[3]),(t[1],t[2]),(t[2],t[3])]) = (t[1],t[3])));
+Out("grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks", "(12) does not preserve the residue classes mod d, d|n, 1<d<n, n<=12", ForAll([4..12], n -> ForAll(Filtered(DivisorsInt(n), d -> d > 1 and d < n), d -> not ForAll(List([0..d-1], r -> Filtered([1..n], i -> i mod d = r)), B -> OnSets(B, (1,2)) in List([0..d-1], r -> Filtered([1..n], i -> i mod d = r))))));
+SplitJoin := function(r, s) local a, b, xs, ys, g1, g2;
+  a := 1; b := 2; xs := [3..2+r]; ys := [3+r..2+r+s];
+  g1 := CycleFromList(Concatenation([a], xs, [b], ys));
+  g2 := RL([CycleFromList(Concatenation([a], xs)), CycleFromList(Concatenation([b], ys))]);
+  return RL([g1, (a,b)]) = RL([CycleFromList(Concatenation([a], ys)), CycleFromList(Concatenation([b], xs))]) and RL([g2, (a,b)]) = CycleFromList(Concatenation([a], ys, [b], xs)); end;
+Out("grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles", "gamma(a b) split/join formulas, 0<=r,s<=4", ForAll([0..4], r -> ForAll([0..4], s -> SplitJoin(r, s))));
+
 Print("\n===== 05-sign.md =====\n");
 S6 := SymmetricGroup(6); S7 := SymmetricGroup(7);
 Sgn := SignPerm;
@@ -731,6 +763,12 @@ Out(id, "sum sgn x^c = x(x-1)...(x-n+1), n=1..7", ForAll([1..7], n -> Sum(List(C
 Out(id, "sum x^c = x(x+1)...(x+n-1), n=1..7", ForAll([1..7], n -> Sum(List(ConjugacyClasses(SymmetricGroup(n)), c -> Size(c) * xs[1]^NCyc(Representative(c),n))) = Product([0..n-1], i -> xs[1] + i)));
 id := "x.grp.permutations.sign.21";
 Out(id, "mu_a even iff a is a square mod p, odd p <= 31", ForAll(Filtered([3..31], IsPrimeInt), p -> ForAll([1..p-1], a -> (Sgn(PermList(List([1..p-1], r -> (a*r) mod p))) = 1) = (Legendre(a,p) = 1))));
+
+Out("grp.permutations.sign.proof-identity-is-not-an-odd-product", "cases 3 and 4: [(x u)(a x) = (a u)(u x), = (a u x); (a u)(a x) = (a x)(x u), = (a x u)], all distinct a,x,u in 1..5", ForAll(Arrangements([1..5],3), t -> RL([(t[2],t[3]),(t[1],t[2])]) = RL([(t[1],t[3]),(t[3],t[2])]) and RL([(t[2],t[3]),(t[1],t[2])]) = CycleFromList([t[1],t[3],t[2]]) and RL([(t[1],t[3]),(t[1],t[2])]) = RL([(t[1],t[2]),(t[2],t[3])]) and RL([(t[1],t[3]),(t[1],t[2])]) = CycleFromList([t[1],t[2],t[3]])));
+Out("grp.permutations.sign.proof-count-inversions", "(a b) = s_a..s_{b-2} s_{b-1} s_{b-2}..s_a, 2(b-a)-1 factors, n<=9", ForAll(Combinations([1..9],2), p -> RL(Concatenation(List([p[1]..p[2]-2], i -> (i,i+1)), [(p[2]-1,p[2])], List([p[2]-2, p[2]-3..p[1]], i -> (i,i+1)))) = (p[1],p[2])));
+Out("grp.permutations.sign-of-a-cycle.proof-count-the-inversions-of-a-standard-cycle", "inv((1..k)) in S_n = k-1, k<=n<=9", ForAll([2..9], n -> ForAll([2..n], k -> Number(Combinations([1..n],2), c -> c[1]^CycleFromList([1..k]) > c[2]^CycleFromList([1..k])) = k-1)));
+Out("grp.permutations.sign.proof-act-on-the-difference-product", "row of (12) has one inversion; pi(12)pi^-1 = (a b) when pi(1)=a, pi(2)=b, S5", [Number(Combinations([1..5],2), c -> c[1]^(1,2) > c[2]^(1,2)), ForAll(Elements(S5), p -> LConj(p, (1,2)) = (1^p, 2^p))]);
+
 Print("\n===== 06-alternating-group.md =====\n");
 Comm06 := function(x, y) return RL([x, y, x^-1, y^-1]); end;
 # pair
@@ -790,7 +828,7 @@ Out("x.grp.permutations.alternating-group.01", "(a)-(e) signs", [SignPerm((1,2,3
 Out("x.grp.permutations.alternating-group.01", "(c) perm, (d) perm, (e) product", [PermList([3,1,2,7,4,5,6]), PermList(List([1..8], i -> 9-i)), RL([(1,2,3),(2,3,4),(4,5)])]);
 Out("x.grp.permutations.alternating-group.02", "A6 shapes", Collected(List(Elements(AlternatingGroup(6)), g -> Shape(g,6))));
 Out("x.grp.permutations.alternating-group.02", "#partitions of 6, #even types", [NrPartitions(6), Number(Partitions(6), p -> IsEvenInt(Number(p, IsEvenInt)))]);
-Out("x.grp.permutations.alternating-group.03", "(c) (12)(23); (d) S2 odd+e is group", [RL([(1,2),(2,3)]), true]);
+Out("x.grp.permutations.alternating-group.03", "(c) (12)(23); (d) odd perms of S2 with e: closed under products, equal to S2", [RL([(1,2),(2,3)]), ForAll(Tuples(Union(Filtered(Elements(SymmetricGroup(2)), g -> SignPerm(g) = -1), [()]), 2), t -> RL(t) in Union(Filtered(Elements(SymmetricGroup(2)), g -> SignPerm(g) = -1), [()])), Union(Filtered(Elements(SymmetricGroup(2)), g -> SignPerm(g) = -1), [()]) = Elements(SymmetricGroup(2))]);
 Out("x.grp.permutations.alternating-group.03", "(f) sweep S5: any product of three 3-cycles odd?", ForAny(Tuples(Filtered(Elements(S5), g -> Order(g)=3 and NrMovedPoints(g)=3), 3), t -> SignPerm(RL(t)) = -1));
 Out("x.grp.permutations.alternating-group.05", "(c) A4 has no index-2 subgroup; (d) sweep: all subgroups of S5 of order 2k k odd containing odd perm: even = odd-order", [Number(AllSubgroups(AlternatingGroup(4)), H -> Size(H)=6), ForAll(AllSubgroups(SymmetricGroup(5)), H -> not (IsEvenInt(Size(H)) and IsOddInt(Size(H)/2) and ForAny(GeneratorsOfGroup(H), g -> SignPerm(g)=-1)) or ForAll(Elements(H), g -> (SignPerm(g)=1) = IsOddInt(Order(g))))]);
 Out("x.grp.permutations.alternating-group.05", "(b) sweep S6: odd-order subgroups lie in A6", ForAll(AllSubgroups(SymmetricGroup(6)), H -> IsEvenInt(Size(H)) or IsSubgroup(AlternatingGroup(6), H)));
@@ -824,11 +862,18 @@ Out("x.grp.permutations.alternating-group.16", "(12345)(67)(89) order, sign", [O
 Out("x.grp.permutations.alternating-group.17", "n=3..10 generation", List([3..10], n -> [n, Group((1,2,3), CycleFromList(Filtered([1..n], i -> IsOddInt(n) or i > 1))) = AlternatingGroup(n)]));
 Out("x.grp.permutations.alternating-group.17", "even n=4..10: (123),(1..n) gen S_n", List([4,6,8,10], n -> Group((1,2,3), CycleFromList([1..n])) = SymmetricGroup(n)));
 Out("x.grp.permutations.alternating-group.17", "(b) conjugation u^-1 (1 2 j) u = (1 2 j+1)^-1, j=3..8", List([3..8], j -> RL([CycleFromList([1,j,j+1])^-1, (1,2,j), CycleFromList([1,j,j+1])]) = (1,2,j+1)^-1));
-Out("x.grp.permutations.alternating-group.18", "n=3..6: transitive groups gen by 3-cycles = A_n (all subsets of 3-cycles up to size 3)", List([3..6], n -> ForAll(Combinations(Filtered(Elements(SymmetricGroup(n)), g -> Order(g)=3 and NrMovedPoints(g)=3), 3), T -> not IsTransitive(Group(T), [1..n]) or Group(T) = AlternatingGroup(n))));
+Out("x.grp.permutations.alternating-group.18", "n=3..6: transitive groups gen by 3-cycles = A_n (every set of 1, 2 or 3 three-cycles)", List([3..6], n -> ForAll(Concatenation(List([1..3], r -> Combinations(Filtered(Elements(SymmetricGroup(n)), g -> Order(g)=3 and NrMovedPoints(g)=3), r))), T -> not IsTransitive(Group(T), [1..n]) or Group(T) = AlternatingGroup(n))));
 Out("x.grp.permutations.alternating-group.18", "Case 2 computation t s^-1 with t=(a x y), s=(b x y): a,x,y,b=1,4,5,2", RL([(1,4,5), (2,4,5)^-1]));
 Out("x.grp.permutations.alternating-group.19", "(c) n=1..6 squares generate A_n", List([1..6], n -> Group(Concatenation([()], List(Elements(SymmetricGroup(n)), g -> g^2))) = AlternatingGroup(n)));
 Out("x.grp.permutations.alternating-group.19", "(d) K, H, K cap A4", [Size(Group((1,2),(3,4))), Elements(Intersection(Group((1,2),(3,4)), A4))]);
 Out("x.grp.permutations.alternating-group.19", "(e) A5 subgroups of order 30; (b) normal subgroups of S_n (n=2..6) with a transposition = S_n", [Number(AllSubgroups(AlternatingGroup(5)), H -> Size(H)=30), ForAll([2..6], n -> ForAll(NormalSubgroups(SymmetricGroup(n)), N -> not (1,2) in N or N = SymmetricGroup(n)))]);
+
+Out("grp.permutations.an-generated-by-3-cycles.proof-pair-up-transpositions", "(a b)(a c) = (a c b); (a b)(c d) = (a c b)(a c d), all distinct points in 1..5", [ForAll(Arrangements([1..5],3), t -> RL([(t[1],t[2]),(t[1],t[3])]) = CycleFromList([t[1],t[3],t[2]])), ForAll(Arrangements([1..5],4), t -> RL([(t[1],t[2]),(t[3],t[4])]) = RL([CycleFromList([t[1],t[3],t[2]]), CycleFromList([t[1],t[3],t[4]])]))]);
+Out("grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle", "part 1 conjugations: (12i)(12j)(12i)^-1 = (2 i j); (12i)(2 j i)(12i)^-1 = (1 i j); (1 i 2)(1 j k)(1 i 2)^-1 = (i j k); distinct i,j,k in 3..7", ForAll(Arrangements([3..7],3), t -> LConj((1,2,t[1]), (1,2,t[2])) = CycleFromList([2,t[1],t[2]]) and LConj((1,2,t[1]), CycleFromList([2,t[2],t[1]])) = CycleFromList([1,t[1],t[2]]) and LConj(CycleFromList([1,t[1],2]), CycleFromList([1,t[2],t[3]])) = CycleFromList(t)));
+Out("grp.permutations.smaller-generating-sets-of-an.proof-express-each-3-cycle", "part 2: c2^-1 = (2 4 3), c2^-1 c1 c2 = (1 4 2) = (1 2 4)^-1; c_{k-1} (1 2 k) c_{k-1}^-1 = (1 2 k+1), k=4..8; part 3: (ab)(cd)(ab)(de) = (cde), all distinct in 1..6", [(2,3,4)^-1, LConj((2,3,4)^-1, (1,2,3)), LConj((2,3,4)^-1, (1,2,3)) = (1,2,4)^-1, ForAll([4..8], k -> LConj(CycleFromList([k-1,k,k+1]), (1,2,k)) = (1,2,k+1)), ForAll(Arrangements([1..6],5), t -> RL([(t[1],t[2])*(t[3],t[4]), (t[1],t[2])*(t[4],t[5])]) = CycleFromList(t{[3..5]}))]);
+Out("grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements", "(a b c) = (a c b)^2, distinct in 1..6", ForAll(Arrangements([1..6],3), t -> CycleFromList(t) = CycleFromList([t[1],t[3],t[2]])^2));
+Out("grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition", "every 3-cycle y of S5 is sigma (123) sigma^-1 for some sigma with sigma or sigma(45) even, and then that even element also carries (123) to y", ForAll(Filtered(Elements(S5), g -> Order(g)=3), y -> ForAny(Elements(S5), s -> LConj(s, (1,2,3)) = y and (SignPerm(s) = 1 or (LConj(RL([s,(4,5)]), (1,2,3)) = y and SignPerm(RL([s,(4,5)])) = 1)))));
+
 Print("\n===== 07-cayley.md =====\n");
 Lam := function(els, mul, g) return PermList(List(els, x -> Position(els, mul(g, x)))); end;
 Rho := function(els, mul, inv, g) return PermList(List(els, x -> Position(els, mul(x, inv(g))))); end;
@@ -882,7 +927,7 @@ QMul := function(a, b) return a*b; end;
 Out("grp.permutations.eg-cayley-quaternion", "basis check i*j = k", QB[2]*QB[3] = QB[4]);
 Out("grp.permutations.eg-cayley-quaternion", "lambda(i), lambda(j), lambda(k), lambda(-1)", List([2,3,4,5], t -> Lam(Q8L, QMul, Q8L[t])));
 Out("grp.permutations.eg-cayley-quaternion", "lambda(i)lambda(j)=lambda(k), lambda(i)^2=lambda(-1), all even", [RL([Lam(Q8L, QMul, Q8L[2]), Lam(Q8L, QMul, Q8L[3])]) = Lam(Q8L, QMul, Q8L[4]), RL([Lam(Q8L, QMul, Q8L[2]), Lam(Q8L, QMul, Q8L[2])]) = Lam(Q8L, QMul, Q8L[5]), ForAll(Q8L, g -> SignPerm(Lam(Q8L, QMul, g)) = 1)]);
-Out("grp.permutations.eg-cayley-klein-four-in-s4", "f(a,1)f(a,b); squares; products", [RL([(1,2)(3,4),(1,4)(2,3)]), Size(Group((1,2)(3,4),(1,3)(2,4)))]);
+Out("grp.permutations.eg-cayley-klein-four-in-s4", "f(a,1)f(a,b); images distinct; f is a hom on all 16 pairs (C2xC2 as pairs mod 2); |image group|", [RL([(1,2)(3,4),(1,4)(2,3)]), Size(Set([(),(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)])), ForAll(Tuples(Tuples([0,1],2),2), function(pq) local f; f := v -> [[(),(1,3)(2,4)],[(1,2)(3,4),(1,4)(2,3)]][v[1]+1][v[2]+1]; return f([(pq[1][1]+pq[2][1]) mod 2, (pq[1][2]+pq[2][2]) mod 2]) = RL([f(pq[1]), f(pq[2])]); end), Size(Group((1,2)(3,4),(1,3)(2,4)))]);
 Out("grp.permutations.eg-cayley-search-in-symmetric-groups", "A4 order, #6-subsets that are subgroups", [Size(AlternatingGroup(4)), Number(Combinations(Elements(AlternatingGroup(4)), 6), A -> IsSubgroupSet(Set(A)))]);
 Out("grp.permutations.eg-cayley-minimal-degrees", "|<(1234),(24)>|, MinDeg D8, MinDeg Q8", [Size(Group((1,2,3,4),(2,4))), MinimalFaithfulPermutationDegree(DihedralGroup(8)), MinimalFaithfulPermutationDegree(QuaternionGroup(8))]);
 Out("grp.permutations.eg-cayley-conjugation-not-faithful", "|Z| for S3, V4, D4, Q8", List([SymmetricGroup(3), SmallGroup(4,2), DihedralGroup(8), QuaternionGroup(8)], G -> Size(Centre(G))));
@@ -945,6 +990,9 @@ Ex20 := function(G) local n, a, m, subs; n := Size(G); a := Number(Factors(n), p
 Out("x.grp.permutations.cayley.20", "unique normal subgroup of order m: orders 1..60 except 32", ForAll(Difference([1..60], [32]), n -> ForAll(AllSmallGroups(n), Ex20)));
 Out("x.grp.permutations.cayley.20", "Dic3 = SmallGroup(12,1): has order-4 elt, normal subgroups of order 3; A4 normal subgroups of order 3", [StructureDescription(SmallGroup(12,1)), ForAny(Elements(SmallGroup(12,1)), g -> Order(g)=4), Number(NormalSubgroups(SmallGroup(12,1)), N -> Size(N)=3), Number(NormalSubgroups(AlternatingGroup(4)), N -> Size(N)=3)]);
 Out("x.grp.permutations.cayley.21", "binom(6,3), 3^9, #groups of order 3", [Binomial(6,3), 3^9, NrSmallGroups(3)]);
+
+Out("grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points", "delta(sigma)=sigma sigma' on 2n points is an injective hom into A_{2n}, n=2..5", ForAll([2..5], n -> Size(Set(List(Elements(SymmetricGroup(n)), s -> s * s^MappingPermListList([1..n],[n+1..2*n])))) = Factorial(n) and ForAll(Elements(SymmetricGroup(n)), s -> SignPerm(s * s^MappingPermListList([1..n],[n+1..2*n])) = 1) and ForAll(Elements(SymmetricGroup(n)), s -> ForAll(Elements(SymmetricGroup(n)), t -> RL([s,t]) * RL([s,t])^MappingPermListList([1..n],[n+1..2*n]) = RL([s * s^MappingPermListList([1..n],[n+1..2*n]), t * t^MappingPermListList([1..n],[n+1..2*n])])))));
+
 Print("\n===== 08-class-splitting.md =====\n");
 ConjIn := function(G, x, y) return Filtered(Elements(G), g -> LConj(g, x) = y); end;
 AClassL := function(n, x) return Set(List(Elements(AlternatingGroup(n)), g -> LConj(g, x))); end;
@@ -1058,6 +1106,12 @@ Out("x.grp.permutations.class-splitting.19", "n=1..10 d(n), s(n)", [List([1..10]
 Out("x.grp.permutations.class-splitting.19", "self-transposed partitions of 8, 9", [Filtered(Partitions(8), p -> PartTransp(p) = p), Filtered(Partitions(9), p -> PartTransp(p) = p)]);
 Out("x.grp.permutations.class-splitting.19", "d(n)=s(n) for n=1..30", ForAll([1..30], n -> dn(n) = Number(Partitions(n), p -> PartTransp(p) = p)));
 Out("x.grp.permutations.class-splitting.20", "(a) sweep n=2..6: S_n-conjugate x,y in A_n are A_{n+2}-conjugate; (b) (123),(132) conjugate in A4", [ForAll([2..6], n -> ForAll(Filtered(ConjugacyClasses(SymmetricGroup(n)), c -> SignPerm(Representative(c)) = 1), c -> ForAll(Elements(c), y -> IsConjugate(AlternatingGroup(n+2), Representative(c), y)))), IsConjugate(AlternatingGroup(4), (1,2,3), (1,3,2))]);
+
+Out("grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type", "g=(25)(34): g x g^-1 = x^4, sign; sigma=(2354): sigma x sigma^-1 = x^2, sign; |N_S5(<x>)|, |N_A5(<x>)|", [LConj((2,5)(3,4), x5) = x5^4, SignPerm((2,5)(3,4)), LConj((2,3,5,4), x5) = x5^2, SignPerm((2,3,5,4)), Size(Normalizer(S5, Group(x5))), Size(Normalizer(A5, Group(x5)))]);
+Out("grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type", "#partitions of 6, 7 and odd types of 6; counts 45, 40", [NrPartitions(6), NrPartitions(7), Filtered(Partitions(6), p -> IsOddInt(Number(p, IsEvenInt))), Factorial(6)/(2^2*2*2), Factorial(6)/(3^2*2), Number(Partitions(7), p -> IsOddInt(Number(p, IsEvenInt)))]);
+Out("grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation", "sign of the reversing permutation of a k-cycle = (-1)^((k-1)/2), odd k<=13", ForAll([1,3..13], k -> SignPerm(PermList(Concatenation([1], [k, k-1..2]))) = (-1)^((k-1)/2) and (k = 1 or LConj(PermList(Concatenation([1], [k, k-1..2])), CycleFromList([1..k])) = CycleFromList([1..k])^-1)));
+Out("grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type", "S_n class sizes of types 3 (n=3), 3,1 (n=4), 5,1 (n=6), 7 (n=7); #even types n=3,4,6,7; #classes of A_n", [Size(ConjugacyClass(SymmetricGroup(3),(1,2,3))), Size(ConjugacyClass(SymmetricGroup(4),(1,2,3))), Size(ConjugacyClass(SymmetricGroup(6),(1,2,3,4,5))), Size(ConjugacyClass(SymmetricGroup(7),(1,2,3,4,5,6,7))), List([3,4,6,7], n -> Number(Partitions(n), p -> IsEvenInt(Number(p, IsEvenInt)))), List([3,4,6,7], n -> Size(ConjugacyClasses(AlternatingGroup(n))))]);
+
 Print("\n===== 09-s4-and-a4.md =====\n");
 Pis := [Set([[1,2],[3,4]]), Set([[1,3],[2,4]]), Set([[1,4],[2,3]])];
 Ds := [(1,2)(3,4), (1,3)(2,4), (1,4)(2,3)];
@@ -1122,4 +1176,15 @@ Out("x.grp.permutations.s4-and-a4.14", "|Aut(V4)|, iso S3; c_sigma kernel = V; C
 OrdCount := G -> List([1,2,3,4,6,12], d -> Number(Elements(G), g -> Order(g) = d));
 Out("x.grp.permutations.s4-and-a4.15", "order counts [1,2,3,4,6,12] for all groups of order 12", List(AllSmallGroups(12), G -> [StructureDescription(G), OrdCount(G)]));
 Out("x.grp.permutations.s4-and-a4.16", "(b) subgroup orders of S4, A4; (c) see eg-subgroups; (d) SL(2,3) order counts and subgroup orders", [Set(List(AllSubgroups(S4), Size)), Set(List(AllSubgroups(A4), Size)), OrdCount(SL(2,3)), Set(List(AllSubgroups(SL(2,3)), Size)), Collected(List(Elements(SL(2,3)), Order))]);
+
+Out("grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products", "d1 d2, d2 d1, d1 d3, d3 d1, d2 d3, d3 d2 (lesson product)", [RL([Ds[1],Ds[2]]), RL([Ds[2],Ds[1]]), RL([Ds[1],Ds[3]]), RL([Ds[3],Ds[1]]), RL([Ds[2],Ds[3]]), RL([Ds[3],Ds[2]])]);
+Out("grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain", "(1234)(1243) lesson product; claim (1 3 2)", RL([(1,2,3,4),(1,2,4,3)]));
+Out("grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings", "phi((12)), phi((123)) on pairing indices; orders", [PiAct((1,2)), PiAct((1,2,3)), Order(PiAct((1,2))), Order(PiAct((1,2,3)))]);
+Out("grp.permutations.s4-modulo-v4.proof-s3-is-a-complement", "A = Stab(4) cap A4; A cap V; |VA|", [Elements(Intersection(Sfix, A4)), Size(Intersection(Intersection(Sfix, A4), Vg)), Size(ClosureGroup(Vg, Intersection(Sfix, A4)))]);
+Out("grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square", "#distinct squares in A4 (with e); each 3-cycle (abc) = (acb)^2", [Size(Set(List(Elements(A4), g -> g^2))), ForAll(Arrangements([1..4],3), t -> CycleFromList(t) = CycleFromList([t[1],t[3],t[2]])^2)]);
+Out("grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group", "(123) d1 (123)^-1", LConj((1,2,3), Ds[1]));
+Out("grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits", "(12)(13), (13)(12); elements of order 2 in A4 commute pairwise", [RL([(1,2),(1,3)]), RL([(1,3),(1,2)]), ForAll(Combinations(Filtered(Elements(A4), g -> Order(g)=2), 2), p -> p[1]*p[2] = p[2]*p[1])]);
+Out("grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders", "#3-cycles in A4 / 2 = #subgroups of order 3; total subgroups", [Number(Elements(A4), g -> Order(g)=3)/2, Size(AllSubgroups(A4))]);
+Out("grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes", "S4 class sizes; subset sums of 3,6,6,8; 1+sums dividing 24; A4 class sizes; 1+subset sums of 3,4,4; those dividing 12", [SortedList(List(ConjugacyClasses(S4), Size)), Set(List(Combinations([3,6,6,8]), Sum)), Filtered(Set(List(Combinations([3,6,6,8]), c -> 1 + Sum(c))), m -> 24 mod m = 0), SortedList(List(ConjugacyClasses(A4), Size)), Set(List(Combinations([3,4,4]), c -> 1 + Sum(c))), Filtered(Set(List(Combinations([3,4,4]), c -> 1 + Sum(c))), m -> 12 mod m = 0)]);
+
 Print("\n===== done =====\n");

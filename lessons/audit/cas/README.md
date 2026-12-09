@@ -31,7 +31,8 @@ Most false alarms come from conventions that differ. Translate them before you c
 |---|---|
 | $D_n$ is the dihedral group **of order $2n$** | `DihedralGroup(2*n)` |
 | Permutations compose right to left: $(\sigma\tau)(i) = \sigma(\tau(i))$ | GAP composes left to right: `(s*t)` applies `s` first. The lesson's $\sigma\tau$ is GAP's `t*s`. |
-| Conjugation $g x g^{-1}$, left actions | GAP's `x^g` is $g^{-1} x g$. The lesson's $g x g^{-1}$ is `x^(g^-1)`. |
+| Conjugation $g x g^{-1}$ of **permutations**, composed right to left | The lesson's product $xy$ is GAP's `y*x`, so the lesson's $g x g^{-1}$ is GAP's `g^-1*x*g`, which is `x^g`. Check: it relabels each cycle entry $i$ of $x$ as $g(i)$. For `g := (1,2,3)` and `x := (1,2)(3,4)`, `x^g` is `(1,4)(2,3)`. |
+| Conjugation $g x g^{-1}$ in a group that is **not** given by permutations (a pc group, a finitely presented group, a matrix group) | There is no order to reverse: the lesson's $xy$ is GAP's `x*y`. The lesson's $g x g^{-1}$ is `g*x*g^-1`, which is `x^(g^-1)`. |
 | Commutator: read the lesson's own definition; it may be $aba^{-1}b^{-1}$ or $a^{-1}b^{-1}ab$ | GAP's `Comm(a,b)` is $a^{-1}b^{-1}ab$. |
 | $Q_8$, $V_4$, $C_n$ | `QuaternionGroup(8)`, `ElementaryAbelianGroup(4)`, `CyclicGroup(n)` |
 | $\mathrm{Dic}_n$, the dicyclic group: check the lesson's order convention | `QuaternionGroup(4*n)` is the dicyclic group of order $4n$ |

@@ -68,6 +68,32 @@ techniques:
   near:
   - tech.compare-sizes-to-force-equality
   - tech.act-on-normal-subgroup-by-automorphisms
+- id: tech.commute-with-an-irreducible-action
+  name: What commutes with an irreducible action is a scalar
+  move: When a linear map commutes with every operator of an irreducible finite-dimensional representation
+    over an algebraically closed field, replace it by a scalar (Schur's lemma); a map between two irreducible
+    representations that commutes with the actions is zero or an isomorphism.
+  instances:
+  - grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
+  - x.grp.extensions.representations-and-maschke.11
+  - x.grp.extensions.representations-and-maschke.15
+  near:
+  - tech.interpret-the-fixed-points
+  - tech.average-over-the-group
+- id: tech.eigenspaces-of-commuting-maps-are-invariant
+  name: Eigenspaces of commuting maps are invariant
+  move: An eigenspace of a linear map is carried to itself by every linear map that commutes with it,
+    so a commuting family can be restricted to it; over an algebraically closed field this gives a common
+    eigenvector, and for an abelian group acting linearly an invariant line.
+  instances:
+  - grp.extensions.commuting-maps-common-eigenvector.proof-restrict-to-an-eigenspace
+  - grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
+  - x.grp.extensions.representations-and-maschke.04
+  - x.grp.extensions.representations-and-maschke.13
+  - x.grp.extensions.representations-and-maschke.16
+  near:
+  - tech.restrict-the-action-to-a-subgroup
+  - tech.commute-with-an-irreducible-action
 cross_cluster_proofs: []
 cross_links:
 - from: grp.extensions.split-iff-complement

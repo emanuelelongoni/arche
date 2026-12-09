@@ -1,5 +1,14 @@
 # Proposals from the grp.series cluster to the orchestrating session.
-techniques: []
+techniques:
+- id: tech.maximal-direct-product-of-conjugates
+  name: Grow a largest direct product of conjugates
+  move: Inside a normal subgroup N, take a minimal normal subgroup S of N and a longest list of its conjugates
+    (or images under automorphisms) whose product is direct; a conjugate outside the product would meet it
+    only in the identity and lengthen the list, so the product contains every conjugate, is normal in the
+    whole group, and is all of N.
+  instances: [grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates, grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images,
+    grp.series.socle.proof-add-minimal-normal-subgroups-one-at-a-time, grp.series.eg-growing-a-direct-product-of-conjugates-in-v4]
+  near: [tech.choose-an-extremal-object, tech.combine-all-conjugates, tech.recognise-a-product-from-inside]
 cross_cluster_proofs: []
 cross_links:
 - from: x.grp.series.subnormal-series.15

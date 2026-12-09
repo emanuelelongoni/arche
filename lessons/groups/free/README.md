@@ -50,3 +50,11 @@ The cluster session for `grp.free` writes these lessons. Its plan is `lessons/bl
 - The brief asked for the stronger model on lessons marked `hard: true` and for every attack. That model's allowance was exhausted for the whole working window, so writers, attackers and fixers all ran on the session's own model. Every attacker was a fresh agent given only the lesson file.
 - Second run (5 December 2026): no lesson had been pushed in the first run, so the route starts again at lesson 01. Every writer, attacker and fixer is a fresh subagent on the one model named for the run; each attacker is given only the lesson file. Lessons go through the loop two at a time.
 - `coverage.yaml` maps each item of the session's private must-cover list to the units that cover it, and is updated with every lesson.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `09-presentations-of-standard-groups.md` | 18 | not yet attacked |

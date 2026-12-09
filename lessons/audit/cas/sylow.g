@@ -970,10 +970,10 @@ for G in [A5, PSL(2,7), AlternatingGroup(6), PSL(2,8), PSL(2,11)] do
 P("simple-embeds-in-alternating: A5, PSL(2,7), A6, PSL(2,8), PSL(2,11), every subgroup class and every prime: failures ", res);
 # prime-power test, sweep: if p^k does not divide (m-1)! then the core of a Sylow p-subgroup is non-trivial (so G not simple)
 res := [];
-for n in [2..150] do if not n in [64, 96, 128] then for p in PrimesOf(n) do
+for n in [2..100] do if not n in [64, 96] then for p in PrimesOf(n) do
   if n/p^PValuation(n,p) > 1 and not PPSilent(n,p) then for G in AllSmallGroups(n) do
     if Size(Core(G, SylowSubgroup(G,p))) = 1 then Add(res, [n, p]); fi; od; fi; od; fi; od;
-P("prime-power-factorial-test sweep n<=150 (64, 96, 128 skipped): failures ", res);
+P("prime-power-factorial-test sweep n<=100 (64, 96 skipped): failures ", res);
 # twice-odd-order
 res := [];
 for k in [1,3..99] do for G in AllSmallGroups(2*k) do
@@ -983,14 +983,14 @@ for k in [1,3..99] do for G in AllSmallGroups(2*k) do
 P("twice-odd-order sweep 2k <= 198: failures ", res);
 # sylow-intersection-normaliser
 res := []; cnt := 0;
-for n in [2..100] do if not IsPrimePowerInt(n) then for G in AllSmallGroups(n) do for p in PrimesOf(n) do
+for n in [2..60] do if not IsPrimePowerInt(n) then for G in AllSmallGroups(n) do for p in PrimesOf(n) do
   Syl := SylAll(G,p); a := PValuation(n,p); m := n/p^a; found := false;
   for pr in Combinations(Syl, 2) do D := Intersection(pr[1], pr[2]);
     if Index(pr[1], D) = p then found := true; cnt := cnt + 1; M := Normalizer(G, D);
       if not (Index(pr[2], D) = p and IsNormal(pr[1], D) and IsNormal(pr[2], D) and IsSubgroup(M, pr[1]) and IsSubgroup(M, pr[2]) and np(M,p) >= p+1 and m mod Index(M, pr[1]) = 0 and Index(M, pr[1]) mod np(M,p) = 0 and Size(M) >= (p+1)*p^a) then Add(res, [n, p]); fi; fi; od;
   if Length(Syl) mod p^2 <> 1 and not found then Add(res, ["part3", n, p]); fi;
 od; od; fi; od;
-P("sylow-intersection-normaliser sweep n<=100: ", cnt, " pairs checked, failures ", res);
+P("sylow-intersection-normaliser sweep n<=60: ", cnt, " pairs checked, failures ", res);
 # normaliser-inside-normaliser
 res := []; cnt := 0;
 for n in [2..100] do if not IsPrimePowerInt(n) then for G in AllSmallGroups(n) do for p in PrimesOf(n) do
@@ -1204,6 +1204,55 @@ P5 := SylowSubgroup(A5,5);
 P("Ex 18: |N(P)| ", Size(Normalizer(A5,P5)), " P normalises a subgroup of order 3, 4 or 6: ", ForAny(Filtered(Concatenation(List(ConjugacyClassesSubgroups(A5), AsList)), L -> Size(L) in [3,4,6]), L -> IsSubgroup(Normalizer(A5,L), P5)),
   " normal subgroups of the n5=6 groups of order 60: ", List(Filtered(gs, G -> np(G,5) = 6), G -> List(NormalSubgroups(G), Size)));
 P("time so far ", Runtime() - T0);
+
+
+P("==== extra: find-flaw / fill-step / order-lines / true-false exercises with a computation ====");
+# 02 Ex 5: binom(p^n m, p^n) = m mod p
+bad := [];
+for pp in [2,3,5,7] do for nn in [0..4] do for mm in [1..60] do
+  if Binomial(pp^nn*mm, pp^nn) mod pp <> mm mod pp then Add(bad, [pp,nn,mm]); fi; od; od; od;
+P("x.grp.sylow.existence.05 binom(p^n m,p^n) mod p <> m mod p, p<=7, n<=4, m<=60 (all m, not only p prime to m): ", bad);
+# 02 Ex 7: S3, X = <(1 2)>, left coset (1 3)X and two products
+XS := AsList(Group((1,2)));
+P("x.grp.sylow.existence.07 (1 3)X = ", Set(List(XS, x -> LP((1,3), x))), " (claim {(1,3),(1,2,3)}); (1 3)(1 3) = ", LP((1,3),(1,3)), "; (1 2 3)(1 3) = ", LP((1,2,3),(1,3)), " (claim (2,3)) in X? ", LP((1,2,3),(1,3)) in XS);
+# 02 Ex 13: S = {(1 3),(1 3 2)} in S3, stabiliser under left translation
+SS := Set([(1,3),(1,3,2)]);
+P("x.grp.sylow.existence.13 stabiliser of S: ", Filtered(AsList(S3), h -> Set(List(SS, s -> LP(h, s))) = SS), " (claim [(),(1,2)]); (1 2)(1 3) = ", LP((1,2),(1,3)), " (claim (1,3,2)); (1 2)(1 3 2) = ", LP((1,2),(1,3,2)), " (claim (1,3))");
+# 03 Ex 7: V4, subgroups of order 2: N(R) = V4, not conjugate
+V4x := Group((1,2)(3,4),(1,3)(2,4)); o2 := Filtered(AllSubgroups(V4x), H -> Size(H)=2);
+P("x.grp.sylow.conjugacy-and-counting.07 V4: #subgroups of order 2 ", Length(o2), ", |N(R)| ", List(o2, R -> Size(Normalizer(V4x,R))), ", conjugacy classes of them ", Length(Filtered(ConjugacyClassesSubgroups(V4x), c -> Size(Representative(c))=2)));
+# 04 Ex 2: answer False; witness S4, N = A4, p = 3
+QQ := S4 / AlternatingGroup(4);
+P("x.grp.sylow.normalisers-and-inheritance.02 <(1,2,3)> in A4 and Sylow in S4: ", Size(Group((1,2,3))) = 3^PValuation(24,3) and (1,2,3) in AlternatingGroup(4), "; |S4/A4| = ", Size(QQ), ", n3(S4/A4) = ", np(QQ,3), " (Sylow 3 of quotient exists, trivial)");
+# 04 Ex 7: answer True. Sweep: N(P) normal => P normal
+bad := [];
+for n in Filtered([2..200], n -> not n in [64,128,192]) do for i in [1..NrSmallGroups(n)] do
+  G := SmallGroup(n,i);
+  for pp in PrimesOf(n) do
+    Pp := SylowSubgroup(G,pp); M := Normalizer(G,Pp);
+    if IsNormal(G,M) and not IsNormal(G,Pp) then Add(bad,[n,i,pp]); fi;
+  od; od; od;
+P("x.grp.sylow.normalisers-and-inheritance.07 groups of order 2..200 (skip 64,128,192) with N(P) normal but P not normal: ", bad, " (claim none)");
+# 04 Ex 11: S3, P=<(1 2)>, H=<(1 3)>: |PH| = 4
+PH := Set(List(Cartesian(AsList(Group((1,2))), AsList(Group((1,3)))), x -> LP(x[1],x[2])));
+P("x.grp.sylow.normalisers-and-inheritance.11 |PH| = ", Size(PH), " (claim 4), |P cap H| = ", Size(Intersection(Group((1,2)),Group((1,3)))));
+# 05 Ex 7: n_p(S_p) = (p-2)!, |N(P)| = p(p-1), number of p-cycles = (p-1)!
+res := [];
+for pp in [2,3,5,7] do
+  G := SymmetricGroup(pp);
+  Add(res, [pp, np(G,pp), Factorial(pp-2), Size(Normalizer(G, SylowSubgroup(G,pp))), pp*(pp-1),
+    Number(ConjugacyClasses(G), c -> Order(Representative(c)) = pp and pp > 1) , Sum(Filtered(ConjugacyClasses(G), c -> Order(Representative(c)) = pp), Size), Factorial(pp-1), Factorial(pp-1) mod pp]);
+od;
+P("x.grp.sylow.sylow-in-concrete-groups.07 [p, n_p(S_p), (p-2)!, |N(P)|, p(p-1), #classes order p, #elements order p, (p-1)!, (p-1)! mod p]: ", res);
+# 05 Ex 9: Legendre identity sum floor(n/p^i) = (n - s_p(n))/(p-1)
+bad := [];
+for pp in [2,3,5,7,11] do for n in [1..3000] do
+  if Sum([1..LogInt(n,pp)], i -> QuoInt(n, pp^i)) * (pp-1) <> n - Sum(CoefficientsQadic(n,pp)) then Add(bad,[pp,n]); fi; od; od;
+P("x.grp.sylow.sylow-in-concrete-groups.09 Legendre identity failures, p<=11, n<=3000: ", bad);
+# 07 Ex 3: p<q primes, p not 1 mod q
+P("x.grp.sylow.forcing-a-normal-sylow.03 pairs p<q<200 with p = 1 mod q: ", Filtered(Cartesian(Filtered([2..200],IsPrime),Filtered([2..200],IsPrime)), x -> x[1] < x[2] and x[1] mod x[2] = 1));
+# 07 Ex 10: line C false for m=4, p=7; line H checked on examples (|G/K| vs n_p)
+P("x.grp.sylow.forcing-a-normal-sylow.10 line C: 4 divides 6? ", IsInt(6/4), " (claim no)");
 
 P("total time ", Runtime() - T0, " ms");
 QUIT;

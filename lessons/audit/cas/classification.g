@@ -713,7 +713,7 @@ H3 := Group(Hm(1,0,0), Hm(0,1,0));
 C9C3 := FPG(["a","b"], [f->f[1]^9, f->f[2]^3, f->f[2]*f[1]*f[2]^-1*f[1]^-4]);
 G27 := [["C27", C(27)], ["C9xC3", DP(C(9),C(3))], ["C3^3", ElementaryAbelianGroup(27)], ["H3", H3], ["C9:C3", C9C3]];
 P("order-27: H3 product rule M(a,b,c)M(a',b',c') = M(a+a',b+b',c+c'+ab') for all triples: ", ForAll(Tuples([0,1,2],6), x -> Hm(x[1],x[2],x[3])*Hm(x[4],x[5],x[6]) = Hm(x[1]+x[4], x[2]+x[5], x[3]+x[6]+x[1]*x[5])),
-  "; 4^3 mod 9 ", 4^3 mod 9, "; NrSmallGroups(27) ", NrSmallGroups(27), " the five distinct and exhaustive ", Set(List(G27, x -> IdGroup(x[2]))) = Set(List(AllSmallGroups(27), IdGroup)),
+  "; 4^3 mod 9 ", 4^3 mod 9, " solutions of t^3 = 1 mod 9 ", Filtered([0..8], t -> PowerMod(t,3,9) = 1), " 4+16+64 = 84 mod 9 ", 84 mod 9, "; NrSmallGroups(27) ", NrSmallGroups(27), " the five distinct and exhaustive ", Set(List(G27, x -> IdGroup(x[2]))) = Set(List(AllSmallGroups(27), IdGroup)),
   "; nonabelian: [exponent, |Z|, G/Z] ", List(G27{[4,5]}, x -> [x[1], Exponent(x[2]), Size(Centre(x[2])), QZ(x[2])]));
 P("cyclic-orders: n <= 1999 (512, 768 and orders NrSmallGroups lacks skipped): gnu(n)=1 iff gcd(n,phi(n))=1: ", ForAll(Filtered([1..1999], n -> GnuOK(n) and SMALL_AVAILABLE(n) <> fail), n -> (NrSmallGroups(n) = 1) = (Gcd(n, Phi(n)) = 1)),
   "; conditions 2 and 3 agree for n <= 20000: ", ForAll([1..20000], n -> (Gcd(n, Phi(n)) = 1) = (ForAll(Collected(FactorsInt(n)), x -> x[2] = 1 or n = 1) and not ForAny(Filtered(Set(FactorsInt(n)), p -> p > 1), p -> ForAny(Set(FactorsInt(n)), q -> (q - 1) mod p = 0)))));

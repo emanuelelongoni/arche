@@ -50,3 +50,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | Lesson | Exercises | Attack |
 |---|---:|---|
 | `08-minimal-normal-subgroups.md` | 19 | not yet attacked |
+| `09-chief-series.md` | 18 | not yet attacked |

@@ -633,3 +633,89 @@ for n in [1..48] do for t in AbelianTypes(n) do G := AbelianGroup(t);;
   if (Length(Decomps(G)) = 1) <> ForAll(PrimeDivisors(n), p -> n = 1 or IsCyclic(SylowSubgroup(G,p))) then ok := false; fi; od; od;
 P("  (c) unique primary cyclic decomposition <=> all G_p cyclic, abelian order <= 48: ", ok);
 P("#time ", Runtime()-T0);
+
+#################################################################
+P("\n===== 07-invariant-factors.md");
+AG := l -> AbelianGroup(Filtered(l, x -> x > 1));
+IFL := l -> InvFactors(AG(l));
+EDL := l -> SortedList(Filtered(AbelianInvariants(AG(l)), x -> x > 1));
+IsoL := {l1, l2} -> IdGroup(AG(l1)) = IdGroup(AG(l2));
+NAb := n -> Length(AbelianTypes(n));          # number of abelian groups of order n, from partitions
+Omega := n -> Length(FactorsInt(n)) - (function() if n = 1 then return 1; else return 0; fi; end)();
+P("grp.abelian.pair-order-8-and-order-72: abelian groups of order 8 (library): ", Length(AbelianOfOrder(8)), ", involution+e counts ", List([[8],[4,2],[2,2,2]], l -> KillCount(AG(l),2)), "; order 72 (library): ", Length(AbelianOfOrder(72)), "; C2xC4xC3xC9 ~ C6xC36: ", IsoL([2,4,3,9],[6,36]), ", ~ C12xC18: ", IsoL([2,4,3,9],[12,18]), "; max element order of C12xC18: ", MaxOrd(AG([12,18])));
+P("  P(0..8) = ", List([0..8], NrPartitions));
+rows := List(AbelianTypes(72), t -> [SortedList(t), IFL(t), Exponent(AG(t)), Length(IFL(t)), KillCount(AG(t),2), KillCount(AG(t),3)]);;
+P("grp.abelian.eg-order-72: [ED, IF, exp, d, #x^2=e, #x^3=e] ", rows, "; pairs distinct: ", Length(Set(List(rows, r -> r{[5,6]}))) = 6, "; exponents ", SortedList(List(rows, r -> r[3])), "; divisors of 72 divisible by 6: ", Filtered(DivisorsInt(72), d -> d mod 6 = 0));
+ns := Filtered([1..2000], n -> Phi(n) = 16);;
+P("grp.abelian.eg-order-16: n <= 2000 with phi(n) = 16: ", ns, "; ", List(ns, n -> [n, Filtered([1..n], x -> Gcd(x,n) = 1 and x^2 mod n = 1), InvFactors(Units(ZmodnZ(n)))]), "; order of 3 mod 32: ", OrdMod(3,32), ", 3^4 mod 32 = ", 3^4 mod 32);
+P("grp.abelian.eg-order-540: IF G1=C6xC90 ", IFL([6,90]), " G2=C18xC30 ", IFL([18,30]), " G3=C10xC54 ", IFL([10,54]), "; G1~G2 ", IsoL([6,90],[18,30]), " G1~G3 ", IsoL([6,90],[10,54]), "; |G1[3]| ", KillCount(AG([6,90]),3), " |G3[3]| ", KillCount(AG([10,54]),3), "; subgroups of order 3 in G1: ", Number(AllSubgroups(AG([6,90])), H -> Size(H) = 3), ", in G3: ", Number(AllSubgroups(AG([10,54])), H -> Size(H) = 3));
+P("grp.abelian.false-different-lists-different-groups: C2xC3 ~ C6 ", IsoL([2,3],[6]), "; C4xC6 ~ C2xC12 ", IsoL([4,6],[2,12]), "; ED ", EDL([4,6]), " ", EDL([2,12]));
+P("grp.abelian.false-number-of-factors-is-number-of-primes: #IF(C6) ", Length(IFL([6])), "; #IF(C2xC2) ", Length(IFL([2,2])));
+# number of unordered factorisations of n into factors > 1
+NrFact := function(n, m)   # factorisations of n into factors >= m, nondecreasing
+  local c, d; if n = 1 then return 1; fi; c := 0;
+  for d in DivisorsInt(n) do if d >= m and d > 1 then c := c + NrFact(n/d, d); fi; od; return c; end;
+P("grp.abelian.false-count-is-factorisations: n, #factorisations, N(n) for n=1..12: ", List([1..12], n -> [n, NrFact(n,2), NAb(n)]), "; least n with mismatch: ", First([1..100], n -> NrFact(n,2) <> NAb(n)));
+P("grp.abelian.false-squarefree-order-cyclic-nonabelian: lesson (12)(13) = ", LP([(1,2),(1,3)]), ", (13)(12) = ", LP([(1,3),(1,2)]), ", (12)(123) = ", LP([(1,2),(1,2,3)]), "; S3 orders ", Set(List(Elements(SymmetricGroup(3)), Order)));
+# order/exponent/rank: compare abelian types by (order, exponent, number of IF)
+first := fail;;
+for n in [1..256] do
+  if first = fail then
+    data := List(AbelianTypes(n), t -> [Exponent(AG(t)), Length(IFL(t))]);;
+    if Length(Set(data)) < Length(data) then first := n; fi;
+  fi; od;
+P("grp.abelian.false-order-exponent-and-rank-determine: least n <= 256 with two abelian types sharing (exp, r): ", first, "; witness IF ", IFL([2,8,8]), " ", IFL([4,4,8]), "; exps ", Exponent(AG([2,8,8])), " ", Exponent(AG([4,4,8])), "; |G[4]| ", KillCount(AG([2,8,8]),4), " |H[4]| ", KillCount(AG([4,4,8]),4), "; partitions of 7 with largest 3 and 3 parts: ", Filtered(Partitions(7), p -> Length(p) = 3 and p[1] = 3));
+# theorem sweeps
+ok := true;;
+for n in [1..64] do for G in AbelianOfOrder(n) do
+  E := Exponent(G);; u := First(Elements(G), z -> Order(z) = E);; U := Subgroup(G, [u]);;
+  for b in Elements(G) do
+    m := First(DivisorsInt(E), k -> b^k in U);;
+    if not ForAny(Elements(U), x -> (b*x)^m = One(G)) then ok := false; fi;
+  od; od; od;
+P("grp.abelian.lift-cosets-mod-exponent-element: abelian order <= 64, u of order exp: ", ok);
+ok := true;;
+for n in [1..200] do
+  if (NAb(n) = 1) <> (n = 1 or ForAll(Collected(FactorsInt(n)), pe -> pe[2] = 1)) then ok := false; fi;
+  if n <= 100 and NAb(n) <> Length(AbelianOfOrder(n)) then ok := false; fi; od;
+P("grp.abelian.number-of-abelian-groups / all-abelian-groups-of-order-n-cyclic: N(n) = prod P(a_i) agrees with library count for n <= 100, and N(n) = 1 <=> squarefree for n <= 200: ", ok);
+G := AG([4,2,3,9]);;
+P("x.grp.abelian.invariant-factors.01: abelian groups of order 16 (library) ", Length(AbelianOfOrder(16)), "; types ", List(Partitions(4), p -> List(p, k -> 2^k)), "; #x^2=e ", List([[16],[2,8],[4,4],[2,2,4],[2,2,2,2]], l -> KillCount(AG(l),2)), "; exponents C2xC8, C4xC4: ", Exponent(AG([2,8])), " ", Exponent(AG([4,4])));
+P("x.grp.abelian.invariant-factors.02: (a) C12xC18 ED ", EDL([12,18]), " IF ", IFL([12,18]), "; C6xC10xC15 ED ", EDL([6,10,15]), " IF ", IFL([6,10,15]), "; (b) IF of ED 2,4,3,3,9,5: ", IFL([2,4,3,3,9,5]), "; (c) ED of IF 2,6,36: ", EDL([2,6,36]));
+P("x.grp.abelian.invariant-factors.04: (a) ", IsoL([4,6],[2,12]), " (b) ", IsoL([4,18],[6,12]), " (c) ", IsoL([6,6],[2,2,9]), " (d) ", IsoL([10,15],[5,30]), "; IF (b) ", IFL([4,18]), " ", IFL([6,12]), " |G[3]| ", KillCount(AG([4,18]),3), " ", KillCount(AG([6,12]),3), "; (c) IF ", IFL([6,6]), " ", IFL([2,2,9]), "; (d) IF ", IFL([10,15]));
+rows := List(AbelianTypes(540), t -> [SortedList(t), IFL(t), Exponent(AG(t)), Length(IFL(t)), 4 in List(Elements(AG(t)), Order)]);;
+P("x.grp.abelian.invariant-factors.05: N(540) = ", Length(rows), " (library ", Length(AllSmallGroups(540, IsAbelian, true)), "); [ED, IF, exp, d, has order 4] ", rows, "; with order-4 element and d <= 2: ", List(Filtered(rows, r -> r[5] and r[4] <= 2), r -> r[2]));
+ok := true;;
+for n in [2..200] do if not (n = 1 or ForAll(Collected(FactorsInt(n)), pe -> pe[2] = 1)) then
+  p := First(PrimeDivisors(n), q -> n mod q^2 = 0);; if IsCyclic(AG([p, n/p])) then ok := false; fi; fi; od;
+P("x.grp.abelian.invariant-factors.06: C4xC3 cyclic: ", IsCyclic(AG([4,3])), "; repair C_p x C_{n/p} non-cyclic for every non-squarefree n <= 200: ", ok);
+P("x.grp.abelian.invariant-factors.07: IF of units mod 63, 100, 105: ", List([63,100,105], n -> InvFactors(Units(ZmodnZ(n)))), "; order of 2 mod 9 ", OrdMod(2,9), ", mod 25 ", OrdMod(2,25), "; 2^10 mod 25 = ", 2^10 mod 25);
+ok := true;;
+for n in [1..400] do for t in AbelianTypes(n) do G := AG(t);;
+  if ForAll(PrimeDivisors(n), p -> KillCount(G,p) <= p^2) and Length(IFL(t)) > 2 then ok := false; fi; od; od;
+P("x.grp.abelian.invariant-factors.08: no abelian G of order <= 400 with all |G[p]| <= p^2 and d(G) > 2: ", ok, "; C2^2xC3^2xC5^2 IF ", IFL([2,2,3,3,5,5]));
+P("x.grp.abelian.invariant-factors.09: C_m x C_n ~ C_gcd x C_lcm for 1 <= m,n <= 30: ", ForAll([1..30], m -> ForAll([1..30], n -> IsoL([m,n],[Gcd(m,n),Lcm(m,n)]))), "; C12xC18 ~ C6xC36 ", IsoL([12,18],[6,36]));
+P("x.grp.abelian.invariant-factors.10: kernel of phi: C4xC2 -> (Z/2)^2, |kernel| = |G^2| = ", Size(Set(List(Elements(AG([4,2])), z -> z^2))), " (nontrivial)");
+P("x.grp.abelian.invariant-factors.11: n <= 1000 with N(n) = 4: ", Filtered([1..1000], n -> NAb(n) = 4){[1..8]}, "...; all of form p^2 q^2 m: ", ForAll(Filtered([1..1000], n -> NAb(n) = 4), n -> SortedList(List(Collected(FactorsInt(n)), pe -> pe[2])) = Concatenation(List([1..Length(PrimeDivisors(n))-2], i -> 1), [2,2])), "; IF of the four of order 36: ", List(AbelianTypes(36), IFL), "; P(0..5) ", List([0..5], NrPartitions));
+ok := true;;
+for m in [1,3..199] do
+  if NAb(2*m) <> NAb(m) then ok := false; fi;
+  for t in AbelianTypes(m) do d := IFL(t);;
+    if d = [] then e := [2]; else e := Concatenation(d{[1..Length(d)-1]}, [2*d[Length(d)]]); fi;
+    if IFL(Concatenation(t, [2])) <> e then ok := false; fi; od; od;
+P("x.grp.abelian.invariant-factors.12: odd m <= 199: N(2m) = N(m) and IF(G x C2) = d1..d_{r-1}, 2 d_r: ", ok, "; order 90: ", List(AbelianTypes(90), IFL));
+P("x.grp.abelian.invariant-factors.13: (a) p^2 q for (p,q) in (2,3),(3,2),(2,5),(5,2),(3,5): ", List([[2,3],[3,2],[2,5],[5,2],[3,5]], pq -> List(AbelianTypes(pq[1]^2*pq[2]), IFL)), "; (b) order 1000 by #IF: ", Collected(List(AbelianTypes(1000), t -> Length(IFL(t)))), "; (c) N(p^4) for p=2,3,5,7: ", List([2,3,5,7], p -> NAb(p^4)), "; (d) order 360 with no element of order 4: d(G) values ", Set(List(Filtered(AbelianTypes(360), t -> not 4 in List(Elements(AG(t)), Order)), t -> Length(IFL(t)))));
+ok := true;;
+for n in [1..64] do for G in AbelianOfOrder(n) do dG := InvFactors(G);;
+  for H in AllSubgroups(G) do for Q in [H, G/H] do dH := InvFactors(Q);;
+    if Length(dH) > Length(dG) or not ForAll([1..Length(dH)], j -> dG[Length(dG)+1-j] mod dH[Length(dH)+1-j] = 0) then ok := false; fi; od; od; od; od;
+P("x.grp.abelian.invariant-factors.14: (a) subgroups and quotients, abelian order <= 64: ", ok, "; (b) C2xC8 has subgroup ~ C4xC4: ", ForAny(AllSubgroups(AG([2,8])), H -> IdGroup(H) = IdGroup(AG([4,4]))), "; #x^4=e in C4xC4, C2xC8: ", KillCount(AG([4,4]),4), " ", KillCount(AG([2,8]),4), "; C6xC36 has subgroup ~ C3xC18: ", ForAny(AllSubgroups(AG([6,36])), H -> Size(H) = 54 and IdGroup(H) = IdGroup(AG([3,18]))));
+ok := true;;
+for n in [1..2000] do
+  b := 2^(Length(FactorsInt(n)) - Length(PrimeDivisors(n)));;
+  if NAb(n) > b or ((NAb(n) = b) <> ForAll(Collected(FactorsInt(n)), pe -> pe[2] <= 2)) then ok := false; fi; od;
+P("x.grp.abelian.invariant-factors.15: N(n) <= 2^(Omega-omega), equality <=> all a_i <= 2, n <= 2000: ", ok, "; N(72) ", NAb(72), " N(36) ", NAb(36), "; P(a) vs 2^(a-1), a=1..8: ", List([1..8], a -> [NrPartitions(a), 2^(a-1)]));
+vals := List([1..100], NAb);;
+P("x.grp.abelian.invariant-factors.16: (a) N(1..32) ", vals{[1..32]}, "; (c) value counts n<=100 ", Collected(vals), "; max ", Maximum(vals), " at ", Filtered([1..100], n -> vals[n] = Maximum(vals)), "; N=3 at ", Filtered([1..100], n -> vals[n] = 3), "; sum ", Sum(vals), "; (d) least n <= 2000 with N(n)=k, k=1..8: ", List([1..8], k -> First([1..2000], n -> NAb(n) = k)), "; partition numbers <= 15: ", Filtered(List([0..20], NrPartitions), x -> x <= 15));
+P("x.grp.abelian.invariant-factors.17: order 1000 by d(G): ", Collected(List(AbelianTypes(1000), t -> Length(IFL(t)))), "; order 72 by d(G): ", Collected(List(AbelianTypes(72), t -> Length(IFL(t)))));
+P("#time ", Runtime()-T0);

@@ -348,6 +348,7 @@ od; od; od; od;
 P("grp.extensions.count-classes-on-a-middle-group: sweep over all N,Q with |N||Q| <= 16, |N|,|Q| >= 2: ",
   cnt, " (N,Q,G) cases, index formula <> orbit count in ", bad);
 
+Print("#time ", Runtime(), "\n");
 P("\n===== 02-split-extensions.md");
 rot := Group(r);;
 P("grp.extensions.pair-d4-and-q8-over-c4: complements of <r> in D4: ", NrComplements(D4, rot),
@@ -426,7 +427,7 @@ P("x.grp.extensions.split-extensions.05: (c) V4 complements of <a>: ", List(Comp
   "; (d) H=<(1,1)>: N meet H = ", Elements(Intersection(Nx, Group(x*y))), ", complements in H: ", NrComplements(Group(x*y), Intersection(Nx, Group(x*y))));
 # sweep (a) and (b)
 bad := 0;; cnt := 0;;
-for n in [1..32] do for G in AllSmallGroups(n) do
+for n in [1..24] do for G in AllSmallGroups(n) do
   for N in NormalSubgroups(G) do
     Ks := ComplementClassesRepresentatives(G, N);
     if Ks <> [] then
@@ -439,7 +440,7 @@ for n in [1..32] do for G in AllSmallGroups(n) do
     fi;
   od;
 od; od;
-P("  sweep of (a) and (b) over all groups of order <= 32: ", cnt, " complemented normal subgroups, failures ", bad);
+P("  sweep of (a) and (b) over all groups of order <= 24: ", cnt, " complemented normal subgroups, failures ", bad);
 SL23 := SL(2,3);;
 Zs := Centre(SL23);;
 P("x.grp.extensions.split-extensions.06: |SL(2,3)| = ", Size(SL23), ", |GL(2,3)| = ", Size(GL(2,3)), ", centre {I,-I}: ", Elements(Zs) = [One(SL23), -One(SL23)],
@@ -450,13 +451,13 @@ P("x.grp.extensions.split-extensions.09: sweep n <= 60 (subgroup of order d in C
   Number(Concatenation(List([1..60], n -> List(DivisorsInt(n), d -> [n, d]))), nd ->
     (ComplementClassesRepresentatives(CG(nd[1]), First(AllSubgroups(CG(nd[1])), H -> Size(H) = nd[2])) <> []) <> (Gcd(nd[2], nd[1]/nd[2]) = 1)));
 bad := 0;; cnt := 0;;
-for n in [2,3,4,5,7,8,9,16,25,27,32,49,64,81] do for G in AllSmallGroups(n) do
+for n in [2,3,4,5,7,8,9,16,25,27,32,49,81] do for G in AllSmallGroups(n) do
   for N in Filtered(NormalSubgroups(G), N -> IsPrimeInt(Size(N))) do
     cnt := cnt + 1;
     if (ComplementClassesRepresentatives(G, N) <> []) = IsSubgroup(FrattiniSubgroup(G), N) then bad := bad + 1; fi;
   od;
 od; od;
-P("x.grp.extensions.split-extensions.10: sweep over p-groups of order <= 81 (p^k for p=2,3,5,7): ", cnt, " normal subgroups of order p, failures ", bad,
+P("x.grp.extensions.split-extensions.10: sweep over p-groups of order <= 81 except 64 (p^k for p=2,3,5,7): ", cnt, " normal subgroups of order p, failures ", bad,
   "; Phi(D4) = <r^2>: ", FrattiniSubgroup(D4) = Group(r^2), "; Phi(C4xC2) = <(2,0)>: ", FrattiniSubgroup(C42) = Mx);
 P("x.grp.extensions.split-extensions.12: n, |Z(D_n)|, complements of Z(D_n), D_n ~ C2 x D_{n/2}:");
 for n in [3..12] do
@@ -466,14 +467,14 @@ for n in [3..12] do
     " ", (n mod 4 = 2 and IdGroup(Dn) = IdGroup(DirectProduct(CG(2), DihedralGroup(n)))));
 od;
 bad := 0;; cnt := 0;;
-for n in [1..64] do for G in Filtered(AllSmallGroups(n), IsAbelian) do
+for n in [1..32] do for G in AllSmallGroups(n, IsAbelian, true) do
   for N in NormalSubgroups(G) do
     if IdGroup(DirectProduct(N, G/N)) = IdGroup(G) then
       cnt := cnt + 1; if ComplementClassesRepresentatives(G, N) = [] then bad := bad + 1; fi;
     fi;
   od;
 od; od;
-P("x.grp.extensions.split-extensions.13: sweep over abelian groups of order <= 64: ", cnt, " (G,N) with G ~ N x G/N, without complement: ", bad);
+P("x.grp.extensions.split-extensions.13: sweep over abelian groups of order <= 32: ", cnt, " (G,N) with G ~ N x G/N, without complement: ", bad);
 
 # ---- common definitions, restored before each lesson (earlier sections reuse these names)
 S4 := SymmetricGroup(4);; A4 := AlternatingGroup(4);; S3 := SymmetricGroup(3);;

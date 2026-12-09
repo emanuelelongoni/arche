@@ -1,12 +1,12 @@
 # series: findings
 
-Cluster: `lessons/groups/series/`, lessons 01 to 07. The GAP code is `series.g` in this directory; run it with `timeout 900 gap -q series.g < /dev/null`. The last full run took 161 s of CPU time (3 min 45 s of wall time on a shared machine) and exited with code 0. Lines that end in `[n s]` took more than 3 s; lines that start with `[t]` print the running CPU time in milliseconds.
+Cluster: `lessons/groups/series/`, lessons 01 to 07. The GAP code is `series.g` in this directory; run it with `timeout 900 gap -q series.g < /dev/null`. The last full run took 193 s of CPU time (3 min 38 s of wall time on a shared machine) and exited with code 0. Lines that end in `[n s]` took more than 3 s; lines that start with `[t]` print the running CPU time in milliseconds.
 
 **Summary.** No discrepancy was found in any of the seven lessons. No `checks/*.py` script disagrees with its lesson on any value compared. Every value GAP printed agrees with the lesson text once the lesson's conventions are applied.
 
 **How to read the counts.**
 
-- *Claims* is the number of check lines GAP prints for the lesson (245 in all). Each line was compared with the text by hand. Most lines carry several values, so this is a lower bound on the values compared.
+- *Claims* is the number of check lines GAP prints for the lesson (249 in all). Each line was compared with the text by hand. Most lines carry several values, so this is a lower bound on the values compared.
 - *Units* counts the units with at least one value that GAP recomputed.
 - *Not CAS-checkable* counts definitions, general theorems that were not swept, all proofs, `prove` exercises whose only content is the proof, order-lines and fill-step exercises whose point is logical, and units about infinite groups ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, $D_\infty$, $\mathrm{FAlt}(\mathbb{N})$, vector spaces in general).
 - Units skipped because they are trivial are named separately as "not checked, trivial".
@@ -32,19 +32,22 @@ Cluster: `lessons/groups/series/`, lessons 01 to 07. The GAP code is `series.g` 
 - lesson 06, part 2 of `composition-factors-of-abelian-and-dihedral-groups`: orders 2 to 200;
 - lesson 04, Exercise 13, the search beyond the lesson for a smaller example: orders 1 to 40 (none found; the lesson does not claim one).
 
-**Script disagreements.** The seven `checks/*.py` scripts were read only after the claims had been taken. All of them run and pass. Their literal expected values (for example $c(D_n)$ for $n = 1, 2, 3, 4, 6, 8, 12, 16$, the counts $315$, $186$, $108$, $9$, the numbers $14$ and $[4, 5, 5]$ for $S_3 \times S_3$, the pair $(12, C_{12}, A_4)$ of lesson 06 Exercise 6) were compared with the GAP output, and none disagrees. Every unit marked `check=...script` in a lesson is reported `ok` by its script. The scripts also report `ok` for some units that are not marked `script`, often with a note such as "instances only" (for example lesson 05 Exercises 15 to 17, lesson 07 Exercise 17). This is the safe direction and is not counted as a disagreement.
+**Script disagreements.** The seven `checks/*.py` scripts were read only after the claims had been taken. All of them run and pass. In all seven, every `assert` with a literal expected value (a count, a list of orders, a list of factor names) was compared with the GAP output. Examples of the values compared (for example $c(D_n)$ for $n = 1, 2, 3, 4, 6, 8, 12, 16$, the counts $315$, $186$, $108$, $9$, the numbers $14$ and $[4, 5, 5]$ for $S_3 \times S_3$, the pair $(12, C_{12}, A_4)$ of lesson 06 Exercise 6) were compared with the GAP output, and none disagrees. Every unit marked `check=...script` in a lesson is reported `ok` by its script. The scripts also report `ok` for some units that are not marked `script`, often with a note such as "instances only" (for example lesson 05 Exercises 15 to 17, lesson 07 Exercise 17). This is the safe direction and is not counted as a disagreement.
 
-**Typos noticed in passing.** None. A search for doubled words found only doubled letters inside formulas. Cross-references to units outside this cluster (for example `grp.series.chief-series`) were not followed.
+**Typos and ids noticed in passing.** None wrong. A search for doubled words found only doubled letters inside formulas. Every `[[...]]` reference in the seven lessons (other than `tech.*`) was resolved against all unit ids under `lessons/groups/`. The 36 that do not resolve there are all planned: each appears in a cluster's `plan.yaml` or in `lessons/blueprint/*.yaml`. Examples are `grp.series.chief-series`, `grp.series.chain-conditions`, `grp.series.fitting-lemma`, `grp.series.krull-remak-schmidt` and `grp.zoo.infinite-dihedral`. They are forward references, not wrong ids.
 
 **Not checked, with reasons.**
 
 - Lesson 06, Exercise 14: groups whose composition factors are $A_5, A_5$ have order 3600, which the SmallGroups library does not enumerate. Only $|\mathrm{Aut}(A_5)| = 120$ and the counts $24$ and $20$ of elements of orders $5$ and $3$ in $A_5$ were computed.
-- Lesson 06, `false-same-order-same-composition-factors`: that $PSL_3(\mathbb{F}_4)$ has no element of order 15 is said in the lesson to be neither proved nor checked there. GAP gives the element orders $1, 2, 3, 4, 5, 7$, which agrees.
-- No computation was dropped for running too long.
+- Lesson 06, `false-same-order-same-composition-factors`: the lesson leaves the fact that $PSL_3(\mathbb{F}_4)$ has no element of order 15 to the cluster on linear groups. GAP gives the element orders $1, 2, 3, 4, 5, 7$, which agrees.
+- Two computations did not finish in the first runs and were replaced by equivalent tests:
+  - lesson 06, Exercise 5(d): counting $c(G \times H)$ directly for all pairs of non-trivial groups of order at most 8 did not finish (for $C_2^3 \times C_2^3 \cong C_2^6$ the count is $1 \cdot 3 \cdot 7 \cdot 15 \cdot 31 \cdot 63 = 615195$, and the recursion visits every series). It was replaced by "$G \times H$ has at least two maximal normal subgroups", which is equivalent to $c(G \times H) \ge 2$ for finite groups.
+  - lesson 06, `false-unique-composition-series-implies-cyclic`, the sweep over abelian groups to order 200: counting with `NrCompSeries` did not finish. It was replaced by `UniqueCS`, which decides $c(G) = 1$ without counting.
+- No other computation was dropped.
 
 ## 01-subnormal-series.md
 
-Checked: 40 claims in 22 units. Not CAS-checkable: 13 units (2 definitions, `normal-closure-series` as a general theorem, 5 proofs, Ex 3 fill-step, Ex 6 and Ex 11 prove, Ex 9 order-lines, Ex 13 on $D_\infty$).
+Checked: 41 claims in 22 units. Not CAS-checkable: 13 units (2 definitions, `normal-closure-series` as a general theorem, 5 proofs, Ex 3 fill-step, Ex 6 and Ex 11 prove, Ex 9 order-lines, Ex 13 on $D_\infty$).
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -58,6 +61,7 @@ Checked: 40 claims in 22 units. Not CAS-checkable: 13 units (2 definitions, `nor
 | `subnormal-closure-properties` part 3, Wielandt join | intersection defect at most the larger defect; join of subnormal subgroups subnormal | sweep orders 1..30, 16195 cases, no failure | agrees |
 | `subnormal-coprime-index-normal`, Ex 8(a),(c) | a subnormal subgroup of index coprime to its order is normal; the true-false answers of 8(a),(c) | sweep orders 1..24 (class representatives), 666 cases, no failure | agrees |
 | Ex 1 | orders $24, 4, 2$, defect 2; $\langle(1\,2\,3)\rangle$-series not subnormal; $(1\,2\,3)$ conjugated by $(1\,2)(3\,4)$ is $(1\,4\,2)$ | recomputed | agrees |
+| Ex 7(a),(c) | subnormal in $G$ implies subnormal in every $K$ between; conjugates keep the defect | sweep orders 1..24, subgroup class representatives: true | agrees |
 | Ex 2, Ex 7(b), Ex 8(b) | $|HK| = 4$, $s \cdot rs = r^3$, $r^2 \notin HK$; the join is $D_4$ | recomputed | agrees |
 | Ex 4 | only $D_4$ = SmallGroup(8,3) among orders at most 8 | `[8,[3]]` | agrees |
 | Ex 5 | subnormal subgroups: $S_4$ 7, $A_4$ 6, $D_6$ 7 (all normal, 16 subgroups), $Q_8$ all | recomputed | agrees |
@@ -68,11 +72,11 @@ Checked: 40 claims in 22 units. Not CAS-checkable: 13 units (2 definitions, `nor
 
 ### Discrepancies
 
-None. No discrepancy was found in 40 claims.
+None. No discrepancy was found in 41 claims.
 
 ## 02-series-and-refinements.md
 
-Checked: 41 claims in 21 units. Not CAS-checkable: 20 units (definition, 4 general theorems, 6 proofs, `false-every-series-has-an-unrefinable-refinement` and `false-series-class-passes-to-quotients-without-quotient-closure` on $\mathbb{Z}$, Ex 7, 11, 12, 16 prove, Ex 8 fill-step, Ex 9 order-lines, Ex 14 on $\mathbb{Q}$ and general classes).
+Checked: 43 claims in 22 units. Not CAS-checkable: 19 units (definition, 4 general theorems, 6 proofs, `false-every-series-has-an-unrefinable-refinement` and `false-series-class-passes-to-quotients-without-quotient-closure` on $\mathbb{Z}$, Ex 7, 11, 12, 16 prove, Ex 8 fill-step, Ex 9 order-lines). Parts not checked: Ex 14(b), whose witness is $\mathbb{Q}$; Ex 6(a) and 6(b), trivial (a bijection of isomorphic factors matches trivial factors with trivial ones; a chain of normal subgroups of $G$ is a normal series).
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -87,16 +91,18 @@ Checked: 41 claims in 21 units. Not CAS-checkable: 20 units (definition, 4 gener
 | Ex 3 | induced orders $4, 2, 2, 1, 1$ and $6, 3, 1, 1, 1$ | recomputed | agrees |
 | Ex 4, Ex 5 | the four groups of order 30; groups with factors $C_4, C_2$ and $C_2, C_4$ from the top | recomputed | agrees |
 | Ex 6(c), Ex 10 | the inserted term breaks normality; the spliced series is not normal | recomputed | agrees |
-| Ex 13 | chief factors of $p$-groups have order $p$ | sweep $p^n \le 243$ except 64, 128: true | agrees |
+| Ex 6(d) | refinements of a series with abelian factors have abelian factors | sweep orders 1..12, all pairs of subnormal series: true | agrees |
+| Ex 14(a),(c) | (a) prime-order factors pass to subgroups and quotients; (c) $N$ and $G/N$ cyclic gives a normal series with cyclic factors | sweep orders 1..48; (c) tested as `IsSupersolvableGroup`: true | agrees |
+| Ex 13 | chief factors of $p$-groups have order $p$ | sweep over all groups of orders 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 49, 81: true | agrees |
 | Ex 15 | $c(1..12) = 1,1,1,2,1,3,1,4,2,3,1,8$; recursion; $2^{k-1}$; squarefree $1, 3, 13, 75$; $c(12) = c(18) = c(20) = 8$, $c(36) = c(100) = 26$; the conjecture on exponent multisets; the inequality | recursion to 60, conjecture to 2000, inequality to 500 | agrees |
 
 ### Discrepancies
 
-None. No discrepancy was found in 41 claims.
+None. No discrepancy was found in 43 claims.
 
 ## 03-composition-series.md
 
-Checked: 37 claims in 22 units. Not CAS-checkable: 23 units (definition, 5 general theorems, 9 proofs, eg-infinite-simple-group, eg-groups-without-composition-series, false-every-group-has-a-composition-series and false-subgroups-inherit-composition-series on infinite groups, Ex 6, 14, 16 on infinite groups, Ex 9 order-lines).
+Checked: 38 claims in 23 units. Not CAS-checkable: 22 units (definition, 5 general theorems, 9 proofs, eg-infinite-simple-group, eg-groups-without-composition-series, false-every-group-has-a-composition-series and false-subgroups-inherit-composition-series on infinite groups, Ex 14 and 16 on infinite groups, Ex 9 order-lines). Parts not checked: Ex 6(b), whose witness is infinite, and Ex 6(c), which is about infinite groups (every finite group satisfies it).
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -111,16 +117,17 @@ Checked: 37 claims in 22 units. Not CAS-checkable: 23 units (definition, 5 gener
 | Ex 7, Ex 8 | $S_3$; $S_5, S_6, S_7$ have one each | recomputed | agrees |
 | Ex 10 | abelian groups: maximal normal = prime index | sweep orders up to 100 | agrees |
 | Ex 11, Ex 12 | $c(C_{72}) = 10$; $c(C_p \times C_p) = p + 1$; $p$-groups have length $n$ | recomputed; $p$-group sweep to 243 except 64, 128 | agrees |
-| Ex 13 | sweep orders 1..12, 1929 cases, no failure | agrees |
+| Ex 6(a),(d) | quotients have composition series of length $l(G) - l(N)$; $l(G \times G) = 2\,l(G)$ | sweep orders 1..30: true | agrees |
+| Ex 13 | the statement of the exercise for every composition series, normal subgroup and index | sweep orders 1..12, 1929 cases, no failure | agrees |
 | Ex 15, Ex 17 | the three bottom terms of $S_4$; sweep orders 2..30; $n \in \{4, 8, 16\}$ for $n \le 24$ | recomputed | agrees |
 
 ### Discrepancies
 
-None. No discrepancy was found in 37 claims.
+None. No discrepancy was found in 38 claims.
 
 ## 04-schreier-refinement.md
 
-Checked: 31 claims in 16 units. Not CAS-checkable: 21 units (definition, 4 general theorems, 7 proofs, eg-grid-in-z, Ex 4, 5, 6, 8, 11, 14 prove, Ex 15 order-lines). Not checked, trivial: Ex 7 (its witness is the $V_4$ pair of `false-two-series-have-a-common-refinement`, which is checked).
+Checked: 31 claims in 16 units. Not CAS-checkable: 20 units (definition, 4 general theorems, 7 proofs, eg-grid-in-z, Ex 4, 5, 6, 8, 11, 14 prove, Ex 15 order-lines). Not checked, trivial: Ex 7 (its witness is the $V_4$ pair of `false-two-series-have-a-common-refinement`, which is checked).
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -142,7 +149,7 @@ None. No discrepancy was found in 31 claims.
 
 ## 05-jordan-holder.md
 
-Checked: 33 claims in 23 units. Not CAS-checkable: 26 units (7 theorems and the definition, 13 proofs, eg-integers-no-composition-series, Ex 7 order-lines, Ex 8 fill-step, Ex 9, 12, 13 prove). Not checked, trivial: false-unrefinable-series-are-equivalent (its witness is $C_2$).
+Checked: 33 claims in 23 units. Not CAS-checkable: 25 units (6 theorems, the definition, 12 proofs, eg-integers-no-composition-series, Ex 7 order-lines, Ex 8 fill-step, Ex 9, 12, 13 prove). Not checked, trivial: false-unrefinable-series-are-equivalent (its witness is $C_2$).
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -188,7 +195,7 @@ None. No discrepancy was found in 38 claims.
 
 ## 07-groups-with-operators.md
 
-Checked: 25 claims in 22 units. Not CAS-checkable: 19 units (2 definitions, 4 general theorems, 7 proofs, false-abelian-with-operator-composition-series-is-finite on $\mathbb{Q}$, Ex 3, 4, 5 prove, Ex 11 fill-step, Ex 14 order-lines).
+Checked: 25 claims in 22 units. Not CAS-checkable: 19 units (2 definitions, 4 general theorems, 7 proofs, false-abelian-with-operator-composition-series-is-finite on $\mathbb{Q}$, Ex 3, 4, 5 prove, Ex 11 fill-step, Ex 14 order-lines). Parts of Ex 6: (c) and (e) are checked by their witnesses, (b) by the `special-cases-of-operators` sweep; (a) and (d) are not checked, trivial (each follows from the definitions in one line); (f) has the witness $\mathbb{Q}$.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|

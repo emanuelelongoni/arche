@@ -1167,3 +1167,111 @@ P("Ex15(c) sweep n=3..14 (three black beads: differs from mirror iff gaps all di
 P("Ex15 what-else: S=2B-N for n=3..14 vs 2^((n+1)/2) odd / 3*2^(n/2-1) even: ",
   ForAll([3..14], n -> 2*CountCol(Dn(n),n,2) - CountCol(Cn(n),n,2) = (function(n) if IsOddInt(n) then return 2^((n+1)/2); else return 3*2^(n/2-1); fi; end)(n)));
 P("Ex15(d): 4-gap sequences sum 4 up to rotation: ", Length(Set(List(Filtered(Tuples([0..4],4), t -> Sum(t)=4), t -> Minimum(List([0..3], i -> Concatenation(t{[i+1..4]}, t{[1..i]})))))));
+############################################################################
+P("===== supplement: units of lessons 01-09 not covered above");
+SetInfoLevel(InfoWarning, 1);
+# 01-actions.md
+xr := IndeterminatesOfPolynomialRing(PolynomialRing(Rationals, 3));;
+f1 := xr[1]^2*xr[2];;
+P("grp.actions.eg-permuting-variables: (123).x1^2x2 = ", OnIndeterminates(f1, (1,2,3)),
+  "; left-action law sigma.(tau.f) = (sigma tau).f for all sigma,tau in S3, f = x1^2 x2 + 3 x1 x3^4 (lesson product): ",
+  ForAll(SymmetricGroup(3), s -> ForAll(SymmetricGroup(3), t -> OnIndeterminates(OnIndeterminates(xr[1]^2*xr[2] + 3*xr[1]*xr[3]^4, t), s) =
+      OnIndeterminates(xr[1]^2*xr[2] + 3*xr[1]*xr[3]^4, LP([s,t])))),
+  "; elements fixing x1,x2,x3: ", Filtered(SymmetricGroup(3), s -> ForAll(xr, v -> OnIndeterminates(v, s) = v)),
+  "; x1+x2+x3 and x1x2x3 fixed by S3: ", ForAll(SymmetricGroup(3), s -> OnIndeterminates(Sum(xr), s) = Sum(xr) and OnIndeterminates(Product(xr), s) = Product(xr)));
+P("grp.actions.false-faithful-moves-every-point: <(1,2)> on 3 points kernel=", Elements(Kernel(ActionHomomorphism(Group((1,2)), [1..3]))),
+  " fixed points of (1,2)=", FixPts((1,2), 3), "; D5 reflections fixing a vertex: ",
+  Number(Filtered(DihedralGroup(IsPermGroup, 10), g -> Order(g) = 2), g -> FixPts(g, 5) <> []), " of ", Number(DihedralGroup(IsPermGroup, 10), g -> Order(g) = 2));
+P("grp.actions.false-fix-of-product: t=(1,2) on 2 points: Fix(t*t)=", FixPts((1,2)^2, 2), " Fix(t) cap Fix(t)=", Intersection(FixPts((1,2),2), FixPts((1,2),2)));
+# Ex04: maps G x X -> X with (gh).x = g.(h.x): (a) constant map; (b) sweep: if x -> e.x is injective then e.x = x
+Ex04sweep := function(G, n) local els, maps, m, cnt, bad, act, ok, e, g, h, x;
+  els := Elements(G); cnt := 0; bad := 0; e := Position(els, One(G));
+  for m in Tuples([1..n], Length(els)*n) do
+    act := function(gi, x) return m[(gi-1)*n + x]; end;
+    ok := ForAll([1..Length(els)], gi -> ForAll([1..Length(els)], hi -> ForAll([1..n], x ->
+            act(Position(els, LP([els[gi], els[hi]])), x) = act(gi, act(hi, x)))));
+    if ok and Length(Set(List([1..n], x -> act(e, x)))) = n then cnt := cnt + 1;
+      if ForAny([1..n], x -> act(e, x) <> x) then bad := bad + 1; fi; fi;
+  od; return [cnt, bad]; end;;
+P("x.grp.actions.actions.04: (a) constant map g.x=p on {p,q}, G=C2: law holds and e.q=p: true by construction; ",
+  "(b) sweep [laws-and-e-injective maps, of which e.x<>x somewhere]: C2 on 3 points ", Ex04sweep(CyclicGroup(IsPermGroup,2), 3),
+  ", C3 on 2 points ", Ex04sweep(CyclicGroup(IsPermGroup,3), 2), ", C2 on 2 points ", Ex04sweep(CyclicGroup(IsPermGroup,2), 2));
+# 02-orbit-stabiliser.md
+C2on3 := Group((1,2));;
+P("grp.actions.false-all-orbits-same-size: <(1,2)> on 3 points orbits=", Orbits(C2on3, [1..3]), " |G_1|=", Size(Stabilizer(C2on3, 1)), " |G_3|=", Size(Stabilizer(C2on3, 3)));
+P("grp.actions.false-orbit-size-divides-set: orbit sizes ", List(Orbits(C2on3, [1..3]), Length), " in a set of size 3");
+cells := Tuples([-1,0,1],2);; q := PermList(List(cells, c -> Position(cells, [-c[2],c[1]])));;
+corner := Position(cells, [1,1]);; side := Position(cells, [1,0]);;
+P("grp.actions.false-equal-stabilisers-same-orbit: trivial action of C2 on 2 points: stabilisers ", List([1,2], i -> Size(Stabilizer(C2on3, i, function(x,g) return x; end))),
+  " orbits ", Orbits(C2on3, [1,2], function(x,g) return x; end), "; grid under quarter turns: |Stab(corner)|=", Size(Stabilizer(Group(q), corner)),
+  " |Stab(side)|=", Size(Stabilizer(Group(q), side)), " same orbit: ", side in Orbit(Group(q), corner));
+# 03-transitive-and-regular.md
+P("grp.actions.false-abelian-faithful-is-free: <(1,2)> on 3 points faithful: ", Size(Kernel(ActionHomomorphism(C2on3, [1..3]))) = 1,
+  " Stab(3)=", Elements(Stabilizer(C2on3, 3)), "; C2 on one point: transitive, stabiliser order ", Size(CyclicGroup(2)));
+W := Group((1,2),(3,4));;
+P("x.grp.actions.transitive-and-regular.08: (c) <(12),(34)> on 4 points: faithful ", Size(Kernel(ActionHomomorphism(W,[1..4]))) = 1,
+  " orbits ", Orbits(W,[1..4]), " (34) fixes 1: ", 1^(3,4) = 1);
+# (a),(b) sweep: actions of G on |G| points, as multisets of coset spaces G/H with indices summing to |G|
+Ex08sweep := function(maxn) local n, G, reps, combos, bad, cnt, c, free, trans;
+  bad := 0; cnt := 0;
+  for n in [1..maxn] do for G in AllSmallGroups(n) do
+    reps := List(ConjugacyClassesSubgroups(G), Representative);
+    combos := Filtered(UnorderedTuples([1..Length(reps)], 1), t -> true);
+    for c in Concatenation(List([1..n], k -> UnorderedTuples([1..Length(reps)], k))) do
+      if Sum(c, i -> Index(G, reps[i])) = n then cnt := cnt + 1;
+        free := ForAll(c, i -> Size(reps[i]) = 1); trans := Length(c) = 1;
+        if free <> trans then bad := bad + 1; fi; fi; od; od; od;
+  return [cnt, bad]; end;;
+P("x.grp.actions.transitive-and-regular.08: (a),(b) sweep over all actions of groups of order <=8 on |G| points [actions, with free<>transitive]: ", Ex08sweep(8));
+P("x.grp.actions.transitive-and-regular.11: (b) <(1,2)> on 3 points faithful, not free: ", Size(Stabilizer(C2on3,3)) > 1,
+  "; (c) transitive actions of C_p (p<=11) on >=2 points are regular: ",
+  ForAll(Filtered([2..11], IsPrimeInt), function(p) local Cp; Cp := CyclicGroup(p); return ForAll(List(ConjugacyClassesSubgroups(Cp), Representative), H -> Index(Cp, H) < 2 or Size(H) = 1); end));
+# 04-actions-on-cosets.md
+C2r := Group((1,2));;
+P("grp.actions.false-isomorphism-of-actions-is-unique: automorphisms of C2 acting on itself = centraliser in Sym(2): ", Size(Centralizer(SymmetricGroup(2), C2r)));
+P("grp.actions.false-there-is-always-an-equivariant-map: equivariant maps from one point (trivial C2-action) to C2 regular: ",
+  Number([1,2], y -> y^(1,2) = y), "; from C2 regular to one point: 1 (constant map)");
+EquivMaps := function(G, X, actX, Y, actY) local gens;
+  gens := GeneratorsOfGroup(G);
+  return Filtered(Tuples([1..Length(Y)], Length(X)), f -> ForAll(gens, g -> ForAll([1..Length(X)], i ->
+     f[Position(X, actX(X[i], g))] = Position(Y, actY(Y[f[i]], g))))); end;;
+Ex06sweep := function(G) local reps, H, K, X, Y, fs, f, a, b, c, n;
+  reps := List(ConjugacyClassesSubgroups(G), Representative); a := 0; b := 0; c := 0; n := 0;
+  for H in reps do for K in reps do
+    X := RightCosets(G, H); Y := RightCosets(G, K);
+    if Length(Y)^Length(X) <= 50000 then
+      for f in EquivMaps(G, X, OnRight, Y, OnRight) do n := n + 1;
+        if ForAll([1..Length(X)], i -> Stabilizer(G, X[i], OnRight) = Stabilizer(G, Y[f[i]], OnRight)) and Length(Set(f)) < Length(f) then b := b + 1; fi;
+        if Length(Set(f)) < Length(Y) then c := c + 1; fi;
+      od; fi; od; od;
+  return [n, b, c]; end;;
+P("x.grp.actions.actions-on-cosets.06: (a) trivial actions X={1,2} -> Y={1}: stabilisers all G, map not injective; ",
+  "(b),(c) sweep of equivariant maps between transitive coset spaces (GAP right cosets, an equivalent model), S3, D4, A4 with |Y|^|X|<=50000 ",
+  "[maps, counterexamples to (b), to (c)]: ", List([SymmetricGroup(3), DihedralGroup(IsPermGroup,8), AlternatingGroup(4)], Ex06sweep));
+# 05-n-factorial.md
+C3 := CyclicGroup(IsPermGroup, 3);;
+P("grp.actions.false-index-of-core-is-n-factorial: C3, H=1: index ", Index(C3, TrivialSubgroup(C3)), " core index ", Index(C3, Core(C3, TrivialSubgroup(C3))));
+# 06-class-equation.md
+P("x.grp.actions.class-equation.03: groups of order 2..40: conjugation transitive for none: ",
+  ForAll([2..40], n -> ForAll(AllSmallGroups(n), G -> NrConjugacyClasses(G) > 1)),
+  "; left multiplication transitive for all (regular representation): ", ForAll([2..40], n -> ForAll(AllSmallGroups(n), G -> Length(Orbits(G, Elements(G), function(x,g) return g^-1*x; end)) = 1)));
+# 07-subgroups-and-subsets.md
+Aff := function(a, b) return [[a, b], [0, 1]]; end;;   # x -> a x + b on columns (x,1): composition = matrix product
+g2 := Aff(2, 0);;
+P("grp.actions.false-conjugate-inside-means-normalises: g t_m g^-1 = t_2m for m=-3..3: ", ForAll([-3..3], m -> g2*Aff(1,m)*g2^-1 = Aff(1,2*m)),
+  "; g^-1 t_1 g = ", g2^-1*Aff(1,1)*g2, " = t_(1/2)");
+UnionSweep := function(maxn) local n, G, H, cnt, bad;
+  cnt := 0; bad := 0;
+  for n in [2..maxn] do for G in AllSmallGroups(n) do for H in List(ConjugacyClassesSubgroups(G), Representative) do
+    if Size(H) < n then cnt := cnt + 1;
+      if Size(Union(List(ConjugacyClassSubgroups(G, H), AsSet))) >= n then bad := bad + 1; fi; fi; od; od; od;
+  return [cnt, bad]; end;;
+P("grp.actions.false-no-group-is-a-union-of-conjugates: finite-index part, sweep orders 2..32 [proper subgroup classes, covering G]: ", UnionSweep(32),
+  "; GL_2(C) witness not CAS-checkable (infinite)");
+# 08-fixed-point-congruence.md
+C4 := CyclicGroup(IsPermGroup, 4);; im := Image(ActionHomomorphism(C4, [1,2], function(x, g) if IsOne(g) or Order(g) = 2 then return x; else return 3 - x; fi; end));;
+P("grp.actions.false-congruence-modulo-group-order: C4 on 2 points via g -> swap: image ", Elements(im), " fixed points ", FixPts(Product(GeneratorsOfGroup(im)), 2),
+  " 2 mod 4 = ", 2 mod 4);
+# 09-cauchy.md
+gg := (1,2,3,4);; N := Group(gg^2);; Q := FactorGroup(Group(gg), N);;
+P("grp.actions.false-lift-has-order-p: order of gN=", Order(Image(NaturalHomomorphismByNormalSubgroup(Group(gg), N), gg)), " order of g=", Order(gg), " order of g^3=", Order(gg^3));

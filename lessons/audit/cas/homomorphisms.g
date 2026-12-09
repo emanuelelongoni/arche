@@ -632,3 +632,835 @@ P("x.grp.homs.correspondence.19", "(b) n=12: [k, # subgroups of D_12 containing 
 P("x.grp.homs.correspondence.19", "(c) # subgroups of D_n for n=1..12 vs tau(n)+sigma(n)", List([1..12], n->[Length(AllSubgroups(DihedralGroup(2*n))), Length(DivisorsInt(n))+Sigma(n)]));
 P("x.grp.homs.correspondence.19", "(a) n=12: [k, |D/N_k|, order of image of r, of s]", List(DivisorsInt(12), function(k) local h; h := NaturalHomomorphismByNormalSubgroup(D12, Group(r12^k));
    return [k, Size(ImagesSource(h)), Order(Image(h,r12)), Order(Image(h,s12))]; end));
+
+Print("\n===== 08-butterfly.md =====\n");
+# lesson set product XY = { x y } with lesson order, i.e. GAP y*x
+LP := function(X,Y) return Set(ListX(AsList(X), AsList(Y), function(x,y) return L(x,y); end)); end;
+IsSubgrpSet := function(S) return ForAll(S, x -> ForAll(S, y -> x*y in S)) and One(S[1]) in S; end;
+# butterfly sets: C, A0capB, AcapB0, K, L, L0, R, R0 (as sorted lists)
+BF := function(A,A0,B,B0)
+  local C, a0b, ab0, r;
+  C := Set(Intersection(A,B)); a0b := Set(Intersection(A0,B)); ab0 := Set(Intersection(A,B0));
+  r := rec(C:=C, A0B:=a0b, AB0:=ab0, K:=LP(a0b,ab0), L:=LP(A0,C), L0:=LP(A0,ab0),
+           R:=LP(B0,C), R0:=LP(B0,a0b));
+  return r;
+end;
+BFsizes := r -> [Length(r.C),Length(r.K),Length(r.L),Length(r.L0),Length(r.R),Length(r.R0)];
+# integer version: subgroups of Z as nonneg generators
+ZBF := function(a,a1,b,b1)
+  local C;
+  C := Lcm(a,b);
+  return rec(C:=C, K:=Gcd(Lcm(a1,b),Lcm(a,b1)), L:=Gcd(a1,C), L0:=Gcd(a1,Lcm(a,b1)),
+             R:=Gcd(b1,C), R0:=Gcd(b1,Lcm(a1,b)));
+end;
+ZBFlist := r -> [r.C, r.K, r.L, r.L0, r.R, r.R0];
+ZBForders := r -> [r.L0/r.L, r.K/r.C, r.R0/r.R];
+
+S4b := SymmetricGroup(4);
+V8 := Group((1,2)(3,4),(1,3)(2,4));
+P8 := Group((1,2,3,4),(1,3));
+Q8b := Group((1,2,4,3),(1,4));
+B8 := Stabilizer(S4b,4);
+B08 := Group((1,2,3));
+
+# pair case 1
+r := ZBF(2,8,3,12);
+P("grp.homs.pair-butterflies-in-z-and-s4", "Case 1 [C,A0capB,AcapB0]; [C,K,L,L0,R,R0]; orders; |A/A0|,|B/B0|",
+  [[Lcm(2,3),Lcm(8,3),Lcm(2,12)], ZBFlist(r), ZBForders(r), [8/2,12/3]]);
+# pair case 2
+r := BF(P8,V8,B8,B08);
+P("grp.homs.pair-butterflies-in-z-and-s4", "Case 2: |A|, V normal in A, B0 normal in B; C; A0capB; AcapB0",
+  [Size(P8), IsNormal(P8,V8), IsNormal(B8,B08), r.C, r.A0B, r.AB0]);
+P("grp.homs.pair-butterflies-in-z-and-s4", "Case 2: L=A? L0=V? R=B? R0=B0? sizes C,K,L,L0,R,R0",
+  [r.L = Set(P8), r.L0 = Set(V8), r.R = Set(B8), r.R0 = Set(B08), BFsizes(r)]);
+P("grp.homs.pair-butterflies-in-z-and-s4", "(13) outside V and outside B0; 6 outside 4Z and 12Z",
+  [not (1,3) in V8, not (1,3) in B08, 6 mod 4 <> 0, 6 mod 12 <> 0]);
+
+# sign example
+r := BF(S4b,V8,B8,B08);
+P("grp.homs.eg-butterfly-sign-in-s4", "C=B? A0capB, AcapB0=B0? K=B0? L=S4? L0=A4? R=B? R0=B0?",
+  [r.C=Set(B8), r.A0B, r.AB0=Set(B08), r.K=Set(B08), r.L=Set(S4b), r.L0=Set(AlternatingGroup(4)), r.R=Set(B8), r.R0=Set(B08)]);
+P("grp.homs.eg-butterfly-sign-in-s4", "(12) odd: SignPerm", SignPerm((1,2)));
+
+# two Sylows
+r := [Size(P8), Size(Q8b), Set(Intersection(P8,Q8b))=Set(V8), Centre(P8)=Group((1,3)(2,4)), Centre(Q8b)=Group((1,4)(2,3)),
+      Set(Q8b)=Set([(),(1,2,4,3),(1,4)(2,3),(1,3,4,2),(1,4),(2,3),(1,2)(3,4),(1,3)(2,4)])];
+P("grp.homs.eg-butterfly-two-sylows-in-s4", "|P|,|Q|, PcapQ=V, Z(P), Z(Q), Q listed", r);
+ZQ := Centre(Q8b); ZP := Centre(P8);
+r := BF(Q8b, ZQ, P8, Group(()));
+P("grp.homs.eg-butterfly-two-sylows-in-s4", "first: C=V? A0capB=A0? AcapB0; K=A0? L=V? L0=A0? R=V? R0=A0?",
+  [r.C=Set(V8), r.A0B=Set(ZQ), r.AB0, r.K=Set(ZQ), r.L=Set(V8), r.L0=Set(ZQ), r.R=Set(V8), r.R0=Set(ZQ)]);
+r := BF(Q8b, ZQ, P8, ZP);
+P("grp.homs.eg-butterfly-two-sylows-in-s4", "second: AcapB0=B0? K=V=C? L0=V=L? R0=V=R?",
+  [r.AB0=Set(ZP), r.K=Set(V8) and r.C=Set(V8), r.L0=Set(V8) and r.L=Set(V8), r.R0=Set(V8) and r.R=Set(V8)]);
+
+# gcd-lcm identity sweep, and Ex15(b) rule, Ex15(d)
+cnt := 0; bad := 0; badrule := 0; badd := 0;
+for a1 in [1..60] do for a in DivisorsInt(a1) do
+ for b1 in [1..60] do for b in DivisorsInt(b1) do
+  r := ZBF(a,a1,b,b1); cnt := cnt+1;
+  if Length(Set(ZBForders(r))) <> 1 then bad := bad+1; fi;
+  o := r.K/r.C;
+  if o <> Product(Set(Factors(a1*b1*a*b)), p -> p^Maximum(0, Minimum(PValuation(a1,p),PValuation(b1,p)) - Maximum(PValuation(a,p),PValuation(b,p)))) then badrule := badrule+1; fi;
+  if (o=1) <> ForAll(Set(Factors(a1*b1)), p -> Minimum(PValuation(a1,p),PValuation(b1,p)) - Maximum(PValuation(a,p),PValuation(b,p)) <= 0) then badd := badd+1; fi;
+ od; od; od; od;
+P("grp.homs.eg-butterfly-gcd-lcm / x.grp.homs.butterfly.15(b,d)", "a|a'<=60, b|b'<=60: #cases, identity failures, v_p rule failures, triviality-criterion failures",
+  [cnt, bad, badrule, badd]);
+P("grp.homs.eg-butterfly-gcd-lcm", "case (2,8,3,12) three numbers", ZBForders(ZBF(2,8,3,12)));
+
+# false: without normality
+S3b := SymmetricGroup(3);
+r := BF(S3b, Group((1,2)), Group((1,3)), Group(()));
+P("grp.homs.false-butterfly-without-normality", "W1: (12) normal in S3? L; |L|; L subgroup?",
+  [IsNormal(S3b,Group((1,2))), r.L, Length(r.L), IsSubgrpSet(r.L)]);
+r := BF(S3b, Group((1,2)), S3b, Group(()));
+P("grp.homs.false-butterfly-without-normality", "W2: L=S3? L0=A0? (13)(12)(13)^-1 lesson; L0 normal in L? K=A0? K normal in C?",
+  [r.L=Set(S3b), r.L0=Set(Group((1,2))), L((1,3),(1,2),(1,3)^-1), IsNormal(S3b,Group(r.L0)), r.K=Set(Group((1,2))), IsNormal(S3b, Group(r.K))]);
+
+# false: intersection distributes
+Xd := Group((1,2)(3,4)*(1,3)(2,4)); Yd := Group((1,2)(3,4)); Zd := Group((1,3)(2,4));
+P("grp.homs.false-intersection-distributes", "X cap YZ = X? |(XcapY)(XcapZ)|",
+  [Set(Intersection(Set(Xd), LP(Yd,Zd))) = Set(Xd), Length(LP(Intersection(Xd,Yd),Intersection(Xd,Zd)))]);
+# Dedekind law sweep in S4: Z <= X => X cap YZ = (X cap Y)Z (as sets)
+subS4 := Flat(List(ConjugacyClassesSubgroups(S4b), Elements));
+bad := 0;
+for Xs in subS4 do for Zs in Filtered(subS4, z -> IsSubset(Xs,z)) do for Ys in subS4 do
+  if Set(Intersection(Set(Xs), LP(Ys,Zs))) <> LP(Intersection(Xs,Ys), Zs) then bad := bad+1; fi;
+od; od; od;
+P("grp.homs.false-intersection-distributes", "Dedekind law (Z<=X) over all subgroups of S4: failures", bad);
+
+# false: denominator
+r := ZBF(2,8,3,12);
+P("grp.homs.false-butterfly-denominator", "K; A0capB0; |C/(A0capB0)|; wing orders", [r.K, Lcm(8,12), Lcm(8,12)/r.C, ZBForders(r)]);
+# false: wing is whole quotient
+P("grp.homs.false-wing-is-whole-quotient", "|A/A0|,|B/B0| case 1; |S4/V|, |S3/A3|", [8/2, 12/3, Size(S4b)/Size(V8), Size(B8)/Size(B08)]);
+# false: lower wing normal in A
+r := BF(S3b, Group(()), Group((1,2)), Group((1,2)));
+P("grp.homs.false-lower-wing-normal-in-a", "C, K, L0, L; K normal in S3?",
+  [r.C, r.K, r.L0, r.L, IsNormal(S3b, Group(r.K))]);
+
+# Exercise 1
+r := ZBF(3,36,10,40);
+P("x.grp.homs.butterfly.01", "[C,K,L,L0,R,R0]; orders; |A/A0|,|B/B0|; A0capB, AcapB0",
+  [ZBFlist(r), ZBForders(r), [36/3, 40/10], Lcm(36,10), Lcm(3,40)]);
+
+# Exercise 2
+A48 := AlternatingGroup(4); T8 := Group((1,2,3));
+r := BF(A48, V8, T8, Group(()));
+P("x.grp.homs.butterfly.02", "(a) C=T,K=e,L=A4,L0=V,R=T,R0=e; sizes",
+  [r.C=Set(T8), r.K=[()], r.L=Set(A48), r.L0=Set(V8), r.R=Set(T8), r.R0=[()], BFsizes(r)]);
+r := BF(A48, V8, T8, T8);
+P("x.grp.homs.butterfly.02", "(b) C=K=T, L=L0=A4, R=R0=T",
+  [r.C=Set(T8) and r.K=Set(T8), r.L=Set(A48) and r.L0=Set(A48), r.R=Set(T8) and r.R0=Set(T8)]);
+A0e := Group((1,2)(3,4));
+r := BF(A48, A0e, V8, Group(()));
+P("x.grp.homs.butterfly.02", "(c) A0 normal in A4? conj (123) lesson; B=V: C=L=R=V, K=L0=R0=A0, all subgroups",
+  [IsNormal(A48,A0e), L((1,2,3),(1,2)(3,4),(1,2,3)^-1), r.C=Set(V8) and r.L=Set(V8) and r.R=Set(V8),
+   r.K=Set(A0e) and r.L0=Set(A0e) and r.R0=Set(A0e), ForAll([r.C,r.K,r.L,r.L0,r.R,r.R0], IsSubgrpSet)]);
+
+# Exercise 3: D6 of order 12; r^i s (lesson) = L(r^i, s)
+rr := (1,2,3,4,5,6); ss := (2,6)(3,5); D6b := Group(rr,ss);
+rp := i -> rr^i; rps := i -> L(rr^i, ss);
+P("x.grp.homs.butterfly.03", "|D6|, s r s^-1 = r^-1 (lesson)", [Size(D6b), L(ss,rr,ss^-1) = rr^-1]);
+A0d := Group(rr^2); Bd := Set([(), rp(3), ss, rps(3)]);
+P("x.grp.homs.butterfly.03", "A0 normal; B subgroup and abelian", [IsNormal(D6b,A0d), IsSubgrpSet(Bd), IsAbelian(Group(Bd))]);
+r := BF(D6b, A0d, Group(Bd), Group(ss));
+P("x.grp.homs.butterfly.03", "(a) C=B, K={e,s}, L=D6, L0={e,r2,r4,s,r2s,r4s}, R=B, R0={e,s}",
+  [r.C=Bd, r.K=Set([(),ss]), r.L=Set(D6b), r.L0=Set([(),rp(2),rp(4),ss,rps(2),rps(4)]), r.R=Bd, r.R0=Set([(),ss])]);
+P("x.grp.homs.butterfly.03", "(a) r^3 L0 = r L0 (lesson cosets), r^3 notin L0",
+  [Set(List(r.L0, y -> L(rp(3),y))) = Set(List(r.L0, y -> L(rr,y))), not rp(3) in r.L0]);
+r := BF(D6b, A0d, Group(Bd), Group(rr^3));
+P("x.grp.homs.butterfly.03", "(b) C=B, K={e,r3}, L=D6, L0=<r>, R=B, R0={e,r3}; sL0 = 6 reflections",
+  [r.C=Bd, r.K=Set([(),rp(3)]), r.L=Set(D6b), r.L0=Set(Group(rr)), r.R=Bd, r.R0=Set([(),rp(3)]),
+   Set(List(r.L0, y -> L(ss,y))) = Set(List([0..5], rps))]);
+
+# Exercise 4: Z36 via cyclic group
+g36 := (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36);
+Z36b := Group(g36); sg := d -> Group(g36^d);
+DD := S -> 36/Length(S);   # <d> has order 36/d
+r := BF(Z36b, sg(9), sg(2), sg(12));
+P("x.grp.homs.butterfly.04", "d for [C,K,L,L0,R,R0]; orders; g^2 notin L0,K,R0",
+  [List([r.C,r.K,r.L,r.L0,r.R,r.R0], DD), [Length(r.L)/Length(r.L0), Length(r.C)/Length(r.K), Length(r.R)/Length(r.R0)],
+   [not g36^2 in r.L0, not g36^2 in r.K, not g36^2 in r.R0]]);
+
+# Exercise 5(b)
+r := BF(P8,V8,B8,B08);
+P("x.grp.homs.butterfly.05", "(b) |A0(AcapB)|, |B0(AcapB)|", [Length(r.L), Length(r.R)]);
+
+# Exercise 6
+V4b := Group((1,2)(3,4),(1,3)(2,4)); aV := (1,2)(3,4); bV := (1,3)(2,4);
+r := BF(V4b, Group(aV), V4b, Group(bV));
+P("x.grp.homs.butterfly.06", "(a) C=K=V, L0=L=V; V in A0 or B0?", [r.C=Set(V4b) and r.K=Set(V4b), r.L0=Set(V4b) and r.L=Set(V4b), IsSubset(Group(aV),V4b) or IsSubset(Group(bV),V4b)]);
+P("x.grp.homs.butterfly.06", "(c) A0(A cap B0) = <(12)> normal in S3? conj", [IsNormal(S3b, Group((1,2))), L((1,3),(1,2),(1,3)^-1)]);
+
+# Exercise 7
+A7 := Stabilizer(S4b,2); B7 := Stabilizer(S4b,4);
+r := BF(A7,A7,B7,B7);
+P("x.grp.homs.butterfly.07", "K; K normal in A? in B? conj by (14), by (12) (lesson)",
+  [r.K, IsNormal(A7,Group(r.K)), IsNormal(B7,Group(r.K)), L((1,4),(1,3),(1,4)), L((1,2),(1,3),(1,2))]);
+# all butterfly configurations in a group: pairs (A0 normal in A)
+NPairs := function(G) local subs, res, A, N;
+  subs := Flat(List(ConjugacyClassesSubgroups(G), Elements)); res := [];
+  for A in subs do for N in NormalSubgroups(A) do Add(res, [A,N]); od; od;
+  return res; end;
+Ex7Count := function(G) local prs, c, p, q, r;
+  prs := NPairs(G); c := 0;
+  for p in prs do for q in prs do
+    r := BF(p[1],p[2],q[1],q[2]);
+    if not IsNormal(p[1], Group(r.K)) and not IsNormal(q[1], Group(r.K)) then c := c+1; fi;
+  od; od; return c; end;
+P("x.grp.homs.butterfly.07", "# configurations with K normal in neither A nor B: S3, D4, S4",
+  [Ex7Count(S3b), Ex7Count(DihedralGroup(IsPermGroup,8)), Ex7Count(S4b)]);
+
+# Exercise 8: line U counterexample
+r := BF(Q8b, ZQ, P8, Group(()));
+P("x.grp.homs.butterfly.08", "(14)(23) in C cap L0; in B0?", [(1,4)(2,3) in Intersection(r.C, r.L0), (1,4)(2,3) in [()]]);
+
+# general sweep: normality theorem, body-meets-wings, butterfly, Ex12 counts, Ex16 weak lemma
+BFcheck := function(A,A0,B,B0)  # returns list of failed parts
+  local r, f, Cg, Lg, Rg;
+  r := BF(A,A0,B,B0); f := [];
+  if not ForAll([r.K,r.L,r.L0,r.R,r.R0], IsSubgrpSet) then Add(f,"subgroups"); return f; fi;
+  Cg := Group(r.C); Lg := Group(r.L); Rg := Group(r.R);
+  if not (IsNormal(Cg,Group(r.A0B)) and IsNormal(Cg,Group(r.AB0))) then Add(f,"part1"); fi;
+  if not (IsNormal(Cg,Group(r.K)) and r.K = LP(r.AB0,r.A0B)) then Add(f,"part2"); fi;
+  if not (IsSubset(r.L,r.L0) and IsSubset(r.L0,Set(A0)) and IsSubset(r.L0,r.K) and IsSubset(r.L,r.C) and IsNormal(Lg,Group(r.L0)) and IsSubset(Set(A),r.L)) then Add(f,"part3"); fi;
+  if not (IsSubset(r.R,r.R0) and IsSubset(r.R0,Set(B0)) and IsSubset(r.R0,r.K) and IsSubset(r.R,r.C) and IsNormal(Rg,Group(r.R0)) and IsSubset(Set(B),r.R)) then Add(f,"part4"); fi;
+  if not (r.L = LP(r.C,r.L0) and r.L = LP(r.L0,r.C) and r.R = LP(r.C,r.R0) and r.R = LP(r.R0,r.C)) then Add(f,"meets1"); fi;
+  if not (Set(Intersection(r.C,r.L0)) = r.K and Set(Intersection(r.C,r.R0)) = r.K) then Add(f,"meets2"); fi;
+  # theta: xK -> xL0 well defined and bijective: kernel of C -> L/L0 is K and image is all cosets
+  if not (Length(r.L)/Length(r.L0) = Length(r.C)/Length(r.K) and Length(r.R)/Length(r.R0) = Length(r.C)/Length(r.K)) then Add(f,"orders"); fi;
+  if Length(r.C)/Length(r.K) <= 100 and IdGroup(Group(r.C)/Group(r.K)) <> IdGroup(Lg/Group(r.L0)) then Add(f,"iso"); fi;
+  return f;
+end;
+SweepBF := function(G) local prs, p, q, bad;
+  prs := NPairs(G); bad := 0;
+  for p in prs do for q in prs do
+    if BFcheck(p[1],p[2],q[1],q[2]) <> [] then bad := bad+1; fi;
+  od; od; return [Length(prs)^2, bad]; end;
+res := [];
+for n in [1..12] do for G in AllSmallGroups(n) do
+  G := Image(IsomorphismPermGroup(G)); Add(res, SweepBF(G)); od; od;
+P("grp.homs.butterfly-normality / butterfly-body-meets-wings / butterfly", "all configurations in groups of order <=12: [# configs, # failures]",
+  [Sum(res, x->x[1]), Sum(res, x->x[2])]);
+P("grp.homs.butterfly (sweep)", "all configurations in S4: [# configs, # failures]", SweepBF(S4b));
+
+# Ex12: count identity for any subgroups A0<=A, B0<=B (no normality) in S4, as set products
+SubPairs := function(G) local subs, res, A, N;
+  subs := Flat(List(ConjugacyClassesSubgroups(G), Elements)); res := [];
+  for A in subs do for N in Filtered(subs, x -> IsSubset(A,x)) do Add(res, [A,N]); od; od;
+  return res; end;
+sp := SubPairs(S4b); bad := 0;
+for p in sp do for q in sp do
+  r := BF(p[1],p[2],q[1],q[2]);
+  if not (Length(r.L)*Length(r.K) = Length(r.L0)*Length(r.C) and Length(r.R)*Length(r.K) = Length(r.R0)*Length(r.C)
+     and Length(r.L)*Length(r.A0B)*Length(r.AB0) = Length(r.L0)*Length(r.C)*Size(Intersection(p[2],q[2]))) then bad := bad+1; fi;
+od; od;
+P("x.grp.homs.butterfly.12", "S4, all A0<=A, B0<=B (no normality): # configs, ratio failures", [Length(sp)^2, bad]);
+
+# Ex6(b): all four normal in G => all twelve normal; sweep order <= 24
+bad := 0; tot := 0;
+for n in [1..15] do for G in AllSmallGroups(n) do
+  G := Image(IsomorphismPermGroup(G));
+  ns := NormalSubgroups(G);
+  for A in ns do for A0 in Filtered(ns, x -> IsSubset(A,x)) do
+  for B in ns do for B0 in Filtered(ns, x -> IsSubset(B,x)) do
+    tot := tot+1; r := BF(A,A0,B,B0);
+    if not ForAll([r.C,r.A0B,r.AB0,r.K,r.L,r.L0,r.R,r.R0], S -> IsNormal(G, Group(S))) then bad := bad+1; fi;
+  od; od; od; od;
+od; od;
+P("x.grp.homs.butterfly.06", "(b) sweep |G|<=15, A,A0,B,B0 normal: # configs, # failures", [tot, bad]);
+
+# Ex11 and Ex13 instances: sweep groups of order <= 24
+bad11 := 0; bad13 := 0;
+for n in [1..16] do for G in AllSmallGroups(n) do
+  G := Image(IsomorphismPermGroup(G)); E1 := TrivialSubgroup(G);
+  ns := NormalSubgroups(G);
+  for N in ns do
+    for H in Flat(List(ConjugacyClassesSubgroups(G), Elements)) do
+      r := BF(G,N,H,E1);
+      if not (r.C=Set(H) and r.K=Set(Intersection(H,N)) and r.L=LP(N,H) and r.L0=Set(N) and r.R=Set(H) and r.R0=Set(Intersection(H,N))) then bad11 := bad11+1; fi;
+    od;
+    for M in ns do
+      MN := LP(M,N); MiN := Set(Intersection(M,N));
+      r := BF(G,M,N,E1);   if not (r.C=Set(N) and r.K=MiN and r.L=MN and r.L0=Set(M) and r.R=Set(N) and r.R0=MiN) then bad13 := bad13+1; fi;
+      r := BF(M,E1,G,N);   if not (r.C=Set(M) and r.K=MiN and r.L=Set(M) and r.L0=MiN and r.R=MN and r.R0=Set(N)) then bad13 := bad13+1; fi;
+      r := BF(G,M,G,N);   if not (r.C=Set(G) and r.K=MN and r.L=Set(G) and r.L0=MN and r.R=Set(G) and r.R0=MN) then bad13 := bad13+1; fi;
+      r := BF(M,E1,N,E1);   if not (r.C=MiN and r.K=[One(G)] and r.L=MiN and r.L0=[One(G)] and r.R=MiN and r.R0=[One(G)]) then bad13 := bad13+1; fi;
+    od;
+  od;
+od; od;
+P("x.grp.homs.butterfly.11 / 13", "sweep |G|<=16: six subgroups as stated: failures (Ex11, Ex13)", [bad11, bad13]);
+
+# Ex15(a)
+P("x.grp.homs.butterfly.15", "(a) wing orders for the five tuples; table lcm and gcd columns",
+  List([[2,8,3,12],[1,8,2,16],[1,9,1,27],[2,36,3,54],[3,36,10,40]], t -> [ZBForders(ZBF(t[1],t[2],t[3],t[4])), Lcm(t[1],t[3]), Lcm(t[2],t[3]), Lcm(t[1],t[4]), ZBF(t[1],t[2],t[3],t[4]).K]));
+
+# Ex16(b) and the weak-lemma sweep in S4
+B016 := Group((1,4)); A16 := Group((1,4)(2,3));
+r := BF(A16, Group(()), Q8b, B016);
+P("x.grp.homs.butterfly.16", "(b) B0 normal in Q? conj by (1243) lesson; C; K; L; L0; R; R0",
+  [IsNormal(Q8b,B016), L((1,2,4,3),(1,4),(1,2,4,3)^-1), r.C, r.K, r.L, r.L0, r.R, r.R0]);
+P("x.grp.homs.butterfly.16", "(b) coset (14)(23)B0 lesson", LP([(1,4)(2,3)], Set(B016)));
+Normalises := function(C, H) return ForAll(GeneratorsOfGroup(C), c -> ForAll(GeneratorsOfGroup(H), h -> h^c in H)); end;
+bad := 0; tot := 0; nonnorm := 0;
+for p in sp do for q in sp do
+  C := Intersection(p[1],q[1]);
+  if Normalises(C,p[2]) and Normalises(C,q[2]) then
+    tot := tot+1;
+    if not (IsNormal(p[1],p[2]) and IsNormal(q[1],q[2])) then nonnorm := nonnorm+1; fi;
+    if BFcheck(p[1],p[2],q[1],q[2]) <> [] then bad := bad+1; fi;
+  fi;
+od; od;
+P("x.grp.homs.butterfly.16", "weak lemma in S4: # configs with C normalising A0,B0; # of those not butterfly configs; # failures", [tot, nonnorm, bad]);
+r := BF(Group((1,2)), Group(()), Group(()), Group((1,2)));
+P("x.grp.homs.butterfly.16", "(c) A=B0=<(12)>, A0=B=e: C, K, K subset of C?", [r.C, r.K, IsSubset(r.C, r.K)]);
+
+# Exercise 17
+r := BF(S4b, V8, B8, Group(()));
+P("x.grp.homs.butterfly.17", "(a) C=B, K=e, L=S4, L0=V, R=B, R0=e; wings nonabelian",
+  [r.C=Set(B8), r.K=[()], r.L=Set(S4b), r.L0=Set(V8), r.R=Set(B8), r.R0=[()], not IsAbelian(S4b/V8), not IsAbelian(B8)]);
+prs := NPairs(S4b); cntA := 0; cntB := 0;
+for p in prs do for q in prs do
+  if p[1] <> q[1] and Size(p[2]) > 1 then
+    r := BF(p[1],p[2],q[1],q[2]);
+    if not IsAbelian(Group(r.C)/Group(r.K)) then
+      cntA := cntA+1; if Size(q[2]) > 1 then cntB := cntB+1; fi;
+    fi;
+  fi;
+od; od;
+P("x.grp.homs.butterfly.17", "S4 configs with A<>B, A0<>e, nonabelian body: count; of those with B0<>e", [cntA, cntB]);
+P("x.grp.homs.butterfly.17", "(b) subgroups of S4 of order >=6: # copies of S3, D8, A4, S4",
+  [Number(Flat(List(ConjugacyClassesSubgroups(S4b), Elements)), H -> Size(H)=6), Number(Flat(List(ConjugacyClassesSubgroups(S4b), Elements)), H -> Size(H)=8), Number(Flat(List(ConjugacyClassesSubgroups(S4b), Elements)), H -> Size(H)=12), Number(Flat(List(ConjugacyClassesSubgroups(S4b), Elements)), H -> Size(H) > 12)]);
+
+Print("\n===== 09-automorphisms.md =====\n");
+# lesson conjugation c_g(x) = g x g^-1 in lesson (right-to-left) order
+Cj := function(g,x) return L(g,x,g^-1); end;
+S3c := SymmetricGroup(3);
+NrInner := G -> Size(G)/Size(Centre(G));
+OutId := function(A) local I; I := Subgroup(A, List(GeneratorsOfGroup(InnerAutomorphismsAutomorphismGroup(A)), x -> x)); if Size(I) = 1 then I := TrivialSubgroup(A); fi; return IdGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(A, I))); end;
+AutInfo := function(G) local A; A := AutomorphismGroup(G); return [Size(A), NrInner(G), Size(A)/NrInner(G)]; end;
+P("grp.homs.pair-s3-and-v4", "rows sigma: images of (12),(13),(23) under c_sigma",
+  List([(),(1,2),(1,3),(2,3),(1,2,3),(1,3,2)], s -> [s, List([(1,2),(1,3),(2,3)], x -> Cj(s,x))]));
+V4c := Group((1,2)(3,4),(1,3)(2,4));
+P("grp.homs.pair-s3-and-v4", "[|Aut|,|Inn|,|Out|] S3, V4; Aut(S3), Aut(V4) iso S3",
+  [AutInfo(S3c), AutInfo(V4c), IdGroup(AutomorphismGroup(S3c)), IdGroup(AutomorphismGroup(V4c))]);
+P("grp.homs.aut-of-v4 / aut-of-s3", "Aut(V4) acts faithfully and fully on the 3 involutions; all autos of S3 inner",
+  [Size(Image(ActionHomomorphism(AutomorphismGroup(V4c), Filtered(AsList(V4c), x->x<>()), OnPoints))),
+   ForAll(AutomorphismGroup(S3c), IsInnerAutomorphism)]);
+P("grp.homs.aut-of-v4.proof-linear-algebra", "|Aut(C2^3)| and |GL(3,2)|, 7*6*4", [Size(AutomorphismGroup(ElementaryAbelianGroup(8))), Size(GL(3,2)), 7*6*4]);
+
+# sweeps over small groups
+grpsUpTo := n -> Concatenation(List([1..n], AllSmallGroups));
+bad := 0;
+for G in grpsUpTo(64) do
+  hom := NaturalHomomorphismByNormalSubgroup(G, Centre(G));
+  if IsCyclic(ImagesSource(hom)) and not IsAbelian(G) then bad := bad+1; fi;
+  if (Size(G)/Size(Centre(G)) = 2) then bad := bad+1; fi;
+od;
+P("grp.homs.inn-not-cyclic / x.grp.homs.automorphisms.10(b)", "|G|<=64: G/Z cyclic but G nonabelian, or |Inn|=2: count", bad);
+bad := 0;
+for G in grpsUpTo(32) do
+  el := AsList(G);
+  isInvHom := ForAll(el, x -> ForAll(el, y -> (x*y)^-1 = x^-1*y^-1));
+  isSqHom := ForAll(el, x -> ForAll(el, y -> (x*y)^2 = x^2*y^2));
+  if isInvHom <> IsAbelian(G) or isSqHom <> IsAbelian(G) then bad := bad+1; fi;
+  isSqAut := isSqHom and Size(Set(el, x -> x^2)) = Size(G);
+  if isSqAut <> (IsAbelian(G) and IsOddInt(Size(G))) then bad := bad+1; fi;
+od;
+P("grp.homs.inversion-automorphism / x.grp.homs.automorphisms.15(a)", "|G|<=32: inversion hom iff abelian, squaring hom iff abelian, squaring auto iff abelian odd: failures", bad);
+minInn := infinity; bad2c := 0;
+for G in grpsUpTo(32) do if not IsAbelian(G) then minInn := Minimum(minInn, NrInner(G)); fi; od;
+P("x.grp.homs.automorphisms.02", "(c) min |Inn(G)| over nonabelian |G|<=32", minInn);
+
+# FPF automorphisms, Ex13 and Ex8, Ex9: conjugacy-class representatives of Aut(G) suffice
+badFPF1 := 0; badFPF2 := 0; bad13 := 0; bad8 := 0; trivAut := [];
+for G in grpsUpTo(32) do
+  A := AutomorphismGroup(G); el := AsList(G);
+  if Size(A) = 1 then Add(trivAut, Size(G)); fi;
+  if IsCyclic(A) and not IsAbelian(G) then bad8 := bad8+1; fi;
+  for cl in ConjugacyClasses(A) do
+    f := Representative(cl);
+    if Number(el, x -> Image(f,x) = x) = 1 then
+      if Size(Set(el, a -> a^-1*Image(f,a))) <> Size(G) then badFPF1 := badFPF1+1; fi;
+      if IsOne(f^2) and not (ForAll(el, x -> Image(f,x) = x^-1) and IsAbelian(G) and IsOddInt(Size(G))) then badFPF2 := badFPF2+1; fi;
+    fi;
+    if 4*Number(el, x -> Image(f,x) = x^-1) > 3*Size(G) and not IsAbelian(G) then bad13 := bad13+1; fi;
+  od;
+od;
+P("grp.homs.fixed-point-free-automorphism", "|G|<=32: part 1 failures, part 2 failures", [badFPF1, badFPF2]);
+P("x.grp.homs.automorphisms.13", "|G|<=32: automorphism inverting >3/4 of G with G nonabelian: count", bad13);
+P("x.grp.homs.automorphisms.08", "|G|<=32: Aut cyclic but G nonabelian: count", bad8);
+P("x.grp.homs.automorphisms.09", "|G|<=32: orders of groups with trivial Aut", trivAut);
+
+# D4 example (lesson D4 on square 1234, r=(1,2,3,4), s=(2,4))
+r4 := (1,2,3,4); s4 := (2,4); D4c := Group(r4,s4);
+rs := function(a,e) return L(r4^a, s4^e); end;   # r^a s^e
+P("grp.homs.eg-aut-of-d4", "s r s^-1 = r^-1; classes = expected; Z = {e,r^2}; |Aut|,|Inn|,|Out|",
+  [Cj(s4,r4) = r4^-1,
+   Set(List(ConjugacyClasses(D4c), c -> Set(AsList(c)))) = Set([[()],[r4^2],Set([r4,r4^3]),Set([s4,rs(2,1)]),Set([rs(1,1),rs(3,1)])]),
+   Set(Centre(D4c)) = Set([(),r4^2]), AutInfo(D4c)]);
+tauD := function(x) local a, e; for a in [0..3] do for e in [0,1] do if rs(a,e) = x then return rs(a+e, e); fi; od; od; end;
+elD := AsList(D4c);
+P("grp.homs.eg-aut-of-d4", "tau hom & bijective; tau(s)=rs; tau(s) conj to s?; tau^2 = c_r",
+  [ForAll(elD, x -> ForAll(elD, y -> tauD(L(x,y)) = L(tauD(x),tauD(y)))), Size(Set(elD, tauD)) = 8, tauD(s4) = rs(1,1),
+   tauD(s4) in ConjugacyClass(D4c, s4), ForAll(elD, x -> tauD(tauD(x)) = Cj(r4,x))]);
+P("grp.homs.eg-aut-of-d4", "Aut(D4) iso D4", IdGroup(AutomorphismGroup(D4c)) = IdGroup(D4c));
+
+# table of small groups
+D5c := DihedralGroup(IsPermGroup, 10);
+tab := List([CyclicGroup(2),CyclicGroup(3),CyclicGroup(4),V4c,CyclicGroup(5),CyclicGroup(6),S3c,D4c,QuaternionGroup(8),D5c], AutInfo);
+P("grp.homs.eg-out-small-groups", "[|Aut|,|Inn|,|Out|] for C2,C3,C4,V4,C5,C6,S3,D4,Q8,D5", tab);
+P("grp.homs.eg-out-small-groups", "Id of Out(Q8) and Aut(V4) (S3 = [6,1])",
+  [OutId(AutomorphismGroup(QuaternionGroup(8))), IdGroup(AutomorphismGroup(V4c))]);
+P("grp.homs.eg-out-small-groups", "elements of order n in C_n, n=2..6 (exponents k)", List([2..6], n -> Filtered([1..n-1], k -> Gcd(k,n)=1)));
+
+# FPF example
+aV := (1,2)(3,4); bV := (1,3)(2,4); cV := aV*bV;
+fV9 := GroupHomomorphismByImages(V4c, V4c, [aV,bV], [bV,cV]);
+P("grp.homs.eg-fixed-point-free", "f(c)=a; fixed points; x^-1 f(x) for e,a,b,c = [e,c,a,b]; f^2 = id?",
+  [Image(fV9,cV) = aV, Number(AsList(V4c), x -> Image(fV9,x) = x),
+   List([(),aV,bV,cV], x -> x^-1*Image(fV9,x)) = [(),cV,aV,bV], IsOne(fV9^2)]);
+P("grp.homs.eg-fixed-point-free", "C5 inversion: fixed points", Number([0..4], x -> (-x) mod 5 = x));
+
+# false statements
+P("grp.homs.false-every-automorphism-inner", "C3: inversion inner?", IsInnerAutomorphism(GroupHomomorphismByImages(CyclicGroup(IsPermGroup,3), CyclicGroup(IsPermGroup,3), [(1,2,3)], [(1,3,2)])));
+fA := GroupHomomorphismByImages(V4c,V4c,[aV,bV],[bV,aV]);    # swap a,b fix c
+gA := GroupHomomorphismByImages(V4c,V4c,[aV,bV],[cV,bV]);    # swap a,c fix b
+P("grp.homs.false-aut-of-abelian-is-abelian", "fg(a) (lesson f after g), gf(a): expect c, b", [Image(fA,Image(gA,aV)) = cV, Image(gA,Image(fA,aV)) = bV]);
+P("grp.homs.false-aut-of-abelian-is-abelian", "power maps on V4 k=1..4 distinct count", Size(Set([1..4], k -> List(AsList(V4c), x -> x^k))));
+P("grp.homs.false-same-aut-same-group", "Id Aut of C3,C4,C6; Aut(V4) iso Aut(S3)",
+  [List([3,4,6], n -> IdGroup(AutomorphismGroup(CyclicGroup(n)))), IdGroup(AutomorphismGroup(V4c)) = IdGroup(AutomorphismGroup(S3c))]);
+W := [(), r4^2, s4, rs(2,1)];
+P("grp.homs.false-automorphism-extends", "W subgroup iso V4; autos of D4 with f(r^2)=s: count; all fix r^2",
+  [IdGroup(Group(W)) = [4,2], Number(AutomorphismGroup(D4c), f -> Image(f, r4^2) = s4), ForAll(AutomorphismGroup(D4c), f -> Image(f, r4^2) = r4^2)]);
+P("grp.homs.false-fixed-point-free-any-order", "f(f(a)) = c; f(a) = a^-1?", [Image(fV9, Image(fV9, aV)) = cV, Image(fV9,aV) = aV^-1]);
+P("grp.homs.false-aut-of-product", "|Aut(C2xC2)|; |Aut(C6)| vs |Aut C2|*|Aut C3|",
+  [Size(AutomorphismGroup(DirectProduct(CyclicGroup(2),CyclicGroup(2)))), Size(AutomorphismGroup(CyclicGroup(6))), Size(AutomorphismGroup(CyclicGroup(2)))*Size(AutomorphismGroup(CyclicGroup(3)))]);
+r5 := (1,2,3,4,5); s5 := (2,5)(3,4); D5d := Group(r5,s5);
+f5 := GroupHomomorphismByImages(D5d, D5d, [r5,s5], [r5^2,s5]);
+P("grp.homs.false-centreless-means-complete / x.grp.homs.automorphisms.05", "D5: s r s^-1=r^-1; |Z|; |Aut|; r->r^2,s->s is auto?, inner?; classes of rotations",
+  [Cj(s5,r5) = r5^-1, Size(Centre(D5d)), Size(AutomorphismGroup(D5d)), f5 <> fail and IsBijective(f5), IsInnerAutomorphism(f5),
+   Set(List(Filtered(ConjugacyClasses(D5d), c -> Order(Representative(c)) = 5), c -> Set(List(AsList(c), x -> First([1..4], k -> r5^k = x)))))]);
+P("grp.homs.false-aut-not-cyclic", "Aut(C3) Id; Out(D4) order", [IdGroup(AutomorphismGroup(CyclicGroup(3))), AutInfo(D4c)[3]]);
+
+# Exercise 1: Q8 as matrices; ij = k etc. (matrix product, no composition issue)
+qi := [[E(4),0],[0,-E(4)]]; qj := [[0,1],[-1,0]]; qk := qi*qj; m1 := -One(qi);
+P("x.grp.homs.automorphisms.01", "relations i^2=j^2=k^2=-1, jk=i, ki=j, ji=-k", [qi^2=m1, qj^2=m1, qk^2=m1, qj*qk=qi, qk*qi=qj, qj*qi=-qk]);
+Q8m := Group(qi,qj); sgnOf := function(x, y) if x = y then return "+"; elif x = -y then return "-"; else return "?"; fi; end;
+P("x.grp.homs.automorphisms.01", "c_g on i,j,k for g = i,j,k (signs); kernel; |Inn|; Inn elementary abelian",
+  [List([qi,qj,qk], g -> List([qi,qj,qk], x -> sgnOf(g*x*g^-1, x))), Size(Centre(Q8m)), NrInner(Q8m),
+   IdGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(Q8m, Centre(Q8m))))]);
+# Exercise 2(d)
+P("x.grp.homs.automorphisms.02", "(d) autos of S3 fixing (12): count; c_(12)((13))", [Number(AutomorphismGroup(S3c), f -> Image(f,(1,2)) = (1,2)), Cj((1,2),(1,3))]);
+# Exercise 4: Z/4 x Z/2 as AbelianGroup with a of order 4, b of order 2
+C42c := AbelianGroup(IsPermGroup, [4,2]); ga4 := GeneratorsOfGroup(C42c)[1]; gb2 := GeneratorsOfGroup(C42c)[2];
+if Order(ga4) <> 4 then tmp := ga4; ga4 := gb2; gb2 := tmp; fi;
+A4c := AutomorphismGroup(C42c);
+P("x.grp.homs.automorphisms.04", "|Aut|, abelian?, fixed by all = {0, 2a}?, Aut iso D4",
+  [Size(A4c), IsAbelian(A4c), Set(Filtered(AsList(C42c), x -> ForAll(GeneratorsOfGroup(A4c), f -> Image(f,x) = x))) = Set([One(C42c), ga4^2]), IdGroup(A4c) = [8,3]]);
+al := GroupHomomorphismByImages(C42c, C42c, [ga4,gb2], [ga4*gb2, gb2]);
+be := GroupHomomorphismByImages(C42c, C42c, [ga4,gb2], [ga4, ga4^2*gb2]);
+P("x.grp.homs.automorphisms.04", "alpha beta(a) = (1,1); beta alpha(a) = (3,1)", [Image(al,Image(be,ga4)) = ga4*gb2, Image(be,Image(al,ga4)) = ga4^3*gb2]);
+# Exercise 6: rho on Q8
+rho := GroupHomomorphismByImages(Q8m, Q8m, [qi,qj], [qj,qk]);
+P("x.grp.homs.automorphisms.06", "rho auto, rho(k)=i, order 3, inner?", [rho <> fail and IsBijective(rho), Image(rho,qk) = qi, Order(rho), IsInnerAutomorphism(rho)]);
+# Exercise 10
+P("x.grp.homs.automorphisms.10", "(a) Inn(D4), Inn(Q8), Inn(S3), Inn(S3xC2) Ids",
+  List([D4c, Q8m, S3c, DirectProduct(S3c, CyclicGroup(2))], G -> IdGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(G, Centre(G))))));
+P("x.grp.homs.automorphisms.10", "# involutions D4, Q8", [Number(AsList(D4c), x -> Order(x)=2), Number(AsList(Q8m), x -> Order(x)=2)]);
+# Exercise 11
+AQ := AutomorphismGroup(Q8m);
+P("x.grp.homs.automorphisms.11", "|Aut(Q8)|; Out Id; # order-4 elements", [Size(AQ), OutId(AQ), Number(AsList(Q8m), x -> Order(x)=4)]);
+# Exercise 12
+P("x.grp.homs.automorphisms.12", "n=2..8: [|Aut D_n|, |Out D_n|, n*phi(n), phi(n)/2 or phi(n)]",
+  List([2..8], n -> [Size(AutomorphismGroup(DihedralGroup(IsPermGroup,2*n))), AutInfo(DihedralGroup(IsPermGroup,2*n))[3], n*Phi(n), (function() if IsOddInt(n) then return Phi(n)/2; else return Phi(n); fi; end)()]));
+P("x.grp.homs.automorphisms.12", "n=3..20: |Aut D_n| = n phi(n) failures", Number([3..20], n -> Size(AutomorphismGroup(DihedralGroup(IsPermGroup,2*n))) <> n*Phi(n)));
+# composition rule f_{k,j} f_{k',j'} = f_{kk', kj'+j} checked on D_n, n = 3..8, lesson products
+bad := 0;
+for n in [3..8] do
+  rn := PermList(Concatenation([2..n],[1])); sn := PermList(List([1..n], i -> ((1-i) mod n) + 1)); Dn := Group(rn, sn);
+  if L(sn,rn,sn^-1) <> rn^-1 then bad := bad+1000; fi;
+  ex := function(a,e) return L(rn^a, sn^e); end;
+  fkj := function(k,j) return function(x) local a, e; for a in [0..n-1] do for e in [0,1] do if ex(a,e) = x then return ex(k*a+j*e, e); fi; od; od; end; end;
+  els := AsList(Dn); us := Filtered([1..n-1], k -> Gcd(k,n)=1);
+  for k in us do for j in [0..n-1] do
+    f := fkj(k,j);
+    if not ForAll(els, x -> ForAll(els, y -> f(L(x,y)) = L(f(x),f(y)))) or Size(Set(els, f)) <> 2*n then bad := bad+1; fi;
+    for k2 in us do for j2 in [0..n-1] do
+      g := fkj(k2,j2); h := fkj((k*k2) mod n, (k*j2+j) mod n);
+      if ForAny(els, x -> f(g(x)) <> h(x)) then bad := bad+1; fi;
+    od; od;
+  od; od;
+od;
+P("x.grp.homs.automorphisms.12", "n=3..8: f_{k,j} are automorphisms and compose as stated: failures", bad);
+# Exercise 13 sharpness
+P("x.grp.homs.automorphisms.13", "D4: # x with x = x^-1", Number(AsList(D4c), x -> x = x^-1));
+# Exercise 14
+P("x.grp.homs.automorphisms.14", "|Aut| of C4, C2xC2, C6, C2xC3", List([CyclicGroup(4), DirectProduct(CyclicGroup(2),CyclicGroup(2)), CyclicGroup(6), DirectProduct(CyclicGroup(2),CyclicGroup(3))], G -> Size(AutomorphismGroup(G))));
+# Exercise 15(b): coordinates (a,b,c), product (a+a', b+b', c+c'+ab') mod 3
+hm := function(x,y) return [(x[1]+y[1]) mod 3, (x[2]+y[2]) mod 3, (x[3]+y[3]+x[1]*y[2]) mod 3]; end;
+H3 := Cartesian([0..2],[0..2],[0..2]);
+P("x.grp.homs.automorphisms.15", "(b) assoc; (1,0,0)(0,1,0), (0,1,0)(1,0,0); square formula; cube trivial",
+  [ForAll(H3, x -> ForAll(H3, y -> ForAll(H3, z -> hm(hm(x,y),z) = hm(x,hm(y,z))))), hm([1,0,0],[0,1,0]), hm([0,1,0],[1,0,0]),
+   ForAll(H3, x -> hm(x,x) = [(2*x[1]) mod 3, (2*x[2]) mod 3, (2*x[3]+x[1]*x[2]) mod 3]), ForAll(H3, x -> hm(hm(x,x),x) = [0,0,0])]);
+P("x.grp.homs.automorphisms.15", "(c) V4 inversion = identity", ForAll(AsList(V4c), x -> x^-1 = x));
+
+Print("\n===== 10-aut-of-cyclic.md =====\n");
+UnitList := n -> Filtered([0..n-1], u -> Gcd(u,n) = 1 and (n > 1 or u = 0));
+UGrp := n -> Units(ZmodnZ(n));
+UInv := n -> AbelianInvariants(UGrp(n));   # prime-power invariants
+OrdM := function(u,n) if n = 1 then return 1; fi; return OrderMod(u,n); end;
+IsCycU := n -> n = 1 or ForAny(UnitList(n), u -> OrdM(u,n) = Phi(n));
+P("grp.homs.pair-c5-and-c8", "mu_2, mu_3, mu_4 on 0..4; powers of 2 mod 5",
+  [List([2,3,4], k -> List([0..4], x -> (k*x) mod 5)), List([1..4], i -> 2^i mod 5)]);
+P("grp.homs.pair-c5-and-c8", "mod 8: k with mu_k bijective; squares of 3,5,7; 3*5 mod 8",
+  [Filtered([0..7], k -> Size(Set([0..7], x -> (k*x) mod 8)) = 8), List([3,5,7], k -> k^2 mod 8), 15 mod 8]);
+P("grp.homs.pair-c5-and-c8", "solutions of k^2=1 mod 5, mod 8", [Filtered([0..4], k -> k^2 mod 5 = 1), Filtered([0..7], k -> k^2 mod 8 = 1)]);
+P("grp.homs.primitive-root", "powers of 3 mod 7; primitive root mod 8?", [List([1..6], i -> 3^i mod 7), PrimitiveRootMod(8)]);
+
+# aut-of-cyclic sweep
+bad := 0;
+for n in [1..60] do
+  C := CyclicGroup(IsPermGroup, n); a := MinimalGeneratingSet(C); if a = [] then a := (); else a := a[1]; fi;
+  ks := Filtered([0..n-1], k -> Size(Set(AsList(C), x -> x^k)) = n);
+  if ks <> Filtered([0..n-1], k -> Gcd(k,n) = 1) and n > 1 then bad := bad+1; fi;
+  A := AutomorphismGroup(C);
+  if Size(A) <> Phi(n) or not IsAbelian(A) then bad := bad+1; fi;
+od;
+P("grp.homs.aut-of-cyclic", "n<=60: p_k bijective iff gcd(k,n)=1; |Aut C_n| = phi(n), abelian: failures", bad);
+bad := 0;
+for m in [1..30] do for k in [1..30] do if Gcd(m,k) = 1 then
+  if Set(UnitList(m*k), u -> [u mod m, u mod k]) <> Set(Cartesian(List(UnitList(m), u -> u mod m), List(UnitList(k), u -> u mod k))) then bad := bad+1; fi;
+fi; od; od;
+P("grp.homs.units-mod-n-decomposition", "coprime m,n<=30: reduction is a bijection onto product of units: failures", bad);
+
+# powers near one / order of 1+p
+bad := 0;
+for p in Primes{[1..6]} do for j in [1..4] do for u in Filtered([1..20], u -> u mod p <> 0) do
+  if p = 2 and j = 1 then continue; fi;
+  x := 1 + p^j*u;
+  for k in [0..4] do if PValuation(x^(p^k) - 1, p) <> j+k then bad := bad+1; fi; od;
+  for e in [j..j+4] do if OrderMod(x, p^e) <> p^(e-j) then bad := bad+1; fi; od;
+od; od; od;
+P("grp.homs.powers-near-one / order-of-one-plus-p", "p<=13, j<=4, u<=20, k<=4, e<=j+4: failures; 3^2 = 1+2^3", [bad, 3^2 = 1 + 2^3]);
+bad := 0; bad3 := 0;
+for p in Filtered(Primes, p -> p > 2 and p < 40) do
+  g := PrimitiveRootMod(p);
+  for e in [1..4] do
+    if not IsCycU(p^e) or Phi(p^e) <> p^(e-1)*(p-1) then bad := bad+1; fi;
+    o := OrderMod(g, p^e); kk := First([0..e-1], k -> o = (p-1)*p^k);
+    if kk = fail then bad := bad+1; else
+      h := PowerModInt(g, p^kk, p^e);
+      if OrderMod(h, p^e) <> p-1 or OrderMod(h*(1+p) mod p^e, p^e) <> Phi(p^e) then bad := bad+1; fi;
+    fi;
+  od;
+  for g in Filtered([1..p-1], g -> OrderMod(g,p) = p-1) do
+    if PowerModInt(g, p-1, p^2) <> 1 and ForAny([1..4], e -> OrderMod(g, p^e) <> Phi(p^e)) then bad3 := bad3+1; fi;
+    if PowerModInt(g, p-1, p^2) = 1 and PowerModInt(g+p, p-1, p^2) = 1 then bad3 := bad3+1; fi;
+  od;
+od;
+P("grp.homs.units-mod-odd-prime-power", "odd p<40, e<=4: parts 1,2 failures; part 3 failures", [bad, bad3]);
+bad := 0;
+for e in [3..11] do
+  n := 2^e; ex := Set(Cartesian([1,-1],[0..2^(e-2)-1]), t -> (t[1]*5^t[2]) mod n);
+  if ex <> UnitList(n) or Length(ex) <> 2^(e-1) or OrderMod(5,n) <> 2^(e-2) then bad := bad+1; fi;
+  if ForAny(UnitList(n), u -> PowerModInt(u, 2^(e-2), n) <> 1) then bad := bad+1; fi;
+  if Filtered([0..n-1], x -> x^2 mod n = 1) <> Set([1, n-1, 2^(e-1)+1, 2^(e-1)-1]) or IsCycU(n) then bad := bad+1; fi;
+od;
+P("grp.homs.units-mod-power-of-two", "units mod 2, mod 4; e=3..11 parts 2,3 failures", [UnitList(2), UnitList(4), bad]);
+P("grp.homs.cyclic-unit-groups", "n<=1000: cyclic iff n in {1,2,4,p^e,2p^e}: failures",
+  Number([1..1000], n -> IsCycU(n) <> (n in [1,2,4] or (IsPrimePowerInt(n) and IsOddInt(n)) or (IsEvenInt(n) and IsPrimePowerInt(n/2) and IsOddInt(n/2) and n > 2))));
+
+# units table n <= 20
+P("grp.homs.eg-units-table", "n=1..20: [phi, abelian invariants (prime powers), least primitive root or fail]",
+  List([1..20], n -> [n, Phi(n), UInv(n), (function() if n <= 2 then return 1; fi; return PrimitiveRootMod(n); end)()]));
+pairs := [[8,3,5],[12,5,7],[15,14,2],[16,15,5],[20,19,3]];
+P("grp.homs.eg-units-table", "non-cyclic rows: <u> x <v> internal direct product: [n, ord u, ord v, |<u><v>| = phi]",
+  List(pairs, t -> [t[1], OrderMod(t[2],t[1]), OrderMod(t[3],t[1]), Size(Set(Cartesian([0..OrderMod(t[2],t[1])-1],[0..OrderMod(t[3],t[1])-1]), c -> (t[2]^c[1]*t[3]^c[2]) mod t[1])) = Phi(t[1])]));
+P("grp.homs.eg-units-table", "n=15: powers of 2; +-2^i", [List([1..4], i -> 2^i mod 15), List(Cartesian([1,-1],[0..3]), t -> (t[1]*2^t[2]) mod 15)]);
+P("grp.homs.eg-units-table", "non-cyclic n<=20", Filtered([1..20], n -> not IsCycU(n)));
+# mod 25
+P("grp.homs.eg-generator-mod-25", "ord 7 mod 5; 7^2 mod 25; ord 7 mod 25; 6^5, ord 6; 42 mod 25, ord 17; 7^4; 12^2,12^4,12^10 mod 25; ord 12",
+  [OrderMod(7,5), 49 mod 25, OrderMod(7,25), [6^5, 311*25+1, OrderMod(6,25)], [42 mod 25, OrderMod(17,25)], [7^4, 1+5*480], [12^2 mod 25, 12^4 mod 25, 12^10 mod 25], OrderMod(12,25)]);
+# mod 32
+P("grp.homs.eg-units-mod-32", "ord 5; powers of 5; negatives; x^2=1; ord 3; 3 = -5^3?",
+  [OrderMod(5,32), List([0..7], i -> 5^i mod 32), List([0..7], i -> (-5^i) mod 32), Filtered([0..31], x -> x^2 mod 32 = 1), OrderMod(3,32), (-5^3) mod 32]);
+# false statements
+P("grp.homs.false-aut-of-cyclic-is-cyclic", "least n with Aut(C_n) noncyclic; least odd; elements of order 2 mod 15",
+  [First([1..100], n -> not IsCycU(n)), First([1,3..101], n -> not IsCycU(n)), Filtered(UnitList(15), u -> OrderMod(u,15) = 2)]);
+P("grp.homs.false-aut-of-abelian-is-units", "|Aut V4| vs phi(4)", [Size(AutomorphismGroup(ElementaryAbelianGroup(4))), Phi(4)]);
+P("grp.homs.false-decomposition-without-coprime", "phi(4) vs phi(2)^2; phi(8) vs phi(2)phi(4); 3 mod 2, 3 mod 2", [Phi(4), Phi(2)^2, Phi(8), Phi(2)*Phi(4), [3 mod 2, 3 mod 2]]);
+P("grp.homs.false-primitive-root-lifts", "8: ord mod 3, ord mod 9; g mod 9 with g = 2 mod 3 that fail; powers of 2,5 mod 9; 64 = 7*9+1",
+  [OrderMod(8,3), OrderMod(8,9), Filtered([2,5,8], g -> OrderMod(g,9) <> 6), List([1..6], i -> 2^i mod 9), List([1..6], i -> 5^i mod 9), 64 = 7*9+1]);
+P("grp.homs.false-primitive-root-lifts", "least prime p with a primitive root g in [1,p-1] that is not one mod p^2: [p, such g]",
+  First(List(Filtered(Primes, p -> p > 2), p -> [p, Filtered([1..p-1], g -> OrderMod(g,p) = p-1 and PowerModInt(g,p-1,p^2) = 1)]), t -> t[2] <> []));
+P("grp.homs.false-units-of-product-cyclic", "max order mod 15; invariants", [Maximum(List(UnitList(15), u -> OrderMod(u,15))), UInv(15)]);
+P("grp.homs.false-two-plus-one-pattern", "ord 3 mod 2,4,8", [OrdM(3,2), OrderMod(3,4), OrderMod(3,8)]);
+
+# Exercises
+P("x.grp.homs.aut-of-cyclic.01", "units mod 12 and orders; 5*7 mod 12", [List(UnitList(12), u -> [u, OrderMod(u,12)]), 35 mod 12]);
+P("x.grp.homs.aut-of-cyclic.02", "orders: 4 mod 243, 6 mod 125, 17 mod 64, 10 mod 81; 17^2 mod 64, 33^2 = 17*64+1",
+  [OrderMod(4,243), OrderMod(6,125), OrderMod(17,64), OrderMod(10,81), 17^2 mod 64, 33^2 = 17*64+1]);
+P("x.grp.homs.aut-of-cyclic.03", "n in 3..2000 with phi(n) odd", Filtered([3..2000], n -> IsOddInt(Phi(n))));
+P("x.grp.homs.aut-of-cyclic.04", "p odd <30, e<=3: x^2=1 mod p^e only +-1: failures; mod 8 solutions",
+  [Number(Cartesian(Filtered([3..29], IsPrime), [1..3]), t -> Filtered([0..t[1]^t[2]-1], x -> x^2 mod t[1]^t[2] = 1) <> Set([1, t[1]^t[2]-1])), Filtered([0..7], x -> x^2 mod 8 = 1)]);
+P("x.grp.homs.aut-of-cyclic.05", "least primitive root mod 50, mod 54; 3^4 = 3*25+6; 5^2 mod 9", [PrimitiveRootMod(50), PrimitiveRootMod(54), 81 = 3*25+6, 25 mod 9]);
+P("x.grp.homs.aut-of-cyclic.06", "e=1..10: ord 2 mod 3^e = 2*3^(e-1): failures; powers of 2 mod 9", [Number([1..10], e -> OrderMod(2,3^e) <> 2*3^(e-1)), List([1..6], i -> 2^i mod 9)]);
+P("x.grp.homs.aut-of-cyclic.07", "(Z/360)^x invariants; phi; # x^2=1; max order; 137 mod 8,9,5 and its order",
+  [UInv(360), Phi(360), Number([0..359], x -> x^2 mod 360 = 1), Maximum(List(UnitList(360), u -> OrderMod(u,360))), [137 mod 8, 137 mod 9, 137 mod 5], OrderMod(137,360)]);
+P("x.grp.homs.aut-of-cyclic.08", "n<=10000 with phi(n)=8, and invariants", List(Filtered([1..10000], n -> Phi(n) = 8), n -> [n, UInv(n)]));
+P("x.grp.homs.aut-of-cyclic.09", "(b) n<=40 whose proper divisors all give cyclic units but n not", Filtered([1..40], n -> not IsCycU(n) and ForAll(Filtered(DivisorsInt(n), d -> d < n), IsCycU)));
+P("x.grp.homs.aut-of-cyclic.09", "(a) n<=500 cyclic with a noncyclic divisor: count", Number(Filtered([1..500], IsCycU), n -> ForAny(DivisorsInt(n), d -> not IsCycU(d))));
+P("x.grp.homs.aut-of-cyclic.10", "9 = 1+2^2*2; e=3..12: ord 3 mod 2^e = 2^(e-2): failures", [9 = 1+2^2*2, Number([3..12], e -> OrderMod(3,2^e) <> 2^(e-2))]);
+P("x.grp.homs.aut-of-cyclic.12", "p odd <60, e<=3: -1 square mod p^e iff p=1 mod 4: failures; -1 square mod 2, mod 4",
+  [Number(Cartesian(Filtered([3..59], IsPrime), [1..3]), t -> ForAny([0..t[1]^t[2]-1], x -> (x^2+1) mod t[1]^t[2] = 0) <> (t[1] mod 4 = 1)), ForAny([0..1], x -> (x^2+1) mod 2 = 0), ForAny([0..3], x -> (x^2+1) mod 4 = 0)]);
+P("x.grp.homs.aut-of-cyclic.13", "n<=2000 with u^2=1 for all units", Filtered([1..2000], n -> ForAll(UnitList(n), u -> (u^2) mod n = 1 mod n)));
+P("x.grp.homs.aut-of-cyclic.14", "abelian invariants realised as (Z/n)^x for n<=100, |phi|<=8: per order",
+  List([2,4,6,8], o -> [o, Set(List(Filtered([1..100], n -> Phi(n) = o), n -> UInv(n)))]));
+P("x.grp.homs.aut-of-cyclic.15", "e=3..12: odd squares = 1 mod 8, each with 4 roots: failures",
+  Number([3..12], e -> Set(List(UnitList(2^e), u -> u^2 mod 2^e)) <> Filtered(UnitList(2^e), u -> u mod 8 = 1) or ForAny(Filtered(UnitList(2^e), u -> u mod 8 = 1), x -> Number(UnitList(2^e), y -> y^2 mod 2^e = x) <> 4)));
+P("x.grp.homs.aut-of-cyclic.16", "3<=n<400: Pi = -1 iff cyclic: failures; Pi mod 8, 105 = 13*8+1; Pi mod 9, 2240 = 249*9-1",
+  [Number([3..399], n -> (Product(UnitList(n)) mod n = n-1) <> IsCycU(n) or not (Product(UnitList(n)) mod n in [1, n-1])), Product(UnitList(8)), 105 = 13*8+1, Product(UnitList(9)), 2240 = 249*9-1]);
+s := n -> Number([0..n-1], x -> x^2 mod n = 1 mod n);
+P("x.grp.homs.aut-of-cyclic.18", "(a) s(n) n=1..24", List([1..24], s));
+P("x.grp.homs.aut-of-cyclic.18", "(b,c) formula 2^r t for n<=1000: failures; (d) s(n)<=2 iff cyclic n<=1000: failures",
+  [Number([1..1000], n -> s(n) <> 2^Length(Filtered(Set(Factors(n)), q -> q > 2)) * (function(a) if a <= 1 then return 1; elif a = 2 then return 2; else return 4; fi; end)(PValuation(n,2))),
+   Number([1..1000], n -> (s(n) <= 2) <> IsCycU(n))]);
+bad := 0;
+for p in Filtered([3..50], IsPrime) do for g in Filtered([1..p-1], g -> OrderMod(g,p) = p-1) do
+  if Number([0..p-1], t -> OrderMod(g+t*p, p^2) = p*(p-1)) <> p-1 then bad := bad+1; fi; od;
+  if Number(UnitList(p^2), u -> OrderMod(u,p^2) = p*(p-1)) <> (p-1)*Phi(p-1) then bad := bad+1; fi;
+od;
+P("x.grp.homs.aut-of-cyclic.19", "odd p<50: lift count and total count failures; p=5,g=2: lifts that are primitive roots mod 25; total mod 25",
+  [bad, Filtered([2,7,12,17,22], c -> OrderMod(c,25) = 20), Number(UnitList(25), u -> OrderMod(u,25) = 20)]);
+
+Print("\n===== 11-characteristic-subgroups.md =====\n");
+IsCharSub := function(G, H) return ForAll(GeneratorsOfGroup(AutomorphismGroup(G)), f -> Image(f, H) = H); end;
+IsFullyInvSub := function(G, H, ends) return ForAll(ends, f -> IsSubset(H, Image(f, H))); end;
+SubsOf := G -> Flat(List(ConjugacyClassesSubgroups(G), Elements));
+r4 := (1,2,3,4); s4 := (2,4); D4c := Group(r4,s4);
+rs := function(a,e) return L(r4^a, s4^e); end;
+K1 := Group(r4^2, s4); K2 := Group(r4^2, rs(1,1));
+P("grp.homs.pair-rotations-and-cubes", "D4 element orders [e,r,r2,r3,s,rs,r2s,r3s]; cyclic subgroups of order 4",
+  [List([rs(0,0),rs(1,0),rs(2,0),rs(3,0),rs(0,1),rs(1,1),rs(2,1),rs(3,1)], Order), Number(SubsOf(D4c), H -> Size(H)=4 and IsCyclic(H))]);
+tau := GroupHomomorphismByImages(D4c, D4c, [r4, s4], [r4, rs(1,1)]);
+P("grp.homs.pair-rotations-and-cubes", "tau bijective; tau(<s>) = {e,rs}; tau(K1) = K2; tau(K2) = K1; <r> char",
+  [IsBijective(tau), Set(Image(tau, Group(s4))) = Set([(), rs(1,1)]), Image(tau,K1) = K2, Image(tau,K2) = K1, IsCharSub(D4c, Group(r4))]);
+S3c := SymmetricGroup(3);
+P("grp.homs.pair-rotations-and-cubes", "S3: {x : x^3=e}; (13)(12)(13) lesson", [Set(Filtered(AsList(S3c), x -> x^3 = ())), L((1,3),(1,2),(1,3))]);
+
+# six small groups table
+SixRow := function(G) local subs, ends;
+  subs := SubsOf(G); ends := AllEndomorphisms(G);
+  return [Size(AutomorphismGroup(G)), Length(subs), Number(subs, H -> IsNormal(G,H)), Number(subs, H -> IsCharSub(G,H)),
+          Number(subs, H -> IsFullyInvSub(G,H,ends)), SortedList(List(Filtered(subs, H -> IsCharSub(G,H)), Size))];
+end;
+V4c := Group((1,2)(3,4),(1,3)(2,4)); A4c := AlternatingGroup(4); Q8c := QuaternionGroup(IsPermGroup, 8);
+P("grp.homs.eg-six-small-groups", "[|Aut|, #subs, #normal, #char, #fully inv, orders of char] for V4, C4, S3, D4, Q8, A4",
+  List([V4c, CyclicGroup(IsPermGroup,4), S3c, D4c, Q8c, A4c], SixRow));
+P("grp.homs.eg-six-small-groups", "D4: squares = {e,r^2}; A4^3 = V; # subgroups of A4 by order; (12)(34) conj (123) lesson",
+  [Set(List(AsList(D4c), x -> x^2)) = Set([(), r4^2]), Group(List(AsList(A4c), x -> x^3)) = V4c, Collected(List(SubsOf(A4c), Size)), L((1,2)(3,4),(1,2,3),(1,2)(3,4))]);
+P("grp.homs.eg-alternating-four", "conj by (123) of (12)(34),(14)(23),(13)(24); C_A4(V); Aut(V) order", [List([(1,2)(3,4),(1,4)(2,3),(1,3)(2,4)], x -> L((1,2,3),x,(1,2,3)^-1)), Centralizer(A4c,V4c) = V4c, Size(AutomorphismGroup(V4c))]);
+P("grp.homs.eg-dihedral-and-quaternion", "Q8: three cyclic subgroups of order 4 permuted by an automorphism (orbit size)",
+  Length(Orbit(AutomorphismGroup(Q8c), Filtered(SubsOf(Q8c), H -> Size(H)=4)[1], function(H,f) return Image(f,H); end)));
+# N/C table in D4
+NCrow := function(G,H) local N, C; N := Normalizer(G,H); C := Centralizer(G,H); return [N, C, Size(N)/Size(C), Size(AutomorphismGroup(H))]; end;
+P("grp.homs.eg-n-over-c-in-d4", "rows <r>, Z, <s>, K1: [N=expected, C=expected, |N/C|, |Aut H|]",
+  List([[Group(r4), D4c, Group(r4)], [Centre(D4c), D4c, D4c], [Group(s4), K1, K1], [K1, D4c, K1]], t -> (function(x) return [x[1]=t[2], x[2]=t[3], x[3], x[4]]; end)(NCrow(D4c, t[1]))));
+
+# minimal-witness sweeps
+grps := n -> Concatenation(List([1..n], AllSmallGroups));
+P("grp.homs.false-normal-is-characteristic / x.grp.homs.characteristic-subgroups.14(a)", "|G|<=8 with a normal non-characteristic subgroup (IdGroups)",
+  List(Filtered(grps(8), G -> ForAny(NormalSubgroups(G), H -> not IsCharSub(G,H))), IdGroup));
+P("grp.homs.false-normality-transitive", "|G|<=8 with H normal in K normal in G, H not normal in G",
+  List(Filtered(grps(8), G -> ForAny(NormalSubgroups(G), K -> ForAny(NormalSubgroups(K), H -> not IsNormal(G,H)))), IdGroup));
+P("grp.homs.false-normality-transitive", "D4: <s> normal in K1, K1 normal, <s> normal in D4?; r s r^-1 lesson = r^2 s", [IsNormal(K1,Group(s4)), IsNormal(D4c,K1), IsNormal(D4c,Group(s4)), L(r4,s4,r4^-1) = rs(2,1)]);
+P("grp.homs.false-normal-in-characteristic", "|G|<=12 with H normal in K char in G, H not normal in G (IdGroups)",
+  List(Filtered(grps(12), G -> ForAny(Filtered(NormalSubgroups(G), K -> IsCharSub(G,K)), K -> ForAny(NormalSubgroups(K), H -> not IsNormal(G,H)))), IdGroup));
+P("grp.homs.false-normal-in-characteristic", "A4: V char; (123)<(12)(34)>(123)^-1 lesson", [IsCharSub(A4c,V4c), L((1,2,3),(1,2)(3,4),(1,2,3)^-1)]);
+P("grp.homs.false-characteristic-is-fully-invariant / x.grp.homs.characteristic-subgroups.14(b)", "|G|<=15 with a char subgroup not fully invariant (IdGroups)",
+  List(Filtered(grps(15), G -> (function(ends) return ForAny(Filtered(SubsOf(G), H -> IsNormal(G,H) and IsCharSub(G,H)), H -> not IsFullyInvSub(G,H,ends)); end)(AllEndomorphisms(G))), IdGroup));
+phi := GroupHomomorphismByImages(D4c, D4c, [r4, s4], [s4, s4]);
+P("grp.homs.false-characteristic-is-fully-invariant", "phi(r)=phi(s)=s is a hom with kernel K2; phi(<r>)", [phi <> fail, Kernel(phi) = K2, Set(Image(phi, Group(r4)))]);
+P("grp.homs.false-characteristic-is-fully-invariant", "|G|<=12 whose centre is not fully invariant (IdGroups); C2xS3 Id",
+  [List(Filtered(grps(12), G -> ForAny(AllEndomorphisms(G), f -> not IsSubset(Centre(G), Image(f, Centre(G))))), IdGroup), IdGroup(DirectProduct(CyclicGroup(2), S3c))]);
+P("grp.homs.false-coprime-without-normal", "<(12)> normal in S3?; # subgroups of order 2; |<(12)><(13)>| (set product); C4: <b^2> char",
+  [IsNormal(S3c, Group((1,2))), Number(SubsOf(S3c), H -> Size(H)=2), Size(Set(ListX([(),(1,2)],[(),(1,3)], \*))), IsCharSub(CyclicGroup(IsPermGroup,4), Group((1,3)(2,4)))]);
+P("grp.homs.false-n-over-c-is-aut", "V4 in V4: |N/C|, |Aut V4|", [Size(Normalizer(V4c,V4c))/Size(Centralizer(V4c,V4c)), Size(AutomorphismGroup(V4c))]);
+
+# general theorems: sweeps
+bad := 0;
+for G in grps(32) do
+  A := AutomorphismGroup(G);
+  for H in NormalSubgroups(G) do
+    m := Size(H);
+    if Gcd(m, Size(G)/m) = 1 then
+      if Set(Filtered(AsList(G), g -> g^m = One(G))) <> Set(H) then bad := bad+1; fi;
+      if not ForAll(GeneratorsOfGroup(A), f -> Image(f,H) = H) then bad := bad+1; fi;
+    fi;
+  od;
+od;
+P("grp.homs.normal-hall-characteristic", "|G|<=32: H normal, gcd(|H|,[G:H])=1: H = {g^m=e} and char: failures", bad);
+bad := 0;
+for G in grps(15) do ends := AllEndomorphisms(G);
+  for n in [2,3,4] do Gn := Subgroup(G, List(AsList(G), x -> x^n)); if not IsFullyInvSub(G, Gn, ends) then bad := bad+1; fi; od;
+od;
+P("grp.homs.power-subgroup-fully-invariant", "|G|<=15, n=2,3,4: G^n fully invariant: failures", bad);
+bad6 := 0; bad12 := 0;
+for G in grps(40) do
+  for N in NormalSubgroups(G) do
+    if Size(N) = 2 and not IsSubset(Centre(G), N) then bad6 := bad6+1; fi;
+    if IsPrimeInt(Size(N)) and ForAll(Filtered(Set(Factors(Size(G))), q -> q < Size(N)), q -> false) and Size(G) > 1 and Minimum(Set(Factors(Size(G)))) >= Size(N) and not IsSubset(Centre(G), N) then bad12 := bad12+1; fi;
+  od;
+od;
+P("x.grp.homs.characteristic-subgroups.06 / 12", "|G|<=40: normal of order 2 not central; normal of order p (no smaller prime divides |G|) not central", [bad6, bad12]);
+
+# Exercises
+C2C4 := AbelianGroup(IsPermGroup, [2,4]); ga := First(GeneratorsOfGroup(C2C4), x -> Order(x)=2); gb := First(GeneratorsOfGroup(C2C4), x -> Order(x)=4);
+P("x.grp.homs.characteristic-subgroups.01", "# x^2=e in D4, Q8, C2xC4; subgroup?; char?",
+  List([D4c, Q8c, C2C4], G -> (function(S) return [Length(S), IsSubgrpSet(S), (function() if IsSubgrpSet(S) then return IsCharSub(G, Group(S)); fi; return "-"; end)()]; end)(Filtered(AsList(G), x -> x^2 = One(G)))));
+P("x.grp.homs.characteristic-subgroups.01", "D4 involutions set = {e,r2,s,rs,r2s,r3s}", Set(Filtered(AsList(D4c), x -> x^2 = ())) = Set([(), rs(2,0), rs(0,1), rs(1,1), rs(2,1), rs(3,1)]));
+P("x.grp.homs.characteristic-subgroups.02", "(c) Z(D4) char in K1?; (d) |G|<=24: H,K char => HcapK, HK char: failures",
+  [IsCharSub(K1, Centre(D4c)),
+   Number(grps(24), G -> (function(cs) return ForAny(cs, H -> ForAny(cs, K -> not (IsCharSub(G, Intersection(H,K)) and IsCharSub(G, ClosureGroup(H,K))))); end)(Filtered(NormalSubgroups(G), H -> IsCharSub(G,H))))]);
+P("x.grp.homs.characteristic-subgroups.03", "(a) A3 char S3; (b) <(12)> normal; (e) <r> char in D_n n=3..10; (f) in D_2",
+  [IsCharSub(S3c, AlternatingGroup(3)), IsNormal(S3c, Group((1,2))),
+   List([3..10], n -> (function(G) return IsCharSub(G, Subgroup(G, [First(AsList(G), x -> Order(x) = n)])); end)(DihedralGroup(IsPermGroup, 2*n))),
+   IsCharSub(DihedralGroup(IsPermGroup,4), Group((1,2)(3,4)))]);
+ends := AllEndomorphisms(C2C4);
+subsC := SubsOf(C2C4);
+P("x.grp.homs.characteristic-subgroups.04", "C2xC4: # subgroups; char ones = {e,<b^2>,Omega,G}; fully inv = same",
+  [Length(subsC), Set(Filtered(subsC, H -> IsCharSub(C2C4,H))) = Set([TrivialSubgroup(C2C4), Group(gb^2), Group(ga, gb^2), C2C4]),
+   Set(Filtered(subsC, H -> IsFullyInvSub(C2C4,H,ends))) = Set([TrivialSubgroup(C2C4), Group(gb^2), Group(ga, gb^2), C2C4])]);
+bad := 0;
+for G in grps(24) do
+  for n in DivisorsInt(Size(G)) do
+    Ls := Filtered(SubsOf(G), H -> Size(G)/Size(H) = n);
+    if Ls <> [] then M := Intersection(Ls); if not IsCharSub(G, M) then bad := bad+1; fi; fi;
+  od;
+od;
+P("x.grp.homs.characteristic-subgroups.05", "|G|<=24: intersection of index-n subgroups char: failures", bad);
+S4c := SymmetricGroup(4);
+P("x.grp.homs.characteristic-subgroups.07", "S4: [|N|,|C|,|N/C|,|Aut H|] for V, <(1234)>, <(123)>; N(<(1234)>) = <(1234),(13)>; N(<(123)>) = Sym{1,2,3}",
+  [List([V4c, Group((1,2,3,4)), Group((1,2,3))], H -> [Size(Normalizer(S4c,H)), Size(Centralizer(S4c,H)), Size(Normalizer(S4c,H))/Size(Centralizer(S4c,H)), Size(AutomorphismGroup(H))]),
+   Normalizer(S4c, Group((1,2,3,4))) = Group((1,2,3,4),(1,3)), Normalizer(S4c, Group((1,2,3))) = SymmetricGroup(3), Centralizer(S4c,V4c) = V4c]);
+C2S3 := DirectProduct(CyclicGroup(IsPermGroup,2), S3c); e1 := Embedding(C2S3,1); e2 := Embedding(C2S3,2);
+tt := Image(e1, GeneratorsOfGroup(Source(e1))[1]);
+psi := GroupHomomorphismByImages(C2S3, C2S3, Concatenation([tt], List([(1,2,3),(1,2)], x -> Image(e2,x))), Concatenation([Image(e2,(1,2))], [One(C2S3), One(C2S3)]));
+P("x.grp.homs.characteristic-subgroups.09", "C2xS3: Z = C2 x 1; psi hom; psi(t) central?; psi(t) commutes with (e,(13))?",
+  [Centre(C2S3) = Group(tt), psi <> fail, psi(tt) in Centre(C2S3), psi(tt)*Image(e2,(1,3)) = Image(e2,(1,3))*psi(tt)]);
+P("x.grp.homs.characteristic-subgroups.11", "(a) C2xC2 swap moves C2x1; (b) A x 1 char for all A of order <=8, B of order <=9, coprime orders",
+  [(function(D) return not IsCharSub(D, Image(Embedding(D,1))); end)(DirectProduct(CyclicGroup(2),CyclicGroup(2))),
+   ForAll(Filtered(Cartesian(grps(8), grps(9)), p -> Gcd(Size(p[1]),Size(p[2])) = 1), p -> (function(D) return IsCharSub(D, Image(Embedding(D,1))); end)(DirectProduct(p[1],p[2])))]);
+bad := 0;
+for G in grps(16) do
+  if Size(G) <> 16 or not IsElementaryAbelian(G) then
+  for H in Filtered(NormalSubgroups(G), H -> IsCharSub(G,H)) do
+    hom := NaturalHomomorphismByNormalSubgroup(G,H); Q := ImagesSource(hom);
+    for K in Filtered(SubsOf(G), K -> IsSubset(K,H)) do
+      if IsCharSub(Q, Image(hom,K)) and not IsCharSub(G,K) then bad := bad+1; fi;
+    od;
+  od; fi;
+od;
+P("x.grp.homs.characteristic-subgroups.13", "(b) |G|<=16 (except C2^4): H char, K/H char => K char: failures", bad);
+P("x.grp.homs.characteristic-subgroups.15", "(a) |G^2|, |G^3| for S3, D4, Q8, A4, S4; (b) squares form a subgroup?",
+  List([S3c, D4c, Q8c, A4c, S4c], G -> [Size(Subgroup(G, List(AsList(G), x -> x^2))), Size(Subgroup(G, List(AsList(G), x -> x^3))), IsSubgrpSet(Set(List(AsList(G), x -> x^2)))]));
+P("x.grp.homs.characteristic-subgroups.15", "(c) |G|<=32, n=2..4: G/G^n has exponent | n and G^n least such normal: failures",
+  Number(Cartesian(grps(32), [2,3,4]), t -> (function(G, n) local Gn; Gn := Subgroup(G, List(AsList(G), x -> x^n));
+     return not ForAll(AsList(G), x -> x^n in Gn) or ForAny(NormalSubgroups(G), N -> ForAll(AsList(G), x -> x^n in N) and not IsSubset(N, Gn)); end)(t[1], t[2])));
+P("x.grp.homs.characteristic-subgroups.16", "abelian |G|<=64: every subgroup char iff cyclic: failures",
+  Number(Filtered(grps(64), IsAbelian), G -> ForAll(SubsOf(G), H -> IsCharSub(G,H)) <> IsCyclic(G)));
+
+Print("\n===== 12-simple-groups.md =====\n");
+MaxNormals := G -> Filtered(NormalSubgroups(G), M -> M <> G and not ForAny(NormalSubgroups(G), K -> K <> G and K <> M and IsSubset(K, M)));
+MaxSubs := G -> List(ConjugacyClassesMaximalSubgroups(G), c -> c) ;
+NrMaxSubs := G -> Sum(ConjugacyClassesMaximalSubgroups(G), Size);
+QId := function(G, N) return IdGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(G, N))); end;
+Z12 := CyclicGroup(IsPermGroup, 12); g12 := MinimalGeneratingSet(Z12)[1];
+S4c := SymmetricGroup(4); V4c := Group((1,2)(3,4),(1,3)(2,4)); A4c := AlternatingGroup(4);
+P("grp.homs.pair-z12-and-s4-tops", "Z/12: for N=<2>,<3>,<4>: [# subgroups containing N, |G/N|, G/N cyclic]",
+  List([2,3,4], d -> (function(N) return [Number(AllSubgroups(Z12), H -> IsSubset(H,N)), 12/Size(N), IsCyclic(ImagesSource(NaturalHomomorphismByNormalSubgroup(Z12,N)))]; end)(Group(g12^d))));
+P("grp.homs.pair-z12-and-s4-tops", "S4: normal subgroup orders; for N=A4,V4,1: [# normal containing N, |G/N|]; S4/V4 Id",
+  [List(NormalSubgroups(S4c), Size), List([A4c, V4c, TrivialSubgroup(S4c)], N -> [Number(NormalSubgroups(S4c), K -> IsSubset(K,N)), 24/Size(N)]), QId(S4c, V4c)]);
+P("grp.homs.maximal-normal-subgroup", "|G|<=40: M maximal normal iff G/M simple: failures",
+  Number(Concatenation(List([1..40], AllSmallGroups)), G -> ForAny(NormalSubgroups(G), M -> M <> G and ((M in MaxNormals(G)) <> IsSimpleGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(G,M)))))));
+bad := 0;
+for G in Concatenation(List([1..32], AllSmallGroups)) do
+  mx := MaxNormals(G);
+  for M in mx do for N in mx do if M <> N then
+    if Size(ClosureGroup(M,N)) <> Size(G) then bad := bad+1; fi;
+    D := Intersection(M,N);
+    if QId(G,M) <> QId(N,D) or QId(G, D) <> IdGroup(DirectProduct(ImagesSource(NaturalHomomorphismByNormalSubgroup(G,M)), ImagesSource(NaturalHomomorphismByNormalSubgroup(G,N)))) then bad := bad+1; fi;
+    if not (D in MaxNormals(N)) then bad := bad+1; fi;
+  fi; od; od;
+od;
+P("grp.homs.two-maximal-normal", "|G|<=32: parts 1-3 failures", bad);
+C12b := DirectProduct(CyclicGroup(4), CyclicGroup(3));
+P("grp.homs.two-maximal-normal", "C4 x C3: M=C4x1, N=1xC3: MN=G; trivial maximal normal in C4?",
+  [Size(ClosureGroup(Image(Embedding(C12b,1)), Image(Embedding(C12b,2)))), TrivialSubgroup(CyclicGroup(4)) in MaxNormals(CyclicGroup(4))]);
+P("grp.homs.unique-maximal-subgroup", "|G|<=48: exactly one maximal subgroup iff cyclic of prime-power order >1: failures",
+  Number(Concatenation(List([2..48], AllSmallGroups)), G -> (NrMaxSubs(G) = 1) <> (IsCyclic(G) and IsPrimePowerInt(Size(G)))));
+P("grp.homs.eg-simple-groups-and-non-examples", "simple?: S3,S4,S5,S6; D_n n=2..8; Q8; A4; A5; PSL(2,7) order; nonabelian simple |G|<60",
+  [List([3..6], n -> IsSimpleGroup(SymmetricGroup(n))), List([2..8], n -> IsSimpleGroup(DihedralGroup(2*n))), IsSimpleGroup(QuaternionGroup(8)), IsSimpleGroup(A4c), IsSimpleGroup(AlternatingGroup(5)), Size(PSL(2,7)),
+   Number(Concatenation(List([1..59], AllSmallGroups)), G -> IsSimpleGroup(G) and not IsAbelian(G))]);
+P("grp.homs.eg-simple-groups-and-non-examples", "PSL(2,2), PSL(2,3) simple?; PSL(2,q) simple for q=4,5,7,8,9", [IsSimpleGroup(PSL(2,2)), IsSimpleGroup(PSL(2,3)), List([4,5,7,8,9], q -> IsSimpleGroup(PSL(2,q)))]);
+r4 := (1,2,3,4); s4 := (2,4); D4c := Group(r4,s4); Q8c := QuaternionGroup(IsPermGroup,8);
+P("grp.homs.eg-maximal-normal-in-small-groups", "[#normal, orders of maximal normal, Ids of simple quotients] for Z12, S3, D4, Q8, S4, A5",
+  List([Z12, SymmetricGroup(3), D4c, Q8c, S4c, AlternatingGroup(5)], G -> [Length(NormalSubgroups(G)), List(MaxNormals(G), Size), List(MaxNormals(G), M -> QId(G,M))]));
+P("grp.homs.eg-maximal-normal-in-small-groups", "D4 maximal normal = {<r>, <r^2,s>, <r^2,rs>}; pairwise meet = <r^2>; Z12: <2> cap <3> = <6>, quotient order",
+  [Set(MaxNormals(D4c)) = Set([Group(r4), Group(r4^2,s4), Group(r4^2, L(r4,s4))]), ForAll(Combinations(MaxNormals(D4c),2), p -> Intersection(p[1],p[2]) = Group(r4^2)), Intersection(Group(g12^2),Group(g12^3)) = Group(g12^6)]);
+A5 := AlternatingGroup(5);
+P("grp.homs.false-simple-has-no-subgroups", "A5 orders of (12)(34),(123),(12345); A4 in A5 simple?; (345)(123)(345)^-1 lesson",
+  [List([(1,2)(3,4),(1,2,3),(1,2,3,4,5)], Order), IsSimpleGroup(Stabilizer(A5,5)), L((3,4,5),(1,2,3),(3,4,5)^-1)]);
+P("grp.homs.false-maximal-subgroup-is-normal", "<(12)> maximal in S3? normal?; (13)(12)(13)^-1; least order with a non-normal maximal subgroup",
+  [Group((1,2)) in List(ConjugacyClassesMaximalSubgroups(SymmetricGroup(3)), c -> c) or ForAny(ConjugacyClassesMaximalSubgroups(SymmetricGroup(3)), c -> Group((1,2)) in AsList(c)), IsNormal(SymmetricGroup(3), Group((1,2))), L((1,3),(1,2),(1,3)^-1),
+   First([1..20], n -> ForAny(AllSmallGroups(n), G -> ForAny(ConjugacyClassesMaximalSubgroups(G), c -> not IsNormal(G, Representative(c)))))]);
+P("grp.homs.false-extension-determined-by-ends", "C4/<c^2>, V4/<a> orders; C4 iso V4?; C6, S3 both have normal C3 with quotient C2",
+  [2, 2, IdGroup(CyclicGroup(4)) = IdGroup(ElementaryAbelianGroup(4)), List([CyclicGroup(IsPermGroup,6), SymmetricGroup(3)], G -> ForAny(NormalSubgroups(G), N -> Size(N) = 3))]);
+P("grp.homs.false-simple-quotient-unique", "C6: orders of maximal normal subgroups and quotient orders", (function(G) return List(MaxNormals(G), M -> [Size(M), 6/Size(M)]); end)(CyclicGroup(IsPermGroup,6)));
+P("grp.homs.false-closed-class-without-extensions", "S3: |<(12)>A3|; (12)(13), (13)(12) lesson", [Size(ClosureGroup(Group((1,2)), AlternatingGroup(3))), L((1,2),(1,3)), L((1,3),(1,2))]);
+P("grp.homs.false-two-maximal-subgroups-product", "S3: |<(12)><(13)>| set product", Size(Set(ListX([(),(1,2)],[(),(1,3)], function(a,b) return L(a,b); end))));
+
+# Exercises
+P("x.grp.homs.simple-groups.01", "simple: C2,C3,C5,C7; S3", [List([2,3,5,7], p -> IsSimpleGroup(CyclicGroup(p))), IsSimpleGroup(SymmetricGroup(3))]);
+C36 := CyclicGroup(IsPermGroup, 36); g36 := MinimalGeneratingSet(C36)[1];
+rr := (1,2,3,4,5,6); ss := (2,6)(3,5); D6c := Group(rr, ss);
+P("x.grp.homs.simple-groups.02", "(a) C36 max normal = <g^2>,<g^3>; (b) D6 normal orders; max normal = {<r>,<r^2,s>,<r^2,rs>}; (c) A4 max normal = V4",
+  [Set(MaxNormals(C36)) = Set([Group(g36^2), Group(g36^3)]), SortedList(List(NormalSubgroups(D6c), Size)),
+   Set(MaxNormals(D6c)) = Set([Group(rr), Group(rr^2, ss), Group(rr^2, L(rr,ss))]), MaxNormals(A4c) = [V4c],
+   QId(D6c, Group(rr^3)), QId(D6c, Group(rr^2))]);
+P("x.grp.homs.simple-groups.03", "(b) p-groups of order p^k, k>=2, <=100 that are simple: count",
+  Number(Concatenation(List(Filtered([4..100], n -> IsPrimePowerInt(n) and not IsPrimeInt(n)), AllSmallGroups)), IsSimpleGroup));
+Ex4 := function(G) return not IsSimpleGroup(G) and ForAny(NormalSubgroups(G), N -> Size(N) > 1 and N <> G and IsSimpleGroup(N) and IsSimpleGroup(ImagesSource(NaturalHomomorphismByNormalSubgroup(G,N)))); end;
+P("x.grp.homs.simple-groups.04", "(a) least order of witness; (b) least order of nonabelian witness",
+  [First([1..20], n -> ForAny(AllSmallGroups(n), Ex4)), First([1..20], n -> ForAny(AllSmallGroups(n), G -> not IsAbelian(G) and Ex4(G)))]);
+P("x.grp.homs.simple-groups.05", "(a) |Hom(A5,S4)|; (b) image sizes of Hom(A5,S5)",
+  [Length(AllHomomorphismClasses(A5, S4c)), Set(List(AllHomomorphismClasses(A5, SymmetricGroup(5)), f -> Size(Image(f))))]);
+P("x.grp.homs.simple-groups.06", "(a) V4 not cyclic; (c) C4 has x^2<>e; (d) C6", [IsCyclic(ElementaryAbelianGroup(4)), ForAll(AsList(CyclicGroup(IsPermGroup,4)), x -> x^2 = ()), IsPrimePowerInt(6)]);
+P("x.grp.homs.simple-groups.10", "(a) S3 max normal count; (b) A5 nonabelian: (123)(12)(45), (12)(45)(123) lesson; (d) finite |G|<=48 with exactly two maximal subgroups noncyclic: count; C6 max sub orders",
+  [Length(MaxNormals(SymmetricGroup(3))), L((1,2,3),(1,2)(4,5)), L((1,2)(4,5),(1,2,3)),
+   Number(Concatenation(List([1..48], AllSmallGroups)), G -> NrMaxSubs(G) = 2 and not IsCyclic(G)),
+   List(ConjugacyClassesMaximalSubgroups(CyclicGroup(6)), c -> Size(Representative(c)))]);
+P("x.grp.homs.simple-groups.11", "|G|<=60: simple iff every nonidentity class generates G: failures",
+  Number(Concatenation(List([2..60], AllSmallGroups)), G -> IsSimpleGroup(G) <> ForAll(ConjugacyClasses(G), c -> IsOne(Representative(c)) or Size(NormalClosure(G, Group(Representative(c)))) = Size(G))));
+P("x.grp.homs.simple-groups.12", "1<|G|<=32: exactly one max normal iff not MN with M,N proper normal: failures",
+  Number(Concatenation(List([2..32], AllSmallGroups)), G -> (Length(MaxNormals(G)) = 1) <> (not ForAny(NormalSubgroups(G), M -> M <> G and ForAny(NormalSubgroups(G), N -> N <> G and Size(ClosureGroup(M,N)) = Size(G))))));
+Ex13 := G -> Length(MaxNormals(G)) = 1 and Length(MaxNormals(MaxNormals(G)[1])) > 1;
+P("x.grp.homs.simple-groups.13", "groups of order <=12 with the property (IdGroups); A4 Id; Dic3 = SmallGroup(12,1)",
+  [List(Filtered(Concatenation(List([2..12], AllSmallGroups)), Ex13), IdGroup), IdGroup(A4c), StructureDescription(SmallGroup(12,1))]);
+P("x.grp.homs.simple-groups.13", "A4: (123) conj of (12)(34) lesson", L((1,2,3),(1,2)(3,4),(1,2,3)^-1));
+dicm := function(x,y) return [(x[1] + (-1)^x[2]*y[1]) mod 3, (x[2]+y[2]) mod 4]; end;
+dicEl := Cartesian([0..2],[0..3]);
+dicG := Group(List(dicEl, x -> PermList(List(dicEl, y -> Position(dicEl, dicm(x,y))))));
+P("x.grp.homs.simple-groups.13", "Dic3 by pairs: Id; normal subgroup orders; property holds",
+  [IdGroup(dicG), SortedList(List(NormalSubgroups(dicG), Size)), Ex13(dicG)]);
+V4b := Group((1,2)(3,4),(1,3)(2,4));
+P("x.grp.homs.simple-groups.14", "V4: |G/D| vs 2^3; C30: three max normal of index 2,3,5 with D trivial",
+  [Size(V4b)/Size(Intersection(MaxNormals(V4b))), 8, (function(G) return [SortedList(List(MaxNormals(G), M -> 30/Size(M))), Size(Intersection(MaxNormals(G)))]; end)(CyclicGroup(IsPermGroup,30))]);
+P("x.grp.homs.simple-groups.15", "(d) O_2 orders for S3, S4, D4, A5", List([SymmetricGroup(3), S4c, D4c, A5], G -> Size(PCore(G,2))));
+P("x.grp.homs.simple-groups.16", "(a) # maximal normal subgroups of D_n, n=1..12; index 2 always",
+  [List([1..12], n -> Length(MaxNormals(DihedralGroup(IsPermGroup,2*Maximum(n,1))))), ForAll([1..12], n -> (function(G) return ForAll(MaxNormals(G), M -> Index(G, M) = 2); end)(DihedralGroup(2*n)))]);
+P("x.grp.homs.simple-groups.16", "S_n n=2..6: # maximal normal subgroups", List([2..6], n -> Length(MaxNormals(SymmetricGroup(n)))));
+P("x.grp.homs.simple-groups.17", "C2xC2 # maximal subgroups; elementary abelian 2^k, k=1..4: # maximal = 2^k-1",
+  [NrMaxSubs(ElementaryAbelianGroup(4)), List([1..4], k -> [NrMaxSubs(ElementaryAbelianGroup(2^k)), 2^k-1])]);

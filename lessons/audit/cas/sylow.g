@@ -193,7 +193,7 @@ for n in [1..40] do for i in [1..NrSmallGroups(n)] do G := SmallGroup(n,i);
 P("Ex 3(b),(d) / descent theorem sweep orders 1..40 (subgroup classes): failures ", res);
 res := List([2,3,4,5,8,9,25], d -> [d, ForAll([1..NrSmallGroups(360)], i -> ForAny(AsList(SmallGroup(360,i)), x -> Order(x) = d))]);
 P("Ex 4(b) order 360: [d, every group has an element of order d]: ", res, " (claim only 2,3,5)");
-P("Ex 4(a) order 360: every group has subgroups of order 2,4,8,3,9,5? ", ForAll([1..NrSmallGroups(360)], i -> ForAll([2,4,8,3,9,5], d -> ForAny(List(ConjugacyClassesSubgroups(SmallGroup(360,i)), Representative), K -> Size(K) = d))), " (theorem; sampled via all 162 groups)");
+P("Ex 4(a) order 360: every group has subgroups of order 2,4,8,3,9,5 (searched inside its Sylow subgroups)? ", ForAll([1..NrSmallGroups(360)], i -> ForAll([[2,[2,4,8]],[3,[3,9]],[5,[5]]], x -> ForAll(x[2], d -> ForAny(AllSubgroups(SylowSubgroup(SmallGroup(360,i), x[1])), K -> Size(K) = d)))));
 cnt := List(Orbits(A4, Combinations(AsSSortedList(A4), 4), LTrans), Length);
 P("Ex 6 A4 size-4 subsets: ", Binomial(12,4), " orbit sizes ", Collected(cnt), " (claim [3,1],[6,6],[12,38])");
 # Ex 10: M_sigma e_i = e_sigma(i); matrix entry (row j, col i) = 1 iff j = sigma(i)

@@ -65,3 +65,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 |---|---:|---|
 | `11-cyclic-maximal-subgroup.md` | 21 | not yet attacked |
 | `12-unique-subgroup-of-order-p.md` | 17 | not yet attacked |
+| `13-extraspecial.md` | 17 | not yet attacked |

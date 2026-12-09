@@ -25,6 +25,13 @@ techniques:
     near: [tech.do-linear-algebra-over-fp, tech.discard-non-generators, tech.count-by-successive-choices]
     from: lesson.grp.pgroups.subgroups-of-every-order
     note: "Two instances so far, both in this lesson, so it does not yet meet the three-instance rule; recorded so that later lessons can add instances or the orchestrator can decline it."
+  - id: tech.turn-the-commutator-into-a-form
+    name: Turn the commutator into a bilinear form
+    move: "When G' lies in Z(G), read [x, y] as an alternating bilinear form on G/Z(G) (with values in F_p when G' has order p): commuting becomes orthogonality, centralisers become orthogonal complements, abelian subgroups become isotropic subspaces, and dimension counts for forms give orders of centralisers and of abelian subgroups."
+    instances: [grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre, grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre, x.grp.pgroups.extraspecial.10, x.grp.pgroups.extraspecial.13, x.grp.pgroups.extraspecial.14, x.grp.pgroups.class-two-and-order-p-cubed.16]
+    near: [tech.do-linear-algebra-over-fp, tech.compute-with-central-commutators, tech.translate-into-commutator-language]
+    from: lesson.grp.pgroups.extraspecial
+    note: "The blueprint of grp.nilpotent names tech.bilinear-commutator and tech.symplectic-form-on-a-quotient for the same move; one registry entry could serve both clusters."
 cross_cluster_proofs: []
 cross_links: []
 disputed: []
@@ -55,4 +62,8 @@ requests:
     from: lesson.grp.pgroups.unique-subgroup-of-order-p
   - what: "Lesson 12 adds the lemma grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup with its proof (the blueprint had it as an exercise theme), the proofs grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k and grp.pgroups.generalised-quaternion-properties.proof-intersect-with-the-cyclic-subgroup, the example grp.pgroups.eg-order-27-subgroups-of-order-3 and the pair grp.pgroups.pair-order-8-one-or-several-subgroups-of-order-2. Please add them to the blueprint, or decline them. The statement grp.pgroups.abelian-unique-subgroup-of-order-p duplicates grp.abelian.unique-subgroup-of-order-p-cyclic; the two clusters may want one id."
     from: lesson.grp.pgroups.unique-subgroup-of-order-p
+  - what: "The blueprint of grp.pgroups names tech.linearise-over-f-p, tech.move-central-commutators and tech.count-involutions for the lesson extraspecial; none is in the registry. Lesson 13 uses tech.do-linear-algebra-over-fp, tech.compute-with-central-commutators and tech.count-elements-by-order, and proposes tech.turn-the-commutator-into-a-form."
+    from: lesson.grp.pgroups.extraspecial
+  - what: "Lesson 13 adds the theorems grp.pgroups.central-product-of-extraspecial-groups, grp.pgroups.extraspecial-normal-form (the data of a symplectic family determine the group; needed for 'at most two' in the classification) and grp.pgroups.extraspecial-power-form (x -> x^p on G/Z; the count of its zeros), and defines the central product for any pair of isomorphic central subgroups, since the blueprint's example C_4 o D_4 does not glue whole centres. It overlaps the planned lesson central-products of grp.products (grp.products.central-product, central-product-recognition, d4-d4-is-q8-q8, central-product-of-order-p-cubed): the statements proved here could be cited there instead of proved again. The blueprint header of grp.pgroups writes [x, y] = x^-1 y^-1 x y; lessons 09, 10 and 13 use x y x^-1 y^-1."
+    from: lesson.grp.pgroups.extraspecial
 notes: []

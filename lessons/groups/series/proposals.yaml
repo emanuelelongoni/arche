@@ -9,6 +9,14 @@ techniques:
   instances: [grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates, grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images,
     grp.series.socle.proof-add-minimal-normal-subgroups-one-at-a-time, grp.series.eg-growing-a-direct-product-of-conjugates-in-v4]
   near: [tech.choose-an-extremal-object, tech.combine-all-conjugates, tech.recognise-a-product-from-inside]
+- id: tech.intersection-and-image-determine-the-subgroup
+  name: Compare two subgroups by their intersection with N and their image modulo N
+  move: To show that two subgroups H <= K are equal, pick a normal subgroup N and show that H and K meet
+    N in the same subgroup and have the same image in G/N (HN = KN); by Dedekind's law K = H(K cap N) = H.
+    A chain of subgroups is therefore constant once its intersections with N and its images in G/N are.
+  instances: [grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup, x.grp.series.chain-conditions.07,
+    grp.cosets.dedekind-cancellation, grp.series.eg-two-generator-group-of-maps-of-q]
+  near: [tech.apply-dedekind-modular-law, tech.assemble-from-normal-subgroup-and-quotient, tech.restrict-and-project-a-series]
 cross_cluster_proofs: []
 cross_links:
 - from: x.grp.series.subnormal-series.15

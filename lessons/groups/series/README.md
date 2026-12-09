@@ -51,3 +51,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 |---|---:|---|
 | `08-minimal-normal-subgroups.md` | 19 | not yet attacked |
 | `09-chief-series.md` | 18 | not yet attacked |
+| `10-chain-conditions.md` | 16 | not yet attacked |

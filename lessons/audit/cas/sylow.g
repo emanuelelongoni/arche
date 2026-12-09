@@ -454,7 +454,7 @@ for n in [1..60] do for i in [1..NrSmallGroups(n)] do G := SmallGroup(n,i);
     for H in List(ConjugacyClassesSubgroups(G), Representative) do if k mod np(H,p) <> 0 then Add(res, [n,i,p,Size(H),np(H,p),k]); break; fi; od; od; od; od;
 P("false-sylow-count-divides: groups of order <=60 with n_p(H) not dividing n_p(G) [n,i,p,|H|,n_p(H),n_p(G)]: ", res);
 Q2 := Group((1,2)(3,4));
-P("false-frattini-for-any: (123)(12)(34)(123)^-1 = ", LConj((1,2,3),(1,2)(3,4)), " N_A4(Q) = V? ", Normalizer(A4,Q2) = V, " V N(Q) = A4? ", ClosureGroup(V, Normalizer(A4,Q2)) = A4, "; V-classes / A4-classes of order-2 subgroups of V: ", Length(Filtered(ConjugacyClassesSubgroups(V), c -> Size(Representative(c)) = 2)), " / ", Size(ConjugacyClassSubgroups(A4, Q2)));
+P("false-frattini-for-any: (123)(12)(34)(123)^-1 = ", LConj((1,2,3),(1,2)(3,4)), " N_A4(Q) = V? ", Normalizer(A4,Q2) = V, " V N(Q) = A4? ", ClosureGroup(V, Normalizer(A4,Q2)) = A4, "; number of V-classes of order-2 subgroups of V / size of the A4-class of Q: ", Length(Filtered(ConjugacyClassesSubgroups(V), c -> Size(Representative(c)) = 2)), " / ", Size(ConjugacyClassSubgroups(A4, Q2)));
 P("false-frattini-without-normality: N_S3(<(12)>) = <(12)>? ", Normalizer(S3, Group((1,2))) = Group((1,2)), "; (13)(12)(13) = ", LConj((1,3),(1,2)));
 D4p := Group((1,2,3,4),(2,4)); N4 := Group((1,3)(2,4),(1,3)); K := Group((2,4));
 P("false-normal-in-normal: |D4| ", Size(D4p), " N normal in D4 ", IsNormal(D4p,N4), " K normal in N ", IsNormal(N4,K), " K normal in D4 ", IsNormal(D4p,K), " r s r^-1 = ", LConj((1,2,3,4),(2,4)), " (claim (3,1))");

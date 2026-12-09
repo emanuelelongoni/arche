@@ -556,7 +556,7 @@ P("grp.abelian.size-of-killed-subgroup: |G[n]| = prod gcd(n,n_i), |G^n| = prod n
 # subgroup and quotient types
 Dominated := function(lamG, lamK)   # lamK dominated by lamG, prime by prime
   local p, a, b;
-  for p in Set(Concatenation(List(lamG, q -> FactorsInt(q)), List(lamK, q -> FactorsInt(q)))) do
+  for p in Set(Flat(Concatenation(List(lamG, q -> FactorsInt(q)), List(lamK, q -> FactorsInt(q))))) do
     if p = 1 then continue; fi;
     a := Reversed(SortedList(Filtered(lamG, q -> q mod p = 0)));
     b := Reversed(SortedList(Filtered(lamK, q -> q mod p = 0)));
@@ -568,7 +568,7 @@ ok := true;;
 for n in [1..64] do for G in List(AbelianTypes(n), AbelianGroup) do
   L := AllSubgroups(G);;
   subT := Set(List(L, H -> AbelianInvariants(H)));; quoT := Set(List(L, H -> AbelianInvariants(G/H)));;
-  domT := Set(Filtered(Concatenation(List(DivisorsInt(n), d -> List(AbelianTypes(d), t -> AbelianInvariants(AbelianGroup(t)))))), t -> Dominated(AbelianInvariants(G), t)));;
+  domT := Set(Filtered(Concatenation(List(DivisorsInt(n), d -> List(AbelianTypes(d), t -> AbelianInvariants(AbelianGroup(t))))), t -> Dominated(AbelianInvariants(G), t)));;
   if not (subT = quoT and subT = domT) then ok := false; fi;
 od; od;
 P("grp.abelian.subgroup-and-quotient-types (and Ex 13(a)): abelian order <= 64: subgroup types = quotient types = dominated types: ", ok);

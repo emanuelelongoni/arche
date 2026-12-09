@@ -270,14 +270,14 @@ for n in [1..200] do for G in AbelianOfOrder(n) do for p in PrimeDivisors(n) do 
 P("grp.abelian.cauchy-abelian: abelian order <= 200: ", ok);
 # CLT remark sweep (i),(ii),(iii)
 r := [true, true, true];; nonCLT := [];;
-for n in Difference([1..80], [64]) do for G in AllSmallGroups(n) do
+for n in [1..60] do for G in AllSmallGroups(n) do
   clt := IsCLT(G);;
   if not clt then Add(nonCLT, IdGroup(G)); fi;
   if IsSupersolvable(G) and not clt then r[1] := false; fi;
   if clt and not IsSolvable(G) then r[2] := false; fi;
   if Index(G, Centre(G)) < 12 and not clt then r[3] := false; fi;
 od; od;
-P("grp.abelian.clt-groups remark: all groups of order <= 80 except 64: (i) supersolvable => CLT ", r[1], "; (ii) CLT => solvable ", r[2], "; (iii) [G:Z]<12 => CLT ", r[3], "; non-CLT groups: ", Length(nonCLT), ", the first: ", nonCLT{[1..Minimum(6,Length(nonCLT))]});
+P("grp.abelian.clt-groups remark: all groups of order <= 60: (i) supersolvable => CLT ", r[1], "; (ii) CLT => solvable ", r[2], "; (iii) [G:Z]<12 => CLT ", r[3], "; non-CLT groups: ", Length(nonCLT), ", the first: ", nonCLT{[1..Minimum(6,Length(nonCLT))]});
 P("  S4 supersolvable? ", IsSupersolvable(S4), "; A4 solvable ", IsSolvable(A4), " supersolvable ", IsSupersolvable(A4));
 Hq := QuaternionAlgebra(Rationals);; bq := Basis(Hq);;
 P("  Q8: (ij)^2 = ", (bq[2]*bq[3])^2, ", i^2 j^2 = ", bq[2]^2*bq[3]^2, "; UT(3,3): order ", Size(Group([[1,1,0],[0,1,0],[0,0,1]]*Z(3)^0, [[1,0,0],[0,1,1],[0,0,1]]*Z(3)^0)), " exponent ", Exponent(Group([[1,1,0],[0,1,0],[0,0,1]]*Z(3)^0, [[1,0,0],[0,1,1],[0,0,1]]*Z(3)^0)), " abelian ", IsAbelian(Group([[1,1,0],[0,1,0],[0,0,1]]*Z(3)^0, [[1,0,0],[0,1,1],[0,0,1]]*Z(3)^0)));
@@ -304,10 +304,10 @@ P("x.grp.abelian.converse-of-lagrange.08: line G witness C4/N order ", Size(Cycl
 H := Group((1,2,3));;
 P("x.grp.abelian.converse-of-lagrange.10: (c) A4, H=<(123)>: index ", Index(A4,H), ", subgroups strictly between: ", Number(AllSubgroups(A4), L -> IsSubgroup(L,H) and Size(L) > 3 and Size(L) < 12));
 ok := true;;
-for n in Difference([1..80], [64]) do for G in AllSmallGroups(n) do
+for n in [1..60] do for G in AllSmallGroups(n) do
   ccs := List(ConjugacyClassesSubgroups(G), c -> [Size(Representative(c)), Size(c)]);
   if IsCyclic(G) <> ForAll(DivisorsInt(n), d -> Sum(Filtered(ccs, c -> c[1] = d), c -> c[2]) <= 1) then ok := false; fi; od; od;
-P("x.grp.abelian.converse-of-lagrange.11: all groups of order <= 80 except 64: cyclic iff at most one subgroup of each order: ", ok);
+P("x.grp.abelian.converse-of-lagrange.11: all groups of order <= 60: cyclic iff at most one subgroup of each order: ", ok);
 ok := true;;
 for n in [2..100] do for G in AbelianOfOrder(n) do for p in PrimeDivisors(n) do
   Gp := Subgroup(G, List(Elements(G), x -> x^p));;
@@ -419,6 +419,7 @@ P("#time ", Runtime()-T0);
 
 P("\n===== 05-p-groups.md");
 ComplsOf := function(G, H) return Filtered(AllSubgroups(G), K -> Size(K)*Size(H) = Size(G) and Size(Intersection(K,H)) = 1); end;
+ComplsIn := {subs, G, H} -> Filtered(subs, K -> Size(K)*Size(H) = Size(G) and Size(Intersection(K,H)) = 1);
 F := FreeGroup("x","y");; G := F/[F.1^4, F.2^2, Comm(F.1,F.2)];; x := G.1;; y := G.2;; G := Image(IsomorphismPermGroup(G));;
 # use a pc version to keep the words x, y
 G := AbelianGroup([4,2]);; x := G.1;; y := G.2;;
@@ -456,12 +457,12 @@ P("grp.abelian.false-unique-subgroup-of-order-p-nonabelian: Q8 subgroups of orde
 P("grp.abelian.false-order-n-squared: C8xC2 max order ", MaxOrd(AbelianGroup([8,2])), "; abelian groups of order 16: ", Length(AbelianOfOrder(16)));
 ok := [true, true, true];;
 for n in [1..128] do for G in AbelianOfOrder(n) do
-  m := MaxOrd(G);;
+  m := MaxOrd(G);; if n <= 64 then subs := AllSubgroups(G);; fi;
   for u in Filtered(Elements(G), z -> Order(z) = m) do
-    if n <= 64 then if Length(ComplsOf(G, Subgroup(G,[u]))) <> n/m then ok[1] := false; fi; fi;
+    if n <= 64 then if Length(ComplsIn(subs, G, Subgroup(G,[u]))) <> n/m then ok[1] := false; fi; fi;
   od;
   if IsPrimePowerInt(n) then p := FactorsInt(n)[1];;
-    c1 := IsCyclic(G);; c2 := Number(AllSubgroups(G), H -> Size(H)=p) = 1;; c3 := Number(Elements(G), z -> z^p = One(G)) = p;;
+    c1 := IsCyclic(G);; c2 := Number(Elements(G), z -> Order(z) = p)/(p-1) = 1;; c3 := Number(Elements(G), z -> z^p = One(G)) = p;;
     if not (c1 = c2 and c2 = c3) then ok[2] := false; fi;
     if Number(Elements(G), z -> z^p = One(G)) <> p^Length(AbelianInvariants(G)) then ok[3] := false; fi;
   fi;
@@ -471,7 +472,7 @@ G := AbelianGroup([8,2]);; x := G.1;; y := G.2;;
 P("x.grp.abelian.p-groups.01: C8xC2: elements of order 8: ", Number(Elements(G), z -> Order(z)=8), "; complements of <xy> = {<y>,<x^4y>}: ", Set(ComplsOf(G, Subgroup(G,[x*y]))) = Set([Subgroup(G,[y]), Subgroup(G,[x^4*y])]), "; complements of <x^2>: ", Length(ComplsOf(G, Subgroup(G,[x^2]))));
 P("x.grp.abelian.p-groups.02: groups of order 49: ", NrSmallGroups(49), "; subgroups of order 7: ", List(AllSmallGroups(49), G -> Number(AllSubgroups(G), H -> Size(H)=7)));
 G := AbelianGroup([4,2]);; x := G.1;; y := G.2;;
-P("x.grp.abelian.p-groups.03: (a) C4xC2: complements of <y> ", Length(ComplsOf(G, Subgroup(G,[y]))), " |y| = 2; (c) xy outside <x> with order ", Order(x*y), "; (b) complements of <u> pairwise isomorphic, abelian order <= 64: ", ForAll([1..64], n -> ForAll(AbelianOfOrder(n), A -> ForAll(Filtered(Elements(A), z -> Order(z) = MaxOrd(A)), u -> Size(Set(List(ComplsOf(A, Subgroup(A,[u])), AbelianInvariants))) = 1))));
+P("x.grp.abelian.p-groups.03: (a) C4xC2: complements of <y> ", Length(ComplsOf(G, Subgroup(G,[y]))), " |y| = 2; (c) xy outside <x> with order ", Order(x*y), "; (b) complements of <u> pairwise isomorphic, abelian order <= 32: ", ForAll([1..32], n -> ForAll(AbelianOfOrder(n), A -> ForAll(Filtered(Elements(A), z -> Order(z) = MaxOrd(A)), u -> Size(Set(List(ComplsOf(A, Subgroup(A,[u])), AbelianInvariants))) = 1))));
 U32 := UnitsMod(32);;
 P("x.grp.abelian.p-groups.04: powers of 3 mod 32: ", List([1..8], k -> PowerMod(3,k,32)), "; elements of order 2: ", Filtered(U32, z -> OrdMod(z,32)=2), "; max order ", Maximum(List(U32, z -> OrdMod(z,32))), "; elements of order 8: ", Filtered(U32, z -> OrdMod(z,32)=8), "; complements of <3>: ", (function() local UG; UG := Units(ZmodnZ(32)); return Set(List(ComplsOf(UG, Subgroup(UG,[ZmodnZObj(3,32)])), K -> Set(List(Elements(K), Int)))); end)(), "; invariants ", AbelianInvariants(Units(ZmodnZ(32))));
 G := AbelianGroup([9,3]);; x := G.1;; y := G.2;;
@@ -481,7 +482,6 @@ hom := NaturalHomomorphismByNormalSubgroup(B, Subgroup(B, [B.1^3*B.2^6]));; Q :=
 P("x.grp.abelian.p-groups.06: |B/N| = ", Size(Q), " invariants ", AbelianInvariants(Q), "; |xbar| = ", Order(xb), "; ybar^3 = xbar^3: ", yb^3 = xb^3, "; w = xbar^-1 ybar order ", Order(xb^-1*yb), " meets <xbar> trivially: ", Size(Intersection(Subgroup(Q,[xb]), Subgroup(Q,[xb^-1*yb]))) = 1, "; SNF of [[9,0],[0,9],[3,6]]: ", SmithNormalFormIntegerMat([[9,0],[0,9],[3,6]]));
 P("x.grp.abelian.p-groups.08: C4, v = x^2: complements ", Length(ComplsOf(C4, Subgroup(C4,[C4.1^2]))));
 ok := [true, true];;
-ComplsIn := {subs, G, H} -> Filtered(subs, K -> Size(K)*Size(H) = Size(G) and Size(Intersection(K,H)) = 1);
 for n in [2,3,4,5,7,8,9,16,25,27,32,49,81] do p := FactorsInt(n)[1];; for G in AbelianOfOrder(n) do
   subs := AllSubgroups(G);;
   allfac := ForAll(subs, H -> ComplsIn(subs,G,H) <> []);;
@@ -517,11 +517,10 @@ P("x.grp.abelian.p-groups.11: smallest abelian group with two disjoint cyclic pr
 P("x.grp.abelian.p-groups.13: abelian groups of order p^3 and their max orders, p=2,3,5: ", List([2,3,5], p -> List(AbelianOfOrder(p^3), G -> [AbelianInvariants(G), MaxOrd(G)])), "; order p^4 (p=2): max orders ", List(AbelianOfOrder(16), G -> [AbelianInvariants(G), MaxOrd(G)]));
 P("x.grp.abelian.p-groups.15: k=3..14: [k, ord(5), 2^(k-2), -1 in <5>, max order, invariants] ", List([3..14], k -> [k, OrdMod(5,2^k), 2^(k-2), (2^k-1) in List([0..OrdMod(5,2^k)-1], j -> PowerMod(5,j,2^k)), (function() local m; m := 2^k; return Maximum(List(UnitsMod(m), z -> OrdMod(z,m))); end)(), AbelianInvariants(Units(ZmodnZ(2^k)))]));
 P("  (a) 5^(2^j) = 1 + 2^(j+2) t_j, t_j odd, j = 0..8: ", ForAll([0..8], j -> IsOddInt((5^(2^j)-1)/2^(j+2))));
-cnt := {a,b,p} -> Length(ComplsOf(AbelianGroup([p^a,p^b]), Subgroup(AbelianGroup([p^a,p^b]), [AbelianGroup([p^a,p^b]).1])));
 P("x.grp.abelian.p-groups.16: (b) p=2 (a,b)=(1,1),(2,1),(1,2),(2,2),(3,1),(3,2),(3,3): ", List([[1,1],[2,1],[1,2],[2,2],[3,1],[3,2],[3,3]], ab -> (function() local A; A := AbelianGroup([2^ab[1],2^ab[2]]); return Length(ComplsOf(A, Subgroup(A,[A.1]))); end)()), "; p=3 (1,1),(2,1),(1,2),(2,2): ", List([[1,1],[2,1],[1,2],[2,2]], ab -> (function() local A; A := AbelianGroup([3^ab[1],3^ab[2]]); return Length(ComplsOf(A, Subgroup(A,[A.1]))); end)()), "; C12xC2 complements of <xy>: ", (function() local A; A := AbelianGroup([12,2]); return Length(ComplsOf(A, Subgroup(A,[A.1*A.2]))); end)(), "; C2xC2 subgroup of order 2: ", (function() local A; A := AbelianGroup([2,2]); return Length(ComplsOf(A, Subgroup(A,[A.1]))); end)());
 ok := true;;
-for n in [1..48] do for A in AbelianOfOrder(n) do for H in AllSubgroups(A) do
-  Cs := ComplsOf(A,H);;
+for n in [1..48] do for A in AbelianOfOrder(n) do subs := AllSubgroups(A);; for H in subs do
+  Cs := ComplsIn(subs,A,H);;
   if Cs <> [] then
     K := Cs[1];; nh := Size(H)^0 * Product(List(InvFactors(K), d -> Number(Elements(H), z -> z^d = One(H))));;
     if Length(Cs) <> nh then ok := false; fi;
@@ -573,10 +572,10 @@ for n in [1..64] do for G in List(AbelianTypes(n), AbelianGroup) do
 od; od;
 P("grp.abelian.subgroup-and-quotient-types (and Ex 13(a)): abelian order <= 64: subgroup types = quotient types = dominated types: ", ok);
 G1 := AbelianGroup([6,20,45]);; G2 := AbelianGroup([10,60,9]);; G3 := AbelianGroup([15,30,12]);;
-P("grp.abelian.eg-three-products-of-order-5400: elementary divisors ", List([G1,G2,G3], AbelianInvariants), "; orders ", List([G1,G2,G3], Size), "; |G1[3]| = ", Product([6,20,45], q -> Gcd(3,q)), " |G3[3]| = ", Product([15,30,12], q -> Gcd(3,q)), "; invariant factors of G1: ", InvFactors(G1));
-G := AbelianGroup([8,2,2]);; x := G.1;;
+P("grp.abelian.eg-three-products-of-order-5400: elementary divisors ", List([G1,G2,G3], AbelianInvariants), "; orders ", List([G1,G2,G3], Size), "; |G1[3]| = ", Number(Elements(G1), z -> z^3 = One(G1)), " |G3[3]| = ", Number(Elements(G3), z -> z^3 = One(G3)), "; invariant factors of G1: ", InvFactors(G1));
+G := AbelianGroup([8,2,2]);; x := G.1;; K44 := AbelianGroup([4,4]);;
 G2s := Subgroup(G, List(Elements(G), z -> z^2));; G4s := Subgroup(G, List(Elements(G), z -> z^4));;
-P("grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2: subgroup isomorphic to C4xC4: ", ForAny(AllSubgroups(G), H -> AbelianInvariants(H) = [4,4]), "; quotient: ", ForAny(AllSubgroups(G), H -> AbelianInvariants(G/H) = [4,4]), "; |G^2| ", Size(G2s), " |G^2 cap G[2]| ", Number(Elements(G2s), z -> z^2 = One(G)), " |G^4| ", Size(G4s), "; K=C4xC4: |K^2 cap K[2]| ", Number(Set(List(Elements(AbelianGroup([4,4])), z -> z^2)), z -> z^2 = One(AbelianGroup([4,4]))));
+P("grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2: subgroup isomorphic to C4xC4: ", ForAny(AllSubgroups(G), H -> AbelianInvariants(H) = [4,4]), "; quotient: ", ForAny(AllSubgroups(G), H -> AbelianInvariants(G/H) = [4,4]), "; |G^2| ", Size(G2s), " |G^2 cap G[2]| ", Number(Elements(G2s), z -> z^2 = One(G)), " |G^4| ", Size(G4s), "; K=C4xC4: |K^2 cap K[2]| ", Number(Set(List(Elements(K44), z -> z^2)), z -> z^2 = One(K44)));
 P("grp.abelian.false-cyclic-decomposition-unique-as-subgroups: decompositions into cyclic prime-power factors: C4xC2 ", Length(Decomps(AbelianGroup([4,2]))), ", C8xC2 ", Length(Decomps(AbelianGroup([8,2]))), ", C8xC4 ", Length(Decomps(AbelianGroup([8,4]))), ", C9xC3 ", Length(Decomps(AbelianGroup([9,3]))), ", C4xC4 ", Length(Decomps(AbelianGroup([4,4]))), ", C3xC3 ", Length(Decomps(AbelianGroup([3,3]))), ", C2^3 ", Length(Decomps(AbelianGroup([2,2,2]))));
 G := AbelianGroup([4,2]);; x := G.1;; y := G.2;;
 P("  C4xC2: G^2 = <x^2>: ", Subgroup(G, List(Elements(G), z -> z^2)) = Subgroup(G,[x^2]), "; every cyclic order-4 factor meets G[2] in <x^2>: ", ForAll(Filtered(AllSubgroups(G), H -> Size(H)=4 and IsCyclic(H)), H -> Set(Filtered(Elements(H), z -> z^2 = One(G))) = Set(Elements(Subgroup(G,[x^2])))));

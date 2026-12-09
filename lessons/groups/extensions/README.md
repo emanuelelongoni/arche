@@ -53,3 +53,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 |---|---:|---|
 | `10-representations-and-maschke.md` | 19 | not yet attacked |
 | `11-characters.md` | 18 | not yet attacked |
+| `12-mixed-sheet.md` | 23 | not yet attacked |

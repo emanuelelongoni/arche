@@ -3,7 +3,8 @@
 # Run: timeout 900 gap -q homomorphisms.g < /dev/null
 # Conventions (see README.md): the lessons compose permutations right to left,
 # so the lesson's product s t is GAP's t*s; we write L(s,t) for it.
-# The lesson's g x g^-1 is GAP's x^(g^-1). D_n has order 2n: DihedralGroup(2*n).
+# The lesson's g x g^-1 of permutations is L(g,x,g^-1) = GAP's x^g; for matrix
+# groups it is g*x*g^-1. D_n has order 2n: DihedralGroup(2*n).
 
 lastP := Runtime();
 P := function(id, label, val)
@@ -619,7 +620,7 @@ P("x.grp.homs.correspondence.13", "sweep |G|<=32: s(G) >= s(N)+s(G/N)-1 with equ
 C82 := AbelianGroup([8,2]); c8a := C82.1; c8b := C82.2;
 P("x.grp.homs.correspondence.15", "C8xC2, N=<b>: subgroups containing N (orders), chain?, G cyclic?",
   [List(Filtered(AllSubgroups(C82), H->IsSubset(H,Subgroup(C82,[c8b]))), Size), IsCyclic(C82)]);
-P("x.grp.homs.correspondence.15", "sweep |G|<=64 (excluding 64? no): quotients whose subgroups form a 4-chain are cyclic of order p^3",
+P("x.grp.homs.correspondence.15", "sweep |G|<=48 (candidates for G/N): groups whose 4 subgroups form a chain but which are not cyclic of order p^3: count",
   Number(Concatenation(List([1..48], AllSmallGroups)), G->Length(AllSubgroups(G))=4 and ForAll(Combinations(AllSubgroups(G),2), p->IsSubset(p[1],p[2]) or IsSubset(p[2],p[1])) and not (IsCyclic(G) and IsPrimePowerInt(Size(G)) and Length(Factors(Size(G)))=3)));
 P("x.grp.homs.correspondence.16", "A4: missing divisors of 12 as subgroup orders", Difference(DivisorsInt(12), Set(List(AllSubgroups(A4), Size))));
 P("x.grp.homs.correspondence.17", "p-groups |G|<=32 (p^n): chain of normal subgroups of each order p^k exists (normal subgroup of every order): failures",

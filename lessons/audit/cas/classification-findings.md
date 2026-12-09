@@ -1,8 +1,8 @@
 # classification: findings
 
-Cluster: `lessons/groups/classification/`, lessons 01 to 11. The GAP code is `classification.g` in this directory. Run it from here with `timeout 900 gap -q classification.g < /dev/null`. The last full run took 127 s and exited with code 0. While GAP reads the file it prints one "Unbound global variable" syntax warning, for line 107, in the lesson 02 section. It comes from a loop variable that is used inside a function, and it does no harm.
+Cluster: `lessons/groups/classification/`, lessons 01 to 11. The GAP code is `classification.g` in this directory. Run it from here with `timeout 900 gap -q classification.g < /dev/null`. The last full run took 232 s of wall time (102 s of CPU time; other GAP jobs shared the machine) and exited with code 0. While GAP reads the file it prints one "Unbound global variable" syntax warning, for line 107, in the lesson 02 section. It comes from a loop variable that is used inside a function, and it does no harm.
 
-**Summary.** No discrepancy was found in any of the eleven lessons. Every value GAP printed agrees with the lesson text once the lesson's own conventions are applied: 381 check lines in total. All eleven `checks/*.py` scripts run and pass. No literal value that was compared disagrees with its lesson. Three units are marked `script` although no `done()` label in the scripts names them. Their concrete content is asserted under the parent theorem's label, so this is a bookkeeping note and not a discrepancy (see "Script disagreements").
+**Summary.** No discrepancy was found in any of the eleven lessons. Every value GAP printed agrees with the lesson text once the lesson's own conventions are applied: 380 check lines in total. All eleven `checks/*.py` scripts run and pass. No literal value that was compared disagrees with its lesson. Three units are marked `script` although no `done()` label in the scripts names them. Their concrete content is asserted under the parent theorem's label, so this is a bookkeeping note and not a discrepancy (see "Script disagreements").
 
 **How to read the counts.**
 
@@ -35,7 +35,7 @@ Cluster: `lessons/groups/classification/`, lessons 01 to 11. The GAP code is `cl
 
 **Script disagreements.** The 11 `checks/*.py` scripts were read only after the claims had been taken. All of them run and pass (`python3 -I`, longest 67 s for `orders_16_to_31.py`).
 
-- Their literal expected values were compared with the GAP output. This covered every assertion against a literal list, set or number of two or more digits in all eleven scripts. Examples:
+- Their literal expected values were compared with the GAP output. This covered every assertion in the eleven scripts against a literal list or set, or against a number of two or more digits. Single-digit comparisons were not all read. In `simple_up_to_200.py`, `list_up_to_15.py`, `invariants.py` and `orders_up_to_7.py`, every assertion with a literal was read. Examples:
   - the order-30 and order-42 tables in `order_30.py`;
   - the order statistics of the groups of order 20 in `order_12_complete.py` and `orders_4p_p2q.py`;
   - the counts $|\mathrm{Aut}(Q_8)| = 24$ and $|\mathrm{Aut}(D_4)| = 8$ in `order_8.py`;
@@ -56,8 +56,8 @@ Cluster: `lessons/groups/classification/`, lessons 01 to 11. The GAP code is `cl
   - the lesson's differences (423,164,062 and 1,867) and its percentage (99.2) are consistent.
 - **Reported literature.** The Higman–Sims growth rate (lesson 10) and the history and dates (lesson 01) are not CAS-checkable.
 - **Geometry.** In lesson 06, Exercise 11(c) (the rotations of the tetrahedron) was not modelled geometrically. The answer, $A_4$, rests on the lesson's argument; GAP checked only that $A_4$ is the one subgroup of order 12 in $S_4$.
-- **Run time.** No computation was dropped for running too long. To keep the run short, though:
-  - one test in lesson 07 was replaced. The test whether $\langle a, b \mid a^2, b^2 \rangle$ is finite does not terminate (coset enumeration of an infinite group). It was replaced by the lesson's own argument: the group maps onto $D_n$ for $n = 3, \dots, 12$;
+- **Lesson 07, `false-relations-hold-so-isomorphic`: whether $\langle a, b \mid a^2, b^2 \rangle$ is infinite.** GAP's finiteness test did not terminate (coset enumeration of an infinite group), so that computation was dropped. What was checked instead is the lesson's own argument for $n = 3, \dots, 12$ only: the group maps onto $D_n$.
+- **Run time.** No other computation was dropped. To keep the run short:
   - the sweep of lesson 01, Exercise 13(a), was limited to abelian groups of order at most 100;
   - the simple-group sweep of lesson 11 took the non-solvable groups of each order $\le 1000$ from the library's solvability filter.
 
@@ -205,7 +205,7 @@ Checked: 59 claims in 28 units. Not CAS-checkable: 5 units:
 | order-up-to-15, eg-table-up-to-15 | gnu(1..15), total 28; every row: order statistics, centre, class equation | as stated | agrees |
 | order-statistics-complete-up-to-15, solutions-of-x-to-the-d-in-abelian | no two groups of order $\le 15$ share order statistics; $s_d(G)$ divides $\lvert G \rvert$ (abelian, $\le 100$) | as stated | agrees |
 | eg-recognise-from-order-statistics, -class-equation, -presentation | $A_4$ from 8 elements of order 3; $D_5$ from $1+2+2+5$; $\langle a, b \mid a^2, b^2, (ab)^5 \rangle$ is $D_5$ | as stated | agrees |
-| false statements | equal class equations ($C_4$/$V_4$, $D_4$/$Q_8$, $D_6$/$\mathrm{Dic}_3$); $C_4 \rtimes C_4$ vs $C_2 \times Q_8$ (squares 3, 2); $\langle a, b \mid a^2, b^2 \rangle$ maps onto every $D_n$ | as stated | agrees |
+| false statements | equal class equations ($C_4$/$V_4$, $D_4$/$Q_8$, $D_6$/$\mathrm{Dic}_3$); $C_4 \rtimes C_4$ vs $C_2 \times Q_8$ (squares 3, 2); $\langle a, b \mid a^2, b^2 \rangle$ maps onto $D_n$ for $n = 3..12$ (infiniteness itself not checked) | as stated | agrees |
 | Ex 1–11, 13–16 | Ex 2: 15 cyclic, 20 abelian, 8 non-abelian; Ex 5: 4 classes give $C_4, V_4, D_5, A_4$, 5 classes give $C_5, D_4, Q_8, D_7$; Ex 7: $\mathrm{Aut}(V_4) = S_3$, $\mathrm{Aut}(C_{15}) = C_4 \times C_2$, $\mathrm{Inn}(Q_8) = V_4$, $\mathrm{Inn}(D_6) = S_3$; Ex 8: $\mathrm{Aut}(S_3) = S_3$, $\mathrm{Aut}(D_4) = D_4$; Ex 15: squares 4, 3, 2 and subgroup counts | as stated | agrees |
 
 ### Discrepancies
@@ -261,7 +261,10 @@ None.
 
 ## 10-orders-16-to-31-and-counting.md
 
-Checked: 29 claims in 29 units. Not CAS-checkable: 7 units, all of them proofs. Their concrete numbers (the product rule of $H_3$, $84 \equiv 3 \pmod 9$, the assembly 36 + 14 + 15) are recomputed under the theorem lines.
+Checked: 28 claims in 28 units. Not CAS-checkable: 8 units:
+
+- 7 proofs. Their concrete numbers (the product rule of $H_3$, $t^3 \equiv 1 \pmod 9$ giving $1, 4, 7$, $84 \equiv 3 \pmod 9$, the assembly 36 + 14 + 15) are recomputed under the theorem lines.
+- Exercise 3 (fill-step). GAP prints a line for it, but the identity holds by the definition of $\varphi$, so the line cannot fail and is not counted.
 
 | Unit | Claim | GAP | Verdict |
 |---|---|---|---|
@@ -274,7 +277,7 @@ Checked: 29 claims in 29 units. Not CAS-checkable: 7 units, all of them proofs. 
 | eg-why-powers-of-two | 257; 117; 151; 15 primes; partitions 1, 2, 3, 5, 7; gnu($2^k$) 1, 2, 5, 14, 51 | identical | agrees (growth rate not checkable) |
 | four false statements | composite $n \le 50$ with one group: 15, 33, 35; $H_3$ is the smallest non-abelian group of exponent 3; complements in $H_3$ and $C_9 \rtimes C_3$; 13 and 4 subgroups of order 3; the $p$-th power map is a homomorphism ($p = 3, 5, 7$); orders 4, 9, 45 | as stated | agrees |
 | Ex 1, 2, 4–9 | 4, 3, 2, 5, 2 abelian groups; 9, 1, 7 involutions; gnu(561) = 1, gnu(2015) = 2; Ex 5 pair (squares 2 vs 3); nineteen $n$; Sylow 3-subgroup of $GL_3(\mathbb{F}_3)$ is $H_3$ (order 11232); gnu(15), gnu(30) = 1, 4 | as stated | agrees |
-| Ex 3, 10, 11, 12, 13, 14, 15 | Ex 10 arithmetic; gnu(2n) ≥ gnu(n) + 1 (odd $n \le 499$); six groups of order 32 with an element of order 16, involutions 17, 9, 3, 1; the Ex 14 table and the order-50 classes 3 and 2; $G(\beta)$ gives $C_4 \times C_2$, $D_4$, $Q_8$, $C_2^3$, and at order 16 exactly the 8 groups of exponent dividing 4 | as stated | agrees |
+| Ex 10, 11, 12, 13, 14, 15 | Ex 10 arithmetic; gnu(2n) ≥ gnu(n) + 1 (odd $n \le 499$); six groups of order 32 with an element of order 16, involutions 17, 9, 3, 1; the Ex 14 table and the order-50 classes 3 and 2; $G(\beta)$ gives $C_4 \times C_2$, $D_4$, $Q_8$, $C_2^3$, and at order 16 exactly the 8 groups of exponent dividing 4 | as stated | agrees |
 
 On Exercise 5: GAP finds a second pair of order-16 groups with the same order statistics and centre order, [16,3] and [16,13] ($C_4 \circ D_4$). The exercise asks for one pair, so this is not a discrepancy.
 

@@ -55,3 +55,4 @@ These lessons were written by a writer only, on the owner's instruction that att
 | Lesson | Exercises | Attack |
 |---|---:|---|
 | `13-coprime-orders.md` | 20 | not yet attacked |
+| `14-cyclic-by-counting.md` | 21 | not yet attacked |

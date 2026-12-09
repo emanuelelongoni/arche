@@ -160,3 +160,147 @@ P("x.tech.count-two-ways.15", "[p,n, #order p, #order p^(n-1), (p^n-1)/(p-1)]",
   List([[2,1],[3,1],[5,1],[2,2],[2,3],[2,4],[3,2],[3,3],[5,2]], x -> [x[1], x[2],
      Length(SubsOfOrder(ElementaryAbelianGroup(x[1]^x[2]), x[1])), Length(SubsOfOrder(ElementaryAbelianGroup(x[1]^x[2]), x[1]^(x[2]-1))), (x[1]^x[2]-1)/(x[1]-1)]));
 TIME();
+
+Print("\n##### define-on-generators-and-check-relations.md\n");
+# explicit D_n: r = (1..n), s = i -> -i  (points 0..n-1 as 1..n)
+Rn := n -> PermList(List([0..n-1], i -> (i+1) mod n + 1));
+Sn_ := n -> PermList(List([0..n-1], i -> (-i) mod n + 1));
+IsHomByImgs := function(G, H, gens, imgs) return GroupHomomorphismByImages(G, H, gens, imgs) <> fail; end;
+r6 := Rn(6); s6 := Sn_(6); D6e := Group(r6, s6);
+rho := (1,2,3); sig := (1,2);
+phi := GroupHomomorphismByImages(D6e, S3, [r6, s6], [rho, sig]);
+P("define-on-generators problem 1", "lesson sigma*rho; relator values rho^6, sigma^2, sigma rho sigma rho; hom exists; onto; kernel = {e,r^3}",
+  [LP([sig, rho]), rho^6, sig^2, LP([sig, rho, sig, rho]), phi <> fail, Image(phi) = S3, Set(Kernel(phi)) = Set([(), r6^3])]);
+P("define-on-generators problem 2", "2^3 mod 7; 3^3 mod 7", [2^3 mod 7, 3^3 mod 7]);
+# Z/7 x| C3 with (x,h)(y,k) = (x + 2^h y, h+k)
+sdp := function(a, b) return [(a[1] + 2^a[2]*b[1]) mod 7, (a[2]+b[2]) mod 3]; end;
+P("define-on-generators problem 2", "(0,b)(1,e); (1,e)(0,b)", [sdp([0,1],[1,0]), sdp([1,0],[0,1])]);
+Q8hits := function(G) return ForAny(G, a -> Order(a) = 4 and ForAny(G, b -> not b in Group(a) and b^2 = a^2 and b*a*b^-1 = a^-1)); end;
+P("define-on-generators problem 3", "groups of order 8 containing such a, b", List(Filtered(AllSmallGroups(8), Q8hits), StructureDescription));
+P("tech.define-on-generators-and-check-relations.eg-homs-out-of-a-cyclic-group", "#h in S4 with h^4=e; #homs C4->S4; #h in S3, h^4=e; h^6=e; #homs C2xC2->S3",
+  [Number(S4, h -> IsOne(h^4)), Length(AllHomomorphisms(CyclicGroup(4), S4)), Number(S3, h -> IsOne(h^4)), Number(S3, h -> IsOne(h^6)),
+   Length(AllHomomorphisms(ElementaryAbelianGroup(4), S3))]);
+res := [];
+for n in [3..12] do for m in [3..n] do
+  f := GroupHomomorphismByImages(Group(Rn(n), Sn_(n)), Group(Rn(m), Sn_(m)), [Rn(n), Sn_(n)], [Rn(m), Sn_(m)]);
+  ok := (f <> fail);
+  if ok <> (n mod m = 0) then Add(res, [n, m, "exists?"]); fi;
+  if ok and (Size(Kernel(f)) <> n/m or Kernel(f) <> Group(Rn(n)^m)) then Add(res, [n, m, "kernel"]); fi;
+od; od;
+P("tech.define-on-generators-and-check-relations.eg-dihedral-onto-a-smaller-dihedral", "3<=m<=n<=12: failures of (hom r->rho,s->sigma exists iff m|n, kernel <r^m> of order n/m)", res);
+P("tech.define-on-generators-and-check-relations.eg-dihedral-onto-a-smaller-dihedral", "D6->D4: rho^6 = rho^2 <> e", [Rn(4)^6 = Rn(4)^2, IsOne(Rn(4)^2)]);
+res := [];
+for m in [2..30] do for n in [1..8] do for t in Filtered([1..m], t -> Gcd(t, m) = 1) do
+  G := CyclicGroup(IsPermGroup, n); A := Group(PermList(List([0..m-1], x -> (t*x) mod m + 1)));
+  mu := PermList(List([0..m-1], x -> (t*x) mod m + 1));
+  if (IsHomByImgs(G, SymmetricGroup(m), GeneratorsOfGroup(G){[1..Minimum(1, Length(GeneratorsOfGroup(G)))]}, [mu]{[1..Minimum(1, Length(GeneratorsOfGroup(G)))]})
+       or n = 1 and IsOne(mu)) <> (PowerMod(t, n, m) = 1) then Add(res, [m, n, t]); fi;
+od; od; od;
+P("tech.define-on-generators-and-check-relations.eg-the-action-behind-a-semidirect-product", "m<=30, n<=8: failures of (b->mu_t extends iff t^n=1 mod m)", res);
+P("tech.define-on-generators-and-check-relations.eg-the-action-behind-a-semidirect-product", "2^3 mod 7, 2^4 mod 5, 3^3 mod 7; nonabelian groups of order 20 with Z5 normal and C4 acting by 2",
+  [2^3 mod 7, 2^4 mod 5, 3^3 mod 7, IdGroup(Group(PermList(List([0..4], x -> (x+1) mod 5 + 1)), PermList(List([0..4], x -> (2*x) mod 5 + 1))))]);
+Q8 := QuaternionGroup(IsPermGroup, 8);
+o4 := Filtered(AsList(Q8), x -> Order(x) = 4);
+P("tech.define-on-generators-and-check-relations.eg-automorphisms-of-q8", "|Aut(Q8)|; |Inn(Q8)|; #pairs (u,v) of order 4 with v<>u^{+-1}; #such pairs giving a hom (i,j)->(u,v)",
+  [Size(AutomorphismGroup(Q8)), Size(InnerAutomorphismsAutomorphismGroup(AutomorphismGroup(Q8))),
+   Number(Cartesian(o4, o4), x -> x[2] <> x[1] and x[2] <> x[1]^-1),
+   Number(Cartesian(o4, o4), x -> x[2] <> x[1] and x[2] <> x[1]^-1 and IsHomByImgs(Q8, Q8, [o4[1], First(o4, y -> y <> o4[1] and y <> o4[1]^-1)], x))]);
+res := [];
+for n in [1..10] do
+  F := FreeGroup("r", "s"); Gp := F / [F.1^n, F.2^2, F.2*F.1*F.2*F.1];
+  F2 := FreeGroup("u", "v"); Hp := F2 / [F2.1^2, F2.2^2, (F2.1*F2.2)^n];
+  Add(res, [n, Size(Gp), Size(Hp), IsHomByImgs(Gp, Hp, GeneratorsOfGroup(Gp), [Hp.1*Hp.2, Hp.2]) and IsHomByImgs(Hp, Gp, GeneratorsOfGroup(Hp), [Gp.1*Gp.2, Gp.2])]);
+od;
+P("tech.define-on-generators-and-check-relations.eg-two-presentations-of-dn", "n=1..10: [n, |<r,s|r^n,s^2,srsr>|, |<u,v|u^2,v^2,(uv)^n>|, maps r->uv,s->v and u->rs,v->s are homs]", res);
+res := [];
+for n in [2..6] do
+  F := FreeGroup(n-1); g := GeneratorsOfGroup(F);
+  rels := Concatenation(List(g, x -> x^2), List([1..n-2], i -> (g[i]*g[i+1])^3),
+           Concatenation(List([1..n-1], i -> List([i+2..n-1], j -> (g[i]*g[j])^2))));
+  Gp := F / rels;
+  Add(res, [n, Size(Gp), Factorial(n), ForAll(rels, w -> IsEvenInt(Length(w))),
+     IsHomByImgs(Gp, SymmetricGroup(n), GeneratorsOfGroup(Gp), List([1..n-1], i -> (i, i+1)))]);
+od;
+P("tech.define-on-generators-and-check-relations.eg-sign-from-a-presentation", "n=2..6: [n, |Coxeter presentation|, n!, all relators of even length, s_i->(i,i+1) hom]", res);
+a := (1,2); b := (1,2,3);
+P("tech.define-on-generators-and-check-relations.false-some-relations-are-enough", "lesson ab in S3; order; #homs S3->C3; a->0,b->1 hom?",
+  [LP([a, b]), Order(LP([a, b])), Length(AllHomomorphisms(S3, CyclicGroup(3))), IsHomByImgs(S3, Cy(3), [a, b], [(), (1,2,3)])]);
+F := FreeGroup("a", "b"); Gab := F / [F.1^2, F.2^3];
+P("tech.define-on-generators-and-check-relations.false-some-relations-are-enough", "<a,b|a^2,b^3> -> A4 by (12)(34),(123) is hom, onto; order of product of images; (12),(13) commute?",
+  [IsHomByImgs(Gab, A4, GeneratorsOfGroup(Gab), [(1,2)(3,4), (1,2,3)]), Group((1,2)(3,4), (1,2,3)) = A4, Order((1,2)(3,4)*(1,2,3)), (1,2)*(1,3) = (1,3)*(1,2)]);
+V4 := ElementaryAbelianGroup(IsPermGroup, 4); Vg := GeneratorsOfGroup(V4);
+P("tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective", "V4 -> C2, a,b -> c: hom; kernel size",
+  [IsHomByImgs(V4, Cy(2), Vg, [(1,2), (1,2)]), Size(Kernel(GroupHomomorphismByImages(V4, Cy(2), Vg, [(1,2), (1,2)])))]);
+Q8i := o4[1]; Q8j := First(o4, y -> y <> Q8i and y <> Q8i^-1);
+P("tech.define-on-generators-and-check-relations.false-relations-up-to-the-centre", "C2 -> C4, a -> g a hom?; i^2, j^2, (ij)^2 equal -1 (central, nontrivial); V4 -> Q8 by i,j hom?; #homs V4->Q8; their images in Z(Q8); Q8/Z iso V4",
+  [IsHomByImgs(Cy(2), Cy(4), [(1,2)], [(1,2,3,4)]), [Q8i^2, Q8j^2, (Q8i*Q8j)^2] = List([1..3], x -> Q8i^2) and Q8i^2 in Centre(Q8) and not IsOne(Q8i^2),
+   IsHomByImgs(V4, Q8, Vg, [Q8i, Q8j]), Length(AllHomomorphisms(V4, Q8)), ForAll(AllHomomorphisms(V4, Q8), f -> IsSubgroup(Centre(Q8), Image(f))),
+   IdGroup(Q8/Centre(Q8)) = IdGroup(V4)]);
+F := FreeGroup("a", "b");
+P("define-on-generators near free basis", "a->(12), b->(123): from <a,b|a^2,b^3,(ab)^2> iso? ; from C2xC3 hom?",
+  [IsBijective(GroupHomomorphismByImages(F/[F.1^2, F.2^3, (F.1*F.2)^2], S3, [F.1, F.2], [(1,2), (1,2,3)])),
+   IsHomByImgs(F/[F.1^2, F.2^3, Comm(F.1, F.2)], S3, [F.1, F.2], [(1,2), (1,2,3)])]);
+P("define-on-generators near pin-down", "#homs Q8 -> C4", Length(AllHomomorphisms(Q8, CyclicGroup(4))));
+P("define-on-generators near semidirect", "every nontrivial subgroup of Q8 contains Z(Q8)",
+  ForAll(AllSubgroups(Q8), U -> Size(U) = 1 or IsSubgroup(U, Centre(Q8))));
+P("x.tech.define-on-generators-and-check-relations.01", "#homs D5 -> C2; D6 -> C2", [Length(AllHomomorphisms(Dn(5), Cy(2))), Length(AllHomomorphisms(Dn(6), Cy(2)))]);
+P("x.tech.define-on-generators-and-check-relations.02", "n=2..7: <(12), (1..n)> = S_n", List([2..7], n -> Group((1,2), PermList(Concatenation([2..n],[1]))) = SymmetricGroup(n)));
+P("x.tech.define-on-generators-and-check-relations.03", "t^4 mod 13 for t=1..6; t with t^4=1; nonabelian SDPs among them",
+  [List([1..6], t -> t^4 mod 13), Filtered([1..12], t -> PowerMod(t, 4, 13) = 1),
+   Number(Filtered([1..12], t -> PowerMod(t, 4, 13) = 1), t -> not IsAbelian(Group(PermList(List([0..12], x -> (x+1) mod 13 + 1)), PermList(List([0..12], x -> (t*x) mod 13 + 1)))))]);
+P("x.tech.define-on-generators-and-check-relations.04", "#homs S4 -> C4; # onto; image sizes", [Length(AllHomomorphisms(S4, CyclicGroup(4))),
+   Number(AllHomomorphisms(S4, CyclicGroup(4)), f -> Size(Image(f)) = 4), Set(AllHomomorphisms(S4, CyclicGroup(4)), f -> Size(Image(f)))]);
+P("x.tech.define-on-generators-and-check-relations.05", "lesson ab for a=(12)(34), b=(123); (ab)^3; #homs A4 -> C2; <a,b|a^2,b^3,(ab)^3> order",
+  [LP([(1,2)(3,4), (1,2,3)]), LP([(1,2)(3,4), (1,2,3)])^3, Length(AllHomomorphisms(A4, Cy(2))), Size(F/[F.1^2, F.2^3, (F.1*F.2)^3])]);
+P("x.tech.define-on-generators-and-check-relations.07", "nonabelian groups of order 6 iso S3", List(Filtered(AllSmallGroups(6), G -> not IsAbelian(G)), G -> Iso(G, S3)));
+P("x.tech.define-on-generators-and-check-relations.08", "|Aut(S3)|; |Z(S3)|; |C(123)|", [Size(AutomorphismGroup(S3)), Size(Centre(S3)), Size(Centralizer(S3, (1,2,3)))]);
+one := One(GF(3)); Am := [[0,-1],[1,0]]*one; Bm := [[1,1],[1,-1]]*one;
+P("x.tech.define-on-generators-and-check-relations.09", "det A, det B; A^2 = -I; B^2 = -I; BA; A^-1 B; BAB^-1 = A^-1; |<A,B>|; <A,B> iso Q8; |SL2(3)|",
+  [DeterminantMat(Am), DeterminantMat(Bm), Am^2 = -Am^0, Bm^2 = -Am^0, Bm*Am, Am^-1*Bm, Bm*Am*Bm^-1 = Am^-1, Size(Group(Am, Bm)),
+   Iso(Group(Am, Bm), Q8), Size(SL(2,3))]);
+phi := GroupHomomorphismByImages(Q8, Q8, [Q8i, Q8j], [Q8j, Q8i*Q8j]);
+P("x.tech.define-on-generators-and-check-relations.11", "a->b, b->ab: hom; bijective; order; a->b, b->b^-1 hom?",
+  [phi <> fail, IsBijective(phi), Order(phi), IsHomByImgs(Q8, Q8, [Q8i, Q8j], [Q8j, Q8j^-1])]);
+phi := GroupHomomorphismByImages(S4, S3, [(1,2), (2,3), (3,4)], [(1,2), (2,3), (1,2)]);
+P("x.tech.define-on-generators-and-check-relations.12", "(a) lesson t1t2, t2t3; hom; onto; kernel. (b) #homs S5 onto S3; orders of normal subgroups of S5",
+  [LP([(1,2), (2,3)]), LP([(2,3), (1,2)]), phi <> fail, Image(phi) = S3, Kernel(phi) = Group((1,2)(3,4), (1,3)(2,4)),
+   Number(AllHomomorphisms(S5, S3), f -> Size(Image(f)) = 6), List(NormalSubgroups(S5), Size)]);
+S7 := SymmetricGroup(7);
+P("x.tech.define-on-generators-and-check-relations.13", "Q8 regular rep in S8 faithful; Sylow 2 of S7: order, contains a Q8?",
+  [IsInjective(RegularActionHomomorphism(Q8)), Size(SylowSubgroup(S7, 2)), ForAny(AllSubgroups(SylowSubgroup(S7, 2)), U -> Size(U) = 8 and IdGroup(U) = [8,4])]);
+bad := 0;
+for n in [2..32] do for G in AllSmallGroups(n) do
+  inv := Filtered(AsList(G), x -> Order(x) = 2);
+  for s in inv do for t in inv do if s <> t then
+    U := Subgroup(G, [s, t]); k := Order(s*t);
+    if Size(U) <> 2*k or k < 2 or (k >= 3 and IdGroup(U) <> IdGroup(DihedralGroup(2*k))) or (k = 2 and IdGroup(U) <> [4,2]) then bad := bad + 1; fi;
+  fi; od; od; od; od;
+P("x.tech.define-on-generators-and-check-relations.14", "groups of order <=32, all pairs of distinct involutions s,t: failures of |<s,t>| = 2n, D_n / C2xC2", bad);
+res := [];
+for n in [3..8] do
+  r := Rn(n); s := Sn_(n); G := Group(r, s);
+  homs := Number(Cartesian([0..n-1], [0..n-1]), x -> IsHomByImgs(G, G, [r, s], [r^x[1], LP([r^x[2], s])]));
+  auts := Number(Cartesian([0..n-1], [0..n-1]), x -> IsHomByImgs(G, G, [r, s], [r^x[1], LP([r^x[2], s])]) and Gcd(x[1], n) = 1 and
+      Size(Group(r^x[1], LP([r^x[2], s]))) = 2*n);
+  imgsz := Set(Cartesian([0..n-1], [0..n-1]), x -> [Gcd(x[1], n), Size(Group(r^x[1], LP([r^x[2], s])))]);
+  Hol := SemidirectProduct(AutomorphismGroup(CyclicGroup(n)), CyclicGroup(n));
+  Add(res, [n, homs, auts, Size(AutomorphismGroup(G)), n*Phi(n), IdGroup(AutomorphismGroup(G)) = IdGroup(Hol), imgsz,
+     Size(AutomorphismGroup(G)) > Size(InnerAutomorphismsAutomorphismGroup(AutomorphismGroup(G))), Length(AllHomomorphisms(G, G))]);
+od;
+P("x.tech.define-on-generators-and-check-relations.15", "n=3..8: [n, #(i,j) extending, #automorphisms among them, |Aut D_n|, n phi(n), Aut iso Hol(C_n), set of [gcd(i,n), |image|], has outer auts, #End(D_n)]", res);
+# composition rule f_{i,j} f_{k,l} = f_{ik, il+j}, lesson order (apply f_{k,l} first); check n=5,6
+res := [];
+for n in [5, 6] do
+  r := Rn(n); s := Sn_(n); G := Group(r, s);
+  f := function(i, j) return GroupHomomorphismByImages(G, G, [r, s], [r^i, LP([r^j, s])]); end;
+  for i in [0..n-1] do for j in [0..n-1] do for k in [0..n-1] do for l in [0..n-1] do
+    if CompositionMapping(f(i, j), f(k, l)) <> f((i*k) mod n, (i*l+j) mod n) then Add(res, [n, i, j, k, l]); fi;
+  od; od; od; od;
+  # inner: conj by r^k (lesson g x g^-1 = x^g for perms)
+  for k in [0..n-1] do
+    if ConjugatorIsomorphism(G, (r^k)^-1) <> f(1, (2*k) mod n) then Add(res, ["conj r", n, k]); fi;
+    if ConjugatorIsomorphism(G, LP([r^k, s])^-1) <> f(n-1, (2*k) mod n) then Add(res, ["conj rs", n, k]); fi;
+  od;
+od;
+P("x.tech.define-on-generators-and-check-relations.15", "n=5,6: failures of the composition rule and of conj(r^k)=f_{1,2k}, conj(r^k s)=f_{-1,2k}", res);
+TIME();

@@ -20,6 +20,7 @@ Fix := function(g, X, act) return Number(X, x -> act(x, g) = x); end;
 SubsOfOrder := function(G, n) return Filtered(AllSubgroups(G), H -> Size(H) = n); end;
 NrSyl := function(G, p) return Size(ConjugacyClassSubgroups(G, SylowSubgroup(G, p))); end;
 Tm := Runtime();
+r := (); s := (); x := 0;
 TIME := function() Print("#time ", Runtime() - Tm, "\n"); Tm := Runtime(); end;
 
 Print("\n##### count-two-ways.md\n");
@@ -238,8 +239,8 @@ P("tech.define-on-generators-and-check-relations.false-relations-up-to-the-centr
    IdGroup(Q8/Centre(Q8)) = IdGroup(V4)]);
 F := FreeGroup("a", "b");
 P("define-on-generators near free basis", "a->(12), b->(123): from <a,b|a^2,b^3,(ab)^2> iso? ; from C2xC3 hom?",
-  [IsBijective(GroupHomomorphismByImages(F/[F.1^2, F.2^3, (F.1*F.2)^2], S3, [F.1, F.2], [(1,2), (1,2,3)])),
-   IsHomByImgs(F/[F.1^2, F.2^3, Comm(F.1, F.2)], S3, [F.1, F.2], [(1,2), (1,2,3)])]);
+  [function() local Fp; Fp := F/[F.1^2, F.2^3, (F.1*F.2)^2]; return IsBijective(GroupHomomorphismByImages(Fp, S3, GeneratorsOfGroup(Fp), [(1,2), (1,2,3)])); end(),
+   function() local Fp; Fp := F/[F.1^2, F.2^3, Comm(F.1, F.2)]; return IsHomByImgs(Fp, S3, GeneratorsOfGroup(Fp), [(1,2), (1,2,3)]); end()]);
 P("define-on-generators near pin-down", "#homs Q8 -> C4", Length(AllHomomorphisms(Q8, CyclicGroup(4))));
 P("define-on-generators near semidirect", "every nontrivial subgroup of Q8 contains Z(Q8)",
   ForAll(AllSubgroups(Q8), U -> Size(U) = 1 or IsSubgroup(U, Centre(Q8))));
@@ -283,7 +284,7 @@ for n in [3..8] do
   auts := Number(Cartesian([0..n-1], [0..n-1]), x -> IsHomByImgs(G, G, [r, s], [r^x[1], LP([r^x[2], s])]) and Gcd(x[1], n) = 1 and
       Size(Group(r^x[1], LP([r^x[2], s]))) = 2*n);
   imgsz := Set(Cartesian([0..n-1], [0..n-1]), x -> [Gcd(x[1], n), Size(Group(r^x[1], LP([r^x[2], s])))]);
-  Hol := SemidirectProduct(AutomorphismGroup(CyclicGroup(n)), CyclicGroup(n));
+  Hol := Group(Concatenation([Rn(n)], List(Filtered([1..n], u -> Gcd(u, n) = 1), u -> PermList(List([0..n-1], x -> (u*x) mod n + 1)))));
   Add(res, [n, homs, auts, Size(AutomorphismGroup(G)), n*Phi(n), IdGroup(AutomorphismGroup(G)) = IdGroup(Hol), imgsz,
      Size(AutomorphismGroup(G)) > Size(InnerAutomorphismsAutomorphismGroup(AutomorphismGroup(G))), Length(AllHomomorphisms(G, G))]);
 od;
@@ -298,9 +299,125 @@ for n in [5, 6] do
   od; od; od; od;
   # inner: conj by r^k (lesson g x g^-1 = x^g for perms)
   for k in [0..n-1] do
-    if ConjugatorIsomorphism(G, (r^k)^-1) <> f(1, (2*k) mod n) then Add(res, ["conj r", n, k]); fi;
-    if ConjugatorIsomorphism(G, LP([r^k, s])^-1) <> f(n-1, (2*k) mod n) then Add(res, ["conj rs", n, k]); fi;
+    if ConjugatorIsomorphism(G, r^k) <> f(1, (2*k) mod n) then Add(res, ["conj r", n, k]); fi;
+    if ConjugatorIsomorphism(G, LP([r^k, s])) <> f(n-1, (2*k) mod n) then Add(res, ["conj rs", n, k]); fi;
   od;
 od;
 P("x.tech.define-on-generators-and-check-relations.15", "n=5,6: failures of the composition rule and of conj(r^k)=f_{1,2k}, conj(r^k s)=f_{-1,2k}", res);
+TIME();
+
+Print("\n##### define-the-smallest-such-object.md\n");
+LComm := function(a, b) return LP([a, b, a^-1, b^-1]); end;   # lesson [a,b] = a b a^-1 b^-1, permutations
+# Problem 1: generated equivalence relation by union-find on 1..6
+cls := List([1..6], i -> [i]);
+for pr in [[1,2],[2,3],[4,5]] do
+  c1 := First(cls, c -> pr[1] in c); c2 := First(cls, c -> pr[2] in c);
+  if c1 <> c2 then cls := Concatenation(Filtered(cls, c -> c <> c1 and c <> c2), [Union(c1, c2)]); fi;
+od;
+P("define-the-smallest problem 1", "classes of the generated equivalence; number of equivalence relations on 6 points (Bell)", [Set(cls), Bell(6)]);
+P("define-the-smallest problem 2", "lesson [(12),(13)]; normal N of S4 with S4/N abelian (orders); derived subgroup",
+  [LComm((1,2), (1,3)), List(Filtered(NormalSubgroups(S4), N -> IsAbelian(S4/N)), Size), DerivedSubgroup(S4) = A4]);
+VS4 := Group((1,2)(3,4), (1,3)(2,4));
+Op := function(G, p) return Intersection(List(ConjugacyClassSubgroups(G, SylowSubgroup(G, p)), x -> x)); end;
+P("define-the-smallest problem 3", "S4: n_2; intersection of Sylow 2s = V; n_3; O_3; O_2(S3) (PCore)",
+  [NrSyl(S4, 2), Op(S4, 2) = VS4, NrSyl(S4, 3), Size(Op(S4, 3)), Size(PCore(S3, 2))]);
+bad := 0;
+for n in [2..100] do for G in AllSmallGroups(n) do for p in PrimeDivisors(n) do
+  O := Op(G, p);
+  if O <> PCore(G, p) then bad := bad + 1; fi;
+  # largest normal p-subgroup by brute force over normal subgroups
+  if not ForAll(Filtered(NormalSubgroups(G), N -> IsPGroup(N) and (Size(N) = 1 or PrimePGroup(N) = p)), N -> IsSubgroup(O, N)) then bad := bad + 1; fi;
+od; od; od;
+P("define-the-smallest problem 3", "groups of order 2..100: failures of (intersection of Sylow p = O_p, contains every normal p-subgroup)", bad);
+P("tech.define-the-smallest-such-object.eg-generated-subgroup", "<(123),(12)(34)> = A4; A4 has subgroup of order 6",
+  [Group((1,2,3), (1,2)(3,4)) = A4, ForAny(AllSubgroups(A4), U -> Size(U) = 6)]);
+r4 := Rn(4); s4 := Sn_(4); D4e := Group(r4, s4); r5 := Rn(5); s5 := Sn_(5); D5e := Group(r5, s5);
+P("tech.define-the-smallest-such-object.eg-normal-closure", "D4: lesson r s r^-1 = r^2 s; <s> normal?; normal closure of s = {e,s,r^2,r^2 s}; D5: conjugates of s; normal closure = D5",
+  [s4^r4 = LP([r4^2, s4]), IsNormal(D4e, Group(s4)), Set(NormalClosure(D4e, Group(s4))) = Set([(), s4, r4^2, LP([r4^2, s4])]),
+   Size(ConjugacyClass(D5e, s5)), NormalClosure(D5e, Group(s5)) = D5e]);
+H := Group((1,2,3,4), (1,3));
+P("tech.define-the-smallest-such-object.eg-core-two-ways", "S4: nr conjugates of D4; core = V; core of <(12)> in S3",
+  [Size(ConjugacyClassSubgroups(S4, H)), Core(S4, H) = VS4, Size(Core(S3, Group((1,2))))]);
+P("tech.define-the-smallest-such-object.eg-fitting-subgroup", "F(S4) = V; nilpotent normal subgroups of S4 (orders); |Z(A4)|, |Z(S4)|; F = O_2 O_3",
+  [FittingSubgroup(S4) = VS4, List(Filtered(NormalSubgroups(S4), IsNilpotentGroup), Size), Size(Centre(A4)), Size(Centre(S4)),
+   ClosureGroup(PCore(S4, 2), PCore(S4, 3)) = FittingSubgroup(S4)]);
+P("tech.define-the-smallest-such-object.eg-joins-in-the-subgroup-lattice", "S3, H=<(12)>, K=<(13)>: |H u K|, |HK|, join",
+  [Size(Union(AsList(Group((1,2))), AsList(Group((1,3))))), Size(Set(ListX(AsList(Group((1,2))), AsList(Group((1,3))), \*))), StructureDescription(Group((1,2), (1,3)))]);
+P("tech.define-the-smallest-such-object.eg-largest-quotient-killing-a-set", "normal subgroups of S4 containing (12)(34) (orders); normal closure = V; S4/V order, abelian",
+  [List(Filtered(NormalSubgroups(S4), N -> (1,2)(3,4) in N), Size), NormalClosure(S4, Group((1,2)(3,4))) = VS4, Size(S4/VS4), IsAbelian(S4/VS4)]);
+wit := [];
+for n in [2..12] do for G in AllSmallGroups(n) do
+  NN := Filtered(NormalSubgroups(G), N -> Size(N) > 1);
+  if not ForAny(NN, N -> ForAll(NN, M -> IsSubgroup(M, N))) then Add(wit, StructureDescription(G)); fi;
+od; od;
+P("tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup", "groups of order 2..12 with no smallest nontrivial normal subgroup", wit);
+P("tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup", "V4: order-2 subgroups normal, pairwise intersections trivial",
+  [List(Filtered(AllSubgroups(V4), U -> Size(U) = 2), U -> IsNormal(V4, U)), Set(Combinations(Filtered(AllSubgroups(V4), U -> Size(U) = 2), 2), x -> Size(Intersection(x[1], x[2])))]);
+wit := [];
+for n in [1..16] do for G in AllSmallGroups(n) do
+  AN := Filtered(NormalSubgroups(G), IsAbelian);
+  if not ForAny(AN, N -> ForAll(AN, M -> IsSubgroup(N, M))) then Add(wit, StructureDescription(G)); fi;
+od; od;
+P("tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup", "groups of order <=16 with no largest abelian normal subgroup", wit);
+AbN := Filtered(NormalSubgroups(D4e), IsAbelian);
+P("tech.define-the-smallest-such-object.false-largest-abelian-normal-subgroup", "D4: abelian normal subgroups (orders); join of <r> and {e,s,r^2,r^2 s}; S3 abelian normal subgroups (orders)",
+  [List(AbN, Size), Size(ClosureGroup(Group(r4), Group(s4, r4^2))), List(Filtered(NormalSubgroups(S3), IsAbelian), Size)]);
+c := (1,2,3,4); t := (1,3);
+P("x.tech.define-the-smallest-such-object.01", "lesson tct = c^-1; <c,t> elements; normal closure; conjugates of (13) number",
+  [LP([t, c, t]) = c^-1, LP([t, c, t]), Set(Group(c, t)) = Set([(), (1,2,3,4), (1,3)(2,4), (1,4,3,2), (1,3), (2,4), (1,2)(3,4), (1,4)(2,3)]),
+   NormalClosure(S4, Group(c, t)) = S4, Size(ConjugacyClass(S4, (1,3)))]);
+U := Union(List(ConjugacyClassSubgroups(S3, Group((1,2))), AsList));
+P("x.tech.define-the-smallest-such-object.02", "S3: union of conjugates of <(12)>; size; generates; nonabelian groups of order <6",
+  [U, Size(U), Group(U) = S3, Number(Concatenation(List([1..5], AllSmallGroups)), G -> not IsAbelian(G))]);
+Opp := function(G, p) local NN; NN := Filtered(NormalSubgroups(G), N -> Size(N) mod p <> 0); return First(NN, N -> ForAll(NN, M -> IsSubgroup(N, M))); end;
+r6 := Rn(6); s6 := Sn_(6); D6e := Group(r6, s6);
+P("x.tech.define-the-smallest-such-object.04", "D6: O_2' = <r^2>, O_3' = <r^3>; A4: |O_2'|, O_3' = V; #elts of D6 of order prime to 3",
+  [Opp(D6e, 2) = Group(r6^2), Opp(D6e, 3) = Group(r6^3), Size(Opp(A4, 2)), Opp(A4, 3) = Group((1,2)(3,4), (1,3)(2,4)), Number(D6e, x -> Order(x) mod 3 <> 0)]);
+bad := 0; for n in [2..60] do for G in AllSmallGroups(n) do for p in PrimeDivisors(n) do if Opp(G, p) = fail then bad := bad + 1; fi; od; od; od;
+P("x.tech.define-the-smallest-such-object.04", "groups of order 2..60, p | n: no largest normal subgroup of order prime to p", bad);
+P("x.tech.define-the-smallest-such-object.05", "#homs A4 -> C6; S4 -> C6", [Length(AllHomomorphisms(A4, CyclicGroup(6))), Length(AllHomomorphisms(S4, CyclicGroup(6)))]);
+P("x.tech.define-the-smallest-such-object.06", "V4: union of two order-2 subgroups has 3 elements; A4, S4 commute elementwise?",
+  [Size(Union(AsList(Group((1,2)(3,4))), AsList(Group((1,3)(2,4))))), ForAll(A4, x -> ForAll(S4, y -> x*y = y*x))]);
+Pn := function(G, n) return Subgroup(G, List(AsList(G), g -> g^n)); end;
+P("x.tech.define-the-smallest-such-object.08", "n=2: P(S3) = A3; P(S4) = A4; P(Q8) = Z(Q8); Q8/P: order, exponent; squares of 3-cycles, 4-cycles in S4",
+  [Pn(S3, 2) = AlternatingGroup(3), Pn(S4, 2) = A4, Pn(Q8, 2) = Centre(Q8), Size(Q8/Pn(Q8, 2)), Exponent(Q8/Pn(Q8, 2)),
+   Set(Filtered(AsList(S4), x -> Order(x) = 3), x -> CycleStructurePerm(x^2)), Set(Filtered(AsList(S4), x -> Order(x) = 4), x -> CycleStructurePerm(x^2))]);
+bad := 0; for n in [1..64] do for G in AllSmallGroups(n) do for k in [2,3] do
+  Pk := Pn(G, k);
+  if not ForAll(NormalSubgroups(G), N -> (Exponent(G/N) mod k = 0 and k mod Exponent(G/N) = 0 or k mod Exponent(G/N) = 0) = IsSubgroup(N, Pk)) then bad := bad + 1; fi;
+od; od; od;
+P("x.tech.define-the-smallest-such-object.08", "groups of order <=64, n=2,3: failures of (G/N has exponent | n iff N contains <g^n>)", bad);
+a := (1,2); d := (1,3);
+P("x.tech.define-the-smallest-such-object.10", "S3: [a,e][e,d] vs [a,d] (lesson); set of commutators of S3 = A3?",
+  [LP([LComm(a, ()), LComm((), d)]), LComm(a, d), Set(ListX(AsList(S3), AsList(S3), LComm)) = Set(AlternatingGroup(3))]);
+CA := Centralizer(S4, (1,2));
+P("x.tech.define-the-smallest-such-object.12", "C((12)) in S4; C(C((12))) = C((12))", [Set(CA), Centralizer(S4, CA) = CA]);
+bad := 0;
+for A in AllSubgroups(S4) do
+  if Centralizer(S4, Centralizer(S4, Centralizer(S4, A))) <> Centralizer(S4, A) then bad := bad + 1; fi;
+  if not IsSubgroup(Centralizer(S4, Centralizer(S4, A)), A) then bad := bad + 1; fi;
+  # CC(A) is the smallest centraliser subgroup containing A
+  if not ForAll(Filtered(Set(List(AllSubgroups(S4), X -> Centralizer(S4, X))), Y -> IsSubgroup(Y, A)), Y -> IsSubgroup(Y, Centralizer(S4, Centralizer(S4, A)))) then bad := bad + 1; fi;
+od;
+P("x.tech.define-the-smallest-such-object.12", "all subgroups A of S4: failures of (b), (c)", bad);
+aV := (1,2)(3,4); bV := (1,3)(2,4);
+P("x.tech.define-the-smallest-such-object.13", "V4: subgroups avoiding ab (orders)", List(Filtered(AllSubgroups(Group(aV, bV)), U -> not aV*bV in U), Size));
+Kern := function(G, cl) return Filtered(NormalSubgroups(G), N -> cl(G/N)); end;
+Smallest := function(L) local m; m := First(L, N -> ForAll(L, M -> IsSubgroup(M, N))); if m = fail then return fail; fi; return Size(m); end;
+classes := [IsAbelian, IsSolvableGroup, IsNilpotentGroup, IsCyclic];
+P("x.tech.define-the-smallest-such-object.14", "S4 quotients by normal subgroups (StructureDescription)", List(NormalSubgroups(S4), N -> [Size(N), StructureDescription(S4/N)]));
+P("x.tech.define-the-smallest-such-object.14", "kernel orders and smallest kernel order for abelian, solvable, nilpotent, cyclic: S4; V4; D4; A5; D6 (nilpotent); A4 (nilpotent)",
+  [List(classes, cl -> [List(Kern(S4, cl), Size), Smallest(Kern(S4, cl))]), List(classes, cl -> Smallest(Kern(V4, cl))), [List(Kern(D4e, IsCyclic), Size), Smallest(Kern(D4e, IsCyclic))],
+   List(classes, cl -> Smallest(Kern(AlternatingGroup(5), cl))), Smallest(Kern(D6e, IsNilpotentGroup)) = 3 and First(Kern(D6e, IsNilpotentGroup), N -> Size(N) = 3) = Group(r6^2),
+   First(Kern(A4, IsNilpotentGroup), N -> ForAll(Kern(A4, IsNilpotentGroup), M -> IsSubgroup(M, N))) = Group((1,2)(3,4), (1,3)(2,4))]);
+P("x.tech.define-the-smallest-such-object.14", "S4: smallest normal subgroup with 2-group quotient; = <elements of order 3>",
+  [Smallest(Kern(S4, Q -> Size(Q) = 1 or IsPGroup(Q) and PrimePGroup(Q) = 2)), Group(Filtered(AsList(S4), x -> Order(x) = 3)) = A4]);
+bad := 0;
+for n in [1..48] do for G in AllSmallGroups(n) do for cl in classes{[1..3]} do if Smallest(Kern(G, cl)) = fail then bad := bad + 1; fi; od; od; od;
+P("x.tech.define-the-smallest-such-object.14", "groups of order <=48: abelian/solvable/nilpotent with no smallest kernel", bad);
+auts := AsList(AutomorphismGroup(D4e));
+P("x.tech.define-the-smallest-such-object.15", "D4: |Aut|; char. closure of s; normal closure order; normal closure characteristic?; a: r->r, s->rs (lesson rs) is aut; image of normal closure",
+  [Length(auts), Subgroup(D4e, Set(auts, al -> Image(al, s4))) = D4e, Size(NormalClosure(D4e, Group(s4))), IsCharacteristicSubgroup(D4e, NormalClosure(D4e, Group(s4))),
+   GroupHomomorphismByImages(D4e, D4e, [r4, s4], [r4, LP([r4, s4])]) <> fail,
+   Set(Image(GroupHomomorphismByImages(D4e, D4e, [r4, s4], [r4, LP([r4, s4])]), NormalClosure(D4e, Group(s4)))) = Set([(), LP([r4, s4]), r4^2, LP([r4^3, s4])])]);
 TIME();

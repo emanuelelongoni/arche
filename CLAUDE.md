@@ -19,6 +19,7 @@ On 4 December 2026 the owner stopped the research loop after the second synthesi
 - **Read `lessons/FORMAT.md` in full before writing or checking a lesson.** It sets the units, the ids, the sections, the exercises and what may be claimed about checking.
 - **If you were started with a cluster brief, write only inside that cluster's directory.** Shared files under `lessons/` belong to the orchestrating session; put requests in your cluster's `proposals.yaml`.
 - **Everything is written in Archē's own words.** Copy no text from any book, notes or website, and never commit a book, a PDF or an extract from one.
+- **Models, from 9 December 2026.** Writers and fixers of lessons run on Fable 5.2 at medium effort (`model: "fable"`, `effort: "medium"`). Attackers and second attackers run on Opus 5.5 at medium effort (`model: "opus"`, `effort: "medium"`) and recompute every concrete claim with a computer algebra system (GAP via `pip install passagemath-gap`, and sympy). The details are in `lessons/briefs/cluster-session.md` under "Models and checking".
 - Before every commit run `python3 tools/check_lessons.py --run-checks` as well as the two commands above, and leave all three passing.
 
 The sections below describe the older model. They stay for reference.

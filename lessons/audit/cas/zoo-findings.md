@@ -4,7 +4,7 @@ Cluster: `lessons/groups/zoo/`, lessons 01 to 14 (655 units). The GAP code is `z
 
 **Summary.** No discrepancy was found in any of the fourteen lessons: no discrepancy found in 751 claims, over 440 units. No `checks/*.py` script disagrees with its lesson on any value compared.
 
-| Lesson | Claims | Units with a computed value | Units not CAS-checkable or not taken | Discrepancies |
+| Lesson | Claims | Units with a computed value | Units not CAS-checkable | Discrepancies |
 |---|---|---|---|---|
 | 01-cyclic-groups-and-integers.md | 67 | 28 | 21 | 0 |
 | 02-klein-four-and-elementary-abelian.md | 50 | 34 | 16 | 0 |
@@ -26,7 +26,7 @@ Cluster: `lessons/groups/zoo/`, lessons 01 to 14 (655 units). The GAP code is `z
 
 - *Claims* is the number of check lines GAP prints for the lesson (`unit id | what is computed | value`). Each line was compared by hand with the lesson text. Many lines carry several values, and many are sweeps over a range of $n$, so this is a lower bound on the values compared.
 - *Units with a computed value* counts the units that have at least one such line.
-- *Not CAS-checkable or not taken* counts every other unit: definitions; all proofs (their concrete numbers are usually printed under the theorem they prove); `prove` exercises; units about infinite groups ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, the circle, plane isometries); purely logical `order-lines` and `fill-step` exercises. Each lesson section names the non-proof units in this column and why.
+- *Not CAS-checkable* counts every other unit, including the few that were not taken: definitions; all proofs (their concrete numbers are usually printed under the theorem they prove); `prove` exercises; units about infinite groups ($\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, the circle, plane isometries); purely logical `order-lines` and `fill-step` exercises. Each lesson section names the non-proof units in this column and why.
 - In the tables, `grp.zoo.` is dropped from unit ids and `x.grp.zoo.<lesson-slug>.n` is written `Ex n`. The Claim column is the label GAP prints, which says what was computed; the lesson text it was compared against is the unit of that row. Long values are cut with "...", and the full values are in the output of `zoo.g`.
 
 **Conventions, as in `README.md`.**

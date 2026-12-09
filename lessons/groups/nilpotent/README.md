@@ -46,7 +46,7 @@ Lessons 05 to 14 are planned and are written in the second run; this list is upd
 
 ## Written from 9 December 2026, not yet attacked
 
-These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. Their writers' departures from the plan are recorded in each lesson's Check record. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
 
 | Lesson | Exercises | Attack |
 |---|---:|---|

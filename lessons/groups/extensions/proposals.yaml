@@ -94,7 +94,61 @@ techniques:
   near:
   - tech.restrict-the-action-to-a-subgroup
   - tech.commute-with-an-irreducible-action
-cross_cluster_proofs: []
+- id: tech.take-the-trace
+  name: Take the trace
+  move: Turn a statement about a linear map into a statement about a number by taking its trace; the trace
+    of a projection is the dimension of its image, the trace of a scalar on a space of dimension d is d
+    times the scalar, and the trace of an average of operators is the average of their traces.
+  instances:
+  - grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
+  - grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+  - x.grp.extensions.characters.12
+  - x.grp.extensions.characters.14
+  near:
+  - tech.average-over-the-group
+  - tech.count-orbits-by-averaging
+  - tech.commute-with-an-irreducible-action
+- id: tech.take-inner-products-with-the-irreducible-characters
+  name: Take inner products with the irreducible characters
+  move: To find how a representation splits, do not look for subspaces; compute the inner product of its
+    character with each irreducible character, which is the multiplicity, and the inner product of the
+    character with itself, which is the sum of the squares of the multiplicities.
+  instances:
+  - grp.extensions.character-determines-representation.proof-multiplicities-are-inner-products
+  - grp.extensions.permutation-character.proof-read-the-diagonal-of-a-permutation-matrix
+  - grp.extensions.eg-decomposing-by-inner-products
+  - grp.extensions.eg-table-of-s4
+  - x.grp.extensions.characters.01
+  - x.grp.extensions.characters.04
+  - x.grp.extensions.characters.07
+  - x.grp.extensions.characters.17
+  near:
+  - tech.count-orbits-by-averaging
+  - tech.pass-to-the-character-group
+  - tech.distinguish-by-an-invariant
+- id: tech.complete-the-table-from-the-regular-character
+  name: Complete the table from the regular character
+  move: Once some irreducible characters are known, use that the squares of all the degrees add up to the
+    order of the group to find the missing degrees, and that the sum of degree times value is zero at
+    every non-identity element to find the missing values.
+  instances:
+  - grp.extensions.eg-table-of-s4
+  - x.grp.extensions.characters.02
+  - x.grp.extensions.characters.03
+  - x.grp.extensions.characters.13
+  - x.grp.extensions.characters.16
+  near:
+  - tech.abelianise
+  - tech.compare-sizes-to-force-equality
+  - tech.take-inner-products-with-the-irreducible-characters
+cross_cluster_proofs:
+- id: grp.solvable.burnside-paqb.proof-prime-power-class
+  of: grp.solvable.burnside-paqb
+  in: lessons/groups/extensions/11-characters.md
+  note: Conditional proof. It reduces Burnside's p^a q^b theorem to grp.extensions.prime-power-class
+    (a finite group with a conjugacy class of prime-power size greater than 1 is not simple), which is
+    stated and not proved in this library. grp.solvable.burnside-paqb should stay marked as stated,
+    not proved, although the gate now finds a proof unit for it.
 cross_links:
 - from: grp.extensions.split-iff-complement
   rel: equivalent-to

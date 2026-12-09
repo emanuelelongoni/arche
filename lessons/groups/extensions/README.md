@@ -44,3 +44,11 @@ The route is written in `plan.yaml`. No blueprint for this cluster existed in th
 - The cluster was given no must-cover list, so `coverage.yaml` is an empty mapping.
 - Second run (5 December 2026): no lesson had been pushed in the first run, so the route starts again from lesson 01. Every writer, attacker and fixer runs on the one model named for the run; there is no stronger writer for lessons marked `hard`. Two lessons are kept in the loop at once.
 - Each step is gated on its own lesson: the session gates the committed tree plus that lesson's files, so that a lesson in flight beside it cannot block a commit. A lesson that fails is committed under `drafts/`.
+
+## Written from 9 December 2026, not yet attacked
+
+These lessons were written by a writer only, on the owner's instruction that attack and fix are done separately. Each passes the gate; none has been attacked, and no unit of them claims the `attacked` mark. `coverage.yaml` is not updated for them, since the must-cover list is not in the repository.
+
+| Lesson | Exercises | Attack |
+|---|---:|---|
+| `10-representations-and-maschke.md` | 19 | not yet attacked |

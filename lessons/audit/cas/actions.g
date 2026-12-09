@@ -692,129 +692,129 @@ NOrb := function(G, X, act) return Length(Orbits(G, X, act)); end;
 FixCount := function(g, X, act) return Number(X, x -> act(x, g) = x); end;
 # pair: C4 on 16 colourings of corners; S3 on 3 points
 r4 := (1,2,3,4);; C4 := Group(r4);; cols4 := Tuples([0,1], 4);;
-P("pair-square: fixed by e,r,r^2,r^3 = ", List([0..3], j -> FixCount(r4^j, cols4, OnCol)),
+P("grp.actions.pair-square-colourings-and-three-points | pair-square: fixed by e,r,r^2,r^3 = ", List([0..3], j -> FixCount(r4^j, cols4, OnCol)),
   " orbits=", NOrb(C4, cols4, OnCol), " orbit sizes=", SortedList(List(Orbits(C4, cols4, OnCol), Length)));
 S3 := SymmetricGroup(3);;
-P("pair-three-points: sum fixed=", Sum(Elements(S3), g -> Length(FixPts(g,3))), " orbits=", Length(Orbits(S3,[1..3])));
+P("grp.actions.pair-square-colourings-and-three-points | pair-three-points: sum fixed=", Sum(Elements(S3), g -> Length(FixPts(g,3))), " orbits=", Length(Orbits(S3,[1..3])));
 # eg-s4-and-a4-class-by-class
 S4 := SymmetricGroup(4);; A4 := AlternatingGroup(4);;
 for G in [S4, A4] do
-  P("eg-s4-a4: |G|=", Size(G), " sum f=", Sum(Elements(G), g -> Length(FixPts(g,4))),
+  P("grp.actions.eg-s4-and-a4-class-by-class | eg-s4-a4: |G|=", Size(G), " sum f=", Sum(Elements(G), g -> Length(FixPts(g,4))),
     " sum f^2=", Sum(Elements(G), g -> Length(FixPts(g,4))^2), " derangements=", Number(Elements(G), g -> FixPts(g,4) = []),
     " (cycle type, count, f)=", Collected(List(Elements(G), g -> [CycleStructurePerm(g), Length(FixPts(g,4))])));
 od;
-P("eg-s4-a4: classes of A4 sizes=", List(ConjugacyClasses(A4), Size));
+P("grp.actions.eg-s4-and-a4-class-by-class | eg-s4-a4: classes of A4 sizes=", List(ConjugacyClasses(A4), Size));
 # eg-symmetric-group-moments, and Ex12: m_k(n) vs splits into at most n blocks
 for n in [1..6] do
-  P("moments n=", n, " m_k for k=1..7: ", List([1..7], k -> Sum(Elements(SymmetricGroup(n)), g -> Length(FixPts(g,n))^k)/Factorial(n)),
+  P("grp.actions.eg-symmetric-group-moments | moments n=", n, " m_k for k=1..7: ", List([1..7], k -> Sum(Elements(SymmetricGroup(n)), g -> Length(FixPts(g,n))^k)/Factorial(n)),
     " splits into <=n blocks: ", List([1..7], k -> Sum([1..Minimum(k,n)], b -> Stirling2(k,b))));
 od;
-P("Ex12: sum f^3 over S4=", Sum(Elements(S4), g -> Length(FixPts(g,4))^3), " sum f^4 over S5=",
+P("x.grp.actions.orbit-counting.12 | Ex12: sum f^3 over S4=", Sum(Elements(S4), g -> Length(FixPts(g,4))^3), " sum f^4 over S5=",
   Sum(Elements(SymmetricGroup(5)), g -> Length(FixPts(g,5))^4), " Bell 1..5=", List([1..5], Bell));
 # eg-conjugation-in-s3
-P("eg-conj-s3: k=", Length(ConjugacyClasses(S3)), " commuting pairs=", Number(Cartesian(S3,S3), p -> p[1]*p[2]=p[2]*p[1]),
+P("grp.actions.eg-conjugation-in-s3 | eg-conj-s3: k=", Length(ConjugacyClasses(S3)), " commuting pairs=", Number(Cartesian(S3,S3), p -> p[1]*p[2]=p[2]*p[1]),
   " centraliser orders=", List(ConjugacyClasses(S3), c -> Size(Centralizer(S3, Representative(c)))));
-P("eg-conj-s3 products (lesson order): (12)(13)=", LP([(1,2),(1,3)]), " (13)(12)=", LP([(1,3),(1,2)]),
+P("grp.actions.eg-conjugation-in-s3 | eg-conj-s3 products (lesson order): (12)(13)=", LP([(1,2),(1,3)]), " (13)(12)=", LP([(1,3),(1,2)]),
   " (123)(12)=", LP([(1,2,3),(1,2)]), " (12)(123)=", LP([(1,2),(1,2,3)]));
 # eg-graphs-on-four-vertices
 edges4 := Combinations([1..4], 2);; graphs4 := Combinations(edges4);;
 OnGraph := function(E, g) return Set(List(E, e -> OnSets(e, g))); end;;
-P("eg-graphs4: #graphs=", Length(graphs4), " orbits=", NOrb(S4, graphs4, OnGraph),
+P("grp.actions.eg-graphs-on-four-vertices | eg-graphs4: #graphs=", Length(graphs4), " orbits=", NOrb(S4, graphs4, OnGraph),
   " by edge count=", List([0..6], m -> Length(Filtered(Orbits(S4, graphs4, OnGraph), o -> Length(o[1]) = m))));
 for g in [(), (1,2), (1,2)(3,4), (1,2,3), (1,2,3,4)] do
-  P("eg-graphs4: ", g, " edge cycles c=", Length(Orbits(Group(g), edges4, OnSets)), " graphs fixed=", FixCount(g, graphs4, OnGraph));
+  P("grp.actions.eg-graphs-on-four-vertices | eg-graphs4: ", g, " edge cycles c=", Length(Orbits(Group(g), edges4, OnSets)), " graphs fixed=", FixCount(g, graphs4, OnGraph));
 od;
 # false-orbits-number-size-over-order
-P("false-size-over-order: <(12)> on 3 points orbits=", Orbits(Group((1,2)), [1..3]));
+P("grp.actions.false-orbits-number-size-over-order | false-size-over-order: <(12)> on 3 points orbits=", Orbits(Group((1,2)), [1..3]));
 # false-average-over-class-reps
-P("false-class-reps: avg over reps=", Sum(ConjugacyClasses(S3), c -> Length(FixPts(Representative(c),3)))/3,
+P("grp.actions.false-average-over-class-representatives | false-class-reps: avg over reps=", Sum(ConjugacyClasses(S3), c -> Length(FixPts(Representative(c),3)))/3,
   " true avg=", Sum(Elements(S3), g -> Length(FixPts(g,3)))/6);
 # false-no-common-fixed-point: S3 on 3 points + 2 cosets of A3; V4 on 6 points
 A3 := AlternatingGroup(3);;
 cosA3 := LeftCos(S3, A3);;
 fS3 := g -> Length(FixPts(g,3)) + Number(cosA3, C -> OnLeftCos(C,g) = C);;
-P("false-no-common-fp S3: fixed counts by class=", List(ConjugacyClasses(S3), c -> fS3(Representative(c))),
+P("grp.actions.false-no-common-fixed-point-gives-a-derangement | false-no-common-fp S3: fixed counts by class=", List(ConjugacyClasses(S3), c -> fS3(Representative(c))),
   " all elements=", List(Elements(S3), fS3), " orbits on coset part=", Length(Orbits(S3, cosA3, OnLeftCos)));
 V4 := Group((1,2)(3,4), (1,3)(2,4));;
 V4pts := Concatenation(List(Filtered(AllSubgroups(V4), H -> Size(H) = 2), H -> LeftCos(V4, H)));;
-P("false-no-common-fp V4: |X|=", Length(V4pts), " fixed counts=", List(Elements(V4), g -> Number(V4pts, C -> OnLeftCos(C,g)=C)),
+P("grp.actions.false-no-common-fixed-point-gives-a-derangement | false-no-common-fp V4: |X|=", Length(V4pts), " fixed counts=", List(Elements(V4), g -> Number(V4pts, C -> OnLeftCos(C,g)=C)),
   " any global fixed point=", ForAny(V4pts, C -> ForAll(V4, g -> OnLeftCos(C,g)=C)));
 # false-orbits-on-pairs-is-a-square
 S2 := SymmetricGroup(2);;
-P("false-pairs-square: S2 orbits on points=", Length(Orbits(S2,[1,2])), " on pairs=", Length(Orbits(S2, Tuples([1,2],2), OnTuples)));
+P("grp.actions.false-orbits-on-pairs-is-a-square | false-pairs-square: S2 orbits on points=", Length(Orbits(S2,[1,2])), " on pairs=", Length(Orbits(S2, Tuples([1,2],2), OnTuples)));
 # Ex01
 g1 := (1,2,3)(4,5);;
-P("Ex01(a): fixed by g^0..g^5=", List([0..5], j -> Length(FixPts(g1^j, 6))), " orbits=", Orbits(Group(g1), [1..6]));
+P("x.grp.actions.orbit-counting.01 | Ex01(a): fixed by g^0..g^5=", List([0..5], j -> Length(FixPts(g1^j, 6))), " orbits=", Orbits(Group(g1), [1..6]));
 r := (1,2,3,4);; s := (2,4);; D4 := Group(r, s);; pairs4 := Combinations([1..4],2);;
-P("Ex01(b): r^2s=", LP([r^2,s]), " rs=", LP([r,s]), " r^3s=", LP([r^3,s]), " |D4|=", Size(D4));
-P("Ex01(b): fixed 2-sets e,r,r2,r3,s,r2s,rs,r3s=", List([(), r, r^2, r^3, s, LP([r^2,s]), LP([r,s]), LP([r^3,s])], g -> FixCount(g, pairs4, OnSets)),
+P("x.grp.actions.orbit-counting.01 | Ex01(b): r^2s=", LP([r^2,s]), " rs=", LP([r,s]), " r^3s=", LP([r^3,s]), " |D4|=", Size(D4));
+P("x.grp.actions.orbit-counting.01 | Ex01(b): fixed 2-sets e,r,r2,r3,s,r2s,rs,r3s=", List([(), r, r^2, r^3, s, LP([r^2,s]), LP([r,s]), LP([r^3,s])], g -> FixCount(g, pairs4, OnSets)),
   " orbits=", Orbits(D4, pairs4, OnSets));
 # Ex02
 X10 := Concatenation(List([1..4], i -> [i]), pairs4);;
 OnX10 := function(x, g) if Length(x) = 1 then return [x[1]^g]; else return OnSets(x, g); fi; end;;
-P("Ex02: fixed by (12)(34),(13)(24),(14)(23),(123)=", List([(1,2)(3,4),(1,3)(2,4),(1,4)(2,3),(1,2,3)], g -> FixCount(g, X10, OnX10)),
+P("x.grp.actions.orbit-counting.02 | Ex02: fixed by (12)(34),(13)(24),(14)(23),(123)=", List([(1,2)(3,4),(1,3)(2,4),(1,4)(2,3),(1,2,3)], g -> FixCount(g, X10, OnX10)),
   " orbit sizes=", List(Orbits(A4, X10, OnX10), Length), " all 3-cycles fix=", Set(Filtered(Elements(A4), g -> Order(g)=3), g -> FixCount(g, X10, OnX10)));
 # Ex02(b): pairs of divisors of 12 summing to 10
-P("Ex02(b): ", Filtered(UnorderedTuples(DivisorsInt(12), 2), t -> Sum(t) = 10));
+P("x.grp.actions.orbit-counting.02 | Ex02(b): ", Filtered(UnorderedTuples(DivisorsInt(12), 2), t -> Sum(t) = 10));
 # Ex06
-P("Ex06(b): C4 on 4 corners fixed counts=", List([0..3], j -> Length(FixPts(r4^j,4))));
-P("Ex06(c): C2 on 2 points orbits=", Length(Orbits(Group((1,2)),[1,2])));
+P("x.grp.actions.orbit-counting.06 | Ex06(b): C4 on 4 corners fixed counts=", List([0..3], j -> Length(FixPts(r4^j,4))));
+P("x.grp.actions.orbit-counting.06 | Ex06(c): C2 on 2 points orbits=", Length(Orbits(Group((1,2)),[1,2])));
 cnt := 0;; bad := 0;;
 for n in [2..8] do for i in [1..NrTransitiveGroups(n)] do
   G := TransitiveGroup(n, i);
   for H in List(ConjugacyClassesSubgroups(G), Representative) do
     cnt := cnt + 1; if Length(Orbits(H, [1..n])) > Index(G, H) then bad := bad + 1; fi;
   od; od; od;
-P("Ex06(d) sweep: transitive groups degree 2..8, subgroup classes checked=", cnt, " with more orbits than index=", bad);
+P("x.grp.actions.orbit-counting.06 | Ex06(d) sweep: transitive groups degree 2..8, subgroup classes checked=", cnt, " with more orbits than index=", bad);
 # Ex07
 f2avg := function(G, n) return Sum(Elements(G), g -> Length(FixPts(g,n))^2)/Size(G); end;;
-P("Ex07(a): avg f^2=", f2avg(D4,4), " Stab(1)=", Elements(Stabilizer(D4,1)), " its orbits=", Orbits(Stabilizer(D4,1),[1..4]));
-P("Ex07(b): avg f^2=", f2avg(A4,4), " Stab(4)=", Elements(Stabilizer(A4,4)), " its orbits=", Orbits(Stabilizer(A4,4),[1..4]));
+P("x.grp.actions.orbit-counting.07 | Ex07(a): avg f^2=", f2avg(D4,4), " Stab(1)=", Elements(Stabilizer(D4,1)), " its orbits=", Orbits(Stabilizer(D4,1),[1..4]));
+P("x.grp.actions.orbit-counting.07 | Ex07(b): avg f^2=", f2avg(A4,4), " Stab(4)=", Elements(Stabilizer(A4,4)), " its orbits=", Orbits(Stabilizer(A4,4),[1..4]));
 aff := List(Cartesian([1..4],[0..4]), ab -> PermList(List([0..4], x -> (ab[1]*x+ab[2]) mod 5 + 1)));;
 AGL15 := Group(aff);;
-P("Ex07(c): |G|=", Size(AGL15), " fixed counts histogram=", Collected(List(aff, g -> Length(FixPts(g,5)))),
+P("x.grp.actions.orbit-counting.07 | Ex07(c): |G|=", Size(AGL15), " fixed counts histogram=", Collected(List(aff, g -> Length(FixPts(g,5)))),
   " avg f^2=", f2avg(AGL15,5), " Stab(0) orbits (points 1..5 = 0..4)=", Orbits(Stabilizer(AGL15,1),[1..5]));
 # Ex08
 Q8 := SmallGroup(8,4);; D4s := SmallGroup(8,3);;
 for G in [S3, D4s, A4, Q8] do
-  P("Ex08: ", StructureDescription(G), " commuting pairs=", Number(Cartesian(Elements(G),Elements(G)), p -> p[1]*p[2]=p[2]*p[1]),
+  P("x.grp.actions.orbit-counting.08 | Ex08: ", StructureDescription(G), " commuting pairs=", Number(Cartesian(Elements(G),Elements(G)), p -> p[1]*p[2]=p[2]*p[1]),
     " prob=", Number(Cartesian(Elements(G),Elements(G)), p -> p[1]*p[2]=p[2]*p[1])/Size(G)^2);
 od;
 # Ex09
 K := Group((1,2));;
-P("Ex09(a): double coset sizes=", List(DoubleCosets(S3, K, K), Size), " fixed cosets by (12)=", Number(LeftCos(S3,K), C -> OnLeftCos(C,(1,2))=C));
+P("x.grp.actions.orbit-counting.09 | Ex09(a): double coset sizes=", List(DoubleCosets(S3, K, K), Size), " fixed cosets by (12)=", Number(LeftCos(S3,K), C -> OnLeftCos(C,(1,2))=C));
 Dl := [(), (1,2), (3,4), (1,2)(3,4), (1,3)(2,4), (1,4)(2,3), (1,3,2,4), (1,4,2,3)];;
 D := Group(Dl);;
-P("Ex09(b): |<D>|=", Size(D), " D equals listed set=", Set(Dl) = Elements(D), " D = Stab of {{1,2},{3,4}}=",
+P("x.grp.actions.orbit-counting.09 | Ex09(b): |<D>|=", Size(D), " D equals listed set=", Set(Dl) = Elements(D), " D = Stab of {{1,2},{3,4}}=",
   D = Stabilizer(S4, Set([[1,2],[3,4]]), OnSetsSets));
-P("Ex09(b): double coset sizes=", List(DoubleCosets(S4, D, D), Size), " fixed counts on S4/D for elements of D=",
+P("x.grp.actions.orbit-counting.09 | Ex09(b): double coset sizes=", List(DoubleCosets(S4, D, D), Size), " fixed counts on S4/D for elements of D=",
   List(Dl, h -> Number(LeftCos(S4,D), C -> OnLeftCos(C,h)=C)));
 V := Group((1,2)(3,4),(1,3)(2,4));;
-P("Ex09(b): (23)D(23)^-1 cap D = V: ", Intersection(D, D^(2,3)) = V, "; (23)D(23)^-1 = Stab {{1,3},{2,4}}: ",
+P("x.grp.actions.orbit-counting.09 | Ex09(b): (23)D(23)^-1 cap D = V: ", Intersection(D, D^(2,3)) = V, "; (23)D(23)^-1 = Stab {{1,3},{2,4}}: ",
   D^(2,3) = Stabilizer(S4, Set([[1,3],[2,4]]), OnSetsSets));
 # Ex10
 S5 := SymmetricGroup(5);; pairs5 := Combinations([1..5],2);;
-P("Ex10: per class [cycle type, size, f]=", List(ConjugacyClasses(S5), c -> [CycleStructurePerm(Representative(c)), Size(c), FixCount(Representative(c), pairs5, OnSets)]));
-P("Ex10: sum f=", Sum(Elements(S5), g -> FixCount(g, pairs5, OnSets)), " sum f^2=", Sum(Elements(S5), g -> FixCount(g, pairs5, OnSets)^2),
+P("x.grp.actions.orbit-counting.10 | Ex10: per class [cycle type, size, f]=", List(ConjugacyClasses(S5), c -> [CycleStructurePerm(Representative(c)), Size(c), FixCount(Representative(c), pairs5, OnSets)]));
+P("x.grp.actions.orbit-counting.10 | Ex10: sum f=", Sum(Elements(S5), g -> FixCount(g, pairs5, OnSets)), " sum f^2=", Sum(Elements(S5), g -> FixCount(g, pairs5, OnSets)^2),
   " orbits on ordered pairs=", NOrb(S5, Tuples(pairs5,2), OnTuplesSets),
   " Stab({1,2}) orbit sizes=", SortedList(List(Orbits(Stabilizer(S5,[1,2],OnSets), pairs5, OnSets), Length)));
 # Ex13: GL2(p) on vectors, lines, pairs of lines; l(g) distribution; char polys
 for p in [2,3,5,7] do
   G := GL(2,p); vecs := Elements(GF(p)^2); lines := NormedRowVectors(GF(p)^2);
   ell := List(Elements(G), g -> Number(lines, v -> NormedRowVector(v*g) = v));
-  P("Ex13 p=", p, ": |G|=", Size(G), " formula=", p*(p-1)^2*(p+1), " orbits on vectors=", NOrb(G, vecs, OnRight),
+  P("x.grp.actions.orbit-counting.13 | Ex13 p=", p, ": |G|=", Size(G), " formula=", p*(p-1)^2*(p+1), " orbits on vectors=", NOrb(G, vecs, OnRight),
     " on lines=", NOrb(G, lines, OnLines), " on pairs of lines=", NOrb(G, Tuples(lines,2), OnTuples),
     " l-hist=", Collected(ell), " n0 formula=", p^2*(p-1)^2/2, " n1 formula=", (p^2-1)*(p-1), " n2 formula=", p*(p^2-1)*(p-2)/2,
     " scalars=", p-1);
   # elements with no fixed line: char polys irreducible; each irreducible monic quadratic occurs how often
-  P("Ex13 p=", p, ": char-poly multiplicities of l=0 elements=", Collected(Collected(List(Filtered(Elements(G), g -> Number(lines, v -> NormedRowVector(v*g) = v) = 0),
+  P("x.grp.actions.orbit-counting.13 | Ex13 p=", p, ": char-poly multiplicities of l=0 elements=", Collected(Collected(List(Filtered(Elements(G), g -> Number(lines, v -> NormedRowVector(v*g) = v) = 0),
     g -> CharacteristicPolynomial(g)))), " #irreducible monic quadratics=", (p^2-p)/2);
 od;
 # Ex14: minimal |X|; sweep subgroups of S_n (images of actions on n points) n<=5
 for n in [1..5] do
   found := Filtered(List(ConjugacyClassesSubgroups(SymmetricGroup(n)), Representative),
     G -> ForAll([1..n], i -> Length(Orbit(G, i)) > 1) and ForAll(Elements(G), g -> FixPts(g,n) <> []));
-  P("Ex14: n=", n, " subgroup classes of S_n with no global fixed point but every element fixing a point: ", List(found, G -> [Size(G), Orbits(G,[1..n])]));
+  P("x.grp.actions.orbit-counting.14 | Ex14: n=", n, " subgroup classes of S_n with no global fixed point but every element fixing a point: ", List(found, G -> [Size(G), Orbits(G,[1..n])]));
 od;
 ############################################################################
 P("=== L11 11-classes-and-subgroups.md ===");
@@ -827,18 +827,18 @@ ClassEq := G -> SortedList(List(ConjugacyClasses(G), Size));
 S3 := SymmetricGroup(3);; S4 := SymmetricGroup(4);; A4 := AlternatingGroup(4);; S5 := SymmetricGroup(5);; A5 := AlternatingGroup(5);;
 V4 := Group((1,2)(3,4),(1,3)(2,4));;
 # pair
-P("pair: (123).(12)(34)=", LConj((1,2,3),(1,2)(3,4)), " (132).(12)(34)=", LConj((1,3,2),(1,2)(3,4)));
-P("pair: conj of (123) by V4 elements=", List(Elements(V4), v -> LConj(v,(1,2,3))), " cl_A4((123))=", AsSet(ConjugacyClass(A4,(1,2,3))));
-P("pair: pieces in A4 of S4-class of x=(12)(34): ", NPieces(S4, A4, (1,2)(3,4)), " of y=(123): ", NPieces(S4, A4, (1,2,3)),
+P("grp.actions.pair-a4-in-s4-and-v4-in-a4 | pair: (123).(12)(34)=", LConj((1,2,3),(1,2)(3,4)), " (132).(12)(34)=", LConj((1,3,2),(1,2)(3,4)));
+P("grp.actions.pair-a4-in-s4-and-v4-in-a4 | pair: conj of (123) by V4 elements=", List(Elements(V4), v -> LConj(v,(1,2,3))), " cl_A4((123))=", AsSet(ConjugacyClass(A4,(1,2,3))));
+P("grp.actions.pair-a4-in-s4-and-v4-in-a4 | pair: pieces in A4 of S4-class of x=(12)(34): ", NPieces(S4, A4, (1,2)(3,4)), " of y=(123): ", NPieces(S4, A4, (1,2,3)),
   " ; pieces in V4 of A4-class of x: ", NPieces(A4, V4, (1,2)(3,4)));
-P("pair: |C_S4(x)|=", Size(Centralizer(S4,(1,2)(3,4))), " contains (12): ", (1,2) in Centralizer(S4,(1,2)(3,4)),
+P("grp.actions.pair-a4-in-s4-and-v4-in-a4 | pair: |C_S4(x)|=", Size(Centralizer(S4,(1,2)(3,4))), " contains (12): ", (1,2) in Centralizer(S4,(1,2)(3,4)),
   " C_S4(y)=", Elements(Centralizer(S4,(1,2,3))), " C_A4(x)=V4: ", Centralizer(A4,(1,2)(3,4)) = V4);
 # eg-splitting-in-dihedral
 for n in [3..12] do
   G := DihedralGroup(IsPermGroup, 2*n); R := Group(G.1);  # G.1 is the rotation of order n
   if Order(G.1) <> n then R := First(CyclicSubgroups(G), H -> Size(H) = n); fi;
   refl := Difference(Elements(G), Elements(R));
-  P("eg-dihedral n=", n, ": pieces of rotation classes in R=", List(Filtered(ConjugacyClasses(G), c -> Representative(c) in R and Size(c) > 1), c -> Sum(NPieces(G,R,Representative(c)), t -> t[2])), " C(r^j)=R for all j (n odd check)=", ForAll(Filtered(Elements(R), h -> not IsOne(h)), h -> Centralizer(G,h) = R),
+  P("grp.actions.eg-splitting-in-dihedral | eg-dihedral n=", n, ": pieces of rotation classes in R=", List(Filtered(ConjugacyClasses(G), c -> Representative(c) in R and Size(c) > 1), c -> Sum(NPieces(G,R,Representative(c)), t -> t[2])), " C(r^j)=R for all j (n odd check)=", ForAll(Filtered(Elements(R), h -> not IsOne(h)), h -> Centralizer(G,h) = R),
     " #classes of reflections=", Number(ConjugacyClasses(G), c -> not Representative(c) in R), " reflection class sizes=", List(Filtered(ConjugacyClasses(G), c -> not Representative(c) in R), Size));
 od;
 # eg-unit-fraction-solutions
@@ -850,22 +850,22 @@ UF := function(k, q, lo) local m, res, s;   # solutions of q = sum of k unit fra
     if 1/m < q then for s in UF(k-1, q - 1/m, m) do Add(res, Concatenation([m], s)); od; fi;
   od; return res; end;
 UFS := List([1..5], k -> UF(k, 1, 1));;
-P("eg-unit-fractions: counts=", List(UFS, Length), " M_k=", List(UFS, l -> Maximum(Flat(l))), " k=3: ", UFS[3]);
-P("eg-unit-fractions: k=4: ", UFS[4]);
-P("eg-unit-fractions: M_{k+1}=M_k(M_k+1) for k=1..4: ", List([1..4], k -> Maximum(Flat(UFS[k+1])) = Maximum(Flat(UFS[k]))*(Maximum(Flat(UFS[k]))+1)));
-P("eg-unit-fractions: centraliser orders S3=", CentrOrders(S3), " C3=", CentrOrders(CyclicGroup(3)),
+P("grp.actions.eg-unit-fraction-solutions | eg-unit-fractions: counts=", List(UFS, Length), " M_k=", List(UFS, l -> Maximum(Flat(l))), " k=3: ", UFS[3]);
+P("grp.actions.eg-unit-fraction-solutions | eg-unit-fractions: k=4: ", UFS[4]);
+P("grp.actions.eg-unit-fraction-solutions | eg-unit-fractions: M_{k+1}=M_k(M_k+1) for k=1..4: ", List([1..4], k -> Maximum(Flat(UFS[k+1])) = Maximum(Flat(UFS[k]))*(Maximum(Flat(UFS[k]))+1)));
+P("grp.actions.eg-unit-fraction-solutions | eg-unit-fractions: centraliser orders S3=", CentrOrders(S3), " C3=", CentrOrders(CyclicGroup(3)),
   " (2,4,4) realised by a group of order 4: ", ForAny(AllSmallGroups(4), G -> CentrOrders(G) = [2,4,4]));
 # eg-commuting-probability-examples
 for G in [S3, SmallGroup(8,3), SmallGroup(8,4), DihedralGroup(10)] do
-  P("eg-comm-prob: ", StructureDescription(G), " |Z|=", Size(Centre(G)), " k=", NrConjugacyClasses(G), " k/|G|=", NrConjugacyClasses(G)/Size(G),
+  P("grp.actions.eg-commuting-probability-examples | eg-comm-prob: ", StructureDescription(G), " |Z|=", Size(Centre(G)), " k=", NrConjugacyClasses(G), " k/|G|=", NrConjugacyClasses(G)/Size(G),
     " (|G|+|Z|)/2=", (Size(G)+Size(Centre(G)))/2);
 od;
 # false-conjugate-in-group-conjugate-in-subgroup
-P("false-conj-in-subgroup: (123),(132) conj in S3: ", IsConjugate(S3,(1,2,3),(1,3,2)), " in A3: ", IsConjugate(AlternatingGroup(3),(1,2,3),(1,3,2)),
+P("grp.actions.false-conjugate-in-group-conjugate-in-subgroup | false-conj-in-subgroup: (123),(132) conj in S3: ", IsConjugate(S3,(1,2,3),(1,3,2)), " in A3: ", IsConjugate(AlternatingGroup(3),(1,2,3),(1,3,2)),
   " (12).(123)=", LConj((1,2),(1,2,3)), " C_S3((123))=", Elements(Centralizer(S3,(1,2,3))));
 # false-splitting-is-all-or-nothing: D6, N=<r^2>
 r6 := (1,2,3,4,5,6);; s6 := (2,6)(3,5);; D6 := Group(r6, s6);; N := Group(r6^2);;
-P("false-splitting: |D6|=", Size(D6), " N normal=", IsNormal(D6,N), " index=", Index(D6,N), " cl(r^2)=", AsSet(ConjugacyClass(D6,r6^2)),
+P("grp.actions.false-splitting-is-all-or-nothing | false-splitting: |D6|=", Size(D6), " N normal=", IsNormal(D6,N), " index=", Index(D6,N), " cl(r^2)=", AsSet(ConjugacyClass(D6,r6^2)),
   " pieces=", NPieces(D6,N,r6^2), " C(r^2)=<r>: ", Centralizer(D6, r6^2) = Group(r6), " |N C(r^2)|=", Size(ClosureGroup(N, Centralizer(D6,r6^2))));
 # minimality sweep: orders <= 12, N normal with composite index, a class of G in N splitting into a number not 1 and not [G:N]
 SplitWitness := function(G) local N, c, m, k;
@@ -875,60 +875,60 @@ SplitWitness := function(G) local N, c, m, k;
         k := Index(G, ClosureGroup(N, Centralizer(G, Representative(c))));
         if k <> 1 and k <> m then return [Size(N), m, k]; fi; fi; od; fi; od;
   return fail; end;;
-P("false-splitting minimality sweep orders 1..12: first witnesses=", Filtered(List([1..12], n -> List(AllSmallGroups(n), G -> [IdGroup(G), SplitWitness(G)])), l -> ForAny(l, t -> t[2] <> fail)));
+P("grp.actions.false-splitting-is-all-or-nothing | false-splitting minimality sweep orders 1..12: first witnesses=", Filtered(List([1..12], n -> List(AllSmallGroups(n), G -> [IdGroup(G), SplitWitness(G)])), l -> ForAny(l, t -> t[2] <> fail)));
 # also check that pieces = [G : N C_G(x)] (theorem class-splitting) on D6
 # false-conjugate-to-inverse
-P("false-conj-inverse: (12)(123)(12)^-1=", LConj((1,2),(1,2,3)), " = (123)^-1: ", LConj((1,2),(1,2,3)) = (1,2,3)^-1);
+P("grp.actions.false-conjugate-to-inverse-forces-order-two | false-conj-inverse: (12)(123)(12)^-1=", LConj((1,2),(1,2,3)), " = (123)^-1: ", LConj((1,2),(1,2,3)) = (1,2,3)^-1);
 # false-subgroup-has-no-more-classes: D5 and minimality (orders < 10)
 D5 := DihedralGroup(IsPermGroup, 10);;
-P("false-subgroup-more-classes: k(D5)=", NrConjugacyClasses(D5), " class sizes=", ClassEq(D5), " k(C5)=5");
+P("grp.actions.false-subgroup-has-no-more-classes | false-subgroup-more-classes: k(D5)=", NrConjugacyClasses(D5), " class sizes=", ClassEq(D5), " k(C5)=5");
 MoreClassesSub := G -> ForAny(List(ConjugacyClassesSubgroups(G), Representative), H -> NrConjugacyClasses(H) > NrConjugacyClasses(G));
-P("false-subgroup-more-classes minimality: groups of order <=10 with a subgroup having more classes: ",
+P("grp.actions.false-subgroup-has-no-more-classes | false-subgroup-more-classes minimality: groups of order <=10 with a subgroup having more classes: ",
   List(Filtered(Concatenation(List([1..10], AllSmallGroups)), MoreClassesSub), IdGroup));
 # false-any-sum-of-divisors
-P("false-sum-of-divisors: class equations of order 4: ", List(AllSmallGroups(4), ClassEq), " order 6: ", List(AllSmallGroups(6), ClassEq));
+P("grp.actions.false-any-sum-of-divisors-is-a-class-equation | false-sum-of-divisors: class equations of order 4: ", List(AllSmallGroups(4), ClassEq), " order 6: ", List(AllSmallGroups(6), ClassEq));
 # false-every-group-has-non-trivial-centre
-P("false-nontrivial-centre: S3 class eq=", ClassEq(S3), " |Z|=", Size(Centre(S3)));
+P("grp.actions.false-every-group-has-non-trivial-centre | false-nontrivial-centre: S3 class eq=", ClassEq(S3), " |Z|=", Size(Centre(S3)));
 # false-equal-centraliser-orders: D4 r,s; Q8 i,j; minimality for non-central elements (orders < 8)
 r := (1,2,3,4);; s := (2,4);; D4 := Group(r,s);;
-P("false-equal-centraliser: C_D4(r)=<r>: ", Centralizer(D4,r) = Group(r), " C_D4(s)=", AsSet(Centralizer(D4,s)), " = {e,s,r^2,r^2 s}: ",
+P("grp.actions.false-equal-centraliser-orders-conjugate | false-equal-centraliser: C_D4(r)=<r>: ", Centralizer(D4,r) = Group(r), " C_D4(s)=", AsSet(Centralizer(D4,s)), " = {e,s,r^2,r^2 s}: ",
   AsSet(Centralizer(D4,s)) = AsSet([(), s, r^2, LP([r^2,s])]), " r~s: ", IsConjugate(D4,r,s));
 Q8 := SmallGroup(8,4);;
-P("false-equal-centraliser: Q8 non-central classes with centraliser orders=", List(Filtered(ConjugacyClasses(Q8), c -> Size(c) > 1), c -> Size(Centralizer(Q8, Representative(c)))));
+P("grp.actions.false-equal-centraliser-orders-conjugate | false-equal-centraliser: Q8 non-central classes with centraliser orders=", List(Filtered(ConjugacyClasses(Q8), c -> Size(c) > 1), c -> Size(Centralizer(Q8, Representative(c)))));
 EqCentNonConj := G -> ForAny(Combinations(Filtered(ConjugacyClasses(G), c -> Size(c) > 1), 2), p -> Size(p[1]) = Size(p[2]));
-P("false-equal-centraliser minimality: groups of order <8 with two non-central classes of equal centraliser order: ",
+P("grp.actions.false-equal-centraliser-orders-conjugate | false-equal-centraliser minimality: groups of order <8 with two non-central classes of equal centraliser order: ",
   List(Filtered(Concatenation(List([1..7], AllSmallGroups)), EqCentNonConj), IdGroup), " ; order 8: ", List(Filtered(AllSmallGroups(8), EqCentNonConj), IdGroup));
 # Ex01: D4, R=<r>, K={e,r^2,s,r^2 s}
 R := Group(r);; K := Group(r^2, s);;
-P("Ex01: D4 classes=", List(ConjugacyClasses(D4), c -> AsSet(c)), " rs=", LP([r,s]), " r^3s=", LP([r^3,s]));
+P("x.grp.actions.classes-and-subgroups.01 | Ex01: D4 classes=", List(ConjugacyClasses(D4), c -> AsSet(c)), " rs=", LP([r,s]), " r^3s=", LP([r^3,s]));
 for H in [R, K] do
-  P("Ex01: H=", AsSet(H), " D4-classes in H with pieces=", List(Filtered(ConjugacyClasses(D4), c -> Representative(c) in H), c -> [AsSet(c), NPieces(D4,H,Representative(c))]),
+  P("x.grp.actions.classes-and-subgroups.01 | Ex01: H=", AsSet(H), " D4-classes in H with pieces=", List(Filtered(ConjugacyClasses(D4), c -> Representative(c) in H), c -> [AsSet(c), NPieces(D4,H,Representative(c))]),
     " k(H)=", NrConjugacyClasses(H));
 od;
 # Ex02: commuting probability values over groups of order <= 64; D4 x C2
 vals := Set(Concatenation(List([1..64], n -> List(Filtered(AllSmallGroups(n), G -> not IsAbelian(G)), G -> NrConjugacyClasses(G)/n))));;
-P("Ex02(a): max commuting probability among non-abelian groups of order <=64 = ", Maximum(vals), " ; 3/4 occurs: ", 3/4 in vals);
+P("x.grp.actions.classes-and-subgroups.02 | Ex02(a): max commuting probability among non-abelian groups of order <=64 = ", Maximum(vals), " ; 3/4 occurs: ", 3/4 in vals);
 G := DirectProduct(SmallGroup(8,3), CyclicGroup(2));;
-P("Ex02(b): D4xC2 |Z|=", Size(Centre(G)), " k=", NrConjugacyClasses(G), " prob=", NrConjugacyClasses(G)/16,
+P("x.grp.actions.classes-and-subgroups.02 | Ex02(b): D4xC2 |Z|=", Size(Centre(G)), " k=", NrConjugacyClasses(G), " prob=", NrConjugacyClasses(G)/16,
   " ; order-16 groups with prob 5/8: ", List(Filtered(AllSmallGroups(16), H -> NrConjugacyClasses(H)/16 = 5/8), IdGroup));
 # sweep commuting-probability-bound: k <= (|G|+|Z|)/2, equality 5/8 iff [G:Z]=4, orders <= 64
 bad := 0;; cnt := 0;;
 for n in [1..64] do for G in AllSmallGroups(n) do if not IsAbelian(G) then cnt := cnt+1;
   if NrConjugacyClasses(G) > (n + Size(Centre(G)))/2 or ((NrConjugacyClasses(G)*8 = 5*n) <> (Index(G, Centre(G)) = 4)) then bad := bad+1; fi; fi; od; od;
-P("commuting-probability-bound sweep: non-abelian groups of order <=64 checked=", cnt, " failures=", bad);
+P("grp.actions.commuting-probability-bound | commuting-probability-bound sweep: non-abelian groups of order <=64 checked=", cnt, " failures=", bad);
 # Ex03
 x := (1,2)(3,4);; y := (1,2,3);;
-P("Ex03(a): |C_S4(x)|=", Size(Centralizer(S4,x)), " |V4 C(x)|=", Size(ClosureGroup(V4, Centralizer(S4,x))), " pieces=", NPieces(S4, V4, x), " [S4:V4]=", Index(S4,V4));
-P("Ex03(b): |C_S4(y)|=", Size(Centralizer(S4,y)), " A4 C(y)=A4: ", ClosureGroup(A4, Centralizer(S4,y)) = A4, " pieces=", NPieces(S4, A4, y));
+P("x.grp.actions.classes-and-subgroups.03 | Ex03(a): |C_S4(x)|=", Size(Centralizer(S4,x)), " |V4 C(x)|=", Size(ClosureGroup(V4, Centralizer(S4,x))), " pieces=", NPieces(S4, V4, x), " [S4:V4]=", Index(S4,V4));
+P("x.grp.actions.classes-and-subgroups.03 | Ex03(b): |C_S4(y)|=", Size(Centralizer(S4,y)), " A4 C(y)=A4: ", ClosureGroup(A4, Centralizer(S4,y)) = A4, " pieces=", NPieces(S4, A4, y));
 # Ex04
 sig := (1,2,3,4,5);; tau := (2,3,5,4);;
-P("Ex04: A5 class sizes=", List(ConjugacyClasses(A5), Size), " sigma~sigma^2 in A5: ", IsConjugate(A5, sig, sig^2), " in S5: ", IsConjugate(S5, sig, sig^2),
+P("x.grp.actions.classes-and-subgroups.04 | Ex04: A5 class sizes=", List(ConjugacyClasses(A5), Size), " sigma~sigma^2 in A5: ", IsConjugate(A5, sig, sig^2), " in S5: ", IsConjugate(S5, sig, sig^2),
   " tau sigma tau^-1=", LConj(tau, sig), " = sigma^2: ", LConj(tau,sig) = sig^2, " sign(tau)=", SignPerm(tau),
   " C_S5(sigma)=<sigma>: ", Centralizer(S5,sig) = Group(sig), " (12) in C((12)(34)): ", (1,2) in Centralizer(S5,(1,2)(3,4)), " (45) in C((123)): ", (4,5) in Centralizer(S5,(1,2,3)));
 # Ex05(a): C4 {0,1}; D6 {e, s, r^2 s, r^4 s}
-P("Ex05(a): D6 class of s=", AsSet(ConjugacyClass(D6, s6)), " = {s,r^2s,r^4s}: ", AsSet(ConjugacyClass(D6,s6)) = AsSet([s6, LP([r6^2,s6]), LP([r6^4,s6])]),
+P("x.grp.actions.classes-and-subgroups.05 | Ex05(a): D6 class of s=", AsSet(ConjugacyClass(D6, s6)), " = {s,r^2s,r^4s}: ", AsSet(ConjugacyClass(D6,s6)) = AsSet([s6, LP([r6^2,s6]), LP([r6^4,s6])]),
   " s*(r^2 s)=", LP([s6, LP([r6^2,s6])]), " = r^-2: ", LP([s6, LP([r6^2,s6])]) = r6^-2, " r^-2 in {e}+class: ", r6^-2 in Concatenation([()], AsList(ConjugacyClass(D6,s6))));
-P("Ex05(a) smallest-order sweep: order of smallest group with a union of classes containing e, size dividing |G|, not a subgroup: ",
+P("x.grp.actions.classes-and-subgroups.05 | Ex05(a) smallest-order sweep: order of smallest group with a union of classes containing e, size dividing |G|, not a subgroup: ",
   First([1..8], n -> ForAny(AllSmallGroups(n), function(G) local cls; cls := Filtered(ConjugacyClasses(G), c -> not IsOne(Representative(c)));
      return ForAny(Combinations(cls), S -> (1 + Sum(S, Size)) in DivisorsInt(n) and not IsSubgroup(G, Group(Concatenation([One(G)], Concatenation(List(S, AsList))))) or
        ((1 + Sum(S, Size)) in DivisorsInt(n) and Size(Group(Concatenation([One(G)], Concatenation(List(S, AsList))))) <> 1 + Sum(S, Size))); end)));
@@ -938,7 +938,7 @@ for n in [2,4..48] do for G in AllSmallGroups(n) do
   for H in Filtered(NormalSubgroups(G), H -> Index(G,H) = 2) do
     for c in ConjugacyClasses(G) do if Representative(c) in H and IsOddInt(Size(Centralizer(G, Representative(c)))) then cnt := cnt+1;
       if Sum(NPieces(G, H, Representative(c)), t -> t[2]) <> 2 then bad := bad+1; fi; fi; od; od; od; od;
-P("Ex06(a) sweep: even orders <=48, cases with |C_G(x)| odd=", cnt, " not splitting in two=", bad);
+P("x.grp.actions.classes-and-subgroups.06 | Ex06(a) sweep: even orders <=48, cases with |C_G(x)| odd=", cnt, " not splitting in two=", bad);
 C4 := CyclicGroup(IsPermGroup, 4);; P("Ex06(b): C4: generator conjugate to its inverse: ", IsConjugate(C4, C4.1, C4.1^-1));
 # sweep of the prime-index theorem (a)/(b), orders <= 48
 bad := 0;; cnt := 0;;
@@ -949,23 +949,25 @@ for n in [2..48] do for G in AllSmallGroups(n) do
       if IsSubset(H, Centralizer(G,x)) then
         if NPieces(G,H,x) <> [[Size(c)/Index(G,H), Index(G,H)]] then bad := bad+1; fi;
       else if NPieces(G,H,x) <> [[Size(c),1]] then bad := bad+1; fi; fi; fi; od; od; od; od;
-P("prime-index theorem sweep: orders 2..48, (G,H,class) cases=", cnt, " failures=", bad);
+P("grp.actions.class-in-normal-subgroup-of-prime-index | prime-index theorem sweep: orders 2..48, (G,H,class) cases=", cnt, " failures=", bad);
 # Ex07 line G
-P("Ex07: (12) commutes with (12)(34): ", LP([(1,2),(1,2)(3,4)]) = LP([(1,2)(3,4),(1,2)]), " c*(123)=", LP([(1,2),(1,2,3)]),
+P("x.grp.actions.classes-and-subgroups.07 | Ex07: (12) commutes with (12)(34): ", LP([(1,2),(1,2)(3,4)]) = LP([(1,2)(3,4),(1,2)]), " c*(123)=", LP([(1,2),(1,2,3)]),
   " commutes with x: ", LP([(2,3),(1,2)(3,4)]) = LP([(1,2)(3,4),(2,3)]));
 # Ex09, Ex11(b), Ex20: S3
-P("Ex09/Ex11(b)/Ex20: S3 centraliser orders=", CentrOrders(S3), " k=", NrConjugacyClasses(S3), " class eq=", ClassEq(S3));
+P("x.grp.actions.classes-and-subgroups.09 | S3: S3 centraliser orders=", CentrOrders(S3), " k=", NrConjugacyClasses(S3), " class eq=", ClassEq(S3));
+P("x.grp.actions.classes-and-subgroups.11 | S3: S3 centraliser orders=", CentrOrders(S3), " k=", NrConjugacyClasses(S3), " class eq=", ClassEq(S3));
+P("x.grp.actions.classes-and-subgroups.20 | S3: S3 centraliser orders=", CentrOrders(S3), " k=", NrConjugacyClasses(S3), " class eq=", ClassEq(S3));
 # Ex10: affine group of F_11 with a in <3>
 A := List([0..4], i -> 3^i mod 11);;
 affs := List(Cartesian(A, [0..10]), ab -> PermList(List([0..10], t -> (ab[1]*t + ab[2]) mod 11 + 1)));;
 G := Group(affs);; xx := PermList(List([0..10], t -> (t+1) mod 11 + 1));; N := Group(xx);;
-P("Ex10: A=", A, " |G|=", Size(G), " N normal=", IsNormal(G,N), " index=", Index(G,N), " |cl_G(x)|=", Size(ConjugacyClass(G,xx)),
+P("x.grp.actions.classes-and-subgroups.10 | Ex10: A=", A, " |G|=", Size(G), " N normal=", IsNormal(G,N), " index=", Index(G,N), " |cl_G(x)|=", Size(ConjugacyClass(G,xx)),
   " pieces in N=", NPieces(G,N,xx), " C_G(x)=N: ", Centralizer(G,xx) = N,
   " class = translations by A: ", AsSet(ConjugacyClass(G,xx)) = AsSet(List(A, a -> PermList(List([0..10], t -> (t+a) mod 11 + 1)))));
 # Ex14: smallest G with index-2 H, G\H one class, H not cyclic
 Ex14ok := function(G) return ForAny(Filtered(NormalSubgroups(G), H -> Index(G,H) = 2), H -> not IsCyclic(H) and
   Number(ConjugacyClasses(G), c -> not Representative(c) in H) = 1); end;;
-P("Ex14: orders <=18 with such (G,H): ", List(Filtered(Concatenation(List([2,4..18], AllSmallGroups)), Ex14ok), G -> [IdGroup(G), StructureDescription(G), ClassEq(G)]));
+P("x.grp.actions.classes-and-subgroups.14 | Ex14: orders <=18 with such (G,H): ", List(Filtered(Concatenation(List([2,4..18], AllSmallGroups)), Ex14ok), G -> [IdGroup(G), StructureDescription(G), ClassEq(G)]));
 # sweep complement-of-index-two theorem (i)<=>(ii), part 3, orders <=48
 bad := 0;; cnt := 0;;
 for n in [2,4..48] do for G in AllSmallGroups(n) do for H in Filtered(NormalSubgroups(G), H -> Index(G,H) = 2) do cnt := cnt+1;
@@ -974,28 +976,28 @@ for n in [2,4..48] do for G in AllSmallGroups(n) do for H in Filtered(NormalSubg
   if c1 <> c2 then bad := bad+1; fi;
   if c1 and not ForAll(Difference(Elements(G), Elements(H)), a -> Size(Centralizer(G,a)) = 2) then bad := bad+1; fi;
   if c1 and not (IsAbelian(H) and IsOddInt(Size(H))) then bad := bad+1; fi; od; od; od;
-P("complement-of-index-two sweep (incl. Ex13(a)(b) consequences): orders <=48, (G,H) pairs=", cnt, " failures=", bad);
+P("grp.actions.complement-of-index-two-is-one-class | complement-of-index-two sweep (incl. Ex13(a)(b) consequences): orders <=48, (G,H) pairs=", cnt, " failures=", bad);
 # self-inverse-classes sweep orders <= 64
 bad := 0;;
 for n in [1..64] do for G in AllSmallGroups(n) do
   si := Number(ConjugacyClasses(G), c -> not IsOne(Representative(c)) and Inverse(Representative(c)) in c);
   if (IsOddInt(n) and si <> 0) or (IsEvenInt(n) and si = 0) then bad := bad+1; fi; od; od;
-P("self-inverse-classes sweep orders <=64: failures=", bad);
+P("grp.actions.self-inverse-classes | self-inverse-classes sweep orders <=64: failures=", bad);
 # Ex11(a) sweep: odd order => odd k
-P("Ex11(a) sweep odd orders <=99: groups with even k=", Number(Concatenation(List([1,3..99], AllSmallGroups)), G -> IsEvenInt(NrConjugacyClasses(G))));
+P("x.grp.actions.classes-and-subgroups.11 | Ex11(a) sweep odd orders <=99: groups with even k=", Number(Concatenation(List([1,3..99], AllSmallGroups)), G -> IsEvenInt(NrConjugacyClasses(G))));
 # few-classes and Ex16: groups with k = 1..4 classes, orders <= M_k (1,2,6,42)
 for k in [1..4] do
-  P("few-classes/Ex16: groups with k=", k, " classes, order <= ", Maximum(Flat(UFS[k])), ": ",
+  P("grp.actions.few-classes | few-classes/Ex16: groups with k=", k, " classes, order <= ", Maximum(Flat(UFS[k])), ": ",
     List(Filtered(Concatenation(List([1..Maximum(Flat(UFS[k]))], AllSmallGroups)), G -> NrConjugacyClasses(G) = k), G -> [IdGroup(G), StructureDescription(G), CentrOrders(G)]));
 od;
-P("Ex16(a): survivors of divisibility test=", Length(Filtered(UFS[4], m -> ForAll(m, a -> m[4] mod a = 0))), " failures=", Filtered(UFS[4], m -> not ForAll(m, a -> m[4] mod a = 0)));
-P("Ex16 (what else): centraliser orders S4=", CentrOrders(S4), " A5=", CentrOrders(A5), " in the 147 list: ", CentrOrders(S4) in UFS[5], CentrOrders(A5) in UFS[5]);
+P("x.grp.actions.classes-and-subgroups.16 | Ex16(a): survivors of divisibility test=", Length(Filtered(UFS[4], m -> ForAll(m, a -> m[4] mod a = 0))), " failures=", Filtered(UFS[4], m -> not ForAll(m, a -> m[4] mod a = 0)));
+P("x.grp.actions.classes-and-subgroups.16 | Ex16 (what else): centraliser orders S4=", CentrOrders(S4), " A5=", CentrOrders(A5), " in the 147 list: ", CentrOrders(S4) in UFS[5], CentrOrders(A5) in UFS[5]);
 # Ex18
-P("Ex18: class equations realised: order 8: ", Set(List(AllSmallGroups(8), ClassEq)), " order 10: ", Set(List(AllSmallGroups(10), ClassEq)),
+P("x.grp.actions.classes-and-subgroups.18 | Ex18: class equations realised: order 8: ", Set(List(AllSmallGroups(8), ClassEq)), " order 10: ", Set(List(AllSmallGroups(10), ClassEq)),
   " order 4: ", Set(List(AllSmallGroups(4), ClassEq)), " order 6: ", Set(List(AllSmallGroups(6), ClassEq)), " S4: ", ClassEq(S4),
   " order 24 with [1,3,6,6,8]: ", List(Filtered(AllSmallGroups(24), G -> ClassEq(G) = [1,3,6,6,8]), StructureDescription));
 surv := Filtered(UFS[4], m -> ForAll(m, a -> m[4] mod a = 0));;
-P("Ex16(c): survivors with z=#entries equal to m4: ", List(surv, m -> [m, Number(m, a -> a = m[4])]));
+P("x.grp.actions.classes-and-subgroups.16 | Ex16(c): survivors with z=#entries equal to m4: ", List(surv, m -> [m, Number(m, a -> a = m[4])]));
 ############################################################################
 P("=== L12 12-colourings.md ===");
 SetInfoLevel(InfoWarning, 0);
@@ -1011,65 +1013,65 @@ Dn := n -> Group(Concatenation([()], List([0..n-1], j -> Rot(n,j)), List([0..n-1
 BlackSet := function(n, S) return List([0..n-1], i -> 1 + Number(S, x -> x = i)); end;  # colour 2 = black
 # pair
 for n in [4, 6] do
-  P("pair n=", n, ": fixed by rotations r^0..=", List([0..n-1], j -> 2^NC(Rot(n,j), n)), " by reflections s_0..=", List([0..n-1], a -> 2^NC(Ref(n,a), n)),
+  P("grp.actions.pair-necklaces-and-bracelets | pair n=", n, ": fixed by rotations r^0..=", List([0..n-1], j -> 2^NC(Rot(n,j), n)), " by reflections s_0..=", List([0..n-1], a -> 2^NC(Ref(n,a), n)),
     " necklaces=", Length(ColOrbits(Cn(n), n, 2)), " bracelets=", Length(ColOrbits(Dn(n), n, 2)), " |Dn|=", Size(Dn(n)));
 od;
-P("pair n=6: rotation cycle counts=", List([0..5], j -> NC(Rot(6,j),6)), " s_0.{0,1,3} black beads=",
+P("grp.actions.pair-necklaces-and-bracelets | pair n=6: rotation cycle counts=", List([0..5], j -> NC(Rot(6,j),6)), " s_0.{0,1,3} black beads=",
   Filtered([0..5], i -> Permuted(BlackSet(6,[0,1,3]), Ref(6,0))[i+1] = 2), " {0,1,3} and {0,2,3} same necklace: ",
   BlackSet(6,[0,2,3]) in Orbit(Cn(6), BlackSet(6,[0,1,3]), Permuted), " same bracelet: ", BlackSet(6,[0,2,3]) in Orbit(Dn(6), BlackSet(6,[0,1,3]), Permuted));
-P("pair: s_a = r^a s_0 (lesson order) for n=6: ", ForAll([0..5], a -> Ref(6,a) = LP([Rot(6,a), Ref(6,0)])));
+P("grp.actions.pair-necklaces-and-bracelets | pair: s_a = r^a s_0 (lesson order) for n=6: ", ForAll([0..5], a -> Ref(6,a) = LP([Rot(6,a), Ref(6,0)])));
 # eg-necklace-table, by direct orbit counting and by the formulas
 for k in [2,3] do
-  P("eg-necklace-table k=", k, ": necklaces n=3..7: ", List([3..7], n -> Length(ColOrbits(Cn(n), n, k))), " bracelets: ", List([3..7], n -> Length(ColOrbits(Dn(n), n, k))));
+  P("grp.actions.eg-necklace-table | eg-necklace-table k=", k, ": necklaces n=3..7: ", List([3..7], n -> Length(ColOrbits(Cn(n), n, k))), " bracelets: ", List([3..7], n -> Length(ColOrbits(Dn(n), n, k))));
 od;
-P("eg-necklace-table: N(6,3) formula=", (729 + 27 + 2*9 + 2*3)/6, " B=", 130/2 + (27+81)/4, " N(7,2)=", (2^7-2)/7+2, " B(7,2)=", 10 + 2^4/2,
+P("grp.actions.eg-necklace-table | eg-necklace-table: N(6,3) formula=", (729 + 27 + 2*9 + 2*3)/6, " B=", 130/2 + (27+81)/4, " N(7,2)=", (2^7-2)/7+2, " B(7,2)=", 10 + 2^4/2,
   " [1,2,3] and [1,3,2] same necklace: ", [1,3,2] in Orbit(Cn(3), [1,2,3], Permuted));
 # eg-cycle-indices
-P("eg-cycle-indices: C4=", CycIndex(Cn(4),4), " D4=", CycIndex(Dn(4),4));
+P("grp.actions.eg-cycle-indices | eg-cycle-indices: C4=", CycIndex(Cn(4),4), " D4=", CycIndex(Dn(4),4));
 for n in [3..10] do
-  P("eg-cycle-indices: D_n n=", n, " reflection cycle types=", Collected(List([0..n-1], a -> CycType(Ref(n,a),n))),
+  P("grp.actions.eg-cycle-indices | eg-cycle-indices: D_n n=", n, " reflection cycle types=", Collected(List([0..n-1], a -> CycType(Ref(n,a),n))),
     " C_n formula ok: ", CycIndex(Cn(n),n) = Collected(Concatenation(List(DivisorsInt(n), d -> List([1..Phi(d)], i -> List([1..n/d], t -> d))))));
 od;
 CubeF := Image(ActionHomomorphism(Cube, faces, OnRow));; CubeV := Image(ActionHomomorphism(Cube, verts, OnRow));;
 CubeE := Image(ActionHomomorphism(Cube, edges, OnEdge));;
-P("eg-cycle-indices: cube on faces=", CycIndex(CubeF, 6), " faithful: ", Size(CubeF) = 24);
+P("grp.actions.eg-cycle-indices | eg-cycle-indices: cube on faces=", CycIndex(CubeF, 6), " faithful: ", Size(CubeF) = 24);
 # eg-six-bead-inventory
-P("eg-six-bead-inventory: necklaces of 6 by #black 0..6: ", List([0..6], m -> Number(ColOrbits(Cn(6),6,2), o -> Number(o[1], c -> c = 2) = m)),
+P("grp.actions.eg-six-bead-inventory | eg-six-bead-inventory: necklaces of 6 by #black 0..6: ", List([0..6], m -> Number(ColOrbits(Cn(6),6,2), o -> Number(o[1], c -> c = 2) = m)),
   " two black: ", List(Filtered(ColOrbits(Cn(6),6,2), o -> Number(o[1], c -> c=2) = 2), o -> Filtered([0..5], i -> o[1][i+1] = 2)));
 # eg-cube-numbers
-P("eg-cube-numbers: faces k=2: ", CountCol(CubeF,6,2), " k=3: ", CountCol(CubeF,6,3), " by #black: ",
+P("grp.actions.eg-cube-numbers | eg-cube-numbers: faces k=2: ", CountCol(CubeF,6,2), " k=3: ", CountCol(CubeF,6,3), " by #black: ",
   List([0..6], m -> Number(ColOrbits(CubeF,6,2), o -> Number(o[1], c -> c=2) = m)), " vertices k=2: ", CountCol(CubeV,8,2),
   " (orbits directly: ", Length(ColOrbits(CubeV,8,2)), ") edges k=2: ", CountCol(CubeE,12,2), " 6!/24=", Factorial(6)/24);
-P("eg-cube-numbers: sums by class: faces k=2 ", Sum(Elements(CubeF), g -> 2^NC(g,6)), " k=3 ", Sum(Elements(CubeF), g -> 3^NC(g,6)),
+P("grp.actions.eg-cube-numbers | eg-cube-numbers: sums by class: faces k=2 ", Sum(Elements(CubeF), g -> 2^NC(g,6)), " k=3 ", Sum(Elements(CubeF), g -> 3^NC(g,6)),
   " vertices ", Sum(Elements(CubeV), g -> 2^NC(g,8)), " edges ", Sum(Elements(CubeE), g -> 2^NC(g,12)),
   " vertex cycle index=", CycIndex(CubeV,8), " edge cycle index=", CycIndex(CubeE,12));
 # two black faces / three black faces descriptions
 twoB := Filtered(ColOrbits(CubeF,6,2), o -> Number(o[1], c -> c=2) = 2);;
-P("eg-cube-numbers: two black faces orbits: opposite? ", List(twoB, o -> (function(c) local i; i := Filtered([1..6], j -> c[j]=2); return faces[i[1]] = -faces[i[2]]; end)(o[1])));
+P("grp.actions.eg-cube-numbers | eg-cube-numbers: two black faces orbits: opposite? ", List(twoB, o -> (function(c) local i; i := Filtered([1..6], j -> c[j]=2); return faces[i[1]] = -faces[i[2]]; end)(o[1])));
 # eg-tetrahedron
 tv := [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];;
 SignedPerms := Concatenation(List(Elements(SymmetricGroup(3)), p -> List(Tuples([-1,1],3), e -> List([1..3], i -> e[i]*PermutationMat(p,3)[i]))));;
 Tet := Filtered(SignedPerms, M -> ForAll(tv, v -> v*M in tv));;
 TetRot := Filtered(Tet, M -> DeterminantMat(M) = 1);;
 TR := Group(List(TetRot, M -> PermList(List(tv, v -> Position(tv, v*M)))));; TF := Group(List(Tet, M -> PermList(List(tv, v -> Position(tv, v*M)))));;
-P("eg-tetrahedron: #signed perms preserving vertices=", Length(Tet), " rotations=", Length(TetRot), " |rot image|=", Size(TR), " |full image|=", Size(TF),
+P("grp.actions.eg-tetrahedron | eg-tetrahedron: #signed perms preserving vertices=", Length(Tet), " rotations=", Length(TetRot), " |rot image|=", Size(TR), " |full image|=", Size(TF),
   " rot cycle index=", CycIndex(TR,4), " counts k=2,3,4 rot: ", List([2,3,4], k -> CountCol(TR,4,k)), " full: ", List([2,3,4], k -> CountCol(TF,4,k)),
   " formula (k^4+11k^2)/12: ", List([2,3,4], k -> (k^4+11*k^2)/12), " binom(k+3,4): ", List([2,3,4], k -> Binomial(k+3,4)));
-P("eg-tetrahedron: (a,b,c)->(c,a,b) as matrix fixes (1,1,1) and cycles others: ", List(tv, v -> v*TransposedMat([[0,0,1],[1,0,0],[0,1,0]])),
+P("grp.actions.eg-tetrahedron | eg-tetrahedron: (a,b,c)->(c,a,b) as matrix fixes (1,1,1) and cycles others: ", List(tv, v -> v*TransposedMat([[0,0,1],[1,0,0],[0,1,0]])),
   " injective 4-colourings up to rot=", Length(Orbits(TR, PermutationsList([1..4]), Permuted)), " up to all=", Length(Orbits(TF, PermutationsList([1..4]), Permuted)));
 # eg-dodecahedron: A5 on the 12 cosets of a C5 (face stabiliser)
 A5 := AlternatingGroup(5);; C5 := Group((1,2,3,4,5));;
 Dod := Image(FactorCosetAction(A5, C5));;
-P("eg-dodecahedron: degree=", NrMovedPoints(Dod), " cycle index=", CycIndex(Dod,12), " k=2 count=", CountCol(Dod,12,2),
+P("grp.actions.eg-dodecahedron | eg-dodecahedron: degree=", NrMovedPoints(Dod), " cycle index=", CycIndex(Dod,12), " k=2 count=", CountCol(Dod,12,2),
   " formula=", List([2,3], k -> (k^12 + 15*k^6 + 44*k^4)/60), " k=3 count=", CountCol(Dod,12,3));
 # eg-neighbouring-beads-differ
 proper := Filtered(Tuples([1..3],4), c -> ForAll([1..4], i -> c[i] <> c[i mod 4 + 1]));;
-P("eg-neighbouring-beads: proper colourings=", Length(proper), " fixed by r^0..r^3=", List([0..3], j -> Number(proper, c -> Permuted(c, Rot(4,j)) = c)),
+P("grp.actions.eg-neighbouring-beads-differ | eg-neighbouring-beads: proper colourings=", Length(proper), " fixed by r^0..r^3=", List([0..3], j -> Number(proper, c -> Permuted(c, Rot(4,j)) = c)),
   " necklaces=", Length(Orbits(Cn(4), proper, Permuted)), " all necklaces 4 beads 3 colours=", CountCol(Cn(4),4,3));
 # false-divide-by-order
-P("false-divide: C2 on 2 beads 2 colours orbits=", Length(ColOrbits(Group((1,2)),2,2)));
+P("grp.actions.false-divide-by-the-order-of-the-group | false-divide: C2 on 2 beads 2 colours orbits=", Length(ColOrbits(Group((1,2)),2,2)));
 # false-reflections-halve: n=3 k=2 and S=2B-N formula sweep
-P("false-reflections-halve: n=3: N=", Length(ColOrbits(Cn(3),3,2)), " B=", Length(ColOrbits(Dn(3),3,2)));
+P("grp.actions.false-reflections-halve-the-count | false-reflections-halve: n=3: N=", Length(ColOrbits(Cn(3),3,2)), " B=", Length(ColOrbits(Dn(3),3,2)));
 okS := true;;
 for k in [2,3] do for n in [3..9] do
   Nn := Length(ColOrbits(Cn(n),n,k)); Bb := Length(ColOrbits(Dn(n),n,k));
@@ -1078,83 +1080,83 @@ for k in [2,3] do for n in [3..9] do
   # S = number of necklaces equal to their mirror image
   if 2*Bb - Nn <> Number(ColOrbits(Cn(n),n,k), o -> Permuted(o[1], Ref(n,0)) in o) then okS := false; fi;
 od; od;
-P("false-reflections-halve: S=2B-N formula and S = #self-mirror necklaces, n=3..9 (k=2), 3..9 (k=3): ", okS);
+P("grp.actions.false-reflections-halve-the-count | false-reflections-halve: S=2B-N formula and S = #self-mirror necklaces, n=3..9 (k=2), 3..9 (k=3): ", okS);
 # false-two-colour-necklaces-are-symmetric
-P("false-two-colour-symmetric: n=1..6 necklaces=", List([1..6], n -> Length(ColOrbits(Cn(n),n,2))), " bracelets=",
+P("grp.actions.false-two-colour-necklaces-are-symmetric | false-two-colour-symmetric: n=1..6 necklaces=", List([1..6], n -> Length(ColOrbits(Cn(n),n,2))), " bracelets=",
   List([1..6], n -> Length(ColOrbits(Dn(n),n,2))));
 # false-count-depends-only-on-group
 Vreg := Group((1,2)(3,4),(1,3)(2,4));; Vnon := Group((1,2),(3,4));;
-P("false-count-depends: V4 regular=", CountCol(Vreg,4,2), " V4 other=", CountCol(Vnon,4,2), " fixed sums=", [Sum(Elements(Vreg), g -> 2^NC(g,4)), Sum(Elements(Vnon), g -> 2^NC(g,4))]);
+P("grp.actions.false-count-depends-only-on-the-group | false-count-depends: V4 regular=", CountCol(Vreg,4,2), " V4 other=", CountCol(Vnon,4,2), " fixed sums=", [Sum(Elements(Vreg), g -> 2^NC(g,4)), Sum(Elements(Vnon), g -> 2^NC(g,4))]);
 S4E := Image(ActionHomomorphism(SymmetricGroup(4), Combinations([1..4],2), OnSets));;
-P("false-count-depends: S4 on tetra edges cycle index=", CycIndex(S4E,6), " count=", CountCol(S4E,6,2), " cube faces count=", CountCol(CubeF,6,2),
+P("grp.actions.false-count-depends-only-on-the-group | false-count-depends: S4 on tetra edges cycle index=", CycIndex(S4E,6), " count=", CountCol(S4E,6,2), " cube faces count=", CountCol(CubeF,6,2),
   " Cube rot group ~ S4: ", IdGroup(CubeF) = IdGroup(SymmetricGroup(4)));
 # false-distinct-colourings-without-faithful: D4 on the two diagonals
 r := (1,2,3,4);; s := (2,4);; D4 := Group(r,s);; diags := [[1,3],[2,4]];;
 Dg := Image(ActionHomomorphism(D4, diags, OnSets));;
-P("false-distinct-without-faithful: kernel on diagonals=", Elements(Kernel(ActionHomomorphism(D4, diags, OnSets))), " orbits on injective 2-colourings=",
+P("grp.actions.false-distinct-colourings-without-faithful | false-distinct-without-faithful: kernel on diagonals=", Elements(Kernel(ActionHomomorphism(D4, diags, OnSets))), " orbits on injective 2-colourings=",
   Length(Orbits(Dg, PermutationsList([1,2]), Permuted)));
 # Ex01
-P("Ex01: N(7,2)=", CountCol(Cn(7),7,2), " N(7,3)=", CountCol(Cn(7),7,3), " N(5,3)=", CountCol(Cn(5),5,3));
+P("x.grp.actions.colourings.01 | Ex01: N(7,2)=", CountCol(Cn(7),7,2), " N(7,3)=", CountCol(Cn(7),7,3), " N(5,3)=", CountCol(Cn(5),5,3));
 # Ex02
 D6 := Dn(6);;
 two := Filtered(Tuples([1,2],6), c -> Number(c, x -> x = 2) = 2);;
-P("Ex02: (a) ", CountCol(D6,6,2), " (b) ", Length(Orbits(D6, two, Permuted)), " fixed sum=", Sum(Elements(D6), g -> Number(two, c -> Permuted(c,g) = c)), " (c) ", CountCol(D6,6,3));
+P("x.grp.actions.colourings.02 | Ex02: (a) ", CountCol(D6,6,2), " (b) ", Length(Orbits(D6, two, Permuted)), " fixed sum=", Sum(Elements(D6), g -> Number(two, c -> Permuted(c,g) = c)), " (c) ", CountCol(D6,6,3));
 # Ex04: r^j has gcd(n,j) cycles of length n/gcd
-P("Ex04 sweep n<=20: ", ForAll([1..20], n -> ForAll([0..n-1], j -> CycType(Rot(n,j),n) = List([1..Gcd(n,j)], t -> n/Gcd(n,j)))));
+P("x.grp.actions.colourings.04 | Ex04 sweep n<=20: ", ForAll([1..20], n -> ForAll([0..n-1], j -> CycType(Rot(n,j),n) = List([1..Gcd(n,j)], t -> n/Gcd(n,j)))));
 # Ex05: edge half turn (a,b,c)->(b,a,-c) on faces; wrong and right sums
 eh := [[0,1,0],[1,0,0],[0,0,-1]];;
-P("Ex05: edge half turn face cycles=", Cycles(PermList(List(faces, f -> Position(faces, f*eh))), [1..6]), " faces=", faces,
+P("x.grp.actions.colourings.05 | Ex05: edge half turn face cycles=", Cycles(PermList(List(faces, f -> Position(faces, f*eh))), [1..6]), " faces=", faces,
   " wrong sum/24=", (2^6 + 6*2^3 + 3*2^4 + 8*2^2 + 6*2^4)/24, " right=", (64+48+48+32+48)/24);
 # Ex06
-P("Ex06(a): n=1..5 N=B: ", List([1..5], n -> Length(ColOrbits(Cn(n),n,2)) = Length(ColOrbits(Dn(n),n,2))));
-P("Ex06(c): D4 on diagonals counts k=1..5: ", List([1..5], k -> CountCol(Dg,2,k)*1), " = (k^2+k)/2 with |D4|=8: ",
+P("x.grp.actions.colourings.06 | Ex06(a): n=1..5 N=B: ", List([1..5], n -> Length(ColOrbits(Cn(n),n,2)) = Length(ColOrbits(Dn(n),n,2))));
+P("x.grp.actions.colourings.06 | Ex06(c): D4 on diagonals counts k=1..5: ", List([1..5], k -> CountCol(Dg,2,k)*1), " = (k^2+k)/2 with |D4|=8: ",
   List([1..5], k -> Sum(Elements(D4), g -> k^Length(Cycles(Image(ActionHomomorphism(D4,diags,OnSets),g),[1,2])))/8), " vs ", List([1..5], k -> (k^2+k)/2));
 # Ex06(e) sweep: groups of prime order p acting on n points with no global fixed point
 okE := true;;
 for p in [2,3,5] do for m in [1..3] do
   G := Group(Product(List([0..m-1], t -> CycleFromList([1..p] + t*p))));
   for k in [2,3] do if k^(p*m) <= 20000 and Length(ColOrbits(G, p*m, k)) <> (k^(p*m) - k^m)/p + k^m then okE := false; fi; od; od; od;
-P("Ex06(e) check p=2,3,5, n=p*m (m<=3), k=2,3 with k^n<=20000: ", okE);
+P("x.grp.actions.colourings.06 | Ex06(e) check p=2,3,5, n=p*m (m<=3), k=2,3 with k^n<=20000: ", okE);
 # Ex07
-P("Ex07: (a) 3R3B=", Length(Orbits(CubeF, Filtered(Tuples([1,2],6), c -> Number(c, x->x=1)=3), Permuted)),
+P("x.grp.actions.colourings.07 | Ex07: (a) 3R3B=", Length(Orbits(CubeF, Filtered(Tuples([1,2],6), c -> Number(c, x->x=1)=3), Permuted)),
   " (b) 2R2B2G=", Length(Orbits(CubeF, Filtered(Tuples([1,2,3],6), c -> List([1,2,3], j -> Number(c, x->x=j)) = [2,2,2]), Permuted)),
   " (c) numberings=", Length(Orbits(CubeF, PermutationsList([1..6]), Permuted)));
 opp := List([1..6], i -> Position(faces, -faces[i]));;
 dice := Filtered(PermutationsList([1..6]), c -> ForAll([1..6], i -> c[i] + c[opp[i]] = 7));;
-P("Ex07(d): dice numberings=", Length(dice), " up to rotation=", Length(Orbits(CubeF, dice, Permuted)));
+P("x.grp.actions.colourings.07 | Ex07(d): dice numberings=", Length(dice), " up to rotation=", Length(Orbits(CubeF, dice, Permuted)));
 # Ex08
 D5 := Dn(5);;
-P("Ex08: cycle index=", CycIndex(D5,5), " k=3: ", CountCol(D5,5,3), " by #black: ", List([0..5], m -> Number(ColOrbits(D5,5,2), o -> Number(o[1], c->c=2) = m)));
+P("x.grp.actions.colourings.08 | Ex08: cycle index=", CycIndex(D5,5), " k=3: ", CountCol(D5,5,3), " by #black: ", List([0..5], m -> Number(ColOrbits(D5,5,2), o -> Number(o[1], c->c=2) = m)));
 # Ex09: 2x2 and 3x3 board under D4
 Board := function(m) local cells, q, t; cells := Tuples([1..m],2);
   q := PermList(List(cells, c -> Position(cells, [c[2], m+1-c[1]]))); t := PermList(List(cells, c -> Position(cells, [c[2], c[1]])));
   return Group(q, t); end;;
-P("Ex09: 2x2: ", CountCol(Board(2),4,2), " 3x3: ", CountCol(Board(3),9,2), " |group|=", Size(Board(3)), " 3x3 cycle index=", CycIndex(Board(3),9));
+P("x.grp.actions.colourings.09 | Ex09: 2x2: ", CountCol(Board(2),4,2), " 3x3: ", CountCol(Board(3),9,2), " |group|=", Size(Board(3)), " 3x3 cycle index=", CycIndex(Board(3),9));
 # Ex10: smallest n with a necklace differing from its mirror image
 for k in [2,3] do
-  P("Ex10 k=", k, ": smallest n with N<>B: ", First([1..10], n -> Length(ColOrbits(Cn(n),n,k)) <> Length(ColOrbits(Dn(n),n,k))));
+  P("x.grp.actions.colourings.10 | Ex10 k=", k, ": smallest n with N<>B: ", First([1..10], n -> Length(ColOrbits(Cn(n),n,k)) <> Length(ColOrbits(Dn(n),n,k))));
 od;
-P("Ex10: necklace {0,1,3}: mirror in its necklace? ", Permuted(BlackSet(6,[0,1,3]), Ref(6,0)) in Orbit(Cn(6), BlackSet(6,[0,1,3]), Permuted),
+P("x.grp.actions.colourings.10 | Ex10: necklace {0,1,3}: mirror in its necklace? ", Permuted(BlackSet(6,[0,1,3]), Ref(6,0)) in Orbit(Cn(6), BlackSet(6,[0,1,3]), Permuted),
   " ; [1,2,3] n=3 k=3: mirror in necklace? ", Permuted([1,2,3], Ref(3,0)) in Orbit(Cn(3), [1,2,3], Permuted),
   " N(3,3)=", CountCol(Cn(3),3,3), " B(3,3)=", CountCol(Dn(3),3,3));
 # Ex11: graphs on 5 vertices
 E5 := Combinations([1..5],2);; S5E := Image(ActionHomomorphism(SymmetricGroup(5), E5, OnSets));;
 gorb := ColOrbits(S5E, 10, 2);;
-P("Ex11: classes=", Length(gorb), " formula count=", CountCol(S5E,10,2), " by #edges 0..10: ", List([0..10], m -> Number(gorb, o -> Number(o[1], c->c=2) = m)));
-P("Ex11: c by class of S5: ", List(ConjugacyClasses(SymmetricGroup(5)), cl -> [CycleStructurePerm(Representative(cl)), Size(cl),
+P("x.grp.actions.colourings.11 | Ex11: classes=", Length(gorb), " formula count=", CountCol(S5E,10,2), " by #edges 0..10: ", List([0..10], m -> Number(gorb, o -> Number(o[1], c->c=2) = m)));
+P("x.grp.actions.colourings.11 | Ex11: c by class of S5: ", List(ConjugacyClasses(SymmetricGroup(5)), cl -> [CycleStructurePerm(Representative(cl)), Size(cl),
   Length(Cycles(Image(ActionHomomorphism(SymmetricGroup(5),E5,OnSets), Representative(cl)), [1..10]))]));
 # Ex14: rotations x colour swap on face colourings
 cols6 := Tuples([1,2],6);;
 OnSwap := function(c, x) local d; d := Permuted(c, x[1]); if x[2] = -1 then d := List(d, v -> 3 - v); fi; return d; end;;
 GS := DirectProduct(CubeF, Group((7,8)));;
 OnFC := function(c, g) local d; d := Permuted(c, RestrictedPerm(g, [1..6])); if 7^g = 8 then d := List(d, v -> 3 - v); fi; return d; end;;
-P("Ex14: |G x C2|=", Size(GS), " orbits=", Length(Orbits(GS, cols6, OnFC)),
+P("x.grp.actions.colourings.14 | Ex14: |G x C2|=", Size(GS), " orbits=", Length(Orbits(GS, cols6, OnFC)),
   " fixed by (g,swap) total=", Sum(Filtered(Elements(GS), g -> 7^g = 8), g -> Number(cols6, c -> OnFC(c,g) = c)));
 # Ex15
 for n in [6,7,8] do
   orbsN := ColOrbits(Cn(n), n, 2);
   asym := Filtered(orbsN, o -> not Permuted(o[1], Ref(n,0)) in o);
-  P("Ex15 n=", n, ": N=", Length(orbsN), " B=", Length(ColOrbits(Dn(n),n,2)), " pairs=", Length(asym)/2, " by #black: ",
+  P("x.grp.actions.colourings.15 | Ex15 n=", n, ": N=", Length(orbsN), " B=", Length(ColOrbits(Dn(n),n,2)), " pairs=", Length(asym)/2, " by #black: ",
     Collected(List(asym, o -> Number(o[1], c -> c=2))), " (each pair counted twice)",
     " black sets of asym necklaces: ", List(asym, o -> Filtered([0..n-1], i -> Minimum(o)[i+1] = 2)));
 od;
@@ -1163,10 +1165,10 @@ ok3 := true;;
 for n in [3..14] do for o in ColOrbits(Cn(n), n, 2) do
   if Number(o[1], c -> c=2) = 3 then
     if (not Permuted(o[1], Ref(n,0)) in o) <> (Length(Set(Gaps(Filtered([0..n-1], i -> o[1][i+1]=2), n))) = 3) then ok3 := false; fi; fi; od; od;
-P("Ex15(c) sweep n=3..14 (three black beads: differs from mirror iff gaps all different): ", ok3);
-P("Ex15 what-else: S=2B-N for n=3..14 vs 2^((n+1)/2) odd / 3*2^(n/2-1) even: ",
+P("x.grp.actions.colourings.15 | Ex15(c) sweep n=3..14 (three black beads: differs from mirror iff gaps all different): ", ok3);
+P("x.grp.actions.colourings.15 | Ex15 what-else: S=2B-N for n=3..14 vs 2^((n+1)/2) odd / 3*2^(n/2-1) even: ",
   ForAll([3..14], n -> 2*CountCol(Dn(n),n,2) - CountCol(Cn(n),n,2) = (function(n) if IsOddInt(n) then return 2^((n+1)/2); else return 3*2^(n/2-1); fi; end)(n)));
-P("Ex15(d): 4-gap sequences sum 4 up to rotation: ", Length(Set(List(Filtered(Tuples([0..4],4), t -> Sum(t)=4), t -> Minimum(List([0..3], i -> Concatenation(t{[i+1..4]}, t{[1..i]})))))));
+P("x.grp.actions.colourings.15 | Ex15(d): 4-gap sequences sum 4 up to rotation: ", Length(Set(List(Filtered(Tuples([0..4],4), t -> Sum(t)=4), t -> Minimum(List([0..3], i -> Concatenation(t{[i+1..4]}, t{[1..i]})))))));
 ############################################################################
 P("===== supplement: units of lessons 01-09 not covered above");
 SetInfoLevel(InfoWarning, 1);
@@ -1275,3 +1277,228 @@ P("grp.actions.false-congruence-modulo-group-order: C4 on 2 points via g -> swap
 # 09-cauchy.md
 gg := (1,2,3,4);; N := Group(gg^2);; Q := FactorGroup(Group(gg), N);;
 P("grp.actions.false-lift-has-order-p: order of gN=", Order(Image(NaturalHomomorphismByNormalSubgroup(Group(gg), N), gg)), " order of g=", Order(gg), " order of g^3=", Order(gg^3));
+############################################################################
+P("===== theorems: finite sweeps under the theorem ids");
+# Universe: all groups of order <= 24, every conjugacy class of subgroups H, the action on the cosets of H
+# (GAP's FactorCosetAction, on right cosets; an equivalent model of the lessons' left-coset action).
+im := 0;; hom := 0;; homK := 0;; homH := 0;; n := 0;; K := 0;; H := 0;; G := 0;; N := 0;; x := 0;; c := 0;; p := 0;;
+Univ := Concatenation(List([1..24], AllSmallGroups));;
+Pairs := Concatenation(List(Univ, G -> List(List(ConjugacyClassesSubgroups(G), Representative), H -> [G, H])));;
+P("sweep universe: ", Length(Univ), " groups of order <=24, ", Length(Pairs), " (G, H) pairs");
+cntK := 0;; cntOS := 0;; cntSC := 0;; cntCA := 0;; cntNF := 0;; cntPL := 0;; cntRC := 0;; cntAut := 0;;
+for pr in Pairs do
+  G := pr[1]; H := pr[2]; hom := FactorCosetAction(G, H); im := Image(hom); n := Index(G, H); K := Kernel(hom);
+  # kernel = intersection of stabilisers = core, normal; [G:K] divides n!
+  if not (K = Intersection(List([1..n], i -> PreImage(hom, Stabilizer(im, i)))) and K = Core(G, H) and IsNormal(G, K) and Factorial(n) mod Index(G, K) = 0) then cntK := cntK + 1; fi;
+  # orbit-stabiliser and stabilisers conjugate (GAP right action: Stab(i^g) = Stab(i)^g)
+  if not ForAll([1..n], i -> Size(im) = Length(Orbit(im, i)) * Size(Stabilizer(im, i)) and
+        ForAll(GeneratorsOfGroup(im), g -> Stabilizer(im, i^g) = Stabilizer(im, i)^g)) then cntOS := cntOS + 1; fi;
+  # coset action: stabiliser of the point H is H; transitive
+  if not (PreImage(hom, Stabilizer(im, 1)) = H and IsTransitive(im, [1..n])) then cntCA := cntCA + 1; fi;
+  # n! theorem: n | [G:N], [G:N] | n!, [H:N] | (n-1)!
+  if n > 0 then if not (Index(G,K) mod n = 0 and Factorial(n) mod Index(G,K) = 0 and Factorial(n-1) mod Index(H,K) = 0) then cntNF := cntNF + 1; fi; fi;
+  # power lands in subgroup: every g has g^k in H for some 1<=k<=n, and g^(n!) in core
+  if not ForAll(Elements(G), g -> ForAny([1..n], k -> g^k in H) and g^Factorial(n) in K) then cntPL := cntPL + 1; fi;
+  # automorphisms of a coset space: |centraliser of image in Sym(n)| = [N_G(H):H]
+  if n <= 12 and Size(Centralizer(SymmetricGroup(n), im)) <> Index(Normalizer(G, H), H) then cntAut := cntAut + 1; fi;
+  # right cosets: Ha -> Hga well defined for all g iff H normal
+  if (ForAll(Elements(G), g -> ForAll(RightCosets(G, H), C -> ForAll(Elements(C), a -> H*(g*a) = H*(g*Representative(C))))) <> IsNormal(G, H)) then cntRC := cntRC + 1; fi;
+od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.kernel-is-intersection-of-stabilisers: sweep (G,H) coset actions, failures=", cntK);
+P("grp.actions.quotient-acts-faithfully: [G:K] divides n! in the same sweep (counted with the line above), failures=", cntK);
+P("grp.actions.orbit-stabiliser: |G| = |orbit| |stabiliser| at every point, same sweep, failures=", cntOS);
+P("grp.actions.stabilisers-conjugate: stabiliser of i^g is the conjugate of that of i, same sweep (counted with the line above), failures=", cntOS);
+P("grp.actions.coset-action: stabiliser of the point H is H, kernel is the core, transitive; same sweep, failures=", cntCA + cntK);
+P("grp.actions.n-factorial: n | [G:N] | n! and [H:N] | (n-1)!, same sweep, failures=", cntNF);
+P("grp.actions.power-lands-in-subgroup: same sweep, failures=", cntPL);
+P("grp.actions.automorphisms-of-a-coset-space: |Aut_G(G/H)| = |centraliser of the image in Sym(G/H)| = [N_G(H):H], index <=12, failures=", cntAut);
+P("grp.actions.right-cosets-need-the-inverse: part 3 (Ha -> Hga well defined for all g iff H normal), same sweep, failures=", cntRC);
+# pairs of subgroups: double cosets, factorisation, maps between coset spaces, isomorphism of coset spaces
+cntDC := 0;; cntTF := 0;; cntIso := 0;; cntMaps := 0;; npairs := 0;;
+for G in Filtered(Univ, G -> Size(G) <= 16) do
+  reps := List(ConjugacyClassesSubgroups(G), Representative);
+  for H in reps do for K in reps do npairs := npairs + 1;
+    dc := DoubleCosets(G, H, K);
+    homK := FactorCosetAction(G, K); imK := Image(homK);
+    orbsH := Orbits(Image(homK, H), [1..Index(G,K)]);
+    if Length(dc) <> Length(orbsH) or not ForAll(dc, D -> Size(D) = Size(H)*Size(K)/Size(Intersection(H, K^(Representative(D)^-1)))) then cntDC := cntDC + 1; fi;
+    if (Length(orbsH) = 1) <> (Size(H)/Size(Intersection(H,K)) = Index(G,K)) then cntTF := cntTF + 1; fi;
+    # equivariant maps G/H -> G/K: number = fixed points of H on G/K; exists iff H is in a conjugate of K
+    fixH := Number([1..Index(G,K)], i -> ForAll(GeneratorsOfGroup(Image(homK,H)), h -> i^h = i));
+    if (fixH > 0) <> ForAny(ConjugacyClassSubgroups(G, K), L -> IsSubset(L, H)) then cntMaps := cntMaps + 1; fi;
+    # coset spaces isomorphic iff conjugate (equivalent permutation representations)
+    if Index(G,H) = Index(G,K) then
+      homH := FactorCosetAction(G, H); gens := GeneratorsOfGroup(G);
+      iso := RepresentativeAction(SymmetricGroup(Index(G,H)), List(gens, g -> Image(homH, g)), List(gens, g -> Image(homK, g)), OnTuples) <> fail;
+      if iso <> IsConjugate(G, H, K) then cntIso := cntIso + 1; fi; fi;
+  od; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.orbits-on-cosets-are-double-cosets: groups of order <=16, all pairs of subgroup classes (", npairs, "): #H-orbits on G/K = #double cosets and |HgK| = |H||K|/|H cap gKg^-1|, failures=", cntDC);
+P("grp.actions.transitive-subgroup-factorisation: part 3, H transitive on G/K iff |H|/|H cap K| = [G:K], same pairs, failures=", cntTF);
+P("grp.actions.maps-between-coset-spaces: H has a fixed coset in G/K iff H lies in a conjugate of K, same pairs, failures=", cntMaps);
+P("grp.actions.coset-actions-isomorphic-iff-conjugate: equal index pairs, permutation-equivalent iff conjugate, failures=", cntIso);
+# transitive groups: regular criteria, abelian faithful transitive, normal subgroup orbits, derangements, orbits on pairs
+cR := 0;; cA := 0;; cN := 0;; cD := 0;; cP := 0;; cOC := 0;; nT := 0;;
+for n in [2..8] do for i in [1..NrTransitiveGroups(n)] do
+  G := TransitiveGroup(n, i); nT := nT + 1; els := Elements(G);
+  if (Size(G) = n) <> (Size(Stabilizer(G, 1)) = 1) then cR := cR + 1; fi;
+  if IsAbelian(G) and Size(G) <> n then cA := cA + 1; fi;
+  for N in NormalSubgroups(G) do
+    if Length(Set(List(Orbits(N, [1..n]), Length))) <> 1 or n mod Length(Orbit(N, 1)) <> 0 or Size(N) mod Length(Orbit(N,1)) <> 0 then cN := cN + 1; fi; od;
+  if not ForAny(els, g -> FixPts(g, n) = []) then cD := cD + 1; fi;
+  f := List(els, g -> Length(FixPts(g, n)));
+  if Sum(f) <> Size(G) or Sum(f, x -> x^2) <> Size(G) * Length(Orbits(G, Tuples([1..n],2), OnTuples))
+     or Length(Orbits(G, Tuples([1..n],2), OnTuples)) <> Length(Orbits(Stabilizer(G,1), [1..n])) then cP := cP + 1; fi;
+  if Sum(ConjugacyClasses(G), c -> Size(c) * Length(FixPts(Representative(c), n))) <> Size(G) then cOC := cOC + 1; fi;
+od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.regular-criteria: part 3 (transitive: regular iff |G| = |X|), all transitive groups of degree 2..8 (", nT, "), failures=", cR);
+P("grp.actions.abelian-faithful-transitive-is-regular: same groups, abelian ones have |G| = degree, failures=", cA);
+P("grp.actions.normal-subgroup-orbits-equal-size: same groups, every normal subgroup: orbits of one size dividing |X| and |N|, failures=", cN);
+P("grp.actions.derangement-exists: same groups, failures=", cD);
+P("grp.actions.orbits-on-pairs: parts 1 and 2 on the same groups, failures=", cP);
+P("grp.actions.orbit-counting: average number of fixed points is 1 on the same groups, failures=", cP);
+P("grp.actions.fixed-points-constant-on-classes: class-weighted sum gives |G| x 1 orbit, same groups, failures=", cOC);
+# orbit counting on intransitive actions: every subgroup class of S_n, n <= 6, on points and on pairs
+bad := 0;;
+for n in [1..6] do for G in List(ConjugacyClassesSubgroups(SymmetricGroup(n)), Representative) do
+  if Sum(Elements(G), g -> Length(FixPts(g, n))) <> Size(G) * Length(Orbits(G, [1..n])) then bad := bad + 1; fi;
+  if Sum(Elements(G), g -> Length(FixPts(g, n))^2) <> Size(G) * Length(Orbits(G, Tuples([1..n],2), OnTuples)) then bad := bad + 1; fi;
+  if Sum(Elements(G), g -> Length(FixPts(g, n))) <> Sum([1..n], x -> Size(Stabilizer(G, x))) then bad := bad + 1; fi; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.fixing-pairs-count: sum of |Fix(g)| = sum of |G_x|, every subgroup class of S_n, n<=6 (also orbit-counting and orbits-on-pairs part 1 there), failures=", bad);
+# commuting pairs
+P("grp.actions.commuting-pairs: groups of order <=32: #commuting pairs = k|G|, failures=",
+  Number(Concatenation(List([1..32], AllSmallGroups)), G -> Sum(Elements(G), x -> Size(Centralizer(G, x))) <> NrConjugacyClasses(G) * Size(G)));
+# class equation family, groups of order <= 64
+bad := [0,0,0,0,0];;
+for n in [1..64] do for G in AllSmallGroups(n) do
+  ZZ := Centre(G); cls := ConjugacyClasses(G);
+  if not ForAll(cls, c -> Size(c) = Index(G, Centralizer(G, Representative(c)))) then bad[1] := bad[1] + 1; fi;
+  if not ForAll(Filtered(cls, c -> Size(c) > 1), c -> Index(G, ZZ) mod Size(c) = 0) or Size(ZZ) + Sum(Filtered(cls, c -> Size(c) > 1), Size) <> n then bad[2] := bad[2] + 1; fi;
+  for c in cls do if not Inverse(Representative(c)) in ConjugacyClass(G, Representative(c)^-1) or Size(ConjugacyClass(G, Representative(c)^-1)) <> Size(c) then bad[3] := bad[3] + 1; fi; od;
+  if n <= 24 then for H in List(ConjugacyClassesSubgroups(G), Representative) do
+    if IsNormal(G, H) <> ForAll(cls, c -> IsSubset(H, AsSet(c)) or Intersection(AsSet(c), AsSet(H)) = []) then bad[4] := bad[4] + 1; fi;
+    if Size(ConjugacyClassSubgroups(G, H)) <> Index(G, Normalizer(G, H)) or Index(G, H) mod Index(G, Normalizer(G, H)) <> 0 then bad[5] := bad[5] + 1; fi;
+  od; fi;
+od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.class-size-is-centraliser-index: groups of order <=64, failures=", bad[1]);
+P("grp.actions.class-equation: |G| = |Z| + sum of non-central class sizes, each dividing [G:Z], orders <=64, failures=", bad[2]);
+P("grp.actions.inverse-of-class-is-class: |cl(a^-1)| = |cl(a)|, orders <=64, failures=", bad[3]);
+P("grp.actions.normal-subgroup-is-union-of-classes: normal iff union of classes, all subgroup classes, orders <=24, failures=", bad[4]);
+P("grp.actions.number-of-conjugates: #conjugates = [G:N_G(H)] and divides [G:H], orders <=24, failures=", bad[5]);
+P("grp.actions.union-of-conjugates: bound |union| <= |G| - [G:H] + 1, orders <=32: failures=",
+  Number(Concatenation(List([2..32], n -> Concatenation(List(AllSmallGroups(n), G -> List(Filtered(List(ConjugacyClassesSubgroups(G), Representative), H -> Size(H) < n), H -> [G,H]))))),
+    p -> Size(Union(List(ConjugacyClassSubgroups(p[1], p[2]), AsSet))) > Size(p[1]) - Index(p[1], p[2]) + 1));
+# stabiliser of a subset under left translation: |K| divides |S|, all non-empty subsets of groups of order <= 8
+bad := 0;; cnt := 0;;
+for n in [1..8] do for G in AllSmallGroups(n) do for S in Combinations(Elements(G)) do if S <> [] then cnt := cnt + 1;
+  K := Filtered(Elements(G), g -> Set(List(S, s -> g*s)) = Set(S));
+  if Length(S) mod Length(K) <> 0 then bad := bad + 1; fi; fi; od; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.stabiliser-of-subset-under-translation: all ", cnt, " non-empty subsets of groups of order <=8, |K| divides |S|, failures=", bad);
+# cosets fixed by a subgroup (part 2) and the p-subgroup normaliser congruence
+bad := 0;; bad2 := 0;;
+for n in [1..24] do for G in AllSmallGroups(n) do for H in List(ConjugacyClassesSubgroups(G), Representative) do
+  hom := FactorCosetAction(G, H); fixedH := Number([1..Index(G,H)], i -> ForAll(GeneratorsOfGroup(Image(hom, H)), h -> i^h = i));
+  if fixedH <> Index(Normalizer(G, H), H) then bad := bad + 1; fi;
+  if Size(H) > 1 and IsPrimePowerInt(Size(H)) then p := SmallestRootInt(Size(H)); if p = 1 then p := Size(H); fi;
+    p := Factors(Size(H))[1]; if (Index(Normalizer(G,H), H) - Index(G, H)) mod p <> 0 then bad2 := bad2 + 1; fi; fi;
+od; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.cosets-fixed-by-a-subgroup: part 2, #cosets fixed by H = [N_G(H):H], orders <=24, failures=", bad);
+P("grp.actions.p-subgroup-normaliser-congruence: [N_G(H):H] = [G:H] mod p for p-subgroups, orders <=24, failures=", bad2);
+# fixed-point congruence: p-groups of order <= 64 on every coset space and by conjugation on themselves
+bad := 0;;
+for n in Filtered([2..64], IsPrimePowerInt) do p := Factors(n)[1]; for G in AllSmallGroups(n) do
+  for H in List(ConjugacyClassesSubgroups(G), Representative) do
+    hom := FactorCosetAction(G, H); m := Index(G, H); fx := Number([1..m], i -> ForAll(GeneratorsOfGroup(Image(hom)), g -> i^g = i));
+    if (fx - m) mod p <> 0 or not ForAll(Orbits(Image(hom), [1..m]), o -> IsPrimePowerInt(Length(o)) or Length(o) = 1) then bad := bad + 1; fi; od;
+  if (Size(Centre(G)) - n) mod p <> 0 then bad := bad + 1; fi; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.fixed-point-congruence: p-groups of order <=64 on every coset space and on themselves by conjugation, failures=", bad);
+P("grp.actions.lucas-congruence: binom(pa,pb) = binom(a,b) mod p for p in 2,3,5,7, 0<=b<=a<=12: ",
+  ForAll([2,3,5,7], p -> ForAll([0..12], a -> ForAll([0..a], b -> (Binomial(p*a, p*b) - Binomial(a, b)) mod p = 0))),
+  "; binom(p^k m, p^k) = m mod p for p in 2,3,5, k<=3, m<=10: ", ForAll([2,3,5], p -> ForAll([0..3], k -> ForAll([1..10], m -> (Binomial(p^k*m, p^k) - m) mod p = 0))));
+# Cauchy family, orders <= 100
+bad := [0,0,0,0];;
+for n in [2..100] do for G in AllSmallGroups(n) do
+  for p in Set(Factors(n)) do
+    s := Number(G, x -> IsOne(x^p)); o := Number(G, x -> Order(x) = p);
+    if o = 0 then bad[1] := bad[1] + 1; fi;
+    if s mod p <> 0 or (o + 1) mod p <> 0 or (o/(p-1) - 1) mod p <> 0 then bad[2] := bad[2] + 1; fi;
+  od;
+od; od;
+pq := Filtered([6..100], n -> Length(Factors(n)) = 2 and Factors(n)[1] < Factors(n)[2]);;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.cauchy: every group of order <=100 has an element of each prime order dividing |G|, failures=", bad[1]);
+P("grp.actions.solutions-of-x-to-the-p: orders <=100, p | #{x^p=e}, #{order p} = -1 mod p, #{subgroups of order p} = 1 mod p, failures=", bad[2]);
+P("grp.actions.count-of-elements-of-order-p: #{order p} = (p-1) #{subgroups of order p}, orders <=48: ",
+  ForAll(Concatenation(List([2..48], AllSmallGroups)), G -> ForAll(Set(Factors(Size(G))), p -> Number(G, x -> Order(x) = p) =
+      (p-1)*Sum(Filtered(ConjugacyClassesSubgroups(G), c -> Size(Representative(c)) = p), Size))));
+P("grp.actions.prime-power-order-by-elements: orders <=100 that are not prime powers have elements of two different prime orders: ",
+  ForAll(Filtered([2..100], n -> not IsPrimePowerInt(n)), n -> ForAll(AllSmallGroups(n), G -> Length(Set(List(Filtered(Elements(G), x -> IsPrimeInt(Order(x))), Order))) >= 2)),
+  "; p-groups of order <=64 have only p-power element orders: ", ForAll(Filtered([2..64], IsPrimePowerInt), n -> ForAll(AllSmallGroups(n), G -> ForAll(G, x -> IsOne(x^n)))));
+P("grp.actions.order-pq-normal-subgroup: every group of order pq <= 100, p < q: exactly one subgroup of order q, normal; failures=",
+  Number(Concatenation(List(pq, AllSmallGroups)), G -> Number(Filtered(ConjugacyClassesSubgroups(G), c -> Size(Representative(c)) = Factors(Size(G))[2]), c -> true) <> 1 or
+    Size(First(ConjugacyClassesSubgroups(G), c -> Size(Representative(c)) = Factors(Size(G))[2])) <> 1));
+# n-factorial lesson: smallest prime index, small primes, index three, simple group in A_n, core criterion
+bad := [0,0,0,0];;
+for pr in Pairs do G := pr[1]; H := pr[2]; n := Index(G, H);
+  if Size(G) > 1 and n = Factors(Size(G))[1] and not IsNormal(G, H) then bad[1] := bad[1] + 1; fi;
+  if n >= 2 and ForAll(Filtered([2..n-1], IsPrimeInt), q -> Size(H) mod q <> 0) and not IsNormal(G, H) then bad[2] := bad[2] + 1; fi;
+  if n = 3 and not IsNormal(G, H) and not (IdGroup(FactorGroup(G, Core(G,H))) = [6,1] and ForAny(NormalSubgroups(G), M -> Index(G, M) = 2)) then bad[3] := bad[3] + 1; fi;
+  if n > 1 and n < Size(G) and Factorial(n) mod Size(G) <> 0 and (Size(Core(G,H)) = 1 or Core(G,H) = G) then bad[4] := bad[4] + 1; fi;
+od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.smallest-prime-index: (G,H) sweep of order <=24, failures=", bad[1]);
+P("grp.actions.small-primes-missing-from-h: same sweep, failures=", bad[2]);
+P("grp.actions.index-three: same sweep, failures=", bad[3]);
+P("grp.actions.core-nontrivial-criterion: same sweep (|G| not dividing n!), failures=", bad[4]);
+A5 := AlternatingGroup(5);;
+P("grp.actions.simple-group-embeds-in-an: A5 on the cosets of subgroups of index 5, 6, 10: images inside A_n: ",
+  List(Filtered(List(ConjugacyClassesSubgroups(A5), Representative), H -> Index(A5, H) in [5,6,10]), H -> [Index(A5,H), ForAll(GeneratorsOfGroup(Image(FactorCosetAction(A5,H))), g -> SignPerm(g) = 1)]));
+P("grp.actions.normal-of-smallest-prime-order-is-central: groups of order <=100, failures=",
+  Number(Concatenation(List([2..100], AllSmallGroups)), G -> ForAny(Filtered(NormalSubgroups(G), N -> Size(N) = Factors(Size(G))[1]), N -> not IsSubset(Centre(G), N))));
+# lesson 11: class splitting in a normal subgroup, finitely many groups with k classes
+bad := 0;; cnt := 0;;
+for n in [2..24] do for G in AllSmallGroups(n) do for N in NormalSubgroups(G) do for c in ConjugacyClasses(G) do
+  x := Representative(c); if x in N then cnt := cnt + 1;
+    pcs := Set(List(AsList(c), y -> AsSet(ConjugacyClass(N, y))));
+    k := Index(G, ClosureGroup(N, Centralizer(G, x)));
+    if Length(pcs) <> k or Index(G, N) mod k <> 0 or Length(Set(List(pcs, Length))) <> 1 then bad := bad + 1; fi; fi; od; od; od; od;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.class-splitting-in-normal-subgroup: orders <=24, every normal N and class in N (", cnt, " cases): #pieces = [G : N C_G(x)], divides [G:N], equal sizes; failures=", bad);
+P("grp.actions.finitely-many-groups-with-k-classes: groups of order <=100 with k <= 5 classes all have order <= M_k (1,2,6,42,1806): ",
+  ForAll(Concatenation(List([1..100], AllSmallGroups)), G -> NrConjugacyClasses(G) > 5 or Size(G) <= [1,2,6,42,1806][NrConjugacyClasses(G)]));
+P("grp.actions.few-classes.proof-unit-fractions: k=3 solutions (n; c2, c3) with c2, c3 dividing n: ",
+  Filtered(UFS[3], m -> ForAll(m, a -> Maximum(m) mod a = 0)), " ; k=2: ", UFS[2]);
+# lesson 12: necklace and bracelet formulas, cube polynomials, distinct colourings, Polya
+okN := ForAll([1..9], n -> ForAll([1..3], k -> k^n > 20000 or Length(ColOrbits(Cn(n), n, k)) = Sum(DivisorsInt(n), d -> Phi(d) * k^(n/d)) / n));;
+okB := ForAll([3..9], n -> ForAll([1..3], k -> k^n > 20000 or Length(ColOrbits(Dn(n), n, k)) =
+  (function() if IsOddInt(n) then return Sum(DivisorsInt(n), d -> Phi(d)*k^(n/d))/n/2 + k^((n+1)/2)/2; else return Sum(DivisorsInt(n), d -> Phi(d)*k^(n/d))/n/2 + (k^(n/2) + k^(n/2+1))/4; fi; end)()));;
+Print("#time ", Runtime(), "\n");
+P("grp.actions.necklace-count: formula = direct orbit count for n <= 9, k <= 3 (k^n <= 20000): ", okN, "; prime case (k^p-k)/p+k for p in 2..7, k<=4: ",
+  ForAll(Filtered([2..7], IsPrimeInt), p -> ForAll([1..4], k -> Sum(DivisorsInt(p), d -> Phi(d)*k^(p/d))/p = (k^p - k)/p + k)));
+P("grp.actions.bracelet-count: formula = direct orbit count for 3 <= n <= 9, k <= 3: ", okB, "; n = 1, 2 remarks: ", ForAll([1..5], k -> k/2 + k/2 = k and (k^2+k)/4 + (k + k^2)/4 = (k^2+k)/2));
+P("grp.actions.cube-colourings: faces, vertices, edges polynomials vs Burnside count for k = 1..5: ",
+  List([1..5], k -> [CountCol(CubeF,6,k) = (k^6+3*k^4+12*k^3+8*k^2)/24, CountCol(CubeV,8,k) = (k^8+17*k^4+6*k^2)/24, CountCol(CubeE,12,k) = (k^12+6*k^7+3*k^6+8*k^4+6*k^3)/24]));
+P("grp.actions.cube-colourings.proof-sort-the-rotations-by-axis: 48 signed permutation matrices, 24 of determinant 1 = the cube group: ",
+  Length(SignedPerms) = 48, " ", Number(SignedPerms, M -> DeterminantMat(M) = 1), " ", Set(Filtered(SignedPerms, M -> DeterminantMat(M) = 1)) = Set(Elements(Cube)),
+  "; kinds by (face, vertex, edge) cycle types with counts: ", Collected(List(Elements(Cube), M -> [CycType(Image(ActionHomomorphism(Cube,faces,OnRow), M), 6), Order(M)])));
+bad := 0;;
+for n in [1..5] do for G in List(ConjugacyClassesSubgroups(SymmetricGroup(n)), Representative) do for k in [n..n+1] do
+  inj := Filtered(Tuples([1..k], n), c -> Length(Set(c)) = n);
+  if Length(Orbits(G, inj, Permuted)) * Size(G) <> Length(inj) or ForAny(inj, c -> Size(Stabilizer(G, c, Permuted)) > 1) then bad := bad + 1; fi; od; od; od;
+P("grp.actions.distinct-colourings: every subgroup class of S_n (faithful), n <= 5, k = n, n+1: free on injective colourings with k(k-1)...(k-n+1)/|G| orbits, failures=", bad);
+bad := 0;;
+for n in [1..6] do for G in List(ConjugacyClassesSubgroups(SymmetricGroup(n)), Representative) do for k in [1..3] do
+  if k^n <= 800 and Length(ColOrbits(G, n, k)) <> CountCol(G, n, k) then bad := bad + 1; fi; od; od; od;
+P("grp.actions.colouring-count: every subgroup class of S_n, n <= 6, k <= 3 (k^n <= 800): Burnside with k^c(g) = direct count, failures=", bad);
+yy := IndeterminatesOfPolynomialRing(PolynomialRing(Rationals, ["y1","y2","y3"]));;
+pol := Sum(Elements(CubeF), g -> Product(Cycles(g, [1..6]), c -> Sum(yy, y -> y^Length(c)))) / 24;;
+invpol := Sum(ColOrbits(CubeF, 6, 3), o -> Product(o[1], j -> yy[j]));;
+P("grp.actions.polya-enumeration: cube faces in 3 colours: Z(G,X) with a_i = y1^i+y2^i+y3^i equals the sum of the monomials of the ", Length(ColOrbits(CubeF,6,3)), " orbits: ", pol = invpol,
+  "; coefficient of y1^3 y2^3 = ", Value(PolynomialCoefficientsOfPolynomial(Value(pol, [yy[3]], [0]), yy[1])[4], [yy[2]], [1]));

@@ -1,36 +1,36 @@
 # actions: findings
 
-Cluster: `lessons/groups/actions/`, lessons 01 to 12. GAP 4.12 with the SmallGroups library. The code is `actions.g` in this directory. Run it with `timeout 900 gap -q actions.g < /dev/null`. A full run of that command took 5 minutes 35 seconds and ended normally, with no GAP error. While reading the file GAP prints seven "Syntax warning: Unbound global variable" notes. They come from function bodies that use a global name bound later, and they do not affect the values. Each check prints a label and the computed values. In lessons 01 to 09 the label is the unit id. In lessons 10 to 12 it is a short label, and the tables below map it to the unit id. The values were compared with the lesson text after GAP printed them.
+Cluster: `lessons/groups/actions/`, lessons 01 to 12. GAP 4.12 with the SmallGroups library. The code is `actions.g` in this directory. Run it with `timeout 900 gap -q actions.g < /dev/null`. A full run of that command took 9 minutes 23 seconds of wall time (6 minutes 43 seconds of CPU time, on a machine shared with other GAP runs) and ended normally, with no GAP error. While reading the file GAP prints a few "Syntax warning: Unbound global variable" notes. They come from function bodies that use a global name bound later, and they do not affect the values. GAP also prints two `#I` notes about `Orbits` with many seeds; they are advice on speed only. Lines starting `#time` print GAP's runtime in milliseconds between blocks of the theorem sweeps. Almost every check prints the unit id, then a short label and the computed values. A few continuation lines (for example `Ex06(b): C4: ...` in lesson 11) print only the short label; the tables below assign them to their unit. The values were compared with the lesson text after GAP printed them.
 
-**Summary.** No discrepancy found in 401 claims across 247 units of the twelve lessons. Every lesson script in `checks/*.py` runs and passes. The script comparison below found no place where a script and its lesson disagree. It was a targeted comparison, not a line-by-line audit of every script.
+**Summary.** No discrepancy found in 457 claims across 302 units of the twelve lessons. Every lesson script in `checks/*.py` runs and passes. The script comparison below found no place where a script and its lesson disagree. It was a targeted comparison, not a line-by-line audit of every script.
 
-| Lesson | Claims checked | Units with a check | Units not CAS-checkable | Discrepancies |
+| Lesson | Claims checked | Units with a check | Units not examined | Discrepancies |
 |---|---|---|---|---|
-| 01-actions.md | 33 | 20 | 15 | 0 |
-| 02-orbit-stabiliser.md | 26 | 19 | 19 | 0 |
-| 03-transitive-and-regular.md | 24 | 17 | 29 | 0 |
-| 04-actions-on-cosets.md | 30 | 25 | 34 | 0 |
-| 05-n-factorial.md | 23 | 20 | 26 | 0 |
-| 06-class-equation.md | 23 | 16 | 25 | 0 |
-| 07-subgroups-and-subsets.md | 22 | 21 | 19 | 0 |
-| 08-fixed-point-congruence.md | 18 | 15 | 21 | 0 |
-| 09-cauchy.md | 26 | 21 | 30 | 0 |
-| 10-orbit-counting.md | 59 | 19 | 25 | 0 |
-| 11-classes-and-subgroups.md | 62 | 29 | 24 | 0 |
-| 12-colourings.md | 55 | 25 | 20 | 0 |
-| total | 401 | 247 | 287 | 0 |
+| 01-actions.md | 35 | 22 | 13 | 0 |
+| 02-orbit-stabiliser.md | 28 | 21 | 17 | 0 |
+| 03-transitive-and-regular.md | 27 | 20 | 26 | 0 |
+| 04-actions-on-cosets.md | 37 | 32 | 27 | 0 |
+| 05-n-factorial.md | 30 | 27 | 19 | 0 |
+| 06-class-equation.md | 28 | 21 | 20 | 0 |
+| 07-subgroups-and-subsets.md | 26 | 25 | 15 | 0 |
+| 08-fixed-point-congruence.md | 21 | 18 | 18 | 0 |
+| 09-cauchy.md | 31 | 26 | 25 | 0 |
+| 10-orbit-counting.md | 65 | 25 | 19 | 0 |
+| 11-classes-and-subgroups.md | 67 | 33 | 20 | 0 |
+| 12-colourings.md | 62 | 32 | 13 | 0 |
+| total | 457 | 302 | 232 | 0 |
 
 **What the counts mean.**
 
-- A "claim" is one printed line. Many lines hold several numbers or a whole table, for example a fixed-point count for every element. Some lines are finite sweeps of a general theorem; such a line states its range.
-- "Not CAS-checkable" counts every unit that has no line of its own. That covers:
+- A "claim" is one printed line. A few lines repeat one computation under several unit ids: the $S_3$ line is printed for `x.grp.actions.classes-and-subgroups.09`, `.11` and `.20`. Many lines hold several numbers or a whole table, for example a fixed-point count for every element. Some lines are finite sweeps of a general theorem; such a line states its range.
+- "Not examined" counts every unit that has no line of its own. Most of these cannot be settled by a computation. That covers:
   - definitions;
-  - theorems and proofs whose content is a general argument (several theorems are swept under their own id, and the concrete numbers inside proofs were checked where a proof has any);
-  - `prove`, `explore`, `order-lines` and `fill-step` exercises whose point is an argument;
-  - units about infinite groups.
+  - not CAS-checkable: definitions, `prove` exercises, and units about infinite groups (listed under "Computations dropped or limited");
+  - not examined: proofs, theorems that were not swept, and the `fill-step` and `order-lines` exercises. The concrete numbers inside proofs (priority (d) of the brief) were not checked line by line, and the 18 `fill-step` and `order-lines` exercises without a line were not read for computations;
+  - the two `find-flaw` exercises without a line, `x.grp.actions.cauchy.07` and `x.grp.actions.orbit-counting.05`, were read. The first is an argument only. The second has one concrete claim: $\langle (1\,2) \rangle$ has 2 orbits on three points. A standalone GAP snippet, `Length(Orbits(Group((1,2)), [1..3]))`, gives 2. It is not in `actions.g` and not counted.
+- **Theorem sweeps.** Fifty-four theorems, corollaries and proof units are swept under their own id over finite ranges, in the block `===== theorems` at the end of the output. Each line states its range. The main universes are: every subgroup class $H$ of every group of order at most 24 (733 pairs $(G, H)$, acting on $G/H$); all transitive groups of degree 2 to 8; all groups of order at most 64 or 100, depending on the cost; all subgroup classes of $S_n$ for $n \le 6$. A sweep finding no failure is evidence over its range only. Two lines (`quotient-acts-faithfully`, `stabilisers-conjugate`) share a failure counter with the line before them, because their conditions are tested inside the same compound test; each condition is in the code.
 - Each lesson's section names its unchecked units.
-- A few units are checked on a line labelled with a neighbouring unit. They are still counted as not checked. Examples:
-  - the find-flaw exercise `x.grp.actions.classes-and-subgroups.20`, on the line for `x.grp.actions.classes-and-subgroups.09` about $S_3$;
+- A few units are checked on a line labelled with a neighbouring unit. They are still counted as not checked. Example:
   - parts (a) and (b) of exercise 11.13, inside the sweep of `grp.actions.complement-of-index-two-is-one-class`.
 
 ## Conventions used
@@ -68,6 +68,7 @@ Cluster: `lessons/groups/actions/`, lessons 01 to 12. GAP 4.12 with the SmallGro
   - Lesson 09: exercise 22.
   - Lesson 10: `false-derangement-in-infinite-groups`.
   - Lesson 11: `false-complement-one-class-for-infinite-groups`.
+- **A false alarm from a bug in my own test.** In a trial run of the theorem sweeps, `grp.actions.normal-subgroup-is-union-of-classes` reported 467 failures. The test asked only whether each class's representative lies in $H$, which is wrong for non-normal $H$. It was corrected to ask whether each class lies inside $H$ or misses it, and then reported 0 failures. The lesson was never in question. In the same edit the sweep was cut from order 32 to 24 for time.
 - **Not computed for another reason.** Lesson 01, `false-monoid-acts-by-permutations`, is about a monoid.
 
 ## Scripts (`checks/*.py`)
@@ -80,14 +81,15 @@ These were read only after the claims had been taken and checked. All twelve scr
   - the degrees of the transitive actions of $D_4$, and the table of marks of $S_3$, in `actions_on_cosets.py`;
   - the class sizes of $A_5$, $D_8$ and $D_4 \times C_2$ in `class_equation.py`;
   - the moments $120, 240, 600, 1800$ and the double-coset sizes in `orbit_counting.py`.
+- **`colourings.py`.** Its literal assertions were compared one by one with the GAP output: the cube counts 10, 57, 23, 218 and 30; the tetrahedron counts 5, 15, 36 and 5, 15, 35; the dodecahedron count 96; the necklace and bracelet tables for $n = 3, \dots, 7$; $N(6,2) = 14$ and $B(6,2) = 13$; the six-bead inventory $1, 1, 3, 4, 3, 1, 1$; 102 (exercise 9), 34 (exercise 11), 48 and 2 (dice, exercise 7), $(36, 30)$ (exercise 15), 39 ($D_5$, three colours). None disagrees. The script's intermediate Burnside sums 4080, 264, 288 and 240 have no GAP line of their own; only their quotients 34, 11, 12 and 10 were compared.
 - **Coverage.** Every unit that a lesson marks `check=...,script` is named in its script. In `colourings.py` the exercise ids are built from a common prefix, and the script prints `ok` for each.
 - **Not done:** a full reading of each script's logic against each sentence of its lesson.
 
 ## 01-actions.md
 
-Checked: 33 claims in 20 units. Not CAS-checkable: 15 units (3 definition, 1 example, 1 exercise/fill-step, 1 exercise/prove, 1 false-statement, 5 proof, 3 theorem). No discrepancy found in 33 claims.
+Checked: 35 claims in 22 units. Not examined: 13 units (3 definition, 1 example, 1 exercise/fill-step, 1 exercise/prove, 1 false-statement, 5 proof, 1 theorem). No discrepancy found in 35 claims.
 
-Units without a check: `grp.actions.action`, `grp.actions.two-forms-agree`, `grp.actions.permutation-representation`, `grp.actions.fixed-points`, `grp.actions.kernel-is-intersection-of-stabilisers`, `grp.actions.quotient-acts-faithfully`, `grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map`, `grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions`, `grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly`, `grp.actions.quotient-acts-faithfully.proof-first-isomorphism`, `grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act`, `grp.actions.eg-general-linear-on-vectors`, `grp.actions.false-monoid-acts-by-permutations`, `x.grp.actions.actions.01`, `x.grp.actions.actions.12`.
+Units without a check: `grp.actions.action`, `grp.actions.two-forms-agree`, `grp.actions.permutation-representation`, `grp.actions.fixed-points`, `grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map`, `grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions`, `grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly`, `grp.actions.quotient-acts-faithfully.proof-first-isomorphism`, `grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act`, `grp.actions.eg-general-linear-on-vectors`, `grp.actions.false-monoid-acts-by-permutations`, `x.grp.actions.actions.01`, `x.grp.actions.actions.12`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -124,6 +126,8 @@ Units without a check: `grp.actions.action`, `grp.actions.two-forms-agree`, `grp
 | grp.actions.false-faithful-moves-every-point | <(1,2)> on 3 points kernel | [ () ] fixed points of (1,2)=[ 3 ]; D5 reflections fixing a vertex: 5 of 5 | agrees |
 | grp.actions.false-fix-of-product | t | (1,2) on 2 points: Fix(t*t)=[ 1, 2 ] Fix(t) cap Fix(t)=[  ] | agrees |
 | x.grp.actions.actions.04 | (a) constant map g.x | p on {p,q}, G=C2: law holds and e.q=p: true by construction; (b) sweep [laws-and-e-injective maps, of which e.x<>x somewhere]: C2 on 3 points [ 4, 0 ], C3 on 2 points [ 1, 0 ], C2 on 2 points [ 2, 0 ] | agrees |
+| grp.actions.kernel-is-intersection-of-stabilisers | sweep (G,H) coset actions, failures | 0 | agrees |
+| grp.actions.quotient-acts-faithfully | [G:K] divides n! in the same sweep (counted with the line above), failures | 0 | agrees |
 
 ### Discrepancies
 
@@ -131,29 +135,29 @@ None found.
 
 ## 02-orbit-stabiliser.md
 
-Checked: 26 claims in 19 units. Not CAS-checkable: 19 units (2 definition, 1 example, 1 exercise/fill-step, 1 exercise/order-lines, 4 exercise/prove, 6 proof, 4 theorem). No discrepancy found in 26 claims.
+Checked: 28 claims in 21 units. Not examined: 17 units (2 definition, 1 example, 1 exercise/fill-step, 1 exercise/order-lines, 4 exercise/prove, 6 proof, 2 theorem). No discrepancy found in 28 claims.
 
-Units without a check: `grp.actions.orbit`, `grp.actions.orbits-partition`, `grp.actions.stabiliser`, `grp.actions.transporter-is-coset`, `grp.actions.orbit-stabiliser`, `grp.actions.stabilisers-conjugate`, `grp.actions.orbits-partition.proof-check-equivalence`, `grp.actions.stabiliser.proof-subgroup-test`, `grp.actions.transporter-is-coset.proof-translate-back`, `grp.actions.orbit-stabiliser.proof-coset-bijection`, `grp.actions.orbit-stabiliser.proof-count-fibres`, `grp.actions.stabilisers-conjugate.proof-move-the-condition`, `grp.actions.eg-translations-of-the-line`, `x.grp.actions.orbit-stabiliser.07`, `x.grp.actions.orbit-stabiliser.08`, `x.grp.actions.orbit-stabiliser.09`, `x.grp.actions.orbit-stabiliser.11`, `x.grp.actions.orbit-stabiliser.12`, `x.grp.actions.orbit-stabiliser.15`.
+Units without a check: `grp.actions.orbit`, `grp.actions.orbits-partition`, `grp.actions.stabiliser`, `grp.actions.transporter-is-coset`, `grp.actions.orbits-partition.proof-check-equivalence`, `grp.actions.stabiliser.proof-subgroup-test`, `grp.actions.transporter-is-coset.proof-translate-back`, `grp.actions.orbit-stabiliser.proof-coset-bijection`, `grp.actions.orbit-stabiliser.proof-count-fibres`, `grp.actions.stabilisers-conjugate.proof-move-the-condition`, `grp.actions.eg-translations-of-the-line`, `x.grp.actions.orbit-stabiliser.07`, `x.grp.actions.orbit-stabiliser.08`, `x.grp.actions.orbit-stabiliser.09`, `x.grp.actions.orbit-stabiliser.11`, `x.grp.actions.orbit-stabiliser.12`, `x.grp.actions.orbit-stabiliser.15`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
 | grp.actions.pair-square-vertices-and-two-subsets | elements | [ (), (1,2,3,4), (1,3)(2,4), (1,4,3,2), (2,4), (1,2)(3,4), (1,3), (1,4)(2,3) ] image of 1: [ 1, 2, 3, 4, 1, 2, 3, 4 ] \|group\|=8 | agrees |
 | grp.actions.pair-square-vertices-and-two-subsets | S4 on 2-subsets | orbit of {1,2} size 6 stabiliser [ (), (3,4), (1,2), (1,2)(3,4) ]; #perms sending {1,2} to each Q: [ [ [ 1, 2 ], 4 ], [ [ 1, 3 ], 4 ], [ [ 1, 4 ], 4 ], [ [ 2, 3 ], 4 ], [ [ 2, 4 ], 4 ], [ [ 3, 4 ], 4 ] ] | agrees |
-| grp.actions.eg-cube-rotations | \|G\| | 24 all det 1: true faces orbit 6 stab 4; vertices orbit 8 stab 3; #edges 12 edge orbit 12 stab 2 | agrees |
+| grp.actions.eg-cube-rotations | G\| | 24 all det 1: true faces orbit 6 stab 4; vertices orbit 8 stab 3; #edges 12 edge orbit 12 stab 2 | agrees |
 | grp.actions.eg-cube-rotations | (a,b,c)->(c,a,b) in G | true; (a,b,c)->(b,a,-c) in G: true | agrees |
 | grp.actions.eg-grid-under-quarter-turns | orbit sizes [ 4, 4, 1 ] |  | agrees |
 | grp.actions.eg-conjugation-in-s4 | class of (12) size 6 centraliser [ (), (3,4), (1,2), (1,2)(3,4) ] |  | agrees |
 | grp.actions.false-same-orbit-same-stabiliser | Stab(1) | [ (), (2,3) ] Stab(2)=[ (), (1,3) ]; all groups of order <6 abelian: true | agrees |
-| grp.actions.false-monoid-orbit-stabiliser | \|M\| | 3 orbit of q(=2): [ 2, 3 ] #elements fixing q: 2 | agrees |
+| grp.actions.false-monoid-orbit-stabiliser | M\| | 3 orbit of q(=2): [ 2, 3 ] #elements fixing q: 2 | agrees |
 | x.grp.actions.orbit-stabiliser.01 | orbit of (1,2) size 12 stab [ (), (3,4) ] |  | agrees |
-| x.grp.actions.orbit-stabiliser.02 | \|D6\| | 12 (a) orbit 6 stab [ (), (2,6)(3,5) ] (b) orbit 3 stab [ (), (2,6)(3,5), (1,4)(2,3)(5,6), (1,4)(2,5)(3,6) ] (c) orbit 2 stab [ (), (2,6)(3,5), (1,3)(4,6), (1,3,5)(2,4,6), (1,5)(2,4), (1,5,3)(2,6,4) ] | agrees |
+| x.grp.actions.orbit-stabiliser.02 | D6\| | 12 (a) orbit 6 stab [ (), (2,6)(3,5) ] (b) orbit 3 stab [ (), (2,6)(3,5), (1,4)(2,3)(5,6), (1,4)(2,5)(3,6) ] (c) orbit 2 stab [ (), (2,6)(3,5), (1,3)(4,6), (1,3,5)(2,4,6), (1,5)(2,4), (1,5,3)(2,6,4) ] | agrees |
 | x.grp.actions.orbit-stabiliser.03 | 12*5 | 60; A5 has subgroups of order 3 of index 20; (geometric part not CAS-checked) | agrees |
 | x.grp.actions.orbit-stabiliser.04 | groups of order 15 | 1; #pi in S7 with pi^15=1 and no fixed point: 0; in S8: 2688 order of (123)(45678): 15 | agrees |
-| x.grp.actions.orbit-stabiliser.05 | \|S3.1\| | 3 \|H.1\|=2 | agrees |
+| x.grp.actions.orbit-stabiliser.05 | S3.1\| | 3 \|H.1\|=2 | agrees |
 | x.grp.actions.orbit-stabiliser.06 | order 6 orbits on 1..6 | [ [ 1, 2 ], [ 3, 5, 4 ], [ 6 ] ]; smallest order with subgroups of index 2 and 3: 6 | agrees |
 | x.grp.actions.orbit-stabiliser.06 | S3 on 3 points + cosets of A3 (by multiplication) + fixed point | orbit sizes [ 3, 2, 1 ] | agrees |
 | x.grp.actions.orbit-stabiliser.10 | Stab(1),Stab(2) in S3 | [ (), (2,3) ][ (), (1,3) ] | agrees |
-| x.grp.actions.orbit-stabiliser.13 | \|C\| | 8 equals <(12),(34),(13)(24)>: true class size 15 | agrees |
+| x.grp.actions.orbit-stabiliser.13 | C\| | 8 equals <(12),(34),(13)(24)>: true class size 15 | agrees |
 | x.grp.actions.orbit-stabiliser.14 | p | 2: orbit of e1 3 (p^2-1=3) stab 2 (p(p-1)=2) \|GL2\|=6 formula 6 | agrees |
 | x.grp.actions.orbit-stabiliser.14 | p | 3: orbit of e1 8 (p^2-1=8) stab 6 (p(p-1)=6) \|GL2\|=48 formula 48 | agrees |
 | x.grp.actions.orbit-stabiliser.14 | p | 5: orbit of e1 24 (p^2-1=24) stab 20 (p(p-1)=20) \|GL2\|=480 formula 480 | agrees |
@@ -163,6 +167,8 @@ Units without a check: `grp.actions.orbit`, `grp.actions.orbits-partition`, `grp
 | grp.actions.false-all-orbits-same-size | <(1,2)> on 3 points orbits | [ [ 1, 2 ], [ 3 ] ] \|G_1\|=1 \|G_3\|=2 | agrees |
 | grp.actions.false-orbit-size-divides-set | orbit sizes [ 2, 1 ] in a set of size 3 |  | agrees |
 | grp.actions.false-equal-stabilisers-same-orbit | trivial action of C2 on 2 points | stabilisers [ 2, 2 ] orbits [ [ 1 ], [ 2 ] ]; grid under quarter turns: \|Stab(corner)\|=1 \|Stab(side)\|=1 same orbit: false | agrees |
+| grp.actions.orbit-stabiliser | G\| | \|orbit\| \|stabiliser\| at every point, same sweep, failures=0 | agrees |
+| grp.actions.stabilisers-conjugate | stabiliser of i^g is the conjugate of that of i, same sweep (counted with the line above), failures | 0 | agrees |
 
 ### Discrepancies
 
@@ -170,9 +176,9 @@ None found.
 
 ## 03-transitive-and-regular.md
 
-Checked: 24 claims in 17 units. Not CAS-checkable: 29 units (4 definition, 1 example, 2 exercise/compute, 1 exercise/fill-step, 1 exercise/order-lines, 5 exercise/prove, 9 proof, 6 theorem). No discrepancy found in 24 claims.
+Checked: 27 claims in 20 units. Not examined: 26 units (4 definition, 1 example, 2 exercise/compute, 1 exercise/fill-step, 1 exercise/order-lines, 5 exercise/prove, 9 proof, 3 theorem). No discrepancy found in 27 claims.
 
-Units without a check: `grp.actions.transitive-action`, `grp.actions.transitive-orbit-stabiliser`, `grp.actions.free-action`, `grp.actions.regular-action`, `grp.actions.regular-criteria`, `grp.actions.orbit-representatives`, `grp.actions.orbit-equation`, `grp.actions.decomposition-into-transitive-actions`, `grp.actions.abelian-faithful-transitive-is-regular`, `grp.actions.normal-subgroup-orbits-equal-size`, `grp.actions.transitive-orbit-stabiliser.proof-one-orbit`, `grp.actions.regular-criteria.proof-conjugate-stabilisers`, `grp.actions.regular-criteria.proof-orbit-map-is-a-bijection`, `grp.actions.orbit-equation.proof-sum-over-orbits`, `grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit`, `grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel`, `grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move`, `grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit`, `grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n`, `grp.actions.eg-free-not-transitive`, `x.grp.actions.transitive-and-regular.02`, `x.grp.actions.transitive-and-regular.03`, `x.grp.actions.transitive-and-regular.04`, `x.grp.actions.transitive-and-regular.06`, `x.grp.actions.transitive-and-regular.10`, `x.grp.actions.transitive-and-regular.13`, `x.grp.actions.transitive-and-regular.14`, `x.grp.actions.transitive-and-regular.15`, `x.grp.actions.transitive-and-regular.16`.
+Units without a check: `grp.actions.transitive-action`, `grp.actions.transitive-orbit-stabiliser`, `grp.actions.free-action`, `grp.actions.regular-action`, `grp.actions.orbit-representatives`, `grp.actions.orbit-equation`, `grp.actions.decomposition-into-transitive-actions`, `grp.actions.transitive-orbit-stabiliser.proof-one-orbit`, `grp.actions.regular-criteria.proof-conjugate-stabilisers`, `grp.actions.regular-criteria.proof-orbit-map-is-a-bijection`, `grp.actions.orbit-equation.proof-sum-over-orbits`, `grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit`, `grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel`, `grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move`, `grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit`, `grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n`, `grp.actions.eg-free-not-transitive`, `x.grp.actions.transitive-and-regular.02`, `x.grp.actions.transitive-and-regular.03`, `x.grp.actions.transitive-and-regular.04`, `x.grp.actions.transitive-and-regular.06`, `x.grp.actions.transitive-and-regular.10`, `x.grp.actions.transitive-and-regular.13`, `x.grp.actions.transitive-and-regular.14`, `x.grp.actions.transitive-and-regular.15`, `x.grp.actions.transitive-and-regular.16`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -200,6 +206,9 @@ Units without a check: `grp.actions.transitive-action`, `grp.actions.transitive-
 | x.grp.actions.transitive-and-regular.08 | (c) <(12),(34)> on 4 points | faithful true orbits [ [ 1, 2 ], [ 3, 4 ] ] (34) fixes 1: true | agrees |
 | x.grp.actions.transitive-and-regular.08 | (a),(b) sweep over all actions of groups of order <=8 on \|G\| points [actions, with free<>transitive] | [ 852, 0 ] | agrees |
 | x.grp.actions.transitive-and-regular.11 | (b) <(1,2)> on 3 points faithful, not free | true; (c) transitive actions of C_p (p<=11) on >=2 points are regular: true | agrees |
+| grp.actions.regular-criteria | part 3 (transitive | regular iff \|G\| = \|X\|), all transitive groups of degree 2..8 (86), failures=0 | agrees |
+| grp.actions.abelian-faithful-transitive-is-regular | same groups, abelian ones have \|G\| | degree, failures=0 | agrees |
+| grp.actions.normal-subgroup-orbits-equal-size | same groups, every normal subgroup | orbits of one size dividing \|X\| and \|N\|, failures=0 | agrees |
 
 ### Discrepancies
 
@@ -207,9 +216,9 @@ None found.
 
 ## 04-actions-on-cosets.md
 
-Checked: 30 claims in 25 units. Not CAS-checkable: 34 units (1 definition, 1 exercise/fill-step, 1 exercise/order-lines, 5 exercise/prove, 16 proof, 10 theorem). No discrepancy found in 30 claims.
+Checked: 37 claims in 32 units. Not examined: 27 units (1 definition, 1 exercise/fill-step, 1 exercise/order-lines, 5 exercise/prove, 16 proof, 3 theorem). No discrepancy found in 37 claims.
 
-Units without a check: `grp.actions.coset-action`, `grp.actions.right-cosets-need-the-inverse`, `grp.actions.equivariant-map`, `grp.actions.stabilisers-under-equivariant-maps`, `grp.actions.transitive-is-coset-action`, `grp.actions.coset-actions-isomorphic-iff-conjugate`, `grp.actions.maps-between-coset-spaces`, `grp.actions.automorphisms-of-a-coset-space`, `grp.actions.decomposition-into-orbits`, `grp.actions.transitive-subgroup-factorisation`, `grp.actions.orbits-on-cosets-are-double-cosets`, `grp.actions.coset-action.proof-well-defined-then-axioms`, `grp.actions.coset-action.proof-orbit-of-the-translation-action`, `grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside`, `grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case`, `grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion`, `grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides`, `grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant`, `grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points`, `grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers`, `grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways`, `grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset`, `grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser`, `grp.actions.decomposition-into-orbits.proof-orbit-by-orbit`, `grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element`, `grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula`, `grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser`, `x.grp.actions.actions-on-cosets.03`, `x.grp.actions.actions-on-cosets.08`, `x.grp.actions.actions-on-cosets.12`, `x.grp.actions.actions-on-cosets.13`, `x.grp.actions.actions-on-cosets.16`, `x.grp.actions.actions-on-cosets.17`, `x.grp.actions.actions-on-cosets.19`.
+Units without a check: `grp.actions.equivariant-map`, `grp.actions.stabilisers-under-equivariant-maps`, `grp.actions.transitive-is-coset-action`, `grp.actions.decomposition-into-orbits`, `grp.actions.coset-action.proof-well-defined-then-axioms`, `grp.actions.coset-action.proof-orbit-of-the-translation-action`, `grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside`, `grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case`, `grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion`, `grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides`, `grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant`, `grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points`, `grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers`, `grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways`, `grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset`, `grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser`, `grp.actions.decomposition-into-orbits.proof-orbit-by-orbit`, `grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element`, `grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula`, `grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser`, `x.grp.actions.actions-on-cosets.03`, `x.grp.actions.actions-on-cosets.08`, `x.grp.actions.actions-on-cosets.12`, `x.grp.actions.actions-on-cosets.13`, `x.grp.actions.actions-on-cosets.16`, `x.grp.actions.actions-on-cosets.17`, `x.grp.actions.actions-on-cosets.19`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -226,7 +235,7 @@ Units without a check: `grp.actions.coset-action`, `grp.actions.right-cosets-nee
 | grp.actions.false-isomorphic-stabilisers-isomorphic-actions | kernels [ (), (1,2)(3,4) ][ (), (1,3)(2,4) ] |  | agrees |
 | grp.actions.false-equal-fixed-point-counts-isomorphic | X counts [ 6, 2, 2, 2 ] Y counts [ 6, 2, 2, 2 ]; \|X^V4\| | 0 \|Y^V4\| = 2 | agrees |
 | grp.actions.false-transitive-action-of-every-divisor-size | subgroup orders of A4 | [ 1, 2, 3, 4, 12 ] | agrees |
-| grp.actions.false-large-subgroup-is-transitive | \|H\|\|G4\| | 24 H orbits [ [ 1, 2 ], [ 3, 4 ] ] \|H G4\|=12 H cap G4=[ (), (1,2) ]; Klein: cap G4 1 transitive true normal true | agrees |
+| grp.actions.false-large-subgroup-is-transitive | H\|\|G4\| | 24 H orbits [ [ 1, 2 ], [ 3, 4 ] ] \|H G4\|=12 H cap G4=[ (), (1,2) ]; Klein: cap G4 1 transitive true normal true | agrees |
 | x.grp.actions.actions-on-cosets.01 | #subgroups 6 all normal true [index, \|core\|] | [ [ 8, 1 ], [ 4, 2 ], [ 2, 4 ], [ 2, 4 ], [ 2, 4 ], [ 1, 8 ] ] #classes 6 Q8/ZZ C2 x C2 | agrees |
 | x.grp.actions.actions-on-cosets.02 | (b) | (12)(13)=(1,3,2) (12).(13)H=[ (2,3), (1,3,2) ] (23)H=[ (2,3), (1,3,2) ] | agrees |
 | x.grp.actions.actions-on-cosets.04 | #subgroups 10 #classes 8 #points per class [ 8, 4, 4, 4, 2, 2, 2, 1 ] faithful (core-free) classes | [ [ 8, [ () ] ], [ 4, [ (), (2,4) ] ], [ 4, [ (), (1,2)(3,4) ] ] ] <rs> = stabiliser of side {1,2}: true | agrees |
@@ -243,6 +252,13 @@ Units without a check: `grp.actions.coset-action`, `grp.actions.right-cosets-nee
 | grp.actions.false-isomorphism-of-actions-is-unique | automorphisms of C2 acting on itself | centraliser in Sym(2): 2 | agrees |
 | grp.actions.false-there-is-always-an-equivariant-map | equivariant maps from one point (trivial C2-action) to C2 regular | 0; from C2 regular to one point: 1 (constant map) | agrees |
 | x.grp.actions.actions-on-cosets.06 | (a) trivial actions X | {1,2} -> Y={1}: stabilisers all G, map not injective; (b),(c) sweep of equivariant maps between transitive coset spaces (GAP right cosets, an equivalent model), S3, D4, A4 with \|Y\|^\|X\|<=50000 [maps, counterexamples to (b), to (c)]: [ [ 18, 0, 0 ], [ 38, 0, 0 ], [ 14, 0, 0 ] ] | agrees |
+| grp.actions.coset-action | stabiliser of the point H is H, kernel is the core, transitive; same sweep, failures | 0 | agrees |
+| grp.actions.automorphisms-of-a-coset-space | Aut_G(G/H)\| | \|centraliser of the image in Sym(G/H)\| = [N_G(H):H], index <=12, failures=0 | agrees |
+| grp.actions.right-cosets-need-the-inverse | part 3 (Ha -> Hga well defined for all g iff H normal), same sweep, failures | 0 | agrees |
+| grp.actions.orbits-on-cosets-are-double-cosets | groups of order <=16, all pairs of subgroup classes (8888) | #H-orbits on G/K = #double cosets and \|HgK\| = \|H\|\|K\|/\|H cap gKg^-1\|, failures=0 | agrees |
+| grp.actions.transitive-subgroup-factorisation | part 3, H transitive on G/K iff \|H\|/\|H cap K\| | [G:K], same pairs, failures=0 | agrees |
+| grp.actions.maps-between-coset-spaces | H has a fixed coset in G/K iff H lies in a conjugate of K, same pairs, failures | 0 | agrees |
+| grp.actions.coset-actions-isomorphic-iff-conjugate | equal index pairs, permutation-equivalent iff conjugate, failures | 0 | agrees |
 
 ### Discrepancies
 
@@ -250,9 +266,9 @@ None found.
 
 ## 05-n-factorial.md
 
-Checked: 23 claims in 20 units. Not CAS-checkable: 26 units (1 exercise/fill-step, 1 exercise/order-lines, 7 exercise/prove, 10 proof, 7 theorem). No discrepancy found in 23 claims.
+Checked: 30 claims in 27 units. Not examined: 19 units (1 exercise/fill-step, 1 exercise/order-lines, 7 exercise/prove, 10 proof). No discrepancy found in 30 claims.
 
-Units without a check: `grp.actions.n-factorial`, `grp.actions.core-nontrivial-criterion`, `grp.actions.smallest-prime-index`, `grp.actions.simple-group-embeds-in-an`, `grp.actions.small-primes-missing-from-h`, `grp.actions.index-three`, `grp.actions.power-lands-in-subgroup`, `grp.actions.n-factorial.proof-act-on-cosets`, `grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets`, `grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility`, `grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial`, `grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points`, `grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations`, `grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again`, `grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core`, `grp.actions.index-three.proof-transitive-subgroups-of-s3`, `grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets`, `x.grp.actions.n-factorial.02`, `x.grp.actions.n-factorial.04`, `x.grp.actions.n-factorial.05`, `x.grp.actions.n-factorial.06`, `x.grp.actions.n-factorial.09`, `x.grp.actions.n-factorial.11`, `x.grp.actions.n-factorial.13`, `x.grp.actions.n-factorial.15`, `x.grp.actions.n-factorial.18`.
+Units without a check: `grp.actions.n-factorial.proof-act-on-cosets`, `grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets`, `grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility`, `grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial`, `grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points`, `grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations`, `grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again`, `grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core`, `grp.actions.index-three.proof-transitive-subgroups-of-s3`, `grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets`, `x.grp.actions.n-factorial.02`, `x.grp.actions.n-factorial.04`, `x.grp.actions.n-factorial.05`, `x.grp.actions.n-factorial.06`, `x.grp.actions.n-factorial.09`, `x.grp.actions.n-factorial.11`, `x.grp.actions.n-factorial.13`, `x.grp.actions.n-factorial.15`, `x.grp.actions.n-factorial.18`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -279,6 +295,13 @@ Units without a check: `grp.actions.n-factorial`, `grp.actions.core-nontrivial-c
 | x.grp.actions.n-factorial.16 | [G:H] | 3 u w u^-1 in H: false image S3 (torsion-freeness not CAS-checked) | agrees |
 | x.grp.actions.n-factorial.17 | [n, #classes of index-n subgroups of S_n that are not point stabilisers] | [ [ 3, 0 ], [ 4, 0 ], [ 5, 0 ], [ 6, 1 ], [ 7, 0 ] ]; PGL(2,5) on the 6 points of the projective line: order 120 transitive true | agrees |
 | grp.actions.false-index-of-core-is-n-factorial | C3, H | 1: index 3 core index 3 | agrees |
+| grp.actions.n-factorial | n \| [G:N] \| n! and [H:N] \| (n-1)!, same sweep, failures | 0 | agrees |
+| grp.actions.power-lands-in-subgroup | same sweep, failures | 0 | agrees |
+| grp.actions.smallest-prime-index | (G,H) sweep of order <=24, failures | 0 | agrees |
+| grp.actions.small-primes-missing-from-h | same sweep, failures | 0 | agrees |
+| grp.actions.index-three | same sweep, failures | 0 | agrees |
+| grp.actions.core-nontrivial-criterion | same sweep (\|G\| not dividing n!), failures | 0 | agrees |
+| grp.actions.simple-group-embeds-in-an | A5 on the cosets of subgroups of index 5, 6, 10 | images inside A_n: [ [ 10, true ], [ 6, true ], [ 5, true ] ] | agrees |
 
 ### Discrepancies
 
@@ -286,9 +309,9 @@ None found.
 
 ## 06-class-equation.md
 
-Checked: 23 claims in 16 units. Not CAS-checkable: 25 units (2 definition, 1 example, 1 exercise/fill-step, 1 exercise/order-lines, 6 exercise/prove, 9 proof, 5 theorem). No discrepancy found in 23 claims.
+Checked: 28 claims in 21 units. Not examined: 20 units (2 definition, 1 example, 1 exercise/fill-step, 1 exercise/order-lines, 6 exercise/prove, 9 proof). No discrepancy found in 28 claims.
 
-Units without a check: `grp.actions.conjugation-action`, `grp.actions.conjugacy-class`, `grp.actions.class-size-is-centraliser-index`, `grp.actions.class-equation`, `grp.actions.normal-subgroup-is-union-of-classes`, `grp.actions.normal-of-smallest-prime-order-is-central`, `grp.actions.inverse-of-class-is-class`, `grp.actions.conjugation-action.proof-check-the-axioms`, `grp.actions.conjugacy-class.proof-orbits-of-conjugation`, `grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation`, `grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly`, `grp.actions.class-equation.proof-orbit-equation-for-conjugation`, `grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation`, `grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper`, `grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group`, `grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate`, `grp.actions.eg-affine-maps-of-the-line`, `x.grp.actions.class-equation.02`, `x.grp.actions.class-equation.04`, `x.grp.actions.class-equation.08`, `x.grp.actions.class-equation.09`, `x.grp.actions.class-equation.11`, `x.grp.actions.class-equation.12`, `x.grp.actions.class-equation.14`, `x.grp.actions.class-equation.16`.
+Units without a check: `grp.actions.conjugation-action`, `grp.actions.conjugacy-class`, `grp.actions.conjugation-action.proof-check-the-axioms`, `grp.actions.conjugacy-class.proof-orbits-of-conjugation`, `grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation`, `grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly`, `grp.actions.class-equation.proof-orbit-equation-for-conjugation`, `grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation`, `grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper`, `grp.actions.normal-of-smallest-prime-order-is-central.proof-map-to-the-automorphism-group`, `grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate`, `grp.actions.eg-affine-maps-of-the-line`, `x.grp.actions.class-equation.02`, `x.grp.actions.class-equation.04`, `x.grp.actions.class-equation.08`, `x.grp.actions.class-equation.09`, `x.grp.actions.class-equation.11`, `x.grp.actions.class-equation.12`, `x.grp.actions.class-equation.14`, `x.grp.actions.class-equation.16`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -302,7 +325,7 @@ Units without a check: `grp.actions.conjugation-action`, `grp.actions.conjugacy-
 | grp.actions.false-normal-of-prime-order-is-central | (12)(123)(12)^-1 | (1,3,2) | agrees |
 | grp.actions.false-subgroup-of-smallest-prime-order-is-central | (13)(12)(13)^-1 | (2,3) | agrees |
 | grp.actions.false-subgroup-of-smallest-prime-order-is-central | sweep | normal subgroups of order = smallest prime not central, all groups of order <=100: 0 | agrees |
-| x.grp.actions.class-equation.01 | \|Z(Q8)\| | 2 class sizes [ 1, 2, 2, 1, 2 ] centraliser of order-4 element: 4 | agrees |
+| x.grp.actions.class-equation.01 | Z(Q8)\| | 2 class sizes [ 1, 2, 2, 1, 2 ] centraliser of order-4 element: 4 | agrees |
 | x.grp.actions.class-equation.05 | (a) groups of order <=30 with an element not conjugate to its inverse | first [ 3, 1 ]; (b) xy~yx in all groups of order <=16: true (orders <=16) | agrees |
 | x.grp.actions.class-equation.06 | S4 [size,\|C\|] | [ [ 1, 24 ], [ 3, 8 ], [ 6, 4 ], [ 6, 4 ], [ 8, 3 ] ] normal subgroups orders [ 24, 12, 4, 1 ] sums of 1+subsets of {3,6,6,8}: [ 1, 4, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24 ] | agrees |
 | x.grp.actions.class-equation.07 | class sizes and centre of D_n match the stated formulas for 3<=n<=20 | true | agrees |
@@ -315,6 +338,11 @@ Units without a check: `grp.actions.conjugation-action`, `grp.actions.conjugacy-
 | x.grp.actions.class-equation.15 | odd p | 5: J^p=I: true \|G\|=625 \|Z(G)\|=5 abelian false | agrees |
 | x.grp.actions.class-equation.15 | k(G) | \|G\| mod (p-1) for groups of order 3^4, 5^3: truetrue | agrees |
 | x.grp.actions.class-equation.03 | groups of order 2..40 | conjugation transitive for none: true; left multiplication transitive for all (regular representation): true | agrees |
+| grp.actions.class-size-is-centraliser-index | groups of order <=64, failures | 0 | agrees |
+| grp.actions.class-equation | G\| | \|Z\| + sum of non-central class sizes, each dividing [G:Z], orders <=64, failures=0 | agrees |
+| grp.actions.inverse-of-class-is-class | cl(a^-1)\| | \|cl(a)\|, orders <=64, failures=0 | agrees |
+| grp.actions.normal-subgroup-is-union-of-classes | normal iff union of classes, all subgroup classes, orders <=24, failures | 0 | agrees |
+| grp.actions.normal-of-smallest-prime-order-is-central | groups of order <=100, failures | 0 | agrees |
 
 ### Discrepancies
 
@@ -322,9 +350,9 @@ None found.
 
 ## 07-subgroups-and-subsets.md
 
-Checked: 22 claims in 21 units. Not CAS-checkable: 19 units (1 definition, 1 exercise/order-lines, 4 exercise/prove, 8 proof, 5 theorem). No discrepancy found in 22 claims.
+Checked: 26 claims in 25 units. Not examined: 15 units (1 definition, 1 exercise/order-lines, 4 exercise/prove, 8 proof, 1 theorem). No discrepancy found in 26 claims.
 
-Units without a check: `grp.actions.conjugation-on-subgroups`, `grp.actions.number-of-conjugates`, `grp.actions.union-of-conjugates`, `grp.actions.action-on-subsets`, `grp.actions.stabiliser-of-subset-under-translation`, `grp.actions.cosets-fixed-by-a-subgroup`, `grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off`, `grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups`, `grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly`, `grp.actions.union-of-conjugates.proof-count-non-identity-elements`, `grp.actions.action-on-subsets.proof-check-the-axioms`, `grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets`, `grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser`, `grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition`, `x.grp.actions.subgroups-and-subsets.07`, `x.grp.actions.subgroups-and-subsets.08`, `x.grp.actions.subgroups-and-subsets.09`, `x.grp.actions.subgroups-and-subsets.10`, `x.grp.actions.subgroups-and-subsets.14`.
+Units without a check: `grp.actions.conjugation-on-subgroups`, `grp.actions.action-on-subsets`, `grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off`, `grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups`, `grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly`, `grp.actions.union-of-conjugates.proof-count-non-identity-elements`, `grp.actions.action-on-subsets.proof-check-the-axioms`, `grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets`, `grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser`, `grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition`, `x.grp.actions.subgroups-and-subsets.07`, `x.grp.actions.subgroups-and-subsets.08`, `x.grp.actions.subgroups-and-subsets.09`, `x.grp.actions.subgroups-and-subsets.10`, `x.grp.actions.subgroups-and-subsets.14`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -344,12 +372,16 @@ Units without a check: `grp.actions.conjugation-on-subgroups`, `grp.actions.numb
 | x.grp.actions.subgroups-and-subsets.05 | r^2 normalises <s> | true r^2 in <s>: false | agrees |
 | x.grp.actions.subgroups-and-subsets.06 | K normal in D4 true <s> normal in K true <s> normal in D4 false <s>,<r^2 s> conjugate in K | false in D4: true | agrees |
 | x.grp.actions.subgroups-and-subsets.11 | Q8 all subgroups normal | true; (c) sweep \|G\|<=64: all cyclic subgroups normal => all subgroups normal: true | agrees |
-| x.grp.actions.subgroups-and-subsets.12 | \|N(V)\| | 24 C(V)=V: true \|N(W)\|=8 N(W)=[ (), (3,4), (1,2), (1,2)(3,4), (1,3)(2,4), (1,3,2,4), (1,4,2,3), (1,4)(2,3) ] C(W)=W: true \|Aut(V4)\|=6 (13)(24) on W gens: [ (3,4), (1,2) ] | agrees |
+| x.grp.actions.subgroups-and-subsets.12 | N(V)\| | 24 C(V)=V: true \|N(W)\|=8 N(W)=[ (), (3,4), (1,2), (1,2)(3,4), (1,3)(2,4), (1,3,2,4), (1,4,2,3), (1,4)(2,3) ] C(W)=W: true \|Aut(V4)\|=6 (13)(24) on W gens: [ (3,4), (1,2) ] | agrees |
 | x.grp.actions.subgroups-and-subsets.13 | subgroups with normaliser D | [ [ (), (1,3)(2,4) ], [ (), (2,4), (1,3), (1,3)(2,4) ], [ (), (1,2,3,4), (1,3)(2,4), (1,4,3,2) ], [ (), (2,4), (1,2)(3,4), (1,2,3,4), (1,3), (1,3)(2,4), (1,4,3,2), (1,4)(2,3) ] ] | agrees |
 | x.grp.actions.subgroups-and-subsets.15 | #subgroups 30 by order [ [ 1, 1 ], [ 2, 9 ], [ 3, 4 ], [ 4, 7 ], [ 6, 4 ], [ 8, 3 ], [ 12, 1 ], [ 24, 1 ] ] #classes 11 [order,#in class,\|N\|] | [ [ 1, 1, 24 ], [ 2, 3, 8 ], [ 2, 6, 4 ], [ 3, 4, 6 ], [ 4, 1, 24 ], [ 4, 3, 8 ], [ 4, 3, 8 ], [ 6, 4, 6 ], [ 8, 3, 8 ], [ 12, 1, 24 ], [ 24, 1, 24 ] ] (12)(1234)(12)^-1=(1,3,4,2) | agrees |
-| x.grp.actions.subgroups-and-subsets.16 | \|N_Sn(<c>)\| n | 3..10: [ 6, 8, 20, 12, 42, 32, 54, 40 ] n*phi(n): [ 6, 8, 20, 12, 42, 32, 54, 40 ] | agrees |
+| x.grp.actions.subgroups-and-subsets.16 | N_Sn(<c>)\| n | 3..10: [ 6, 8, 20, 12, 42, 32, 54, 40 ] n*phi(n): [ 6, 8, 20, 12, 42, 32, 54, 40 ] | agrees |
 | grp.actions.false-conjugate-inside-means-normalises | g t_m g^-1 | t_2m for m=-3..3: true; g^-1 t_1 g = [ [ 1, 1/2 ], [ 0, 1 ] ] = t_(1/2) | agrees |
 | grp.actions.false-no-group-is-a-union-of-conjugates | finite-index part, sweep orders 2..32 [proper subgroup classes, covering G] | [ 3004, 0 ]; GL_2(C) witness not CAS-checkable (infinite) | agrees |
+| grp.actions.number-of-conjugates | #conjugates | [G:N_G(H)] and divides [G:H], orders <=24, failures=0 | agrees |
+| grp.actions.union-of-conjugates | bound \|union\| <= \|G\| - [G:H] + 1, orders <=32 | failures=0 | agrees |
+| grp.actions.stabiliser-of-subset-under-translation | all 1600 non-empty subsets of groups of order <=8, \|K\| divides \|S\|, failures | 0 | agrees |
+| grp.actions.cosets-fixed-by-a-subgroup | part 2, #cosets fixed by H | [N_G(H):H], orders <=24, failures=0 | agrees |
 
 ### Discrepancies
 
@@ -357,9 +389,9 @@ None found.
 
 ## 08-fixed-point-congruence.md
 
-Checked: 18 claims in 15 units. Not CAS-checkable: 21 units (1 exercise/fill-step, 1 exercise/order-lines, 6 exercise/prove, 8 proof, 5 theorem). No discrepancy found in 18 claims.
+Checked: 21 claims in 18 units. Not examined: 18 units (1 exercise/fill-step, 1 exercise/order-lines, 6 exercise/prove, 8 proof, 2 theorem). No discrepancy found in 21 claims.
 
-Units without a check: `grp.actions.fixed-point-congruence`, `grp.actions.fixed-point-exists`, `grp.actions.lucas-congruence`, `grp.actions.fixed-points-divisibility`, `grp.actions.p-subgroup-normaliser-congruence`, `grp.actions.fixed-points-divisibility.proof-orbit-equation`, `grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p`, `grp.actions.fixed-point-exists.proof-read-the-congruence`, `grp.actions.lucas-congruence.proof-rotate-the-columns`, `grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time`, `grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets`, `grp.pgroups.normalisers-grow.proof-fixed-cosets`, `grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation`, `x.grp.actions.fixed-point-congruence.01`, `x.grp.actions.fixed-point-congruence.04`, `x.grp.actions.fixed-point-congruence.06`, `x.grp.actions.fixed-point-congruence.07`, `x.grp.actions.fixed-point-congruence.08`, `x.grp.actions.fixed-point-congruence.11`, `x.grp.actions.fixed-point-congruence.12`, `x.grp.actions.fixed-point-congruence.16`.
+Units without a check: `grp.actions.fixed-point-exists`, `grp.actions.fixed-points-divisibility`, `grp.actions.fixed-points-divisibility.proof-orbit-equation`, `grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p`, `grp.actions.fixed-point-exists.proof-read-the-congruence`, `grp.actions.lucas-congruence.proof-rotate-the-columns`, `grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time`, `grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets`, `grp.pgroups.normalisers-grow.proof-fixed-cosets`, `grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation`, `x.grp.actions.fixed-point-congruence.01`, `x.grp.actions.fixed-point-congruence.04`, `x.grp.actions.fixed-point-congruence.06`, `x.grp.actions.fixed-point-congruence.07`, `x.grp.actions.fixed-point-congruence.08`, `x.grp.actions.fixed-point-congruence.11`, `x.grp.actions.fixed-point-congruence.12`, `x.grp.actions.fixed-point-congruence.16`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -381,6 +413,9 @@ Units without a check: `grp.actions.fixed-point-congruence`, `grp.actions.fixed-
 | x.grp.actions.fixed-point-congruence.15 | #subgroups of order p | [ 1, 3, 7, 5, 1, 1, 4, 13, 4 ] non-abelian 27: exponent [ 3, 9 ] #elements of order 3: [ 26, 8 ] | agrees |
 | x.grp.actions.fixed-point-congruence.15 | sweep | #subgroups of order p = 1 mod p, all p-groups of orders 2..81 (listed): failures 0 | agrees |
 | grp.actions.false-congruence-modulo-group-order | C4 on 2 points via g -> swap | image [ (), (1,2) ] fixed points [  ] 2 mod 4 = 2 | agrees |
+| grp.actions.p-subgroup-normaliser-congruence | [N_G(H):H] | [G:H] mod p for p-subgroups, orders <=24, failures=0 | agrees |
+| grp.actions.fixed-point-congruence | p-groups of order <=64 on every coset space and on themselves by conjugation, failures | 0 | agrees |
+| grp.actions.lucas-congruence | binom(pa,pb) | binom(a,b) mod p for p in 2,3,5,7, 0<=b<=a<=12: true; binom(p^k m, p^k) = m mod p for p in 2,3,5, k<=3, m<=10: true | agrees |
 
 ### Discrepancies
 
@@ -388,9 +423,9 @@ None found.
 
 ## 09-cauchy.md
 
-Checked: 26 claims in 21 units. Not CAS-checkable: 30 units (1 exercise/example-hunt, 1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 10 exercise/prove, 10 proof, 6 theorem). No discrepancy found in 26 claims.
+Checked: 31 claims in 26 units. Not examined: 25 units (1 exercise/example-hunt, 1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 10 exercise/prove, 10 proof, 1 theorem). No discrepancy found in 31 claims.
 
-Units without a check: `grp.actions.cauchy`, `grp.actions.cauchy-abelian`, `grp.actions.count-of-elements-of-order-p`, `grp.actions.solutions-of-x-to-the-p`, `grp.actions.prime-power-order-by-elements`, `grp.actions.order-pq-normal-subgroup`, `grp.actions.cauchy.proof-rotate-tuples-with-product-e`, `grp.actions.cauchy.proof-induction-with-the-class-equation`, `grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size`, `grp.actions.cauchy-abelian.proof-quotient-by-a-cyclic-subgroup`, `grp.actions.cauchy-abelian.proof-order-divides-the-product-of-element-orders`, `grp.actions.count-of-elements-of-order-p.proof-partition-by-generated-subgroup`, `grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples`, `grp.actions.prime-power-order-by-elements.proof-lagrange-one-way-cauchy-the-other`, `grp.actions.order-pq-normal-subgroup.proof-cauchy-then-smallest-prime-index`, `grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality`, `x.grp.actions.cauchy.02`, `x.grp.actions.cauchy.03`, `x.grp.actions.cauchy.07`, `x.grp.actions.cauchy.10`, `x.grp.actions.cauchy.11`, `x.grp.actions.cauchy.12`, `x.grp.actions.cauchy.13`, `x.grp.actions.cauchy.14`, `x.grp.actions.cauchy.17`, `x.grp.actions.cauchy.18`, `x.grp.actions.cauchy.19`, `x.grp.actions.cauchy.20`, `x.grp.actions.cauchy.21`, `x.grp.actions.cauchy.22`.
+Units without a check: `grp.actions.cauchy-abelian`, `grp.actions.cauchy.proof-rotate-tuples-with-product-e`, `grp.actions.cauchy.proof-induction-with-the-class-equation`, `grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size`, `grp.actions.cauchy-abelian.proof-quotient-by-a-cyclic-subgroup`, `grp.actions.cauchy-abelian.proof-order-divides-the-product-of-element-orders`, `grp.actions.count-of-elements-of-order-p.proof-partition-by-generated-subgroup`, `grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples`, `grp.actions.prime-power-order-by-elements.proof-lagrange-one-way-cauchy-the-other`, `grp.actions.order-pq-normal-subgroup.proof-cauchy-then-smallest-prime-index`, `grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality`, `x.grp.actions.cauchy.02`, `x.grp.actions.cauchy.03`, `x.grp.actions.cauchy.07`, `x.grp.actions.cauchy.10`, `x.grp.actions.cauchy.11`, `x.grp.actions.cauchy.12`, `x.grp.actions.cauchy.13`, `x.grp.actions.cauchy.14`, `x.grp.actions.cauchy.17`, `x.grp.actions.cauchy.18`, `x.grp.actions.cauchy.19`, `x.grp.actions.cauchy.20`, `x.grp.actions.cauchy.21`, `x.grp.actions.cauchy.22`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -420,6 +455,11 @@ Units without a check: `grp.actions.cauchy`, `grp.actions.cauchy-abelian`, `grp.
 | x.grp.actions.cauchy.23 | f1 : | Number(XT, t -> rot(t) = t); f2 := Number(XT, t -> rot(rot(t)) = t); | agrees |
 | x.grp.actions.cauchy.23 | (c) [\|G\|, #fixed by rho | s4, #fixed by rho^2 = \|G\| s2, \|X\| = \|G\|^3]: [ [ 8, true, true, true ], [ 12, true, true, true ], [ 24, true, true, true ], [ 8, true, true, true ] ] | agrees |
 | grp.actions.false-lift-has-order-p | order of gN | 2 order of g=4 order of g^3=4 | agrees |
+| grp.actions.cauchy | every group of order <=100 has an element of each prime order dividing \|G\|, failures | 0 | agrees |
+| grp.actions.solutions-of-x-to-the-p | orders <=100, p \| #{x^p | e}, #{order p} = -1 mod p, #{subgroups of order p} = 1 mod p, failures=0 | agrees |
+| grp.actions.count-of-elements-of-order-p | #{order p} | (p-1) #{subgroups of order p}, orders <=48: true | agrees |
+| grp.actions.prime-power-order-by-elements | orders <=100 that are not prime powers have elements of two different prime orders | true; p-groups of order <=64 have only p-power element orders: true | agrees |
+| grp.actions.order-pq-normal-subgroup | every group of order pq <= 100, p < q | exactly one subgroup of order q, normal; failures=0 | agrees |
 
 ### Discrepancies
 
@@ -427,9 +467,9 @@ None found.
 
 ## 10-orbit-counting.md
 
-Checked: 59 claims in 19 units. Not CAS-checkable: 25 units (1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 3 exercise/prove, 1 false-statement, 11 proof, 7 theorem). No discrepancy found in 59 claims.
+Checked: 65 claims in 25 units. Not examined: 19 units (1 exercise/fill-step, 1 exercise/find-flaw, 1 exercise/order-lines, 3 exercise/prove, 1 false-statement, 11 proof, 1 theorem). No discrepancy found in 65 claims.
 
-Units without a check: `grp.actions.fixing-pairs-count`, `grp.actions.orbit-counting`, `grp.actions.fixed-points-constant-on-classes`, `grp.actions.derangement-exists`, `grp.actions.orbits-on-pairs`, `grp.actions.weighted-orbit-counting`, `grp.actions.commuting-pairs`, `grp.actions.fixing-pairs-count.proof-sort-the-pairs`, `grp.actions.orbit-counting.proof-count-pairs-two-ways`, `grp.actions.orbit-counting.proof-reduce-to-one-orbit`, `grp.actions.orbit-counting.proof-trace-of-the-averaging-operator`, `grp.actions.fixed-points-constant-on-classes.proof-translate-the-fixed-set`, `grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more`, `grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points`, `grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights`, `grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets`, `grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation`, `grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class`, `grp.actions.false-derangement-in-infinite-groups`, `x.grp.actions.orbit-counting.03`, `x.grp.actions.orbit-counting.04`, `x.grp.actions.orbit-counting.05`, `x.grp.actions.orbit-counting.11`, `x.grp.actions.orbit-counting.15`, `x.grp.actions.orbit-counting.16`.
+Units without a check: `grp.actions.weighted-orbit-counting`, `grp.actions.fixing-pairs-count.proof-sort-the-pairs`, `grp.actions.orbit-counting.proof-count-pairs-two-ways`, `grp.actions.orbit-counting.proof-reduce-to-one-orbit`, `grp.actions.orbit-counting.proof-trace-of-the-averaging-operator`, `grp.actions.fixed-points-constant-on-classes.proof-translate-the-fixed-set`, `grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more`, `grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points`, `grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights`, `grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets`, `grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation`, `grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class`, `grp.actions.false-derangement-in-infinite-groups`, `x.grp.actions.orbit-counting.03`, `x.grp.actions.orbit-counting.04`, `x.grp.actions.orbit-counting.05`, `x.grp.actions.orbit-counting.11`, `x.grp.actions.orbit-counting.15`, `x.grp.actions.orbit-counting.16`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -492,6 +532,12 @@ Units without a check: `grp.actions.fixing-pairs-count`, `grp.actions.orbit-coun
 | x.grp.actions.orbit-counting.14 | Ex14 | n=3 subgroup classes of S_n with no global fixed point but every element fixing a point: [  ] | agrees |
 | x.grp.actions.orbit-counting.14 | Ex14 | n=4 subgroup classes of S_n with no global fixed point but every element fixing a point: [  ] | agrees |
 | x.grp.actions.orbit-counting.14 | Ex14 | n=5 subgroup classes of S_n with no global fixed point but every element fixing a point: [ [ 6, [ [ 1, 3, 2 ], [ 4, 5 ] ] ] ] | agrees |
+| grp.actions.derangement-exists | same groups, failures | 0 | agrees |
+| grp.actions.orbits-on-pairs | parts 1 and 2 on the same groups, failures | 0 | agrees |
+| grp.actions.orbit-counting | average number of fixed points is 1 on the same groups, failures | 0 | agrees |
+| grp.actions.fixed-points-constant-on-classes | class-weighted sum gives \|G\| x 1 orbit, same groups, failures | 0 | agrees |
+| grp.actions.fixing-pairs-count | sum of \|Fix(g)\| | sum of \|G_x\|, every subgroup class of S_n, n<=6 (also orbit-counting and orbits-on-pairs part 1 there), failures=0 | agrees |
+| grp.actions.commuting-pairs | groups of order <=32 | #commuting pairs = k\|G\|, failures=0 | agrees |
 
 ### Discrepancies
 
@@ -499,9 +545,9 @@ None found.
 
 ## 11-classes-and-subgroups.md
 
-Checked: 62 claims in 29 units. Not CAS-checkable: 24 units (1 exercise/fill-step, 1 exercise/find-flaw, 5 exercise/prove, 1 false-statement, 13 proof, 3 theorem). No discrepancy found in 62 claims.
+Checked: 67 claims in 33 units. Not examined: 20 units (1 exercise/fill-step, 5 exercise/prove, 1 false-statement, 12 proof, 1 theorem). No discrepancy found in 67 claims.
 
-Units without a check: `grp.actions.class-splitting-in-normal-subgroup`, `grp.actions.unit-fraction-equation-finite`, `grp.actions.finitely-many-groups-with-k-classes`, `grp.actions.class-splitting-in-normal-subgroup.proof-act-on-the-pieces`, `grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything`, `grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes`, `grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates`, `grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser`, `grp.actions.self-inverse-classes.proof-pair-off-inside-the-class`, `grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element`, `grp.actions.few-classes.proof-unit-fractions`, `grp.actions.few-classes.proof-element-orders`, `grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator`, `grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence`, `grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators`, `grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four`, `grp.actions.false-complement-one-class-for-infinite-groups`, `x.grp.actions.classes-and-subgroups.08`, `x.grp.actions.classes-and-subgroups.12`, `x.grp.actions.classes-and-subgroups.13`, `x.grp.actions.classes-and-subgroups.15`, `x.grp.actions.classes-and-subgroups.17`, `x.grp.actions.classes-and-subgroups.19`, `x.grp.actions.classes-and-subgroups.20`.
+Units without a check: `grp.actions.unit-fraction-equation-finite`, `grp.actions.class-splitting-in-normal-subgroup.proof-act-on-the-pieces`, `grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything`, `grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes`, `grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates`, `grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser`, `grp.actions.self-inverse-classes.proof-pair-off-inside-the-class`, `grp.actions.self-inverse-classes.proof-square-of-the-conjugating-element`, `grp.actions.few-classes.proof-element-orders`, `grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator`, `grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence`, `grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators`, `grp.actions.commuting-probability-bound.proof-centre-has-index-at-least-four`, `grp.actions.false-complement-one-class-for-infinite-groups`, `x.grp.actions.classes-and-subgroups.08`, `x.grp.actions.classes-and-subgroups.12`, `x.grp.actions.classes-and-subgroups.13`, `x.grp.actions.classes-and-subgroups.15`, `x.grp.actions.classes-and-subgroups.17`, `x.grp.actions.classes-and-subgroups.19`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -553,7 +599,9 @@ Units without a check: `grp.actions.class-splitting-in-normal-subgroup`, `grp.ac
 | x.grp.actions.classes-and-subgroups.06 | Ex06(b) | C4: generator conjugate to its inverse: false | agrees |
 | grp.actions.class-in-normal-subgroup-of-prime-index | prime-index theorem sweep | orders 2..48, (G,H,class) cases=9691 failures=0 | agrees |
 | x.grp.actions.classes-and-subgroups.07 | Ex07 | (12) commutes with (12)(34): true c*(123)=(2,3) commutes with x: false | agrees |
-| x.grp.actions.classes-and-subgroups.09 | Ex09/Ex11(b)/Ex20 | S3 centraliser orders=[ 2, 3, 6 ] k=3 class eq=[ 1, 2, 3 ] | agrees |
+| x.grp.actions.classes-and-subgroups.09 | S3 | S3 centraliser orders=[ 2, 3, 6 ] k=3 class eq=[ 1, 2, 3 ] | agrees |
+| x.grp.actions.classes-and-subgroups.11 | S3 | S3 centraliser orders=[ 2, 3, 6 ] k=3 class eq=[ 1, 2, 3 ] | agrees |
+| x.grp.actions.classes-and-subgroups.20 | S3 | S3 centraliser orders=[ 2, 3, 6 ] k=3 class eq=[ 1, 2, 3 ] | agrees |
 | x.grp.actions.classes-and-subgroups.10 | Ex10 | A=[ 1, 3, 9, 5, 4 ] \|G\|=55 N normal=true index=5 \|cl_G(x)\|=5 pieces in N=[ [ 1, 5 ] ] C_G(x)=N: true class = translations by A: true | agrees |
 | x.grp.actions.classes-and-subgroups.14 | Ex14 | orders <=18 with such (G,H): [ [ [ 18, 4 ], "(C3 x C3) : C2", [ 1, 2, 2, 2, 2, 9 ] ] ] | agrees |
 | grp.actions.complement-of-index-two-is-one-class | complement-of-index-two sweep (incl. Ex13(a)(b) consequences) | orders <=48, (G,H) pairs=825 failures=0 | agrees |
@@ -567,6 +615,9 @@ Units without a check: `grp.actions.class-splitting-in-normal-subgroup`, `grp.ac
 | x.grp.actions.classes-and-subgroups.16 | Ex16 (what else) | centraliser orders S4=[ 3, 4, 4, 8, 24 ] A5=[ 3, 4, 5, 5, 60 ] in the 147 list: truetrue | agrees |
 | x.grp.actions.classes-and-subgroups.18 | Ex18 | class equations realised: order 8: [ [ 1, 1, 1, 1, 1, 1, 1, 1 ], [ 1, 1, 2, 2, 2 ] ] order 10: [ [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ], [ 1, 2, 2, 5 ] ] order 4: [ [ 1, 1, 1, 1 ] ] order 6: [ [ 1, 1, 1, 1, 1, 1 ], [ 1, 2, 3 ] ] S4: [ 1, 3, 6, 6, 8 ] order 24 with [1,3,6,6,8]: [ "S4" ] | agrees |
 | x.grp.actions.classes-and-subgroups.16 | Ex16(c) | survivors with z=#entries equal to m4: [ [ [ 2, 3, 7, 42 ], 1 ], [ [ 2, 3, 8, 24 ], 1 ], [ [ 2, 3, 9, 18 ], 1 ], [ [ 2, 3, 12, 12 ], 2 ], [ [ 2, 4, 5, 20 ], 1 ], [ [ 2, 4, 6, 12 ], 1 ], [ [ 2, 4, 8, 8 ], 2 ], [ [ 2, 5, 5, 10 ], 1 ], [ [ 2, 6, 6, 6 ], 3 ], [ [ 3, 3, 4, 12 ], 1 ], [ [ 3, 3, 6, 6 ], 2 ], [ [ 4, 4, 4, 4 ], 4 ] ] | agrees |
+| grp.actions.class-splitting-in-normal-subgroup | orders <=24, every normal N and class in N (2867 cases) | #pieces = [G : N C_G(x)], divides [G:N], equal sizes; failures=0 | agrees |
+| grp.actions.finitely-many-groups-with-k-classes | groups of order <=100 with k <= 5 classes all have order <= M_k (1,2,6,42,1806) | true | agrees |
+| grp.actions.few-classes.proof-unit-fractions | k | 3 solutions (n; c2, c3) with c2, c3 dividing n: [ [ 2, 3, 6 ], [ 2, 4, 4 ], [ 3, 3, 3 ] ] ; k=2: [ [ 2, 2 ] ] | agrees |
 
 ### Discrepancies
 
@@ -574,9 +625,9 @@ None found.
 
 ## 12-colourings.md
 
-Checked: 55 claims in 25 units. Not CAS-checkable: 20 units (2 definition, 1 exercise/order-lines, 3 exercise/prove, 8 proof, 6 theorem). No discrepancy found in 55 claims.
+Checked: 62 claims in 32 units. Not examined: 13 units (2 definition, 1 exercise/order-lines, 3 exercise/prove, 7 proof). No discrepancy found in 62 claims.
 
-Units without a check: `grp.actions.colouring-action`, `grp.actions.cycle-index`, `grp.actions.colouring-count`, `grp.actions.necklace-count`, `grp.actions.bracelet-count`, `grp.actions.cube-colourings`, `grp.actions.distinct-colourings`, `grp.actions.polya-enumeration`, `grp.actions.colouring-count.proof-fixed-means-constant-on-cycles`, `grp.actions.necklace-count.proof-cycles-of-a-rotation`, `grp.actions.necklace-count.proof-count-colourings-by-period`, `grp.actions.bracelet-count.proof-add-the-reflections-by-parity`, `grp.actions.cube-colourings.proof-sort-the-rotations-by-axis`, `grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free`, `grp.actions.distinct-colourings.proof-only-the-identity-fixes-one`, `grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights`, `x.grp.actions.colourings.03`, `x.grp.actions.colourings.12`, `x.grp.actions.colourings.13`, `x.grp.actions.colourings.16`.
+Units without a check: `grp.actions.colouring-action`, `grp.actions.cycle-index`, `grp.actions.colouring-count.proof-fixed-means-constant-on-cycles`, `grp.actions.necklace-count.proof-cycles-of-a-rotation`, `grp.actions.necklace-count.proof-count-colourings-by-period`, `grp.actions.bracelet-count.proof-add-the-reflections-by-parity`, `grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free`, `grp.actions.distinct-colourings.proof-only-the-identity-fixes-one`, `grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights`, `x.grp.actions.colourings.03`, `x.grp.actions.colourings.12`, `x.grp.actions.colourings.13`, `x.grp.actions.colourings.16`.
 
 | Unit | Claim (as computed) | GAP | Verdict |
 |---|---|---|---|
@@ -635,6 +686,13 @@ Units without a check: `grp.actions.colouring-action`, `grp.actions.cycle-index`
 | x.grp.actions.colourings.15 | Ex15(c) sweep n | 3..14 (three black beads: differs from mirror iff gaps all different): true | agrees |
 | x.grp.actions.colourings.15 | Ex15 what-else | S=2B-N for n=3..14 vs 2^((n+1)/2) odd / 3*2^(n/2-1) even: true | agrees |
 | x.grp.actions.colourings.15 | Ex15(d) | 4-gap sequences sum 4 up to rotation: 10 | agrees |
+| grp.actions.necklace-count | formula | direct orbit count for n <= 9, k <= 3 (k^n <= 20000): true; prime case (k^p-k)/p+k for p in 2..7, k<=4: true | agrees |
+| grp.actions.bracelet-count | formula | direct orbit count for 3 <= n <= 9, k <= 3: true; n = 1, 2 remarks: true | agrees |
+| grp.actions.cube-colourings | faces, vertices, edges polynomials vs Burnside count for k | 1..5: [ [ true, true, true ], [ true, true, true ], [ true, true, true ], [ true, true, true ], [ true, true, true ] ] | agrees |
+| grp.actions.cube-colourings.proof-sort-the-rotations-by-axis | 48 signed permutation matrices, 24 of determinant 1 | the cube group: true 24 true; kinds by (face, vertex, edge) cycle types with counts: [ [ [ [ 1, 1, 1, 1, 1, 1 ], 1 ], 1 ], [ [ [ 1, 1, 2, 2 ], 2 ], 3 ], [ [ [ 1, 1, 4 ], 4 ], 6 ], [ [ [ 2, 2, 2 ], 2 ], 6 ], [ [ [ 3, 3 ], 3 ], 8 ] ] | agrees |
+| grp.actions.distinct-colourings | every subgroup class of S_n (faithful), n <= 5, k | n, n+1: free on injective colourings with k(k-1)...(k-n+1)/\|G\| orbits, failures=0 | agrees |
+| grp.actions.colouring-count | every subgroup class of S_n, n <= 6, k <= 3 (k^n <= 800) | Burnside with k^c(g) = direct count, failures=0 | agrees |
+| grp.actions.polya-enumeration | cube faces in 3 colours | Z(G,X) with a_i = y1^i+y2^i+y3^i equals the sum of the monomials of the 57 orbits: true; coefficient of y1^3 y2^3 = 2 | agrees |
 
 ### Discrepancies
 

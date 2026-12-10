@@ -158,16 +158,16 @@ connections:
     reason: A direct factor of a direct factor is a direct factor; with normal subgroup in place of the outer direct factor this fails in D_4.
 checks:
   scripts: [checks/mixed_sheet.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 7, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 This sheet mixes the thirteen lessons of the cluster: subnormal series, refinement, composition series and the Jordan–Hölder theorem, groups with operators, minimal normal subgroups and the socle, chief series, chain conditions, and direct decompositions up to the Krull–Remak–Schmidt theorem. It adds three statements that tie these together, and then twenty-three exercises in no particular order.
 
-Notation. For a finite group $G$: $l(G)$ is the composition length ([[grp.series.composition-factors]]) and $c(G)$ the number of composition series ([[grp.series.counting-composition-series]]). We write $\operatorname{cl}(G)$ for the chief length ([[grp.series.chief-series]]); and we write $r(G)$ for the largest $k$ such that $G$ is the internal direct product of $k$ subgroups other than $1$, with $r(1) = 0$. A decomposition with $r(G)$ members is a Remak decomposition, since none of its members can be split further; and by the Krull–Remak–Schmidt theorem every Remak decomposition of $G$ has $r(G)$ members ([[grp.series.krull-remak-schmidt]]). The theorem on lengths below needs only the definition; the examples and exercises read $r(G)$ off any Remak decomposition and so use that theorem. A chief factor $H/K$ is *central* if $H/K \le Z(G/K)$ ([[grp.series.centraliser-of-a-chief-factor]]). In $D_n$, of order $2n$, $r$ is a rotation of order $n$ and $s$ a reflection, so $s r s^{-1} = r^{-1}$. In $A_4$ and $S_4$, $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+Notation. For a finite group $G$: $l(G)$ is the composition length ([[grp.series.composition-factors]]) and $c(G)$ the number of composition series ([[grp.series.counting-composition-series]]). We write $\operatorname{cl}(G)$ for the chief length ([[grp.series.chief-series]]); and we write $r(G)$ for the largest $k$ such that $G$ is the internal direct product of $k$ subgroups other than $1$, with $r(1) = 0$. For $G \ne 1$, a decomposition with $r(G)$ members is a Remak decomposition, since none of its members can be split further; and by the Krull–Remak–Schmidt theorem every Remak decomposition of $G$ has $r(G)$ members ([[grp.series.krull-remak-schmidt]]). The theorem on lengths below needs only the definition; the examples and exercises read $r(G)$ off any Remak decomposition and so use that theorem. A chief factor $H/K$ is *central* if $H/K \le Z(G/K)$ ([[grp.series.centraliser-of-a-chief-factor]]). In $D_n$, of order $2n$, $r$ is a rotation of order $n$ and $s$ a reflection, so $s r s^{-1} = r^{-1}$. In $A_4$ and $S_4$, $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-s4-and-c2-times-a4 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-s4-and-c2-times-a4 check=attacked,script -->
 **Two groups of order $24$ with the same factors.**
 
 *Case 1: $S_4$.* Its normal subgroups are $1$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]). They form a chain, so $S_4$ has exactly one chief series,
@@ -193,7 +193,7 @@ So neither the composition factors nor the chief factors, taken as abstract grou
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.series.characteristic-series check=none -->
+<!-- unit: kind=theorem id=grp.series.characteristic-series check=attacked -->
 **Definition and theorem (characteristic series).** Let $G$ be a finite group. A *characteristic series* of $G$ is a series
 
 $$G = G_0 > G_1 > \cdots > G_n = 1$$
@@ -207,7 +207,7 @@ of characteristic subgroups of $G$ ([[grp.homs.characteristic-subgroup]]), witho
 
 The converse of part 3 fails: a series of characteristic subgroups whose factors are all characteristically simple need not be a characteristic series ([[grp.series.eg-characteristic-series-of-small-groups]], the group $D_4 \times C_2$). The reason is that a subgroup strictly between $G_{i+1}$ and $G_i$ can be characteristic in $G$ without its image being characteristic in the group $G_i/G_{i+1}$: that group may have automorphisms that do not come from $G$.
 
-<!-- unit: kind=theorem id=grp.series.length-inequalities check=none -->
+<!-- unit: kind=theorem id=grp.series.length-inequalities check=attacked -->
 **Theorem (the lengths compared).** Let $G$ be a finite group.
 
 1. Let $G = H_0 > H_1 > \cdots > H_m = 1$ be a chain of subgroups each of which is subnormal in $G$. Then $m \le l(G)$, and $m = l(G)$ if and only if the chain is a composition series of $G$.
@@ -221,7 +221,7 @@ $$r(G) \le \operatorname{cl}(G) \le l(G) \le \log_2 |G| \qquad \text{and} \qquad
 
 Part 3 is [[x.grp.series.chief-series.17]] and part 4 contains [[x.grp.series.krull-remak-schmidt.10]]; they are restated here to have the whole chain in one place. A sharper bound than part 2 is $l(G) \le \Omega(|G|)$, the number of prime factors of $|G|$ counted with multiplicity ([[x.grp.series.jordan-holder.10]]). There is no inequality between $r(G)$ and $\operatorname{ch}(G)$: $V_4$ has $r = 2$ and $\operatorname{ch} = 1$, and $C_4$ has $r = 1$ and $\operatorname{ch} = 2$.
 
-<!-- unit: kind=theorem id=grp.series.completely-reducible-groups check=none -->
+<!-- unit: kind=theorem id=grp.series.completely-reducible-groups check=attacked -->
 **Theorem (direct products of simple groups).** For a finite group $G$ the following are equivalent.
 
 - (i) $G$ is the internal direct product of finitely many simple subgroups. (The trivial group is the product of none.)
@@ -234,7 +234,7 @@ The theorem is about finite groups. Among infinite groups (ii) can hold in a gro
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.characteristic-series.proof-operators-are-all-automorphisms of=grp.series.characteristic-series check=none -->
+<!-- unit: kind=proof id=grp.series.characteristic-series.proof-operators-are-all-automorphisms of=grp.series.characteristic-series check=attacked -->
 **Proof.**
 
 *Idea.* Let all automorphisms of $G$ act as operators. Then the admissible subgroups are the characteristic subgroups, and the Jordan–Hölder theorem for groups with operators does the work.
@@ -253,7 +253,7 @@ Let $W = \operatorname{Aut}(G)$, each automorphism acting as itself. The $W$-sub
 
 *Packaging.* No new argument is needed for existence, refinement or uniqueness: the choice $W = \operatorname{Aut}(G)$ turns the operator theorems into statements about characteristic subgroups, as the choice $W = \operatorname{Inn}(G)$ turned them into statements about chief series. The only step special to this case is part 3, where an automorphism of $G$ is pushed down to a factor.
 
-<!-- unit: kind=proof id=grp.series.length-inequalities.proof-refine-and-count of=grp.series.length-inequalities check=none -->
+<!-- unit: kind=proof id=grp.series.length-inequalities.proof-refine-and-count of=grp.series.length-inequalities check=attacked -->
 **Proof A (refine and count).**
 
 *Idea.* Each of the four kinds of chain can be refined to a chain of the next kind, and refining cannot shorten a chain.
@@ -276,7 +276,7 @@ Finally, if $r(G) = l(G)$ then $r(G) = \operatorname{cl}(G)$, by $r(G) \le \oper
 
 *Packaging.* A direct decomposition gives a normal series; a normal series refines to a chief series; a chief series refines to a composition series; and a composition series has factors of order at least $2$. Each inequality is one refinement, and each case of equality says that the refinement added nothing.
 
-<!-- unit: kind=proof id=grp.series.length-inequalities.proof-length-is-strictly-monotone of=grp.series.length-inequalities check=none -->
+<!-- unit: kind=proof id=grp.series.length-inequalities.proof-length-is-strictly-monotone of=grp.series.length-inequalities check=attacked -->
 **Proof B of part 1 (the length drops at every step).**
 
 *Idea.* The composition length is a function on subnormal subgroups that strictly decreases along proper inclusions. A strictly decreasing sequence of integers from $l(G)$ to $0$ has at most $l(G)$ steps.
@@ -293,7 +293,7 @@ Finally, if $r(G) = l(G)$ then $r(G) = \operatorname{cl}(G)$, by $r(G) \le \oper
 
 **The two proofs compared.** Proof A works with series: it needs the refinement theorem, and it gives the four inequalities by one method. Proof B never refines anything. It uses only that lengths add over a normal subgroup and its quotient, and it yields a statement about two subnormal subgroups, with no series in sight. Proof A is the one that generalises to operators (replace "subnormal" by "admissible" throughout, [[grp.series.operator-jordan-holder]]); Proof B is the one to remember when a quick bound is needed, as in Exercise 21.
 
-<!-- unit: kind=proof id=grp.series.completely-reducible-groups.proof-split-off-a-minimal-normal-subgroup of=grp.series.completely-reducible-groups check=none -->
+<!-- unit: kind=proof id=grp.series.completely-reducible-groups.proof-split-off-a-minimal-normal-subgroup of=grp.series.completely-reducible-groups check=attacked -->
 **Proof A (split off a minimal normal subgroup).** We prove (i) $\Rightarrow$ (iii) $\Rightarrow$ (ii) $\Rightarrow$ (i).
 
 *Idea.* A minimal normal subgroup either lies inside a given normal subgroup or meets it only in the identity. So minimal normal subgroups can be added to a normal subgroup one at a time, keeping a product direct, and split off one at a time when every normal subgroup has a complement.
@@ -313,7 +313,7 @@ Since $|K| < |G|$, the induction hypothesis gives $K = S_2 \times \cdots \times 
 
 *Packaging.* Two moves. To build a complement: take a normal subgroup that is as large as possible subject to meeting $N$ only in the identity, and show that a minimal normal subgroup outside $NK$ would enlarge it. To pass (ii) to a direct factor: cut a complement in $G$ down to $K$ with Dedekind's law.
 
-<!-- unit: kind=proof id=grp.series.completely-reducible-groups.proof-maximal-direct-product-of-simple-normal-subgroups of=grp.series.completely-reducible-groups check=none -->
+<!-- unit: kind=proof id=grp.series.completely-reducible-groups.proof-maximal-direct-product-of-simple-normal-subgroups of=grp.series.completely-reducible-groups check=attacked -->
 **Proof B (a largest direct product of simple normal subgroups).** We prove (i) $\Leftrightarrow$ (iii), (i) $\Rightarrow$ (ii) with the complement a product of some of the $S_i$, and (ii) $\Rightarrow$ (i) without induction.
 
 *Idea.* Choose a direct product of simple normal subgroups that cannot be enlarged, and show that it is everything; or, for a given $N$, a product of some of the $S_i$ that is as large as possible subject to meeting $N$ only in the identity.
@@ -332,7 +332,7 @@ Since $|K| < |G|$, the induction hypothesis gives $K = S_2 \times \cdots \times 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-three-groups-of-order-24 check=script -->
+<!-- unit: kind=example id=grp.series.eg-three-groups-of-order-24 check=attacked,script -->
 **Example (three groups of order $24$ with the factors $C_2, C_2, C_2, C_3$).** Add $SL_2(\mathbb{F}_3)$ to the pair. Its normal subgroups are $1$, $Z = \lbrace \pm I \rbrace$, the quaternion subgroup $Q$ of order $8$, and the whole group ([[grp.zoo.sl2-f3-data-sheet]]). They form a chain, so there is one chief series, $SL_2(\mathbb{F}_3) > Q > Z > 1$, with factors of orders $3, 4, 2$; the factor $Q/Z$ has order $4$ and is not cyclic, since the six elements of $Q$ outside $Z$ have square $-I$, so it is $V_4$.
 
 | | $S_4$ | $C_2 \times A_4$ | $SL_2(\mathbb{F}_3)$ |
@@ -346,9 +346,9 @@ Since $|K| < |G|$, the induction hypothesis gives $K = S_2 \times \cdots \times 
 
 For $SL_2(\mathbb{F}_3)$: the top factor is central because the quotient by $Q$ is abelian, and $Z$ is the centre; $Q/Z$ is not central, since conjugation by an element of order $3$ permutes the three subgroups of order $4$ of $Q$ cyclically. The only minimal normal subgroup is $Z$, so the socle is $Z$ and the group is indecomposable (part 2 of [[grp.series.indecomposability-criteria]]). The only maximal normal subgroup is $Q$, so $c(SL_2(\mathbb{F}_3)) = c(Q_8) = 3$.
 
-All three groups have chief length $3$ and chief factors $C_2$, $C_3$, $V_4$. The row of central chief factors separates $S_4$ from the other two but not $C_2 \times A_4$ from $SL_2(\mathbb{F}_3)$; the socle separates all three. In $S_4$ the factor $V_4$ is at the bottom and $C_2$ at the top, in $SL_2(\mathbb{F}_3)$ it is the other way round, and in $C_2 \times A_4$ the factor $C_2$ can be put in any of the three positions.
+All three groups have chief length $3$ and chief factors $C_2$, $C_3$, $V_4$. The row of central chief factors separates $S_4$ from the other two but not $C_2 \times A_4$ from $SL_2(\mathbb{F}_3)$; the socle separates all three. In $S_4$ the factor $V_4$ is at the bottom and $C_2$ at the top, in $SL_2(\mathbb{F}_3)$ the factor $V_4$ is in the middle and $C_2$ is at the bottom, and in $C_2 \times A_4$ the factor $C_2$ can be put in any of the three positions.
 
-<!-- unit: kind=example id=grp.series.eg-characteristic-series-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-characteristic-series-of-small-groups check=attacked,script -->
 **Example (characteristic series of five $2$-groups).**
 
 - $V_4$. Its automorphisms permute the three elements of order $2$ in all six ways, so the characteristic subgroups are $1$ and $V_4$: $\operatorname{ch}(V_4) = 1$, while $\operatorname{cl}(V_4) = 2$.
@@ -359,7 +359,7 @@ All three groups have chief length $3$ and chief factors $C_2$, $C_3$, $V_4$. Th
 
 The last group shows that part 3 of [[grp.series.characteristic-series]] has no converse. The series $G > Z(G) > 1$ consists of characteristic subgroups, and both factors, $G/Z(G)$ and $Z(G)$, are isomorphic to $V_4$, a characteristically simple group. Yet it is not a characteristic series, because $X$ and $G'$ can be inserted.
 
-<!-- unit: kind=example id=grp.series.eg-completely-reducible-groups-of-small-order check=script -->
+<!-- unit: kind=example id=grp.series.eg-completely-reducible-groups-of-small-order check=attacked,script -->
 **Example (the completely reducible groups of order at most $60$).** Let $n = p_1^{a_1} \cdots p_t^{a_t} < 60$. A completely reducible group of order $n$ is a direct product of simple groups whose orders divide $n$. A simple group that is not abelian has order at least $60$ ([[grp.sylow.simple-of-order-60]], [[grp.sylow.no-simple-below-60]]), so every factor is cyclic of prime order, and collecting the factors by their primes,
 
 $$G \cong C_{p_1}^{a_1} \times \cdots \times C_{p_t}^{a_t} .$$
@@ -368,12 +368,12 @@ So for each $n < 60$ there is exactly one completely reducible group of order $n
 
 For $n = 60$ there are two: $C_2 \times C_2 \times C_3 \times C_5 \cong C_{30} \times C_2$, and $A_5$, the only non-abelian simple group of order $60$ (a product with a non-abelian simple factor of order $60$ has no room for another factor). They have $r = \operatorname{cl} = l = 4$ and $r = \operatorname{cl} = l = 1$.
 
-<!-- unit: kind=example id=grp.series.eg-reading-the-lattice-of-normal-subgroups check=script -->
+<!-- unit: kind=example id=grp.series.eg-reading-the-lattice-of-normal-subgroups check=attacked,script -->
 **Example (what the lattice of normal subgroups shows: $D_6$).** The normal subgroups of $D_6$ are
 
 $$1, \quad \langle r^3 \rangle, \quad \langle r^2 \rangle, \quad \langle r \rangle, \quad \langle r^2, s \rangle, \quad \langle r^2, rs \rangle, \quad D_6,$$
 
-of orders $1, 2, 3, 6, 6, 6, 12$ ([[grp.zoo.dn-normal-subgroups]]). The inclusions among them are: $\langle r^3 \rangle$ and $\langle r^2 \rangle$ lie in $\langle r \rangle$; $\langle r^2 \rangle$ lies in $\langle r^2, s \rangle$ and in $\langle r^2, rs \rangle$; $\langle r^3 \rangle$ lies in neither of these two, whose elements are the powers of $r^2$ and six reflections. Several invariants of this cluster can be read from this picture alone.
+of orders $1, 2, 3, 6, 6, 6, 12$ ([[grp.zoo.dn-normal-subgroups]]). The inclusions among them are: $\langle r^3 \rangle$ and $\langle r^2 \rangle$ lie in $\langle r \rangle$; $\langle r^2 \rangle$ lies in $\langle r^2, s \rangle$ and in $\langle r^2, rs \rangle$; $\langle r^3 \rangle$ lies in neither of these two, each of which has the three powers of $r^2$ and three reflections. Several invariants of this cluster can be read from this picture alone.
 
 - *Chief series* are the chains from $D_6$ to $1$ that cannot be made longer. There are four: through $\langle r \rangle$ and $\langle r^2 \rangle$; through $\langle r \rangle$ and $\langle r^3 \rangle$; through $\langle r^2, s \rangle$ and $\langle r^2 \rangle$; through $\langle r^2, rs \rangle$ and $\langle r^2 \rangle$. So $\operatorname{cl}(D_6) = 3$.
 - *Minimal normal subgroups* are the normal subgroups directly above $1$: $\langle r^3 \rangle$ and $\langle r^2 \rangle$. The socle is their product $\langle r \rangle$.
@@ -382,7 +382,7 @@ of orders $1, 2, 3, 6, 6, 6, 12$ ([[grp.zoo.dn-normal-subgroups]]). The inclusio
 
 What the picture does not show: which chief factors are central, and what the factors are as groups. For those one has to look inside the group.
 
-<!-- unit: kind=false-statement id=grp.series.false-length-two-means-a-product check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-length-two-means-a-product check=attacked,script -->
 **False: "a group of composition length $2$ is the direct product of two simple groups."**
 
 *Why it is tempting.* If $l(G) = 2$ there is a simple normal subgroup $M$ with $G/M$ simple, and $M \times G/M$ is a group with the same composition factors. Conversely a product of two simple groups has length $2$. It is easy to slide from "has the factors $M$ and $G/M$" to "is built from them in the simplest way".
@@ -393,7 +393,7 @@ What the picture does not show: which chief factors are central, and what the fa
 
 *What is true.* A group $G$ of length $2$ is a direct product of two simple groups exactly when it has two different maximal normal subgroups $M$ and $N$. Indeed $M \cap N$ is then a maximal normal subgroup of $M$, which is simple because $l(M) = 1$; so $M \cap N = 1$ and $G \cong G/M \times G/N$ ([[grp.series.two-maximal-normal-subgroups]], parts 3 and 4). Otherwise $G$ has one maximal normal subgroup $M$, and $G > M > 1$ is its only composition series.
 
-<!-- unit: kind=false-statement id=grp.series.false-normal-series-with-simple-factors-exists check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-normal-series-with-simple-factors-exists check=attacked,script -->
 **False: "every finite group has a normal series all of whose factors are simple."**
 
 *Why it is tempting.* Every finite group has a composition series, whose factors are simple, and a chief series, whose terms are normal. One expects a series with both properties, or reads "normal series" where "subnormal series" is meant.
@@ -404,7 +404,7 @@ What the picture does not show: which chief factors are central, and what the fa
 
 *The failing step.* In "refine a chief series to a composition series; its terms are normal": the terms that the refinement adds are normal in the term above, not in $G$. The three subgroups of order $2$ of $V_4$ are permuted by conjugation with a $3$-cycle. The same witness refutes "chief factors are simple" ([[grp.series.false-chief-factors-are-simple]]); the present statement is what that one would give for series.
 
-<!-- unit: kind=false-statement id=grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor check=attacked,script -->
 **False: "let $M \trianglelefteq G$ and $M = A \times B$ with $A \ne 1$, $B \ne 1$ and $A \trianglelefteq G$; then $A$ is a direct factor of $G$."**
 
 *Why it is tempting.* A direct factor of a direct factor of $G$ is a direct factor of $G$ (part 1 of [[grp.series.direct-factors-compose]]). The statement replaces the outer "direct factor" by "normal subgroup" and, to make up for it, asks $A$ to be normal in $G$.
@@ -417,7 +417,7 @@ What the picture does not show: which chief factors are central, and what the fa
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.01 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.01 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 1.** True or false? All groups are finite.
 
 (a) An indecomposable group of composition length $2$ has exactly one composition series.
@@ -453,7 +453,7 @@ What the picture does not show: which chief factors are central, and what the fa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** There are five groups of order $12$: $C_{12}$, $C_6 \times C_2$, $D_6$, the dicyclic group $\mathrm{Dic}_3 = \langle a, x : a^6 = e,\ x^2 = a^3,\ x a x^{-1} = a^{-1} \rangle$, and $A_4$. For each find: the chief length; the order of the socle; $r(G)$; the number of central factors in a chief series; and the number of chief series. Which of the five columns tells all five groups apart?
 
 <details>
@@ -489,7 +489,7 @@ The number of central factors is the same for every chief series of a group ([[g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.03 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.03 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 3.** Let $G$ be a finite group. Prove that the following are equivalent: (i) every composition series of $G$ is a chief series of $G$; (ii) every subnormal subgroup of $G$ is normal in $G$. Decide which of $Q_8$, $D_4$, $S_3$, $A_4$, $S_4$ have these properties. Which groups of prime power order have them?
 
 <details>
@@ -517,7 +517,7 @@ In a group with (i) and (ii), $\operatorname{cl}(G) = l(G)$ and the number of ch
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** In $G = C_2 \times A_4$, with $Z$, $V$, $A$ as in the pair, take the two chief series
 
 $$\mathcal{H}:\ G = H_0 > H_1 = A > H_2 = V > H_3 = 1, \qquad \mathcal{K}:\ G = K_0 > K_1 = ZV > K_2 = Z > K_3 = 1 .$$
@@ -547,7 +547,7 @@ Each series is its own refinement once repeated terms are deleted, as it must be
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.05 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.05 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a group that satisfies Max-n. Here is a proof that $\operatorname{Soc}(G)$ is the internal direct product of finitely many minimal normal subgroups of $G$. One step is missing; supply it.
 
 1. If $G$ has no minimal normal subgroup, $\operatorname{Soc}(G) = 1$ is the product of none. Otherwise choose a minimal normal subgroup $M_1$ and put $P_1 = M_1$.
@@ -572,7 +572,7 @@ For a finite group this is part 2 of [[grp.series.socle]]. The conclusion also h
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.06 form=example-hunt marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.06 form=example-hunt marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Find each of the following, or show that none exists. All groups are finite.
 
 (a) A group with $r(G) = 2$, $\operatorname{cl}(G) = 3$ and $l(G) = 4$, of the least possible order.
@@ -597,7 +597,7 @@ For a finite group this is part 2 of [[grp.series.socle]]. The conclusion also h
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $G$ be a group with a normal subgroup $N$ of index $2$ that is isomorphic to $A_5$. Prove that $G$ is isomorphic to $S_5$ or to $A_5 \times C_2$, and that these two are not isomorphic. Is every group with composition factors $C_2$ and $A_5$ one of these two?
 
 <details>
@@ -619,7 +619,7 @@ Let $C = C_G(N)$. It is a normal subgroup of $G$, as the centraliser of a normal
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For a group $G$ and a set $W$ of endomorphisms of $G$, write $l_W(G)$ for the length of a $W$-composition series. For each of $G = D_4$, $Q_8$, $A_4$, $C_6 \times C_2$, $D_6$ find $l_W(G)$ for $W = \emptyset$, $W = \operatorname{Inn}(G)$, $W = \operatorname{Aut}(G)$ and $W = \operatorname{End}(G)$.
 
 <details>
@@ -655,12 +655,12 @@ The rows never increase from left to right: more operators leave fewer admissibl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.09 form=find-flaw marking=rule level=2 check=script -->
-**Exercise 9.** The following argument claims that a finite group with exactly one chief series has exactly one composition series. Exactly one step is wrong. Which, and why? Give a witness that the claim is false.
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.09 form=find-flaw marking=rule level=2 check=attacked,script -->
+**Exercise 9.** The following argument claims that a non-trivial finite group with exactly one chief series has exactly one composition series. Exactly one step is wrong. Which, and why? Give a witness that the claim is false.
 
 1. Let $G = G_0 > G_1 > \cdots > G_n = 1$ be the only chief series of $G$. Every normal subgroup of $G$ is a term of some chief series, so the normal subgroups of $G$ are exactly $G_0, \dots, G_n$.
 2. Hence $G$ has exactly one maximal normal subgroup, $G_1$.
-3. The normal subgroups of $G_1$ are $G_1, \dots, G_n$, so $G_1$ has exactly one maximal normal subgroup, $G_2$; and so on down the series.
+3. For each non-trivial $G_i$, the normal subgroups of $G_i$ are $G_i, \dots, G_n$, so $G_i$ has exactly one maximal normal subgroup, $G_{i+1}$.
 4. A finite group in which each term of the descent through maximal normal subgroups has only one maximal normal subgroup has exactly one composition series.
 
 <details>
@@ -678,7 +678,7 @@ What is true: a finite group has exactly one chief series if and only if its nor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** For a finite group $G$ let $R(G)$ be the intersection of all maximal normal subgroups of $G$, with $R(1) = 1$.
 
 (a) Show that $G/R(G)$ is a direct product of simple groups.
@@ -714,7 +714,7 @@ By (a) and (b), $R(G)$ is the smallest normal subgroup with a completely reducib
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.11 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.11 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 11.** Let $G$ be a finite group and $\mathcal{C}$ the set of its composition series. For $g \in G$ and a series $\sigma = (G_0 > G_1 > \cdots > G_n)$ in $\mathcal{C}$ put $g \cdot \sigma = (g G_0 g^{-1} > g G_1 g^{-1} > \cdots > g G_n g^{-1})$.
 
 (a) Show that this is an action of $G$ on $\mathcal{C}$, that the stabiliser of $\sigma$ is the intersection of the normalisers $N_G(G_i)$, and that the fixed points are the composition series that are chief series.
@@ -742,7 +742,7 @@ For $D_4 \times C_2$ the two numbers are $75$ and $27$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.12 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.12 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 12.** Let $G$ be a finite group, $H$ a subgroup and $N$ a normal subgroup with $G = HN$. The lines below, put in the right order, prove that $m_S(G) \le m_S(H) + m_S(N)$ for every simple group $S$; in particular every composition factor of $G$ is a composition factor of $H$ or of $N$. Two lines do not belong to the proof. Give an order for the others.
 
 - (P) Hence $m_S(G/N) = m_S(H) - m_S(H \cap N) \le m_S(H)$.
@@ -770,7 +770,7 @@ Two instances. $S_4 = S_3 V_4$ with $S_3 \cap V_4 = 1$: the factors $C_2, C_3$ o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Let $G = V_4 \times C_3 \times A_5$, of order $720$. Find the number of normal subgroups, of subnormal subgroups, of chief series, of composition series and of Remak decompositions of $G$, and find $\operatorname{cl}(G)$, $l(G)$ and $\operatorname{ch}(G)$.
 
 <details>
@@ -803,7 +803,7 @@ So $c(G) = 3 \cdot 6 + 9 + 9 = 36$. As a check, Exercise 16 gives $c(B \times A_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a group, finite or not, that satisfies Max-n or Min-n and in which every normal subgroup is a direct factor. Prove that $G$ is a direct product of finitely many simple groups. Show by an example that the chain condition cannot be dropped.
 
 <details>
@@ -821,7 +821,7 @@ Let $L \trianglelefteq G_i$. Then $L \trianglelefteq G$ (part 3 of [[grp.series.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.15 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.15 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 15.** The following argument claims that if $N$ is a normal subgroup of a finite group $G$ and $N$ is a direct product of simple groups, then $N \le \operatorname{Soc}(G)$. Exactly one step is wrong. Which, and why? Give a witness that the claim is false.
 
 1. Write $N = S_1 \times \cdots \times S_k$ with each $S_i$ simple.
@@ -847,7 +847,7 @@ What is true:
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $H$ and $K$ be finite groups with no composition factor in common, and $G = H \times K$. Identify $H$ and $K$ with the coordinate subgroups.
 
 (a) Prove that every subnormal subgroup $U$ of $G$ satisfies $U = (U \cap H) \times (U \cap K)$.
@@ -882,7 +882,7 @@ is simple. So at each step exactly one of $A_i > A_{i+1}$, $B_i > B_{i+1}$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.17 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.17 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 17.** True or false? The groups may be infinite. A characteristic series of an infinite group is defined as for a finite one: a series $G = G_0 > \cdots > G_n = 1$ of characteristic subgroups with no characteristic subgroup strictly between two neighbours.
 
 (a) Every non-trivial group that satisfies Min-n has a minimal normal subgroup.
@@ -903,7 +903,7 @@ is simple. So at each step exactly one of $A_i > A_{i+1}$, $B_i > B_{i+1}$ is a 
 
 (c) The order of a group with a subnormal series is the product of the orders of the factors (part 2 of [[grp.series.order-from-factors]]).
 
-(d) Multiplication by a rational number $q \ne 0$ is an automorphism of $\mathbb{Q}$. A characteristic subgroup $X \ne 0$ contains some $x \ne 0$, hence $(y/x) \cdot x = y$ for every $y \in \mathbb{Q}$. So the characteristic subgroups are $0$ and $\mathbb{Q}$, and $\mathbb{Q} > 0$ is a characteristic series. But $\mathbb{Q}$ has no chief series and no composition series: the last non-trivial term would be a subgroup $M \ne 0$ with no subgroup strictly between $0$ and $M$, and for $x \ne 0$ in $M$ the subgroup $\langle 2x \rangle$ is one.
+(d) Multiplication by a rational number $q \ne 0$ is an automorphism of $\mathbb{Q}$. A characteristic subgroup $X \ne 0$ contains some $x \ne 0$, hence $(y/x) \cdot x = y$ lies in $X$ for every non-zero $y \in \mathbb{Q}$. The subgroup also contains $0$. So the characteristic subgroups are $0$ and $\mathbb{Q}$, and $\mathbb{Q} > 0$ is a characteristic series. But $\mathbb{Q}$ has no chief series and no composition series: the last non-trivial term would be a subgroup $M \ne 0$ with no subgroup strictly between $0$ and $M$, and for $x \ne 0$ in $M$ the subgroup $\langle 2x \rangle$ is one.
 
 (e) Every subgroup $n\mathbb{Z}$ of $\mathbb{Z}$ is characteristic (an automorphism is $x \mapsto \pm x$). A series ends with $n\mathbb{Z} > 0$ for some $n \ge 1$, and $2n\mathbb{Z}$ lies strictly between.
 
@@ -915,7 +915,7 @@ is simple. So at each step exactly one of $A_i > A_{i+1}$, $B_i > B_{i+1}$ is a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.18 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.18 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 18.** The group $G = GL_2(\mathbb{F}_3)$ has order $48$ and conjugacy classes of sizes $1, 1, 12, 8, 8, 6, 6, 6$: the classes of $I$ and $-I$; a class of $12$ elements of determinant $-1$; two classes of $8$ elements of determinant $1$, of orders $3$ and $6$; a class of $6$ elements of order $4$ and determinant $1$; and two classes of $6$ elements of order $8$ and determinant $-1$. Find all normal subgroups of $G$, all chief series with their factors, which chief factors are central, the socle, $r(G)$, $c(G)$, $l(G)$ and $\operatorname{ch}(G)$.
 
 <details>
@@ -946,7 +946,7 @@ So $r = 1 < \operatorname{ch} = \operatorname{cl} = 4 < l = 5 < \log_2 48$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.19 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.19 form=prove marking=judged level=3 check=attacked -->
 **Exercise 19.** Let $G$ be the internal direct product of non-abelian simple subgroups $S_1, \dots, S_k$. For a set $I \subseteq \lbrace 1, \dots, k \rbrace$ let $\pi_I$ be the projection of $G$ onto the product $S_I$ of the $S_i$ with $i \in I$, whose kernel is the product of the others. Prove that the normal endomorphisms of $G$ are exactly the $2^k$ maps $\pi_I$. How many normal endomorphisms has $C_p \times \cdots \times C_p$ ($k$ factors)?
 
 <details>
@@ -976,7 +976,7 @@ So all normal endomorphisms of $G$ are idempotent, and there is nothing for Fitt
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.20 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.20 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 20.** Call a finite group completely reducible if it is a direct product of simple groups.
 
 (a) Prove that every normal subgroup and every quotient of a completely reducible group is completely reducible.
@@ -1003,7 +1003,7 @@ Use the description (ii) of [[grp.series.completely-reducible-groups]]: every no
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.21 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.21 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 21.** The intersection of two subnormal subgroups is subnormal. What about the subgroup they generate?
 
 (a) List the subnormal subgroups of $D_4$, $A_4$ and $S_4$. In each group, check whether the subgroup generated by two subnormal subgroups is always subnormal.
@@ -1028,7 +1028,7 @@ $$\langle X, K \cap Y \rangle = X \ne Y = \langle X, K \rangle \cap Y .$$
 
 The five subgroups $1$, $X$, $Y$, $K$, $D_4$ form a pentagon. The lattice of normal subgroups of a group is modular ([[grp.order.modular-lattice]]); the lattice of subnormal subgroups is not.
 
-*Chains.* Even so, all chains from $G$ to $1$ that cannot be made longer have the same length $l(G)$. Such a chain $G = H_0 > \cdots > H_m = 1$ of subnormal subgroups has $H_{i+1}$ subnormal in $H_i$; if $H_{i+1}$ were not a maximal normal subgroup of $H_i$, a term of a subnormal series from $H_i$ to $H_{i+1}$, or a normal subgroup of $H_i$ strictly between, could be added, and it would be subnormal in $G$. So the chain is a composition series, and the Jordan–Hölder theorem applies (part 1 of [[grp.series.length-inequalities]]). In a modular lattice equal length of such chains is automatic; here it holds for a different reason.
+*Chains.* Even so, all chains from $G$ to $1$ that cannot be made longer have the same length $l(G)$. Such a chain $G = H_0 > \cdots > H_m = 1$ of subnormal subgroups has $H_{i+1}$ subnormal in $H_i$; if $H_{i+1}$ were not a maximal normal subgroup of $H_i$, a term of a subnormal series from $H_i$ to $H_{i+1}$, or a normal subgroup of $H_i$ strictly between, could be added, and it would be subnormal in $G$. So the chain is a composition series, and the Jordan–Hölder theorem applies (part 1 of [[grp.series.length-inequalities]]). In a finite modular lattice equal length of such chains is automatic; here it holds for a different reason.
 
 *What else a reader might find.* The pentagon also explains Exercise 1(f): the formula $l(HK) + l(H \cap K) = l(H) + l(K)$ holds for normal subgroups, whose lattice is modular, and fails at the pentagon.
 
@@ -1038,7 +1038,7 @@ The five subgroups $1$, $X$, $Y$, $K$, $D_4$ form a pentagon. The lattice of nor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.22 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.22 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 22.** Let $p$ be a prime, $a \ge b \ge 1$, and $G = C_{p^a} \times C_{p^b}$. Find $\operatorname{ch}(G)$ for $(p^a, p^b) = (2,2), (4,2), (4,4), (8,2), (8,4), (3,3), (9,3)$; guess a formula; prove as much of it as you can.
 
 <details>
@@ -1074,7 +1074,7 @@ is a chain of characteristic subgroups in which each index is $p$ (the terms aft
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.23 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.mixed-sheet.23 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 23.** Among the groups of order at most $15$, which satisfy (a) $r(G) = \operatorname{cl}(G)$; (b) $\operatorname{cl}(G) = l(G)$; (c) $2^{l(G)} = |G|$? Which satisfy all three? You may use that the groups of order $12$ are the five of Exercise 2.
 
 <details>
@@ -1108,7 +1108,7 @@ For all three, $G$ must be a completely reducible $2$-group: $C_2^k$ with $2^k \
 
 **[[tech.distinguish-by-an-invariant]] and [[tech.read-invariants-of-a-product-factorwise]].** Socle, number of chief series, central chief factors, number of Remak factors: the pair, [[grp.series.eg-three-groups-of-order-24]], Exercises 1(g), 2, 7, 13, 18. Where else: [[grp.zoo.pair-q8-and-d4]].
 
-**[[tech.act-by-conjugation-on-subgroups]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]], [[tech.induct-on-the-order]].** Exercise 11 lets $G$ act on its composition series; the fixed points are chief series. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.maximal-subgroup-count]].
+**[[tech.act-by-conjugation-on-subgroups]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]], [[tech.induct-on-the-order]].** Exercise 11 lets $G$ act on its composition series; the fixed points are composition series with all terms normal in $G$. In a finite $p$-group these are all its chief series. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.maximal-subgroup-count]].
 
 **[[tech.act-on-normal-subgroup-by-automorphisms]].** Exercise 7 compares a group with the automorphism group of a normal subgroup. Where else: [[grp.homs.n-over-c]]; [[x.grp.series.minimal-normal-subgroups.08]].
 
@@ -1141,7 +1141,7 @@ For all three, $G$ must be a completely reducible $2$-group: $C_2^k$ with $2^k \
 
 ## Check record
 
-Written 9 December 2026. Not yet attacked.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples with SageMath/GAP in `lessons/audit/cas/sage/series_mixed_sheet.py`, including matrix conjugacy classes, characteristic series, and the groups with composition factors $C_2$ and $A_5$. Corrected factor positions, a reflection count and several hypotheses and boundary cases.
 
 **Script.** `checks/mixed_sheet.py` builds the groups as permutation groups (matrix groups over $\mathbb{F}_3$ through their action on vectors) and computes by brute force. It asserts:
 
@@ -1152,11 +1152,11 @@ Written 9 December 2026. Not yet attacked.
 - for the three false statements: the witnesses $C_4$, $A_4$ and $D_4$ (and $C_4 \times C_2$), and the statements about smaller orders;
 - for Exercises 1 to 4, 6 to 11, 13, 15, 16, 18 and 20 to 23: the answers and the witnesses, as listed in the comments of the script.
 
-The three theorems are marked `check=none`. The script tests instances of them on $41$ groups (all groups of order at most $15$ from a quoted list, and some of orders $16$ to $120$): the chain $r \le \operatorname{cl} \le l \le \Omega(|G|)$ and $2^l \le |G|$ with the stated case of equality; the agreement of the three descriptions of a completely reducible group with each other, with $r = l$, with $r = \operatorname{cl}$ and with $R(G) = 1$; that all longest chains of subnormal subgroups have length $l(G)$ (groups of order at most $24$); and, on $36$ of the groups, that all characteristic series have one length, at most the chief length. These are tests of instances, not checks of the proofs.
+The three theorems carry no `script` check. The script tests instances of them on $41$ groups (all groups of order at most $15$ from a quoted list, and some of orders $16$ to $120$): the chain $r \le \operatorname{cl} \le l \le \Omega(|G|)$ and $2^l \le |G|$ with the stated case of equality; the agreement of the three descriptions of a completely reducible group with each other, with $r = l$, with $r = \operatorname{cl}$ and with $R(G) = 1$; that all longest chains of subnormal subgroups have length $l(G)$ (groups of order at most $24$); and, on $36$ of the groups, that all characteristic series have one length, at most the chief length. These are tests of instances, not checks of the proofs.
 
-Not tested by the script: anything about infinite groups (Exercises 5, 14, 17); Exercise 12; the general statement of Exercise 16 beyond the instances named; Exercise 19, which is marked `check=none` because the script tests it for $A_5$ only ($k = 1$) and counts the $16$ endomorphisms of $V_4$; the witness $A_5 \times A_5$ of Exercise 6(c); the formula of Exercise 22 beyond the ten groups listed there; the statement about $SL_2(\mathbb{F}_5)$ in the first false statement. The completeness of the list of groups of order at most $15$ is quoted, not checked.
+Not tested by the script: anything about infinite groups (Exercises 5, 14, 17); Exercise 12; the general statement of Exercise 16 beyond the instances named; Exercise 19, which carries no `script` check because the script tests it for $A_5$ only ($k = 1$) and counts the $16$ endomorphisms of $V_4$; the witness $A_5 \times A_5$ of Exercise 6(c); the formula of Exercise 22 beyond the ten groups listed there; the statement about $SL_2(\mathbb{F}_5)$ in the first false statement. The completeness of the list of groups of order at most $15$ is quoted, not checked.
 
-The number $r(G)$ in the examples and exercises is read off one Remak decomposition. That every Remak decomposition has the same number of members is the Krull–Remak–Schmidt theorem of lesson 13, which rests on a theorem of lesson 12 whose writer doubted its proof; neither lesson has been attacked. The theorem on lengths is stated with a definition of $r(G)$ that does not need it.
+The number $r(G)$ in the examples and exercises is read off one Remak decomposition. That every Remak decomposition has the same number of members is the Krull–Remak–Schmidt theorem of lesson 13, which uses Fitting’s lemma and the theorem on sums of nilpotents from lesson 12. The theorem on lengths is stated with a definition of $r(G)$ that does not need it.
 
 **Departures from the plan.**
 

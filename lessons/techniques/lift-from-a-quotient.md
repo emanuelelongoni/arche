@@ -12,7 +12,7 @@ near:
   - tech.take-a-maximal-normal-subgroup
 checks:
   scripts: [checks/lift-from-a-quotient.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 4, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Lift from a quotient
@@ -103,7 +103,7 @@ What looks like the cue and is not:
 
 The five instances are in order of increasing disguise. In the first the normal subgroup and the quotient are given. In the second a whole series is lifted. In the last three the normal subgroup has to be chosen, and the move settles one case of an argument whose other cases need different ideas.
 
-<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6 check=script -->
+<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6 check=attacked,script -->
 **The subgroups of $D_6$ that contain the centre.** *Serves* [[grp.order.correspondence-lattice-isomorphism]].
 
 In $D_6$, of order $12$, the centre is $Z = \lbrace e, r^3 \rbrace$ ([[grp.zoo.dn]]). In $D_6/Z$, of order $6$, the coset $rZ$ has order $3$ (since $r^3 \in Z$ and $r, r^2 \notin Z$), $sZ$ has order $2$, and $(sZ)(rZ)(sZ)^{-1} = r^{-1}Z \ne rZ$; so $D_6/Z$ is not abelian, and it is a copy of $S_3$ ([[grp.zoo.s3]]). $S_3$ has six subgroups: the trivial one, three of order $2$, one of order $3$, and itself; the normal ones are the trivial one, the one of order $3$ and $S_3$. Their preimages are
@@ -114,7 +114,7 @@ of orders $2, 4, 4, 4, 6, 12$ and indices $6, 3, 3, 3, 2, 1$, the indices of the
 
 The move found only the subgroups above $Z$: $D_6$ has $16$ subgroups in all. But it found all the subgroups of order $4$. A subgroup of order $4$ is a Sylow $2$-subgroup of $D_6$, and a normal $2$-subgroup lies in every Sylow $2$-subgroup ([[grp.sylow.containment]]), so each contains $Z$.
 
-<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-composition-series-through-a-normal-subgroup check=script -->
+<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-composition-series-through-a-normal-subgroup check=attacked,script -->
 **A composition series through a normal subgroup.** *Serves* [[grp.series.composition-series-through-a-normal-subgroup]].
 
 Let $G$ be finite and $N \trianglelefteq G$. *Then $G$ has a composition series with $N$ as one of its terms.* A composition series is a chain $G = G_0 > G_1 > \cdots > G_r = \lbrace e \rbrace$ in which each $G_{i+1}$ is normal in $G_i$ and each factor $G_i / G_{i+1}$ is simple ([[grp.series.composition-series]]).
@@ -125,7 +125,7 @@ For example, in $S_4$ with $N = V_4$: $S_4/V_4$ is a copy of $S_3$, with composi
 
 The disguise: what is lifted is a chain, together with the normality of each term in the one before, which is normality relative to a subgroup, not to $G$.
 
-<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-sylow-from-a-central-element check=script -->
+<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-sylow-from-a-central-element check=attacked,script -->
 **One case of the existence of Sylow subgroups.** *Serves* [[grp.sylow.existence]], in the case of [[grp.sylow.existence.proof-class-equation-induction]] where $p$ divides the order of the centre.
 
 Let $G$ be finite of order $p^a m$ with $p$ prime, $a \ge 1$ and $p \nmid m$, and suppose, as the induction there provides, that every group of smaller order has a subgroup of the largest power of $p$ dividing its order. Suppose $p$ divides $\lvert Z(G) \rvert$. The normal subgroup is not given; it is chosen. By Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]) the centre has an element $z$ of order $p$, and $Z = \langle z \rangle$ is normal, since its elements commute with everything. The quotient $G/Z$ has order $p^{a-1} m$, smaller than $\lvert G \rvert$, so it has a subgroup $\overline{P}$ of order $p^{a-1}$. Its preimage $P$ has order $p^{a-1} \cdot p = p^a$.
@@ -134,10 +134,10 @@ For example, $G = C_3 \times S_3$ and $p = 3$: $z$ generates the factor $C_3$, $
 
 The disguise: the normal subgroup is made, from a central element, so that the quotient is smaller and the question there is the same question.
 
-<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group check=script -->
+<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group check=attacked,script -->
 **Maximal subgroups of a $p$-group.** *Serves* [[grp.pgroups.maximal-subgroups]].
 
-*Every maximal subgroup $M$ of a finite $p$-group $G$ is normal, of index $p$.* Induct on $\lvert G \rvert$. If $\lvert G \rvert = p$, then $M = \lbrace e \rbrace$, which is normal of index $p$. Let $\lvert G \rvert > p$. The centre of $G$ is not trivial ([[grp.pgroups.centre-nontrivial]]); choose $z \in Z(G)$ of order $p$ and put $Z = \langle z \rangle$, a normal subgroup.
+*Every maximal subgroup $M$ of a finite $p$-group $G$ is normal, of index $p$.* Induct on $\lvert G \rvert$. For the trivial group there is no maximal subgroup. If $\lvert G \rvert = p$, then $M = \lbrace e \rbrace$, which is normal of index $p$. Let $\lvert G \rvert > p$. The centre of $G$ is not trivial ([[grp.pgroups.centre-nontrivial]]); choose $z \in Z(G)$ of order $p$ and put $Z = \langle z \rangle$, a normal subgroup.
 
 - *If $z \notin M$.* Since $z$ is central, $MZ$ is a subgroup, and it contains $M$ strictly; so $MZ = G$. The subgroup $M$ is normalised by its own elements and by $z$, which commutes with everything, so by every element $mz^i$ of $MZ = G$. And $[G : M] = \lvert MZ \rvert / \lvert M \rvert = \lvert Z \rvert / \lvert M \cap Z \rvert = p$ ([[grp.cosets.product-formula]]).
 - *If $z \in M$.* This is where the move comes in. A subgroup strictly between $M/Z$ and $G/Z$ would be the image of a subgroup strictly between $M$ and $G$, so $M/Z$ is maximal in the smaller $p$-group $G/Z$; by induction it is normal of index $p$ there, and both properties come back: $M \trianglelefteq G$ and $[G : M] = p$.
@@ -146,7 +146,7 @@ In $D_4$ every maximal subgroup has order $4$ and contains $Z(D_4) = \lbrace e, 
 
 The disguise: what is lifted is maximality, a property defined by the absence of subgroups, and the move is only one branch of a case split. The choice of a central $Z$ of order $p$ is the near technique [[tech.induct-through-the-centre]]; the other branch is settled by centrality, not by the move.
 
-<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group check=script -->
+<!-- unit: kind=example id=tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group check=attacked,script -->
 **Maximal subgroups of a solvable group.** *Serves* [[grp.solvable.maximal-subgroup-prime-power-index]].
 
 *If $G$ is finite and solvable and $M$ is a maximal subgroup, then $[G : M]$ is a power of a prime.* Induct on $\lvert G \rvert$. Since $M \ne G$, $G$ is not trivial, so it has a minimal normal subgroup $N$, and $N$ is an elementary abelian $p$-group for some prime $p$ ([[grp.solvable.minimal-normal-elementary-abelian]]).
@@ -160,21 +160,21 @@ The disguise: the normal subgroup is chosen for what it gives in the other case 
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order check=script -->
+<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order check=attacked,script -->
 **False: "an element of order $k$ in $G/N$ lifts to an element of order $k$."**
 
 *The claim.* If $N \trianglelefteq G$ and the coset $gN$ has order $k$ in $G/N$, then the coset $gN$ contains an element of order $k$.
 
 *Why it is tempting.* Subgroups lift: the subgroup $\langle gN \rangle$ of order $k$ is the image of a subgroup of $G$. It is natural to expect a generator of order $k$ above the generator $gN$.
 
-*A witness.* $G = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$. The coset $aN = \lbrace a, a^3 \rbrace$ has order $2$ in $G/N$, and both its elements have order $4$. No group of order at most $3$ is a witness: there $N$ is trivial or $N = G$, and in either case each coset contains an element of the coset's order (the element itself, or $e$). The only other group of order at most $4$ is $V_4$, in which every coset of order $2$ in a quotient consists of elements of order at most $2$, one of them of order exactly $2$. So $C_4$ is the smallest witness. In $Q_8$ with $N = \lbrace \pm 1 \rbrace$, each of the three cosets of order $2$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$ and $\lbrace \pm k \rbrace$, contains only elements of order $4$.
+*A witness.* $G = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$. The coset $aN = \lbrace a, a^3 \rbrace$ has order $2$ in $G/N$, and both its elements have order $4$. No group of order at most $4$ can give a witness with $N$ trivial or $N = G$: each coset then contains an element of the coset's order (the element itself, or $e$). The remaining cases have $\lvert G \rvert = 4$ and $\lvert N \rvert = 2$. The alternative to $C_4$ is $V_4$, in which every coset of order $2$ in a quotient consists of elements of order at most $2$, one of them of order exactly $2$. So $C_4$ is the smallest witness. In $Q_8$ with $N = \lbrace \pm 1 \rbrace$, each of the three cosets of order $2$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$ and $\lbrace \pm k \rbrace$, contains only elements of order $4$.
 
 *The step that breaks.* The move lifts $\langle gN \rangle$ to its preimage, a subgroup of order $k \lvert N \rvert$ that contains $N$; here the preimage of $\lbrace N, aN \rbrace$ is $C_4$ itself. Nothing in the move produces an element, and a subgroup of order $k$ inside the preimage, if there is one, need not meet the coset $gN$ in an element of order $k$. The order of $gN$ divides the order of $g$ ([[grp.cosets.order-in-quotient]]); it need not equal it.
 
-<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs check=script -->
+<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs check=attacked,script -->
 **False: "a subgroup of the quotient has a copy upstairs."**
 
-*The claim.* If $N \trianglelefteq G$ and $G/N$ has a subgroup isomorphic to a group $K$, then $G$ has a subgroup isomorphic to $K$. In particular, if $G/N$ is the internal direct product of two subgroups, then $G$ is the internal direct product of two subgroups; and if a subgroup $M/N$ has a complement in $G/N$, then $M$ has a complement in $G$.
+*The claim.* If $N \trianglelefteq G$ and $G/N$ has a subgroup isomorphic to a group $K$, then $G$ has a subgroup isomorphic to $K$. In particular, if $G/N$ is the internal direct product of two non-trivial subgroups, then $G$ is the internal direct product of two non-trivial subgroups; and if a subgroup $M/N$ has a complement in $G/N$, then $M$ has a complement in $G$.
 
 *Why it is tempting.* The preimage of a subgroup of $G/N$ is a subgroup of $G$, and in many examples ($D_4$ over its centre, $S_4$ over $V_4$) the copies are there.
 
@@ -182,7 +182,7 @@ The disguise: the normal subgroup is chosen for what it gives in the other case 
 
 *The step that breaks.* The move returns the preimage, which contains $N$. The preimage of the copy of $V_4$ is $Q_8$ itself, a group with a normal subgroup $N$ and quotient $V_4$, not a copy of $V_4$; the preimages of two factors of a direct decomposition meet in $N$, not in $\lbrace e \rbrace$. To get a copy of the subgroup one needs a complement to $N$ inside the preimage, and whether one exists is a different question ([[grp.products.complement]]).
 
-<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal check=script -->
+<!-- unit: kind=false-statement id=tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal check=attacked,script -->
 **False: "lift over any subgroup."**
 
 *The claim.* If $H \le G$ and $[G : H] = 4$, then some subgroup of index $2$ in $G$ contains $H$.
@@ -211,7 +211,7 @@ The disguise: the normal subgroup is chosen for what it gives in the other case 
 
 Fifteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** A group $G$ has a normal subgroup $N$ of order $5$ with $G/N$ isomorphic to $D_4$. How many subgroups of $G$ contain $N$? Give their orders, with how many of each order, and say how many of them are normal in $G$.
 
 <details>
@@ -229,7 +229,7 @@ By the correspondence theorem ([[grp.homs.correspondence]]) the subgroups of $G$
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.02 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.02 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 2.** A group $G$ of order $24$ has a normal subgroup $N$ of order $4$ with $G/N$ isomorphic to $S_3$. True or false: $G$ has a subgroup of order $6$.
 
 <details>
@@ -252,7 +252,7 @@ In $S_4$, which satisfies the hypothesis with $N = V_4$, $n_3 = 4$ and the norma
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.03 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.03 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 3.** The following proves: *if $G$ is a finite abelian group, $H \le K \le G$, and $d$ is a positive divisor of $[K : H]$, then there is a subgroup $L$ with $H \le L \le K$ and $[L : H] = d$.* Supply the missing step 3.
 
 1. Since $G$ is abelian, $H$ is normal in $K$.
@@ -275,7 +275,7 @@ For example, in $G = C_4 \times C_6$, with $H = \langle (2, 0) \rangle$ of order
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $G$ be a finite group, $N \trianglelefteq G$ with $\lvert N \rvert = 4$, and $g \in G$ such that the coset $gN$ has order $3$ in $G/N$.
 
 (a) Which orders can $g$ have? Give an example of each.
@@ -299,7 +299,7 @@ For example, in $G = C_4 \times C_6$, with $H = \langle (2, 0) \rangle$ of order
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be a group of order $56$ whose Sylow $7$-subgroup is normal. Show that $G$ has a subgroup of every order dividing $56$.
 
 <details>
@@ -321,7 +321,7 @@ So every divisor of $56$ is the order of a subgroup. The hypothesis cannot be dr
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $G$ be a finite group, $p$ a prime and $N \trianglelefteq G$. True or false: if $G/N$ has a normal Sylow $p$-subgroup, then $G$ has a normal Sylow $p$-subgroup.
 
 <details>
@@ -341,7 +341,7 @@ So every divisor of $56$ is the order of a subgroup. The hypothesis cannot be dr
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $G$ be a group in which every maximal subgroup is normal. Show that every maximal subgroup of $G$ has prime index.
 
 <details>
@@ -359,7 +359,7 @@ The converse fails: in $S_3$ the maximal subgroup $\langle (1\,2) \rangle$ has p
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $N$ be a normal subgroup of $G$ with $N \le Z(G)$, and suppose $G/N$ is cyclic. Show that $G$ is abelian.
 
 <details>
@@ -379,7 +379,7 @@ and $nm = mn$ because $n$ is central. So $xy = yx$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.09 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.09 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Let $G$ be a group with a normal subgroup $K$ of index $6$. True or false?
 
 (a) $G$ has a normal subgroup of index $2$.
@@ -407,7 +407,7 @@ and $nm = mn$ because $n$ is central. So $xy = yx$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The following argument claims: *if $A$ is a finite abelian group and $p$ a prime dividing $\lvert A \rvert$, then $A$ has an element of order $p$.* The claim is true; exactly one step of the argument is wrong. Which one, and why?
 
 1. We use strong induction on $\lvert A \rvert$. Since $p$ divides $\lvert A \rvert$, $A$ is not trivial; let $a \in A$ with $a \ne e$.
@@ -432,7 +432,7 @@ For instance, take $A = C_{12} = \lbrace 0, \dots, 11 \rbrace$ under addition, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.11 form=order-lines marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.11 form=order-lines marking=rule level=3 check=attacked,script -->
 **Exercise 11.** Let $G$ be a finite group and $N$ a normal subgroup with $N \ne G$. The lines below, put in an order that gives a proof and with every line that is false or not used removed, prove that $\Phi(G)N$ is a subgroup of $G$ containing $N$ and that $\Phi(G)N/N \le \Phi(G/N)$. Give an order of the lines by their numbers, and say which lines are removed.
 
 - **(1)** $\Phi(G) N \le M$, since $\Phi(G)$ and $N$ both lie in the subgroup $M$; taking images in $G/N$, $\Phi(G)N/N \le M/N = \overline{M}$.
@@ -461,7 +461,7 @@ For instance, take $A = C_{12} = \lbrace 0, \dots, 11 \rbrace$ under addition, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.12 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.12 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 12.** Let $N \trianglelefteq G$ with $G$ finite. True or false?
 
 (a) If $N$ and $G/N$ are $p$-groups for the same prime $p$, then $G$ is a $p$-group.
@@ -489,7 +489,7 @@ For instance, take $A = C_{12} = \lbrace 0, \dots, 11 \rbrace$ under addition, $
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $G$ be a finite solvable group with $G \ne \lbrace e \rbrace$. Show that $G$ has a normal subgroup of prime index.
 
 <details>
@@ -507,7 +507,7 @@ For example, $S_4' = A_4$, of index $2$; and $A_4' = V_4$, with $A_4/V_4$ of ord
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.14 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.14 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 14.** The group $\mathrm{SL}_2(\mathbb{F}_3)$ of $2 \times 2$ matrices of determinant $1$ over $\mathbb{F}_3$ has order $24$. It has one element of order $1$, one of order $2$ (namely $-I$), six of order $4$, eight of order $3$ and eight of order $6$, and its elements of orders $1$, $2$ and $4$ form a normal subgroup $Q$ isomorphic to $Q_8$. Find a subgroup of order $12$, or show that there is none.
 
 <details>
@@ -527,7 +527,7 @@ $H \cap Q$ has order $4$ and lies in $Q$, which has only one element of order $2
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.lift-from-a-quotient.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ be a finite group, $N \trianglelefteq G$, and $d$ a divisor of $[G : N]$. Let $a_d$ be the number of subgroups of $G$ of order $d \lvert N \rvert$, and $b_d$ the number of subgroups of $G/N$ of order $d$.
 
 (a) Compute $a_d$ and $b_d$ for every $d$ when $G = S_4$, $N = V_4$, and when $G = D_4$, $N = Z(D_4)$.
@@ -554,7 +554,7 @@ For $D_4$ and $Z = \lbrace e, r^2 \rbrace$, with $D_4/Z \cong V_4$: $a_1 = 5$ (t
 
 (c) *Conjecture and proof: if $\lvert N \rvert$ and $[G : N]$ are coprime, then $a_d = b_d$ for every $d$.* Let $H$ have order $d \lvert N \rvert$. Since $N$ is normal, $HN$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) of order $\lvert H \rvert \lvert N \rvert / \lvert H \cap N \rvert = d \lvert N \rvert t$, where $t = \lvert N \rvert / \lvert H \cap N \rvert$. By Lagrange's theorem this divides $\lvert G \rvert = \lvert N \rvert [G : N]$, so $dt$ divides $[G : N]$, and in particular $t$ divides $[G : N]$. But $t$ divides $\lvert N \rvert$, which is coprime to $[G : N]$. So $t = 1$, that is $H \cap N = N$, and $N \le H$. By (b), $a_d = b_d$. A normal subgroup whose order is coprime to its index is a normal Hall subgroup ([[grp.solvable.hall-subgroup]]). For instance $A_3$ in $S_3$, $V_4$ in $A_4$, and the translations in the group of order $20$ of maps $x \mapsto \alpha x + \beta$ of $\mathbb{F}_5$ satisfy it, and the check script confirms the equalities there.
 
-*What else a reader might find.* The condition in (c) is not necessary for a single $d$: in both examples of (a) the equality holds for every $d > 1$, though $\lvert N \rvert = 4$ is not coprime to the index. In $D_4$ it holds for $d > 1$ because every subgroup of order $4$ or $8$ contains the centre, since $Z \le \Phi(D_4)$. And the case $d = 1$ alone asks whether $N$ is the only subgroup of its order, which holds for a normal Hall subgroup ([[grp.solvable.normal-hall-subgroup-unique]]).
+*What else a reader might find.* The condition in (c) is not necessary for a single $d$: in both examples of (a) the equality holds for every $d > 1$, though $\lvert N \rvert$ and the index are not coprime in either example. In $D_4$ it holds for $d > 1$ because every subgroup of order $4$ or $8$ contains the centre, since $Z \le \Phi(D_4)$. And the case $d = 1$ alone asks whether $N$ is the only subgroup of its order, which holds for a normal Hall subgroup ([[grp.solvable.normal-hall-subgroup-unique]]).
 
 **Techniques.** [[tech.lift-from-a-quotient]]; [[tech.tabulate-and-guess]] in (a) and (b).
 
@@ -576,7 +576,7 @@ The move is [[tech.lift-from-a-quotient]] in the registry. Places where it is us
 
 ## Check record
 
-**State.** Written and scripted on 5 December 2026. Not yet attacked: no second agent has read this lesson or re-derived its solutions, and no unit is marked `attacked`. Nothing here has been read by a mathematician.
+**Attack, 10 December 2026.** The mathematical review re-derived the correspondence arguments, checked the counterexamples and their small-order bounds, and reviewed the exercise solutions. [SageMath checks](../audit/cas/sage/lift-from-a-quotient.py) independently enumerate small groups, subgroup orders, maximal subgroups, and quotient and preimage examples.
 
 **Script.** `checks/lift-from-a-quotient.py` runs in about a second and prints one line for each unit it checks, and one line for each of the three opening problems and for the Near techniques section, which are not units. It builds each finite group concretely (permutations, dihedral and dicyclic groups from their multiplication rules, affine maps of $\mathbb{F}_5$ and $\mathbb{F}_7$, $2 \times 2$ matrices over $\mathbb{F}_3$, direct and semidirect products), lists all subgroups by closing up joins of cyclic subgroups, and builds quotients from cosets and preimages as unions of cosets. It never uses the correspondence theorem: subgroups above $N$ and subgroups of $G/N$ are listed separately and compared. It also checks that the five groups of order $8$ and the five of order $12$ it builds are pairwise non-isomorphic, by a brute-force search for isomorphisms.
 

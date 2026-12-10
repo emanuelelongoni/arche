@@ -114,7 +114,7 @@ connections:
     reason: Both use the three groups C_8 x| C_2, whose multipliers 3, 5, 7 have the same order modulo 8 and give different groups.
 checks:
   scripts: [checks/semidirect_isomorphism_criterion.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "Mathematical audit and SageMath checks of action counts, lattice indices and modular invariants."}
 ---
 
 # When two semidirect products are isomorphic
@@ -125,7 +125,7 @@ A semidirect product $N \rtimes_\varphi H$ is built from two groups and a homomo
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.products.pair-c7-by-c3-and-c8-by-c2 check=script -->
+<!-- unit: kind=pair id=grp.products.pair-c7-by-c3-and-c8-by-c2 check=attacked,script -->
 **Changing the multiplier, twice.**
 
 *Case 1: $C_7 \rtimes_2 C_3$ and $C_7 \rtimes_4 C_3$.* Modulo $7$ the powers of $2$ are $2, 4, 1$, so $2$ and $4$ both have order $3$ and both are allowed multipliers. The two groups are the set $\mathbb{Z}/7 \times \mathbb{Z}/3$ with the rules
@@ -161,7 +161,7 @@ The general rule is [[grp.products.semidirect-isomorphism-criterion]]: two actio
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.products.equivalent-actions check=script -->
+<!-- unit: kind=definition id=grp.products.equivalent-actions check=attacked,script -->
 **Definition (equivalent actions).** Two homomorphisms $\varphi, \psi : H \to \operatorname{Aut}(N)$ are *equivalent*, written $\varphi \sim \psi$, if there are automorphisms $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ with
 
 $$\psi_{\beta(h)} = \alpha \circ \varphi_h \circ \alpha^{-1} \qquad\text{for all } h \in H . \qquad (\mathrm{E})$$
@@ -182,7 +182,7 @@ $$\psi(H) = \alpha\, \varphi(H)\, \alpha^{-1} \qquad\text{and}\qquad \ker \psi =
 
 the images are conjugate subgroups of $\operatorname{Aut}(N)$, and the kernels correspond under an automorphism of $H$. For the second, $\psi_{\beta(h)}$ is the identity exactly when $\alpha \varphi_h \alpha^{-1}$ is, that is, when $\varphi_h$ is. Neither condition implies equivalence. Equal kernels do not: in Case 2 of the pair the actions of $C_2$ on $C_8$ with multipliers $3$ and $5$ both have trivial kernel, and their images are not conjugate. Equal images do not ([[grp.products.false-same-image-same-product]]). For an infinite acting group not even both together do: in [[grp.products.false-conjugate-images-infinite-cyclic]] the two actions of $\mathbb{Z}$ have the same image and the same kernel $5\mathbb{Z}$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-isomorphism-criterion check=script -->
+<!-- unit: kind=theorem id=grp.products.semidirect-isomorphism-criterion check=attacked,script -->
 **Theorem (equivalent actions give isomorphic products).** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms.
 
 1. If $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ satisfy $(\mathrm{E})$, that is $\psi_{\beta(h)} = \alpha \varphi_h \alpha^{-1}$ for all $h \in H$, then
@@ -197,7 +197,7 @@ So $\varphi \sim \psi$ if and only if there is an isomorphism between the two pr
 
 Part 1 with $\beta = \mathrm{id}$ says that conjugate homomorphisms, $\psi_h = \alpha \varphi_h \alpha^{-1}$, give isomorphic products; with $\alpha = \mathrm{id}$ it says that $\varphi$ and $\varphi \circ \beta^{-1}$ do, for every automorphism $\beta$ of $H$.
 
-<!-- unit: kind=theorem id=grp.products.semidirect-cyclic-acting-group check=script -->
+<!-- unit: kind=theorem id=grp.products.semidirect-cyclic-acting-group check=attacked,script -->
 **Theorem (a cyclic acting group).** Let $H = \langle x \rangle$ be cyclic and let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms.
 
 1. For any group $H$, cyclic or not: if $\varphi \sim \psi$ then $\varphi(H)$ and $\psi(H)$ are conjugate subgroups of $\operatorname{Aut}(N)$.
@@ -206,7 +206,7 @@ Part 1 with $\beta = \mathrm{id}$ says that conjugate homomorphisms, $\psi_h = \
 
 So for a finite cyclic acting group the equivalence class of an action is the conjugacy class of its image, and nothing else about the action matters. Finiteness is used in part 2 to turn an exponent that is prime to the order of $\varphi_x$ into one that is prime to $|H|$; for $H$ infinite cyclic, conjugate images, and even equal images, do not suffice ([[grp.products.false-conjugate-images-infinite-cyclic]]). That $H$ is cyclic is used to know that a homomorphism is fixed by its value at $x$; for other $H$ part 2 fails ([[grp.products.false-same-image-same-product]]).
 
-<!-- unit: kind=theorem id=grp.products.unique-nontrivial-action-of-prime check=script -->
+<!-- unit: kind=theorem id=grp.products.unique-nontrivial-action-of-prime check=attacked,script -->
 **Theorem (an acting group of prime order).** Let $p$ be a prime and $N$ a group.
 
 1. Every non-trivial homomorphism $C_p \to \operatorname{Aut}(N)$ is injective, and its image is a subgroup of order $p$. Two non-trivial homomorphisms are equivalent if and only if their images are conjugate. So the equivalence classes of non-trivial actions of $C_p$ on $N$ correspond one to one to the conjugacy classes of subgroups of order $p$ of $\operatorname{Aut}(N)$.
@@ -215,7 +215,7 @@ So for a finite cyclic acting group the equivalence class of an action is the co
 
 The classes in part 1 are classes of *subgroups*, not of elements: the $p - 1$ generators of one subgroup of order $p$ give $p - 1$ homomorphisms, all equivalent. If $\operatorname{Aut}(N)$ has no element of order $p$, parts 1 and 2 say only that there is no non-trivial action.
 
-<!-- unit: kind=theorem id=grp.products.inner-action-gives-direct-product check=script -->
+<!-- unit: kind=theorem id=grp.products.inner-action-gives-direct-product check=attacked,script -->
 **Theorem (an action by conjugation gives the direct product).** Let $t : H \to N$ be a **homomorphism**, and let $H$ act on $N$ by $\varphi_h = c_{t(h)}$, that is $\varphi_h(n) = t(h)\, n\, t(h)^{-1}$. (This $\varphi$ is a homomorphism $H \to \operatorname{Aut}(N)$, being the composite of $t$ with $n \mapsto c_n$.)
 
 1. The map
@@ -230,7 +230,7 @@ is an isomorphism onto the direct product. The set $K = \lbrace (t(h)^{-1}, h) :
 
 Unless $\varphi$ is trivial, $\widehat{H}$ itself is not normal ([[grp.products.semidirect-direct-iff-trivial-action]]); the product is direct through the other complement $K$. The hypothesis that $t$ is a homomorphism cannot be weakened to "every $\varphi_h$ is inner" when $N$ has a centre ([[grp.products.false-inner-action-gives-direct-product]]).
 
-<!-- unit: kind=theorem id=grp.products.semidirect-isomorphism-converse check=script -->
+<!-- unit: kind=theorem id=grp.products.semidirect-isomorphism-converse check=attacked,script -->
 **Theorem (a converse, when the factors can be moved back into place).** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms; write $G = N \rtimes_\varphi H$ and $G' = N \rtimes_\psi H$.
 
 1. Let $\theta : G \to G'$ be an isomorphism such that $\theta(\widehat{N}) = \widehat{N}$ and such that the subgroup $\theta(\widehat{H})$ is conjugate in $G'$ to $\widehat{H}$. Then $\varphi \sim \psi$. More exactly, if $g\, \theta(\widehat{H})\, g^{-1} = \widehat{H}$ with $g \in G'$, then the isomorphism $u \mapsto g\, \theta(u)\, g^{-1}$ has the form $(n, h) \mapsto (\alpha(n), \beta(h))$ with $\alpha$, $\beta$ satisfying $(\mathrm{E})$.
@@ -245,7 +245,7 @@ $$N \rtimes_\varphi H \cong N \rtimes_\psi H \quad\Longleftrightarrow\quad \varp
 
 Without coprimality the equivalence of part 3 fails, because an isomorphism may move $\widehat{N}$, or may move $\widehat{H}$ to a complement that is not conjugate to it ([[grp.products.false-isomorphic-forces-equivalent-actions]]). An isomorphism between the products is in general not itself a pair $(\alpha, \beta)$, even under the hypotheses of part 3: it becomes one only after an inner automorphism of $G'$ is applied.
 
-<!-- unit: kind=theorem id=grp.products.count-semidirect-products check=script -->
+<!-- unit: kind=theorem id=grp.products.count-semidirect-products check=attacked,script -->
 **Theorem (counting the semidirect products of $N$ by $H$).** Let $N$ and $H$ be groups. Consider the groups $N \rtimes_\varphi H$ for all $\varphi \in \operatorname{Hom}(H, \operatorname{Aut}(N))$, and the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on this set of homomorphisms from [[grp.products.equivalent-actions]].
 
 1. Sending the orbit of $\varphi$ to the isomorphism class of $N \rtimes_\varphi H$ is a well-defined surjection from the set of orbits onto the set of isomorphism classes of these groups. So the number of isomorphism classes is at most the number of orbits.
@@ -256,7 +256,7 @@ In part 1 the inequality can be strict ([[grp.products.false-isomorphic-forces-e
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map of=grp.products.semidirect-isomorphism-criterion check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map of=grp.products.semidirect-isomorphism-criterion check=attacked -->
 **Proof A of the criterion: check the explicit map.**
 
 *Idea.* Apply $(\alpha, \beta)$ to a product. The only place where the two multiplications differ is the twist, and relation $(\mathrm{E})$, in the form $\alpha \circ \varphi_h = \psi_{\beta(h)} \circ \alpha$, is exactly what moves $\alpha$ past the twist.
@@ -281,7 +281,7 @@ The maps $\alpha$ and $\beta$ are determined by $\theta$, so they are unique. Fo
 
 *Packaging.* Direct, in both parts.
 
-<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-criterion.proof-two-relabellings of=grp.products.semidirect-isomorphism-criterion check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-criterion.proof-two-relabellings of=grp.products.semidirect-isomorphism-criterion check=attacked -->
 **Proof B of part 1 of the criterion: two relabellings.**
 
 *Idea.* Renaming the elements of a group by a bijection gives an isomorphic group whose multiplication is the old one carried along the bijection. Rename only the elements of $N$, by $\alpha$: the result is again a semidirect product, with each $\varphi_h$ replaced by $\alpha \varphi_h \alpha^{-1}$. Rename only the elements of $H$, by $\beta$: the result is a semidirect product with the action composed with $\beta^{-1}$. Doing one and then the other gives $\psi$.
@@ -308,7 +308,7 @@ This is the multiplication of $N \rtimes_{\varphi''} H$ with $\varphi''_k = \var
 
 **The two proofs compared.** Both compute with the product rule, and both use $(\mathrm{E})$ at one point only. Proof A verifies a formula that is handed to it. Proof B explains where the formula and the relation $(\mathrm{E})$ come from: the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on homomorphisms in [[grp.products.equivalent-actions]] is what renaming does to the twist, and the inverse on $\beta$ appears because the twist is indexed by the old names of the elements of $H$. Proof B needs no hypothesis linking $\varphi$ and $\psi$ in advance (it produces $\psi$), and it is the proof that extends word for word to isomorphisms onto other groups $N_0$, $H_0$. Proof A is the only one given here for part 2. The ideas are close; they are the verification of a map against the construction of it.
 
-<!-- unit: kind=proof id=grp.products.semidirect-cyclic-acting-group.proof-change-the-generator of=grp.products.semidirect-cyclic-acting-group check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-cyclic-acting-group.proof-change-the-generator of=grp.products.semidirect-cyclic-acting-group check=attacked -->
 **Proof of the theorem on a cyclic acting group: change the generator.**
 
 *Idea.* After conjugating by $\alpha$, the two actions send the generator $x$ to two generators of one cyclic subgroup of $\operatorname{Aut}(N)$, so one is a power of the other with exponent prime to the order of that subgroup. Replace the exponent by one that is prime to $|H|$; then $x \mapsto x^k$ is an automorphism of $H$ which turns one action into the other.
@@ -335,7 +335,7 @@ Two homomorphisms that agree on a generator agree everywhere. So $(\mathrm{E})$ 
 
 *Where finiteness enters.* In part 2 the exponent $k$ is known only modulo $d$, the order of the image, and it is prime to $d$. The lemma replaces it by an exponent prime to $m$. For infinite $H$ the only exponents that give automorphisms are $\pm 1$, and $k$ need not be congruent to $\pm 1$ modulo $d$.
 
-<!-- unit: kind=proof id=grp.products.unique-nontrivial-action-of-prime.proof-one-subgroup-of-order-p-up-to-conjugacy of=grp.products.unique-nontrivial-action-of-prime check=none -->
+<!-- unit: kind=proof id=grp.products.unique-nontrivial-action-of-prime.proof-one-subgroup-of-order-p-up-to-conjugacy of=grp.products.unique-nontrivial-action-of-prime check=attacked -->
 **Proof of the theorem on an acting group of prime order.**
 
 *Idea.* A non-trivial action of $C_p$ is the choice of a subgroup of order $p$ in $\operatorname{Aut}(N)$ together with a generator of it; the generator does not matter by the theorem on a cyclic acting group.
@@ -350,7 +350,7 @@ Two homomorphisms that agree on a generator agree everywhere. So $(\mathrm{E})$ 
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.inner-action-gives-direct-product.proof-shear-the-complement of=grp.products.inner-action-gives-direct-product check=none -->
+<!-- unit: kind=proof id=grp.products.inner-action-gives-direct-product.proof-shear-the-complement of=grp.products.inner-action-gives-direct-product check=attacked -->
 **Proof A of the theorem on inner actions: shear the complement.**
 
 *Idea.* Inside $G = N \rtimes_\varphi H$ the element $(e, h)$ acts on $\widehat{N}$ as conjugation by $t(h)$. Multiply it on the left by $(t(h)^{-1}, e)$ to cancel that: the elements $(t(h)^{-1}, h)$ commute with $\widehat{N}$, and because $t$ is a homomorphism they form a subgroup. A complement that commutes with $\widehat{N}$ makes the product direct.
@@ -387,7 +387,7 @@ The map $\theta(n, h) = (n\, t(h), h)$ satisfies $\mu(\theta(n, h)) = (n\, t(h)\
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.inner-action-gives-direct-product.proof-map-out-by-the-universal-property of=grp.products.inner-action-gives-direct-product check=none -->
+<!-- unit: kind=proof id=grp.products.inner-action-gives-direct-product.proof-map-out-by-the-universal-property of=grp.products.inner-action-gives-direct-product check=attacked -->
 **Proof B of part 1 of the theorem on inner actions: build the map on the two factors.**
 
 *Idea.* A homomorphism out of $N \rtimes_\varphi H$ is a pair of homomorphisms on $N$ and on $H$ whose images satisfy the conjugation relation. Send $n$ to $(n, e)$ and $h$ to $(t(h), h)$ in the direct product: the first coordinate of the image of $h$ supplies the conjugation that $\widehat{H}$ performs in the semidirect product.
@@ -406,7 +406,7 @@ The subgroup $1 \times H$ of $N \times H$ is normal and commutes elementwise wit
 
 **The two proofs compared.** These are one idea in two packagings: the complement $K$ of Proof A is the preimage of $1 \times H$ under the map of Proof B, and the element $(t(h), h)$ of Proof B is the image of $(e, h)$. Proof B is shorter, because the universal property does the checking of the homomorphism. Proof A shows why the map exists: it finds a second complement inside the group, and it shows at which step a homomorphism is needed. The map $d(h) = t(h)^{-1}$ of Proof A is a crossed homomorphism in the sense of [[grp.products.crossed-homomorphism]], and $K$ is the complement that [[grp.products.complements-and-crossed-homomorphisms]] attaches to it; Exercise 19 shows that a normal complement of $\widehat{N}$ always arises in this way.
 
-<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back of=grp.products.semidirect-isomorphism-converse check=none -->
+<!-- unit: kind=proof id=grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back of=grp.products.semidirect-isomorphism-converse check=attacked -->
 **Proof of the converse: move the complement back.**
 
 *Idea.* An isomorphism that respects both factors is a pair $(\alpha, \beta)$, by part 2 of the criterion. For coprime orders $\widehat{N}$ is respected for free, because it is the set of elements whose order divides $|N|$. The image of $\widehat{H}$ is some complement; if it is conjugate to $\widehat{H}$, follow the isomorphism by that conjugation and both factors are respected.
@@ -425,7 +425,7 @@ The subgroup $1 \times H$ of $N \times H$ is normal and commutes elementwise wit
 
 *Only one proof is given.* The statement has one natural idea, and the two things it needs (a copy of $N$ that every isomorphism respects, and conjugate complements) are needed separately. Part 1 is stated without coprimality so that it can be used when the two are obtained in another way. The argument of [[grp.products.false-conjugate-images-infinite-cyclic]] is a variant: there $\widehat{N}$ is the set of elements of finite order, and the image of the generator of $\widehat{H}$ is followed directly.
 
-<!-- unit: kind=proof id=grp.products.count-semidirect-products.proof-orbits-onto-isomorphism-classes of=grp.products.count-semidirect-products check=none -->
+<!-- unit: kind=proof id=grp.products.count-semidirect-products.proof-orbits-onto-isomorphism-classes of=grp.products.count-semidirect-products check=attacked -->
 **Proof of the counting theorem.**
 
 *Idea.* The criterion says that the isomorphism class is constant on orbits; the converse says that different orbits give different classes; for cyclic $H$ an orbit is named by the conjugacy class of the image.
@@ -442,7 +442,7 @@ The subgroup $1 \times H$ of $N \times H$ is normal and commutes elementwise wit
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.products.eg-c5-by-c4-actions check=script -->
+<!-- unit: kind=example id=grp.products.eg-c5-by-c4-actions check=attacked,script -->
 **Example ($C_5 \rtimes C_4$: four actions, three groups).** The automorphisms of $\mathbb{Z}/5$ are the multiplications by $1, 2, 3, 4$ ([[grp.homs.aut-of-cyclic]]), and each of these has order dividing $4$, since $2^2 = 4$, $2^3 \equiv 3$, $2^4 \equiv 1 \pmod 5$. A homomorphism $\mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/5)$ may send the generator $1$ to any of them ([[grp.homs.homs-from-cyclic]]). So there are four actions, with multipliers $t = 1, 2, 3, 4$.
 
 *Orbits.* $\operatorname{Aut}(\mathbb{Z}/5)$ is abelian, so conjugating by $\alpha$ changes nothing. The automorphisms of $\mathbb{Z}/4$ are $j \mapsto j$ and $j \mapsto 3j$. Write $t_\varphi$ and $t_\psi$ for the multipliers of two actions. Relation $(\mathrm{E})$ with $\alpha = \mathrm{id}$ and $\beta(j) = 3j$, taken at $h = 1$, reads $\psi_3 = \varphi_1$, that is $t_\psi^{\,3} = t_\varphi$. Since $3^3 = 27 \equiv 2$, the multipliers $2$ and $3$ are in one orbit; $1^3 = 1$ and $4^3 = 64 \equiv 4$ are alone. The orbits are $\lbrace 1 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 4 \rbrace$, which agrees with part 3 of [[grp.products.count-semidirect-products]]: the cyclic group $(\mathbb{Z}/5)^\times$ of order $4$ has three subgroups, $\lbrace 1 \rbrace$, $\lbrace 1, 4 \rbrace$ and the whole group, and $2$ and $3$ are the two generators of the whole group.
@@ -455,7 +455,7 @@ The subgroup $1 \times H$ of $N \times H$ is normal and commutes elementwise wit
 
 The orders of the centres, $20$, $2$ and $1$, confirm that the three are different.
 
-<!-- unit: kind=example id=grp.products.eg-c3-squared-by-c2 check=script -->
+<!-- unit: kind=example id=grp.products.eg-c3-squared-by-c2 check=attacked,script -->
 **Example ($(C_3 \times C_3) \rtimes C_2$: three groups).** Write $N = \mathbb{F}_3^2$, so that $\operatorname{Aut}(N) = GL_2(\mathbb{F}_3)$ ([[grp.products.aut-of-elementary-abelian]]). A homomorphism $C_2 \to GL_2(\mathbb{F}_3)$ sends the generator to a matrix $A$ with $A^2 = I$. By part 1 of [[grp.products.unique-nontrivial-action-of-prime]] the non-trivial actions, up to equivalence, are the conjugacy classes of subgroups of order $2$, that is, of matrices of order $2$.
 
 If $A^2 = I$ then $(A - I)(A + I) = 0$. For a vector $v$ put $v_+ = 2(v + Av)$ and $v_- = 2(v - Av)$ (here $2 = 2^{-1}$ in $\mathbb{F}_3$); then $v = v_+ + v_-$, $A v_+ = v_+$ and $A v_- = -v_-$. So the plane is the sum of the eigenspaces for $1$ and $-1$, which meet only in $0$, and $A$ is diagonal in a basis of eigenvectors: $A$ is conjugate to $I$, to $-I$ or to $\operatorname{diag}(1, -1)$, according to the dimensions of the two eigenspaces. These three are not conjugate to each other (conjugate matrices have eigenspaces of the same dimensions). So there are two classes of matrices of order $2$: the class of $-I$, with one member, and the class of $\operatorname{diag}(1, -1)$. The script counts $13$ matrices of order $2$ in $GL_2(\mathbb{F}_3)$, so the second class has $12$ members.
@@ -466,18 +466,18 @@ Three orbits, and $9$ and $2$ are coprime with $2$ prime: by [[grp.products.coun
 - $A = -I$: the generator of $C_2$ inverts every element of $N$. This is the generalised dihedral group of $C_3 \times C_3$ ([[grp.products.generalised-dihedral]]): all $9$ elements outside $\widehat{N}$ are involutions, and the centre is trivial.
 - $A = \operatorname{diag}(1, -1)$: the first coordinate is fixed and the second inverted. The group is $C_3 \times (C_3 \rtimes_{-1} C_2) \cong C_3 \times S_3$, with centre of order $3$ and $3$ involutions.
 
-<!-- unit: kind=example id=grp.products.eg-a4-and-dic3 check=script -->
+<!-- unit: kind=example id=grp.products.eg-a4-and-dic3 check=attacked,script -->
 **Example (one non-trivial form: $V_4 \rtimes C_3$ and $C_3 \rtimes C_4$).** $\operatorname{Aut}(V_4) \cong S_3$ ([[grp.homs.aut-of-v4]]) has exactly one subgroup of order $3$. By [[grp.products.unique-nontrivial-action-of-prime]] all non-trivial products $V_4 \rtimes C_3$ are isomorphic; the group is $A_4$ ([[grp.products.eg-a4]]). There are two non-trivial homomorphisms $C_3 \to S_3$, sending the generator to one $3$-cycle or to the other, and they differ by the inversion of $C_3$. With the trivial action there is also $V_4 \times C_3 \cong C_6 \times C_2$; so there are two groups $V_4 \rtimes C_3$.
 
 $\operatorname{Aut}(C_3) = \lbrace \pm 1 \rbrace$, and a homomorphism $C_4 \to \lbrace \pm 1 \rbrace$ sends the generator to $1$ or to $-1$. So there is one non-trivial product $C_3 \rtimes_{-1} C_4$. Here the action is not injective: its kernel is the subgroup of order $2$ of $C_4$. The element $a = (1, 2)$ has order $6$, and $b = (0, 1)$ has $b^2 = (0, 2) = a^3$ and $b a b^{-1} = a^{-1}$, so this is the dicyclic group of order $12$ ([[grp.zoo.dicn-uniqueness]]); it has one involution and six elements of order $4$. With the trivial action there is $C_{12}$.
 
-<!-- unit: kind=example id=grp.products.eg-d4-from-two-normal-factors check=script -->
-**Example (the same group from different $N$).** The criterion and the counting theorem compare actions on one fixed pair $(N, H)$. They say nothing about a group that splits in two ways with different normal factors. The group $D_4$ is $C_4 \rtimes_{-1} C_2$ (rotations by a reflection) and also $V_4 \rtimes C_2$, with $C_2$ swapping two generators of $V_4$ ([[grp.products.eg-d4-two-ways]]). Concretely, in $V_4 \rtimes C_2$ with $V_4 = \mathbb{F}_2^2$ and the swap of coordinates, the element $r = ((1, 0), 1)$ has $r^2 = ((1, 0) + (0, 1), 0) = ((1, 1), 0)$, so $r$ has order $4$, and $s = ((0, 0), 1)$ satisfies $s r s^{-1} = ((0, 1), 1) = r^{-1}$; sending the generator of $C_4$ to $r$ and that of $C_2$ to $s$ is an isomorphism $C_4 \rtimes_{-1} C_2 \to V_4 \rtimes C_2$, as the script confirms. So a list of groups of a given order made by running over several pairs $(N, H)$ must be checked for repeats between different pairs; within one pair, the orbits do it.
+<!-- unit: kind=example id=grp.products.eg-d4-from-two-normal-factors check=attacked,script -->
+**Example (the same group from different $N$).** The criterion and the counting theorem compare actions on one fixed pair $(N, H)$. They say nothing about a group that splits in two ways with different normal factors. The group $D_4$ is $C_4 \rtimes_{-1} C_2$ (rotations by a reflection) and also $V_4 \rtimes C_2$, with $C_2$ swapping two generators of $V_4$ ([[grp.products.eg-d4-two-ways]]). Concretely, in $V_4 \rtimes C_2$ with $V_4 = \mathbb{F}_2^2$ and the swap of coordinates, the element $r = ((1, 0), 1)$ has $r^2 = ((1, 0) + (0, 1), 0) = ((1, 1), 0)$, so $r$ has order $4$, and $s = ((0, 0), 1)$ satisfies $s r s^{-1} = ((0, 1), 1) = r^{-1}$; sending the generator of $C_4$ to $r$ and that of $C_2$ to $s$ is an isomorphism $C_4 \rtimes_{-1} C_2 \to V_4 \rtimes C_2$, as the script confirms. So a list of groups of a given order made by running over several pairs $(N, H)$ must be checked for repeats between different pairs; within one pair, distinct orbits rule out isomorphism under the hypotheses of part 2 of the counting theorem.
 
-<!-- unit: kind=example id=grp.products.eg-group-acting-on-itself-by-conjugation check=script -->
+<!-- unit: kind=example id=grp.products.eg-group-acting-on-itself-by-conjugation check=attacked,script -->
 **Example ($G \rtimes G$ under conjugation; the holomorph of $S_3$).** For any group $G$, part 2 of [[grp.products.inner-action-gives-direct-product]] gives $G \rtimes G \cong G \times G$ when $G$ acts on itself by conjugation. For abelian $G$ this is empty, since conjugation is then the trivial action. For $G = S_3$ the action is injective, because $Z(S_3)$ is trivial, and every automorphism of $S_3$ is a conjugation ([[grp.homs.aut-of-s3]]); so $h \mapsto c_h$ is an isomorphism $S_3 \to \operatorname{Aut}(S_3)$, and $S_3 \rtimes S_3$ under conjugation is the holomorph of $S_3$ with its second factor relabelled ([[grp.products.holomorph]], [[grp.products.semidirect-relabel-factors]]). So $\operatorname{Hol}(S_3) \cong S_3 \times S_3$, which is the case $G = S_3$ of [[grp.products.holomorph-of-complete-group]]. Under $(n, h) \mapsto (nh, h)$ the complement $\widehat{H} = \lbrace (e, h) \rbrace$ goes to the diagonal $\lbrace (h, h) \rbrace$ of $G \times G$, and the complement that commutes with $\widehat{N}$ is $\lbrace (h^{-1}, h) \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.products.false-isomorphic-forces-equivalent-actions check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-isomorphic-forces-equivalent-actions check=attacked,script -->
 **False: "if $N \rtimes_\varphi H \cong N \rtimes_\psi H$ then $\varphi \sim \psi$; in particular a non-trivial action never gives the direct product"** (the converse of the criterion, with no hypothesis on the orders).
 
 *Why it is tempting.* The action can be read off from the group as conjugation of $\widehat{H}$ on $\widehat{N}$ (part 5 of [[grp.products.semidirect-structure]]), so it seems that the group remembers the action. And the product with trivial action is the only one in which $\widehat{H}$ is normal.
@@ -488,10 +488,10 @@ $\operatorname{Aut}(C_3) = \lbrace \pm 1 \rbrace$, and a homomorphism $C_4 \to \
 
 *Where the argument fails.* The group remembers the action of a *given* complement. An isomorphism may send $\widehat{H}$ to a different complement, and different complements can act differently: in $S_3 \times C_2$ the complement $1 \times C_2$ acts as the identity and the complement $\lbrace (e, e), (\tau, c) \rbrace$ acts as conjugation by $\tau$. These two complements are not conjugate (the first is normal). In the proof of [[grp.products.semidirect-isomorphism-converse]] this is the step "all complements are conjugate", which is where coprimality is used; here $|N| = 6$ and $|H| = 2$ are not coprime.
 
-<!-- unit: kind=false-statement id=grp.products.false-same-image-same-product check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-same-image-same-product check=attacked,script -->
 **False: "two actions of $H$ on $N$ with the same image in $\operatorname{Aut}(N)$ give isomorphic semidirect products"** (part 2 of [[grp.products.semidirect-cyclic-acting-group]] with "cyclic" dropped).
 
-*Why it is tempting.* For cyclic $H$ it is true, and the image is what one sees of the action from inside $\operatorname{Aut}(N)$.
+*Why it is tempting.* For finite cyclic $H$ it is true, and the image is what one sees of the action from inside $\operatorname{Aut}(N)$.
 
 *Witness.* $N = \mathbb{Z}/3$ and $H = \langle u \rangle \times \langle v \rangle \cong C_4 \times C_2$, with $u$ of order $4$ and $v$ of order $2$. Let $\varphi$ send $u \mapsto -1$, $v \mapsto 1$, and let $\psi$ send $u \mapsto 1$, $v \mapsto -1$. Both have image $\lbrace \pm 1 \rbrace = \operatorname{Aut}(\mathbb{Z}/3)$. Write an element of either product as $(x, u^i v^j)$. Its square is
 
@@ -503,7 +503,7 @@ For the square to be the identity, $i$ must be even. For $\varphi$ that makes th
 
 *Where the argument fails.* Proof of part 2: "a homomorphism is fixed by its value at $x$." With two generators, the same image can be reached with different kernels. Here $\ker \varphi = \langle u^2, v \rangle \cong V_4$ and $\ker \psi = \langle u \rangle \cong C_4$ are not isomorphic, so no automorphism of $H$ carries one to the other, and $\varphi \not\sim \psi$ by [[grp.products.equivalent-actions]]. (The orders $3$ and $8$ are coprime and $8$ is a prime power, so [[grp.products.semidirect-isomorphism-converse]] also shows the groups differ.) A third action, $u \mapsto -1$, $v \mapsto -1$, has kernel $\langle uv \rangle \cong C_4$ and is equivalent to $\psi$ by the automorphism $u \mapsto uv$, $v \mapsto v$; so $C_3 \rtimes (C_4 \times C_2)$ has three non-trivial actions and two non-abelian forms.
 
-<!-- unit: kind=false-statement id=grp.products.false-isomorphic-images-same-product check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-isomorphic-images-same-product check=attacked,script -->
 **False: "if $H$ is finite cyclic and $\varphi(H)$, $\psi(H)$ are isomorphic subgroups of $\operatorname{Aut}(N)$, then $N \rtimes_\varphi H \cong N \rtimes_\psi H$"** (part 2 of [[grp.products.semidirect-cyclic-acting-group]] with "conjugate" weakened to "isomorphic").
 
 *Why it is tempting.* For $N = C_q$ with $q$ prime the automorphism group is cyclic, where two subgroups of the same order are equal; so in the first examples one meets, the order of the multiplier is all that matters.
@@ -514,7 +514,7 @@ For the square to be the identity, $i$ must be even. For $\varphi$ that makes th
 
 *Where the argument fails.* Proof of part 2: "conjugation by $\alpha$ carries $\varphi_x$ to a generator of $\psi(H)$." An isomorphism between the two images need not be conjugation by an element of $\operatorname{Aut}(N)$. In the abelian group $(\mathbb{Z}/8)^\times$ conjugation is the identity, so different subgroups are never conjugate.
 
-<!-- unit: kind=false-statement id=grp.products.false-conjugate-images-infinite-cyclic check=none -->
+<!-- unit: kind=false-statement id=grp.products.false-conjugate-images-infinite-cyclic check=attacked -->
 **False: "if $H$ is cyclic and $\varphi(H) = \psi(H)$, then $N \rtimes_\varphi H \cong N \rtimes_\psi H$"** (part 2 of [[grp.products.semidirect-cyclic-acting-group]] with "finite" dropped).
 
 *Why it is tempting.* The proof for finite $H$ seems to use only that a cyclic group has many generators.
@@ -525,7 +525,7 @@ An element $(n, j)$ with $j \ne 0$ has infinite order, because its image $j$ und
 
 *Where the argument fails.* The lemma on lifting units. Here $\psi_x^{\,k} = \varphi_x$ needs $k \equiv 3 \pmod 5$ (as $5^3 = 125 \equiv 4$), and the exponent must also give an automorphism of $H$. For $H$ of finite order $m$ the lemma finds such a $k$ prime to $m$; for $H = \mathbb{Z}$ only $k = \pm 1$ gives an automorphism, and $\pm 1 \not\equiv 3 \pmod 5$. Part 3 of the theorem is what remains true. The same argument applies to any finite cyclic $N$ and two multipliers that generate the same subgroup of units but are neither equal nor inverse to each other; such pairs exist when that subgroup has more than two generators, that is, when its order is $5$ or at least $7$.
 
-<!-- unit: kind=false-statement id=grp.products.false-inner-action-gives-direct-product check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-inner-action-gives-direct-product check=attacked,script -->
 **False: "if every $\varphi_h$ is an inner automorphism of $N$, then $N \rtimes_\varphi H \cong N \times H$"** ([[grp.products.inner-action-gives-direct-product]] with the homomorphism $t$ dropped).
 
 *Why it is tempting.* Each $\varphi_h$ is $c_{n}$ for some $n \in N$, so it looks as if $H$ could be absorbed into $N$ one element at a time.
@@ -536,11 +536,11 @@ $$(q, c)^2 = \bigl(q \cdot i q i^{-1},\ e\bigr) ,$$
 
 which is the identity exactly when $i q i^{-1} = q^{-1}$. That holds for $q = \pm 1$, fails for $q = \pm i$ (then $i q i^{-1} = q \ne q^{-1}$), and holds for $q = \pm j, \pm k$, since $i j i^{-1} = -j = j^{-1}$ and $i k i^{-1} = -k = k^{-1}$. So there are $6$ involutions outside $\widehat{N}$ and one, $(-1, e)$, inside: $7$ in all. In $Q_8 \times C_2$ an element $(q, h)$ has square $(q^2, e)$, which is the identity only for $q = \pm 1$: $3$ involutions. The groups are not isomorphic.
 
-*Where the argument fails.* Part 1 of the proof, where $s(h) s(k) = s(hk)$ uses that $t$ is a homomorphism. The elements $n$ with $c_n = c_i$ are $i$ and $-i$, both of order $4$, so no homomorphism $t : C_2 \to Q_8$ has $c_{t(c)} = c_i$. The sheared element $(i^{-1}, c)$ still commutes with $\widehat{N}$, but its square is $(i^{-1} \cdot i\, i^{-1} i^{-1}, e) = (i^{-2}, e) = (-1, e)$: it generates a cyclic group of order $4$ that meets $\widehat{N}$ in $\lbrace (\pm 1, e) \rbrace$, not a complement. The group is a central product of $Q_8$ and $C_4$ in the sense of [[grp.products.central-product]]. When $Z(N)$ is trivial this cannot happen (part 3 of the theorem).
+*Where the argument fails.* Part 1 of the proof, where $s(h) s(k) = s(hk)$ uses that $t$ is a homomorphism. The elements $n$ with $c_n = c_i$ are $i$ and $-i$, both of order $4$, so no homomorphism $t : C_2 \to Q_8$ has $c_{t(c)} = c_i$. The sheared element $(i^{-1}, c)$ still commutes with $\widehat{N}$, but its square is $(i^{-1} \cdot i\, i^{-1} i^{-1}, e) = (i^{-2}, e) = (-1, e)$: it generates a cyclic group of order $4$ that meets $\widehat{N}$ in $\lbrace (\pm 1, e) \rbrace$, not a complement. The sheared element and $\widehat{N}$ generate the whole group, since the sheared element projects onto $c$. Thus the group is a central product of $Q_8$ and $C_4$ in the sense of [[grp.products.central-product]]. When $Z(N)$ is trivial this cannot happen (part 3 of the theorem).
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each pair $(N, H)$ below, list the homomorphisms $H \to \operatorname{Aut}(N)$ by their multipliers, sort them into equivalence classes, and say how many groups $N \rtimes H$ there are up to isomorphism.
 
 (a) $(C_7, C_3)$. (b) $(C_{13}, C_3)$. (c) $(C_9, C_3)$. (d) $(C_4, C_4)$.
@@ -566,7 +566,7 @@ In each case the two groups are different because one is abelian and the other i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** (a) Find all integers $t$ modulo $13$ with $t^4 \equiv 1$. (b) How many groups $C_{13} \rtimes C_4$ are there up to isomorphism? (c) Give an explicit isomorphism between two of the products $C_{13} \rtimes_t C_4$ with different multipliers.
 
 <details>
@@ -584,7 +584,7 @@ In each case the two groups are different because one is abelian and the other i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** For each pair of groups decide whether they are isomorphic. If they are, give an isomorphism; if not, give a property that tells them apart.
 
 (a) $C_9 \rtimes_4 C_3$ and $C_9 \rtimes_7 C_3$.
@@ -609,7 +609,7 @@ In each case the two groups are different because one is abelian and the other i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** How many homomorphisms $C_4 \to \operatorname{Aut}(C_{15})$ are there, and how many groups $C_{15} \rtimes C_4$ up to isomorphism? Give one invariant whose values tell all of these groups apart.
 
 <details>
@@ -636,7 +636,7 @@ Six different orders, so six groups. (That there are six also follows from part 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.05 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.05 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 5.** Let $N = S_3$ and $H = \lbrace e, c \rbrace$ of order $2$, acting by $\varphi_c(n) = \tau n \tau^{-1}$ with $\tau = (1\,2)$, and let $G = N \rtimes_\varphi H$.
 
 (a) Compute the order of $\bigl((1\,2\,3), c\bigr)$ in $G$ and in the direct product $S_3 \times C_2$.
@@ -658,7 +658,7 @@ Six different orders, so six groups. (That there are six also follows from part 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.06 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.06 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 6.** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms, $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ with $\psi_{\beta(h)} \circ \alpha = \alpha \circ \varphi_h$ for all $h \in H$, and $\theta(n, h) = (\alpha(n), \beta(h))$. The lines below, in the right order, prove that $\theta$ is a homomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$. Two lines do not belong. Give the order.
 
 - A. Because $\alpha$ and $\beta$ are homomorphisms, this equals $\bigl(\alpha(n_1)\, \alpha(\varphi_{h_1}(n_2)),\ \beta(h_1)\beta(h_2)\bigr)$.
@@ -684,7 +684,7 @@ Line D applies the twist to the wrong factor: in a semidirect product the second
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.07 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.07 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 7.** True or false? Here $N$ and $H$ are finite groups and $\varphi, \psi : H \to \operatorname{Aut}(N)$ are homomorphisms. Give a proof or a witness.
 
 (a) If $\ker \varphi = \ker \psi$, then $N \rtimes_\varphi H \cong N \rtimes_\psi H$.
@@ -712,7 +712,7 @@ Line D applies the twist to the wrong factor: in a semidirect product the second
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $p$ and $q$ be primes with $p$ dividing $q - 1$.
 
 (a) Show that there are exactly $p$ homomorphisms $C_p \to \operatorname{Aut}(C_q)$.
@@ -734,7 +734,7 @@ Line D applies the twist to the wrong factor: in a semidirect product the second
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.09 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.09 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 9.** How many groups of the form $(C_p \times C_p) \rtimes C_q$ are there, up to isomorphism, for
 
 (a) $(p, q) = (2, 3)$; (b) $(p, q) = (5, 2)$; (c) $(p, q) = (7, 3)$; (d) $(p, q) = (2, 2)$?
@@ -771,7 +771,7 @@ Telling them apart directly. Let $G_A = \mathbb{F}_7^2 \rtimes C_3$ with the gen
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.10 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.10 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 10.** Let $n \ge 1$. For an integer $a$ with $a^2 \equiv 1 \pmod n$ let $G_a = C_n \rtimes_a C_2$. Prove that if $G_a \cong G_b$ then $a \equiv b \pmod n$. So the groups $C_n \rtimes C_2$ correspond one to one to the solutions of $a^2 \equiv 1$ modulo $n$.
 
 <details>
@@ -801,11 +801,11 @@ So $a \equiv b$ modulo every prime power exactly dividing $n$, and so modulo $n$
 
 **Techniques.** [[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]]; [[tech.count-elements-by-order]].
 
-**Where else.** The four square roots of $1$ modulo $2^e$ are in [[grp.zoo.units-mod-power-of-two]]; for $n = 8$ the statement is Exercise 11; for odd $n$ it also follows from [[grp.products.semidirect-isomorphism-converse]], because $\operatorname{Aut}(C_n)$ is abelian and $\operatorname{Aut}(C_2)$ trivial, so equivalent actions are equal.
+**Where else.** The square roots of $1$ modulo $2^e$, of which there are four for $e \ge 3$, are in [[grp.zoo.units-mod-power-of-two]]; for $n = 8$ the statement is Exercise 11; for odd $n$ it also follows from [[grp.products.semidirect-isomorphism-converse]], because $\operatorname{Aut}(C_n)$ is abelian and $\operatorname{Aut}(C_2)$ trivial, so equivalent actions are equal.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** For each $t \in \lbrace 1, 3, 5, 7 \rbrace$ find the number of elements of order $2$ and of order $4$ in $C_8 \rtimes_t C_2$. Which pairs among the four groups do these numbers tell apart? Show that no two of the four groups are isomorphic.
 
 <details>
@@ -826,7 +826,7 @@ The numbers tell every pair apart except $t = 1$ and $t = 5$, which have the sam
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Find, up to isomorphism, all groups of each form.
 
 (a) $\mathbb{Z} \rtimes \mathbb{Z}$.
@@ -862,7 +862,7 @@ The first two matrices are conjugate over the rationals, both having eigenvalues
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.13 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.13 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Find finite groups $N$ and $H$ and two **injective** homomorphisms $\varphi, \psi : H \to \operatorname{Aut}(N)$ that are not equivalent and yet give isomorphic groups $N \rtimes_\varphi H \cong N \rtimes_\psi H$; or show that there are none.
 
 <details>
@@ -886,7 +886,7 @@ Other answers: any $N$ with trivial centre that has two involutions not related 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.14 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.14 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 14.** The following argument claims to show that there is exactly one non-abelian group of the form $C_3 \rtimes (C_4 \times C_2)$. One step is wrong. Which, and what is the correct count?
 
 1. Let $H = C_4 \times C_2$. A homomorphism $\varphi : H \to \operatorname{Aut}(C_3)$ gives a non-abelian product exactly when it is non-trivial.
@@ -910,7 +910,7 @@ Steps 1, 2, 4 and 5 are correct: step 1 is [[grp.products.semidirect-abelian-iff
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $p$ and $q$ be primes. Let $a(p, q)$ be the number of groups $C_p \rtimes C_{q^2}$ up to isomorphism, and $b(p, q)$ the number of groups $C_{p^2} \rtimes C_q$.
 
 (a) Compute $a(p, q)$ for $(p, q) = (3, 2), (5, 2), (7, 2), (13, 2), (7, 3), (19, 3)$, and $b(p, q)$ for $(p, q) = (3, 2), (5, 3), (7, 3), (3, 3), (2, 2), (2, 3)$.
@@ -944,7 +944,7 @@ $$a(p, q) = \begin{cases} 3 & \text{if } q^2 \text{ divides } p - 1, \\ 2 & \tex
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.16 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.16 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 16.** Let $N$ be a finite group, $p$ a prime not dividing $|N|$, and $\varphi, \psi : C_p \to \operatorname{Aut}(N)$ homomorphisms. Write $G = N \rtimes_\varphi C_p$, $G' = N \rtimes_\psi C_p$, and $\widehat{H}$ for the copy of $C_p$ in each. The following proves that if $\theta : G \to G'$ is an isomorphism then $\varphi \sim \psi$. Supply the missing step 3, with its reason.
 
 1. In $G$ and in $G'$, the subgroup $\widehat{N}$ is the set of elements $u$ with $u^{|N|} = e$; hence $\theta(\widehat{N}) = \widehat{N}$.
@@ -966,7 +966,7 @@ Step 4 needs exactly this $g$, and nothing weaker will do: that $\theta(\widehat
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.17 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.17 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 17.** Let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism, and let $\operatorname{Hol}(N) = N \rtimes \operatorname{Aut}(N)$ be the semidirect product in which $\operatorname{Aut}(N)$ acts on $N$ by the identity homomorphism $\operatorname{Aut}(N) \to \operatorname{Aut}(N)$.
 
 (a) Show that $\Phi(n, h) = (n, \varphi_h)$ is a homomorphism $N \rtimes_\varphi H \to \operatorname{Hol}(N)$, and find its kernel and its image.
@@ -992,7 +992,7 @@ using that $\varphi$ is a homomorphism. The kernel is the set of $(n, h)$ with $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.18 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.18 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 18.** Let $D_4 = \langle r, s \rangle$ with $r$ a rotation of order $4$ and $s$ a reflection, so that $s r s^{-1} = r^{-1}$, and let $C_2 = \lbrace e, c \rbrace$. Let $G_s = D_4 \rtimes C_2$ with $c$ acting as conjugation by $s$, and $G_r = D_4 \rtimes C_2$ with $c$ acting as conjugation by $r$.
 
 (a) Check that both are actions, and count the involutions of $G_s$, $G_r$ and $D_4 \times C_2$.
@@ -1020,7 +1020,7 @@ The difference: the elements $n$ with $c_n = c_r$ are $r$ and $r^3 = r \cdot r^2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.19 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.19 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 19.** Let $G = N \rtimes_\varphi H$. Prove that the following are equivalent.
 
 (i) $\widehat{N}$ has a complement in $G$ that is normal in $G$.
@@ -1055,7 +1055,7 @@ So "$\widehat{N}$ is a direct factor of $G$" ([[grp.products.retraction-gives-di
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.20 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-isomorphism-criterion.20 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 20.** Let $p$ be a prime and $q$ an odd prime dividing $p - 1$.
 
 (a) Show that every element of order $q$ in $GL_2(\mathbb{F}_p)$ is conjugate to a diagonal matrix.
@@ -1086,7 +1086,7 @@ $$2 + \frac{q - 1}{2} = \frac{q + 3}{2} .$$
 
 $\blacksquare$
 
-*Not asked.* If instead $q$ is an odd prime dividing $p + 1$, the script finds a single class of subgroups of order $q$ for $(p, q) = (5, 3), (11, 3), (13, 7)$, so two groups. A proof needs a cyclic Sylow $q$-subgroup of $GL_2(\mathbb{F}_p)$ and then part 3 of [[grp.products.unique-nontrivial-action-of-prime]]; such a subgroup comes from the multiplicative group of the field with $p^2$ elements, which this lesson does not set up.
+*Not asked.* If instead $q$ is an odd prime dividing $p + 1$, multiplication by the nonzero elements of $\mathbb{F}_{p^2}$ gives a cyclic subgroup of order $p^2-1$ in $GL_2(\mathbb{F}_p)$. Since $|GL_2(\mathbb{F}_p)|=(p^2-1)p(p-1)$ and $q$ divides neither $p$ nor $p-1$, this subgroup contains a Sylow $q$-subgroup of $GL_2(\mathbb{F}_p)$. By part 3 of [[grp.products.unique-nontrivial-action-of-prime]], there is one class of non-trivial actions, giving two groups including the direct product.
 
 **Techniques.** [[tech.do-linear-algebra-over-fp]], [[tech.classify-actions-up-to-equivalence]]; counting orbits of a group of order $2$ through its fixed points.
 
@@ -1138,7 +1138,7 @@ $\blacksquare$
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, and no person has. Every unit is marked `check=none` or `check=script`; none is marked `attacked`. The writer's own doubts are in `notes/12-semidirect-isomorphism-criterion.writer.md`.
+**Mathematical audit, 10 December 2026.** Re-derived the action equivalence criteria, checked the examples, counterexamples and exercises, and ran the existing Python check and the independent SageMath check. The writer's own doubts are in `notes/12-semidirect-isomorphism-criterion.writer.md`.
 
 **Script.** `checks/semidirect_isomorphism_criterion.py` (plain Python, standard library only; a few seconds) builds finite groups as sets with a multiplication function, forms semidirect products from an action function, and asserts the following. A unit marked `script` has its concrete claims asserted; where the unit also makes a general claim, the script tests instances only, and these are listed.
 
@@ -1151,9 +1151,11 @@ $\blacksquare$
 - [[grp.products.count-semidirect-products]] (general; instances only): for $14$ cyclic pairs the number of orbits equals the number of groups told apart by element orders and the order of the centre.
 - The five examples: every count, order of a centre, list of element orders and explicit isomorphism stated. In [[grp.products.eg-group-acting-on-itself-by-conjugation]] only the isomorphism $(n, h) \mapsto (nh, h)$ for $S_3$ and $Q_8$ is asserted; the identification with the holomorph is not.
 - [[grp.products.false-isomorphic-forces-equivalent-actions]]: the isomorphism, and that each pair of cyclic groups with $|N||H| \le 11$ gives at most one abelian and one non-abelian product. [[grp.products.false-same-image-same-product]]: $3$ and $7$ involutions, the two kernels, and the equivalence of the third action. [[grp.products.false-isomorphic-images-same-product]]: $5, 3, 9$. [[grp.products.false-inner-action-gives-direct-product]]: $7$ and $3$ involutions, and the square of the sheared element. The minimality arguments in the first three are in the text; the script supports only the part named.
-- [[grp.products.false-conjugate-images-infinite-cyclic]] is marked `none`: the groups are infinite, and the script checks only the arithmetic modulo $11$.
+- [[grp.products.false-conjugate-images-infinite-cyclic]] has no `script` mark: the groups are infinite, and the script checks only the arithmetic modulo $11$.
 - Exercises 1 to 5, 7 to 15 and 17 to 20: the stated answers (the counts, orders of centres, numbers of involutions and explicit isomorphisms); intermediate arithmetic, such as the lists of cubes modulo $7$ or of squares modulo $15$, is not asserted line by line. For general statements the instances are: Exercise 8, twelve pairs of primes; Exercise 10, all $n \le 64$ by the formulas and all $n \le 26$ by building the groups; Exercise 12(c), the three indices computed on a box of the lattice $\mathbb{Z}^2$ (parts (a), (b) are not tested); Exercise 15, thirteen and eleven pairs of primes; Exercise 17, the embedding of $C_7 \rtimes_2 C_3$ in the affine maps of $\mathbb{Z}/7$ only; Exercise 19, six products; Exercise 20, the count $(q + 3)/2$ for $(p, q) = (7, 3), (13, 3), (11, 5)$ and the cases $q = 2$, $q$ dividing $p + 1$ and $q = p$ on small primes.
-- Exercises 6 and 16 and all proof units are marked `none`.
+- Exercises 6 and 16 and all proof units have no `script` mark.
+
+**Objections resolved.** Corrected the scope of the orbit count, the same-image criterion and the roots-of-unity count. Added the generating argument for the central product and supplied the Sylow calculation for the case in which the acting prime divides one more than the field size.
 
 **Departures from the plan.**
 

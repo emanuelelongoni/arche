@@ -122,7 +122,7 @@ connections:
     reason: A finitely generated abelian group satisfies Max; the two-generator group of maps of the rationals does not, because its translation subgroup is not finitely generated.
 checks:
   scripts: [checks/chain_conditions.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: "2026-12-10 mathematics review with SageMath. Three mathematical corrections."
 ---
 
 # The ascending and descending chain conditions
@@ -133,7 +133,7 @@ Abelian groups in this lesson ($\mathbb{Z}$, $\mathbb{Q}$, the Prüfer groups) a
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-doubling-on-z-and-on-the-prufer-group check=none -->
+<!-- unit: kind=pair id=grp.series.pair-doubling-on-z-and-on-the-prufer-group check=attacked -->
 **Doubling on $\mathbb{Z}$ and on the Prüfer $2$-group.**
 
 *Case 1: $\mathbb{Z}$.* The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \ge 0$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n$ divides $m$ ([[grp.zoo.z-subgroups]]). Above a non-zero subgroup $n\mathbb{Z}$ there are only the finitely many $d\mathbb{Z}$ with $d$ a positive divisor of $n$, so a strictly increasing sequence of subgroups of $\mathbb{Z}$ stops; a strictly decreasing one need not ([[grp.order.pair-z-and-prufer]]).
@@ -171,7 +171,7 @@ The condition that every increasing sequence of subgroups stops is called Max, a
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.chain-conditions check=none -->
+<!-- unit: kind=definition id=grp.series.chain-conditions check=attacked -->
 **Definition (Max and Min; on subgroups, on normal subgroups, on subnormal subgroups).** Let $G$ be a group. Order each of the following three sets by inclusion: the set of all subgroups of $G$; the set of normal subgroups of $G$; the set of subnormal subgroups of $G$ ([[grp.series.subnormal-subgroup]]).
 
 - $G$ *satisfies Max* (the *maximal condition on subgroups*, or the *ascending chain condition on subgroups*) if every ascending sequence $H_1 \le H_2 \le H_3 \le \cdots$ of subgroups of $G$ is eventually constant: there is $n$ with $H_i = H_n$ for all $i \ge n$.
@@ -197,12 +197,12 @@ $$\text{Max} \Rightarrow \text{Max-sn} \Rightarrow \text{Max-n}, \qquad \text{Mi
 3. A finite group satisfies all six conditions: the terms of a strictly monotone sequence of subgroups are distinct, and a finite group has finitely many subgroups.
 4. For a normal subgroup $N$ of $G$, "$N$ satisfies Max-n" is a statement about the group $N$: it concerns the normal subgroups of $N$. The normal subgroups of $G$ that lie in $N$ are among them, and there may be far fewer of these ([[grp.series.false-max-n-passes-to-normal-subgroups]]).
 
-<!-- unit: kind=theorem id=grp.series.max-iff-subgroups-finitely-generated check=none -->
+<!-- unit: kind=theorem id=grp.series.max-iff-subgroups-finitely-generated check=attacked -->
 **Theorem (Max means that every subgroup is finitely generated).** A group $G$ satisfies Max if and only if every subgroup of $G$ is finitely generated ([[grp.free.finitely-generated-group]]).
 
 In particular a group with Max is itself finitely generated. The converse of that is false: a finitely generated group can have a subgroup that is not finitely generated ([[grp.series.false-finitely-generated-implies-max]]). There is no description of Min of this kind.
 
-<!-- unit: kind=theorem id=grp.series.chain-conditions-closure check=none -->
+<!-- unit: kind=theorem id=grp.series.chain-conditions-closure check=attacked -->
 **Theorem (subgroups, quotients and extensions).** Let $G$ be a group and $N \trianglelefteq G$.
 
 1. *All subgroups.* If $G$ satisfies Max, then so do every subgroup of $G$ and the quotient $G/N$. If $N$ and $G/N$ satisfy Max, then so does $G$. The same three statements hold for Min.
@@ -212,7 +212,7 @@ In particular a group with Max is itself finitely generated. The converse of tha
 
 Part 4 is proved by witnesses: [[grp.series.eg-chain-conditions-in-the-finitary-alternating-group]] for arbitrary subgroups, [[grp.series.false-max-n-passes-to-normal-subgroups]] for Max-n and a normal subgroup, and Exercise 16 for Min-n and a normal subgroup. The second sentence of part 2 asks less of $N$ than Max-n: only the normal subgroups of $G$ inside $N$ matter. The witness for part 4 shows that the difference is real, and it is that weaker hypothesis which proves that the witness itself satisfies Max-n.
 
-<!-- unit: kind=theorem id=grp.series.composition-series-iff-chain-conditions check=none -->
+<!-- unit: kind=theorem id=grp.series.composition-series-iff-chain-conditions check=attacked -->
 **Theorem (which groups have a composition series, and which a chief series).** Let $G$ be a group.
 
 1. $G$ has a composition series ([[grp.series.composition-series]]) if and only if $G$ satisfies Max-sn and Min-sn. If so, and $l$ is the composition length of $G$, then every chain $H_0 < H_1 < \cdots < H_m$ of subnormal subgroups of $G$ has $m \le l$.
@@ -220,7 +220,7 @@ Part 4 is proved by witnesses: [[grp.series.eg-chain-conditions-in-the-finitary-
 
 Since Max-sn implies Max-n and Min-sn implies Min-n, a group with a composition series has a chief series. The converse is false (Exercise 16). Both chain conditions are needed in each part: $\mathbb{Z}$ satisfies Max and has neither kind of series, and a Prüfer group satisfies Min and has neither ([[grp.series.max-and-min-are-independent]]; both groups are abelian and infinite, so [[grp.series.abelian-composition-series]] applies).
 
-<!-- unit: kind=theorem id=grp.series.max-and-min-are-independent check=none -->
+<!-- unit: kind=theorem id=grp.series.max-and-min-are-independent check=attacked -->
 **Theorem (Max and Min are independent).**
 
 1. $\mathbb{Z}$ satisfies Max and does not satisfy Min.
@@ -229,7 +229,7 @@ Since Max-sn implies Max-n and Min-sn implies Min-n, a group with a composition 
 
 Part 3 has no converse: the direct sum of infinitely many copies of $C_2$ has all its non-identity elements of order $2$ and satisfies neither condition ([[grp.series.eg-which-groups-satisfy-max-and-min]]).
 
-<!-- unit: kind=theorem id=grp.series.endomorphisms-under-chain-conditions check=none -->
+<!-- unit: kind=theorem id=grp.series.endomorphisms-under-chain-conditions check=attacked -->
 **Theorem (endomorphisms under a chain condition).** Let $G$ be a group and $f : G \to G$ a homomorphism.
 
 1. If $G$ satisfies Max-n and $f$ is surjective, then $f$ is injective.
@@ -241,7 +241,7 @@ Part 1 needs only normal subgroups because kernels are normal. Part 2 uses the i
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.max-iff-subgroups-finitely-generated.proof-add-generators-one-at-a-time of=grp.series.max-iff-subgroups-finitely-generated check=none -->
+<!-- unit: kind=proof id=grp.series.max-iff-subgroups-finitely-generated.proof-add-generators-one-at-a-time of=grp.series.max-iff-subgroups-finitely-generated check=attacked -->
 **Proof A of the theorem on Max: add generators one at a time.**
 
 *Idea.* A subgroup that is not finitely generated can be approached from inside by finitely generated subgroups, each strictly larger than the one before, for ever. In the other direction, the union of an ascending sequence is a subgroup, and its finitely many generators already lie in one term.
@@ -253,7 +253,7 @@ Part 1 needs only normal subgroups because kernels are normal. Part 2 uses the i
 *Uses.* [[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second half is also [[x.grp.order.chains-and-antichains.09]].
 *Packaging.* Contrapositive for the first half, by a sequence built with one choice at each step (dependent choice); direct for the second. The move is [[tech.iterate-until-the-chain-stabilises]], read backwards in the first half: a construction that could be repeated without end is what Max forbids.
 
-<!-- unit: kind=proof id=grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup of=grp.series.max-iff-subgroups-finitely-generated check=none -->
+<!-- unit: kind=proof id=grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup of=grp.series.max-iff-subgroups-finitely-generated check=attacked -->
 **Proof B of the first half: a largest finitely generated subgroup.**
 
 *Idea.* Among the finitely generated subgroups of $H$ take a maximal one. If it were not $H$, adding one more generator would give a larger one.
@@ -265,7 +265,7 @@ Let $G$ satisfy Max and let $H \le G$. Let $\mathcal{F}$ be the set of finitely 
 
 **Comparing the two.** Proofs A and B of the first half are one idea in two packagings: a finitely generated proper subgroup of $H$ can be enlarged by one generator. Proof A turns the enlargement into a sequence and contradicts the sequence form of Max; Proof B contradicts the maximal-member form. Proof A shows where the choices are made, one for each step. Proof B hides them inside [[grp.order.acc-iff-maximal-condition]], and is the form that carries over to other families: replace "finitely generated subgroup" by "normal closure of a finite set" and it proves the statement of Exercise 5 for Max-n. No second idea was found for the second half; every proof seen by the writer takes the union.
 
-<!-- unit: kind=proof id=grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup of=grp.series.chain-conditions-closure check=none -->
+<!-- unit: kind=proof id=grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup of=grp.series.chain-conditions-closure check=attacked -->
 **Proof A of the closure theorem: the intersection with $N$ and the image in $G/N$ determine a subgroup among those comparable with it.**
 
 *Idea.* Split a subgroup $H$ of $G$ into the part inside $N$, which is $H \cap N$, and the part visible in $G/N$, which is $HN/N$. Two subgroups, one inside the other, with the same two parts are equal. So a chain in $G$ has stopped once the chain of its intersections and the chain of its images have both stopped.
@@ -293,7 +293,7 @@ For extensions, let $N$ and $G/N$ satisfy Max-sn and let $H_1 \le H_2 \le \cdots
 *Uses.* [[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].
 *Packaging.* Direct. Step 0 is the move [[tech.intersection-and-image-determine-the-subgroup]], and its one line is [[tech.apply-dedekind-modular-law]]; the whole is [[tech.assemble-from-normal-subgroup-and-quotient]].
 
-<!-- unit: kind=proof id=grp.series.chain-conditions-closure.proof-count-generators of=grp.series.chain-conditions-closure check=none -->
+<!-- unit: kind=proof id=grp.series.chain-conditions-closure.proof-count-generators of=grp.series.chain-conditions-closure check=attacked -->
 **Proof B, for Max and extensions only: count generators.**
 
 *Idea.* By the theorem on Max it is enough to show that every subgroup $H$ of $G$ is finitely generated. Generators of $H \cap N$, together with elements of $H$ whose cosets generate $H$ modulo $H \cap N$, generate $H$.
@@ -307,7 +307,7 @@ Let $h \in H$. The coset $h(H \cap N)$ is a product of cosets $b_j(H \cap N)$ an
 
 **Comparing the two.** These are two ideas. Proof A never mentions generators: it compares two subgroups through their intersections with $N$ and their images, so it works for descending sequences as well as ascending ones, and for normal and subnormal subgroups, with no change but the reason why the intersections and images are again of the right kind. Proof B works only for Max, because only Max has a description by generators. What it gives in return is a number: a subgroup $H$ of $G$ needs at most as many generators as $H \cap N$ and $HN/N$ together. Applied $n$ times to $\mathbb{Z}^n$, it shows that every subgroup of $\mathbb{Z}^n$ is generated by $n$ elements, which Proof A does not show (compare [[grp.abelian.subgroups-of-n-generated]]).
 
-<!-- unit: kind=proof id=grp.series.composition-series-iff-chain-conditions.proof-descend-by-maximal-normal-subgroups of=grp.series.composition-series-iff-chain-conditions check=none -->
+<!-- unit: kind=proof id=grp.series.composition-series-iff-chain-conditions.proof-descend-by-maximal-normal-subgroups of=grp.series.composition-series-iff-chain-conditions check=attacked -->
 **Proof A of the theorem on composition and chief series: descend by maximal normal subgroups; bound chains by the length.**
 
 *Idea.* The ascending condition supplies, below each term, a largest possible next term; the descending condition stops the descent, and it can only stop at $1$. Conversely, a chain of subnormal (or normal) subgroups can be completed to a series without repeated terms, and the length of such a series is bounded by the composition (or chief) length.
@@ -337,7 +337,7 @@ Here the maximal member is taken among normal subgroups of $G$, not among normal
 
 *The same proof from the bottom.* Both series can also be built upwards, with the two conditions exchanged ([[tech.dualise-the-statement]]). For a chief series: put $M_0 = 1$; while $M_i \ne G$, Min-n gives a normal subgroup $M_{i+1}$ of $G$ minimal among those properly containing $M_i$; the ascent stops by Max-n, and can only stop at $G$. For a composition series: while $M_i \ne G$, Min-sn gives a subnormal subgroup $M_{i+1}$ of $G$ minimal among those properly containing $M_i$. Then $M_i$ is subnormal in $M_{i+1}$ (part 2 of [[grp.series.subnormal-closure-properties]]), so there is a chain $M_i = X_0 \trianglelefteq X_1 \trianglelefteq \cdots \trianglelefteq X_d = M_{i+1}$; taking $j$ largest with $X_j \ne M_{i+1}$, the subgroup $X_j$ is normal in $M_{i+1}$, hence subnormal in $G$, and $M_i \le X_j < M_{i+1}$, so $X_j = M_i$ by minimality. So $M_i \trianglelefteq M_{i+1}$; and a normal subgroup $Y$ of $M_{i+1}$ with $M_i < Y < M_{i+1}$ would be subnormal in $G$, against minimality, so $M_{i+1}/M_i$ is simple. The ascent stops by Max-sn. This is one idea with the descent, not a second proof.
 
-<!-- unit: kind=proof id=grp.series.composition-series-iff-chain-conditions.proof-assemble-along-the-series of=grp.series.composition-series-iff-chain-conditions check=none -->
+<!-- unit: kind=proof id=grp.series.composition-series-iff-chain-conditions.proof-assemble-along-the-series of=grp.series.composition-series-iff-chain-conditions check=attacked -->
 **Proof B that a group with a composition series satisfies Max-sn and Min-sn: assemble along the series.**
 
 *Idea.* A simple group has only two subnormal subgroups, so it satisfies every chain condition on them. A group with a composition series is built from simple groups by finitely many extensions, and Max-sn and Min-sn survive extensions.
@@ -351,7 +351,7 @@ Here the maximal member is taken among normal subgroups of $G$, not among normal
 
 **Comparing the two.** These are two ideas for the same half of part 1. Proof A rests on the refinement theorem of Schreier, through [[grp.series.refine-to-composition-series]], and gives more than the chain conditions: no chain of subnormal subgroups has more than $l + 1$ members. Proof B uses nothing about refinements, only Step 0 of the closure theorem, and gives the chain conditions without a bound. Proof B is the one that generalises: the same induction shows that a group with a composition series has any property that simple groups have and that passes to extensions. For chief series the analogue of Proof B inducts through the quotient by the last non-trivial term $N$ of a chief series: the only normal subgroups of $G$ inside $N$ are $1$ and $N$, and $G/N$ has a shorter chief series. It must use the weaker hypothesis in part 2 of the closure theorem, since a term of a chief series need not itself satisfy Max-n or Min-n (Exercise 16).
 
-<!-- unit: kind=proof id=grp.series.max-and-min-are-independent.proof-subgroups-of-z-and-of-the-prufer-group of=grp.series.max-and-min-are-independent check=none -->
+<!-- unit: kind=proof id=grp.series.max-and-min-are-independent.proof-subgroups-of-z-and-of-the-prufer-group of=grp.series.max-and-min-are-independent check=attacked -->
 **Proof of the independence theorem.**
 
 *Idea.* Both subgroup posets are known completely. In each, all but one element has finitely many elements on one side of it.
@@ -365,7 +365,7 @@ Here the maximal member is taken among normal subgroups of $G$, not among normal
 *Uses.* [[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).
 *Packaging.* Direct for parts 1 and 2; contrapositive for part 3. Part 3 says that the subgroup $\langle g \rangle \cong \mathbb{Z}$ fails Min, and Min passes to subgroups.
 
-<!-- unit: kind=proof id=grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase of=grp.series.endomorphisms-under-chain-conditions check=none -->
+<!-- unit: kind=proof id=grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase of=grp.series.endomorphisms-under-chain-conditions check=attacked -->
 **Proof A of the theorem on endomorphisms: the kernels of the powers increase, the images decrease.**
 
 *Idea.* The kernels of $f, f^2, f^3, \dots$ form an ascending sequence of normal subgroups, and the images a descending sequence of subgroups. At the step where the sequence stops, surjectivity (for kernels) or injectivity (for images) of a power of $f$ transfers the equality back to $f$ itself.
@@ -379,7 +379,7 @@ Write $f^k$ for the composite of $k$ copies of $f$, with $f^0$ the identity map.
 *Uses.* [[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].
 *Packaging.* Direct; the move is [[tech.iterate-until-the-chain-stabilises]]. Part 2 is part 1 with kernels and images, injective and surjective, ascending and descending exchanged ([[tech.dualise-the-statement]]); the one thing that does not survive the exchange is normality, since images are not normal.
 
-<!-- unit: kind=proof id=grp.series.endomorphisms-under-chain-conditions.proof-largest-kernel-with-the-same-quotient of=grp.series.endomorphisms-under-chain-conditions check=none -->
+<!-- unit: kind=proof id=grp.series.endomorphisms-under-chain-conditions.proof-largest-kernel-with-the-same-quotient of=grp.series.endomorphisms-under-chain-conditions check=attacked -->
 **Proof B of part 1: a largest normal subgroup whose quotient is still $G$.**
 
 *Idea.* Among the normal subgroups $K$ with $G/K \cong G$ take a maximal one. A surjective endomorphism with a non-trivial kernel, moved to $G/K$, would produce a larger one.
@@ -399,13 +399,13 @@ Now let $x \in L$. Since $\theta \circ \pi$ is surjective, $x = \theta(\pi(g))$ 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-which-groups-satisfy-max-and-min check=none -->
+<!-- unit: kind=example id=grp.series.eg-which-groups-satisfy-max-and-min check=attacked -->
 **Example (Max and Min in the standard abelian groups).** All groups here are abelian, so Max, Max-sn and Max-n are one condition, and so are the three forms of Min.
 
 - *Finite groups* satisfy both.
 - *$\mathbb{Z}$* satisfies Max and not Min ([[grp.series.max-and-min-are-independent]]).
 - *$\mathbb{Z}^n$, $n \ge 1$,* satisfies Max and not Min. For Max use induction on $n$: the subgroup $N$ of elements with last coordinate $0$ is isomorphic to $\mathbb{Z}^{n-1}$, and $\mathbb{Z}^n/N \cong \mathbb{Z}$ by the last coordinate; both satisfy Max, so $\mathbb{Z}^n$ does (part 1 of [[grp.series.chain-conditions-closure]]). It has elements of infinite order, so it fails Min.
-- *The Prüfer groups $\mathbb{Z}(p^\infty)$* satisfy Min and not Max. So does a direct product of finitely many Prüfer groups and a finite group, by the same induction for Min (Exercise 6).
+- *The Prüfer groups $\mathbb{Z}(p^\infty)$* satisfy Min and not Max. A product of finitely many Prüfer groups and a finite abelian group satisfies Min by induction (Exercise 6). If there is at least one Prüfer factor, the product fails Max because that factor fails Max.
 - *$\mathbb{Q}$* satisfies neither. It is not finitely generated ([[grp.foundations.q-not-finitely-generated]]), so it fails Max, and it has elements of infinite order, so it fails Min.
 - *$\mathbb{Z}[\tfrac12]$* satisfies neither: $\mathbb{Z} < \tfrac12\mathbb{Z} < \tfrac14\mathbb{Z} < \cdots$ ascends and $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ descends. Its subgroup $\mathbb{Z}$ satisfies Max and its quotient $\mathbb{Z}[\tfrac12]/\mathbb{Z} = \mathbb{Z}(2^\infty)$ satisfies Min. So an extension of a group with one condition by a group with the other can have neither; the closure theorem needs the same condition on both sides.
 - *$\mathbb{Q}/\mathbb{Z}$* satisfies neither. It contains $\mathbb{Z}(2^\infty)$, which fails Max, and Max passes to subgroups. For Min, let $p_1 < p_2 < \cdots$ be the primes and let $H_k$ be the set of elements of $\mathbb{Q}/\mathbb{Z}$ whose order is divisible by none of $p_1, \dots, p_k$. In an abelian group the order of $x + y$ divides the least common multiple of the orders of $x$ and $y$, and $-x$ has the order of $x$, so $H_k$ is a subgroup. Then $H_1 \ge H_2 \ge \cdots$, and $\overline{1/p_{k+1}}$, of order $p_{k+1}$, lies in $H_k$ and not in $H_{k+1}$.
@@ -413,12 +413,12 @@ Now let $x \in L$. Since $\theta \circ \pi$ is surjective, $x = \theta(\pi(g))$ 
 
 *Stated without proof.* An abelian group satisfies Min exactly when it is a direct sum of finitely many groups, each a Prüfer group or a finite cyclic group. An abelian group satisfies Max exactly when it is finitely generated (Exercise 6 proves this), and then it is a direct sum of finitely many cyclic groups ([[grp.abelian.finitely-generated-structure]]). An abelian group with both is finite (Exercise 14). For groups that are not abelian the last statement fails badly: for every sufficiently large prime $p$ there is an infinite group in which every subgroup other than $1$ and the group itself has order $p$ (the *Tarski monsters*, constructed by Ol'shanskii). Such a group satisfies Max and Min, since a strictly monotone sequence of its subgroups has at most three terms.
 
-<!-- unit: kind=example id=grp.series.eg-chain-conditions-in-the-infinite-dihedral-group check=none -->
+<!-- unit: kind=example id=grp.series.eg-chain-conditions-in-the-infinite-dihedral-group check=attacked -->
 **Example (the infinite dihedral group: Max without Min, not abelian).** Let $D_\infty$ be the group of maps of $\mathbb{Z}$ to itself generated by $t(x) = x + 1$ and $s(x) = -x$ ([[grp.zoo.infinite-dihedral]]). Its elements are the maps $x \mapsto \varepsilon x + k$ with $\varepsilon = \pm 1$ and $k \in \mathbb{Z}$: these form a group under composition containing $s$ and $t$, and $x \mapsto x + k$ is $t^k$ and $x \mapsto -x + k$ is $t^k s$. The translations $T = \langle t \rangle \cong \mathbb{Z}$ are the kernel of the homomorphism $x \mapsto \varepsilon x + k \ \mapsto\ \varepsilon$ onto $\lbrace \pm 1 \rbrace$, so $T \trianglelefteq D_\infty$ with quotient of order $2$.
 
 $T$ satisfies Max and so does the finite group $D_\infty/T$; by part 1 of [[grp.series.chain-conditions-closure]], $D_\infty$ satisfies Max. So every subgroup of $D_\infty$ is finitely generated, and every surjective endomorphism of $D_\infty$ is injective. $D_\infty$ does not satisfy Min, because $t$ has infinite order. It is not abelian: $st(x) = -x - 1$ and $ts(x) = -x + 1$.
 
-<!-- unit: kind=example id=grp.series.eg-chain-conditions-in-the-finitary-alternating-group check=none -->
+<!-- unit: kind=example id=grp.series.eg-chain-conditions-in-the-finitary-alternating-group check=attacked -->
 **Example (an infinite simple group: every condition on normal and subnormal subgroups, none on subgroups).** Let $S = \mathrm{FAlt}(\mathbb{N})$ be the group of permutations of $\mathbb{N}$ that move only finitely many points and are products of an even number of transpositions. It is simple ([[grp.permutations.finitary-alternating-group-simple]], [[grp.series.eg-infinite-simple-group]]).
 
 - The only subnormal subgroups of a simple group are $1$ and the group itself (first paragraph of Proof B of [[grp.series.composition-series-iff-chain-conditions]]). So $S$ satisfies Max-sn, Min-sn, Max-n and Min-n, and $S > 1$ is both a composition series and a chief series.
@@ -428,7 +428,7 @@ $T$ satisfies Max and so does the finite group $D_\infty/T$; by part 1 of [[grp.
 
 These claims are about $\mathrm{FAlt}(\mathbb{N})$, not about infinite simple groups in general: nothing here says that every infinite simple group has a subgroup like $W_1$.
 
-<!-- unit: kind=example id=grp.series.eg-two-generator-group-of-maps-of-q check=none -->
+<!-- unit: kind=example id=grp.series.eg-two-generator-group-of-maps-of-q check=attacked -->
 **Example (a two-generator group with Max-n, without Max and without Min-n).** Let $G$ be the group of maps of $\mathbb{Q}$ to itself generated by
 
 $$a(x) = 2x \qquad \text{and} \qquad b(x) = x + 1 ,$$
@@ -461,16 +461,16 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *7. A consequence.* By [[grp.series.endomorphisms-under-chain-conditions]], every surjective endomorphism of $G$ is injective, although $G$ has subgroups that are not finitely generated.
 
-<!-- unit: kind=false-statement id=grp.series.false-max-implies-min check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-max-implies-min check=attacked -->
 **False: "a group that satisfies Max satisfies Min."**
 
 *Why it is tempting.* Finite groups satisfy both, and the two conditions are mirror images of one another, so an argument for one looks as if it could be turned over.
 
 *Witness.* $\mathbb{Z}$: it satisfies Max, and $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ ([[grp.series.max-and-min-are-independent]]). The infinite dihedral group is a witness that is not abelian.
 
-*Where the argument fails.* Turning the subgroup poset of $\mathbb{Z}$ upside down gives a poset with the descending condition, but it is the subgroup poset of a different group ([[grp.order.false-acc-implies-dcc]]; Exercise 15 finds that group for the powers of a prime). Inside one group there is no operation that reverses inclusions of subgroups. The same failure shows in the pair: on $\mathbb{Z}$ doubling has constant kernels and strictly decreasing images, and nothing turns one sequence into the other.
+*Where the argument fails.* Turning the subgroup poset of $\mathbb{Z}$ upside down gives a poset with the descending condition, but it is the subgroup poset of a different group ([[grp.order.false-acc-implies-dcc]]; Exercise 15 finds that group for the powers of a prime). The full subgroup poset of $\mathbb{Z}$ has no order-reversing bijection to itself, because such a bijection would force Max and Min to agree. The same failure shows in the pair: on $\mathbb{Z}$ doubling has constant kernels and strictly decreasing images, and nothing turns one sequence into the other.
 
-<!-- unit: kind=false-statement id=grp.series.false-min-implies-max check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-min-implies-max check=attacked -->
 **False: "a group that satisfies Min satisfies Max."**
 
 *Why it is tempting.* In a group with Min every element has finite order, and "every element has finite order" sounds close to "finite". If moreover every proper subgroup is finite, it seems that nothing infinite is left to climb through.
@@ -479,7 +479,7 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *Where the argument fails.* The step from "every proper subgroup is finite" to "every ascending sequence stops" needs a bound on the orders of the terms, and there is none: the terms of an ascending sequence are finite, but their union is the whole group, which is not finitely generated. A group with Max must be finitely generated ([[grp.series.max-iff-subgroups-finitely-generated]]).
 
-<!-- unit: kind=false-statement id=grp.series.false-finitely-generated-implies-max check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-finitely-generated-implies-max check=attacked -->
 **False: "a finitely generated group satisfies Max."**
 
 *Why it is tempting.* A group with Max is finitely generated, and for abelian groups the converse holds: a finitely generated abelian group is a quotient of some $\mathbb{Z}^n$, which satisfies Max (Exercise 6). One expects a subgroup to need no more generators than the group.
@@ -488,7 +488,7 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *Where the argument fails.* For $\mathbb{Z}^n$ the proof of Max goes by extensions: a normal subgroup $\mathbb{Z}^{n-1}$ with Max and a quotient $\mathbb{Z}$ with Max. $G$ is also an extension with quotient $\mathbb{Z}$, but the normal subgroup is $A$, and being finitely generated does not pass from a group to the kernel of a homomorphism out of it. In $G$ the subgroup $A$ is generated by the conjugates of the single element $b$, and conjugation by $a^{-1}$ keeps producing new elements $\tau_{1/2}, \tau_{1/4}, \dots$; in an abelian group conjugates produce nothing new.
 
-<!-- unit: kind=false-statement id=grp.series.false-max-n-passes-to-normal-subgroups check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-max-n-passes-to-normal-subgroups check=attacked -->
 **False: "a normal subgroup of a group with Max-n satisfies Max-n."**
 
 *Why it is tempting.* Max and Max-sn pass to normal subgroups, by the argument "a chain in $N$ is a chain in $G$". The same sentence seems to apply to normal subgroups.
@@ -497,7 +497,7 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *Where the argument fails.* A normal subgroup of $A$ need not be normal in $G$, so a chain of normal subgroups of $A$ is not a chain of normal subgroups of $G$. Concretely, the terms $\tau_{2^{-j}\mathbb{Z}}$ of the ascending sequence in $A$ are normal in $A$, which is abelian, but $a^{-1} \tau_1 a = \tau_{1/2} \notin \tau_{\mathbb{Z}}$, so $\tau_{\mathbb{Z}}$ is not normal in $G$. Of all the subgroups of $A$, the group $G$ sees as normal subgroups only $1$ and the $\tau_{mR}$ with $m$ odd, and those do satisfy the ascending chain condition. For subnormal subgroups the sentence is correct, because subnormality is transitive; accordingly $G$ does not satisfy Max-sn.
 
-<!-- unit: kind=false-statement id=grp.series.false-both-conditions-on-normal-subgroups-imply-finite check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-both-conditions-on-normal-subgroups-imply-finite check=attacked -->
 **False: "a group that satisfies Max-n and Min-n is finite."**
 
 *Why it is tempting.* An abelian group with Max and Min is finite (Exercise 14), and in an abelian group Max-n and Min-n are Max and Min. A group with both conditions on normal subgroups has a chief series, a finite object.
@@ -506,7 +506,7 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *Where the argument fails.* The proof for abelian groups shows that each chief factor is finite: a chief factor of an abelian group is a simple abelian group, of prime order. In general a chief series of length $n$ says that $G$ is built in $n$ steps from chief factors, and says nothing about the size of a factor. The conditions on normal subgroups do not see inside a simple group at all.
 
-<!-- unit: kind=false-statement id=grp.series.false-endomorphism-theorem-with-the-conditions-exchanged check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-endomorphism-theorem-with-the-conditions-exchanged check=attacked -->
 **False: "in a group with Max every injective endomorphism is surjective, and in a group with Min every surjective endomorphism is injective."**
 
 *Why it is tempting.* It is the theorem on endomorphisms with the two conditions exchanged, and for finite groups all four statements hold, because an injective or surjective map from a finite set to itself is bijective.
@@ -515,7 +515,7 @@ each exactly once, and for odd positive $m, n$: $\ mR \subseteq nR$ exactly when
 
 *Where the argument fails.* An injective endomorphism has all its kernels trivial, so the ascending sequence of kernels is constant from the start and Max has nothing to act on. The sequence that moves is the descending sequence of images, $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$, and Max does not control descending sequences. Likewise for a surjective endomorphism and Min.
 
-<!-- unit: kind=false-statement id=grp.series.false-injective-endomorphism-is-surjective-under-min-sn check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-injective-endomorphism-is-surjective-under-min-sn check=attacked -->
 **False: "in a group with Min-sn every injective endomorphism is surjective."**
 
 *Why it is tempting.* Part 1 of the theorem on endomorphisms needs the ascending condition only on normal subgroups. One expects part 2 to need the descending condition only on normal, or at most subnormal, subgroups.
@@ -530,7 +530,7 @@ So $f(\sigma)$ acts on $\lbrace 2, 3, \dots \rbrace$ as $\sigma$ acts on $\lbrac
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.01 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.01 form=compute marking=rule level=1 check=attacked -->
 **Exercise 1.** For each group, say whether it satisfies Max and whether it satisfies Min.
 
 (a) $C_{12}$  (b) $\mathbb{Z}^2$  (c) $\mathbb{Q}$  (d) $\mathbb{Z}(3^\infty)$  (e) $D_\infty$  (f) $\mathbb{Z}[\tfrac12]$  (g) $\mathbb{Q}/\mathbb{Z}$  (h) $\mathbb{Z} \times \mathbb{Z}(2^\infty)$  (i) $\mathbb{Z}(2^\infty) \times \mathbb{Z}(3^\infty)$  (j) $S_3 \times \mathbb{Z}$
@@ -550,7 +550,7 @@ Three facts decide every case: Max and Min pass to subgroups and to extensions (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.**
 
 (a) How many subgroups of $\mathbb{Z}$ contain $360\mathbb{Z}$?
@@ -577,7 +577,7 @@ Three facts decide every case: Max and Min pass to subgroups and to extensions (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.03 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.03 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 3.** The lines below, in some order, prove: *in a group $G$ that satisfies Min, every subgroup $H \ne 1$ contains a subgroup of prime order.* Put the lines of the proof in order. Two lines do not belong.
 
 - **A.** Then $x$ has finite order $n > 1$: if $x$ had infinite order, $\langle x^2 \rangle$ would be a non-trivial subgroup of $H$ properly contained in $\langle x \rangle = M$.
@@ -602,7 +602,7 @@ B sets up the family and E applies Min to it in the minimal-member form. D needs
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness.
 
 (a) In a group that satisfies Min, every element has finite order.
@@ -639,7 +639,7 @@ B sets up the family and E applies Min to it in the minimal-member form. D needs
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** For a subset $X$ of a group $G$, let $\langle X \rangle^G$ be the smallest normal subgroup of $G$ containing $X$. Prove that $G$ satisfies Max-n if and only if every normal subgroup of $G$ is $\langle X \rangle^G$ for some finite set $X$. In the group $G = \langle a, b \rangle$ of [[grp.series.eg-two-generator-group-of-maps-of-q]], find a finite $X$ with $\langle X \rangle^G = A$.
 
 <details>
@@ -647,7 +647,7 @@ B sets up the family and E applies Min to it in the minimal-member form. D needs
 
 *Max-n gives finite sets.* Let $N \trianglelefteq G$, and let $\mathcal{F}$ be the set of subgroups $\langle X \rangle^G$ with $X$ a finite subset of $N$. Each is a normal subgroup of $G$ contained in $N$, because $N$ is a normal subgroup containing $X$; and $\mathcal{F}$ is not empty, since $\langle \emptyset \rangle^G = 1$. By Max-n, $\mathcal{F}$ has a maximal member $M = \langle X \rangle^G$. If $M \ne N$, take $x \in N \setminus M$. Then $\langle X \cup \lbrace x \rbrace \rangle^G$ is a member of $\mathcal{F}$; it contains $M$, because it is a normal subgroup containing $X$; and it contains $x \notin M$. That contradicts the maximality of $M$. So $N = \langle X \rangle^G$.
 
-*Finite sets give Max-n.* Let $N_1 \le N_2 \le \cdots$ be normal subgroups of $G$ and $U$ their union. $U$ is a normal subgroup of $G$ (parts 1 and 2 of [[grp.order.union-of-chain-of-subgroups]]). By hypothesis $U = \langle x_1, \dots, x_k \rangle^G$. Each $x_j$ lies in some $N_{i_j}$; let $n$ be the largest $i_j$. Then $N_n$ is a normal subgroup of $G$ containing every $x_j$, so $U \le N_n$, and $N_i = N_n$ for $i \ge n$.
+*Finite sets give Max-n.* Let $N_1 \le N_2 \le \cdots$ be normal subgroups of $G$ and $U$ their union. $U$ is a normal subgroup of $G$ (parts 1 and 2 of [[grp.order.union-of-chain-of-subgroups]]). By hypothesis $U = \langle x_1, \dots, x_k \rangle^G$. Each $x_j$ lies in some $N_{i_j}$. Let $n$ be the largest $i_j$, or take $n = 1$ when $k = 0$. Then $N_n$ is a normal subgroup of $G$ containing every $x_j$, so $U \le N_n$, and $N_i = N_n$ for $i \ge n$.
 
 *The example.* $X = \lbrace b \rbrace$. The normal subgroup $\langle b \rangle^G$ contains $a^k b a^{-k} = \tau_{2^k}$ for every $k \in \mathbb{Z}$, and these generate $A$ (point 1 of the example); and $A$ is a normal subgroup containing $b$. So $A = \langle b \rangle^G$: the subgroup $A$ is not finitely generated as a group, and is generated as a normal subgroup by one element.
 
@@ -657,7 +657,7 @@ B sets up the family and E applies Min to it in the minimal-member form. D needs
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.**
 
 (a) Show that a direct product $G \times H$ satisfies Max if and only if $G$ and $H$ both do, and the same for Min.
@@ -681,7 +681,7 @@ Commutativity is used twice: for $\varphi$ to be a homomorphism, and, through it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.07 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.07 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $N \trianglelefteq G$ and let $H \le K$ be subgroups of $G$ with $H \cap N = K \cap N$ and $HN = KN$. The proof that $H = K$ is the line
 
 $$K \ =\ K \cap KN \ =\ K \cap HN \ =\ \underline{\qquad\quad} \ =\ H(H \cap N) \ =\ H .$$
@@ -705,7 +705,7 @@ $$K \ =\ K \cap KN \ =\ K \cap HN \ =\ \underline{\qquad\quad} \ =\ H(H \cap N) 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims to show that if $G$ satisfies Max-n and $N \trianglelefteq G$, then $N$ satisfies Max-n. Exactly one step is wrong. Which, and why? Give a group of order $8$ in which the wrong step fails.
 
 > (1) Let $N_1 \le N_2 \le \cdots$ be an ascending sequence of normal subgroups of $N$.
@@ -729,7 +729,7 @@ The claim itself is false ([[grp.series.false-max-n-passes-to-normal-subgroups]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.09 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.09 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 9.** Find each of the following, or show that none exists.
 
 (a) A group that is not abelian, satisfies Max and does not satisfy Min.
@@ -763,7 +763,7 @@ The claim itself is false ([[grp.series.false-max-n-passes-to-normal-subgroups]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $H$ be a subgroup of a group $G$ and $g \in G$ with $gHg^{-1} \le H$.
 
 (a) Show that if $G$ satisfies Max, then $gHg^{-1} = H$.
@@ -787,7 +787,7 @@ For each $u \in G$, the map $X \mapsto uXu^{-1}$ sends subgroups to subgroups an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.**
 
 (a) Prove that a group which has a composition series all of whose factors are finite is finite.
@@ -811,7 +811,7 @@ The answer to the question is no. If $G$ only has a chief series, then $G$ satis
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $G = \langle a, b \rangle$ be the group of maps of $\mathbb{Q}$ generated by $a(x) = 2x$ and $b(x) = x + 1$, with the notation $[k, r]$ for $x \mapsto 2^k x + r$, $\ \tau_r = [0, r]$, $\ R = \mathbb{Z}[\tfrac12]$ and $A = \tau_R$ of [[grp.series.eg-two-generator-group-of-maps-of-q]].
 
 (a) Write $a^{-1} b a$, $\ b a b^{-1} a^{-1}$ and $(ab)^3$ in the form $[k, r]$.
@@ -838,7 +838,7 @@ The answer to the question is no. If $G$ only has a chief series, then $G$ satis
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Prove that a group $G$ satisfies Max if and only if every countable subgroup of $G$ satisfies Max, and that the same holds for Min. (A set is countable if it is finite or its elements can be listed as $x_1, x_2, x_3, \dots$.)
 
 <details>
@@ -858,7 +858,7 @@ For Max more is true: by [[grp.series.max-iff-subgroups-finitely-generated]], $G
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G$ be a group with a subnormal series $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$ all of whose factors $G_i/G_{i+1}$ are abelian.
 
 (a) Prove that $G$ satisfies Max if and only if $G$ has a subnormal series all of whose factors are cyclic.
@@ -884,7 +884,7 @@ Commutativity is used in the reordering. Without it, finitely many elements of f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** The pair suggests that the subgroups of $\mathbb{Z}$ and of a Prüfer group are mirror images. Find out how far this goes.
 
 (a) In $C_{12}$, list the subgroups and find a bijection of the set of subgroups to itself that reverses inclusions. Does every finite cyclic group have one?
@@ -921,7 +921,7 @@ The map $p^k\mathbb{Z} \mapsto L_k$, $\ \lbrace 0 \rbrace \mapsto \mathbb{Z}(p^\
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chain-conditions.16 form=example-hunt marking=rule level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chain-conditions.16 form=example-hunt marking=rule level=4 check=attacked -->
 **Exercise 16.** Find a group that has a chief series and no composition series. Deduce that Max-n and Min-n do not pass to normal subgroups, and that Max-n does not imply Max-sn, nor Min-n Min-sn.
 
 <details>
@@ -990,7 +990,7 @@ Exercises 2, 8, 11, 12 (a) to (c) and 13 use no registry technique. Exercise 16 
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked exact affine identities, finite Prüfer layers and finite alternating-group modules in `lessons/audit/cas/sage/chain_conditions.py`. Corrected the product example, the scope of the order-reversal claim and the empty-generator case in Exercise 5. The infinite-group results are checked by their proofs.
 
 **Script.** `checks/chain_conditions.py` is plain Python with exact rational arithmetic (`fractions`) and its own permutation arithmetic. Most of this lesson is about infinite groups, which a script cannot hold; the script works in finite windows and finite quotients, and says so line by line. It asserts:
 

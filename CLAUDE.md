@@ -4,7 +4,7 @@
 
 Since 29 November 2026 the project is in a research phase. Until this notice is removed, it overrides the rest of this file wherever the two disagree.
 
-- **Do not take a job.** All jobs are retired (`jobs/retired/`). Do not write or edit nodes, courses, viewpoints, the schema or the site.
+- **Do not take a job.** All jobs are retired (`jobs/retired/`). Do not write or edit nodes, courses, viewpoints or the schema.
 - **Read `docs/vision/vision-statement.md` before anything else.** It says what is fixed, what is a hypothesis, which fields are in scope, and how the research runs.
 - **Work only the research task named in your prompt or ticket.** If you were given none, ask the owner what they want.
 - **Research reports live in `docs/research/`.** Each must meet the four criteria under "What every report must meet" in the vision statement.
@@ -47,8 +47,6 @@ python3 tools/gen_anchor_check.py      # regenerates lean/Arche/Anchors.lean
 ```
 
 Fix every error, and fix the warnings your change introduced.
-
-The website (`site/`) is generated from `graph/` at build time. Never edit `site/` to change content; change the graph.
 
 ## The PR
 

@@ -116,7 +116,7 @@ connections:
     reason: One 3-cycle in a normal subgroup of A_n gives all of them because any two are conjugate by an even permutation when n is at least 5.
 checks:
   scripts: [checks/a5_simple.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 3, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # $A_5$ is simple
@@ -125,7 +125,7 @@ Throughout, $A_5$ is the group of the $60$ even permutations of the points $1, 2
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-a5-class-sums-in-a4-and-a5 check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-a5-class-sums-in-a4-and-a5 check=attacked,script -->
 **Fitting classes together into a normal subgroup, in $A_4$ and in $A_5$.**
 
 A normal subgroup contains, with each of its elements, every conjugate of that element. So it is made of whole conjugacy classes, one of which is the class $\lbrace e \rbrace$, and its order divides the order of the group ([[grp.permutations.normal-iff-union-of-classes]]).
@@ -159,22 +159,22 @@ In both groups the method is the same: a normal subgroup is a union of classes c
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.permutations.a5-simple check=script -->
+<!-- unit: kind=theorem id=grp.permutations.a5-simple check=attacked,script -->
 **Theorem ($A_5$ is simple).** The only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$. Since $A_5$ has $60$ elements, it is not trivial, so $A_5$ is a simple group.
 
-<!-- unit: kind=theorem id=grp.permutations.normal-subgroup-containing-a-3-cycle check=none -->
+<!-- unit: kind=theorem id=grp.permutations.normal-subgroup-containing-a-3-cycle check=attacked -->
 **Lemma (a normal subgroup containing a $3$-cycle).** Let $n \ge 5$ and let $N$ be a normal subgroup of $A_n$. If $N$ contains a $3$-cycle, then $N = A_n$.
 
 The hypothesis $n \ge 5$ is what the proof below needs. The conclusion also holds for $n = 3$, because a $3$-cycle generates $A_3$, and for $n = 4$, by another argument (Exercise 3(c)); for $n \le 2$ there are no $3$-cycles.
 
-<!-- unit: kind=theorem id=grp.permutations.orders-in-a-quotient check=none -->
+<!-- unit: kind=theorem id=grp.permutations.orders-in-a-quotient check=attacked -->
 **Lemma (elements of order coprime to the index).** Let $N$ be a normal subgroup of a group $G$ with finite index $d = [G:N]$, and let $x \in G$ have finite order $k$. If $\gcd(k, d) = 1$, then $x \in N$.
 
 Consequently, if $p$ is a prime that does not divide $d$, then $N$ contains every element of $G$ whose order is a power of $p$. If moreover $G$ is finite, then $N$ contains every subgroup of $G$ whose order is a power of $p$, and $|N|$ is divisible by the highest power of $p$ that divides $|G|$.
 
 Only the index of $N$ and the order of $x$ need to be finite. Normality cannot be dropped: the subgroup $H = \lbrace e, (1\,2) \rbrace$ of $S_3$ has index $3$, the element $(1\,3)$ has order $2$, which is coprime to $3$, and $(1\,3) \notin H$.
 
-<!-- unit: kind=theorem id=grp.permutations.a5-census check=script -->
+<!-- unit: kind=theorem id=grp.permutations.a5-census check=attacked,script -->
 **Proposition (the census of $A_5$).**
 
 1. $A_5$ has $1$ element of order $1$, $15$ of order $2$ (the double transpositions), $20$ of order $3$ (the $3$-cycles) and $24$ of order $5$ (the $5$-cycles), and no element of any other order.
@@ -185,7 +185,7 @@ Only the index of $N$ and the order of $x$ need to be finite. Normality cannot b
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.normal-subgroup-containing-a-3-cycle.proof-conjugate-then-generate of=grp.permutations.normal-subgroup-containing-a-3-cycle check=none -->
+<!-- unit: kind=proof id=grp.permutations.normal-subgroup-containing-a-3-cycle.proof-conjugate-then-generate of=grp.permutations.normal-subgroup-containing-a-3-cycle check=attacked -->
 **Proof of the lemma on $3$-cycles.**
 
 *Idea.* One $3$-cycle in a normal subgroup brings all of its conjugates with it. For $n \ge 5$ those are all the $3$-cycles, and the $3$-cycles generate $A_n$.
@@ -199,7 +199,7 @@ $N$ is a subgroup, so it contains every product of $3$-cycles. Every element of 
 
 *Where $n \ge 5$ is used.* Only in the first step. The even conjugator of [[grp.permutations.three-cycles-conjugate-in-an]] is found by taking any conjugator and, if it is odd, multiplying it by a transposition of two points that the $3$-cycle fixes; that needs two points outside the $3$-cycle, so five points in all. In $A_4$ the eight $3$-cycles form two classes, and the step fails as stated, although the conclusion of the lemma is still true there (Exercise 3(c)).
 
-<!-- unit: kind=proof id=grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both of=grp.permutations.orders-in-a-quotient check=none -->
+<!-- unit: kind=proof id=grp.permutations.orders-in-a-quotient.proof-the-order-of-the-image-divides-both of=grp.permutations.orders-in-a-quotient check=attacked -->
 **Proof A of the lemma on orders: look at the coset $xN$ in $G/N$.**
 
 *Idea.* The order of the coset $xN$, as an element of the quotient group, divides the order of $x$ and also divides the order of the quotient group. Two coprime numbers have only $1$ as a common divisor.
@@ -216,7 +216,7 @@ So $t$ is a common divisor of $k$ and $d$. Since $\gcd(k, d) = 1$, $t = 1$. That
 *Uses.* [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].
 *Packaging.* Direct. The move is [[tech.work-in-a-quotient]] followed by [[tech.squeeze-by-coprime-divisibility]].
 
-<!-- unit: kind=proof id=grp.permutations.orders-in-a-quotient.proof-count-the-cosets-inside-the-product of=grp.permutations.orders-in-a-quotient check=none -->
+<!-- unit: kind=proof id=grp.permutations.orders-in-a-quotient.proof-count-the-cosets-inside-the-product of=grp.permutations.orders-in-a-quotient check=attacked -->
 **Proof B of the lemma on orders, for finite $G$: count the cosets of $N$ inside $\langle x \rangle N$.**
 
 *Idea.* The subgroup $\langle x \rangle N$ is made of some of the cosets of $N$. Their number divides the order of $x$, by the product formula, and divides the index of $N$, by the tower law.
@@ -233,7 +233,7 @@ Since $\gcd(k, d) = 1$, $t = 1$. So $HN = N$, and $x \in H \subseteq HN = N$. $\
 
 **Comparing the two proofs of the lemma.** They are one idea in two packagings. The number $t$ is the same in both: the cosets of $N$ inside $\langle x \rangle N$ are the powers of $xN$, so $[\langle x \rangle N : N]$ is the order of $xN$ in $G/N$. Proof A is shorter and needs only the index of $N$ and the order of $x$ to be finite. Proof B needs $G$ finite, because it uses the product formula for orders, but it never forms the quotient group, and it shows what normality was used for: only to make $\langle x \rangle N$ a subgroup. So Proof B gives a slightly more general statement: if $N$ is any subgroup of a finite group $G$, and $\langle x \rangle N = N \langle x \rangle$, and the order of $x$ is coprime to $[G:N]$, then $x \in N$. In the witness with $S_3$ under the statement, $\langle (1\,3) \rangle H$ has four elements and is not a subgroup.
 
-<!-- unit: kind=proof id=grp.permutations.a5-census.proof-count-by-cycle-type-and-share-out of=grp.permutations.a5-census check=script -->
+<!-- unit: kind=proof id=grp.permutations.a5-census.proof-count-by-cycle-type-and-share-out of=grp.permutations.a5-census check=attacked,script -->
 **Proof of the census.**
 
 *Idea.* Count the elements by cycle type. Then share the elements of each order out among the subgroups that can contain them: a subgroup of prime order $p$ uses up $p - 1$ elements of order $p$, and two different ones overlap only in $e$.
@@ -251,7 +251,7 @@ It remains to show that every subgroup $Q$ of order $4$ is one of the $V_i$. The
 *Uses.* [[grp.permutations.eg-alternating-a5-by-type]], [[grp.permutations.order-from-cycle-type]], [[grp.cosets.prime-order-cyclic]], [[grp.permutations.klein-four-in-s4]], [[grp.permutations.conjugation-relabels]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: a count, then a sharing out. The move is [[tech.count-elements-by-order]].
 
-<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-add-up-class-sizes of=grp.permutations.a5-simple check=script -->
+<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-add-up-class-sizes of=grp.permutations.a5-simple check=attacked,script -->
 **Proof A that $A_5$ is simple: add up class sizes.**
 
 *Idea.* A normal subgroup is a union of conjugacy classes that includes $\lbrace e \rbrace$, and its order divides $60$. No sum of $1$ with some of $15, 20, 12, 12$ divides $60$, except $1$ and $60$.
@@ -269,7 +269,7 @@ $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60$$
 *Uses.* [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].
 *Packaging.* Direct: a finite list of candidates, all but two excluded by arithmetic. The move is [[tech.build-normal-subgroups-from-classes]].
 
-<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-force-a-3-cycle of=grp.permutations.a5-simple check=script -->
+<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-force-a-3-cycle of=grp.permutations.a5-simple check=attacked,script -->
 **Proof B that $A_5$ is simple: force a $3$-cycle.**
 
 *Idea.* Start from any element $x \ne e$ of a normal subgroup $N$. For a well-chosen $3$-cycle $g$, the element $g x g^{-1} x^{-1}$ lies in $N$ and is a $3$-cycle. Then the lemma on $3$-cycles finishes.
@@ -307,7 +307,7 @@ In every case $N$ contains a $3$-cycle. By [[grp.permutations.normal-subgroup-co
 *Uses.* [[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].
 *Packaging.* Direct, by cases on the cycle type of one element. The moves are [[tech.commutate-to-shrink-support]] (the element $g x g^{-1} x^{-1}$ moves three points, where $x$ moved four or five) and then [[tech.catch-one-generator-and-conjugate]].
 
-<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-orders-in-the-quotient of=grp.permutations.a5-simple check=script -->
+<!-- unit: kind=proof id=grp.permutations.a5-simple.proof-orders-in-the-quotient of=grp.permutations.a5-simple check=attacked,script -->
 **Proof C that $A_5$ is simple: count elements of orders $5$, $3$ and $2$.**
 
 *Idea.* For each prime $p$, a normal subgroup $N$ either has index divisible by $p$ or contains every element of order $p$. There are $24$, $20$ and $15$ elements of orders $5$, $3$ and $2$, too many to fit into a small subgroup, and the index cannot be divisible by too much.
@@ -339,15 +339,15 @@ So $m = 1$ in Case 3, and $N = \lbrace e \rbrace$. The three cases cover all pos
 
 **Comparing the three proofs.** These are three different ideas.
 
-- *What each uses.* Proof A uses the complete list of class sizes of $A_5$, including the fact that the $24$ five-cycles split into two classes of $12$, which is the delicate part of [[grp.permutations.classes-of-a5]]. (The arithmetic gives the same verdict if the $24$ five-cycles are counted as one block: the totals are then $1, 16, 21, 25, 36, 40, 45, 60$, and again only $1$ and $60$ divide $60$. So the verdict does not depend on whether the five-cycles form one class or two classes of equal size. The proof still needs that the $15$ double transpositions form a single class of $A_5$ and that the $20$ three-cycles do.) Proof B uses no class sizes at all: it needs how to conjugate by relabelling, that the $3$-cycles are conjugate in $A_5$, and that they generate. Proof C uses only how many elements have each order, and that no element other than $e$ commutes with everything; it never asks which elements are conjugate.
-- *What each shows that the others hide.* Proof A shows that simplicity of $A_5$ can be read off from five numbers. Proof B is constructive: from any $x \ne e$ it writes down a $3$-cycle as a product of two conjugates of $x^{\pm 1}$, and so shows how the whole group is rebuilt from any one of its elements (Exercise 9). Proof C shows how little of $A_5$ is used: any group of order $60$ with $24$ elements of order $5$, $20$ of order $3$, $15$ of order $2$ and trivial centre is simple by the same argument (Exercise 19).
+- *What each uses.* Proof A uses the complete list of class sizes of $A_5$, including the fact that the $24$ five-cycles split into two classes of $12$, which is the delicate part of [[grp.permutations.classes-of-a5]]. (The arithmetic gives the same verdict if the $24$ five-cycles are counted as one block, as justified in [[grp.permutations.eg-a5-table-of-class-sums]]: the totals are then $1, 16, 21, 25, 36, 40, 45, 60$, and again only $1$ and $60$ divide $60$. So the verdict does not depend on whether the five-cycles form one class or two classes of equal size. The proof still needs that the $15$ double transpositions form a single class of $A_5$ and that the $20$ three-cycles do.) Proof B uses no class sizes at all: it needs how to conjugate by relabelling, that the $3$-cycles are conjugate in $A_5$, and that they generate. Proof C uses only how many elements have each order, and that no element other than $e$ commutes with everything; it never asks which elements are conjugate.
+- *What each shows that the others hide.* Proof A shows that simplicity of $A_5$ can be read off from five numbers. Proof B is constructive: from any $x \ne e$ it produces a $3$-cycle. If $x$ is already a $3$-cycle it uses $x$ itself, and otherwise it uses the product of a conjugate of $x$ and $x^{-1}$, and so shows how the whole group is rebuilt from any one of its elements (Exercise 9). Proof C shows how little of $A_5$ is used: any group of order $60$ with $24$ elements of order $5$, $20$ of order $3$, $15$ of order $2$ and trivial centre is simple by the same argument (Exercise 19).
 - *Which generalises.* Proof B is the one that extends to $A_n$ for every $n \ge 5$: for larger $n$ there are more cycle types to treat, and the same commutator handles them ([[grp.permutations.an-simple]]). Proof A works for each $n$ separately as long as the class sizes are known and the arithmetic happens to leave no candidate, as it does for $n = 6$ and $n = 7$ (Exercise 17); it gives no reason why it should keep working. Proof C is the model for arguments about groups of a given order that are not given as permutation groups ([[grp.sylow.simple-of-order-60]]); for $A_6$ the counting alone no longer finishes (Exercise 17).
 
 A fourth proof, which sees a non-trivial normal subgroup of $A_5$ as a group that must move every point to every other, is [[grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive]], in a later lesson.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-table-of-class-sums check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-table-of-class-sums check=attacked,script -->
 **Example (the table of sums for $A_5$).** The classes of $A_5$ other than $\lbrace e \rbrace$ have sizes $15$ (double transpositions), $20$ (three-cycles), $12$ and $12$ (five-cycles). Each row gives a choice of classes to add to $\lbrace e \rbrace$ and the resulting total. A row with a single $12$ stands for two choices, one for each class of five-cycles.
 
 | Classes added to the identity | Total | Divides $60$? |
@@ -369,7 +369,7 @@ The sixteen choices give twelve different totals, and only the first and the las
 
 *A remark on the two classes of five-cycles.* The rows with a single $12$ could have been left out for another reason. If $x$ is a five-cycle, then $x$ and $x^2$ lie in different classes of $A_5$ ([[grp.permutations.classes-of-a5]]), and a subgroup that contains $x$ contains $x^2$. So a normal subgroup contains both classes of five-cycles or neither. With the five-cycles treated as one block of $24$, the totals are $1, 16, 21, 25, 36, 40, 45, 60$, and again only $1$ and $60$ divide $60$.
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-three-cycle-from-a-double-transposition check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-three-cycle-from-a-double-transposition check=attacked,script -->
 **Example (a $3$-cycle from $(1\,2)(3\,4)$).** Let $x = (1\,2)(3\,4)$ and $g = (1\,2\,5)$. Applying $g$ to the entries of $x$ gives
 
 $$g x g^{-1} = (2\,5)(3\,4) .$$
@@ -380,7 +380,7 @@ $$x \cdot g x g^{-1} = (1\,2)(3\,4)(2\,5)(3\,4) = (1\,2)(2\,5) = (1\,2\,5), \qqu
 
 Either product is a $3$-cycle, and both lie in every normal subgroup of $A_5$ that contains $x$. The second product is the element $g x g^{-1} x^{-1}$ of Proof B, because $x^{-1} = x$. The fifth point is essential: $g$ had to move a point of $x$ to the point that $x$ fixes.
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-three-cycle-from-a-5-cycle check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-three-cycle-from-a-5-cycle check=attacked,script -->
 **Example (a $3$-cycle from $(1\,2\,3\,4\,5)$).** Let $x = (1\,2\,3\,4\,5)$ and $g = (1\,2\,3)$. Applying $g$ to the entries of $x$,
 
 $$g x g^{-1} = (2\,3\,1\,4\,5) = (1\,4\,5\,2\,3), \qquad x^{-1} = (1\,5\,4\,3\,2) .$$
@@ -393,7 +393,7 @@ So $g x g^{-1} x^{-1} = (1\,2\,4)$.
 
 *Why the answer moves so few points.* Group the same product the other way: $g x g^{-1} x^{-1} = g \cdot (x g^{-1} x^{-1})$. The second factor is a conjugate of $g^{-1} = (1\,3\,2)$; applying $x$ to its entries gives $x g^{-1} x^{-1} = (2\,4\,3)$. So the product is $(1\,2\,3)(2\,4\,3)$, a product of two $3$-cycles, which can move at most the points $1, 2, 3, 4$ whatever $x$ does to the rest. Here it moves three of them. Reading the product as $(g x g^{-1}) x^{-1}$ shows that it lies in every normal subgroup containing $x$; reading it as $g (x g^{-1} x^{-1})$ shows that it moves few points. This double reading is stated in general in [[grp.permutations.commutator-shrinks-support]].
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-census-of-subgroups check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-census-of-subgroups check=attacked,script -->
 **Example (the $21$ subgroups of the census, written out).**
 
 *Order $5$.* Let $P = \langle x \rangle$ be a subgroup of order $5$. The four powers $x, x^2, x^3, x^4$ are five-cycles, and they send the point $1$ to four different points: if $x^j(1) = x^k(1)$ with $1 \le k < j \le 4$, then the five-cycle $x^{j-k}$ would fix $1$. So exactly one element of $P$ sends $1$ to $2$. The five-cycles sending $1$ to $2$ are $(1\,2\,a\,b\,c)$ with $a, b, c$ the points $3, 4, 5$ in some order, six in all. So the six subgroups of order $5$ are generated by
@@ -412,7 +412,7 @@ V_5 &= \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace . &&
 
 None of these $21$ subgroups is normal in $A_5$, by the theorem. For the $V_i$ this can be seen directly: by [[grp.permutations.conjugation-relabels]], conjugating a double transposition that fixes $i$ by $g$ gives a double transposition that fixes $g(i)$, so $g V_i g^{-1} = V_{g(i)}$, and some $g \in A_5$ moves $i$.
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-where-the-proofs-stop-for-a4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-where-the-proofs-stop-for-a4 check=attacked,script -->
 **Example (where each proof stops for $A_4$).** $A_4$ is not simple ([[grp.permutations.a4-not-simple]]), so each of the three proofs must break when the five points are replaced by four. Here is the place in each.
 
 *Proof A.* The class sizes are $1, 3, 4, 4$, and the total $1 + 3 = 4$ divides $12$. The arithmetic leaves a candidate, and the candidate $V$ is a subgroup.
@@ -421,7 +421,7 @@ None of these $21$ subgroups is normal in $A_5$, by the theorem. For the $V_i$ t
 
 *Proof C.* $A_4$ has $3$ elements of order $2$ and $8$ of order $3$. Let $N$ be normal of order $m$ and index $d = 12 / m$. If $3$ does not divide $d$, then $N$ contains the eight elements of order $3$, so $m \ge 9$ and $m = 12$. If $3$ divides $d$, then $m$ divides $4$. The value $m = 2$ is excluded as in Proof C: the argument given there for a central element needs only two points besides $a$ and $b$, and four points supply them. For $m = 4$ the index is $3$, which is odd, so $N$ contains the three elements of order $2$; that requires $m \ge 4$, which is no contradiction. Three involutions and the identity fit exactly, and they are $V$. In $A_5$ the corresponding count was $15 + 1 > 4$.
 
-<!-- unit: kind=example id=grp.permutations.eg-a5-s5-is-not-simple check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-a5-s5-is-not-simple check=attacked,script -->
 **Non-example ($S_5$ is not simple, and where the argument of Proof B leads there).** $A_5$ is a normal subgroup of $S_5$ of index $2$ ([[grp.permutations.alternating-group]]), so $S_5$ is not simple. Run the argument of Proof B inside $S_5$ to see what it does give.
 
 Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $S_5$ and let $x \in N$, $x \ne e$.
@@ -431,7 +431,7 @@ Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $S_5$ and let $x \in N$, $
 
 So $N$ contains a $3$-cycle. All $3$-cycles are conjugate in $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $N$ contains them all, and they generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]). Hence $A_5 \subseteq N$, and $|N|$ is a multiple of $60$ dividing $120$: $N = A_5$ or $N = S_5$. The argument ends at $A_5$, not at $S_5$, because everything it constructs is a product of $3$-cycles. The normal subgroups of $S_5$ are therefore $\lbrace e \rbrace$, $A_5$ and $S_5$; Exercise 15 reaches the same list another way.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-simple-means-no-proper-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-simple-means-no-proper-subgroups check=attacked,script -->
 **False: "a simple group has no subgroups other than itself and the trivial subgroup."**
 
 *Why it is tempting.* The word suggests a group with no parts. For abelian groups the statement is true: an abelian simple group has prime order ([[grp.homs.simple-abelian]]), and a group of prime order has no other subgroups.
@@ -446,7 +446,7 @@ $$\begin{aligned}
 
 *Where the argument fails.* Simplicity restricts the *normal* subgroups only. A subgroup $H$ is normal when $g H g^{-1} = H$ for every $g$, and none of the subgroups above passes that test. For instance, conjugating $(1\,2\,3)$ by $(1\,2)(3\,4)$ gives $(2\,1\,4) = (1\,4\,2)$, which is not in $\langle (1\,2\,3) \rangle$. The same false statement, with $A_5$ again as the witness, is [[grp.homs.false-simple-has-no-subgroups]].
 
-<!-- unit: kind=false-statement id=grp.permutations.false-a5-has-a-subgroup-of-order-30 check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-a5-has-a-subgroup-of-order-30 check=attacked,script -->
 **False: "$A_5$ has a subgroup of each order dividing $60$."**
 
 *Why it is tempting.* Subgroups of orders $1, 2, 3, 4, 5, 6, 10, 12$ and $60$ have just been listed, and Lagrange's theorem says that the order of a subgroup divides $60$; it is natural to read it backwards.
@@ -455,7 +455,7 @@ $$\begin{aligned}
 
 *Where the argument fails.* Lagrange's theorem goes in one direction only: the order of a subgroup divides the order of the group, and nothing says that every divisor occurs. $A_4$, with no subgroup of order $6$, is the smallest group in which a divisor is missed ([[grp.permutations.a4-no-subgroup-of-order-6]]). In $A_5$ the divisors $15$ and $20$ are missed as well; that needs other tools and is proved in [[grp.permutations.subgroups-of-a5]]. The check script lists all $59$ subgroups of $A_5$ and finds exactly the orders $1, 2, 3, 4, 5, 6, 10, 12, 60$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p check=attacked,script -->
 **False: "if a prime $p$ divides the order of a normal subgroup $N$ of a finite group, then $N$ contains every element of order $p$" (the lemma on orders with the wrong divisibility condition).**
 
 *Why it is tempting.* Proof C used the lemma in the form "$N$ contains all $24$ elements of order $5$", and in that proof $5$ did divide $|N|$. It is easy to remember the condition as one on $|N|$.
@@ -464,7 +464,7 @@ $$\begin{aligned}
 
 *Where the argument fails.* The condition in [[grp.permutations.orders-in-a-quotient]] is that $p$ does not divide the *index* $[G:N]$. Here the index is $2$. In Proof A of the lemma, the order of the coset $(1\,3)(2\,4)N$ divides $2$ (the order of the element) and divides $2$ (the index), and nothing forces it to be $1$; in fact it is $2$. When $p$ divides $|G|$ exactly once, as $5$ divides $60$, the two conditions "$p$ divides $|N|$" and "$p$ does not divide $[G:N]$" agree, which is why the slip is not visible in Proof C.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-coprime-order-lies-in-any-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-coprime-order-lies-in-any-subgroup check=attacked,script -->
 **False: "if $H$ is a subgroup of index $d$ in a finite group $G$ and the order of $x$ is coprime to $d$, then $x \in H$" (the hypothesis that the subgroup is normal, dropped).**
 
 *Why it is tempting.* The statement of the lemma mentions only an index and an order, and Lagrange's theorem needs no normality.
@@ -473,7 +473,7 @@ $$\begin{aligned}
 
 *Where the argument fails.* Proof A of the lemma begins by forming the quotient group $G/N$, and the cosets of $H$ do not form a group when $H$ is not normal. Proof B begins by saying that $\langle x \rangle H$ is a subgroup; here $\langle x \rangle H = \lbrace e, (1\,2), (1\,3), (1\,3)(1\,2) \rbrace$ has four elements, and $4$ does not divide $6$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-class-arithmetic-proves-s5 check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-class-arithmetic-proves-s5 check=attacked,script -->
 **False: "the arithmetic of class sizes alone shows that the normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$."**
 
 *Why it is tempting.* The arithmetic alone settled $A_5$, and for $S_4$ the totals that divide $24$ are $1, 4, 12, 24$, each the order of a normal subgroup ([[grp.permutations.normal-subgroups-of-s4]]).
@@ -488,7 +488,7 @@ divides $120$. So does $1 + 15 + 20 + 24 = 60$ with the class of type $3\,2$ in 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Compute, writing each answer in cycle notation.
 
 (a) For $x = (1\,3)(2\,5)$ and $g = (1\,3\,4)$: the conjugate $g x g^{-1}$, and the product $x \cdot (g x g^{-1})$.
@@ -519,7 +519,7 @@ In both parts the answer is a $3$-cycle built from $x$ and one conjugate of $x$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** The conjugacy classes of $S_5$ are its cycle types. Their sizes are: identity $1$; transpositions $10$; double transpositions $15$; three-cycles $20$; type $3\,2$ (a three-cycle times a disjoint transposition) $20$; four-cycles $30$; five-cycles $24$.
 
 (a) List every union of classes that contains the identity and whose number of elements divides $120$.
@@ -551,7 +551,7 @@ So the arithmetic leaves five candidates, and two of them are not subgroups. The
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) Every subgroup of $A_5$ with more than one element is a simple group.
@@ -581,7 +581,7 @@ So the arithmetic leaves five candidates, and two of them are not subgroups. The
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** One step is missing from this argument. Supply it, with its reasons.
 
 > Let $N$ be a normal subgroup of $A_5$ that contains the double transposition $x = (a\,b)(c\,d)$, and let $f$ be the fifth point. Put $g = (a\,b\,f)$ and $y = g x g^{-1}$.
@@ -607,7 +607,7 @@ The computation in the last line is right: $(c\,d)$ commutes with $(b\,f)$ and s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.05 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.05 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 5.** Six of the lines below, in the right order, prove that the only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$. Two lines do not belong. Give the order and name the two lines that do not belong.
 
 - **A.** The numbers of that form are $1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48$ and $60$.
@@ -634,7 +634,7 @@ Line B is false: the subgroup $\langle (1\,2\,3) \rangle$ has three elements, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.06 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.06 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 6.** The following argument claims to prove that $A_4$ is simple. Exactly one step is wrong. Which, and why?
 
 > Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $A_4$, and let $x \in N$ with $x \ne e$.
@@ -662,7 +662,7 @@ In $A_5$ the corresponding step takes $g = (a\,b\,f)$ with $f$ a fifth point, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** (a) Prove that $A_5$ has no subgroup of order $30$.
 (b) Let $H$ be a group with fewer than $60$ elements. Prove that every homomorphism from $A_5$ to $H$ sends every element to the identity.
 
@@ -679,7 +679,7 @@ In $A_5$ the corresponding step takes $g = (a\,b\,f)$ with $f$ a fifth point, an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a simple group in which some element other than $e$ commutes with every element of $G$. Prove that $G$ is finite and that its order is a prime.
 
 <details>
@@ -701,7 +701,7 @@ Choose $x \in G$ with $x \ne e$; a simple group is not trivial, so there is one.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Let $S$ be a subset of $A_5$ that contains an element other than $e$ and satisfies $g s g^{-1} \in S$ for all $g \in A_5$ and $s \in S$.
 
 (a) Prove that $S$ generates $A_5$.
@@ -731,7 +731,7 @@ which is again a commutator of two elements of $A_5$. Some commutator is not $e$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Which subgroup of $S_5$ do $(1\,2\,3)$ and $(3\,4\,5)$ generate? Give its order.
 
 <details>
@@ -755,7 +755,7 @@ A second route: $p q = (1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$ has order $5$ and $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find elements $a$ and $b$ of $A_5$ such that $a$ has order $2$, $b$ has order $3$ and $ab$ has order $5$. Then show that any two elements of $A_5$ with these three properties generate $A_5$.
 
 <details>
@@ -775,7 +775,7 @@ The condition on $ab$ matters. The elements $(1\,2)(3\,4)$ and $(1\,2\,3)$ have 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.12 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.12 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 12.** The *normaliser* in $A_5$ of a subgroup $H$ is the set of $g \in A_5$ with $g H g^{-1} = H$; it is a subgroup containing $H$.
 
 (a) Find the normaliser in $A_5$ of $\langle (1\,2\,3) \rangle$: list its elements.
@@ -819,10 +819,10 @@ So the normaliser of $P$ in $A_5$ consists of the five powers of $x$ and the fiv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** $S_4$ has $1$ element of order $1$, $9$ of order $2$, $8$ of order $3$ and $6$ of order $4$. Let $N$ be a normal subgroup of $S_4$, of order $m$.
 
-(a) Using only these numbers and statements that hold in every finite group, decide for each divisor $m$ of $24$ whether a normal subgroup of order $m$ can be excluded.
+(a) Use the element counts and the bound in [[grp.permutations.orders-in-a-quotient]] to decide which divisors $m$ of $24$ survive this test for the order of a normal subgroup.
 (b) Which of the values of $m$ that survive (a) are orders of normal subgroups of $S_4$?
 (c) Do the same for $A_4$, which has $1$ element of order $1$, $3$ of order $2$ and $8$ of order $3$.
 
@@ -846,7 +846,7 @@ The tool is [[grp.permutations.orders-in-a-quotient]]: if a prime $p$ does not d
 | $12$ | $2$ | no | yes | $1 + 8 = 9$ | survives |
 | $24$ | $1$ | no | no | $1 + 8 + 15 = 24$ | survives |
 
-(b) Orders $1$ and $24$ belong to $\lbrace e \rbrace$ and $S_4$, order $12$ to $A_4$, order $4$ to $V$ ([[grp.permutations.normal-subgroups-of-s4]]). A normal subgroup $\lbrace e, z \rbrace$ of order $2$ would have $g z g^{-1} = z$ for all $g$, so $z$ would lie in the centre, and the centre of $S_4$ is $\lbrace e \rbrace$ ([[grp.permutations.centre-of-sn]]). So $2$ survives the counting and is excluded by another argument. The counting also does not say *which* subgroup of order $4$ is normal, or that there is only one normal subgroup of each of the orders $4$ and $12$.
+(b) Orders $1$ and $24$ belong to $\lbrace e \rbrace$ and $S_4$, order $12$ to $A_4$, order $4$ to $V$ ([[grp.permutations.normal-subgroups-of-s4]]). A normal subgroup $\lbrace e, z \rbrace$ of order $2$ would have $g z g^{-1} = z$ for all $g$, so $z$ would lie in the centre, and the centre of $S_4$ is $\lbrace e \rbrace$ ([[grp.permutations.centre-of-sn]]). So $2$ survives the quotient bound and is excluded by another argument. The given element orders also exclude it directly. The nonidentity element $z$ of a normal subgroup of order $2$ would be central, so its product with an element of order $3$ would have order $6$ by [[grp.foundations.commuting-coprime-orders]]. There is no element of order $6$. The counting also does not say *which* subgroup of order $4$ is normal, or that there is only one normal subgroup of each of the orders $4$ and $12$.
 
 (c) In $A_4$, with $d = 12 / m$: for $m = 3$ ($d = 4$) and $m = 6$ ($d = 2$), $3$ does not divide $d$, so $N$ would contain the $8$ elements of order $3$ and have at least $9$ elements; both are excluded. For $m = 4$ ($d = 3$, odd), $N$ must contain the $3$ elements of order $2$, and $1 + 3 = 4$ fits. For $m = 1, 2$ the index is divisible by $2$ and by $3$, and nothing is required; for $m = 12$ everything is contained. So $1, 2, 4, 12$ survive. The normal subgroups of $A_4$ are $\lbrace e \rbrace$, $V$ and $A_4$ ([[grp.permutations.normal-subgroups-of-s4]]); order $2$ is excluded as in the example [[grp.permutations.eg-a5-where-the-proofs-stop-for-a4]].
 
@@ -858,7 +858,7 @@ A by-product of (c): $A_4$ has no normal subgroup of order $6$, and a subgroup o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group, $N$ a normal subgroup of index $d$, and $H$ a subgroup of $G$ with $\gcd(|H|, d) = 1$.
 
 (a) Prove that $H \le N$.
@@ -880,7 +880,7 @@ A by-product of (c): $A_4$ has no normal subgroup of order $6$, and a subgroup o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Using that $A_5$ is simple, and without listing conjugacy classes of $S_5$, prove that the normal subgroups of $S_5$ are exactly $\lbrace e \rbrace$, $A_5$ and $S_5$.
 
 <details>
@@ -904,7 +904,7 @@ Since $A_5$ is simple ([[grp.permutations.a5-simple]]), $M = A_5$ or $M = \lbrac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.16 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.16 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 16.** Let $K$ be a subgroup of $A_5$ of order $12$. Prove that one of the five points is fixed by every element of $K$.
 
 <details>
@@ -950,7 +950,7 @@ So two double transpositions in $K$ never fix different points.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.17 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.17 form=explore marking=judged level=3 check=attacked -->
 **Exercise 17.** $A_6$ has $360$ elements, in seven conjugacy classes: the identity; $45$ double transpositions; $40$ three-cycles; $40$ products of two disjoint three-cycles; $90$ elements of type $4\,2$; and two classes of $72$ five-cycles each. Its elements have orders $1$ ($1$ element), $2$ ($45$), $3$ ($80$), $4$ ($90$) and $5$ ($144$). Take these facts as given.
 
 Try each of the three proofs of this lesson on $A_6$. For each, say whether it shows that $A_6$ is simple as it stands, what has to be added if it does not, and what it suggests about $A_n$ in general.
@@ -990,7 +990,7 @@ By relabelling the points, the same computations serve for every element of thes
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.18 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.18 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 18.** A *commutator* in a group is an element of the form $[a, b] = a b a^{-1} b^{-1}$. Exercise 9 shows that the commutators of elements of $A_5$ generate $A_5$. Is every element of $A_5$ itself a commutator of two elements of $A_5$? Compute some commutators, form a conjecture, and prove or refute it.
 
 <details>
@@ -1022,7 +1022,7 @@ and $\sigma a \sigma^{-1}$ and $\sigma b \sigma^{-1}$ are again in $A_5$, becaus
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.19 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.a5-simple.19 form=prove marking=judged level=3 check=attacked -->
 **Exercise 19.** Let $G$ be a group of order $60$, about which nothing is assumed except what each part states, and let $N$ be a normal subgroup of $G$.
 
 (a) Suppose $G$ has exactly $24$ elements of order $5$. Prove that $|N|$ is $30$ or $60$, or $|N|$ divides $12$.
@@ -1096,7 +1096,11 @@ No connection was looked for outside group theory. The description of $A_5$ as t
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has re-derived any proof or solution of this lesson, and no person has read it. Every unit is marked `check=none` or `check=script`; none is marked `attacked`.
+**Attack, 10 December 2026.** The mathematical review re-derived the three simplicity arguments and checked the census, normaliser arguments and exercise solutions. [SageMath checks](../../audit/cas/sage/permutations-10.py) recompute class and subgroup sizes, permutations and normalisers, and enumerate all commutators in $A_5$.
+
+- Counting the five-cycles as a single block requires an argument. The comparison now points to the proof that a normal subgroup meeting either class meets both.
+- The constructive proof uses a three-cycle directly when the chosen element already has order three. The two-factor commutator construction applies to the other cycle types.
+- Exercise 13 now identifies the particular quotient bound whose survivors it asks for. The stated element orders and general group theory also exclude a normal subgroup of order two, since its central involution would give an element of order six.
 
 **Script.** `checks/a5_simple.py` is plain Python and builds $S_5$, $A_5$, $S_4$, $A_4$, $A_6$ and $A_7$ as sets of tuples. For the units marked `script` it asserts every concrete claim:
 
@@ -1110,8 +1114,6 @@ No connection was looked for outside group theory. The description of $A_5$ as t
 - the false statements: the seven subgroups of the given orders with the generators given; the list of orders of subgroups of $A_5$; the Klein four-group; the witness in $S_3$; the five candidate unions in $S_5$ and the two products that leave them;
 - Exercises 1, 2, 3, 6, 9, 10, 11, 12, 13, 15, 16 and 18: the stated answers (for Exercise 3(d), that $A_5 \times \lbrace e \rbrace$ is closed under conjugation by a generating pair of each factor), and for Exercise 16 each product in Step 2 for all labellings, the group $L$, and that every subgroup of order $12$ fixes a point.
 
-**Instances only, which do not earn the mark `script`.** The lemma on orders is asserted for every normal subgroup of $S_3$, $S_4$, $A_4$ and $A_5$; the lemma on $3$-cycles for $n = 3, 4, 5$; Exercise 14(c) for $S_3$, $S_4$ and $A_4$. For Exercise 17 the script asserts the class sizes of $A_6$ and $A_7$, the sums, the numbers of elements of each order in $A_6$, the list of orders that the counting leaves, every list of sums written in the solution, and the commutators for the two new cycle types; the exercise is an open task and is marked `none`. For Exercise 7 it asserts only that $A_5$ has no subgroup of order $30$, and for Exercise 19 only the arithmetic. Exercises 4, 5 and 8 have no concrete claims beyond those of the proofs.
+**Instances only, which do not earn the mark `script`.** The lemma on orders is asserted for every normal subgroup of $S_3$, $S_4$, $A_4$ and $A_5$; the lemma on $3$-cycles for $n = 3, 4, 5$; Exercise 14(c) for $S_3$, $S_4$ and $A_4$. For Exercise 17 the script asserts the class sizes of $A_6$ and $A_7$, the sums, the numbers of elements of each order in $A_6$, the list of orders that the counting leaves, every list of sums written in the solution, and the commutators for the two new cycle types; these computations check instances of the argument. For Exercise 7 it asserts only that $A_5$ has no subgroup of order $30$, and for Exercise 19 only the arithmetic. Exercises 4, 5 and 8 have no concrete claims beyond those of the proofs.
 
 **Not checked by the script.** Every proof as an argument; in particular the general statements [[grp.permutations.orders-in-a-quotient]] and [[grp.permutations.normal-subgroup-containing-a-3-cycle]], the reasoning of Exercise 16 (the script confirms its conclusion and each computation, not the logic), the remark in Exercise 18 attributed to Ore, and the remarks under "Where else".
-
-**Objections.** None yet: the lesson has not been attacked.

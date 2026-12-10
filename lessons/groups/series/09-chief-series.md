@@ -154,7 +154,7 @@ connections:
     reason: The inductive proof takes a minimal normal subgroup inside the last non-trivial term of the given normal series.
 checks:
   scripts: [checks/chief_series.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: "2026-12-10 mathematics review with SageMath. Two mathematical corrections."
 ---
 
 # Chief series and chief factors
@@ -165,7 +165,7 @@ A composition series is a subnormal series that cannot be refined ([[grp.series.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-a4-and-d4 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-a4-and-d4 check=attacked,script -->
 **Two normal series into which no normal subgroup fits.**
 
 *Case 1: $A_4 > V_4 > 1$.* The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$ ([[grp.zoo.a4-normal-subgroups]]). So this is a normal series, and there is no normal subgroup of $A_4$ left to insert. Its factors are $A_4 / V_4$, of order $3$, and $V_4$, of order $4$. The second factor is not simple. As a subnormal series it can be refined: $\langle a \rangle$ is normal in the abelian group $V_4$, so
@@ -191,7 +191,7 @@ The cases differ in how the group acts. $D_4$ acts as the identity on each of it
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.chief-series check=none -->
+<!-- unit: kind=definition id=grp.series.chief-series check=attacked -->
 **Definition (chief series, chief factors, $G$-isomorphism).**
 
 - A *chief series* of $G$ is a normal series $G = G_0 > G_1 > \cdots > G_n = 1$ without repeated terms that has no proper refinement that is a normal series ([[grp.series.refinement]]). Its factors $G_i / G_{i+1}$ are the *chief factors of the series*, and $n$ is its length. The trivial group has exactly one chief series, of length $0$.
@@ -207,7 +207,7 @@ $$g \cdot (hK) = (g h g^{-1}) K .$$
 
 Three things in the definition are easy to lose. The subgroups that may be inserted must be normal in $G$, not only in the term above. A chief factor is a pair $K < H$, and remembers the action of $G$; two chief factors can be isomorphic as groups without being $G$-isomorphic ([[grp.series.false-isomorphic-chief-factors-are-g-isomorphic]]). And the minimal normal subgroups of $G$ are exactly the chief factors $N/1$.
 
-<!-- unit: kind=theorem id=grp.series.chief-iff-minimal-normal-factors check=none -->
+<!-- unit: kind=theorem id=grp.series.chief-iff-minimal-normal-factors check=attacked -->
 **Theorem (chief series by their factors).** Let $G$ be any group.
 
 1. Let $K < H$ be normal subgroups of $G$. Then $H/K$ is a chief factor of $G$ if and only if $H/K$ is a minimal normal subgroup of $G/K$ ([[grp.series.minimal-normal-subgroup]]).
@@ -219,7 +219,7 @@ Three things in the definition are easy to lose. The subgroups that may be inser
 
 No finiteness is assumed. The hypothesis "without repeated terms" is part of the definition of a chief series and of a $W$-composition series; a series with a repeated term is neither, although (ii) read literally would not notice a repetition.
 
-<!-- unit: kind=theorem id=grp.series.chief-series-exists check=none -->
+<!-- unit: kind=theorem id=grp.series.chief-series-exists check=attacked -->
 **Theorem (existence for finite groups).** Let $G$ be a finite group.
 
 1. A normal series of $G$ without repeated terms has length at most $\log_2 |G|$.
@@ -228,7 +228,7 @@ No finiteness is assumed. The hypothesis "without repeated terms" is part of the
 
 Finiteness cannot be dropped: $\mathbb{Z}$ has normal series and no chief series ([[grp.series.eg-integers-have-no-chief-series]]). It is not necessary either: an infinite simple group $S$ has the chief series $S > 1$. For a group that is only assumed to have a chief series, parts 2 and 3 still hold, and the bound in part 1 is replaced by the chief length (part 2 of [[grp.series.chief-jordan-holder]]).
 
-<!-- unit: kind=theorem id=grp.series.chief-jordan-holder check=none -->
+<!-- unit: kind=theorem id=grp.series.chief-jordan-holder check=attacked -->
 **Theorem (Jordan–Hölder for chief series).** Let $G$ be a group that has a chief series, finite or not.
 
 1. Any two chief series
@@ -240,7 +240,7 @@ $$G = G_0 > G_1 > \cdots > G_n = 1 \qquad \text{and} \qquad G = H_0 > H_1 > \cdo
 
 Part 1 says more than the Jordan–Hölder theorem for composition series ([[grp.series.jordan-holder]]) would say for these series: the matched factors are isomorphic by isomorphisms that commute with conjugation by $G$. So a chief series determines, up to order, not only the groups $G_i/G_{i+1}$ but the way $G$ acts on each of them. Proof A below proves both parts for every group with a chief series; Proof B proves part 1 in the same generality; Proof C proves part 1 for finite groups.
 
-<!-- unit: kind=theorem id=grp.series.chief-factor-structure check=none -->
+<!-- unit: kind=theorem id=grp.series.chief-factor-structure check=attacked -->
 **Theorem (the structure of chief factors).**
 
 1. Let $H/K$ be a chief factor of a group $G$, and suppose that the group $H/K$ is finite. Then exactly one of the following holds.
@@ -253,7 +253,7 @@ Part 1 says more than the Jordan–Hölder theorem for composition series ([[grp
 
 Part 1 needs only that the one factor $H/K$ is finite; without that it fails (see the remark on $\mathbb{Q}$ after [[grp.series.minimal-normal-subgroup]]). In a finite solvable group only case (A) occurs ([[grp.solvable.chief-factors-elementary-abelian]]).
 
-<!-- unit: kind=definition id=grp.series.centraliser-of-a-chief-factor check=none -->
+<!-- unit: kind=definition id=grp.series.centraliser-of-a-chief-factor check=attacked -->
 **Definition (the centraliser of a chief factor; central chief factors).** Let $K \le H$ be normal subgroups of $G$. The *centraliser of $H/K$ in $G$* is
 
 $$C_G(H/K) = \lbrace g \in G : g h g^{-1} h^{-1} \in K \text{ for all } h \in H \rbrace ,$$
@@ -262,7 +262,7 @@ the set of elements of $G$ that act as the identity on $H/K$ by conjugation. (Si
 
 A chief factor $H/K$ of $G$ is *central* if $C_G(H/K) = G$, that is, if $H/K \le Z(G/K)$. This is the notion used in [[grp.nilpotent.chief-factors-central]].
 
-<!-- unit: kind=theorem id=grp.series.chief-factor-centraliser-properties check=none -->
+<!-- unit: kind=theorem id=grp.series.chief-factor-centraliser-properties check=attacked -->
 **Theorem (centralisers of chief factors).** Let $K \le H$ be normal subgroups of a group $G$, and write $C = C_G(H/K)$.
 
 1. $C$ is a normal subgroup of $G$ containing $K$, and $C/K = C_{G/K}(H/K)$. The map sending $g$ to the automorphism $hK \mapsto g \cdot (hK)$ is a homomorphism $G \to \operatorname{Aut}(H/K)$ with kernel $C$, so $G/C$ is isomorphic to a subgroup of $\operatorname{Aut}(H/K)$.
@@ -270,11 +270,11 @@ A chief factor $H/K$ of $G$ is *central* if $C_G(H/K) = G$, that is, if $H/K \le
 3. Let $H/K$ be a central chief factor. Then $H/K$ has prime order.
 4. If $K' \le H'$ are normal subgroups of $G$ with $H/K \cong_G H'/K'$, then $C_G(H/K) = C_G(H'/K')$.
 
-The converse of part 3 fails: $A_3/1$ is a chief factor of $S_3$ of order $3$ that is not central. The converse of part 4 fails even for chief factors that are isomorphic as groups ([[grp.series.false-equal-centralisers-means-g-isomorphic]]). By part 4 and the chief Jordan–Hölder theorem, the list of centralisers of the factors of a chief series does not depend on the chief series chosen.
+The converse of part 3 fails: $A_3/1$ is a chief factor of $S_3$ of order $3$ that is not central. The converse of part 4 fails even for chief factors that are isomorphic as groups ([[grp.series.false-equal-centralisers-means-g-isomorphic]]). By part 4 and the chief Jordan–Hölder theorem, the multiset of centralisers of the factors of a chief series does not depend on the chief series chosen.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.chief-iff-minimal-normal-factors.proof-correspondence-of-normal-subgroups of=grp.series.chief-iff-minimal-normal-factors check=none -->
+<!-- unit: kind=proof id=grp.series.chief-iff-minimal-normal-factors.proof-correspondence-of-normal-subgroups of=grp.series.chief-iff-minimal-normal-factors check=attacked -->
 **Proof of the theorem on chief series by their factors.**
 
 *Idea.* A normal subgroup of $G$ strictly between $K$ and $H$ is the same thing as a normal subgroup of $G/K$ strictly inside $H/K$; and a proper refinement by normal subgroups is the same thing as one normal subgroup strictly between two consecutive terms.
@@ -290,7 +290,7 @@ The converse of part 3 fails: $A_3/1$ is a chief factor of $S_3$ of order $3$ th
 *Uses.* [[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.series.special-cases-of-operators]].
 *Packaging.* Direct; each equivalence is proved through the contrapositive of both directions or by unwinding definitions. The move in part 1 is [[tech.lift-from-a-quotient]].
 
-<!-- unit: kind=proof id=grp.series.chief-series-exists.proof-refine-until-the-length-bound of=grp.series.chief-series-exists check=none -->
+<!-- unit: kind=proof id=grp.series.chief-series-exists.proof-refine-until-the-length-bound of=grp.series.chief-series-exists check=attacked -->
 **Proof A of existence: refine until the length bound stops you.**
 
 *Idea.* Each strict step of a series at least doubles the order, so a series without repeated terms cannot be long. A normal refinement of greatest length cannot be refined further.
@@ -304,7 +304,7 @@ The converse of part 3 fails: $A_3/1$ is a chief factor of $S_3$ of order $3$ th
 *Uses.* [[grp.series.order-from-factors]], [[grp.series.refinement]].
 *Packaging.* Direct for part 1; part 2 chooses an extremal object ([[tech.choose-an-extremal-object]]) and argues by contradiction.
 
-<!-- unit: kind=proof id=grp.series.chief-series-exists.proof-minimal-normal-subgroup-and-induction of=grp.series.chief-series-exists check=none -->
+<!-- unit: kind=proof id=grp.series.chief-series-exists.proof-minimal-normal-subgroup-and-induction of=grp.series.chief-series-exists check=attacked -->
 **Proof B of existence (part 2): a minimal normal subgroup at the bottom, and induction.**
 
 *Idea.* Put a minimal normal subgroup $N$ of $G$ under the last non-trivial term, refine the image of the series in the smaller group $G/N$ by induction, and pull back.
@@ -324,7 +324,7 @@ satisfies (ii) of [[grp.series.chief-iff-minimal-normal-factors]] and is a chief
 
 **The two proofs of existence compared.** Proof A works from the given series and never looks inside the group: it needs only a bound on the length of normal series without repeated terms, so it works word for word in any group where such a bound is known, and with the chief length as the bound it gives part 2 of the chief Jordan–Hölder theorem. Proof B builds the series from the bottom, one minimal normal subgroup at a time, and shows what a chief series *is*: a tower of minimal normal subgroups of successive quotients. It needs induction on the order, so it is tied to finite groups, but it is the form in which chief series are used, for instance when a property is proved for $G/N$ first and then for $G$.
 
-<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-operator-groups-under-conjugation of=grp.series.chief-jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-operator-groups-under-conjugation of=grp.series.chief-jordan-holder check=attacked -->
 **Proof A of the chief Jordan–Hölder theorem: operators.**
 
 *Idea.* Let $G$ act on itself by conjugation. Then the admissible subgroups are the normal subgroups, a chief series is a composition series for this operator structure, and the theorem is the Jordan–Hölder theorem for groups with operators.
@@ -338,7 +338,7 @@ Let $W = G$, with $g \in W$ acting on $G$ as $c_g$. By (iv) of [[grp.series.chie
 *Uses.* [[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]], the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].
 *Packaging.* Direct: a special case of a theorem already proved. The move is [[tech.carry-over-by-analogy]], carried out once and for all in [[grp.series.operator-jordan-holder]].
 
-<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-refinement-of-normal-series of=grp.series.chief-jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-refinement-of-normal-series of=grp.series.chief-jordan-holder check=attacked -->
 **Proof B of part 1: the refinement grid of two normal series.**
 
 *Idea.* Refine each chief series by the other, as in Schreier's theorem. All subgroups in the grid are normal in $G$, so the refinements are normal series and the isomorphisms between matched factors commute with conjugation. A chief series cannot be properly refined, so each refinement is the series it came from, with repetitions.
@@ -364,7 +364,7 @@ By $(\ast)$, $G_{i,j}/G_{i,j+1}$ is trivial exactly when $H_{j,i}/H_{j,i+1}$ is.
 *Uses.* [[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]], [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].
 *Packaging.* Direct. Step 1 is [[tech.slide-across-the-diamond]] with the action of $G$ carried along.
 
-<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups of=grp.series.chief-jordan-holder check=none -->
+<!-- unit: kind=proof id=grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups of=grp.series.chief-jordan-holder check=attacked -->
 **Proof C of part 1, for finite groups: two minimal normal subgroups.**
 
 *Idea.* Induct on the order. Two chief series with the same bottom term $M$ are compared in $G/M$. If the bottom terms $M \ne N$ differ, build two further chief series that agree above $MN$ and end $MN > M > 1$ and $MN > N > 1$; their last two factors are the same up to a swap, because $MN/M \cong_G N$ and $MN/N \cong_G M$.
@@ -390,7 +390,7 @@ Now $\mathcal{G}$ and $\mathcal{T}_M$ have the same bottom term $M$, so they are
 
 **The three proofs compared.** Proofs A and B are one idea, Schreier's refinement of each series by the other; Proof A quotes it in the generality of groups with operators, and Proof B carries it out for normal series, where the only new point is Step 1: the isomorphism of the second isomorphism theorem commutes with conjugation when all four subgroups are normal. Both work for every group that has a chief series, and Proof A also gives part 2. Proof C is a different idea. It never refines anything; it compares two series only at their bottom ends and lets induction do the rest, so it needs finiteness (or at least induction on something), and it proves only part 1. What it shows that the others hide is where the reordering of factors comes from: a single exchange $MN > M > 1$ against $MN > N > 1$ inside the direct product $M \times N$. It is the proof for composition series by two maximal normal subgroups ([[grp.series.two-maximal-normal-subgroups]]) turned upside down, with minimal normal subgroups for maximal ones and the product $MN$ for the intersection. Proof A generalises furthest, to any set of operators.
 
-<!-- unit: kind=proof id=grp.series.chief-factor-structure.proof-minimal-normal-subgroup-of-a-quotient of=grp.series.chief-factor-structure check=none -->
+<!-- unit: kind=proof id=grp.series.chief-factor-structure.proof-minimal-normal-subgroup-of-a-quotient of=grp.series.chief-factor-structure check=attacked -->
 **Proof of the theorem on the structure of chief factors.**
 
 *Idea.* A chief factor $H/K$ is a minimal normal subgroup of $G/K$, so everything known about finite minimal normal subgroups applies to it. A direct product of $k$ simple groups has a chain of $k$ normal subgroups with those simple groups as factors.
@@ -412,7 +412,7 @@ each $X_{i,j-1}$ is normal in $X_{i,j}$ (it is even normal in $G_i$, by the corr
 *Uses.* [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]], [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].
 *Packaging.* Direct. The move in part 1 is [[tech.work-in-a-quotient]]. No second proof with a different idea was found for part 1: every route passes through the structure of minimal normal subgroups, which has three proofs of its own in [[grp.series.minimal-normal-subgroup]]. For part 2 there is a second packaging: a finite group has a composition series through any subnormal series without repeated terms ([[grp.series.composition-series-through-a-normal-subgroup]]), and the factors between $G_i$ and $G_{i+1}$ are the composition factors of $S_i^{k_i}$, which are $k_i$ copies of $S_i$ by [[grp.series.composition-factors-of-products]].
 
-<!-- unit: kind=proof id=grp.series.chief-factor-centraliser-properties.proof-kernel-of-the-action-on-the-factor of=grp.series.chief-factor-centraliser-properties check=none -->
+<!-- unit: kind=proof id=grp.series.chief-factor-centraliser-properties.proof-kernel-of-the-action-on-the-factor of=grp.series.chief-factor-centraliser-properties check=attacked -->
 **Proof of the theorem on centralisers of chief factors.**
 
 *Idea.* $C_G(H/K)$ is the kernel of the action of $G$ on $H/K$. The centre of $H/K$ is a subgroup that the action cannot move, so for a chief factor it is everything or nothing; and when the action is trivial, no subgroup of $H/K$ can be moved.
@@ -430,7 +430,7 @@ each $X_{i,j-1}$ is normal in $X_{i,j}$ (it is even normal in $G_i$, by the corr
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-chief-series-of-standard-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-chief-series-of-standard-groups check=attacked,script -->
 **Example (the chief series of eight standard groups).** In each case the chief series are the chains of normal subgroups from $G$ to $1$ that cannot be made longer, so they are read off the list of normal subgroups.
 
 - **$C_{12} = \langle x \rangle$.** Every subgroup is normal, and there is one subgroup of each order $1, 2, 3, 4, 6, 12$, the subgroup of order $d$ containing the subgroup of order $d'$ exactly when $d'$ divides $d$ ([[grp.foundations.subgroups-of-cyclic]]). A chain cannot be made longer exactly when each step has prime index. The chains are given by their orders: $12 > 6 > 3 > 1$, $12 > 6 > 2 > 1$ and $12 > 4 > 2 > 1$. So there are **three** chief series, with factors, from the top, $C_2, C_2, C_3$; then $C_2, C_3, C_2$; then $C_3, C_2, C_2$. In an abelian group the chief series are the composition series.
@@ -444,7 +444,7 @@ each $X_{i,j-1}$ is normal in $X_{i,j}$ (it is even normal in $G_i$, by the corr
 
 In every case with more than one chief series, the series have the same length and the same factors in a different order, as [[grp.series.chief-jordan-holder]] says.
 
-<!-- unit: kind=example id=grp.series.eg-chief-factors-of-s4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-chief-factors-of-s4 check=attacked,script -->
 **Example (the three chief factors of $S_4$ and how $S_4$ acts on them).** The chief series is $S_4 > A_4 > V_4 > 1$. Let $t = (1\,2\,3)$ and $u = (1\,2)$.
 
 - *$S_4/A_4$, of order $2$.* A group of order $2$ has only the identity automorphism, so every element acts as the identity: $C_{S_4}(S_4/A_4) = S_4$, and the factor is central.
@@ -455,7 +455,7 @@ The three centralisers are $S_4$, $A_4$ and $V_4$. This is the picture of the st
 
 *Refining to a composition series.* $V_4 = \langle a \rangle \times \langle b \rangle$, so inserting $\langle a \rangle$ gives $S_4 > A_4 > V_4 > \langle a \rangle > 1$, a composition series with factors $C_2, C_3, C_2, C_2$: the chief factor $C_2 \times C_2$ has split into its two simple factors (part 2 of [[grp.series.chief-factor-structure]]). The inserted term is normal in $V_4$ and not in $S_4$. So $S_4$ has chief length $3$ and composition length $4$.
 
-<!-- unit: kind=example id=grp.series.eg-central-and-non-central-chief-factors check=script -->
+<!-- unit: kind=example id=grp.series.eg-central-and-non-central-chief-factors check=attacked,script -->
 **Example (central and non-central chief factors).**
 
 - *$D_4$ and $Q_8$: all central.* Every chief factor has order $2$, and a group of order $2$ has no automorphism besides the identity.
@@ -464,12 +464,12 @@ The three centralisers are $S_4$, $A_4$ and $V_4$. This is the picture of the st
 
 In general the top factor $G/G_1$ of a chief series is central exactly when $G/G_1$ is abelian, and then it has prime order (part 3 of [[grp.series.chief-factor-centraliser-properties]]). A finite group all of whose chief factors are central is nilpotent, and conversely ([[grp.nilpotent.chief-factors-central]]).
 
-<!-- unit: kind=example id=grp.series.eg-integers-have-no-chief-series check=none -->
+<!-- unit: kind=example id=grp.series.eg-integers-have-no-chief-series check=attacked -->
 **Non-example (the integers have normal series and no chief series).** $\mathbb{Z}$ is abelian, so every series is a normal series. Its subgroups are the $n\mathbb{Z}$ ([[grp.zoo.z-subgroups]]). Let $\mathbb{Z} = G_0 > G_1 > \cdots > G_k = 0$ be a series without repeated terms; $k \ge 1$, and the last non-zero term is $G_{k-1} = n\mathbb{Z}$ with $n \ge 1$. Then $2n\mathbb{Z}$ is a subgroup with $0 < 2n\mathbb{Z} < n\mathbb{Z}$, and inserting it gives a proper refinement that is a normal series. So no series of $\mathbb{Z}$ is a chief series. Put differently: $\mathbb{Z}$ has no minimal normal subgroup to stand at the bottom ([[grp.series.eg-groups-without-minimal-normal-subgroups]]). For abelian groups, chief series are composition series, and an abelian group has one only if it is finite ([[grp.series.abelian-composition-series]]).
 
 An infinite group can have a chief series: an infinite simple group $S$ ([[grp.series.eg-infinite-simple-group]]) has $S > 1$.
 
-<!-- unit: kind=false-statement id=grp.series.false-every-composition-series-is-a-chief-series check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-every-composition-series-is-a-chief-series check=attacked,script -->
 **False: "a composition series of a finite group is a chief series."**
 
 *Why it is tempting.* Both are described as series that cannot be refined, and a composition series is the finer of the two.
@@ -484,7 +484,7 @@ is a composition series: each step has index $2$, so each term is normal in the 
 
 *$8$ is the least order of a witness.* In an abelian group every subgroup is normal, so a composition series is a normal series without repeated terms; a normal subgroup strictly between two consecutive terms $G_{i+1} < X < G_i$ would give the proper non-trivial normal subgroup $X/G_{i+1}$ of the simple group $G_i/G_{i+1}$; so it is a chief series. A group of order less than $8$ is abelian or isomorphic to $S_3$: orders $1, 2, 3, 5, 7$ give cyclic groups, groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]), and a group of order $6$ is cyclic or isomorphic to $S_3$ ([[grp.classification.order-6]]). In $S_3$ the term after $S_3$ in a composition series is a normal subgroup with simple quotient, so it is $A_3$; hence the only composition series is $S_3 > A_3 > 1$, which is a chief series.
 
-<!-- unit: kind=false-statement id=grp.series.false-chief-factors-are-simple check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-chief-factors-are-simple check=attacked,script -->
 **False: "the chief factors of a finite group are simple groups."**
 
 *Why it is tempting.* The factors of a composition series are simple, and a chief factor $H/K$ has "nothing normal in between". The tempting argument: a normal subgroup of $H/K$ is $X/K$ with $K \le X \le H$, so $X$ is $K$ or $H$.
@@ -495,7 +495,7 @@ is a composition series: each step has index $2$, so each term is normal in the 
 
 *$12$ is the least order of a witness.* If $H/K$ is a chief factor of $G$ that is not simple, then $H/K$ is a minimal normal subgroup of $G/K$ that is not simple, and such a group has order at least $12$ ([[grp.series.false-minimal-normal-subgroup-is-simple]]). So $|G| \ge |G/K| \ge 12$.
 
-<!-- unit: kind=false-statement id=grp.series.false-isomorphic-chief-factors-are-g-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-isomorphic-chief-factors-are-g-isomorphic check=attacked,script -->
 **False: "two chief factors of $G$ that are isomorphic as groups are $G$-isomorphic."**
 
 *Why it is tempting.* The Jordan–Hölder theorem for composition series speaks of isomorphic factors, and a chief factor is a group.
@@ -506,7 +506,7 @@ is a composition series: each step has index $2$, so each term is normal in the 
 
 *$18$ is the least order of a witness.* Let $X$ and $Y$ be chief factors of a finite group $G$ that are isomorphic as groups and not $G$-isomorphic. Fix a chief series of $G$. By part 2 of [[grp.series.chief-jordan-holder]], $X$ is $G$-isomorphic to one of its factors and $Y$ to another one (not the same, as $X \not\cong_G Y$). The order of $G$ is the product of the orders of the factors of the series ([[grp.series.order-from-factors]]), so $|X|^2 = |X| \cdot |Y|$ divides $|G|$. Next, $X$ and $Y$ are not both central: if they were, both would have prime order (part 3 of [[grp.series.chief-factor-centraliser-properties]]), $G$ would fix every element of each, and every isomorphism of groups $X \to Y$ would be a $G$-isomorphism. Say $X$ is not central. Then $G/C_G(X)$ is a non-trivial group isomorphic to a subgroup of $\operatorname{Aut}(X)$, so $|X| \ge 3$, and $|G/C_G(X)|$ divides $|G|$. If $|X| = 3$, then $|\operatorname{Aut}(X)| = 2$ ([[grp.zoo.cn-automorphisms]]), so $2$ divides $|G|$ as well as $9$, and $|G| \ge 18$. If $|X| = 4$, then $16$ divides $|G|$; and $|G| = 16$ is impossible, because every chief factor of a group of order $16$ has order $2$ ([[grp.pgroups.minimal-normal-order-p]], applied to $G/K$); so $|G| \ge 32$. If $|X| \ge 5$, then $|G| \ge 25$.
 
-<!-- unit: kind=false-statement id=grp.series.false-chief-length-equals-composition-length check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-chief-length-equals-composition-length check=attacked,script -->
 **False: "the chief length of a finite group equals its composition length."**
 
 *Why it is tempting.* Both count the steps of a series that cannot be refined, and for abelian groups, $p$-groups, $S_3$ and $S_5$ the two numbers agree.
@@ -515,7 +515,7 @@ is a composition series: each step has index $2$, so each term is normal in the 
 
 *Where the argument fails.* A chief factor $S^k$ counts once in the chief length and $k$ times in the composition length. What is true: the chief length is at most the composition length, with equality exactly when every chief factor is simple (Exercise 17).
 
-<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-factors-make-a-chief-series check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-factors-make-a-chief-series check=attacked,script -->
 **False: "a normal series without repeated terms whose factors are all characteristically simple is a chief series."**
 
 *Why it is tempting.* A chief factor of a finite group is a product of copies of one simple group, which is exactly a finite characteristically simple group ([[grp.series.characteristically-simple-group]]); so the property of the factors seems to characterise chief series, as simplicity of the factors characterises composition series.
@@ -524,7 +524,7 @@ is a composition series: each step has index $2$, so each term is normal in the 
 
 *Where the argument fails.* Whether $H/K$ is a chief factor depends on how $G$ acts on it, not only on the group $H/K$. The same group $C_2 \times C_2$ is a chief factor of $A_4$, where conjugation leaves no subgroup of order $2$ in place, and is not a chief factor of $V_4$, where conjugation does nothing.
 
-<!-- unit: kind=false-statement id=grp.series.false-equal-centralisers-means-g-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-equal-centralisers-means-g-isomorphic check=attacked,script -->
 **False: "two chief factors of $G$ that are isomorphic as groups and have the same centraliser in $G$ are $G$-isomorphic."**
 
 *Why it is tempting.* It is the converse of part 4 of [[grp.series.chief-factor-centraliser-properties]], and in the witness $S_3 \times C_3$ above the centralisers did tell the two factors apart.
@@ -539,7 +539,7 @@ $$f_{k,u,v} : (x, y) \mapsto (2^k x + u,\ 3^k y + v), \qquad k \in \lbrace 0, 1,
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Which of the following are chief series of the group at the top? For each one that is not, name the condition of the definition that fails.
 
 (a) $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$. (b) $S_4 > A_4 > V_4 > 1$. (c) $S_4 > V_4 > 1$. (d) $C_{12} > C_4 > 1$, where $C_4$ is the subgroup of order $4$. (e) $D_6 > \langle r \rangle > \langle r^3 \rangle > 1$. (f) $Q_8 \ge \langle i \rangle \ge \langle i \rangle \ge \lbrace \pm 1 \rbrace \ge 1$.
@@ -565,7 +565,7 @@ $$f_{k,u,v} : (x, y) \mapsto (2^k x + u,\ 3^k y + v), \qquad k \in \lbrace 0, 1,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find all chief series of $Q_8$ and of $D_6$, with the orders of their factors from the top.
 
 <details>
@@ -589,7 +589,7 @@ for $X = \langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, sr \rangle$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Find all normal subgroups and all chief series of (a) $A_4 \times C_2$ and (b) $S_3 \times C_3$. Give the factors of each chief series from the top.
 
 <details>
@@ -625,7 +625,7 @@ with factors $C_2, C_3, C_3$; then $C_2, C_3, C_3$; then $C_3, C_2, C_3$. ($Y \n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** For each factor $H/K$ of the given chief series, find $C_G(H/K)$ and say whether the factor is central.
 
 (a) $D_5 > \langle r \rangle > 1$.
@@ -653,7 +653,7 @@ The top two factors $F_{20}/\langle t, m^2 \rangle$ and $\langle t, m^2 \rangle 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $H/K$ be a chief factor of a group $G$ of prime order $p$, and let $C = C_G(H/K)$.
 
 (a) Show that $G/C$ is cyclic and that its order divides $p - 1$.
@@ -678,7 +678,7 @@ The top two factors $F_{20}/\langle t, m^2 \rangle$ and $\langle t, m^2 \rangle 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness.
 
 (a) If $N$ is a term of a chief series of a finite group $G$, then the terms of that series from $N$ downwards form a chief series of $N$.
@@ -706,7 +706,7 @@ The top two factors $F_{20}/\langle t, m^2 \rangle$ and $\langle t, m^2 \rangle 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** Let $G$ be a group of order $p^n$, $p$ prime. Show that every chief factor of $G$ is central of order $p$, that every chief series of $G$ has length $n$ and is a composition series, and that $G$ has a normal subgroup of order $p^i$ for every $0 \le i \le n$.
 
 <details>
@@ -722,7 +722,7 @@ Let $G = G_0 > G_1 > \cdots > G_m = 1$ be a chief series; one exists by [[grp.se
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $G$ be a finite group. Show that the following are equivalent: (i) $G$ has a normal series all of whose factors are cyclic; (ii) some chief series of $G$ has all its factors of prime order; (iii) every chief series of $G$ has all its factors of prime order.
 
 <details>
@@ -744,7 +744,7 @@ Let $G = G_0 > G_1 > \cdots > G_m = 1$ be a chief series; one exists by [[grp.se
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.09 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.09 form=prove marking=judged level=3 check=attacked -->
 **Exercise 9.** Let $H/K$ be a chief factor of a group $G$ and let $N$ be a normal subgroup of $G$.
 
 (a) Show that exactly one of the following holds: $HN = KN$, or $H \cap N = K \cap N$.
@@ -775,7 +775,7 @@ It remains to see that no normal subgroup of $G$ lies strictly between $KN$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.10 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 10.** How many chief series has (a) $C_p \times C_p$, for a prime $p$; (b) $D_4 \times C_2$?
 
 <details>
@@ -799,7 +799,7 @@ It remains to see that no normal subgroup of $G$ lies strictly between $KN$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find a finite group with (a) a chief factor isomorphic to $C_2 \times C_2 \times C_2$; (b) a chief factor that is neither abelian nor simple. In each case say why it is a chief factor.
 
 <details>
@@ -819,7 +819,7 @@ These are seven different vectors, so $T$ permutes the seven non-zero vectors of
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.12 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.12 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Write $c(G)$ for the chief length of a finite group $G$. The following argument claims to prove that $c(G) = c(N) + c(G/N)$ for every normal subgroup $N$ of $G$. Exactly one step is wrong. Which, and why? Is the claim true?
 
 1. Let $N = N_0 > N_1 > \cdots > N_k = 1$ be a chief series of $N$, so $k = c(N)$.
@@ -845,7 +845,7 @@ $$c(G) = c(G/N) + (\text{number of chief factors of } G \text{ below } N) \le c(
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.13 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.13 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 13.** In Proof C of the chief Jordan–Hölder theorem, $M \ne N$ are minimal normal subgroups of $G$, so that $M \cap N = 1$, and the proof uses that $MN/N \cong_G M$. Supply this step: write down a map $M \to MN/N$ and show that it is an isomorphism of groups that commutes with conjugation by $G$. Where is $M \cap N = 1$ used?
 
 <details>
@@ -863,7 +863,7 @@ where the action on $M = M/1$ is conjugation and the action on $MN/N$ is the one
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.14 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.14 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 14.** Let $H/K$ be a chief factor of a group $G$ and write $C = C_G(H/K)$. The lines below, put in the right order, prove that either $H \le C$ or $H \cap C = K$. Two lines do not belong to the proof. Give the order and the two lines.
 
 - **P.** $H/K$ is a minimal normal subgroup of $G/K$, and $Y$ is a normal subgroup of $G/K$ contained in it; so $Y$ is either $H/K$ or trivial.
@@ -889,7 +889,7 @@ Line Q would do the work of T and P together, but its first clause is false in g
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ be a finite group with a chief series $G = G_0 > G_1 > \cdots > G_n = 1$, and put
 
 $$F = \bigcap_{i=0}^{n-1} C_G(G_i/G_{i+1}) .$$
@@ -917,7 +917,7 @@ $$F = \bigcap_{i=0}^{n-1} C_G(G_i/G_{i+1}) .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G$ be a finite group, $p$ a prime, and $P$ a normal subgroup of $G$ whose order is a power of $p$. Show that $P \le C_G(H/K)$ for every chief factor $H/K$ of $G$.
 
 <details>
@@ -941,7 +941,7 @@ since $g^{-1} x g \in P$. So $Y$ is a normal subgroup of $G/K$ contained in $H/K
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.17 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.17 form=prove marking=judged level=2 check=attacked -->
 **Exercise 17.** Let $G$ be a finite group with chief length $c$ and composition length $l$. Show that $c \le l$, and that the following are equivalent: (i) $c = l$; (ii) every chief factor of $G$ is a simple group; (iii) $G$ has a composition series all of whose terms are normal in $G$.
 
 <details>
@@ -961,7 +961,7 @@ Fix a chief series $G = G_0 > \cdots > G_c = 1$. By parts 1 and 3 of [[grp.serie
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.chief-series.18 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.chief-series.18 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 18.** Let $M \ne N$ be minimal normal subgroups of a group $G$, so that $MN = M \times N$.
 
 (a) Find all minimal normal subgroups of $G$ contained in $MN$ when $G = V_4$ with $M = \langle a \rangle$, $N = \langle b \rangle$; when $G = S_3 \times C_3$ with $M = A_3 \times 1$, $N = 1 \times C_3$; and when $G = C_6$ with $M$, $N$ its subgroups of orders $2$ and $3$.
@@ -1048,12 +1048,12 @@ Exercises 1, 2 and 17 use no registry technique.
 - **Against composition series.** A chief series is coarser than a composition series and refines to one ([[grp.series.chief-factor-structure]]); the composition factors are the simple factors of the chief factors. The two kinds of series coincide for abelian groups, and a finite group has a series that is both exactly when its chief factors are simple (Exercise 17). Proof C is the diamond argument of [[grp.series.jordan-holder]] turned upside down ([[grp.series.two-maximal-normal-subgroups]]).
 - **What uses them.** Three classes of finite groups are read off the chief factors. $G$ is solvable exactly when every chief factor is abelian ([[grp.solvable.chief-factors-elementary-abelian]]); supersolvable exactly when every chief factor has prime order ([[grp.solvable.supersolvable-chief-factors]], and Exercise 8); nilpotent exactly when every chief factor is central ([[grp.nilpotent.chief-factors-central]]). The intersection of the centralisers of the chief factors is the Fitting subgroup ([[grp.nilpotent.fitting-centralises-chief-factors]]; Exercises 15 and 16 prove the part of this that needs no theory of nilpotent groups).
 - **Which groups have a chief series.** Finite groups do; $\mathbb{Z}$ does not. The general answer is in terms of the chain conditions on normal subgroups ([[grp.series.chain-conditions]]); this lesson proves only that a bound on the length of normal series is enough.
-- **Easily confused.** A chief series is not a composition series whose terms happen to be normal, and a composition series need not be a chief series ([[grp.series.false-every-composition-series-is-a-chief-series]]); a chief factor is not simple in general; two chief factors can be isomorphic without being $G$-isomorphic, and can have the same centraliser without being $G$-isomorphic; the chief factors of a normal subgroup $N$ as a group are not the chief factors of $G$ below $N$ (Exercises 6(a) and 12).
+- **Easily confused.** A composition series with all terms normal in $G$ is a chief series. A chief series can have nonsimple factors, and a composition series with a term that is not normal in $G$ is not a chief series ([[grp.series.false-every-composition-series-is-a-chief-series]]); a chief factor is not simple in general; two chief factors can be isomorphic without being $G$-isomorphic, and can have the same centraliser without being $G$-isomorphic; the chief factors of a normal subgroup $N$ as a group are not the chief factors of $G$ below $N$ (Exercises 6(a) and 12).
 - **Looked for and not found.** No second idea was found for the structure of chief factors beyond passing to the quotient $G/K$.
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples with SageMath/GAP in `lessons/audit/cas/sage/chief_series.py`. Corrected the order dependence of the centralisers and the relation between chief series and composition series with normal terms.
 
 **Script.** `checks/chief_series.py` is plain Python with its own permutation arithmetic (products composed right to left, as in the lesson). It finds all normal subgroups of a permutation group as joins of normal closures of single elements, the chief factors as the pairs $K < H$ of normal subgroups with none strictly between, and the chief series as the longest chains. It tests $G$-isomorphism by searching for a bijective homomorphism between the two factor groups that commutes with conjugation by the generators of $G$. It asserts:
 
@@ -1063,7 +1063,7 @@ Written 9 December 2026. **Not yet attacked:** no second agent has read this les
 - for the theorems, on instances only: that all chief series of each of ten groups are $G$-equivalent; parts 1 to 3 of the theorem on centralisers, and the divisibility of Exercise 5(a), for every chief factor of seventeen groups;
 - for the exercises: every verdict of Exercise 1; the series of Exercise 2; the normal subgroups, chief series and factors of Exercise 3; the centralisers of Exercise 4; the witnesses of Exercise 6, including the $G$-isomorphism in 6(e); the counts $p + 1$ for $p = 2, 3, 5$ and $27$ in Exercise 10, with the split $21 + 3 + 3$ and the orders of all normal subgroups of $D_4 \times C_2$; in Exercise 11 the order of $T$, its single cycle on the non-zero vectors, the order $56$, the normal subgroups of the group of order $56$ and of $W$; the lengths used in Exercise 12; in Exercise 15 the subgroup $F$ for $S_3$, $A_4$, $S_4$, that it is the same for every chief series of eleven groups, and the central series of $F$; in Exercise 18 the three answers of part (a), the equivalence and the count $1 + |\lbrace G\text{-homomorphisms} \rbrace|$ for every pair of minimal normal subgroups of ten groups.
 
-**Tested on instances, and not marked `script`.** Exercises 7, 9, 16 and 17 are general proofs with no concrete claim of their own, so they are marked `check=none`. The script nevertheless tests their statements: Exercise 7 on $D_4$, $Q_8$ and $D_4 \times C_2$; the alternative of Exercise 9(a) for every chief factor and every normal subgroup of six groups; Exercise 16 for every normal subgroup of prime power order and every chief factor of ten groups; Exercise 17 for thirteen solvable groups. Exercises 15 and 18 keep the mark for their computed parts (c) and (a); their general parts are tested on instances only.
+**Tested on instances, and not marked `script`.** Exercises 7, 9, 16 and 17 are general proofs with no concrete claim of their own, so they carry no `script` check. The script nevertheless tests their statements: Exercise 7 on $D_4$, $Q_8$ and $D_4 \times C_2$; the alternative of Exercise 9(a) for every chief factor and every normal subgroup of six groups; Exercise 16 for every normal subgroup of prime power order and every chief factor of ten groups; Exercise 17 for thirteen solvable groups. Exercises 15 and 18 keep the mark for their computed parts (c) and (a); their general parts are tested on instances only.
 
 **What the script does not check.** No proof is checked by it. The general theorems are tested only on the groups listed, all of order at most $7200$. The "least order" claims ($8$, $12$, $18$) are proofs in the text; the script checks $18$ only on six of the groups of smaller order and does not check that these are all the non-nilpotent ones. The statements about $\mathbb{Z}$ and about infinite simple groups are argued in the text only. Exercises 5, 8, 13 and 14 have no concrete claims and are not touched by the script, apart from the divisibility in 5(a).
 

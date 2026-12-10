@@ -727,7 +727,7 @@ $$(i, j)(i', j') = (i + 4^j i',\ j + j') .$$
 
 This is well defined because $4^3 = 64 \equiv 1 \pmod 9$, and a computation shows that it is a non-abelian group of order $27$ and exponent $9$, in which $a = (1, 0)$ has order $9$, $b = (0, 1)$ has order $3$, and $b a b^{-1} = a^4$. In it, $p_3$ is a homomorphism (checked on all $27^2$ pairs), it is not the trivial map ($p_3(a) = (3, 0)$), and it is not the identity, so $3 \not\equiv 0, 1 \pmod 9$.
 
-*What else a reader might find.* For $p_3$ to be a homomorphism it is enough that every commutator $xyx^{-1}y^{-1}$ is central and has order dividing $3$, because then $(xy)^3 = x^3 y^3 c^3$ for a central commutator $c$; that is what happens in $M$. Groups in which $p_k$ is a homomorphism are called $k$-abelian; their structure is known, and it goes beyond this lesson.
+*What else a reader might find.* For $p_3$ to be a homomorphism it is enough that every commutator $xyx^{-1}y^{-1}$ is central and has order dividing $3$, because $(xy)^3 = x^3 y^3 c^{-3}$ when $c = xyx^{-1}y^{-1}$ is central. In $M$ the factor $c^{-3}$ is the identity. Groups in which $p_k$ is a homomorphism are called $k$-abelian; their structure is known, and it goes beyond this lesson.
 
 **Techniques.** [[tech.tabulate-and-guess]] in (b) and (d); [[tech.search-the-small-groups-first]] in (d), testing the conjecture on the standard small groups before looking further.
 
@@ -778,7 +778,7 @@ $$\alpha(g) = \alpha(x)^{-1}\, \alpha(\alpha(x)) = \alpha(x)^{-1} x = \big(x^{-1
 
 **Techniques.** [[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness gives surjectivity.
 
-**Where else.** The existence of an element of order $2$ in a group of even order is [[grp.foundations.even-order-involution]]. Automorphisms that fix only $e$ are studied with [[grp.homs.automorphism-group]]; a finite group with such an automorphism of prime order is nilpotent (Thompson's theorem), far beyond this lesson. The map $\varphi$ is not a homomorphism, and a count is all that is needed of it, as in [[grp.actions.orbit-stabiliser.proof-count-fibres]].
+**Where else.** The existence of an element of order $2$ in a group of even order is [[grp.foundations.even-order-involution]]. Automorphisms that fix only $e$ are studied with [[grp.homs.automorphism-group]]; a finite group with such an automorphism of prime order is nilpotent (Thompson's theorem), far beyond this lesson. The count uses $\varphi$ as a map of sets, as in [[grp.actions.orbit-stabiliser.proof-count-fibres]]. The conclusions give $\varphi(x)=x^{-2}$ in the abelian group $G$, so $\varphi$ is a homomorphism.
 
 </details>
 
@@ -866,3 +866,5 @@ The round-1 attacker's last item was a note, not an objection, and is not number
 13. *Front matter `assumes`; nit (partly introduced by the fix for objection 9).* The reasons did not name every place of use: the rejection of line F in Exercise 5 uses the sign and products in $S_3$, but the reasons for `grp.permutations.sign` and `grp.zoo.s3` left out Exercise 5; the reason for `grp.foundations.integers-mod-n` left out Exercise 6(b), Exercise 14(d), the ring example and the false statements; and `grp.zoo.circle`, cited in [[grp.homs.eg-standard-maps]] and used in Exercise 9(b), was not assumed. **Fixed:** Exercise 5 was added to the two reasons; the reason for `grp.foundations.integers-mod-n` now names the opening pair, the ring example, the false statements and Exercises 1, 4, 6(b), 8, 12 and 14(d); `grp.zoo.circle` was added, with the absolute-value example and Exercise 9(b) as its uses.
 
 In the same round the marks were checked against the rule for `script` stated above. Three units lost the mark: Exercise 4, because a find-flaw answer is not something a script asserts, and the opening pair and [[grp.homs.false-hom-preserves-order]], because the script only samples their claims about all integers. The script gained an assertion of the witness in Exercise 5, which stays unmarked as an order-lines exercise. Round 2 judged objections 1 to 11 of round 1 properly resolved, apart from the two points above.
+
+**Independent mathematics review, 10 December 2026.** Re-derived the proofs about kernels, fibres and orders of images. SageMath independently verified fibre sizes and the left and right coset descriptions for sign, determinant and residue homomorphisms. The lesson’s computation script passed. Exercise 16’s closing remark now accounts for the fact that its counting map is a homomorphism after the conclusions are established. Exercise 14 now gives the cube identity with the sign matching its stated commutator convention.

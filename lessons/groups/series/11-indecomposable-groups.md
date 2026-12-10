@@ -162,7 +162,7 @@ connections:
     reason: A cyclic group whose order has two different prime factors is split by the coprime factorisation of its order.
 checks:
   scripts: [checks/indecomposable_groups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: "2026-12-10 mathematics review with SageMath. Five mathematical corrections."
 ---
 
 # Indecomposable groups and the existence of direct decompositions
@@ -173,7 +173,7 @@ Throughout, $1$ stands for the trivial subgroup $\lbrace e \rbrace$ and for a tr
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-two-groups-that-split-and-two-that-do-not check=script -->
+<!-- unit: kind=pair id=grp.series.pair-two-groups-that-split-and-two-that-do-not check=attacked,script -->
 **Two groups that split, and two that do not.**
 
 *Case 1: $C_6$ and $D_6$.* Let $C_6 = \langle g \rangle$. The element $z = g^3$ has order $2$, and $H = \langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ is a subgroup of order $3$ that does not contain $z$. Both $\langle z \rangle$ and $H$ are normal, because $C_6$ is abelian. They meet only in $e$, and the six products $h z^i$ with $h \in H$ and $i \in \lbrace 0, 1 \rbrace$ are distinct, so $H \langle z \rangle = C_6$. So $C_6 = H \times \langle z \rangle$.
@@ -207,7 +207,7 @@ The difference between $D_6$ and $D_4$ is where the central element of order $2$
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.indecomposable-group check=none -->
+<!-- unit: kind=definition id=grp.series.indecomposable-group check=attacked -->
 **Definition (decomposable and indecomposable groups; Remak decomposition).** A group $G$ is *decomposable* if it is the internal direct product of two normal subgroups both different from $1$: there are $H, K \trianglelefteq G$ with $H \ne 1$, $K \ne 1$, $HK = G$ and $H \cap K = 1$. A group $G$ is *indecomposable* if $G \ne 1$ and $G$ is not decomposable.
 
 Two more forms of the same condition, for a group $G \ne 1$:
@@ -217,7 +217,7 @@ Two more forms of the same condition, for a group $G \ne 1$:
 
 Form (a) is the definition reworded: in $G = H \times K$, the factor $K$ is $1$ exactly when $H = G$. For form (b): if $G = H \times K$ internally then $G \cong H \times K$ externally by the multiplication map ([[grp.products.internal-direct-product]]); conversely an isomorphism $\theta : A \times B \to G$ carries the subgroups $A \times 1$ and $1 \times B$, which are normal, meet only in the identity and generate $A \times B$, to subgroups $\theta(A \times 1) \cong A$ and $\theta(1 \times B) \cong B$ of $G$ with the same three properties. So being indecomposable is a property of the isomorphism type.
 
-A *Remak decomposition* of a group $G \ne 1$ is a finite list $G_1, \dots, G_r$ ($r \ge 1$) of indecomposable normal subgroups of $G$ such that $G$ is their internal direct product ([[grp.products.internal-product-of-many]]); one writes $G = G_1 \times \cdots \times G_r$. An indecomposable group has the Remak decomposition with $r = 1$.
+A *Remak decomposition* of a group $G \ne 1$ is a finite collection $G_1, \dots, G_r$ ($r \ge 1$) of indecomposable normal subgroups of $G$ such that $G$ is their internal direct product ([[grp.products.internal-product-of-many]]); one writes $G = G_1 \times \cdots \times G_r$. Reordering the factors gives the same decomposition. An indecomposable group has the Remak decomposition with $r = 1$.
 
 Three remarks.
 
@@ -225,7 +225,7 @@ Three remarks.
 2. For an abelian group this is the definition of [[grp.abelian.indecomposable-group]]: every subgroup is normal, and the internal direct product of two subgroups is their internal direct sum.
 3. A simple group is indecomposable, since it has no normal subgroups to use. The converse fails ([[grp.series.false-indecomposable-means-simple]]): indecomposable is much weaker than simple.
 
-<!-- unit: kind=theorem id=grp.series.direct-factors-compose check=none -->
+<!-- unit: kind=theorem id=grp.series.direct-factors-compose check=attacked -->
 **Lemma (factors of factors; putting decompositions together).** Let $G = H \times K$.
 
 1. If $H = A \times B$, then $A$ and $B$ are normal subgroups of $G$, the product $BK$ is a normal subgroup of $G$, and $G = A \times BK$. In particular a direct factor of a direct factor of $G$ is a direct factor of $G$.
@@ -233,10 +233,10 @@ Three remarks.
 
 Part 2 does not say that every decomposition of $G$ arises from decompositions of $H$ and of $K$; that is false ([[grp.series.false-normal-subgroup-of-a-product-is-a-product]]).
 
-<!-- unit: kind=theorem id=grp.series.direct-decomposition-exists check=none -->
+<!-- unit: kind=theorem id=grp.series.direct-decomposition-exists check=attacked -->
 **Theorem (a Remak decomposition exists under a chain condition).** Let $G \ne 1$ be a group that satisfies Max-n or Min-n ([[grp.series.chain-conditions]]): every ascending sequence of normal subgroups of $G$ is eventually constant, or every descending one is. Then $G$ has a Remak decomposition: $G = G_1 \times \cdots \times G_r$ with $r \ge 1$ and every $G_i$ indecomposable.
 
-In particular every non-trivial finite group has a Remak decomposition, and so does every group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
+In particular every non-trivial finite group has a Remak decomposition, and so does every non-trivial group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
 
 What the theorem does not say:
 
@@ -245,7 +245,7 @@ What the theorem does not say:
 
 The proofs use the chain condition only for normal subgroups of $G$ that are direct factors of $G$.
 
-<!-- unit: kind=theorem id=grp.series.indecomposability-criteria check=none -->
+<!-- unit: kind=theorem id=grp.series.indecomposability-criteria check=attacked -->
 **Theorem (three sufficient conditions for being indecomposable).** Let $G \ne 1$ be a group.
 
 1. If any two normal subgroups of $G$ other than $1$ have an element other than $e$ in common, then $G$ is indecomposable.
@@ -256,7 +256,7 @@ In part 2, $M$ is then the only minimal normal subgroup of $G$. For a finite gro
 
 None of the three conditions is necessary ([[grp.series.false-indecomposable-means-normal-subgroups-meet]]), and part 3 fails for infinite groups ([[grp.series.false-one-maximal-normal-subgroup-means-indecomposable]]). The proof of part 3 shows more than is stated: a finite group with exactly one maximal normal subgroup is not even the product $HK$ of two normal subgroups both different from the whole group.
 
-<!-- unit: kind=theorem id=grp.series.indecomposable-cyclic-groups check=none -->
+<!-- unit: kind=theorem id=grp.series.indecomposable-cyclic-groups check=attacked -->
 **Theorem (indecomposable cyclic groups; $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer groups).**
 
 1. A finite cyclic group of order $n \ge 2$ is indecomposable if and only if $n$ is a power of a prime.
@@ -265,7 +265,7 @@ None of the three conditions is necessary ([[grp.series.false-indecomposable-mea
 
 Part 3 shows that an indecomposable abelian group need not be cyclic ([[grp.abelian.false-indecomposable-is-cyclic]]). The script tests parts 1 and 2 for $n \le 64$ only, and nothing in part 3, so the unit is not marked as checked by script.
 
-<!-- unit: kind=theorem id=grp.series.direct-factors-and-idempotents check=none -->
+<!-- unit: kind=theorem id=grp.series.direct-factors-and-idempotents check=attacked -->
 **Theorem (direct decompositions and normal idempotent endomorphisms).** An endomorphism $\varepsilon$ of a group $G$ is *idempotent* if $\varepsilon \circ \varepsilon = \varepsilon$, and *normal* if it commutes with every inner automorphism of $G$, that is,
 
 $$\varepsilon(g x g^{-1}) = g\, \varepsilon(x)\, g^{-1} \qquad \text{for all } g, x \in G$$
@@ -282,7 +282,7 @@ $$\varepsilon(g x g^{-1}) = g\, \varepsilon(x)\, g^{-1} \qquad \text{for all } g
 
 Part 2 says that an idempotent endomorphism always splits $G$ as a semidirect product of its kernel by its image, and that normality of the endomorphism is what makes the product direct. The theorem is [[grp.products.retraction-gives-direct-factor]] in the language of endomorphisms: an idempotent endomorphism with image $H$ is a retraction of $G$ onto $H$, followed by the inclusion of $H$ in $G$.
 
-<!-- unit: kind=theorem id=grp.series.complete-normal-subgroup-is-a-direct-factor check=none -->
+<!-- unit: kind=theorem id=grp.series.complete-normal-subgroup-is-a-direct-factor check=attacked -->
 **Theorem (a complete normal subgroup is a direct factor).** Let $N \trianglelefteq G$. Suppose that $Z(N) = 1$ and that every automorphism of $N$ is inner, that is, of the form $x \mapsto n x n^{-1}$ for some $n \in N$. Then
 
 $$G = N \times C_G(N) .$$
@@ -291,7 +291,7 @@ Moreover $C_G(N)$ is the only direct complement of $N$ in $G$: if $G = N \times 
 
 A group with trivial centre all of whose automorphisms are inner is called *complete* ([[grp.permutations.complete-group]]). Both hypotheses are needed ([[grp.series.eg-symmetric-group-as-a-normal-subgroup]]). The automorphisms in the hypothesis are those of the group $N$; nothing is assumed about $G$.
 
-<!-- unit: kind=theorem id=grp.series.decomposition-of-dihedral-groups check=none -->
+<!-- unit: kind=theorem id=grp.series.decomposition-of-dihedral-groups check=attacked -->
 **Theorem (which dihedral groups are decomposable; $S_n$, $Q_8$ and $A_4$).**
 
 1. Let $n \ge 3$. The dihedral group $D_n$ of order $2n$ is decomposable if and only if $n \equiv 2 \pmod 4$.
@@ -306,7 +306,7 @@ For $n = 1$ and $n = 2$ the groups $D_1 \cong C_2$ and $D_2 \cong V_4$ are abeli
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.direct-factors-compose.proof-check-the-three-conditions of=grp.series.direct-factors-compose check=none -->
+<!-- unit: kind=proof id=grp.series.direct-factors-compose.proof-check-the-three-conditions of=grp.series.direct-factors-compose check=attacked -->
 **Proof of the lemma on factors of factors.**
 
 *Idea.* Normality passes from a direct factor to its normal subgroups; after that each claim is the definition of an internal direct product, checked.
@@ -320,7 +320,7 @@ Each $H_i$ is normal in $H$ and each $K_j$ is normal in $K$, so all are normal i
 *Uses.* [[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]] for the product of two normal subgroups.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.direct-decomposition-exists.proof-keep-splitting-until-a-chain-condition-objects of=grp.series.direct-decomposition-exists check=none -->
+<!-- unit: kind=proof id=grp.series.direct-decomposition-exists.proof-keep-splitting-until-a-chain-condition-objects of=grp.series.direct-decomposition-exists check=attacked -->
 **Proof A of the existence theorem: keep splitting until a chain condition objects.**
 
 *Idea.* If $G$ has no Remak decomposition, it splits, and one of the two pieces again has none. Keeping that piece and setting the other aside, over and over, gives a strictly descending sequence of pieces kept and a strictly ascending sequence of products of pieces set aside. All of them are normal subgroups of $G$.
@@ -346,7 +346,7 @@ are a strictly descending and a strictly ascending infinite sequence of normal s
 *Uses.* [[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in the sequence form (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).
 *Packaging.* Contradiction, with a sequence built by dependent choices.
 
-<!-- unit: kind=proof id=grp.series.direct-decomposition-exists.proof-extremal-direct-factor of=grp.series.direct-decomposition-exists check=none -->
+<!-- unit: kind=proof id=grp.series.direct-decomposition-exists.proof-extremal-direct-factor of=grp.series.direct-decomposition-exists check=attacked -->
 **Proof B of the existence theorem: a smallest bad direct factor, or a largest good one.**
 
 *Idea.* Use each chain condition in its form with minimal or maximal members. Under Min-n, a smallest direct factor without a Remak decomposition cannot exist. Under Max-n, a largest direct factor with one must be all of $G$.
@@ -366,7 +366,7 @@ Now the set of good direct factors of $G$ contains $1$, so it has a maximal memb
 
 **Comparing the two proofs.** They have one idea: a group without a Remak decomposition can be split again and again, and a chain condition on normal subgroups stops that. They are two packagings of it, not two ideas. Proof A is one construction that serves both conditions at once, by reading the same sequence of splittings downwards (the pieces kept) and upwards (the pieces set aside). Proof B treats the two conditions separately and needs an extra claim under Max-n, but it shows what each condition supplies: Min-n gives a smallest counterexample among the direct factors; Max-n gives indecomposable direct factors first and then a largest decomposed part. Both make clear that only direct factors of $G$ are ever compared, so the theorem holds under the ascending or the descending chain condition on direct factors alone. For finite groups there is a third packaging, induction on the order (Exercise 13).
 
-<!-- unit: kind=proof id=grp.series.indecomposability-criteria.proof-factors-meet-trivially of=grp.series.indecomposability-criteria check=none -->
+<!-- unit: kind=proof id=grp.series.indecomposability-criteria.proof-factors-meet-trivially of=grp.series.indecomposability-criteria check=attacked -->
 **Proof A of the criteria: the factors would meet only in the identity; two maximal normal subgroups from two factors.**
 
 *Idea.* The two factors of a decomposition are themselves normal subgroups other than $1$ whose intersection is $1$; and each factor of a finite decomposable group contributes a maximal normal subgroup of the whole group.
@@ -382,7 +382,7 @@ which is simple. So $M_H K$ is a maximal normal subgroup of $G$ ([[grp.homs.maxi
 *Uses.* [[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].
 *Packaging.* Contrapositive in all three parts.
 
-<!-- unit: kind=proof id=grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup of=grp.series.indecomposability-criteria check=none -->
+<!-- unit: kind=proof id=grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup of=grp.series.indecomposability-criteria check=attacked -->
 **Proof B of part 3: both factors would lie in the one maximal normal subgroup.**
 
 *Idea.* In a finite group every normal subgroup other than the whole group lies in a maximal normal subgroup. If there is only one of those, it contains every such normal subgroup, so two of them cannot multiply to the whole group.
@@ -394,7 +394,7 @@ Let $G$ be finite with exactly one maximal normal subgroup $M$, and suppose $G =
 
 **Comparing the two proofs of part 3.** Proof A builds two maximal normal subgroups out of a decomposition and needs the quotient of a product; it shows where the two come from and gives a lower bound that can be pushed further (a product of $r$ non-trivial finite factors has at least $r$ maximal normal subgroups, by the same argument). Proof B never looks inside the factors: it uses only that they are proper and normal, so it proves the stronger statement that $G$ is not a product of two proper normal subgroups at all. Both need a supply of maximal normal subgroups, which is where finiteness enters; both go through for any group in which every proper normal subgroup lies in a maximal one, for instance a finitely generated group ([[grp.order.maximal-normal-subgroup-exists]]).
 
-<!-- unit: kind=proof id=grp.series.indecomposable-cyclic-groups.proof-two-subgroups-always-meet of=grp.series.indecomposable-cyclic-groups check=none -->
+<!-- unit: kind=proof id=grp.series.indecomposable-cyclic-groups.proof-two-subgroups-always-meet of=grp.series.indecomposable-cyclic-groups check=attacked -->
 **Proof of the theorem on cyclic groups, $\mathbb{Z}$, $\mathbb{Q}$ and the Prüfer groups.**
 
 *Idea.* In each indecomposable case, any two subgroups other than the trivial one have a common element other than the identity, so part 1 of [[grp.series.indecomposability-criteria]] applies (all subgroups are normal, the groups being abelian). In the other case the coprime splitting of a cyclic group is a decomposition.
@@ -420,7 +420,7 @@ In all three, part 1 of [[grp.series.indecomposability-criteria]] applies. $\bla
 *Uses.* [[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]]; [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].
 *Packaging.* Direct. The mathematics offers one idea here. Part 3 for $\mathbb{Q}$ is also the first step of [[grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands]], and part 3 of [[grp.abelian.subgroups-of-prufer]] already states that a Prüfer group is not a direct sum of two non-zero subgroups.
 
-<!-- unit: kind=proof id=grp.series.direct-factors-and-idempotents.proof-projection-onto-a-factor of=grp.series.direct-factors-and-idempotents check=none -->
+<!-- unit: kind=proof id=grp.series.direct-factors-and-idempotents.proof-projection-onto-a-factor of=grp.series.direct-factors-and-idempotents check=attacked -->
 **Proof of the theorem on idempotent endomorphisms.**
 
 *Idea.* The projection onto $H$ along $K$ is the endomorphism. Conversely every $x$ is $\varepsilon(x)$ times an element of the kernel, and normality of $\varepsilon$ is exactly what makes its image a normal subgroup.
@@ -442,7 +442,7 @@ again because elements of $H$ commute with elements of $K$; so $\varepsilon(g x 
 *Uses.* [[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].
 *Packaging.* Direct. A second route for part 1 is to quote [[grp.products.retraction-gives-direct-factor]]: an idempotent endomorphism with normal image $H$ is a retraction onto the normal subgroup $H$, so $H$ is a direct factor with complement the kernel. That route still needs the computation that the projection is normal, so it is the same proof with one step outsourced.
 
-<!-- unit: kind=proof id=grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n of=grp.series.complete-normal-subgroup-is-a-direct-factor check=none -->
+<!-- unit: kind=proof id=grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n of=grp.series.complete-normal-subgroup-is-a-direct-factor check=attacked -->
 **Proof A of the theorem on complete normal subgroups: correct each element by an element of $N$.**
 
 *Idea.* Conjugation by $g \in G$ is an automorphism of $N$, so it is conjugation by some $n \in N$. Then $n^{-1}g$ commutes with all of $N$, and $g = n \cdot n^{-1}g$.
@@ -460,7 +460,7 @@ $N$ and $C$ are normal, $NC = G$ and $N \cap C = 1$: so $G = N \times C$.
 *Uses.* [[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction of=grp.series.complete-normal-subgroup-is-a-direct-factor check=none -->
+<!-- unit: kind=proof id=grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction of=grp.series.complete-normal-subgroup-is-a-direct-factor check=attacked -->
 **Proof B: build the projection onto $N$.**
 
 *Idea.* Send $g$ to the element of $N$ that acts on $N$ as $g$ does. Because $Z(N) = 1$ there is only one such element, and the rule is a homomorphism that fixes $N$ pointwise.
@@ -474,7 +474,7 @@ $\rho$ is a homomorphism: $\gamma_{gh} = \gamma_g \gamma_h = \gamma_{\rho(g)}\ga
 
 **Comparing the two proofs.** One idea, that conjugation by any element of $G$ is already done by an element of $N$, in two packagings. Proof A uses "every automorphism is inner" to get $G = N C_G(N)$ and uses $Z(N) = 1$ only for $N \cap C_G(N) = 1$; it shows that without the hypothesis on the centre one still has $G = N C_G(N)$, a product with the two factors commuting and meeting in $Z(N)$. Proof B uses $Z(N) = 1$ earlier, to make the map $\rho$ well defined, and what it produces is the projection itself: composed with the inclusion of $N$, $\rho$ is the normal idempotent endomorphism of [[grp.series.direct-factors-and-idempotents]] that belongs to the decomposition.
 
-<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups of=grp.series.decomposition-of-dihedral-groups check=none -->
+<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups of=grp.series.decomposition-of-dihedral-groups check=attacked -->
 **Proof A of parts 1 and 2: inspect the normal subgroups.**
 
 *Idea.* The factors of a decomposition are normal. The list of normal subgroups of $D_n$ is short, and only one kind of pair on it can work.
@@ -488,7 +488,7 @@ Conversely let $n = 2m$ with $m$ odd, and let $H$ be $\langle r^2, s \rangle$ or
 *Uses.* [[grp.zoo.dn-normal-subgroups]]; [[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-centre]].
 *Packaging.* Direct, by going through a complete list.
 
-<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product of=grp.series.decomposition-of-dihedral-groups check=none -->
+<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product of=grp.series.decomposition-of-dihedral-groups check=attacked -->
 **Proof B of part 1: compare the centre and the largest abelian quotient with those of a product.**
 
 *Idea.* The centre and the abelianisation of $H \times K$ are the products of those of $H$ and $K$. In $D_n$ the centre has order at most $2$ and the abelianisation has order $2$ or $4$, which leaves almost no room for two factors.
@@ -516,7 +516,7 @@ So a decomposable $D_n$ has $n \equiv 2 \pmod 4$. The converse is the explicit d
 
 **Comparing the two proofs.** Proof A needs the complete list of normal subgroups of $D_n$, and in return finds every decomposition. Proof B needs only the centre, the derived subgroup and the fact that $\langle r \rangle$ is abelian of index $2$; it does not find the decompositions, but its method works for groups whose normal subgroups have not been listed: Exercises 5 and 12 use it on $p$-groups and on groups with a small abelianisation. The ideas are different: A searches a list, B compares invariants that are multiplicative over direct products.
 
-<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-one-normal-subgroup-inside-all-others of=grp.series.decomposition-of-dihedral-groups check=none -->
+<!-- unit: kind=proof id=grp.series.decomposition-of-dihedral-groups.proof-one-normal-subgroup-inside-all-others of=grp.series.decomposition-of-dihedral-groups check=attacked -->
 **Proof of part 3: one normal subgroup inside all the others.**
 
 *Idea.* Each of these groups has a normal subgroup $M \ne 1$ contained in every normal subgroup other than $1$; then part 2 of [[grp.series.indecomposability-criteria]] applies.
@@ -532,7 +532,7 @@ So a decomposable $D_n$ has $n \equiv 2 \pmod 4$. The converse is the explicit d
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-indecomposable-standard-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-indecomposable-standard-groups check=attacked,script -->
 **Example (a first list of indecomposable groups).**
 
 - Every simple group, since it has no normal subgroups other than $1$ and itself. In particular $C_p$ for $p$ prime and $A_n$ for $n \ge 5$.
@@ -544,7 +544,7 @@ Among the groups of order at most $8$, the decomposable ones are exactly $V_4$, 
 
 The script asserts the last sentence (for its own list of the groups of order at most $8$), the indecomposability of $D_n$ for $n = 3, 4, 5, 7, 8, 9, 11, 12$, and the statement about $r^{n/2}$ for $n = 4$ and $n = 8$; the general families in the list rest on the theorems cited.
 
-<!-- unit: kind=example id=grp.series.eg-remak-decompositions-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-remak-decompositions-of-small-groups check=attacked,script -->
 **Example (Remak decompositions of five groups).**
 
 - $C_{12} = \langle g \rangle$: $C_{12} = \langle g^3 \rangle \times \langle g^4 \rangle$, with factors of orders $4$ and $3$. By part 2 of the theorem on cyclic groups there is no other.
@@ -559,7 +559,7 @@ $$T = \lbrace (e, \sigma) : \sigma \text{ even} \rbrace \cup \lbrace (c, \sigma)
 
 In each case the number of factors and their isomorphism types came out the same in every decomposition found. That this must happen for finite groups is [[grp.series.krull-remak-schmidt]].
 
-<!-- unit: kind=example id=grp.series.eg-decomposable-in-more-than-one-way check=script -->
+<!-- unit: kind=example id=grp.series.eg-decomposable-in-more-than-one-way check=attacked,script -->
 **Example (groups with several decompositions).**
 
 - $V_4 = \lbrace e, a, b, ab \rbrace$ has three subgroups of order $2$, and any two of them are complementary direct factors. So $V_4$ has three Remak decompositions: $\langle a \rangle \times \langle b \rangle$, $\langle a \rangle \times \langle ab \rangle$, $\langle b \rangle \times \langle ab \rangle$.
@@ -568,7 +568,7 @@ In each case the number of factors and their isomorphism types came out the same
 
 So "the" Remak decomposition of a group does not exist in general, even for groups of order $4$.
 
-<!-- unit: kind=example id=grp.series.eg-idempotent-endomorphisms-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-idempotent-endomorphisms-of-small-groups check=attacked,script -->
 **Example (the idempotent endomorphisms of $V_4$, $C_6$ and $S_3$).**
 
 *$V_4$.* Written additively, $V_4$ is a vector space of dimension $2$ over the field with two elements, and its endomorphisms are the $16$ linear maps. An idempotent linear map is determined by its image $W$ and its kernel $U$, which are complementary subspaces. The choices are: $W = 0$ (the zero map); $W = V_4$ (the identity); or $W$ one of the three lines and $U$ one of the two other lines. That makes $1 + 1 + 3 \cdot 2 = 8$ idempotent endomorphisms. All are normal, the group being abelian, and they correspond to the $8$ ordered pairs $(H, K)$ with $V_4 = H \times K$: the pairs $(1, V_4)$ and $(V_4, 1)$, and the three decompositions of the last example, each in two orders.
@@ -577,7 +577,7 @@ So "the" Remak decomposition of a group does not exist in general, even for grou
 
 *$S_3$.* It has $10$ endomorphisms: the map to $e$; the six automorphisms, all inner; and three maps with kernel $A_3$, one for each transposition $t$, sending every odd permutation to $t$ and every even one to $e$. The idempotent ones are the map to $e$, the identity, and the three maps with kernel $A_3$ (each sends $t$ to $t$). The last three are not normal: the image $\langle t \rangle$ is not a normal subgroup. So $S_3$ has exactly two normal idempotent endomorphisms, which is part 3 of [[grp.series.direct-factors-and-idempotents]] for the indecomposable group $S_3$. Each of the three others splits $S_3$ as a semidirect product $A_3 \rtimes \langle t \rangle$ and not as a direct one.
 
-<!-- unit: kind=example id=grp.series.eg-symmetric-group-as-a-normal-subgroup check=script -->
+<!-- unit: kind=example id=grp.series.eg-symmetric-group-as-a-normal-subgroup check=attacked,script -->
 **Example ($S_3$ as a normal subgroup; and what happens without each hypothesis).** $Z(S_3) = 1$ and every automorphism of $S_3$ is inner ([[grp.homs.aut-of-s3]]). So by [[grp.series.complete-normal-subgroup-is-a-direct-factor]]:
 
 *if a group $G$ has a normal subgroup $N$ isomorphic to $S_3$, then $G = N \times C_G(N)$.*
@@ -588,7 +588,7 @@ For instance in $D_6$ the normal subgroup $N = \langle r^2, s \rangle$ is isomor
 
 *Without "$Z(N) = 1$".* Let $N$ be the subgroup of order $2$ of $C_4$. Its only automorphism is the identity, which is inner. But $Z(N) = N$, and $C_{C_4}(N) = C_4$: the product $N C_G(N)$ is all of $G$, as Proof A shows it must be, but $N \cap C_G(N) = N \ne 1$. And $N$ is not a direct factor of the indecomposable group $C_4$.
 
-<!-- unit: kind=example id=grp.series.eg-indecomposable-group-with-non-cyclic-centre check=script -->
+<!-- unit: kind=example id=grp.series.eg-indecomposable-group-with-non-cyclic-centre check=attacked,script -->
 **Example (an indecomposable group of order $16$ whose centre is not cyclic).** Let $G$ be the semidirect product $C_4 \rtimes C_4$ in which a generator of the second factor acts on the first by inversion ([[grp.products.semidirect-product]]). Concretely, $G$ has $16$ elements $a^i b^j$ ($i, j$ modulo $4$) with $a^4 = b^4 = e$ and $b a b^{-1} = a^{-1}$, so that $b^j a^i b^{-j} = a^{i}$ for $j$ even and $a^{-i}$ for $j$ odd.
 
 *Centre.* $a^2$ is central: it commutes with $a$, and $b a^2 b^{-1} = a^{-2} = a^2$. $b^2$ is central: it commutes with $b$, and $b^2 a b^{-2} = a$. So $\langle a^2, b^2 \rangle \le Z(G)$, a subgroup of order $4$ in which every element squares to $e$. $G$ is not abelian, so $G/Z(G)$ is not cyclic ([[grp.cosets.cyclic-over-central]]), so $|Z(G)| \le 4$. Hence $Z(G) = \langle a^2, b^2 \rangle \cong V_4$, which is not cyclic and is decomposable.
@@ -599,7 +599,7 @@ For instance in $D_6$ the normal subgroup $N = \langle r^2, s \rangle$ is isomor
 
 So $G$ is indecomposable although its centre is $V_4$; and its normal subgroups $\langle a^2 \rangle$ and $\langle b^2 \rangle$ meet only in $e$. This is the group that shows the converse of Exercise 5 to be false. No indecomposable finite $p$-group with a non-cyclic centre has order less than $16$: a finite abelian group that is not cyclic is decomposable ([[grp.abelian.finite-structure]]); groups of order $p$ and $p^2$ are abelian; and a non-abelian group of order $p^3$ has a centre of order $p$, which is cyclic (the centre is not trivial, and the quotient by it is not cyclic, by [[grp.cosets.cyclic-over-central]]). The least order of the form $p^4$ is $16$.
 
-<!-- unit: kind=example id=grp.series.eg-infinite-direct-sum-has-no-remak-decomposition check=none -->
+<!-- unit: kind=example id=grp.series.eg-infinite-direct-sum-has-no-remak-decomposition check=attacked -->
 **Non-example (no Remak decomposition without a chain condition).** Let $E$ be the direct sum of countably many copies of $C_2$: the sequences $(x_1, x_2, \dots)$ with entries in $\lbrace 0, 1 \rbrace$, all but finitely many of them $0$, added coordinate by coordinate modulo $2$.
 
 *An indecomposable subgroup of $E$ has order $2$.* Let $V \le E$ with $|V| > 2$, and pick $x \in V$, $x \ne 0$. Some coordinate of $x$ is $1$, say the $i$-th. The map $V \to C_2$, $v \mapsto v_i$, is a surjective homomorphism; let $W$ be its kernel. Then $x \notin W$, $W$ has index $2$ in $V$, so $V = \langle x \rangle + W$ and $\langle x \rangle \cap W = 0$; and $W \ne 0$ because $|V| > 2$. So $V = \langle x \rangle \oplus W$ is decomposable.
@@ -608,7 +608,7 @@ So $G$ is indecomposable although its centre is $V_4$; and its normal subgroups 
 
 So $E$ is not a direct product of finitely many indecomposable groups. In agreement with [[grp.series.direct-decomposition-exists]], $E$ satisfies neither Max-n nor Min-n ([[grp.series.eg-which-groups-satisfy-max-and-min]]). $E$ is a direct sum of infinitely many indecomposable groups; decompositions with infinitely many factors are outside this lesson.
 
-<!-- unit: kind=false-statement id=grp.series.false-indecomposable-means-simple check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-indecomposable-means-simple check=attacked,script -->
 **False statement.** *An indecomposable group is simple.*
 
 *Why it is tempting.* Both words say "cannot be broken up", and every simple group is indecomposable.
@@ -617,7 +617,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* A normal subgroup $N$ breaks $G$ into $N$ and $G/N$, but it breaks $G$ as a direct product only if $N$ has a normal complement. $C_4$ is built from $C_2$ and $C_2$, and so is $V_4$; the first is not a direct product of them.
 
-<!-- unit: kind=false-statement id=grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable check=attacked,script -->
 **False statement.** *Every non-trivial subgroup of an indecomposable group is indecomposable.*
 
 *Why it is tempting.* It holds in $C_{p^k}$, $\mathbb{Z}$, $\mathbb{Q}$, the Prüfer groups and $Q_8$, where the reason for indecomposability (two subgroups always meet) is inherited by subgroups.
@@ -626,7 +626,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* The criteria speak of normal subgroups of the whole group. The subgroups $\langle s \rangle$ and $\langle r^2 \rangle$ of $\langle r^2, s \rangle$ meet only in $e$, but $\langle s \rangle$ is not normal in $D_4$, so it is not one of the subgroups the criterion for $D_4$ constrains.
 
-<!-- unit: kind=false-statement id=grp.series.false-quotients-of-indecomposable-groups-are-indecomposable check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-quotients-of-indecomposable-groups-are-indecomposable check=attacked,script -->
 **False statement.** *Every non-trivial quotient of an indecomposable group is indecomposable.*
 
 *Why it is tempting.* It holds for $C_{p^k}$, whose quotients are again cyclic of prime power order, and a decomposition of $G/N$ looks as if it could be pulled back to $G$.
@@ -635,7 +635,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* Write $G/N = H/N \times K/N$ with $H, K \trianglelefteq G$. Then $HK = G$, but $H \cap K = N$, not $1$. Pulling back a decomposition of the quotient gives two normal subgroups that meet in $N$. In $Q_8$ any two of the three subgroups of order $4$ do exactly this, with $N$ the centre.
 
-<!-- unit: kind=false-statement id=grp.series.false-normal-subgroup-of-a-product-is-a-product check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-normal-subgroup-of-a-product-is-a-product check=attacked,script -->
 **False statement.** *If $G = H \times K$ and $N \trianglelefteq G$, then $N = (N \cap H) \times (N \cap K)$.*
 
 *Why it is tempting.* It would make everything about $G$ readable from $H$ and $K$: the normal subgroups, the decompositions, the direct factors. And it is true when $H$ and $K$ are finite of coprime orders (Exercise 16).
@@ -644,7 +644,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* For $n = hk \in N$ one wants $h \in N$ and $k \in N$. Nothing gives that: $N$ is closed under conjugation and products, and neither operation separates the two coordinates of a single element. A consequence worth keeping in mind: a direct factor of $H \times K$ need not be a product of a direct factor of $H$ and one of $K$, which is why $V_4$ has three decompositions and not one.
 
-<!-- unit: kind=false-statement id=grp.series.false-dihedral-groups-are-indecomposable check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-dihedral-groups-are-indecomposable check=attacked,script -->
 **False statement.** *Every dihedral group $D_n$ with $n \ge 3$ is indecomposable.*
 
 *Why it is tempting.* $D_3 \cong S_3$, $D_4$ and $D_5$ are indecomposable, and $D_n$ is a semidirect product $C_n \rtimes C_2$ that is never the direct product of those two subgroups ([[grp.products.false-dihedral-is-direct]]).
@@ -653,7 +653,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* That $\langle r \rangle$ and $\langle s \rangle$ do not give a direct decomposition says nothing about other pairs of subgroups. In $D_6$ the pair that works uses neither.
 
-<!-- unit: kind=false-statement id=grp.series.false-complemented-normal-subgroup-is-a-direct-factor check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-complemented-normal-subgroup-is-a-direct-factor check=attacked,script -->
 **False statement.** *A normal subgroup that has a complement is a direct factor.*
 
 *Why it is tempting.* A complement $K$ of $N$ gives $G = NK$ with $N \cap K = 1$, and every element is $nk$ in exactly one way. That is the definition of an internal direct product with one word missing.
@@ -662,7 +662,7 @@ So $E$ is not a direct product of finitely many indecomposable groups. In agreem
 
 *Where the argument fails.* The missing word is "normal", for $K$. In the language of [[grp.series.direct-factors-and-idempotents]]: the map $nk \mapsto k$ is an idempotent endomorphism with kernel $N$, but it is not normal, and its image is not a normal subgroup.
 
-<!-- unit: kind=false-statement id=grp.series.false-indecomposable-means-normal-subgroups-meet check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-indecomposable-means-normal-subgroups-meet check=attacked,script -->
 **False statement.** *In an indecomposable group, any two normal subgroups other than $1$ have an element other than $e$ in common.* (The converse of part 1 of the criteria.)
 
 *Why it is tempting.* It holds in every indecomposable group met so far in this lesson before the example of order $16$: cyclic groups of prime power order, $\mathbb{Z}$, $\mathbb{Q}$, $S_n$, $Q_8$, $A_4$, $D_4$.
@@ -673,7 +673,7 @@ Order $12$ is least. The script checks that in each indecomposable group among $
 
 *Where the argument fails.* Two normal subgroups $H$, $K$ other than $1$ with $H \cap K = 1$ give the direct product $HK = H \times K$ inside $G$, but $HK$ need not be $G$. In $\mathrm{Dic}_3$ it is $\langle a \rangle$, of index $2$.
 
-<!-- unit: kind=false-statement id=grp.series.false-one-maximal-normal-subgroup-means-indecomposable check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-one-maximal-normal-subgroup-means-indecomposable check=attacked -->
 **False statement.** *A group with exactly one maximal normal subgroup is indecomposable.* (Part 3 of the criteria without "finite".)
 
 *Why it is tempting.* Proof B of part 3 looks as if it used nothing about finiteness: both factors lie in the one maximal normal subgroup.
@@ -684,7 +684,7 @@ Order $12$ is least. The script checks that in each indecomposable group among $
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the following groups, say whether it is indecomposable. For each that is not, write it as an internal direct product of indecomposable subgroups.
 
 $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \quad Q_8, \quad A_4, \quad C_3 \times C_3 .$$
@@ -708,7 +708,7 @@ $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \qua
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $C_{12} = \langle g \rangle$.
 
 (a) Find all idempotent endomorphisms of $C_{12}$.
@@ -732,7 +732,7 @@ $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \qua
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $\varepsilon$ be an endomorphism of a group $G$ with $\varepsilon(g x g^{-1}) = g\, \varepsilon(x)\, g^{-1}$ for all $g, x \in G$, and let $H$ be its image. Here is a proof that $H \trianglelefteq G$, with one step left out.
 
 > Let $y \in H$ and $g \in G$. Choose $x \in G$ with $y = \varepsilon(x)$. Then $g y g^{-1} = \underline{\qquad\qquad}$, which lies in $H$.
@@ -756,7 +756,7 @@ $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \qua
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness.
 
 (a) If $N$ is a direct factor of $G$ and $L$ is a subgroup with $N \le L \le G$, then $N$ is a direct factor of $L$.
@@ -772,7 +772,7 @@ $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \qua
 
 (a) Let $G = N \times K$. Since $N \le L$ and $L \subseteq G = NK$, [[grp.cosets.dedekind-intermediate]] gives $L = N(K \cap L)$ and $N \cap (K \cap L) = 1$. $N$ is normal in $L$ because it is normal in $G$; $K \cap L$ is normal in $L$ because $K$ is normal in $G$. So $L = N \times (K \cap L)$.
 
-(b) $G = V_4$ and $N$ a subgroup of order $2$: $N$ and $G/N$ have order $2$ and are indecomposable, and $V_4$ is decomposable. The statement fails in the other direction too, for a different reason: $C_4$ and $V_4$ both have $N \cong G/N \cong C_2$, so $N$ and $G/N$ do not determine whether $G$ is decomposable.
+(b) $G = V_4$ and $N$ a subgroup of order $2$: $N$ and $G/N$ have order $2$ and are indecomposable, and $V_4$ is decomposable. The converse also fails: $D_4$ is indecomposable and has a normal subgroup $\langle r^2,s\rangle \cong V_4$. Moreover, $C_4$ and $V_4$ both have $N \cong G/N \cong C_2$, so $N$ and $G/N$ do not determine whether $G$ is decomposable.
 
 (c) In $V_4 = \lbrace e, a, b, ab \rbrace$: $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$ and $\langle b \rangle \ne \langle ab \rangle$. What is true: $K \cong G/H \cong L$ ([[grp.products.direct-factor-quotient]], part 1).
 
@@ -786,7 +786,7 @@ $$C_8, \quad C_{12}, \quad V_4, \quad S_3, \quad D_4, \quad D_5, \quad D_6, \qua
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $p$ be a prime and $G \ne 1$ a finite group whose order is a power of $p$. Suppose the centre of $G$ is cyclic. Prove that $G$ is indecomposable.
 
 <details>
@@ -804,7 +804,7 @@ The converse is false: [[grp.series.eg-indecomposable-group-with-non-cyclic-cent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find, or show that none exists:
 
 (a) an indecomposable group with a decomposable normal subgroup and a decomposable quotient;
@@ -828,7 +828,7 @@ The converse is false: [[grp.series.eg-indecomposable-group-with-non-cyclic-cent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to prove that $S_3 \cong C_3 \times C_2$. Exactly one step is wrong. Which, and why?
 
 1. $A_3$ is a normal subgroup of $S_3$, since it has index $2$.
@@ -853,7 +853,7 @@ Steps 1 to 4 are correct: they say that $K$ is a complement of the normal subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $N \trianglelefteq G$ with $Z(N) = 1$, and suppose every automorphism of $N$ is inner. The lines below, put in the right order, prove that $G = N \times C$, where $C = C_G(N)$. Two of the lines do not belong to the proof. Give the order of the lines that do, and say which two do not belong. (A line may only use objects introduced in earlier lines.)
 
 - (A) Hence $(n^{-1} g)\, x\, (n^{-1} g)^{-1} = x$ for all $x \in N$, that is, $n^{-1} g \in C$.
@@ -881,7 +881,7 @@ Steps 1 to 4 are correct: they say that $K$ is a complement of the normal subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.09 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.09 form=compute marking=rule level=2 check=attacked -->
 **Exercise 9.** A group $G$ has a normal subgroup isomorphic to $S_3$. How many isomorphism types of such groups $G$ are there of order $12$? Of order $18$? Of order $24$? Name them.
 
 <details>
@@ -901,7 +901,7 @@ Let $N \trianglelefteq G$ with $N \cong S_3$. The centre of $S_3$ is trivial and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G_1 = Q_8 \times C_2$ and $G_2 = D_4 \times C_2$.
 
 (a) Find the centre of each, up to isomorphism.
@@ -932,7 +932,7 @@ The subgroup $Q_8 \times 1$ has index $2$, is normal, and contains neither $(e, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Prove that every subgroup of $\mathbb{Q}$ other than $0$ is indecomposable.
 (b) Prove that $\mathbb{Q}/\mathbb{Z}$ is decomposable.
 
@@ -953,7 +953,7 @@ So $\mathbb{Q}/\mathbb{Z} = A \oplus B$ with both summands non-zero.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $G \ne 1$ be a solvable group, with derived subgroup $G'$.
 
 (a) Prove: if $G/G'$ is cyclic of prime power order, then $G$ is indecomposable.
@@ -979,7 +979,7 @@ $H$ and $K$ are subgroups of a solvable group, so they are solvable ([[grp.solva
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.13 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.13 form=prove marking=judged level=2 check=attacked -->
 **Exercise 13.** Without using chain conditions, prove that every finite group $G \ne 1$ is an internal direct product of finitely many indecomposable subgroups.
 
 <details>
@@ -999,7 +999,7 @@ The same argument gives a bound: the number of factors is at most the number of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Let $G = \langle a \rangle \times \langle b \rangle$ with $a$ of order $2$ and $b$ of order $4$.
 
 (a) List the subgroups of $G$ of orders $2$ and $4$.
@@ -1031,7 +1031,7 @@ So there are $p \cdot p = p^2$ decompositions. For $p = 2$ this is the $4$ of pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.15 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.15 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 15.** For $n \ge 1$ let $U(n)$ be the group of invertible residue classes modulo $n$ under multiplication.
 
 (a) For $n = 3, 4, \dots, 12$, decide whether $U(n)$ is indecomposable.
@@ -1050,13 +1050,13 @@ So there are $p \cdot p = p^2$ decompositions. For $p = 2$ this is the $4$ of pa
 | $U(n)$ | $C_2$ | $C_2$ | $C_4$ | $C_2$ | $C_6$ | $V_4$ | $C_6$ | $C_4$ | $C_{10}$ | $V_4$ |
 | indecomposable | yes | yes | yes | yes | no | no | no | yes | no | no |
 
-(b) The indecomposable cases so far are $n = 3, 4, 5, 6, 10$: the number $4$, and the numbers $p$ and $2p$ for $p = 3$ and $p = 5$, primes with $p - 1$ a power of $2$. The primes $7$ and $11$ fail because $6$ and $10$ are not prime powers. Guess: $U(n)$ is indecomposable exactly when $n = 4$, or $n = p$ or $n = 2p$ for a prime $p$ such that $p - 1$ is a power of $2$. Tests: $U(16)$ is not cyclic, so decomposable, and $16$ is not on the list. $17$ is prime and $16 = 2^4$, and $U(17) \cong C_{16}$ is indecomposable. $34 = 2 \cdot 17$ and $U(34) \cong U(2) \times U(17) \cong C_{16}$.
+(b) The indecomposable cases so far are $n = 3, 4, 5, 6, 10$: the number $4$, and the numbers $p$ and $2p$ for $p = 3$ and $p = 5$, primes with $p - 1$ a power of $2$. The primes $7$ and $11$ fail because $6$ and $10$ are not prime powers. Guess: $U(n)$ is indecomposable exactly when $n = 4$, or $n = p$ or $n = 2p$ for an odd prime $p$ such that $p - 1$ is a power of $2$. Tests: $U(16)$ is not cyclic, so decomposable, and $16$ is not on the list. $17$ is prime and $16 = 2^4$, and $U(17) \cong C_{16}$ is indecomposable. $34 = 2 \cdot 17$ and $U(34) \cong U(2) \times U(17) \cong C_{16}$.
 
 (c) **Claim.** $U(n)$ is indecomposable if and only if $n = 4$, or $n = p$ or $n = 2p$ where $p$ is an odd prime with $p - 1$ a power of $2$.
 
 *Proof.* By the reduction, $U(n)$ must be cyclic, so $n \in \lbrace 1, 2, 4 \rbrace$ or $n = p^e$ or $n = 2p^e$ with $p$ an odd prime and $e \ge 1$. $U(1)$ and $U(2)$ are trivial, so not indecomposable. $U(4)$ has order $2$: indecomposable. For $n = p^e$ or $2p^e$ the group is cyclic of order $\varphi(n) = p^{e-1}(p-1)$. If $e \ge 2$, this is divisible by the odd prime $p$ and by $2$ (as $p - 1$ is even), so it is not a prime power. If $e = 1$, the order is $p - 1$, which is even; it is a prime power exactly when it is a power of $2$. Conversely, for such $p$ the groups $U(p)$ and $U(2p)$ are cyclic of order $p - 1 = 2^m$ with $m \ge 1$, so indecomposable. $\blacksquare$
 
-The primes $p$ with $p - 1$ a power of $2$ are called Fermat primes; $3, 5, 17, 257, 65537$ are the known ones. So the values of $n$ up to $120$ are $3, 4, 5, 6, 10, 17, 34$, which the script confirms by brute force, and the next are $257$ and $514$.
+The odd primes $p$ with $p - 1$ a power of $2$ are called Fermat primes; $3, 5, 17, 257, 65537$ are the known ones. So the values of $n$ up to $120$ are $3, 4, 5, 6, 10, 17, 34$, which the script confirms by brute force, and the next are $257$ and $514$.
 
 *What else a reader might find.* The number of factors in a Remak decomposition of $U(n)$ when it is decomposable: $U(8) \cong C_2 \times C_2$ has two and $U(24) \cong U(8) \times U(3) \cong C_2 \times C_2 \times C_2$ has three ([[grp.homs.units-mod-n-decomposition]]). A reader might also ask for which $n$ the group $U(n)$ is a product of exactly two indecomposable groups; that is not pursued here.
 
@@ -1066,7 +1066,7 @@ The primes $p$ with $p - 1$ a power of $2$ are called Fermat primes; $3, 5, 17, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $G = H \times K$ where $H$ and $K$ are finite and $|H|$ and $|K|$ are coprime. Prove that every subgroup $N$ of $G$ satisfies $N = (N \cap H) \times (N \cap K)$. Where does the argument use that the orders are coprime?
 
 <details>
@@ -1088,7 +1088,7 @@ Coprimality is used once, to find $w$. Without it the diagonal of $C_2 \times C_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.indecomposable-groups.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ and $H$ be groups with $G \cong G \times H$.
 
 (a) Prove that if $G$ satisfies Max-n, then $H = 1$.
@@ -1143,7 +1143,7 @@ Exercises 1, 2, 3 and 17 use no registry technique.
 ## Connections
 
 - **What the lesson uses.** The recognition of internal direct products and the behaviour of quotients, centres and derived subgroups in a product come from the cluster on products ([[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.quotient-of-internal-product]], [[grp.products.centre-of-product]]). The existence theorem rests on the chain conditions of the previous lesson ([[grp.series.chain-conditions]]), and part 3 of the criteria on maximal normal subgroups ([[grp.homs.maximal-normal-subgroup]]). The dihedral theorem uses the data on $D_n$ from the zoo.
-- **The abelian case.** For abelian groups the definition is [[grp.abelian.indecomposable-group]], which this lesson generalises without changing its meaning. There the finite indecomposable groups are known completely: they are the cyclic groups of prime power order ([[grp.abelian.finite-structure]]; Exercise 4 (e)). Nothing like that holds for non-abelian groups: $S_n$, $Q_8$, $A_4$, every simple group, every $p$-group with cyclic centre and many more are indecomposable.
+- **The abelian case.** For abelian groups the definition is [[grp.abelian.indecomposable-group]], which this lesson generalises without changing its meaning. There the finite indecomposable groups are known completely: they are the cyclic groups of prime power order ([[grp.abelian.finite-structure]]; Exercise 4 (e)). Nothing like that holds for non-abelian groups: $S_n$, $Q_8$, $A_4$, every simple group, every non-trivial finite $p$-group with cyclic centre and many more are indecomposable.
 - **Overlap with the cluster on products.** [[grp.products.retraction-gives-direct-factor]] is the theorem on idempotents in other words. The decomposition of dihedral groups and the indecomposability of $S_n$ and $Q_8$ are planned there as [[grp.products.dihedral-direct-decomposition]], [[grp.products.sn-indecomposable]] and [[grp.products.q8-is-no-product]]; two false statements of this lesson have the same witnesses as [[grp.products.false-complemented-is-direct-factor]] and [[grp.products.false-normal-subgroups-are-products]]. The theorem on complete normal subgroups is close to the planned [[grp.products.inner-action-gives-direct-product]] and [[grp.products.holomorph-of-complete-group]].
 - **What uses it.** The next two lessons. [[grp.series.fitting-lemma]] starts from normal endomorphisms ([[grp.series.normal-endomorphism]]) and proves that in an indecomposable group with Max-n and Min-n a normal endomorphism is nilpotent or an automorphism ([[grp.series.indecomposable-normal-endomorphisms]]); the theorem on idempotents here is the case of an endomorphism with $\varepsilon^2 = \varepsilon$, where no chain condition is needed. [[grp.series.krull-remak-schmidt]] proves that two Remak decompositions of a group with both chain conditions have the same number of factors, isomorphic in pairs; the existence half is [[grp.series.direct-decomposition-exists]].
 - **Easily confused.** Indecomposable is not simple ($C_4$). A normal subgroup with a complement is not a direct factor ($A_3$ in $S_3$). A Remak decomposition is not unique as a set of subgroups ($V_4$), although for finite groups its factors are unique up to isomorphism. The factors of a decomposition of $H \times K$ need not come from $H$ and $K$. Subgroups and quotients of indecomposable groups can be decomposable. Max-n or Min-n is enough for existence; uniqueness, in the next lessons, asks for both.
@@ -1151,7 +1151,7 @@ Exercises 1, 2, 3 and 17 use no registry technique.
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked. The writer's doubts are in `notes/11-indecomposable-groups.writer.md`.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite decompositions and unit groups with `lessons/audit/cas/sage/indecomposable_groups.py`. Made factor order explicit in the definition, restored the non-trivial and finite hypotheses where needed, supplied a counterexample to the converse in Exercise 4(b), and excluded $p=2$ from the Fermat-prime characterization.
 
 **Script.** `checks/indecomposable_groups.py` is plain Python with its own permutation arithmetic. It lists every normal subgroup of a finite group and decides decomposability by trying every pair of normal subgroups. It asserts:
 

@@ -114,7 +114,7 @@ connections:
     reason: Under GL_2(F_2) = S_3 the witness here, with double cosets of sizes 2 and 4, is the witness planned there, and GL_2(F_3) adds a double coset whose size does not divide the order of the group.
 checks:
   scripts: [checks/borel_and_bruhat.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review and independent SageMath checks of Bruhat cells and determinant-one factors."}
 ---
 
 # Triangular matrices, flags and the Bruhat decomposition
@@ -135,7 +135,7 @@ Facts of linear algebra taken as known: a linearly independent list extends to a
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3 check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3 check=attacked,script -->
 **The upper triangular matrices inside $GL_2(\mathbb{F}_2)$ and inside $GL_2(\mathbb{F}_3)$.**
 
 In both cases $B$ is the group of invertible upper triangular $2 \times 2$ matrices and $w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is the matrix that swaps $e_1$ and $e_2$. The question is what $B$ and $w$ together reach: which matrices have the form $b\,w\,b'$ with $b, b' \in B$?
@@ -167,7 +167,7 @@ Left cosets of $B$ all have $|B|$ elements; double cosets need not have equal si
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.linear.permutation-matrices-and-inversions check=none -->
+<!-- unit: kind=theorem id=grp.linear.permutation-matrices-and-inversions check=attacked -->
 **Lemma (permutation matrices and inversions).** Let $n \ge 1$ and $w, v \in S_n$.
 
 1. $P_w P_v = P_{wv}$, $P_e = I$ and $P_w^{-1} = P_{w^{-1}}$. So $w \mapsto P_w$ is an injective homomorphism $S_n \to GL_n(F)$; its image, the group of permutation matrices, is written $W$.
@@ -178,7 +178,7 @@ Left cosets of $B$ all have $|B|$ elements; double cosets need not have equal si
 
 In words, for 4: in the list $w(1), w(2), \dots, w(n)$, the permutation $s_i w$ is obtained by exchanging the values $i$ and $i + 1$, and this adds an inversion if $i$ stood to the left of $i + 1$ and removes one otherwise.
 
-<!-- unit: kind=definition id=grp.linear.complete-flag check=none -->
+<!-- unit: kind=definition id=grp.linear.complete-flag check=attacked -->
 **Definition (complete flags).** A *complete flag* of $F^n$ is a chain of subspaces
 
 $$\mathcal{W} = (W_1 < W_2 < \dots < W_{n-1}), \qquad \dim W_k = k,$$
@@ -187,14 +187,14 @@ to which $W_0 = 0$ and $W_n = F^n$ are added when convenient. The *standard flag
 
 For $n = 2$ a complete flag is a single line $W_1$, that is, a point of the projective line $P^1(F)$. For $n = 3$ it is a point of the projective plane together with a line through it.
 
-<!-- unit: kind=theorem id=grp.linear.borel-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.linear.borel-subgroup check=attacked -->
 **Theorem (the Borel subgroup).** Let $n \ge 1$.
 
 1. $B$ is the stabiliser of the standard flag: for $g \in GL_n(F)$, $g \in B$ if and only if $gV_k = V_k$ for every $k$, and if and only if $gV_k \subseteq V_k$ for every $k$.
 2. $U$ is a normal subgroup of $B$, and $B$ is the internal semidirect product of $U$ by $T$: every $b \in B$ is $ut$ for exactly one $u \in U$ and one $t \in T$ ([[grp.linear.unitriangular-normal-in-triangular]]). An element $b \in B$ lies in $U$ exactly when $(b - I)V_k \subseteq V_{k-1}$ for every $k \ge 1$.
 3. Over $\mathbb{F}_q$: $|U| = q^{N_0}$, $|T| = (q-1)^n$ and $|B| = (q - 1)^n q^{N_0}$, where $N_0 = n(n-1)/2$.
 
-<!-- unit: kind=theorem id=grp.linear.flag-action check=none -->
+<!-- unit: kind=theorem id=grp.linear.flag-action check=attacked -->
 **Theorem (the action on complete flags).** Let $n \ge 1$.
 
 1. $GL_n(F)$ acts transitively on the complete flags of $F^n$, and so does $SL_n(F)$.
@@ -203,7 +203,7 @@ For $n = 2$ a complete flag is a single line $W_1$, that is, a point of the proj
 
 $$[GL_n(\mathbb{F}_q) : B] = \prod_{i=1}^{n} [i]_q = \prod_{i=1}^{n} \frac{q^i - 1}{q - 1} = (1 + q)(1 + q + q^2) \cdots (1 + q + \dots + q^{n-1}).$$
 
-<!-- unit: kind=theorem id=grp.linear.monomial-group check=none -->
+<!-- unit: kind=theorem id=grp.linear.monomial-group check=attacked -->
 **Theorem (the monomial group).** A matrix is *monomial* if it has exactly one non-zero entry in each row and exactly one in each column. Let $N$ be the set of monomial matrices in $GL_n(F)$, and $W$ the group of permutation matrices.
 
 1. $N$ is a subgroup of $GL_n(F)$, $T \trianglelefteq N$, and $N$ is the internal semidirect product of $T$ by $W$: every monomial matrix is $t P_w$ for exactly one $t \in T$ and one $w \in S_n$. Conjugation by $P_w$ permutes the diagonal entries as in statement 2 of [[grp.linear.permutation-matrices-and-inversions]], so $N$ is isomorphic to the semidirect product of $(F^\ast)^n$ by $S_n$ in which $S_n$ permutes the coordinates, that is, to the wreath product of $F^\ast$ by $S_n$ acting on $\lbrace 1, \dots, n \rbrace$ ([[grp.products.wreath-product]]). Over $\mathbb{F}_q$, $|N| = (q-1)^n\, n!$.
@@ -212,7 +212,7 @@ $$[GL_n(\mathbb{F}_q) : B] = \prod_{i=1}^{n} [i]_q = \prod_{i=1}^{n} \frac{q^i -
 
 The hypothesis in 3 cannot be dropped ([[grp.linear.false-normaliser-of-torus-over-f2]]).
 
-<!-- unit: kind=theorem id=grp.linear.bruhat-gl2 check=none -->
+<!-- unit: kind=theorem id=grp.linear.bruhat-gl2 check=attacked -->
 **Theorem (the Bruhat decomposition of $GL_2(F)$).** Let $w = P_{s_1} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and let $B$, $U$ be the triangular and unitriangular subgroups of $GL_2(F)$.
 
 1. $GL_2(F)$ is the disjoint union of $B$ and $BwB$.
@@ -223,7 +223,7 @@ $$g = \begin{pmatrix} 1 & \alpha/\gamma \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0
 
 4. Over $\mathbb{F}_q$: $|B| = q(q-1)^2$ and $|BwB| = q\,|B| = q^2(q-1)^2$.
 
-<!-- unit: kind=theorem id=grp.linear.bruhat check=none -->
+<!-- unit: kind=theorem id=grp.linear.bruhat check=attacked -->
 **Theorem (the Bruhat decomposition of $GL_n(F)$).** Let $n \ge 1$.
 
 1. $GL_n(F)$ is the disjoint union of the double cosets $BP_wB$, one for each $w \in S_n$:
@@ -232,7 +232,7 @@ $$GL_n(F) = \bigsqcup_{w \in S_n} B P_w B.$$
 
 So every invertible matrix is $b\,P_w\,b'$ with $b, b' \in B$, the permutation $w$ is determined by the matrix, and $B$ has exactly $n!$ double cosets in $GL_n(F)$, whatever the field.
 
-2. *Reading off $w$.* For $g \in GL_n(F)$, $1 \le i \le n$ and $0 \le j \le n$, let $r_g(i, j)$ be the rank of the block of $g$ formed by rows $i, i+1, \dots, n$ and columns $1, \dots, j$ (so $r_g(i, 0) = 0$). If $g \in BP_wB$ then $r_g(i, j)$ is the number of $k \le j$ with $w(k) \ge i$, and
+2. *Reading off $w$.* For $g \in GL_n(F)$, $1 \le i \le n$ and $0 \le j \le n$, let $r_g(i, j)$ be the rank of the block of $g$ formed by rows $i, i+1, \dots, n$ and columns $1, \dots, j$ (so $r_g(i, 0) = 0$). If $g \in BP_wB$ then $r_g(i, j)$ is the number of $k \le j$ with $w(k) \ge i$, and for $1 \le j \le n$
 
 $$w(j) = \max \lbrace i : r_g(i, j) > r_g(i, j - 1) \rbrace.$$
 
@@ -246,7 +246,7 @@ and the orbits of $GL_n(F)$ on ordered pairs of complete flags are in bijection 
 
 The double coset $BP_wB$ is called the *cell* of $w$ and written $C(w)$. So $C(e) = B$; the cell $C(w_0)$ of the longest permutation is called the *big cell*.
 
-<!-- unit: kind=theorem id=grp.linear.bruhat-normal-form check=none -->
+<!-- unit: kind=theorem id=grp.linear.bruhat-normal-form check=attacked -->
 **Theorem (a normal form inside each cell).** For $w \in S_n$ let
 
 $$U_w = U \cap P_w U^- P_w^{-1} = \lbrace u \in U : u_{kl} = 0 \text{ for all } k < l \text{ with } w^{-1}(k) < w^{-1}(l) \rbrace.$$
@@ -256,7 +256,7 @@ $$U_w = U \cap P_w U^- P_w^{-1} = \lbrace u \in U : u_{kl} = 0 \text{ for all } 
 
 So $U_e = \lbrace I \rbrace$, $U_{w_0} = U$, and for $n = 2$ this is statement 3 of [[grp.linear.bruhat-gl2]].
 
-<!-- unit: kind=theorem id=grp.linear.bruhat-cell-size check=none -->
+<!-- unit: kind=theorem id=grp.linear.bruhat-cell-size check=attacked -->
 **Theorem (the sizes of the cells).** Let $w \in S_n$.
 
 1. $B \cap P_w B P_w^{-1}$ is the set of $b \in B$ with $b_{kl} = 0$ for all $k < l$ with $w^{-1}(k) > w^{-1}(l)$. It contains $T$.
@@ -270,7 +270,7 @@ $$\sum_{w \in S_n} q^{\ell(w)} = \prod_{i=1}^{n} (1 + q + \dots + q^{i-1}),$$
 
 the number of complete flags of $\mathbb{F}_q^n$; and the same holds as an identity of polynomials in a variable $q$.
 
-<!-- unit: kind=theorem id=grp.linear.bn-pair-of-gl check=none -->
+<!-- unit: kind=theorem id=grp.linear.bn-pair-of-gl check=attacked -->
 **Theorem (multiplying a cell by the cell of an adjacent transposition).** Let $n \ge 2$, $1 \le i \le n - 1$, $s = s_i$ and $w \in S_n$.
 
 1. If $w^{-1}(i) < w^{-1}(i+1)$, that is, if $\ell(sw) = \ell(w) + 1$, then $P_s B P_w \subseteq B P_{sw} B$, and so $C(s)\,C(w) = C(sw)$.
@@ -280,14 +280,14 @@ the number of complete flags of $\mathbb{F}_q^n$; and the same holds as an ident
 
 Statements 1, 2 and 4 together say that $(B, N)$ is a *BN-pair* (or *Tits system*) in $GL_n(F)$ with *Weyl group* $N/T \cong S_n$. The name is recorded for reference; nothing below uses the general theory.
 
-<!-- unit: kind=theorem id=grp.linear.borel-self-normalising check=none -->
+<!-- unit: kind=theorem id=grp.linear.borel-self-normalising check=attacked -->
 **Theorem ($U$ and $B$ determine the flag; $B$ is its own normaliser).** Let $n \ge 1$ and $G = GL_n(F)$.
 
 1. A subspace $X$ of $F^n$ satisfies $uX = X$ for every $u \in U$ if and only if $X = V_k$ for some $0 \le k \le n$. So the standard flag is the only complete flag fixed by $U$, and the only one fixed by $B$.
 2. $N_G(U) = B$ and $N_G(B) = B$.
 3. Over $\mathbb{F}_q$, with $q$ a power of the prime $p$: $U$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$, that is, a subgroup whose order is the largest power of $p$ dividing the order of the group ([[grp.sylow.sylow-subgroup]]); each Sylow $p$-subgroup fixes exactly one complete flag, and this is a bijection from the Sylow $p$-subgroups to the complete flags. Their number is $\prod_{i=1}^{n} [i]_q$, which is congruent to $1$ modulo $p$.
 
-<!-- unit: kind=theorem id=grp.linear.parabolic-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.linear.parabolic-subgroups check=attacked -->
 **Theorem (the subgroups containing $B$).** Let $n \ge 1$ and $G = GL_n(F)$. For a subset $J$ of $\lbrace 1, \dots, n-1 \rbrace$ let
 
 $$P_J = \lbrace g \in G : gV_k = V_k \text{ for every } k \in \lbrace 1, \dots, n - 1 \rbrace \text{ with } k \notin J \rbrace,$$
@@ -298,7 +298,7 @@ and let $W_J$ be the subgroup of $S_n$ generated by the $s_i$ with $i \in J$.
 2. $P_J = \bigcup_{w \in W_J} BP_wB$.
 3. Every subgroup $H$ of $G$ with $B \le H$ is $P_J$ for exactly one $J$, namely $J = \lbrace i : P_{s_i} \in H \rbrace$. So exactly $2^{n-1}$ subgroups of $G$ contain $B$, and $P_J \le P_K$ if and only if $J \subseteq K$.
 4. $B$ is a maximal subgroup of $G$ if and only if $n = 2$. For $n \ge 2$ the maximal subgroups of $G$ containing $B$ are the $n - 1$ groups $P_J$ with $J = \lbrace 1, \dots, n-1 \rbrace \setminus \lbrace k \rbrace$, the stabilisers of the single subspaces $V_k$.
-5. *Block form and order.* Let $k_1 < \dots < k_r$ be the elements of $\lbrace 1, \dots, n-1 \rbrace$ not in $J$, and $m_1 = k_1$, $m_2 = k_2 - k_1$, ..., $m_{r+1} = n - k_r$. Then $P_J$ is the group of invertible matrices that are block upper triangular with diagonal blocks of sizes $m_1, \dots, m_{r+1}$, and over $\mathbb{F}_q$
+5. *Block form and order.* Let $k_1 < \dots < k_r$ be the elements of $\lbrace 1, \dots, n-1 \rbrace$ not in $J$, and put $k_0=0$, $k_{r+1}=n$ and $m_a=k_a-k_{a-1}$ for $1 \le a \le r+1$. If there are no cuts, this gives a single block of size $n$. Then $P_J$ is the group of invertible matrices that are block upper triangular with diagonal blocks of sizes $m_1, \dots, m_{r+1}$, and over $\mathbb{F}_q$
 
 $$|P_J| = q^{\sum_{a < b} m_a m_b} \prod_{a=1}^{r+1} |GL_{m_a}(\mathbb{F}_q)| = |B| \sum_{w \in W_J} q^{\ell(w)}.$$
 
@@ -306,10 +306,10 @@ The groups $P_J$ are called the *standard parabolic subgroups* of $GL_n(F)$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.permutation-matrices-and-inversions.proof-swap-two-adjacent-values of=grp.linear.permutation-matrices-and-inversions check=none -->
+<!-- unit: kind=proof id=grp.linear.permutation-matrices-and-inversions.proof-swap-two-adjacent-values of=grp.linear.permutation-matrices-and-inversions check=attacked -->
 **Proof of the lemma on permutation matrices and inversions.**
 
-*Idea.* Statements 1 and 2 are read off from $P_w e_j = e_{w(j)}$. For statement 4, exchanging two neighbouring entries of a list changes the order of that one pair and of no other.
+*Idea.* Statements 1 and 2 are read off from $P_w e_j = e_{w(j)}$. For statement 4, exchanging entries in neighbouring positions changes the inversion count by one. The contributions from all other positions balance in pairs.
 
 *1.* For every $j$, $P_w P_v e_j = P_w e_{v(j)} = e_{w(v(j))} = P_{wv} e_j$, so $P_w P_v = P_{wv}$. $P_e$ fixes every $e_j$, so $P_e = I$, and then $P_w P_{w^{-1}} = P_e = I$. If $P_w = I$ then $e_{w(j)} = e_j$ for every $j$, so $w = e$: the homomorphism is injective.
 
@@ -324,7 +324,7 @@ The groups $P_J$ are called the *standard parabolic subgroups* of $GL_n(F)$.
 *Uses.* [[grp.permutations.inversions]] (the definition).
 *Packaging.* Direct; 5 by contraposition.
 
-<!-- unit: kind=proof id=grp.linear.borel-subgroup.proof-read-the-columns-against-the-flag of=grp.linear.borel-subgroup check=none -->
+<!-- unit: kind=proof id=grp.linear.borel-subgroup.proof-read-the-columns-against-the-flag of=grp.linear.borel-subgroup check=attacked -->
 **Proof of the theorem on the Borel subgroup.**
 
 *Idea.* Column $k$ of a matrix is the image of $e_k$. Saying that $e_k$ goes into $V_k$ for every $k$ is saying that the matrix is upper triangular.
@@ -338,7 +338,7 @@ The groups $P_J$ are called the *standard parabolic subgroups* of $GL_n(F)$.
 *Uses.* [[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.unitriangular-normal-in-triangular]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.flag-action.proof-adapt-a-basis-to-the-flag of=grp.linear.flag-action check=none -->
+<!-- unit: kind=proof id=grp.linear.flag-action.proof-adapt-a-basis-to-the-flag of=grp.linear.flag-action check=attacked -->
 **Proof A of the theorem on flags: adapt a basis, then divide the order of the group by the order of $B$.**
 
 *Idea.* Every flag has an adapted basis, and the matrix with that basis as its columns carries the standard flag to it. The number of flags is then an index.
@@ -356,7 +356,7 @@ since $0 + 1 + \dots + (n-1) = N_0$. Dividing by $|B| = (q-1)^n q^{N_0}$ gives $
 *Uses.* [[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time of=grp.linear.flag-action check=none -->
+<!-- unit: kind=proof id=grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time of=grp.linear.flag-action check=attacked -->
 **Proof B of statement 3: choose the subspaces one at a time.**
 
 *Idea.* Build a flag from the bottom. Once $W_{k-1}$ is chosen, count the subspaces $W_k$ of the next dimension that contain it, and multiply.
@@ -372,7 +372,7 @@ whatever $W_{k-1}$ was. Choosing $W_1, W_2, \dots, W_{n-1}$ in turn, the number 
 
 **Comparing the two proofs.** Proof A counts the flags as an orbit, so it needs the order of $GL_n(\mathbb{F}_q)$ and the order of $B$; Proof B never mentions a group. Read together they give a third proof of the order of $GL_n(\mathbb{F}_q)$: it is the number of flags times $|B|$. Proof B shows where each factor $[i]_q$ comes from (it is the number of points of a projective space of dimension $i - 1$), which Proof A hides in a quotient of two products. Proof A is the one that generalises: the same division gives the number of partial flags, as the index of a group $P_J$ of [[grp.linear.parabolic-subgroups]].
 
-<!-- unit: kind=proof id=grp.linear.monomial-group.proof-permute-the-eigenlines-of-the-diagonal-group of=grp.linear.monomial-group check=none -->
+<!-- unit: kind=proof id=grp.linear.monomial-group.proof-permute-the-eigenlines-of-the-diagonal-group of=grp.linear.monomial-group check=attacked -->
 **Proof of the theorem on the monomial group.**
 
 *Idea.* A monomial matrix sends each $e_j$ to a multiple of some $e_{w(j)}$, so it is a diagonal matrix times a permutation matrix. For the normaliser: when $F$ has at least three elements, the lines $\langle e_1 \rangle, \dots, \langle e_n \rangle$ are the only lines carried to themselves by every diagonal matrix, so anything that normalises $T$ must permute these $n$ lines.
@@ -390,7 +390,7 @@ Now let $g \in GL_n(F)$ with $gTg^{-1} = T$. For each $j$ and each $t \in T$, $t
 *Uses.* [[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]], [[grp.products.wreath-product]], [[grp.cosets.normaliser]].
 *Packaging.* Direct; the first step of 3 by contradiction.
 
-<!-- unit: kind=proof id=grp.linear.bruhat-gl2.proof-solve-for-the-factors of=grp.linear.bruhat-gl2 check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat-gl2.proof-solve-for-the-factors of=grp.linear.bruhat-gl2 check=attacked -->
 **Proof A of the decomposition of $GL_2(F)$: solve for the factors.**
 
 *Idea.* Multiply out $u\,w\,b$ with unknown entries and compare with a given matrix. The equations have exactly one solution when the lower left entry is not zero, and none otherwise.
@@ -406,7 +406,7 @@ So $UwB$ is the set of invertible matrices with $\gamma \ne 0$, each written uni
 *Uses.* [[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B = UT$).
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points of=grp.linear.bruhat-gl2 check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points of=grp.linear.bruhat-gl2 check=attacked -->
 **Proof B: $B$ fixes one point of the projective line and moves the others transitively.**
 
 *Idea.* $B$ is the stabiliser of the line $\langle e_1 \rangle$. A matrix either fixes that line or moves it to another one, and $U$ alone carries $\langle e_2 \rangle$ to every other line, each in exactly one way.
@@ -422,7 +422,7 @@ Let $g \in GL_2(F)$ with first column $(\alpha, \gamma)$, $\gamma \ne 0$. Then $
 
 **Comparing the two proofs.** Proof A is a computation with four unknowns and gives the factors by formula. Proof B explains each feature of the answer: the condition $\gamma \ne 0$ says that the point $\langle e_1 \rangle$ is moved; there are two double cosets because the stabiliser of a point has two orbits on points, the point itself and all the others; the parameter $x = \alpha/\gamma$ of the factor $u$ is the point to which $\langle e_1 \rangle$ is sent; and the factor $q$ in $|BwB|$ is the number of other points. Proof B is the one that grows into the proof of the general theorem by pairs of flags; Proof A grows into the reduction algorithm.
 
-<!-- unit: kind=proof id=grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots of=grp.linear.bruhat check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots of=grp.linear.bruhat check=attacked -->
 **Proof A of the Bruhat decomposition, first half (every matrix lies in some $BP_wB$): reduce by the operations that $B$ allows.**
 
 *Idea.* Multiplying on the left by elements of $B$ adds multiples of lower rows to higher rows; multiplying on the right adds multiples of earlier columns to later columns. Row swaps are not allowed. So in each column take as pivot the lowest non-zero entry, clear everything above it and everything to its right, and go on to the next column. The pivots end up in the pattern of a permutation matrix.
@@ -444,7 +444,7 @@ $$g = u_1^{-1}\,P_w\,(d\,u_2^{-1}) \in B P_w B. \qquad \blacksquare$$
 *Uses.* [[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]] (a monomial matrix is $P_w d$).
 *Packaging.* An algorithm with an invariant; induction on the column index.
 
-<!-- unit: kind=proof id=grp.linear.bruhat.proof-ranks-of-corner-submatrices of=grp.linear.bruhat check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat.proof-ranks-of-corner-submatrices of=grp.linear.bruhat check=attacked -->
 **Proof A, second half (the permutation is determined; statement 2): the ranks of the lower left corner blocks do not change.**
 
 *Idea.* The operations that $B$ allows mix the rows $i, \dots, n$ among themselves and the columns $1, \dots, j$ among themselves, as far as a lower left corner block can see. So the rank of each such block is the same for every matrix of a double coset, and on a permutation matrix these ranks count ones.
@@ -460,7 +460,7 @@ If $g$ and $h$ lie in the same double coset they have the same ranks by the firs
 *Uses.* [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].
 *Packaging.* Direct: an invariant of the double coset, computed on a representative.
 
-<!-- unit: kind=proof id=grp.linear.bruhat.proof-relative-position-of-two-flags of=grp.linear.bruhat check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat.proof-relative-position-of-two-flags of=grp.linear.bruhat check=attacked -->
 **Proof B of the Bruhat decomposition (statements 1 and 3): two flags always have a common adapted basis, up to order.**
 
 *Idea.* A matrix $g$ is known up to right multiplication by $B$ once the flag $g \cdot \mathcal{V}$ is known, and left multiplication by $B$ is what keeps $\mathcal{V}$ in place. So a double coset is a way for a second flag to sit relative to the standard one. Two flags turn out to be spanned by one and the same basis, read in two orders, and the permutation relating the orders is all there is to know.
@@ -506,7 +506,7 @@ $$\dim(V_i \cap gV_j) = j - r_g(i + 1, j),$$
 
 with $r_g(n+1, j) = 0$. So for the uniqueness the two proofs share one idea. For existence they differ. The algorithm of Proof A is what one uses to find $w$ and the factors of a given matrix, and it yields more than the theorem asks: the left factor it produces lies in the small group $U_w$ ([[grp.linear.bruhat-normal-form]]). Proof B never chooses coordinates; it shows that the theorem is a statement about pairs of flags (any two flags are in a position described by one permutation), and its Step 1 is the form in which the theorem is used in geometry. Proof B needs nothing about elementary matrices, and it is the one that explains why the answer does not depend on the field.
 
-<!-- unit: kind=proof id=grp.linear.bruhat-normal-form.proof-follow-the-row-operations of=grp.linear.bruhat-normal-form check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat-normal-form.proof-follow-the-row-operations of=grp.linear.bruhat-normal-form check=attacked -->
 **Proof of the normal form.**
 
 *Idea.* Look at which row operations the reduction algorithm used: a multiple of the pivot row $w(j)$ is added to a higher row $i$ only if row $i$ has not yet received its pivot. These are exactly the elementary matrices in $U_w$. Uniqueness comes from $U^- \cap B = \lbrace I \rbrace$.
@@ -520,7 +520,7 @@ with $r_g(n+1, j) = 0$. So for the uniqueness the two proofs share one idea. For
 *Uses.* [[grp.linear.bruhat]] (both halves of Proof A), [[grp.linear.permutation-matrices-and-inversions]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate of=grp.linear.bruhat-cell-size check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat-cell-size.proof-intersect-b-with-its-conjugate of=grp.linear.bruhat-cell-size check=attacked -->
 **Proof A of the sizes of the cells: intersect $B$ with its conjugate.**
 
 *Idea.* The size of a double coset $BgB$ is $|B|^2$ divided by the order of $B \cap gBg^{-1}$. For $g = P_w$ the conjugate $P_wBP_w^{-1}$ is the set of matrices with zeros in a permuted set of places, and the intersection with $B$ loses one free entry for each inversion.
@@ -536,7 +536,7 @@ $$|BP_wB| = \frac{|B|^2}{|B \cap P_wBP_w^{-1}|} = |B| \cdot \frac{(q-1)^n q^{N_0
 *Uses.* [[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.bruhat-cell-size.proof-count-the-free-entries of=grp.linear.bruhat-cell-size check=none -->
+<!-- unit: kind=proof id=grp.linear.bruhat-cell-size.proof-count-the-free-entries of=grp.linear.bruhat-cell-size check=attacked -->
 **Proof B of statement 2: count the free entries of the normal form.**
 
 *Idea.* Each element of the cell is $u\,P_w\,b$ in exactly one way with $u \in U_w$, so the cell has as many elements as there are pairs $(u, b)$.
@@ -548,7 +548,7 @@ By statement 2 of [[grp.linear.bruhat-normal-form]], $(u, b) \mapsto u\,P_w\,b$ 
 
 **Comparing the two proofs.** Proof A needs only the formula for the size of a double coset and a description of one intersection; it does not need to know any element of the cell other than $P_w$. Proof B parametrises the cell, which is more than counting it: over any field it shows that $BP_wB$ is in bijection with $F^{\ell(w)} \times B$. The two proofs look at complementary sets of places above the diagonal. The $\ell(w)$ places where an element of $B \cap P_wBP_w^{-1}$ must vanish are exactly the places where an element of $U_w$ is free: both are the pairs $k < l$ with $w^{-1}(k) > w^{-1}(l)$. This is not a coincidence: $U_w$ is a set of representatives for the left cosets of $B \cap P_wBP_w^{-1}$ in $B$ that meet $U$, which is the content of Exercise 17.
 
-<!-- unit: kind=proof id=grp.linear.bn-pair-of-gl.proof-reduce-to-a-two-by-two-block of=grp.linear.bn-pair-of-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.bn-pair-of-gl.proof-reduce-to-a-two-by-two-block of=grp.linear.bn-pair-of-gl check=attacked -->
 **Proof of the multiplication rule.**
 
 *Idea.* Split $B$ as $B'X$, where $X$ is the one-parameter group of the matrices $E_{i\,i+1}(c)$ and $B'$ is the part of $B$ that $P_s$ normalises. Then $P_sBP_w = B'\,P_s X P_w$, and everything comes down to where $P_s E_{i\,i+1}(c) P_w$ lies. Either $P_w$ carries $E_{i\,i+1}(c)$ into $B$ on its right, or not; in the second case the $2 \times 2$ decomposition of $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$ takes over.
@@ -586,7 +586,7 @@ If $c = 0$ this is $P_v = P_{sw} \in C(sw)$. If $c \ne 0$, by Step 3 it is $E_{i
 *Uses.* [[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B'$), [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].
 *Packaging.* Direct; statement 2 is reduced to statement 1 for the shorter permutation $sw$.
 
-<!-- unit: kind=proof id=grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup of=grp.linear.borel-self-normalising check=none -->
+<!-- unit: kind=proof id=grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup of=grp.linear.borel-self-normalising check=attacked -->
 **Proof that $U$ and $B$ determine the flag and that $B$ is its own normaliser.**
 
 *Idea.* The subgroup $U$ remembers the standard flag: the subspaces it carries to themselves are the $V_k$ and no others. An element that normalises $U$ must carry the flag fixed by $U$ to a flag fixed by $U$, that is, to itself; and the elements that fix the standard flag are those of $B$.
@@ -604,7 +604,7 @@ The group $gUg^{-1}$ fixes the flag $g \cdot \mathcal{V}$. If it fixes a flag $\
 
 Only one proof of this theorem is given. Over $\mathbb{F}_q$ there is a second route to $N_G(B) = B$ from $N_G(U) = B$ and the Sylow theorems, which is Exercise 14; and both equalities also follow from the theorem on the subgroups containing $B$, by Exercise 21.
 
-<!-- unit: kind=proof id=grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections of=grp.linear.parabolic-subgroups check=none -->
+<!-- unit: kind=proof id=grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections of=grp.linear.parabolic-subgroups check=attacked -->
 **Proof of the theorem on the subgroups containing $B$.**
 
 *Idea.* A subgroup $H$ containing $B$ is a union of cells, so it is known once the set of permutations $w$ with $P_w \in H$ is known. The multiplication rule shows that a cell $C(w)$ in $H$ brings with it the cell $C(s_i)$ for every adjacent transposition that shortens $w$. Peeling these off one at a time, $w$ is a product of adjacent transpositions that lie in $H$. So $H$ is determined by which $P_{s_i}$ it contains, and the stabilisers $P_J$ show that every set of them occurs.
@@ -640,7 +640,7 @@ Only one proof is given. For $n = 2$ the statement "no subgroup lies strictly be
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-six-double-cosets-of-gl3-f2 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-six-double-cosets-of-gl3-f2 check=attacked,script -->
 **Example (the six cells of $GL_3(\mathbb{F}_2)$).** Here $|G| = 168$ and $B = U$ has order $8$, since the only non-zero element of $\mathbb{F}_2$ is $1$. There are $3! = 6$ cells, of sizes $8 \cdot 2^{\ell(w)}$. Write $w$ as the list $w(1)w(2)w(3)$, and $\mu$ for the minor $g_{21}g_{32} - g_{31}g_{22}$ of $g$ in rows $2, 3$ and columns $1, 2$. By statement 2 of [[grp.linear.bruhat]], $w(1)$ is the row of the lowest non-zero entry of column $1$, and $w(2)$ is then decided by the ranks of the two corner blocks with two columns.
 
 | $w$ | $\ell(w)$ | size of $C(w)$ | the matrices $g$ of $C(w)$ | the flag $g \cdot \mathcal{V} = (p, L)$ |
@@ -656,7 +656,7 @@ The sizes add up: $8 + 16 + 16 + 32 + 32 + 64 = 168$. In the last column $p_0 = 
 
 The same table describes the cells of $GL_3(F)$ for every field $F$; only the sizes are special to $\mathbb{F}_2$.
 
-<!-- unit: kind=example id=grp.linear.eg-reduce-a-matrix-over-f5 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-reduce-a-matrix-over-f5 check=attacked,script -->
 **Example (a matrix over $\mathbb{F}_5$ reduced to $u\,P_w\,b$, and its permutation read from ranks).** Let
 
 $$g = \begin{pmatrix} 4 & 3 & 4 \\ 1 & 2 & 0 \\ 0 & 4 & 2 \end{pmatrix} \in GL_3(\mathbb{F}_5).$$
@@ -685,21 +685,21 @@ Here $\ell(w) = 2$, and $U_w$ consists of the unitriangular matrices with zero i
 
 For example $r_g(2, 2)$ is the rank of $\begin{pmatrix} 1 & 2 \\ 0 & 4 \end{pmatrix}$, which is $2$, and $r_g(2, 3) = 2$ because the block has only two rows. In column $j = 1$ the entries jump from $0$ (the value for $j = 0$) in rows $1$ and $2$, the lowest being row $2$: $w(1) = 2$. From $j = 1$ to $j = 2$ they increase in rows $1, 2, 3$: $w(2) = 3$. From $j = 2$ to $j = 3$ only in row $1$: $w(3) = 1$. So $w = 231$, as found.
 
-<!-- unit: kind=example id=grp.linear.eg-the-big-cell check=script -->
+<!-- unit: kind=example id=grp.linear.eg-the-big-cell check=attacked,script -->
 **Example (the big cell).** The cell $C(w_0)$ of the longest permutation $w_0(j) = n + 1 - j$ is the set of $g \in GL_n(F)$ all of whose *lower left corner minors* are non-zero: for $k = 1, \dots, n$, the determinant of the block in rows $n - k + 1, \dots, n$ and columns $1, \dots, k$.
 
 *Reason.* For $P_{w_0}$ the number of $k \le j$ with $w_0(k) = n + 1 - k \ge i$ is $\min(j, n + 1 - i)$. So by statement 2 of [[grp.linear.bruhat]], $g \in C(w_0)$ if and only if $r_g(i, j) = \min(j, n + 1 - i)$ for all $i, j$, that is, if and only if every corner block has the largest rank its shape allows. For the square corner blocks ($i = n + 1 - j$) this says that the minor is non-zero. Conversely, if the square corner blocks are all invertible, take any $i, j$: when $j \le n + 1 - i$, the block in rows $i, \dots, n$ and columns $1, \dots, j$ contains the rows of the invertible square block of size $j$, so it has rank $j$; when $j > n + 1 - i$, it contains the columns of the invertible square block of size $n + 1 - i$, so it has rank $n + 1 - i$.
 
 Over $\mathbb{F}_q$ the big cell has $q^{N_0}|B|$ elements, the fraction $q^{N_0}/\prod_{i=1}^n [i]_q$ of the group: $q/(q+1)$ for $n = 2$, and $64/168 = 8/21$ for $GL_3(\mathbb{F}_2)$. In terms of flags, $g \in C(w_0)$ if and only if $V_i \cap gV_j = 0$ whenever $i + j \le n$: the flags $\mathcal{V}$ and $g \cdot \mathcal{V}$ are as far from each other as two flags can be. By [[grp.linear.bruhat-normal-form]] every element of the big cell is $u\,P_{w_0}\,b$ with unique $u \in U$ and $b \in B$.
 
-<!-- unit: kind=example id=grp.linear.eg-flag-count-for-n-three check=script -->
+<!-- unit: kind=example id=grp.linear.eg-flag-count-for-n-three check=attacked,script -->
 **Example (the flag count for $n = 3$).** The six permutations of $\lbrace 1, 2, 3 \rbrace$ have lengths $0, 1, 1, 2, 2, 3$, so statement 3 of [[grp.linear.bruhat-cell-size]] reads
 
 $$1 + 2q + 2q^2 + q^3 = (1 + q)(1 + q + q^2).$$
 
 The right side counts the flags of $\mathbb{F}_q^3$ directly: $1 + q + q^2$ points of the projective plane, and $1 + q$ lines through each. The left side counts them by their position relative to the standard flag, as in the table for $GL_3(\mathbb{F}_2)$: one flag in position $123$, $q$ each in positions $213$ and $132$, $q^2$ each in positions $231$ and $312$, and $q^3$ in general position. For $q = 2$ both sides are $21$; for $q = 3$ they are $52$.
 
-<!-- unit: kind=example id=grp.linear.eg-four-subgroups-above-b-in-gl3 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-four-subgroups-above-b-in-gl3 check=attacked,script -->
 **Example (the four subgroups of $GL_3(F)$ containing $B$).** For $n = 3$ the subsets $J$ of $\lbrace 1, 2 \rbrace$ give, by [[grp.linear.parabolic-subgroups]]:
 
 $$B = \begin{pmatrix} \ast & \ast & \ast \\ 0 & \ast & \ast \\ 0 & 0 & \ast \end{pmatrix}, \quad P_{\lbrace 1 \rbrace} = \begin{pmatrix} \ast & \ast & \ast \\ \ast & \ast & \ast \\ 0 & 0 & \ast \end{pmatrix}, \quad P_{\lbrace 2 \rbrace} = \begin{pmatrix} \ast & \ast & \ast \\ 0 & \ast & \ast \\ 0 & \ast & \ast \end{pmatrix}, \quad GL_3(F).$$
@@ -717,7 +717,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 - *$F$ finite in the counts.* Statements about orders need $\mathbb{F}_q$; everything else in the lesson (the decomposition, the normal form, the multiplication rule, the normalisers, the $2^{n-1}$ subgroups) holds over every field, with the same proofs.
 - *Adjacent transpositions in the multiplication rule.* For a transposition that is not adjacent the rule fails: see Exercise 19, where $B \cup C(w)$ is a subgroup only for $w = e$ and $w = s_i$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-double-cosets-multiply check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-double-cosets-multiply check=attacked,script -->
 **False: "$(BP_wB)(BP_{w'}B) = BP_{ww'}B$ for all $w, w' \in S_n$."**
 
 *Why it is tempting.* Cosets of a normal subgroup multiply this way, $P_wP_{w'} = P_{ww'}$ does lie in the product, and the statement is true whenever $w$ is an adjacent transposition that lengthens $w'$ (statement 1 of [[grp.linear.bn-pair-of-gl]]).
@@ -726,7 +726,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 *The step that fails.* $(BP_wB)(BP_{w'}B) = BP_w\,B\,P_{w'}B$, and the tempting argument now moves the middle $B$ past $P_w$ as if $P_wB = BP_w$. That would need $P_w$ to normalise $B$; but $N_G(B) = B$ ([[grp.linear.borel-self-normalising]]), and $P_w \in B$ only for $w = e$. What is true is statement 2 of the multiplication rule: the product of $C(s)$ and $C(w)$ can be a union of two cells.
 
-<!-- unit: kind=false-statement id=grp.linear.false-lu-decomposition check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-lu-decomposition check=attacked,script -->
 **False: "every invertible matrix is a product $LU$ of a lower triangular and an upper triangular matrix."**
 
 *Why it is tempting.* Gaussian elimination seems to produce exactly this: the row operations that clear a column below its pivot are lower triangular, and what remains is upper triangular.
@@ -735,7 +735,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 *The step that fails.* Elimination without exchanging rows needs a non-zero pivot in the diagonal place at every stage, and an exchange of rows is not a lower triangular operation. The true statements are: $g$ is $LU$ if and only if its leading principal minors are all non-zero (Exercise 16); and every invertible $g$ is $L\,P_w\,U$ for exactly one permutation $w$. The second follows from [[grp.linear.bruhat]]: the lower triangular group is $B^- = P_{w_0}BP_{w_0}$ by statement 2 of [[grp.linear.permutation-matrices-and-inversions]], and if $P_{w_0}g = b\,P_v\,b'$ then $g = (P_{w_0}bP_{w_0})\,P_{w_0v}\,b'$. So the matrices with an $LU$ decomposition form one of $n!$ pieces, $B^-B = P_{w_0}C(w_0)$, a translate of the big cell.
 
-<!-- unit: kind=false-statement id=grp.linear.false-normaliser-of-torus-over-f2 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-normaliser-of-torus-over-f2 check=attacked,script -->
 **False: "the normaliser of the diagonal subgroup $T$ in $GL_n(F)$ is the monomial group, for every field $F$" (the hypothesis $|F| \ge 3$ of statement 3 of [[grp.linear.monomial-group]], dropped).**
 
 *Why it is tempting.* The proof seems to use only that conjugation by $g$ permutes the lines fixed by $T$, and the coordinate lines $\langle e_j \rangle$ look as if they are always the lines fixed by $T$.
@@ -744,7 +744,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 *The step that fails.* The proof chooses $a \in F^\ast$ with $a \ne 1$ to show that a vector with two non-zero coordinates is not a common eigenvector of $T$. Over $\mathbb{F}_2$ there is no such $a$: every line is fixed by the trivial group $T$, and the lines fixed by $T$ no longer single out the coordinate lines.
 
-<!-- unit: kind=false-statement id=grp.linear.false-double-cosets-equal-size check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-double-cosets-equal-size check=attacked,script -->
 **False: "all double cosets $BP_wB$ have the same number of elements" (so that their number would be $|G|/|B|$ or some other quotient of orders).**
 
 *Why it is tempting.* All left cosets of $B$ have $|B|$ elements, and a double coset looks like a coset with a little more symmetry.
@@ -753,7 +753,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 *The step that fails.* The map $b \mapsto b\,g\,b'$ is a bijection from $B$ to $Bgb'$, but a double coset is a union of several right cosets $Bgb'$, and the number of them, $[B : B \cap g^{-1}Bg]$, depends on $g$. The sizes are given by [[grp.linear.bruhat-cell-size]]. This is the witness of [[grp.actions.false-double-cosets-have-equal-size]] under $GL_2(\mathbb{F}_2) \cong S_3$ ([[grp.linear.eg-gl2-f2-is-s3]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-borel-is-maximal check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-borel-is-maximal check=attacked,script -->
 **False: "$B$ is a maximal subgroup of $GL_n(F)$."**
 
 *Why it is tempting.* It is true for $n = 2$: there $GL_2(F) = B \cup BwB$, and a subgroup that contains $B$ and one element of $BwB$ contains all of $BwB$. One expects the stabiliser of a flag to be maximal as the stabiliser of a point is.
@@ -762,7 +762,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 *The step that fails.* For $n \ge 3$ there are more than two double cosets, and a subgroup can contain $B$ and some of the others without containing all. Equivalently, the action on flags is not primitive: the flags with a given point form a block. By [[grp.linear.parabolic-subgroups]] exactly $2^{n-1}$ subgroups contain $B$, and $B$ is maximal only for $n = 2$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-bruhat-factors-are-unique check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-bruhat-factors-are-unique check=attacked,script -->
 **False: "in $g = b\,P_w\,b'$ with $b, b' \in B$, the three factors are determined by $g$."**
 
 *Why it is tempting.* The permutation $w$ is determined, and the algorithm seems to produce definite factors.
@@ -773,7 +773,7 @@ that is, $8, 24, 24, 168$ for $q = 2$ and $216, 864, 864, 11232$ for $q = 3$. Fo
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $GL_2(\mathbb{F}_5)$ let $w = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and
 
 $$g_1 = \begin{pmatrix} 2 & 3 \\ 1 & 3 \end{pmatrix}, \qquad g_2 = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}, \qquad g_3 = \begin{pmatrix} 0 & 2 \\ 3 & 1 \end{pmatrix}.$$
@@ -807,7 +807,7 @@ For $g_3$: $\alpha/\gamma = 0$, $\Delta = 0 - 6 = 4$, and $-\Delta/\gamma = -4/3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** (a) Without reducing the matrices, find the permutation $w$ with $h \in BP_wB$, its length, and the number of elements of the cell, for
 
 $$h_1 = \begin{pmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 0 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 1 \end{pmatrix} \in GL_4(\mathbb{F}_2), \qquad h_2 = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 1 & 0 \\ 2 & 2 & 1 \end{pmatrix} \in GL_3(\mathbb{F}_3).$$
@@ -854,7 +854,7 @@ Check: $P_w$ has its ones in places $(3,1), (1,2), (2,3)$, so the rows of $P_wb$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.03 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.03 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 3.** For each item, give an example or show that none exists.
 
 (a) A finite group $\Gamma$, a subgroup $H$ and an element $g$ such that the number of elements of $HgH$ does not divide $|\Gamma|$.
@@ -878,7 +878,7 @@ Check: $P_w$ has its ones in places $(3,1), (1,2), (2,3)$, so the rows of $P_wb$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** (a) How many permutations in $S_4$ have each length $0, 1, \dots, 6$?
 
 (b) List the sizes of the cells of $GL_4(\mathbb{F}_2)$, with the number of cells of each size, and check that they add up to the order of the group.
@@ -915,7 +915,7 @@ and each factor tends to $1$ as $q \to \infty$. So for fixed $n$ and large $q$ a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.05 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.05 form=compute marking=rule level=2 check=attacked -->
 **Exercise 5.** For each of the six $w \in S_3$, say which entries above the diagonal must vanish for a matrix of $B_3(F)$ to lie in $B \cap P_wBP_w^{-1}$, and give the order of this group over $\mathbb{F}_q$. What does the group stabilise?
 
 <details>
@@ -942,7 +942,7 @@ $B$ is the stabiliser of $\mathcal{V}$ and $P_wBP_w^{-1}$ is the stabiliser of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.06 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** True or false, for every $n \ge 2$, every field $F$ and every $w \in S_n$?
 
 (a) $U\,P_w\,B = B\,P_w\,B$.
@@ -966,7 +966,7 @@ $B$ is the stabiliser of $\mathcal{V}$ and $P_wBP_w^{-1}$ is the stabiliser of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** The lines below, in the right order, prove that every $g \in GL_n(F)$ lies in $BP_wB$ for some permutation $w$. Two lines do not belong. Give the order, and name the two lines that do not belong.
 
 - **A.** Add multiples of column $j$ to the columns to its right so as to clear the rest of row $w(j)$. This multiplies $m$ on the right by elements of $U$, and it changes only row $w(j)$, because column $j$ is now zero outside that row.
@@ -993,7 +993,7 @@ Line C is a row exchange, which is multiplication by a permutation matrix and no
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.08 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.08 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 8.** The following argument claims to show, without ranks, that the permutation $w$ with $g \in BP_wB$ is determined by $g$. Exactly one step is wrong. Which, and why?
 
 > (1) Let $g = b\,P_w\,b'$ with $b, b' \in B$.
@@ -1018,7 +1018,7 @@ Steps (2) and (3) are correct, and (6) follows correctly from (5). The quantity 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.09 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.09 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 9.** The following argument proves, with no matrices, that for every $n \ge 1$
 
 $$I_n(x) := \sum_{w \in S_n} x^{\ell(w)} = \prod_{i=1}^{n} (1 + x + \dots + x^{i-1}).$$
@@ -1044,7 +1044,7 @@ One step is missing. Supply it, with its proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $\Gamma$ be a group, $H$ a subgroup, and $X$ the set of left cosets of $H$, on which $\Gamma$ acts by left multiplication. Let $\Gamma$ act on $X \times X$ by $g \cdot (x, y) = (g \cdot x, g \cdot y)$.
 
 (a) Show that $(aH, cH) \mapsto Ha^{-1}cH$ is well defined, and that it induces a bijection from the set of orbits of $\Gamma$ on $X \times X$ to the set of double cosets of $H$ in $\Gamma$.
@@ -1074,7 +1074,7 @@ One step is missing. Supply it, with its proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.11 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.11 form=compute marking=rule level=2 check=attacked -->
 **Exercise 11.** In $GL_2(\mathbb{F}_q)$ let $C = BwB$ be the set of matrices with non-zero lower left entry.
 
 (a) How many ordered pairs $(x, y)$ with $x, y \in C$ have $xy \in B$?
@@ -1098,7 +1098,7 @@ One step is missing. Supply it, with its proof.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $n \ge 2$, and let $T$ and $N$ be the diagonal and the monomial subgroups of $G = GL_n(F)$.
 
 (a) Suppose $F$ has at least three elements. Prove that the centraliser $C_G(T)$ is $T$, and deduce that $N_G(T)/C_G(T) \cong S_n$.
@@ -1128,7 +1128,7 @@ and outside this corner the conjugate agrees with the identity matrix. Its secon
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** List all subgroups of $GL_4(\mathbb{F}_2)$ that contain the group $B$ of upper triangular matrices: for each, give its block shape and its order. Which of them are maximal subgroups of $GL_4(\mathbb{F}_2)$? How many of them contain the permutation matrix $P_{s_2}$ that exchanges $e_2$ and $e_3$?
 
 <details>
@@ -1159,7 +1159,7 @@ $P_{s_2} \in P_J$ exactly when $2 \in J$: four of the eight.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $q$ be a power of the prime $p$ and $G = GL_n(\mathbb{F}_q)$. Use only the following two facts about $U$ and $B$: the order of $U$ is the largest power of $p$ dividing $|G|$, and $N_G(U) = B$.
 
 (a) Show that $U$ is the only subgroup of $B$ of order $|U|$.
@@ -1183,7 +1183,7 @@ $P_{s_2} \in P_J$ exactly when $2 \in J$: four of the eight.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.15 form=compute marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.15 form=compute marking=rule level=3 check=attacked -->
 **Exercise 15.** (a) How many Sylow $3$-subgroups has $GL_3(\mathbb{F}_3)$? How many Sylow $2$-subgroups has $GL_4(\mathbb{F}_2)$? How many Sylow $5$-subgroups has $GL_2(\mathbb{F}_5)$, and how many Sylow $2$-subgroups has $GL_2(\mathbb{F}_4)$?
 
 (b) Let $q$ be a power of the prime $p$. How many Sylow $p$-subgroups of $GL_3(\mathbb{F}_q)$ contain the matrix $t = E_{13}(1)$?
@@ -1213,7 +1213,7 @@ So the answer is the number of complete flags $(L, M)$, a line $L$ inside a plan
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** For $g \in GL_n(F)$ and $1 \le k \le n$, the $k$-th *leading principal minor* of $g$ is the determinant of the block in rows $1, \dots, k$ and columns $1, \dots, k$.
 
 (a) Prove that $g = LU$ for some lower triangular $L$ and upper triangular $U$ if and only if all leading principal minors of $g$ are non-zero.
@@ -1251,7 +1251,7 @@ This is the size of the big cell ([[grp.linear.bruhat-cell-size]] with $\ell(w_0
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $q$ be a power of the prime $p$, and let $U = U_n(\mathbb{F}_q)$ act on the set $\mathcal{F}$ of complete flags of $\mathbb{F}_q^n$.
 
 (a) Show that the orbit of the flag $P_w \cdot \mathcal{V}$ under $U$ is also its orbit under $B$, that it has $q^{\ell(w)}$ elements, and that these $n!$ orbits are all the orbits of $U$ on $\mathcal{F}$.
@@ -1277,7 +1277,7 @@ Identify $\mathcal{F}$ with the left cosets of $B$ by $gB \leftrightarrow g \cdo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.18 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.18 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 18.** True or false?
 
 (a) Every proper subgroup of $GL_3(\mathbb{F}_3)$ that contains $B_3(\mathbb{F}_3)$ is solvable.
@@ -1301,7 +1301,7 @@ By [[grp.linear.parabolic-subgroups]] the proper subgroups containing $B$ are $B
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.19 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.19 form=prove marking=judged level=2 check=attacked -->
 **Exercise 19.** Let $n \ge 2$ and $w \in S_n$ with $w \ne e$. Prove that $B \cup BP_wB$ is a subgroup of $GL_n(F)$ if and only if $w$ is an adjacent transposition $s_i$.
 
 <details>
@@ -1317,14 +1317,14 @@ Conversely, let $H = B \cup BP_wB$ be a subgroup. It contains $B$, so by stateme
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.20 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.20 form=explore marking=judged level=3 check=attacked -->
 **Exercise 20.** The decomposition was proved for $GL_n(F)$. Explore what becomes of it in $SL_2(F)$ and in $PGL_2(F)$.
 
 (a) Let $B_S = B \cap SL_2(F)$. The swap matrix has determinant $-1$. Find a replacement $w' \in SL_2(F)$ and show that $SL_2(F)$ is the disjoint union of $B_S$ and $B_Sw'B_S$.
 
 (b) Over $\mathbb{F}_q$, find the orders of $B_S$ and of $B_Sw'B_S$ and the index of $B_S$ in $SL_2(\mathbb{F}_q)$. Do the same for the image of $B$ in $PGL_2(\mathbb{F}_q)$.
 
-(c) The three indices in (b) and the index of $B$ in $GL_2(\mathbb{F}_q)$ agree. Explain this without computing orders.
+(c) The two indices in (b) and the index of $B$ in $GL_2(\mathbb{F}_q)$ agree. Explain this without computing orders.
 
 (d) State and prove a version of the Bruhat decomposition for any group $H$ with $SL_n(F) \le H \le GL_n(F)$.
 
@@ -1339,7 +1339,7 @@ One line of development follows.
 
 In $PGL_2(\mathbb{F}_q) = GL_2(\mathbb{F}_q)/Z$, with $\pi$ the quotient map: the scalar matrices lie in $B$, so $B$ and $BwB$ are unions of cosets of $Z$, and $PGL_2(\mathbb{F}_q)$ is the disjoint union of $\pi(B)$, of order $q(q-1)^2/(q-1) = q(q-1)$, and $\pi(B)\pi(w)\pi(B)$, of order $q^2(q-1)$. The index of $\pi(B)$ is again $q + 1$.
 
-**(c)** In all four groups the subgroup in question is the stabiliser of the point $\langle e_1 \rangle$ of the projective line, each group acts transitively on the $q + 1$ points ([[grp.linear.psl2-two-transitive]] for $SL_2$), and the index of a point stabiliser in a transitive action is the number of points ([[grp.actions.orbit-stabiliser]]). The decomposition into two double cosets says, in each group, that the stabiliser of a point is transitive on the remaining $q$ points (Exercise 10).
+**(c)** In all three groups the subgroup in question is the stabiliser of the point $\langle e_1 \rangle$ of the projective line, each group acts transitively on the $q + 1$ points ([[grp.linear.psl2-two-transitive]] for $SL_2$), and the index of a point stabiliser in a transitive action is the number of points ([[grp.actions.orbit-stabiliser]]). The decomposition into two double cosets says, in each group, that the stabiliser of a point is transitive on the remaining $q$ points (Exercise 10).
 
 **(d)** *Statement.* Let $SL_n(F) \le H \le GL_n(F)$ and $B_H = B \cap H$. For $w \in S_n$ let $n_w = P_w\,\mathrm{diag}(\det P_w, 1, \dots, 1)$, a monomial matrix of determinant $1$ (note $\det P_w = \pm 1$). Then $H$ is the disjoint union of the double cosets $B_H\,n_w\,B_H$, $w \in S_n$, and $B_H\,n_w\,B_H = H \cap BP_wB$. Every element of $B_Hn_wB_H$ is $u\,n_w\,b$ for exactly one $u \in U_w$ and one $b \in B_H$, so over $\mathbb{F}_q$ the sizes are $q^{\ell(w)}|B_H|$ and $[H : B_H] = \prod_{i=1}^n [i]_q$.
 
@@ -1353,7 +1353,7 @@ In $PGL_2(\mathbb{F}_q) = GL_2(\mathbb{F}_q)/Z$, with $\pi$ the quotient map: th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.21 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.borel-and-bruhat.21 form=prove marking=judged level=4 check=attacked -->
 **Exercise 21.** Let $n \ge 2$, $G = GL_n(F)$, and let $J, K$ be subsets of $\lbrace 1, \dots, n-1 \rbrace$. Suppose $g \in G$ satisfies $gP_Jg^{-1} = P_K$.
 
 (a) Prove that $J = K$ and $g \in P_J$.
@@ -1429,7 +1429,7 @@ Exercises 1, 3, 4, 6, 11, 12, 16 and 19 use no registered technique, and each sa
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson; no unit is marked `attacked`. Nothing here has been read by a mathematician.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the range of the rank formula, parabolic blocks without cuts, the effect of adjacent swaps on inversions, and the number of indices in Exercise 20. SageMath independently checks the cell sizes, adjacent-cell products, and the determinant-one decomposition in `../../audit/cas/sage/borel_and_bruhat.py`.
 
 **What the script asserts.** `checks/borel_and_bruhat.py` builds $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5$ and $\mathbb{F}_4 = \mathbb{F}_2[w]/(w^2 + w + 1)$ with exact arithmetic, lists the seven groups $GL_2(\mathbb{F}_q)$ for $q = 2, 3, 4, 5$, $GL_3(\mathbb{F}_2)$, $GL_3(\mathbb{F}_3)$ and $GL_4(\mathbb{F}_2)$ in full, and asserts, in each of them unless said otherwise:
 
@@ -1446,9 +1446,9 @@ Exercises 1, 3, 4, 6, 11, 12, 16 and 19 use no registered technique, and each sa
 - the subgroups containing $B$: the cells met by each product of two cells are tabulated, the sets of cells closed under products are found, and they are exactly the $2^{n-1}$ sets $W_J$; each stabiliser $P_J$, computed from the subspaces, is the union of the cells of $W_J$, has the block shape and the order stated; independently, in $GL_3(\mathbb{F}_2)$ the subgroups generated by $B$ and one more element, and their joins, have orders $8, 24, 24, 168$;
 - every example and false statement marked `script`;
 - the conditions on the entries in the table of [[grp.linear.eg-six-double-cosets-of-gl3-f2]], for every matrix of $GL_3(\mathbb{F}_2)$ and of $GL_3(\mathbb{F}_3)$;
-- the answers of Exercises 1, 2 (with each step of the reduction in part (b)), 3, 4 and 13, and instances of Exercises 5 ($q = 2, 3$), 6, 9 (the identity for $n \le 6$; marked `none`), 10 ($GL_3(\mathbb{F}_2)$), 11 ($q = 2, 3, 4, 5$), 12, 14, 15 ($q = 2, 3$ for part (b)), 16, 17, 18 (the derived series of $GL_2(\mathbb{F}_3)$ has orders $48, 24, 8, 2, 1$; $SL_2(\mathbb{F}_4)$ is perfect), 19, 20 ($n = 2$, $q = 2, 3, 4, 5$) and 21 (all elements in the small groups, permutation matrices only in the two large ones).
+- the answers of Exercises 1, 2 (with each step of the reduction in part (b)), 3, 4 and 13, and instances of Exercises 5 ($q = 2, 3$), 6, 9 (the identity for $n \le 6$), 10 ($GL_3(\mathbb{F}_2)$), 11 ($q = 2, 3, 4, 5$), 12, 14, 15 ($q = 2, 3$ for part (b)), 16, 17, 18 (the derived series of $GL_2(\mathbb{F}_3)$ has orders $48, 24, 8, 2, 1$; $SL_2(\mathbb{F}_4)$ is perfect), 19, 20 ($n = 2$, $q = 2, 3, 4, 5$) and 21 (all elements in the small groups, permutation matrices only in the two large ones).
 
-The script runs in about twenty seconds. General statements are marked `check=none` even where the script tests them on these groups: a test on seven groups is not a check of a theorem about all fields and all $n$.
+The script runs in about twenty seconds. The review also checked the proofs of general statements tested on instances here.
 
 **Departures from the plan** (the entry `borel-and-bruhat` of `lessons/blueprint/grp.linear.yaml`):
 

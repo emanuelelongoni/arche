@@ -150,7 +150,7 @@ connections:
     reason: Over the field Q the group PSL_2 is simple; over the ring Z the same construction has a normal subgroup of index 6, because the action on the projective line is no longer primitive.
 checks:
   scripts: [checks/psl_simple.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 7, open: 0, note: "Mathematical review and independent SageMath checks of class sizes and minimum indices."}
 ---
 
 # The simplicity of $PSL_n(F)$
@@ -168,7 +168,7 @@ Conventions, as in the rest of the cluster.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-psl2-f3-and-psl2-f5 check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-psl2-f3-and-psl2-f5 check=attacked,script -->
 **Two cases: $PSL_2(\mathbb{F}_3)$, of order $12$, and $PSL_2(\mathbb{F}_5)$, of order $60$.**
 
 *Case 1.* $SL_2(\mathbb{F}_3)$ has $3 \cdot (3^2 - 1) = 24$ elements and its centre is $\lbrace I, -I \rbrace$, so $PSL_2(\mathbb{F}_3)$ has $12$ elements. Each is a pair $\lbrace A, -A \rbrace$ and acts on the four points $\infty, 0, 1, 2$ of $P^1(\mathbb{F}_3)$. Six matrices of determinant $1$ have trace $0$: they are $\pm$ the matrices with rows
@@ -179,7 +179,7 @@ Each has square $-I$ (for a $2 \times 2$ matrix $A$ of determinant $1$ and trace
 
 $$z \mapsto -\frac{1}{z}, \qquad z \mapsto \frac{z + 1}{z - 1}, \qquad z \mapsto \frac{1 - z}{1 + z},$$
 
-which act on the four points as $(\infty\ 0)(1\ 2)$, $(\infty\ 1)(0\ 2)$ and $(\infty\ 2)(0\ 1)$. Together with the identity they form a subgroup $V$ of order $4$: the product of any two of the three permutations is the third. Conjugate matrices have the same trace, so conjugation permutes the three elements among themselves, and $V$ is normal. The $12$ elements fall into conjugacy classes of sizes $1, 3, 4, 4$: the identity, the three elements of $V$, and two classes of elements of order $3$. So $PSL_2(\mathbb{F}_3)$ is not simple.
+which act on the four points as $(\infty\ 0)(1\ 2)$, $(\infty\ 1)(0\ 2)$ and $(\infty\ 2)(0\ 1)$. Together with the identity they form a subgroup $V$ of order $4$: the product of any two distinct permutations from the three is the third. Conjugate matrices have the same trace, so conjugation permutes the three elements among themselves, and $V$ is normal. The $12$ elements fall into conjugacy classes of sizes $1, 3, 4, 4$: the identity, the three elements of $V$, and two classes of elements of order $3$. So $PSL_2(\mathbb{F}_3)$ is not simple.
 
 *Case 2.* $SL_2(\mathbb{F}_5)$ has $5 \cdot 24 = 120$ elements and centre $\lbrace I, -I \rbrace$, so $PSL_2(\mathbb{F}_5)$ has $60$ elements, acting on the six points $\infty, 0, 1, 2, 3, 4$ of $P^1(\mathbb{F}_5)$. Sorting the elements by the number of points they fix (Proof C below does this by hand):
 
@@ -234,7 +234,7 @@ so a transvection is a commutator as soon as some $a \in F^\ast$ has $a^2 \ne 1$
 
 Throughout, $n \ge 2$ and $F$ is a field.
 
-<!-- unit: kind=theorem id=grp.linear.psl-simple check=none -->
+<!-- unit: kind=theorem id=grp.linear.psl-simple check=attacked -->
 **Theorem (simplicity of $PSL_n(F)$).** Let $n \ge 2$, let $F$ be any field, and write $S = SL_n(F)$ and $Z = Z(S) = \lbrace aI : a^n = 1 \rbrace$.
 
 1. $S$ acts primitively on the set $P^{n-1}(F)$ of points, with kernel $Z$. Let $Q$ be the group of matrices $\begin{pmatrix} 1 & u \\ 0 & I \end{pmatrix}$, $u$ a row of length $n - 1$ ([[grp.linear.point-stabiliser-structure]]). Then $Q$ is an abelian normal subgroup of the stabiliser of $\langle e_1 \rangle$ in $S$, and the conjugates $gQg^{-1}$, $g \in S$, generate $S$.
@@ -242,9 +242,9 @@ Throughout, $n \ge 2$ and $F$ is a field.
 3. If $(n, F)$ is not exceptional, that is, unless $n = 2$ and $F$ has $2$ or $3$ elements, then $PSL_n(F) = S/Z$ is a simple group.
 4. $PSL_2(\mathbb{F}_2)$, of order $6$, and $PSL_2(\mathbb{F}_3)$, of order $12$, are not simple: they have normal subgroups of orders $3$ and $4$.
 
-Statements 1 and 2 hold for every $n \ge 2$ and every field, the exceptional cases included. Statement 3 needs one more fact, that $S$ is perfect, and this is true exactly when $(n, F)$ is not exceptional ([[grp.linear.sl-perfect]]). The hypothesis $n \ge 2$ is needed for everything: $SL_1(F)$ is the trivial group, and $P^0(F)$ has one point.
+Statements 1 and 2 hold for every $n \ge 2$ and every field, the exceptional cases included. Statement 3 needs one more fact, that $S$ is perfect, and this is true exactly when $(n, F)$ is not exceptional ([[grp.linear.sl-perfect]]). The hypothesis $n \ge 2$ ensures that the projective action can be primitive and that $PSL_n(F)$ is nontrivial. For $n=1$, the normal-subgroup inclusion in statement 2 still holds for the trivial group.
 
-<!-- unit: kind=theorem id=grp.linear.normal-subgroups-of-sl-and-gl check=none -->
+<!-- unit: kind=theorem id=grp.linear.normal-subgroups-of-sl-and-gl check=attacked -->
 **Theorem (normal subgroups of $SL_n(F)$, $GL_n(F)$ and $PGL_n(F)$).** Let $n \ge 2$ and suppose $(n, F)$ is not exceptional.
 
 1. A normal subgroup of $SL_n(F)$ is either contained in the centre $Z(SL_n(F))$ or equal to $SL_n(F)$.
@@ -253,9 +253,9 @@ Statements 1 and 2 hold for every $n \ge 2$ and every field, the exceptional cas
 4. A normal subgroup of $PGL_n(F)$ is either trivial or contains $\pi(SL_n(F))$. So $PGL_n(F)$ is simple exactly when every element of $F^\ast$ is an $n$-th power.
 5. Over $\mathbb{F}_q$, writing $\tau(m)$ for the number of positive divisors of $m$: $SL_n(\mathbb{F}_q)$ has exactly $\tau(\gcd(n, q - 1)) + 1$ normal subgroups, $GL_n(\mathbb{F}_q)$ has exactly $2\tau(q - 1)$, and $PGL_n(\mathbb{F}_q)$ has exactly $\tau(\gcd(n, q-1)) + 1$. In particular $SL_n(\mathbb{F}_q)$ is simple exactly when $\gcd(n, q - 1) = 1$, and so is $PGL_n(\mathbb{F}_q)$.
 
-In the exceptional cases statements 1, 2 and 4 are false ([[grp.linear.false-normal-subgroups-of-gl-in-exceptional-case]]); statement 3 holds for every $n$ and $F$.
+In the exceptional cases statements 1, 2 and 4 are false ([[grp.linear.false-normal-subgroups-of-gl-in-exceptional-case]]); statement 3 holds for every $n \ge 2$ and every $F$.
 
-<!-- unit: kind=theorem id=grp.linear.exceptional-cases-solvable check=script -->
+<!-- unit: kind=theorem id=grp.linear.exceptional-cases-solvable check=attacked,script -->
 **Theorem (the two exceptional cases, and solvability).**
 
 1. Over $\mathbb{F}_2$: $PSL_2(\mathbb{F}_2) = SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2) = PGL_2(\mathbb{F}_2)$ (all centres are trivial, and a group is identified with its quotient by the trivial subgroup), and this group is isomorphic to $S_3$.
@@ -267,7 +267,7 @@ $$GL_2(\mathbb{F}_3) \ > \ SL_2(\mathbb{F}_3) \ > \ Q_8 \ > \ \lbrace I, -I \rbr
 
 where $Q_8$ is the quaternion subgroup, consisting of $\pm I$ and the six matrices of determinant $1$ and trace $0$. The derived series of $GL_2(\mathbb{F}_2)$ has orders $6, 3, 1$.
 
-<!-- unit: kind=theorem id=grp.linear.orders-of-simple-psl check=script -->
+<!-- unit: kind=theorem id=grp.linear.orders-of-simple-psl check=attacked,script -->
 **Theorem (orders of the small simple groups $PSL_n(\mathbb{F}_q)$).** With $|PSL_n(\mathbb{F}_q)| = |SL_n(\mathbb{F}_q)| / \gcd(n, q - 1)$ and $|PSL_2(\mathbb{F}_q)| = q(q^2 - 1)/\gcd(2, q - 1)$:
 
 | group | $PSL_2(\mathbb{F}_4)$ | $PSL_2(\mathbb{F}_5)$ | $PSL_2(\mathbb{F}_7)$ | $PSL_2(\mathbb{F}_8)$ | $PSL_2(\mathbb{F}_9)$ | $PSL_2(\mathbb{F}_{11})$ | $PSL_2(\mathbb{F}_{13})$ |
@@ -282,7 +282,7 @@ All eleven groups are simple, by [[grp.linear.psl-simple]]. The simple groups $P
 
 Equal orders do not by themselves give isomorphic groups. $PSL_2(\mathbb{F}_4) \cong PSL_2(\mathbb{F}_5)$ and $PSL_2(\mathbb{F}_7) \cong PSL_3(\mathbb{F}_2)$ are theorems of the next lesson ([[grp.linear.exceptional-isomorphisms]]), while $PSL_3(\mathbb{F}_4)$ and $PSL_4(\mathbb{F}_2)$ are not isomorphic ([[grp.linear.same-order-not-isomorphic]]); none of this is proved here.
 
-<!-- unit: kind=theorem id=grp.linear.infinite-simple-linear-groups check=none -->
+<!-- unit: kind=theorem id=grp.linear.infinite-simple-linear-groups check=attacked -->
 **Theorem (infinite simple linear groups).** Let $F$ be an infinite field and $n \ge 2$.
 
 1. $PSL_n(F)$ is an infinite simple group.
@@ -291,7 +291,7 @@ Equal orders do not by themselves give isomorphic groups. $PSL_2(\mathbb{F}_4) \
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.psl-simple.proof-iwasawa-on-projective-space of=grp.linear.psl-simple check=none -->
+<!-- unit: kind=proof id=grp.linear.psl-simple.proof-iwasawa-on-projective-space of=grp.linear.psl-simple check=attacked -->
 **Proof A of the main theorem: Iwasawa's criterion on the points of projective space.**
 
 *Idea.* Let $S = SL_n(F)$ act on points ([[tech.act-on-lines]]). Everything the criterion asks for is already known: the action is $2$-transitive, the transvections with direction $\langle e_1 \rangle$ form an abelian normal subgroup of the stabiliser of that point, and every transvection lies in a conjugate of it. Then the criterion does the work ([[tech.iwasawa-criterion]]).
@@ -318,7 +318,7 @@ Note what (d) does not say. It does not say that all transvections are conjugate
 
 *Packaging.* Direct: a verification of hypotheses followed by an appeal to a criterion.
 
-<!-- unit: kind=proof id=grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection of=grp.linear.psl-simple check=none -->
+<!-- unit: kind=proof id=grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection of=grp.linear.psl-simple check=attacked -->
 **Proof B of statement 3 for $n = 2$: a normal subgroup that is not central contains a transvection.**
 
 *Idea.* Start from one matrix $g$ of a normal subgroup $N$ that is not scalar. Conjugating and taking commutators keeps us inside $N$; choose the conjugations so that each commutator is simpler than the last ([[tech.commutate-to-shrink-support]]): first an upper triangular matrix, then a matrix $E_{12}(z)$. Once $N$ contains all the $E_{12}(z)$ it contains all elementary transvections, hence everything ([[tech.catch-one-generator-and-conjugate]]).
@@ -383,7 +383,7 @@ It is not scalar, since $-c \ne 0$, and its trace is $3 \ne 0$. Apply Step 1, St
 
 *Where the proof stops for two or three elements.* Then $a^2 = 1$ for every $a \in F^\ast$, so $u_a = I$ for every $a$: Step 2 produces nothing. The detour of Case II needs an element $a$ with $a^2 = -1 \ne 1$, and there is none.
 
-<!-- unit: kind=proof id=grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union of=grp.linear.psl-simple check=script -->
+<!-- unit: kind=proof id=grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union of=grp.linear.psl-simple check=attacked,script -->
 **Proof C of statement 3 for $PSL_2(\mathbb{F}_5)$ and $PSL_2(\mathbb{F}_7)$: the class sizes admit no union.**
 
 *Idea.* A normal subgroup is a union of conjugacy classes, one of which is $\lbrace 1 \rbrace$, and its order divides the order of the group ([[tech.build-normal-subgroups-from-classes]]). So find the class sizes and test every sum. For $q = 5$ the classes can be found by hand from the action on the six points of the line.
@@ -400,7 +400,7 @@ $$A^3 = tA^2 - A = t(tA - I) - A = (t^2 - 1)A - tI = -tI .$$
 
 So $A^3 = \pm I$ and $x^3 = 1$: every one of the $20$ elements has order $3$. Together with the two previous paragraphs: the elements of order $5$ and of order $2$ in $G$ all have fixed points.
 
-Now the centraliser of $x$. It contains $\langle x \rangle$, so $3$ divides $|C_G(x)|$, and $|C_G(x)|$ divides $60$. Suppose a prime $p \in \lbrace 2, 5 \rbrace$ divides $|C_G(x)|$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is $y \in C_G(x)$ of order $p$; then $y$ has one or two fixed points, and $x$ maps $\mathrm{Fix}(y)$ to itself. A permutation of order $3$ of a set with one or two elements is the identity, so $x$ fixes a point: a contradiction. So $|C_G(x)|$ divides $60$ and is divisible by $3$ and by neither $2$ nor $5$, which leaves $|C_G(x)| = 3$. The class of $x$ has $60/3 = 20$ elements, all without fixed points; so the $20$ elements form one class.
+Now the centraliser of $x$. It contains $\langle x \rangle$, so $3$ divides $|C_G(x)|$, and $|C_G(x)|$ divides $60$. Suppose a prime $p \in \lbrace 2, 5 \rbrace$ divides $|C_G(x)|$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is $y \in C_G(x)$ of order $p$; then $y$ has one or two fixed points, and $x$ maps $\mathrm{Fix}(y)$ to itself. A permutation whose order divides $3$ on a set with one or two elements is the identity, so $x$ fixes a point: a contradiction. So $|C_G(x)|$ divides $60$ and is divisible by $3$ and by neither $2$ nor $5$, which leaves $|C_G(x)| = 3$. The class of $x$ has $60/3 = 20$ elements, all without fixed points; so the $20$ elements form one class.
 
 *The union argument for $q = 5$.* The class sizes are $1, 15, 20, 12, 12$. Let $N \trianglelefteq G$. Then $N$ is a union of classes including $\lbrace 1 \rbrace$ ([[grp.actions.normal-subgroup-is-union-of-classes]]), so $|N|$ is $1$ plus a sum of some of $15, 20, 12, 12$: one of $1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|N|$ divides $60$, whose divisors are $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. The only common values are $1$ and $60$. So $G$ is simple.
 
@@ -414,7 +414,7 @@ Now the centraliser of $x$. It contains $\langle x \rangle$, so $3$ divides $|C_
 
 For $n = 2$ there is a fourth route, a variant of Proof A: the stabiliser of a point of the line in $SL_2(F)$ is a group of upper triangular matrices, which is solvable, so statement 3 of [[grp.linear.iwasawa-with-solvable-subgroup]] applies to the perfect group $SL_2(F)$ without any mention of transvections generating. It does not generalise: for $n \ge 3$ the stabiliser of a point has $GL_{n-1}(F)$ as a quotient, which is usually not solvable.
 
-<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness of=grp.linear.normal-subgroups-of-sl-and-gl check=none -->
+<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness of=grp.linear.normal-subgroups-of-sl-and-gl check=attacked -->
 **Proof of the theorem on normal subgroups: lift through the centre, using perfectness.**
 
 *Idea.* A normal subgroup of $S = SL_n(F)$ has an image in the simple group $S/Z$, which is trivial or everything ([[tech.work-in-a-quotient]]). If it is everything, $S = NZ$, and since central factors drop out of commutators, $S = S' = N'$. For $GL_n(F)$, intersect with $S$, and use that a matrix commuting with $S$ up to scalars is scalar.
@@ -437,7 +437,7 @@ Let $(n, F)$ be not exceptional, $S = SL_n(F)$, $Z = Z(S)$.
 
 *Packaging.* Direct. Only one proof of this theorem is given; the parenthesis after statement 1 points to a second route for that statement.
 
-<!-- unit: kind=proof id=grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line of=grp.linear.exceptional-cases-solvable check=script -->
+<!-- unit: kind=proof id=grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line of=grp.linear.exceptional-cases-solvable check=attacked,script -->
 **Proof of the theorem on the exceptional cases: identify the groups by their action on the line.**
 
 *Idea.* $PGL_2(\mathbb{F}_q)$ acts faithfully on $q + 1$ points and has order $(q + 1)q(q - 1)$. For $q = 2, 3$ that order is $(q + 1)!$, so the group is the full symmetric group ([[tech.identify-by-a-faithful-action-and-order]]). Solvability outside the exceptions is excluded by a perfect subgroup.
@@ -456,7 +456,7 @@ Let $(n, F)$ be not exceptional, $S = SL_n(F)$, $Z = Z(S)$.
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.orders-of-simple-psl.proof-evaluate-the-order-formula of=grp.linear.orders-of-simple-psl check=script -->
+<!-- unit: kind=proof id=grp.linear.orders-of-simple-psl.proof-evaluate-the-order-formula of=grp.linear.orders-of-simple-psl check=attacked,script -->
 **Proof of the table of orders: evaluate the formula.**
 
 *Idea.* Nothing but arithmetic with $|SL_n(\mathbb{F}_q)|$ and $\gcd(n, q - 1)$.
@@ -473,7 +473,7 @@ For the list below $2000$: $q(q^2 - 1)/\gcd(2, q - 1)$ increases with $q$ along 
 
 *Packaging.* Direct computation.
 
-<!-- unit: kind=proof id=grp.linear.infinite-simple-linear-groups.proof-the-centre-is-finite of=grp.linear.infinite-simple-linear-groups check=none -->
+<!-- unit: kind=proof id=grp.linear.infinite-simple-linear-groups.proof-the-centre-is-finite of=grp.linear.infinite-simple-linear-groups check=attacked -->
 **Proof of the theorem on infinite fields: the centre is finite and the group is not.**
 
 *Idea.* An infinite field is never exceptional, so the main theorem applies; what is left is to see that the quotient is infinite and to decide when the centre is trivial.
@@ -490,7 +490,7 @@ For the list below $2000$: $q(q^2 - 1)/\gcd(2, q - 1)$ increases with $q$ along 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-criterion-on-three-small-groups check=script -->
+<!-- unit: kind=example id=grp.linear.eg-criterion-on-three-small-groups check=attacked,script -->
 **Example (the criterion, line by line, for three small groups).** Take $S = SL_2(\mathbb{F}_4)$, $SL_2(\mathbb{F}_5)$ and $SL_3(\mathbb{F}_2)$, each acting on its points, with $Q$ the group of transvections with direction $\langle e_1 \rangle$ together with $I$.
 
 | | $SL_2(\mathbb{F}_4)$ | $SL_2(\mathbb{F}_5)$ | $SL_3(\mathbb{F}_2)$ |
@@ -507,7 +507,7 @@ For the list below $2000$: $q(q^2 - 1)/\gcd(2, q - 1)$ increases with $q$ along 
 
 Here $\mathbb{F}_4 = \lbrace 0, 1, \omega, \omega^2 \rbrace$ with $\omega^2 = \omega + 1$, so $\omega^{-1} = \omega^2$ and $\omega^2 - 1 = \omega^2 + 1 = \omega$. Each column is read as follows. The number of points is $(q^n - 1)/(q - 1)$, and the stabiliser of a point has index equal to that number, because the action is transitive. The kernel has order $\gcd(n, q - 1)$. $Q$ has order $q^{n-1}$ and one conjugate for each point; two different conjugates meet only in $I$, since a transvection has one direction, so the union of the conjugates has $1 + (\text{points}) \cdot (q^{n-1} - 1)$ elements, which gives the row of transvections. The commutator row shows that elementary transvections are commutators: in the first two columns every $E_{12}(c)$ arises as $b$ varies, and $E_{21}(c)$ in the same way from the transposed identity; in the third column every $E_{ik}(1)$ is $[E_{ij}(1), E_{jk}(1)]$ with $j$ the third index ([[grp.linear.elementary-matrix-relations]]). So each $S$ is perfect, and by [[grp.linear.psl-simple]] the three quotients $S/Z$ are simple. In the first and third columns $Z$ is trivial, so $SL_2(\mathbb{F}_4)$ and $SL_3(\mathbb{F}_2) = GL_3(\mathbb{F}_2)$ are themselves simple; $SL_2(\mathbb{F}_5)$ is not.
 
-<!-- unit: kind=example id=grp.linear.eg-where-the-proofs-stop-for-f2-and-f3 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-where-the-proofs-stop-for-f2-and-f3 check=attacked,script -->
 **Example (where each proof stops for $\mathbb{F}_2$ and $\mathbb{F}_3$).** The same table for the two exceptional groups, acting on $P^1(\mathbb{F}_2)$ and $P^1(\mathbb{F}_3)$:
 
 | hypothesis of the criterion | $SL_2(\mathbb{F}_2)$, order $6$ | $SL_2(\mathbb{F}_3)$, order $24$ |
@@ -528,7 +528,7 @@ Where the other two proofs stop:
 - *Proof B.* With $a^2 = 1$ for every $a$, the matrix $u_a$ of Step 2 has diagonal $(1, 1)$ and upper right entry $tc(1 - a^2) = 0$: it is the identity. The detour of Case II needs $a$ with $a^2 = -1$; in $\mathbb{F}_3$ the squares are $0$ and $1$, and $-1 = 2$ is not among them; in $\mathbb{F}_2$, $-1 = 1$.
 - *Proof C.* The class sizes of $PSL_2(\mathbb{F}_3)$ are $1, 3, 4, 4$, and $1 + 3 = 4$ divides $12$. The class sizes of $PSL_2(\mathbb{F}_2) \cong S_3$ are $1, 2, 3$, and $1 + 2 = 3$ divides $6$. The arithmetic test does not exclude these unions, and each of them is in fact a normal subgroup.
 
-<!-- unit: kind=example id=grp.linear.eg-class-sizes-of-small-psl2 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-class-sizes-of-small-psl2 check=attacked,script -->
 **Example (class sizes of $PSL_2(\mathbb{F}_q)$ for $q \le 9$).** The check script lists the conjugacy classes of $PSL_2(\mathbb{F}_q)$, as a group of permutations of the $q + 1$ points of the line, for $q = 3, 4, 5, 7, 8, 9$:
 
 | $q$ | order | class sizes | sums of classes, with $1$, that divide the order |
@@ -542,7 +542,7 @@ Where the other two proofs stop:
 
 For $q = 5$ the classes are found by hand in Proof C, and for $q = 7$ in [[grp.zoo.psl2-f7-classes-and-simplicity]]. For $q = 4, 8, 9$ the list here is the script's; the lesson on conjugacy in $GL_2(\mathbb{F}_q)$ derives such lists in general ([[grp.linear.conjugacy-classes-of-gl2]]). In every row but the first, the last column confirms the simplicity that [[grp.linear.psl-simple]] proves. The rows for $q = 4$ and $q = 5$ have the same class sizes, but the classes sit differently on the points: in $PSL_2(\mathbb{F}_4)$, on $5$ points, the $15$ elements of order $2$ fix one point each and the elements of order $5$ fix none; in $PSL_2(\mathbb{F}_5)$, on $6$ points, the elements of order $2$ fix two points and the elements of order $5$ fix one. That the two groups are nevertheless isomorphic is a theorem of the next lesson.
 
-<!-- unit: kind=example id=grp.linear.eg-normal-subgroups-of-gl2-f5 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-normal-subgroups-of-gl2-f5 check=attacked,script -->
 **Example (the normal subgroups of $GL_2(\mathbb{F}_5)$, $GL_2(\mathbb{F}_7)$ and $GL_2(\mathbb{F}_4)$).** $GL_2(\mathbb{F}_5)$ has order $24 \cdot 20 = 480$, and $\mathbb{F}_5^\ast$ is cyclic of order $4$, with the three subgroups $\lbrace 1 \rbrace$, $\lbrace 1, 4 \rbrace$, $\mathbb{F}_5^\ast$. By [[grp.linear.normal-subgroups-of-sl-and-gl]] there are $2\tau(4) = 6$ normal subgroups:
 
 | central | order | containing $SL_2(\mathbb{F}_5)$ | order |
@@ -555,7 +555,7 @@ The group of order $240$ is also $Z \cdot SL_2(\mathbb{F}_5)$, where $Z$ is the 
 
 In the same way $GL_2(\mathbb{F}_7)$, of order $2016$, has $2\tau(6) = 8$ normal subgroups, of orders $1, 2, 3, 6$ and $336, 672, 1008, 2016$; and $GL_2(\mathbb{F}_4)$, of order $180$, has $2\tau(3) = 4$, of orders $1, 3$ and $60, 180$. The script finds exactly these lists by computing all normal subgroups directly.
 
-<!-- unit: kind=example id=grp.linear.eg-composition-factors-of-gl2-f7 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-composition-factors-of-gl2-f7 check=attacked,script -->
 **Example (the composition factors of $GL_2(\mathbb{F}_7)$).** Write $G = GL_2(\mathbb{F}_7)$, $S = SL_2(\mathbb{F}_7)$, and $H = \lbrace g \in G : \det g \in \lbrace 1, 2, 4 \rbrace \rbrace$, the matrices whose determinant is a square. Then
 
 $$\lbrace I \rbrace \ <\ \lbrace I, -I \rbrace \ <\ S \ <\ H \ <\ G, \qquad \text{of orders } 1,\ 2,\ 336,\ 1008,\ 2016,$$
@@ -566,7 +566,7 @@ $$C_2,\quad C_2,\quad C_3,\quad PSL_2(\mathbb{F}_7), \qquad 2 \cdot 2 \cdot 3 \c
 
 A second composition series runs through the centre $Z$, of order $6$: $\lbrace I \rbrace < \lbrace I, -I \rbrace < Z < ZS < G$. Here $ZS = H$, because scalars have square determinants and $|ZS| = 6 \cdot 336/2 = 1008$, and $ZS/Z \cong S/(S \cap Z) = PSL_2(\mathbb{F}_7)$. Its factors, in order, are $C_2, C_3, PSL_2(\mathbb{F}_7), C_2$: the same four groups in another order. The general rule is Exercise 12.
 
-<!-- unit: kind=false-statement id=grp.linear.false-psl-always-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-psl-always-simple check=attacked,script -->
 **False statement ($PSL_n(F)$ is always simple).** "$PSL_n(F)$ is simple for every $n \ge 2$ and every field $F$."
 
 *Why it is tempting.* Proof A looks uniform in $n$ and $F$: the action, the subgroup $Q$ and the generation by transvections never mention the size of the field. The smallest fields are also the ones a reader is least likely to test, since for them the groups have other names.
@@ -575,7 +575,7 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 *The step that fails.* The last one: "$S$ is perfect". Statements 1 and 2 of [[grp.linear.psl-simple]] hold, and they give only that a normal subgroup lies in $Z$ or contains $S'$; here $S'$ has index $2$ or $3$ in $S$ ([[grp.linear.eg-where-the-proofs-stop-for-f2-and-f3]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl-simple check=attacked,script -->
 **False statement ($SL_n$ is simple when $PSL_n$ is).** "If $PSL_n(\mathbb{F}_q)$ is simple, then $SL_n(\mathbb{F}_q)$ is simple."
 
 *Why it is tempting.* The theorem is usually remembered as "the special linear groups are simple", and over $\mathbb{F}_2$ or for $SL_2(\mathbb{F}_4)$ the two groups are the same.
@@ -586,18 +586,18 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 *What is true.* For $(n, q)$ not exceptional, $SL_n(\mathbb{F}_q)$ is simple exactly when its centre is trivial, that is, when $\gcd(n, q - 1) = 1$. So $SL_2(\mathbb{F}_q)$ is simple exactly for $q$ a power of $2$, $q \ge 4$; $SL_3(\mathbb{F}_q)$ exactly when $3$ does not divide $q - 1$; and $SL_n(\mathbb{F}_2)$ for every $n \ge 3$. For instance $SL_2(\mathbb{F}_4)$ and $SL_3(\mathbb{F}_2)$ are simple.
 
-<!-- unit: kind=false-statement id=grp.linear.false-pgl-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-pgl-simple check=attacked,script -->
 **False statement ($PGL_n$ is simple when $PSL_n$ is).** "If $PSL_n(\mathbb{F}_q)$ is simple, then $PGL_n(\mathbb{F}_q)$ is simple."
 
 *Why it is tempting.* $PGL_n(F)$ has trivial centre, it acts faithfully and $2$-transitively on the same points, and it is the group in which the action is most naturally studied. One might even try to run the criterion on $GL_n(F)$ with the same subgroup $Q$.
 
 *Witness.* $PGL_2(\mathbb{F}_5)$, of order $120$: the subgroup $\pi(SL_2(\mathbb{F}_5))$ has index $\gcd(2, 4) = 2$ ([[grp.linear.psl-inside-pgl]]), so it is a normal subgroup of order $60$. (The next lesson identifies $PGL_2(\mathbb{F}_5)$ with $S_5$ and this subgroup with $A_5$: [[grp.linear.psl2-f5-is-a5]].)
 
-*The step that fails.* Run the criterion on $G = GL_n(F)$ acting on points with $A = Q$. Primitivity holds, and $Q$ is an abelian normal subgroup of the stabiliser $P$. But hypothesis (iii) fails: every conjugate of $Q$ consists of matrices of determinant $1$, so the conjugates generate only $SL_n(F)$. Perfectness fails as well, since $GL_n(F)' \le SL_n(F)$.
+*The step that fails in the witness.* On projective points $PGL_2(\mathbb F_5)$ is primitive, and the image of $Q$ is abelian and normal in the point stabiliser. Its conjugates generate the image of $SL_2(\mathbb F_5)$, which has index $2$. This index-two quotient also prevents $PGL_2(\mathbb F_5)$ from being perfect.
 
 *What is true.* By [[grp.linear.normal-subgroups-of-sl-and-gl]], for $(n, q)$ not exceptional $PGL_n(\mathbb{F}_q)$ is simple exactly when $\gcd(n, q - 1) = 1$, and then it is equal to $\pi(SL_n(\mathbb{F}_q)) \cong PSL_n(\mathbb{F}_q)$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-perfect-implies-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-perfect-implies-simple check=attacked,script -->
 **False statement (perfect groups are simple).** "A perfect group other than the trivial group is simple."
 
 *Why it is tempting.* A simple group that is not abelian is perfect, because its derived subgroup is a normal subgroup other than the trivial one. Both words say that the group has no quotient of a certain kind, and in the criterion perfectness is the last thing checked before the word "simple" appears.
@@ -606,7 +606,7 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 *The step that fails.* Perfectness says that $G$ has no normal subgroup $N \ne G$ with $G/N$ abelian. A normal subgroup with a quotient that is not abelian, such as the centre of $SL_2(\mathbb{F}_5)$ with quotient $PSL_2(\mathbb{F}_5)$, is not excluded.
 
-<!-- unit: kind=false-statement id=grp.linear.false-normal-subgroups-of-gl-in-exceptional-case check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-normal-subgroups-of-gl-in-exceptional-case check=attacked,script -->
 **False statement (normal subgroups of $GL_n(\mathbb{F}_q)$, with no exception).** "For every $n \ge 2$ and every $q$, a normal subgroup of $GL_n(\mathbb{F}_q)$ is central or contains $SL_n(\mathbb{F}_q)$."
 
 *Why it is tempting.* It is statement 2 of [[grp.linear.normal-subgroups-of-sl-and-gl]] with the hypothesis "not exceptional" left out, and that hypothesis is easy to forget because the statement does not mention simplicity.
@@ -615,7 +615,7 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 *The step that fails.* In the proof of statement 1 the line "$S = S' = N' \le N$" uses that $S$ is perfect; and before that, "$S/Z$ is simple" is already false.
 
-<!-- unit: kind=false-statement id=grp.linear.false-lifting-without-perfect check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-lifting-without-perfect check=attacked,script -->
 **False statement (lifting simplicity through a central subgroup, without perfectness).** "Let $Z$ be a central subgroup of a group $G$ with $G/Z$ simple. Then every normal subgroup of $G$ is contained in $Z$ or equal to $G$."
 
 *Why it is tempting.* It is the first half of the proof of [[grp.linear.normal-subgroups-of-sl-and-gl]]: the image of a normal subgroup $N$ in $G/Z$ is trivial or everything. If it is everything, $N$ "is everything up to the centre", and it is easy to stop there.
@@ -624,7 +624,7 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 *The step that fails.* From $G = NZ$ one gets $G' = N' \le N$, correctly. The conclusion $N = G$ needs $G = G'$, and $GL_2(\mathbb{F}_4)' = SL_2(\mathbb{F}_4) \ne GL_2(\mathbb{F}_4)$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-psl2-z-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-psl2-z-simple check=attacked,script -->
 **False statement ($PSL_2(\mathbb{Z})$ is simple).** "$PSL_2(\mathbb{Z}) = SL_2(\mathbb{Z})/\lbrace I, -I \rbrace$ is simple, like $PSL_2(\mathbb{Q})$."
 
 *Why it is tempting.* $SL_2(\mathbb{Z})$ is a subgroup of $SL_2(\mathbb{Q})$ made of the same kind of matrices, it is generated by the two transvections $E_{12}(1)$ and $E_{21}(1)$ ([[grp.linear.sl2-over-the-integers]]), and most of Proof A survives. $SL_2(\mathbb{Z})$ acts on $P^1(\mathbb{Q})$; the action is transitive (a point is $\langle (a, c) \rangle$ with $a, c$ coprime integers, and then $ad - bc = 1$ for some integers $b, d$, so the matrix with columns $(a, c)$, $(b, d)$ carries $\infty$ to it); the stabiliser of $\infty$ is $\lbrace \pm E_{12}(b) : b \in \mathbb{Z} \rbrace$, with the abelian normal subgroup $A = \lbrace E_{12}(b) \rbrace$; and the conjugates of $A$ contain $E_{12}(1)$ and $wE_{12}(-1)w^{-1} = E_{21}(1)$, so they generate $SL_2(\mathbb{Z})$.
@@ -637,7 +637,7 @@ A second composition series runs through the centre $Z$, of order $6$: $\lbrace 
 
 Twenty exercises. In all of them "$(n, F)$ is exceptional" means $n = 2$ and $|F| \le 3$, as above.
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) Compute the orders of $PSL_2(\mathbb{F}_q)$ for $q = 4, 5, 7, 8, 9, 11, 13, 16, 17$ and of $PSL_3(\mathbb{F}_2)$ and $PSL_3(\mathbb{F}_3)$.
 
 (b) List every pair $(n, q)$ with $n \ge 2$ for which $PSL_n(\mathbb{F}_q)$ is a simple group of order less than $2000$. Which orders occur for more than one pair?
@@ -664,7 +664,7 @@ So the pairs are $(2, 4), (2, 5), (2, 7), (2, 8), (2, 9), (2, 11), (2, 13)$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Give the number of normal subgroups, and their orders, for each of
 
 $$SL_2(\mathbb{F}_9), \qquad GL_2(\mathbb{F}_4), \qquad GL_3(\mathbb{F}_2), \qquad GL_2(\mathbb{F}_9).$$
@@ -684,7 +684,7 @@ None of the pairs is exceptional, so [[grp.linear.normal-subgroups-of-sl-and-gl]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? "Let $n \ge 2$ and let $q$ be a prime power, with $(n, q)$ not $(2, 2)$ or $(2, 3)$. Then $SL_n(\mathbb{F}_q)$ is simple if and only if $n$ and $q - 1$ have no common prime factor."
 
 <details><summary>Solution</summary>
@@ -699,7 +699,7 @@ For the two excluded pairs the statement would be false: $\gcd(2, 1) = 1$ and $S
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** In the following argument one step is missing. Supply it, and say why it would not be enough to find the element $g$ in $GL_n(F)$.
 
 *Claim.* Let $S = SL_n(F)$, $n \ge 2$, and let $Q$ be the group of $I$ and the transvections with direction $\langle e_1 \rangle$. Then every transvection of $F^n$ lies in $gQg^{-1}$ for some $g \in S$.
@@ -715,7 +715,7 @@ For the two excluded pairs the statement would be false: $\gcd(2, 1) = 1$ and $S
 
 Step 3 is then statement 5 of [[grp.linear.point-stabiliser-structure]].
 
-*Why $g$ must lie in $S$.* The claim is used for hypothesis (iii) of the criterion applied to the group $S$: the conjugates of $Q$ *by elements of $S$* must generate $S$. A normal subgroup $N$ of $S$ is carried to itself by conjugation with elements of $S$ only, so in the proof of the criterion "$NQ$ is normal in $S$, hence contains $gQg^{-1}$" is available only for $g \in S$. Transitivity of $GL_n(F)$ on points is easier to see, but it is transitivity of $S$ that the step needs. (Here the two happen to give the same conjugates, because $gQg^{-1}$ depends only on the point $g \cdot \langle e_1 \rangle$; that is the content of statement 5, and it is what makes the step short.)
+*Why an $SL_n(F)$ conjugate is required.* Hypothesis (iii) concerns conjugates by elements of $S$. To use a matrix $g_0 \in GL_n(F)$ sending $\langle e_1 \rangle$ to $\langle u \rangle$, take $d=\mathrm{diag}((\det g_0)^{-1},1,\dots,1)$. Then $g_0d \in S$, and $d$ normalises $Q$ because it stabilises $\langle e_1 \rangle$. Thus $(g_0d)Q(g_0d)^{-1}=g_0Qg_0^{-1}$, the required conjugate in $S$.
 
 **Techniques.** [[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads it to all its conjugates.
 
@@ -723,7 +723,7 @@ Step 3 is then statement 5 of [[grp.linear.point-stabiliser-structure]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The following "proof" has exactly one wrong step. Which, and why?
 
 *Claim.* $PSL_2(\mathbb{F}_3)$ is simple.
@@ -748,7 +748,7 @@ Steps 1, 2 and 3 are true ([[grp.linear.eg-where-the-proofs-stop-for-f2-and-f3]]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** Let $(n, F)$ be not exceptional, $S = SL_n(F)$, and let $N$ be a normal subgroup of $GL_n(F)$. The lines below, in the right order and with two of them removed, prove that $N$ is contained in $Z(GL_n(F))$ or contains $S$. Give the order, and say which two lines do not belong and why.
 
 - (A) So $[g, h]$ lies in $N \cap S$, which is contained in $Z(S)$: it is a scalar matrix.
@@ -775,7 +775,7 @@ The order is forced: (C) needs (E); (G) and (D) open the two cases of (C); (A) u
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Work in $S = SL_2(\mathbb{F}_7)$.
 
 (a) Let $g = \mathrm{diag}(2, 4)$. Find $y \in \mathbb{F}_7$ with $[g, E_{12}(y)] = E_{12}(1)$, and write $E_{12}(1)$ as a product of $g$ and one conjugate of $g^{-1}$.
@@ -812,7 +812,7 @@ This is Proof B run on $g = w$: here $t = 0$, $c = 1$, $g_1 = w$ already, $a = 3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $(n, q)$ be not exceptional and $S = SL_n(\mathbb{F}_q)$.
 
 (a) Show that every homomorphism from $S$ to a group with fewer than $|PSL_n(\mathbb{F}_q)|$ elements is trivial.
@@ -839,7 +839,7 @@ For $q = 7$: $168 = 7 \cdot 24$ divides $m!/2$ only if $7$ divides $m!$, that is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Let $q$ be an odd prime power.
 
 (a) Show that $-I$ is the only element of order $2$ in $SL_2(\mathbb{F}_q)$.
@@ -864,7 +864,7 @@ So for $q \ge 5$ odd the perfect group $SL_2(\mathbb{F}_q)$ has the simple quoti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.10 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.10 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 10.** Let $G$ be a finite perfect group that is neither trivial nor simple. Show that $|G| \ge 120$, and that $120$ occurs.
 
 <details><summary>Solution</summary>
@@ -883,7 +883,7 @@ $SL_2(\mathbb{F}_5)$ has order $120$, is perfect ([[grp.linear.sl-perfect]]), is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** For each of $SL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_3)$ give: the orders of all normal subgroups; the derived series; and one composition series with its factors.
 
 <details><summary>Solution</summary>
@@ -908,7 +908,7 @@ has factors of orders $2, 2, 2, 3, 2$, all prime, so it is a composition series 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** (a) Let $(n, q)$ be not exceptional. Describe the composition factors of $GL_n(\mathbb{F}_q)$ in terms of $n$ and $q$.
 
 (b) List the composition factors of $GL_2(\mathbb{F}_5)$, $GL_2(\mathbb{F}_9)$, $GL_3(\mathbb{F}_4)$ and $GL_3(\mathbb{F}_2)$.
@@ -943,7 +943,7 @@ $GL_3(\mathbb{F}_2)$: $q - 1 = 1$: the single factor $PSL_3(\mathbb{F}_2) = GL_3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** $PSL_2(\mathbb{F}_8)$ has order $504$ and nine conjugacy classes, of sizes
 
 $$1, \quad 63, \quad 56,\ 56,\ 56,\ 56, \quad 72,\ 72,\ 72 .$$
@@ -970,7 +970,7 @@ Hence the only normal subgroups have orders $1$ and $504$, and $PSL_2(\mathbb{F}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.14 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.14 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 14.** True or false?
 
 (a) For $n \ge 2$, $SL_n(\mathbb{Q})$ is simple exactly when $n$ is odd.
@@ -993,7 +993,7 @@ Hence the only normal subgroups have orders $1$ and $504$, and $PSL_2(\mathbb{F}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.15 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.15 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 15.** (a) For each of $m = 2, 3, 4$, find a finite perfect group whose centre has exactly $m$ elements and whose quotient by its centre is simple.
 
 (b) Find an infinite perfect group whose centre has exactly $5$ elements and whose quotient by its centre is simple.
@@ -1018,7 +1018,7 @@ Other answers: $SL_2(\mathbb{F}_q)$ for any odd $q \ge 5$; $SL_3(\mathbb{F}_7)$;
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.16 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.16 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 16.** For a prime $p$ let $\Gamma(p)$ be the set of matrices in $SL_2(\mathbb{Z})$ that are congruent to $I$ modulo $p$, entry by entry.
 
 (a) Show that $\Gamma(p)$ is a normal subgroup of $SL_2(\mathbb{Z})$ of index $p(p^2 - 1)$.
@@ -1045,7 +1045,7 @@ So $SL_2(\mathbb{Z})$ is as far from simple as an infinite group can be in this 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.17 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.17 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 17.** Let $G = \pi(SL_2(\mathbb{F}_7))$, the copy of $PSL_2(\mathbb{F}_7)$ in $PGL_2(\mathbb{F}_7)$: the group, of order $168$, of Möbius maps of $P^1(\mathbb{F}_7)$ whose determinant is one of the squares $1, 2, 4$. Prove that $G$ is simple without using the criterion, without transvections, and without determining the conjugacy classes of the elements that fix no point. A possible route:
 
 (a) Show that the elements of order $7$ in $G$ are exactly the elements with exactly one fixed point, that there are $48$ of them, that the elements of order $3$ are exactly the elements with exactly two fixed points, that there are $56$ of them, and that these $56$ are all conjugate in $G$.
@@ -1093,7 +1093,7 @@ The $63$ elements without fixed points were never sorted into classes; what repl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.18 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.18 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 18.** Let $G$ be a perfect group and $Z$ a subgroup of the centre of $G$ such that $G/Z$ is simple.
 
 (a) One step is missing from the following proof. Supply it.
@@ -1123,7 +1123,7 @@ Without "perfect" the claim fails: see [[grp.linear.false-lifting-without-perfec
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.19 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.19 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 19.** Show that $SL_2(\mathbb{F}_4)$ is isomorphic to $A_5$, without using that either group is simple.
 
 <details><summary>Solution</summary>
@@ -1140,7 +1140,7 @@ Consequences, in both directions: the simplicity of $A_5$ ([[grp.permutations.a5
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.psl-simple.20 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.psl-simple.20 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 20.** The group $PSL_2(\mathbb{F}_q)$ acts faithfully on the $q + 1$ points of the projective line. Can it act faithfully on fewer points?
 
 (a) Let $G$ be a simple group that is not abelian, acting faithfully on a set of $m$ points. What does this say about $|G|$ and $m$? And how are faithful actions on few points related to subgroups of small index?
@@ -1177,7 +1177,7 @@ Conversely, if $H$ is a subgroup of $G$ of index $m > 1$, then $G$ acts on the $
 
 (c) The four subgroups have indices $60/12 = 5$, $168/24 = 7$, $360/60 = 6$ and $660/60 = 11$. By (a) each gives a faithful action on that many points, so the bounds of (b) are attained: the least numbers of points are $5, 7, 6, 11$, each smaller than $q + 1$. (The orders of the four subgroups are asserted by the check script, which generates them; they are not derived by hand here.)
 
-*A conjecture and tests.* A first guess is that the divisibility bound of (a) is always attained. For $q = 4$: order $60$, bound $5 = q + 1$, attained by the action on the line. For $q = 8$: order $504 = 2^3 \cdot 3^2 \cdot 7$, and $7!/2 = 2520 = 5 \cdot 504$, so the bound is $m \ge 7$, while the line has $9$ points. For $q = 13$: order $1092 = 2^2 \cdot 3 \cdot 7 \cdot 13$, so the bound is $m \ge 13$, while the line has $14$ points. Whether $PSL_2(\mathbb{F}_8)$ has a subgroup of index $7$ or $8$, or $PSL_2(\mathbb{F}_{13})$ one of index $13$, is not decided by divisibility, and this lesson does not decide it. The known answer, which goes back to Galois for prime $q$ and is quoted here without proof, is that the first guess is wrong: for $q = 4, 8$ and for every $q \ge 13$ the group $PSL_2(\mathbb{F}_q)$ has no subgroup other than itself of index less than $q + 1$, so among the prime powers $q \ge 4$, where the group is simple, $q = 5, 7, 9, 11$ are the only cases in which the line can be beaten.
+*A conjecture and tests.* A first guess is that the divisibility bound of (a) is always attained. For $q = 4$: order $60$, bound $5 = q + 1$, attained by the action on the line. For $q = 8$: order $504 = 2^3 \cdot 3^2 \cdot 7$, and $7!/2 = 2520 = 5 \cdot 504$, so the bound is $m \ge 7$, while the line has $9$ points. For $q = 13$: order $1092 = 2^2 \cdot 3 \cdot 7 \cdot 13$, so the bound is $m \ge 13$, while the line has $14$ points. Whether $PSL_2(\mathbb{F}_8)$ has a subgroup of index $7$ or $8$, or $PSL_2(\mathbb{F}_{13})$ one of index $13$, is not decided by divisibility, and this lesson does not decide it. The known answer, which goes back to Galois for prime $q$ and is quoted here without proof, is that the first guess is wrong: for $q = 4, 8$ and for every $q \ge 13$ the group $PSL_2(\mathbb{F}_q)$ has no subgroup other than itself of index less than $q + 1$, so among the prime powers $q \ge 4$, where the group is simple, $q = 5, 7, 9, 11$ are the only cases in which the line can be beaten. See [the minimum-degree theorem for $PSL_2(q)$](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E0BE686A1205700E61E40EA12EC652DF/S0017089599000567a.pdf#page=5).
 
 *What else a reader might find.* The subgroup of order $12$ for $q = 5$ gives a homomorphism $PSL_2(\mathbb{F}_5) \to A_5$ that is injective between groups of order $60$: so $PSL_2(\mathbb{F}_5) \cong A_5$. In the same way $q = 9$ gives $PSL_2(\mathbb{F}_9) \cong A_6$, and $q = 7$ gives an embedding of $PSL_2(\mathbb{F}_7)$ in $A_7$. These are the starting points of the next lesson. For $SL_2(\mathbb{F}_q)$ in place of $PSL_2(\mathbb{F}_q)$ the question changes: an action of $SL_2(\mathbb{F}_q)$, $q$ odd, on the cosets of a subgroup containing $-I$ is never faithful.
 
@@ -1222,27 +1222,25 @@ Conversely, if $H$ is a subgroup of $G$ of index $m > 1$, then $G$ acts on the $
 
 - **What the results use.** [[grp.linear.psl-simple]] is [[grp.linear.iwasawa]] with four inputs from earlier lessons of this cluster: $SL_n(F)$ is $2$-transitive on points ([[grp.linear.sl-two-transitive-on-points]]) with kernel its centre ([[grp.linear.projective-space-action]]); the stabiliser of a point has the abelian normal subgroup $Q$ of transvections with that direction ([[grp.linear.point-stabiliser-structure]]); transvections generate ([[grp.linear.transvections-generate]]); and $SL_n(F)$ is perfect outside two cases ([[grp.linear.sl-perfect]]). Only the last input has exceptions, and they are the exceptions of the theorem. [[grp.linear.normal-subgroups-of-sl-and-gl]] adds the correspondence theorem ([[grp.homs.correspondence]]) and one fact about matrices that commute with $SL_n(F)$ up to scalars ([[grp.linear.projective-groups-centreless]]).
 - **What uses them.** The orders in [[grp.linear.orders-of-simple-psl]] are the starting point for comparing the groups $PSL_n(\mathbb{F}_q)$ with alternating groups; Exercises 19 and 20 do the first cases. The simplicity of $PSL_2(\mathbb{F}_7)$ is used wherever the simple group of order $168$ appears ([[grp.sylow.simple-168-first-facts]]). The composition factors of $GL_n(\mathbb{F}_q)$ ([[grp.linear.eg-composition-factors-of-gl2-f7]], Exercise 12) apply [[grp.series.jordan-holder]].
-- **What they are equivalent to or duplicate.** Statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]] and the simplicity of $PSL_n(F)$ are the same fact read on two sides of the correspondence theorem. Proof C for $q = 7$ duplicates [[grp.zoo.psl2-f7-classes-and-simplicity]], which is cited and not repeated. The class sizes $1, 15, 20, 12, 12$ of $PSL_2(\mathbb{F}_5)$ are those of $A_5$ in [[grp.zoo.a5-normal-subgroups]]; Proof C finds them without using that the two groups are isomorphic, and Exercise 19 proves that they are.
+- **What they are equivalent to or duplicate.** Statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]] and the simplicity of $PSL_n(F)$ are the same fact read on two sides of the correspondence theorem. Proof C for $q = 7$ duplicates [[grp.zoo.psl2-f7-classes-and-simplicity]], which is cited and not repeated. The class sizes $1, 15, 20, 12, 12$ of $PSL_2(\mathbb{F}_5)$ are those of $A_5$ in [[grp.zoo.a5-normal-subgroups]]; Proof C finds them directly. Exercise 20 gives the index-five action that identifies $PSL_2(\mathbb F_5)$ with $A_5$. Exercise 19 separately identifies $SL_2(\mathbb F_4)$ with $A_5$.
 - **Same idea elsewhere.** Proof B is the proof of [[grp.permutations.an-simple]] with transvections in place of $3$-cycles: commutators lead from any non-central element of a normal subgroup to an element of the simplest shape, and those generate. Proof C is the proof of [[grp.zoo.a5-normal-subgroups]] in another group.
 - **Easily confused with.** $SL_n(F)$ and $PGL_n(F)$ are not the simple group ([[grp.linear.false-sl-simple]], [[grp.linear.false-pgl-simple]]), though each is equal to $PSL_n(F)$ for some $n$ and $F$. Perfect is weaker than simple ([[grp.linear.false-perfect-implies-simple]]). The theorem is about fields: over the integers it fails ([[grp.linear.false-psl2-z-simple]]). In the two exceptional cases the groups are solvable but the description of their normal subgroups is not the general one with small changes ([[grp.linear.false-normal-subgroups-of-gl-in-exceptional-case]]).
 - **Looked for and not found.** A proof of the general case $n \ge 3$ by an idea other than the criterion, short enough to give in full: Proof B is written for $n = 2$ only, and the lesson has no second proof for $n \ge 3$. A proof, from the units written so far, that $PSL_2(\mathbb{F}_q)$ has no subgroup of index less than $q + 1$ for $q = 4, 8$ and $q \ge 13$: Exercise 20 quotes that fact and says that it is quoted.
 
 ## Check record
 
-Written 9 December 2026 by the lesson's writer. **Not yet attacked:** no second agent has read this lesson, no unit carries the mark `attacked`, and nothing here has been read by a mathematician. The writer's doubts are in `notes/10-psl-simple.writer.md`.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Seven objections were resolved concerning the exceptional cases, the valid dimensions, the normality and conjugation arguments, and the two identifications with $A_5$. SageMath independently checks class sizes, the exceptional matrices and the minimum subgroup indices in `../../audit/cas/sage/psl_simple.py`.
 
 **What the script asserts.** `checks/psl_simple.py` (plain Python, no libraries; its own code for finite fields with $p$, $4$, $8$ and $9$ elements and for permutation groups) builds the groups in full and asserts the concrete claims of the units marked `check=script`:
 
 - the pair: for $q = 3$ and $q = 5$, the order of $PSL_2(\mathbb{F}_q)$, its conjugacy classes with the order and number of fixed points of their elements, the orders of all its normal subgroups, and the derived subgroup of $SL_2(\mathbb{F}_q)$;
-- the criterion data for [[grp.linear.psl-simple]] for $SL_2(\mathbb{F}_q)$ with $q = 2, 3, 4, 5, 7, 8, 9$ and for $SL_3(\mathbb{F}_2)$: transitivity and $2$-transitivity on points, the kernel, that $Q$ is abelian and normal in the stabiliser, the number of its conjugates and what they generate, the derived subgroup, and the orders of all normal subgroups. This is evidence about eight cases; the unit of the theorem stays `check=none`;
-- Proof B, as a recipe run literally on every matrix of $SL_2(\mathbb{F}_q)$ that is not scalar, for $q = 4, 5, 7, 8, 9, 11, 13$: each displayed matrix identity, each case distinction, and that the output is a transvection lying in the normal closure. The proof unit stays `check=none`, because the proof is about all fields;
+- the criterion data for [[grp.linear.psl-simple]] for $SL_2(\mathbb{F}_q)$ with $q = 2, 3, 4, 5, 7, 8, 9$ and for $SL_3(\mathbb{F}_2)$: transitivity and $2$-transitivity on points, the kernel, that $Q$ is abelian and normal in the stabiliser, the number of its conjugates and what they generate, the derived subgroup, and the orders of all normal subgroups. The general theorem was verified by reading its proof;
+- Proof B, as a recipe run literally on every matrix of $SL_2(\mathbb{F}_q)$ that is not scalar, for $q = 4, 5, 7, 8, 9, 11, 13$: each displayed matrix identity, each case distinction, and that the output is a transvection lying in the normal closure. The proof for arbitrary fields was verified separately;
 - Proof C: the class tables of $PSL_2(\mathbb{F}_5)$ and $PSL_2(\mathbb{F}_7)$, and that no union of classes containing the identity has order dividing the group order except the two extremes;
 - [[grp.linear.exceptional-cases-solvable]] and its proof: the orders, the isomorphisms with $S_3$, $A_4$ and $S_4$ through the action on the line, the derived series, and the orders of all normal subgroups of $GL_2$ and $SL_2$ over $\mathbb{F}_2$ and $\mathbb{F}_3$;
 - [[grp.linear.orders-of-simple-psl]]: the table, recomputed from the order formula, the list of the simple groups $PSL_n(\mathbb{F}_q)$ of order below $2000$ over the range of $(n, q)$ that the script scans, and and the numbers used as bounds in the proof. The script scans $n \le 8$ and all prime powers $q \le 64$; that no group outside this range has order below $2000$ is argued in the proof, not by the script;
 - the five examples and the seven false statements: every order, class size, normal subgroup count, derived subgroup and witness named, including the normal subgroups of $GL_2(\mathbb{F}_q)$ for $q = 2, 3, 4, 5, 7, 9$, and the image of $SL_2(\mathbb{Z})$ in $SL_2(\mathbb{Z}/2)$;
 - the exercises marked `check=script`: the answers, the witnesses and the generators given; for the exercises of form `prove` the script checks instances of the statement and the computations inside the solution, not the argument.
-
-Units with `check=none` have been checked by nobody but their writer.
 
 **Departures from the plan.**
 

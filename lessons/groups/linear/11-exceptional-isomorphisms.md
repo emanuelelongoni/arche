@@ -144,7 +144,7 @@ connections:
     reason: For order 60 the order does determine the simple group; for order 20160 it does not.
 checks:
   scripts: [checks/exceptional_isomorphisms.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 6, open: 0, note: "Mathematical review and independent SageMath checks of the exceptional isomorphisms."}
 ---
 
 
@@ -167,7 +167,7 @@ Conventions, as in the rest of the cluster.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-pgl2-f3-and-sl2-f3 check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-pgl2-f3-and-sl2-f3 check=attacked,script -->
 **Two cases: $PGL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$, two groups of order $24$ that act on the four points $\infty, 0, 1, 2$ of $P^1(\mathbb{F}_3)$.**
 
 *Case 1.* $PGL_2(\mathbb{F}_3)$ has $4 \cdot 3 \cdot 2 = 24$ elements, and they are $24$ different permutations of the four points. There are only $4! = 24$ permutations of four points. So every permutation of $\infty, 0, 1, 2$ is a Möbius map. For instance
@@ -200,7 +200,7 @@ Equal orders decided nothing in either case.
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.linear.exceptional-isomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.linear.exceptional-isomorphisms check=attacked -->
 **Theorem (the coincidences).** The following groups are isomorphic.
 
 | | linear group | order | is isomorphic to | proved in |
@@ -215,22 +215,22 @@ Equal orders decided nothing in either case.
 | 8 | $PSL_2(\mathbb{F}_9)$ | $360$ | $A_6$ | [[grp.linear.psl2-f9-is-a6]] |
 | 9 | $PSL_4(\mathbb{F}_2) = GL_4(\mathbb{F}_2)$ | $20160$ | $A_8$ | **not proved in this lesson** |
 
-In particular $PSL_2(\mathbb{F}_4) \cong PSL_2(\mathbb{F}_5)$, by rows 4 and 5. In rows 1 and 4 the sign $=$ between groups means that the quotient maps between them are isomorphisms, the centres being trivial.
+In particular $PSL_2(\mathbb{F}_4) \cong PSL_2(\mathbb{F}_5)$, by rows 4 and 5. In row 1 both linear groups have trivial centre. In row 4, every nonzero scalar in $\mathbb F_4$ is a square, so $PGL_2(\mathbb F_4)=PSL_2(\mathbb F_4)$, and $SL_2(\mathbb F_4)$ has trivial centre.
 
 Row 9 is a classical theorem. It is stated here so that the list is complete, and it is not used anywhere in the lesson; no proof of it is given in this library so far.
 
 In the other direction: $PSL_3(\mathbb{F}_4)$ also has order $20160$, and it is isomorphic neither to $A_8$ nor, given row 9, to $PSL_4(\mathbb{F}_2)$ ([[grp.linear.same-order-not-isomorphic]]).
 
-<!-- unit: kind=theorem id=grp.linear.small-projective-groups-by-the-line check=script -->
+<!-- unit: kind=theorem id=grp.linear.small-projective-groups-by-the-line check=attacked,script -->
 **Theorem (the three smallest fields: the action on the line names the group).** For $q = 2, 3, 4$, let $\varphi_q : PGL_2(\mathbb{F}_q) \to \mathrm{Sym}(P^1(\mathbb{F}_q))$ be the map that regards a Möbius map as a permutation of the $q + 1$ points.
 
 1. $\varphi_2$ is an isomorphism from $PGL_2(\mathbb{F}_2)$ onto the group of all permutations of $3$ points. So $PGL_2(\mathbb{F}_2) \cong S_3$, and $GL_2(\mathbb{F}_2)$, $SL_2(\mathbb{F}_2)$, $PSL_2(\mathbb{F}_2)$ are the same group.
 2. $\varphi_3$ is an isomorphism from $PGL_2(\mathbb{F}_3)$ onto the group of all permutations of $4$ points, and it maps $PSL_2(\mathbb{F}_3)$ onto the even permutations. So $PGL_2(\mathbb{F}_3) \cong S_4$ and $PSL_2(\mathbb{F}_3) \cong A_4$.
 3. $\varphi_4$ is an isomorphism from $PGL_2(\mathbb{F}_4)$ onto the group of even permutations of $5$ points. So $PGL_2(\mathbb{F}_4) \cong A_5$. Moreover $PSL_2(\mathbb{F}_4) = PGL_2(\mathbb{F}_4)$, and $\pi$ restricts to an isomorphism from $SL_2(\mathbb{F}_4)$ onto it.
 
-For $q \ge 5$ the same map is still injective, but $(q + 1)q(q - 1)$ is smaller than $(q + 1)!/2$, so the image is a proper subgroup of the alternating group that has to be described in some other way.
+For $q \ge 5$ the same map is injective, with image of order $(q+1)q(q-1)<(q+1)!/2$. For even $q$, $PGL_2(\mathbb F_q)=PSL_2(\mathbb F_q)$ is perfect, so the sign homomorphism on this image is trivial. For odd $q$, multiplication by a generator of $\mathbb F_q^\ast$ fixes $0$ and $\infty$ and acts as a single cycle of even length $q-1$ on the other points. Hence the image contains odd permutations in that case.
 
-<!-- unit: kind=theorem id=grp.linear.psl2-f5-is-a5 check=script -->
+<!-- unit: kind=theorem id=grp.linear.psl2-f5-is-a5 check=attacked,script -->
 **Theorem ($PSL_2(\mathbb{F}_5) \cong A_5$ and $PGL_2(\mathbb{F}_5) \cong S_5$).** For $k \in \mathbb{F}_5$ let $V_k$ be the set of the four Möbius maps
 
 $$z \mapsto z, \qquad r_k : z \mapsto 2k - z, \qquad s_k : z \mapsto k + \frac{1}{z - k}, \qquad u_k : z \mapsto k - \frac{1}{z - k} .$$
@@ -248,7 +248,7 @@ and it maps $A_5$ onto $PSL_2(\mathbb{F}_5)$.
 
 The five groups $V_k$ are all the Sylow $2$-subgroups of $PSL_2(\mathbb{F}_5)$.
 
-<!-- unit: kind=theorem id=grp.linear.psl2-f7-is-gl3-f2 check=script -->
+<!-- unit: kind=theorem id=grp.linear.psl2-f7-is-gl3-f2 check=attacked,script -->
 **Theorem ($PSL_2(\mathbb{F}_7) \cong GL_3(\mathbb{F}_2)$).** Both groups have order $168$, and they are isomorphic. Explicitly, with the matrices
 
 $$T = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad W = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$$
@@ -262,7 +262,7 @@ $$\rho(z \mapsto z + 1) = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \e
 
 $GL_3(\mathbb{F}_2)$ is equal to $SL_3(\mathbb{F}_2)$, $PGL_3(\mathbb{F}_2)$ and $PSL_3(\mathbb{F}_2)$, since the only non-zero scalar is $1$ ([[grp.linear.fano-plane]]).
 
-<!-- unit: kind=theorem id=grp.linear.psl2-f9-is-a6 check=script -->
+<!-- unit: kind=theorem id=grp.linear.psl2-f9-is-a6 check=attacked,script -->
 **Theorem ($PSL_2(\mathbb{F}_9) \cong A_6$).** Both groups have order $360$, and they are isomorphic. Explicitly: a *splitting* of $\lbrace 1, \dots, 6 \rbrace$ is an unordered pair of disjoint subsets of three elements each. There are $\binom{6}{3}/2 = 10$ splittings, and $S_6$ permutes them. Label them by $P^1(\mathbb{F}_9)$: the splitting $\lbrace 1,2,3 \rbrace, \lbrace 4,5,6 \rbrace$ is $\infty$, and for $a, b \in \lbrace 0, 1, 2 \rbrace$ the splitting one of whose parts is
 
 $$\lbrace a + 1 \rbrace \cup \big( \lbrace 4, 5, 6 \rbrace \setminus \lbrace b + 4 \rbrace \big)$$
@@ -271,7 +271,7 @@ is $a + bi$. Then the action of $A_6$ on the ten splittings is an isomorphism $\
 
 $$\varphi\big((1\ 2\ 3)\big) = (z \mapsto z + 1), \qquad \varphi\big((4\ 5\ 6)\big) = (z \mapsto z + i), \qquad \varphi\big((1\ 2\ 4)\big) = \Big(z \mapsto \frac{1}{1 - z}\Big).$$
 
-<!-- unit: kind=theorem id=grp.linear.sl2-f3-structure check=script -->
+<!-- unit: kind=theorem id=grp.linear.sl2-f3-structure check=attacked,script -->
 **Theorem ($SL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_3)$ are not the groups they resemble).**
 
 1. $SL_2(\mathbb{F}_3)$, of order $24$, has exactly one element of order $2$, namely $-I$. It is not isomorphic to $S_4$, which has nine.
@@ -280,7 +280,7 @@ $$\varphi\big((1\ 2\ 3)\big) = (z \mapsto z + 1), \qquad \varphi\big((4\ 5\ 6)\b
 
 Statements 2 and the facts in 3 are proved in the zoo ([[grp.zoo.sl2-f3-quaternion-subgroup]], [[grp.zoo.eg-sl2-f3-as-q8-by-c3]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.zoo.gl2-f3-not-a-direct-product]]); they are restated here because the comparison belongs to this lesson. The proof below is of statement 1, in a form that holds over every field in which $1 \ne -1$.
 
-<!-- unit: kind=theorem id=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=script -->
+<!-- unit: kind=theorem id=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=attacked,script -->
 **Theorem (an automorphism of $S_6$ that is not inner).** Number the six points of $P^1(\mathbb{F}_5)$, so that $H = PGL_2(\mathbb{F}_5)$ becomes a subgroup of $S_6$.
 
 1. $H$ is a subgroup of $S_6$ of index $6$ that is isomorphic to $S_5$ and acts transitively on the six points. So it is not the stabiliser of a point.
@@ -289,7 +289,7 @@ Statements 2 and the facts in 3 are proved in the zoo ([[grp.zoo.sl2-f3-quaterni
 
 An automorphism is *inner* if it is $g \mapsto \sigma g \sigma^{-1}$ for some $\sigma$ in the group. Whether $\alpha$ is inner does not depend on how the cosets are numbered: another numbering changes $\alpha$ by an inner automorphism.
 
-<!-- unit: kind=theorem id=grp.linear.same-order-not-isomorphic check=script -->
+<!-- unit: kind=theorem id=grp.linear.same-order-not-isomorphic check=attacked,script -->
 **Theorem (two simple groups of order $20160$).** $PSL_3(\mathbb{F}_4)$ and $A_8$ are simple groups of order $20160$, and they are not isomorphic. Precisely:
 
 1. $|PSL_3(\mathbb{F}_4)| = 4^3(4^3 - 1)(4^2 - 1)/3 = 20160 = 8!/2 = |A_8|$.
@@ -300,7 +300,7 @@ Either of 2 and 3 shows that the groups are not isomorphic. The count of element
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.small-projective-groups-by-the-line.proof-faithful-action-and-order of=grp.linear.small-projective-groups-by-the-line check=script -->
+<!-- unit: kind=proof id=grp.linear.small-projective-groups-by-the-line.proof-faithful-action-and-order of=grp.linear.small-projective-groups-by-the-line check=attacked,script -->
 **Proof of the theorem on the three smallest fields: a faithful action and a count.**
 
 *Idea.* The action on the line is faithful, so $PGL_2(\mathbb{F}_q)$ is a group of permutations of $q + 1$ points. For $q = 2, 3, 4$ its order is so large that only one subgroup of $S_{q+1}$ has it ([[tech.identify-by-a-faithful-action-and-order]]).
@@ -316,7 +316,7 @@ Two Möbius maps that agree at every point are equal ([[grp.linear.projective-li
 *Uses.* [[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].
 *Packaging.* Direct. For $q = 2, 3$ this is the argument of [[grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line]], repeated so that the three cases stand together. There is a second route for $q = 4$ only: $PSL_2(\mathbb{F}_4)$ is simple of order $60$ ([[grp.linear.psl-simple]]), and every simple group of order $60$ is isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]]). It gives no map, and it is the same as Proof B of the next theorem.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-act-on-the-five-sylow-2-subgroups of=grp.linear.psl2-f5-is-a5 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-act-on-the-five-sylow-2-subgroups of=grp.linear.psl2-f5-is-a5 check=attacked,script -->
 **Proof A that $PSL_2(\mathbb{F}_5) \cong A_5$: five subgroups of order $4$.**
 
 *Idea.* A group that is to be $A_5$ needs five things to permute, and the six points of the line are one too many. The five Sylow $2$-subgroups serve ([[tech.act-by-conjugation-on-subgroups]]). They are written down explicitly, so no counting theorem is needed to know that there are five.
@@ -358,7 +358,7 @@ $$\rho(x) = (0\ 1\ 2\ 3\ 4), \qquad \rho(t) = (1\ 2)(3\ 4), \qquad \rho(m) = (1\
 *Uses.* [[grp.linear.psl-simple]], [[grp.linear.transvections-generate]] (through the generators $x$, $t$), [[grp.linear.psl2-two-transitive]] (membership in $G$ by the determinant), [[grp.linear.psl-inside-pgl]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.sylow.conjugacy]] (last sentence only).
 *Packaging.* Direct: a set of five subgroups, closure checked on generators, then simplicity and a count.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-simple-group-of-order-60-is-unique of=grp.linear.psl2-f5-is-a5 check=none -->
+<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-simple-group-of-order-60-is-unique of=grp.linear.psl2-f5-is-a5 check=attacked -->
 **Proof B that $PSL_2(\mathbb{F}_5) \cong A_5$: there is only one simple group of order $60$.**
 
 *Idea.* Quote two theorems.
@@ -368,7 +368,7 @@ $PSL_2(\mathbb{F}_5)$ is simple ([[grp.linear.psl-simple]]) and has $5 \cdot 24/
 *Uses.* [[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].
 *Packaging.* Direct. This proves only that an isomorphism $PSL_2(\mathbb{F}_5) \to A_5$ exists; it gives no formula and says nothing about $PGL_2(\mathbb{F}_5)$.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups of=grp.linear.psl2-f5-is-a5 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups of=grp.linear.psl2-f5-is-a5 check=attacked,script -->
 **Proof C, from the other side: $S_5$ acts on its six subgroups of order $5$.**
 
 *Idea.* Start from $S_5$ and look for six things, to play the part of the six points of $P^1(\mathbb{F}_5)$. The six subgroups of order $5$ serve. Label them by the points of the line in such a way that a $5$-cycle acts as $z \mapsto z + 1$; then one more generator has to be checked ([[tech.label-by-the-projective-line]]).
@@ -404,7 +404,7 @@ using $1/2 = 3$, $1/3 = 2$, $1/4 = 4$ in $\mathbb{F}_5$. So $\varphi(\tau) = \mu
 
 **Comparing the three proofs.** Proof A starts in the linear group and builds five things; Proof C starts in $S_5$ and builds six. Each uses a simplicity theorem to make its map injective: A that of $PSL_2(\mathbb{F}_5)$, C the list of normal subgroups of $S_5$. Proof C does not use that $PSL_2(\mathbb{F}_5)$ is simple, so with it the simplicity of $PSL_2(\mathbb{F}_5)$ follows from that of $A_5$. Proof B is the shortest and hides the most: one of the proofs of the theorem it quotes ([[grp.sylow.simple-of-order-60.proof-index-five-subgroup]]) finds a subgroup of index $5$ as the normaliser of a Sylow $2$-subgroup, which is Proof A carried out in an abstract simple group of order $60$ in place of this one. Proofs A and C generalise in different directions: C is the pattern for $GL_3(\mathbb{F}_2)$ and $A_6$ below (label a set by a projective line), and the embedding of $S_5$ in $S_6$ that C produces is the source of the automorphism of $S_6$.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups of=grp.linear.psl2-f7-is-gl3-f2 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f7-is-gl3-f2.proof-act-on-the-eight-sylow-7-subgroups of=grp.linear.psl2-f7-is-gl3-f2 check=attacked,script -->
 **Proof A that $PSL_2(\mathbb{F}_7) \cong GL_3(\mathbb{F}_2)$: the eight subgroups of order $7$ of $GL_3(\mathbb{F}_2)$.**
 
 *Idea.* $P^1(\mathbb{F}_7)$ has eight points and $GL_3(\mathbb{F}_2)$ has eight Sylow $7$-subgroups. Label the subgroups by the points so that the normaliser of one of them acts as the maps $z \mapsto az + b$ do, and check one more element ([[tech.label-by-the-projective-line]]). Here nothing has to be computed with matrices beyond six relations.
@@ -458,7 +458,7 @@ These three Möbius maps have determinants $1$, $2 = 3^2$ and $1$, squares in $\
 *Uses.* [[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]], [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f7-is-gl3-f2.proof-act-linearly-on-a-space-built-from-the-line of=grp.linear.psl2-f7-is-gl3-f2 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f7-is-gl3-f2.proof-act-linearly-on-a-space-built-from-the-line of=grp.linear.psl2-f7-is-gl3-f2 check=attacked,script -->
 **Proof B, from the other side: a space of dimension $3$ over $\mathbb{F}_2$ made of subsets of the line.**
 
 *Idea.* To map $PSL_2(\mathbb{F}_7)$ into $GL_3(\mathbb{F}_2)$ one needs a three-dimensional space over $\mathbb{F}_2$ on which it acts. The subsets of the eight points of the line form a vector space over $\mathbb{F}_2$ under symmetric difference, of dimension $8$, on which every permutation acts linearly. Inside it there is a subspace of dimension $4$ that $PSL_2(\mathbb{F}_7)$ preserves, and it contains the line spanned by the whole set ([[tech.build-a-set-to-act-on]], [[tech.do-linear-algebra-over-fp]]).
@@ -503,7 +503,7 @@ which are the two matrices of the theorem (the columns are the images of the bas
 
 **Comparing the proofs, with the zoo's.** There are now three proofs of this isomorphism in the library. [[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] uses a presentation of $PSL_2(\mathbb{F}_7)$: three matrices satisfy its relations, so the map exists. That proof verifies; its cost is the proof that the six relations present $PSL_2(\mathbb{F}_7)$. Proof A uses the same six relations but not the presentation: the relations are exactly what is needed to see that the eight subgroups of order $7$ are permuted as the points of $P^1(\mathbb{F}_7)$ are. It explains where the line comes from inside $GL_3(\mathbb{F}_2)$, and its cost is two facts about a simple group of order $168$ from Sylow theory. Proof B goes the other way and explains where the three-dimensional space comes from inside $PSL_2(\mathbb{F}_7)$; it uses only the simplicity of $PSL_2(\mathbb{F}_7)$ and two short tables. Proof A is the pattern that generalises (it is Proof C of the previous theorem again); Proof B is special to $q = 7$, where the non-zero squares have the property used in Step 1.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points of=grp.linear.psl2-f9-is-a6 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points of=grp.linear.psl2-f9-is-a6 check=attacked,script -->
 **Proof A that $PSL_2(\mathbb{F}_9) \cong A_6$: $A_6$ acts on ten splittings.**
 
 *Idea.* $P^1(\mathbb{F}_9)$ has ten points, so look for ten things that $A_6$ permutes: the ten ways to split six points into two triples ([[tech.build-a-set-to-act-on]]). The two $3$-cycles $(1\ 2\ 3)$ and $(4\ 5\ 6)$ fix one splitting and move the other nine as the translations $z \mapsto z + 1$ and $z \mapsto z + i$ move $\mathbb{F}_9$; the labelling of the theorem is chosen to make this so ([[tech.label-by-the-projective-line]]). One more generator is checked by a table.
@@ -536,7 +536,7 @@ The inverses in the last column are checked by multiplying: $(1 - i)(-1 - i) = -
 *Uses.* [[grp.permutations.smaller-generating-sets-of-an]], [[grp.linear.psl2-two-transitive]], [[grp.linear.projective-line-action]].
 *Packaging.* Direct. No simplicity theorem is used: neither that of $A_6$ nor that of $PSL_2(\mathbb{F}_9)$.
 
-<!-- unit: kind=proof id=grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six of=grp.linear.psl2-f9-is-a6 check=script -->
+<!-- unit: kind=proof id=grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six of=grp.linear.psl2-f9-is-a6 check=attacked,script -->
 **Proof B, from the other side: a subgroup of index $6$ in $PSL_2(\mathbb{F}_9)$.**
 
 *Idea.* A group that is to be $A_6$ needs six things to permute. A subgroup of index $6$ gives them, as its cosets ([[tech.act-on-cosets]]). The subgroup is a copy of $A_5$, found from the presentation of $A_5$ with generators of orders $2$ and $3$ whose product has order $5$ ([[tech.define-on-generators-and-check-relations]]).
@@ -558,9 +558,9 @@ using $(1 + i)(2 + i) = 2 + 3i + i^2 = 1$. So $(ab)^5 = e$, and $a$, $b$, $ab$ a
 *Uses.* [[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]], [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A needs no theorem beyond a generating set of $A_6$; it gives the isomorphism as a formula and, by Step 2, an action of all of $S_6$ on $P^1(\mathbb{F}_9)$ (see [[grp.linear.eg-three-groups-of-order-720]] for what the odd permutations do). Proof B uses simplicity twice and a presentation, and gives a map only in principle, since the six cosets are not listed. What Proof B shows and Proof A hides is a subgroup of $PSL_2(\mathbb{F}_9)$ of index $6$, smaller than the index $10$ of a point stabiliser; it exists because $5 = -1$ is a square in $\mathbb{F}_9$, which is what makes an element of trace $1 + i$ have order $5$. The search for such subgroups in other $PSL_2(\mathbb{F}_q)$ is Exercise 12.
+**Comparing the two proofs.** Proof A needs no theorem beyond a generating set of $A_6$; it gives the isomorphism as a formula and, by Step 2, an action of all of $S_6$ on $P^1(\mathbb{F}_9)$ (see [[grp.linear.eg-three-groups-of-order-720]] for what the odd permutations do). Proof B uses simplicity twice and a presentation, and gives a map only in principle, since the six cosets are not listed. What Proof B shows and Proof A hides is a subgroup of $PSL_2(\mathbb{F}_9)$ of index $6$, smaller than the index $10$ of a point stabiliser; the construction uses the trace $\tau=1+i$, which satisfies $\tau^2+\tau=1$ and yields $C^5=I$ in the calculation. The search for such subgroups in other $PSL_2(\mathbb{F}_q)$ is Exercise 12.
 
-<!-- unit: kind=proof id=grp.linear.sl2-f3-structure.proof-count-elements-of-order-two of=grp.linear.sl2-f3-structure check=script -->
+<!-- unit: kind=proof id=grp.linear.sl2-f3-structure.proof-count-elements-of-order-two of=grp.linear.sl2-f3-structure check=attacked,script -->
 **Proof of statement 1 of the theorem on $SL_2(\mathbb{F}_3)$: count the elements of order $2$.**
 
 *Idea.* The number of elements of order $2$ is preserved by isomorphisms ([[tech.distinguish-by-an-invariant]]). In $SL_2$ over a field where $1 \ne -1$ there is only one.
@@ -576,7 +576,7 @@ For statement 3: $h^2 = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ and $h^4 =
 *Uses.* [[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$ matrices.
 *Packaging.* Direct. The lemma needs the size $2$: in $SL_3(\mathbb{F}_3)$ the matrix $\mathrm{diag}(1, -1, -1)$ has square $I$ and is not $\pm I$. The zoo proves statement 1 by sorting the $24$ matrices by trace ([[grp.zoo.sl2-f3-not-s4.proof-count-involutions]]); that is the same invariant, reached by listing, where the lemma reaches it for all fields at once.
 
-<!-- unit: kind=proof id=grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser of=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=script -->
+<!-- unit: kind=proof id=grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser of=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=attacked,script -->
 **Proof A of the theorem on $S_6$: a transitive subgroup is not a point stabiliser.**
 
 *Idea.* Let $S_6$ act on the six cosets of $H$ ([[tech.act-on-cosets]]). This turns $H$ into the stabiliser of a point. An inner automorphism cannot do that, because it carries transitive subgroups to transitive subgroups.
@@ -590,7 +590,7 @@ For statement 3: $h^2 = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ and $h^4 =
 *Uses.* [[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]], [[grp.permutations.normal-subgroups-of-sn]].
 *Packaging.* Statements 1 and 2 direct; the last step by contradiction.
 
-<!-- unit: kind=proof id=grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transposition-moves-every-coset of=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=script -->
+<!-- unit: kind=proof id=grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transposition-moves-every-coset of=grp.linear.s6-outer-automorphism-from-pgl2-f5 check=attacked,script -->
 **Proof B of statement 3: a transposition moves every coset.**
 
 *Idea.* Look at one element instead of a subgroup. A fixed coset of $g$ means that a conjugate of $g$ lies in $H$ ([[tech.interpret-the-fixed-points]]), and $H$ contains no transposition.
@@ -602,9 +602,9 @@ An inner automorphism $g \mapsto \sigma g \sigma^{-1}$ carries each permutation 
 *Uses.* [[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements 1 and 2.
 *Packaging.* Direct, then contraposition for the last line.
 
-**Comparing the two proofs.** Both rest on the same property of $H$: it is a subgroup of index $6$ that is spread over all six points. Proof A uses it as "transitive"; Proof B uses it as "contains no element fixing three points". Proof A shows how any subgroup of index $n$ in $S_n$ that is not a point stabiliser gives an automorphism that is not inner, and Exercise 14 shows why nothing is gained from a point stabiliser. Proof B gives more information about $\alpha$: it shows what happens to a class of elements, and the same argument applies to the $3$-cycles (Exercise 14). That there is room for it is a coincidence of counts: $S_6$ has $15$ transpositions and also $15$ products of three disjoint transpositions.
+**Comparing the two proofs.** Both rest on the same property of $H$: it is a subgroup of index $6$ that is spread over all six points. Proof A uses it as "transitive"; Proof B uses that no nonidentity element of $H$ fixes three points. Proof A shows how any subgroup of index $n$ in $S_n$ that is not a point stabiliser gives an automorphism that is not inner, and Exercise 14 shows why nothing is gained from a point stabiliser. Proof B gives more information about $\alpha$: it shows what happens to a class of elements, and the same argument applies to the $3$-cycles (Exercise 14). That there is room for it is a coincidence of counts: $S_6$ has $15$ transpositions and also $15$ products of three disjoint transpositions.
 
-<!-- unit: kind=proof id=grp.linear.same-order-not-isomorphic.proof-compare-classes-of-involutions of=grp.linear.same-order-not-isomorphic check=script -->
+<!-- unit: kind=proof id=grp.linear.same-order-not-isomorphic.proof-compare-classes-of-involutions of=grp.linear.same-order-not-isomorphic check=attacked,script -->
 **Proof A that $PSL_3(\mathbb{F}_4) \not\cong A_8$: one class of elements of order $2$ against two.**
 
 *Idea.* An isomorphism carries conjugacy classes to conjugacy classes and preserves orders, so the number of classes of elements of order $2$ is an invariant ([[tech.distinguish-by-an-invariant]]). In characteristic $2$ an element of order $2$ of $SL_3$ is a transvection, and those are all conjugate.
@@ -617,14 +617,14 @@ Conversely a transvection of $SL_3(\mathbb{F}_4)$ has order $2$ (the same theore
 
 *One class.* For $n \ge 3$ all transvections are conjugate in $SL_n(F)$ ([[grp.linear.transvections-conjugate]], statement 2). So their images are conjugate in $PSL_3(\mathbb{F}_4)$: the elements of order $2$ form a single conjugacy class.
 
-*Two classes.* In $A_8$ the permutations $(1\ 2)(3\ 4)$ and $(1\ 2)(3\ 4)(5\ 6)(7\ 8)$ are even and of order $2$. They have different cycle types, so they are not conjugate in $S_8$ ([[grp.permutations.conjugacy-is-cycle-type]]), and still less in $A_8$.
+*Two classes.* In $A_8$ the permutations $(1\ 2)(3\ 4)$ and $(1\ 2)(3\ 4)(5\ 6)(7\ 8)$ are even and of order $2$. These are the only two nonidentity cycle types of even involutions on eight points. The $S_8$-class of each is also one $A_8$-class: an odd permutation that conjugates a representative to a given element can be made even by composing on the right with one of the transpositions in that representative, which commutes with it. The counts are $\binom{8}{4}\cdot 3=210$ and $7\cdot5\cdot3=105$.
 
 So the groups are not isomorphic. $\blacksquare$
 
 *Uses.* [[grp.linear.transvection-properties]], [[grp.linear.transvections-conjugate]], [[grp.linear.centre-of-gl]], [[grp.linear.order-of-sl]], [[grp.linear.psl-simple]], [[grp.permutations.an-simple]], [[grp.permutations.conjugacy-is-cycle-type]].
-*Packaging.* Direct. The counts $315$ and $210 + 105$ of statement 2 are not needed for this proof; the first is derived in Proof B and both are asserted by the script.
+*Packaging.* Direct. The counts $315$ and $210 + 105$ of statement 2 are not needed for this proof; the count in $PSL_3(\mathbb F_4)$ is derived in Proof B.
 
-<!-- unit: kind=proof id=grp.linear.same-order-not-isomorphic.proof-compare-element-orders of=grp.linear.same-order-not-isomorphic check=script -->
+<!-- unit: kind=proof id=grp.linear.same-order-not-isomorphic.proof-compare-element-orders of=grp.linear.same-order-not-isomorphic check=attacked,script -->
 **Proof B that $PSL_3(\mathbb{F}_4) \not\cong A_8$: an element of order $6$.**
 
 *Idea.* The set of orders of elements is an invariant. In $PSL_3(\mathbb{F}_4)$ the centraliser of an element of order $2$ turns out to have $64$ elements, so no element of order $3$ commutes with one, and there is no element of order $6$ ([[tech.count-elements-by-order]]).
@@ -646,7 +646,7 @@ An isomorphism preserves orders of elements, so the groups are not isomorphic. $
 
 **Comparing the two proofs.** They use different invariants, the number of classes of elements of order $2$ and the set of element orders, but Proof B is not independent of Proof A: it needs the lemma and the single class to find the order of the centraliser. What Proof B adds is a number that can be compared without knowing anything about conjugacy in the other group. The full list of orders in statement 3, and that there is no element of order $15$, are asserted by the script, which runs through all of $SL_3(\mathbb{F}_4)$; a proof by hand that there is no element of order $15$ is Exercise 15. The plan for this lesson used order $15$ as the witness; order $6$ is used here because it has a short proof.
 
-<!-- unit: kind=proof id=grp.linear.exceptional-isomorphisms.proof-collect-the-cases of=grp.linear.exceptional-isomorphisms check=none -->
+<!-- unit: kind=proof id=grp.linear.exceptional-isomorphisms.proof-collect-the-cases of=grp.linear.exceptional-isomorphisms check=attacked -->
 **Proof of the theorem on the coincidences, rows 1 to 8.**
 
 *Idea.* Collect the theorems above.
@@ -660,7 +660,7 @@ Row 9 is not proved. $\blacksquare$
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-generators-for-q-2-3-4 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-generators-for-q-2-3-4 check=attacked,script -->
 **Example (the isomorphisms for $q = 2, 3, 4$ on generators).** Reading Möbius maps as permutations of the points of the line:
 
 | group | Möbius map | permutation of the points |
@@ -678,7 +678,7 @@ Row 9 is not proved. $\blacksquare$
 
 Over $\mathbb{F}_2$ the three maps are the images of $E_{12}(1)$, of the matrix with rows $(0, 1), (1, 0)$, and of $E_{21}(1)$; they are the three transpositions. Over $\mathbb{F}_3$, the maps $z + 1$ and $-1/z$ have determinant $1$ and are even permutations, while $-z$ and $1/z$ have determinant $-1$, not a square, and are odd: the determinant modulo squares is the sign. Over $\mathbb{F}_4$ all three are even, as they must be, and they generate the group of even permutations of the five points.
 
-<!-- unit: kind=example id=grp.linear.eg-five-klein-four-groups check=script -->
+<!-- unit: kind=example id=grp.linear.eg-five-klein-four-groups check=attacked,script -->
 **Example (the five subgroups of order $4$ of $PSL_2(\mathbb{F}_5)$, seen on the line).** In $V_k$ the element $r_k$ fixes $\infty$ and $k$; $s_k$ fixes the points with $(z - k)^2 = 1$, which are $k \pm 1$; and $u_k$ fixes the points with $(z - k)^2 = -1 = 4$, which are $k \pm 2$. So each $V_k$ cuts the six points into three pairs, the fixed points of its three elements of order $2$:
 
 | | pairs |
@@ -691,7 +691,7 @@ Over $\mathbb{F}_2$ the three maps are the images of $E_{12}(1)$, of the matrix 
 
 Every one of the $15$ pairs of points occurs exactly once. A Möbius map $g$ carries the fixed points of $h$ to the fixed points of $g h g^{-1}$, so the permutation $\rho(g)$ of the theorem can be read off this table: $t$, which is the permutation $(\infty\ 0)(1\ 4)$ and fixes $2$ and $3$, carries the pairs of $V_1$ to $\lbrace 0, 4 \rbrace, \lbrace \infty, 2 \rbrace, \lbrace 1, 3 \rbrace$, the pairs of $V_2$. The $15$ elements of order $2$ of $PSL_2(\mathbb{F}_5)$ are the $15$ elements $r_k, s_k, u_k$, and the five groups $V_k$ are the only subgroups of order $4$ (asserted by the script; the second also follows from the last sentence of the theorem together with the fact that every subgroup of order $4$ lies in a Sylow $2$-subgroup).
 
-<!-- unit: kind=example id=grp.linear.eg-element-orders-in-the-groups-of-order-168 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-element-orders-in-the-groups-of-order-168 check=attacked,script -->
 **Example (element orders in $PSL_2(\mathbb{F}_7)$ and $GL_3(\mathbb{F}_2)$).** Both groups have
 
 | order of element | $1$ | $2$ | $3$ | $4$ | $7$ |
@@ -700,10 +700,10 @@ Every one of the $15$ pairs of points occurs exactly once. A Möbius map $g$ car
 
 as an isomorphism requires ([[grp.zoo.psl2-f7-classes-and-simplicity]] for the first group; for the second the script counts). Agreement of such a table is necessary for an isomorphism and is not a proof of one: the false statement [[grp.linear.false-simple-groups-determined-by-order]] below shows two simple groups whose tables agree in three columns and whose orders agree.
 
-<!-- unit: kind=example id=grp.linear.eg-a-subgroup-of-index-seven check=script -->
+<!-- unit: kind=example id=grp.linear.eg-a-subgroup-of-index-seven check=attacked,script -->
 **Example (a subgroup of index $7$ in $PSL_2(\mathbb{F}_7)$).** In Proof B, $PSL_2(\mathbb{F}_7)$ permutes the seven non-zero vectors $\beta_0, \dots, \beta_6$ of $U$ transitively ($x$ moves them in a cycle). The stabiliser of $\beta_0$, the set of elements that map $B_0 = \lbrace \infty, 1, 2, 4 \rbrace$ to itself or to its complement, therefore has index $7$ and order $24$. It has $1, 9, 8, 6$ elements of order $1, 2, 3, 4$, as $S_4$ has. The point stabilisers of the line have index $8$, so this subgroup is not visible as the stabiliser of a point of the line; it is visible as the stabiliser of a point of the plane $P^2(\mathbb{F}_2)$ on the other side of the isomorphism. The stabilisers of the seven lines of that plane are seven more subgroups of order $24$, not conjugate to these (Exercise 10). The plan for this lesson proposed to build the plane out of these two families of subgroups; Proof B builds it from subsets of the line, which needs no list of subgroups.
 
-<!-- unit: kind=example id=grp.linear.eg-three-groups-of-order-720 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-three-groups-of-order-720 check=attacked,script -->
 **Example (groups of order $720$ that contain $A_6$).** $PSL_2(\mathbb{F}_9) \cong A_6$ has index $2$ in several groups.
 
 - $PGL_2(\mathbb{F}_9)$: add $z \mapsto (1 + i)z$, whose determinant $1 + i$ is not a square (the non-zero squares of $\mathbb{F}_9$ are $\pm 1, \pm i$).
@@ -721,7 +721,7 @@ The script finds these numbers of elements of each order:
 
 so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times C_2$, which has a centre of order $2$ and so $2 \cdot 45 + 1 = 91$ elements of order $2$.
 
-<!-- unit: kind=example id=grp.linear.eg-transposition-goes-to-triple-transposition check=script -->
+<!-- unit: kind=example id=grp.linear.eg-transposition-goes-to-triple-transposition check=attacked,script -->
 **Example (what the automorphism of $S_6$ does to cycle types).** With $\alpha$ as in [[grp.linear.s6-outer-automorphism-from-pgl2-f5]], computed by the script from the $720$ permutations and the six cosets:
 
 | cycle type of $g$ | $2$ | $2^3$ | $3$ | $3^2$ | $6$ | $3 \cdot 2$ | $2^2$ | $4$ | $4 \cdot 2$ | $5$ |
@@ -730,7 +730,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 (fixed points are not written). Three pairs of classes are exchanged and the other classes are kept. The first column is Proof B; the third is Exercise 14.
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl2-f3-is-s4 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl2-f3-is-s4 check=attacked,script -->
 **False statement.** "$SL_2(\mathbb{F}_3)$ is isomorphic to $S_4$: both have order $24$, and both have $A_4$ in them."
 
 *Why it is tempting.* $PGL_2(\mathbb{F}_3) \cong S_4$ and $PSL_2(\mathbb{F}_3) \cong A_4$, and $SL_2(\mathbb{F}_3)$ sits between the names; it has the right order and maps onto $A_4$.
@@ -739,7 +739,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 *The failing step.* "Has $A_4$ in it" means two different things: $S_4$ has $A_4$ as a subgroup, and $SL_2(\mathbb{F}_3)$ has $A_4$ as a quotient, by $\lbrace I, -I \rbrace$. In fact $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$ at all ([[grp.zoo.sl2-f3-no-subgroup-of-order-12]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-gl2-f3-is-s4-times-c2 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-gl2-f3-is-s4-times-c2 check=attacked,script -->
 **False statement.** "$GL_2(\mathbb{F}_3)$ is isomorphic to $S_4 \times C_2$."
 
 *Why it is tempting.* $GL_2(\mathbb{F}_3)$ has a central subgroup $\lbrace I, -I \rbrace$ of order $2$ with quotient $S_4$, and its order is $48 = 24 \cdot 2$.
@@ -748,7 +748,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 *The failing step.* A normal subgroup $N$ with quotient $Q$ does not make the group $N \times Q$; that needs a subgroup isomorphic to $Q$ that meets $N$ only in the identity and is normal too. A subgroup of $GL_2(\mathbb{F}_3)$ that maps isomorphically onto $S_4$ would have to contain an element $g$ mapping to a $4$-cycle with $g^4 = I$; but the elements mapping to $4$-cycles are the twelve elements of order $8$ ([[grp.zoo.gl2-f3-data-sheet]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl2-f5-is-s5 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl2-f5-is-s5 check=attacked,script -->
 **False statement.** "$SL_2(\mathbb{F}_5)$, of order $120$, is isomorphic to $S_5$."
 
 *Why it is tempting.* $PSL_2(\mathbb{F}_5) \cong A_5$ and $PGL_2(\mathbb{F}_5) \cong S_5$; $SL_2(\mathbb{F}_5)$ has order $120$ and has $A_5$ as a quotient.
@@ -757,7 +757,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 *The failing step.* The same as for $SL_2(\mathbb{F}_3)$: $A_5$ is a quotient of $SL_2(\mathbb{F}_5)$ and a subgroup of $S_5$. The two groups of order $120$ built from $A_5$ and a group of order $2$ in these two ways are different, and both differ from $A_5 \times C_2$ (Exercise 9).
 
-<!-- unit: kind=false-statement id=grp.linear.false-pgl2-f9-is-s6 check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-pgl2-f9-is-s6 check=attacked,script -->
 **False statement.** "$PGL_2(\mathbb{F}_9)$ is isomorphic to $S_6$, since $PSL_2(\mathbb{F}_9) \cong A_6$ has index $2$ in each."
 
 *Why it is tempting.* It is exactly what happens for $q = 3$ and $q = 5$: $PSL_2 \cong A_n$ and $PGL_2 \cong S_n$.
@@ -766,7 +766,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 *The failing step.* A group is not determined by a subgroup of index $2$ and its isomorphism type. There are four groups of order $720$ containing a copy of $A_6$ in [[grp.linear.eg-three-groups-of-order-720]], pairwise not isomorphic. For $A_5$ the corresponding list is shorter, which is why the pattern held for $q = 5$ (Exercise 9 and [[grp.zoo.a5-automorphisms]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-simple-groups-determined-by-order check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-simple-groups-determined-by-order check=attacked,script -->
 **False statement.** "Two finite simple groups of the same order are isomorphic."
 
 *Why it is tempting.* It is true for every pair met so far: order $60$ ($A_5$, $PSL_2(\mathbb{F}_4)$, $PSL_2(\mathbb{F}_5)$), order $168$ ($PSL_2(\mathbb{F}_7)$, $PSL_3(\mathbb{F}_2)$), order $360$ ($A_6$, $PSL_2(\mathbb{F}_9)$), and the simple groups of prime order.
@@ -777,7 +777,7 @@ so the three are pairwise not isomorphic, and none is isomorphic to $A_6 \times 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) Write down the permutations of the points $\infty, 0, 1$ of $P^1(\mathbb{F}_2)$ given by $E_{12}(1)$, by $E_{21}(1)$ and by the product $E_{12}(1)E_{21}(1)$.
 
 (b) Find the Möbius maps over $\mathbb{F}_3$ that act on $\infty, 0, 1, 2$ as the transposition $(0\ 1)$ and as the $4$-cycle $(\infty\ 0\ 1\ 2)$.
@@ -796,7 +796,7 @@ For $(\infty\ 0\ 1\ 2)$, write $g(z) = (az + b)/(cz + d)$. From $g(\infty) = a/c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** $GL_3(\mathbb{F}_2)$ has $1, 21, 56, 42, 48$ elements of order $1, 2, 3, 4, 7$. Find the number of its Sylow $p$-subgroups for $p = 7$, $p = 3$ and $p = 2$.
 
 <details><summary>Solution</summary>
@@ -815,7 +815,7 @@ Answer: $8$, $28$, $21$. (It follows that each element of order $4$ lies in exac
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.03 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.03 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 3.** True or false?
 
 (a) $SL_2(\mathbb{F}_4)$ is isomorphic to $A_5$.
@@ -844,7 +844,7 @@ So $a, b$ satisfy $a^2 = b^3 = (ab)^5 = e$. As in Proof B of [[grp.linear.psl2-f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** One step is missing from this proof that $PGL_2(\mathbb{F}_4)$ is isomorphic to $A_5$. Supply it.
 
 1. $PGL_2(\mathbb{F}_4)$ acts on the five points of $P^1(\mathbb{F}_4)$, and only the identity fixes every point. So it is isomorphic to a group $K$ of permutations of five points.
@@ -864,7 +864,7 @@ Any step that shows "$K$ contains every $3$-cycle" from "index $2$" is acceptabl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.05 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.05 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 5.** The following "proof" has exactly one wrong step. Which, and why?
 
 *Claim.* Any two simple groups of order $168$ are isomorphic.
@@ -889,7 +889,7 @@ Steps 2, 3 and 5 are correct ([[grp.sylow.simple-168-first-facts]]). The proof h
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.06 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.06 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 6.** $G = PSL_2(\mathbb{F}_9)$ is simple of order $360$ and has a subgroup $H$ of order $60$. The lines below, in the right order and with two of them removed, prove that $G$ is isomorphic to $A_6$. Give the order, and say which two lines do not belong and why.
 
 - (A) Since $G$ is simple, the kernel of $\lambda$ is trivial, and $G$ is isomorphic to $\lambda(G) \le S_6$.
@@ -912,11 +912,11 @@ The order is forced: (F) and (A) speak of the kernel of the $\lambda$ defined in
 
 **Techniques.** [[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].
 
-**Where else.** This is the second half of [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]], and the general statement is [[grp.actions.simple-group-embeds-in-an]]; the same lines with $60$, $12$ and $5$ in place of $360$, $60$ and $6$ prove [[grp.sylow.simple-of-order-60]].
+**Where else.** This is the second half of [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]], and the general statement is [[grp.actions.simple-group-embeds-in-an]]; the same argument identifies a simple group of order $60$ with $A_5$ once it has a subgroup of index $5$, as in [[grp.sylow.simple-of-order-60]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $\mathcal{A}$ be the set of maps $\mathbb{F}_2^2 \to \mathbb{F}_2^2$ of the form $v \mapsto Av + b$ with $A \in GL_2(\mathbb{F}_2)$ and $b \in \mathbb{F}_2^2$.
 
 (a) Show that $\mathcal{A}$ is a group under composition, of order $24$, and that it is isomorphic to $S_4$.
@@ -939,7 +939,7 @@ The order is forced: (F) and (A) speak of the kernel of the $\lambda$ defined in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** $PSL_2(\mathbb{F}_4)$ acts on the five points of $P^1(\mathbb{F}_4)$ and $PSL_2(\mathbb{F}_5)$ on the six points of $P^1(\mathbb{F}_5)$. Both groups are isomorphic to $A_5$, with $15$, $20$ and $24$ elements of order $2$, $3$ and $5$. For each group and each of these orders, find how many points an element of that order fixes.
 
 <details><summary>Solution</summary>
@@ -965,7 +965,7 @@ The two rows are permutations of one another, and in each row the elements whose
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.09 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.09 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 9.** Show that no two of the groups $SL_2(\mathbb{F}_5)$, $S_5$ and $A_5 \times C_2$, all of order $120$, are isomorphic.
 
 <details><summary>Solution</summary>
@@ -984,7 +984,7 @@ Compare centres and numbers of elements of order $2$; both are preserved by isom
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.10 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.10 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 10.** (a) Show that $PSL_2(\mathbb{F}_7)$ is isomorphic to a subgroup of $A_8$ and also to a subgroup of $A_7$.
 
 (b) $GL_3(\mathbb{F}_2)$ permutes the seven points of $P^2(\mathbb{F}_2)$ and also its seven lines. Show that the stabiliser of a point maps no line to itself.
@@ -1011,7 +1011,7 @@ In both cases $g(\ell) \ne \ell$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Find a group of order $720$ that has a subgroup of index $2$ isomorphic to $A_6$ and is isomorphic neither to $S_6$ nor to $A_6 \times C_2$.
 
 <details><summary>Solution</summary>
@@ -1028,7 +1028,7 @@ Another way to exclude $A_6 \times C_2$: its centre has order $2$, and the centr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.12 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.12 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 12.** For $q = 2, 3, 4, 5, 7, 8, 9, 11, 13$, investigate which of the groups $A_4$, $S_4$, $A_5$ are isomorphic to a subgroup of $PSL_2(\mathbb{F}_q)$.
 
 (a) Start with the orders: for which $q$ is $|PSL_2(\mathbb{F}_q)|$ divisible by $12$, by $24$, by $60$?
@@ -1078,7 +1078,7 @@ The script's result:
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Find all pairs $(q, n)$, with $q \le 100$ a prime power and $3 \le n \le 10$, for which $|PSL_2(\mathbb{F}_q)| = n!/2$.
 
 <details><summary>Solution</summary>
@@ -1104,7 +1104,7 @@ So the pairs are $(3, 4)$, $(4, 5)$, $(5, 5)$ and $(9, 6)$: exactly the cases in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $H = PGL_2(\mathbb{F}_5) \le S_6$ and let $\alpha$ be the automorphism of $S_6$ obtained from the action on the cosets of $H$, as in [[grp.linear.s6-outer-automorphism-from-pgl2-f5]].
 
 (a) Show that $\alpha$ maps every $3$-cycle to a product of two disjoint $3$-cycles.
@@ -1131,7 +1131,7 @@ The difference: the cosets of a subgroup that is the stabiliser of a point are t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.15 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.15 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Prove that $PSL_3(\mathbb{F}_4)$ has no element of order $15$, along the following lines. Write $Z = \lbrace I, wI, w^2 I \rbrace$ for the centre of $SL_3(\mathbb{F}_4)$.
 
 (a) Let $g \in PSL_3(\mathbb{F}_4)$ have order $5$. Show that $g = AZ$ for a matrix $A$ with $A^5 = I$, and that $(A - I)(A^2 + \varepsilon A + I) = 0$ for $\varepsilon = w$ or $\varepsilon = w^2$.
@@ -1172,7 +1172,7 @@ Now $h^3 = e$ says $B^3 = c'I$ for a scalar $c'$. On $L$ this gives $c' = \lambd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.exceptional-isomorphisms.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** Through an isomorphism $S_5 \to PGL_2(\mathbb{F}_5)$, each element of $S_5$ becomes a permutation of the six points of $P^1(\mathbb{F}_5)$. For each of the seven conjugacy classes of $S_5$, find the cycle type of that permutation.
 
 <details><summary>Solution</summary>
@@ -1235,20 +1235,20 @@ The answer does not depend on which isomorphism is used, since only orders, pari
 
 ## Check record
 
-Written 9 December 2026 by the lesson's writer. **Not yet attacked:** no second agent has read this lesson, no unit carries the mark `attacked`, and nothing here has been read by a mathematician. The writer's doubts are in `notes/11-exceptional-isomorphisms.writer.md`.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Six objections were resolved concerning quotient identifications, permutation parity, the order-five matrix, fixed points, the two involution classes, and the index-five hypothesis. SageMath independently checks explicit actions, the involution classes, and the isomorphism in row 9 in `../../audit/cas/sage/exceptional_isomorphisms.py`.
 
 **What the script asserts.** `checks/exceptional_isomorphisms.py` (plain Python, no libraries; its own code for the fields with $p$, $4$, $8$ and $9$ elements and for permutations; about five seconds) builds the groups in full and asserts the concrete claims of the units marked `check=script`:
 
 - the pair: the orders, the centres and the numbers of elements of order $2$ of $PGL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$;
 - [[grp.linear.small-projective-groups-by-the-line]]: for $q = 2, 3, 4$ that the groups of Möbius maps are all permutations, or all even permutations, of the points, and the permutations of the generators printed;
-- [[grp.linear.psl2-f5-is-a5]] and its Proofs A and C: the five subgroups $V_k$ are subgroups of order $4$ of $PSL_2(\mathbb{F}_5)$ and are permuted by conjugation as printed; the six subgroups $R_z$ of $S_5$ are its Sylow $5$-subgroups and the printed generators of $S_5$ act on their labels as the printed Möbius maps; the images generate groups of the right order. Proof B has `check=none`;
+- [[grp.linear.psl2-f5-is-a5]] and its Proofs A and C: the five subgroups $V_k$ are subgroups of order $4$ of $PSL_2(\mathbb{F}_5)$ and are permuted by conjugation as printed; the six subgroups $R_z$ of $S_5$ are its Sylow $5$-subgroups and the printed generators of $S_5$ act on their labels as the printed Möbius maps; the images generate groups of the right order.;
 - [[grp.linear.psl2-f7-is-gl3-f2]] and its two proofs: the matrices printed satisfy the relations used; the labelling of the eight Sylow $7$-subgroups of $GL_3(\mathbb{F}_2)$ turns conjugation by the three generators into $z + 1$, $2z$ and $-1/z$; the sixteen subsets form a code preserved by $PSL_2(\mathbb{F}_7)$, the table for $t$ is right, the matrices of $x$ and $t$ on the quotient are the ones printed, and the resulting map is injective with image of order $168$;
 - [[grp.linear.psl2-f9-is-a6]] and its two proofs: the table of ten splittings, that the three printed permutations act on labels as the three printed Möbius maps, that these generate $A_6$ and their images $PSL_2(\mathbb{F}_9)$; that $a$ and $b$ satisfy the relations and generate a subgroup of order $60$;
 - [[grp.linear.sl2-f3-structure]], [[grp.linear.s6-outer-automorphism-from-pgl2-f5]] and [[grp.linear.same-order-not-isomorphic]]: every count, order and cycle type in the statements, including the complete list of element orders of $PSL_3(\mathbb{F}_4)$, the $315$ elements of order $2$ in one class and the centraliser of order $64$. For the automorphism of $S_6$ the script builds the coset action and checks that it is a bijective homomorphism sending a transposition to a product of three;
 - the six examples and the five false statements: every number and witness named;
 - the exercises marked `check=script`: the answers, the witnesses and the tables. For exercises of form `prove` and `explore` the script checks instances and the computations inside the solution, not the argument; for Exercise 12 it checks the table for the ten fields named and nothing about the general statement quoted there; for Exercise 15 it checks the factorisation of $x^5 - 1$ over $\mathbb{F}_4$, that for one matrix $A$ of order $5$ the matrices of $SL_3(\mathbb{F}_4)$ commuting with $A$ up to scalars are fifteen and all commute with $A$, and that $PSL_3(\mathbb{F}_4)$ has no element of order $15$; it does not check the proof.
 
-The script asserts tables that the lesson prints. It does not search for isomorphisms, and a passing run is no evidence for a step of a proof that is not a computation. Units with `check=none` have been checked by nobody but their writer: the main theorem [[grp.linear.exceptional-isomorphisms]] and its proof (which collects the others and contains the unproved row 9), Proof B of [[grp.linear.psl2-f5-is-a5]], and Exercises 4 and 5.
+The script asserts tables that the lesson prints. It does not search for isomorphisms, and a passing run is no evidence for a step of a proof that is not a computation. The review also checked the mathematical arguments independently of these tables.
 
 **Departures from the plan.**
 

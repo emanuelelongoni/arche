@@ -111,7 +111,7 @@ is a surjective homomorphism, and $\ker \pi = N$. Its fibre over the coset $aN$,
 
 1. The kernel of every homomorphism $f : G \to H$ is a normal subgroup of $G$.
 2. Every normal subgroup $N$ of $G$ is the kernel of a homomorphism defined on $G$, namely the projection $\pi : G \to G/N$.
-3. Every fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$.
+3. Every nonempty fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$.
 
 So a subgroup of $G$ is normal if and only if it is the kernel of some homomorphism from $G$ to some group.
 
@@ -202,7 +202,7 @@ where the middle step uses $f(k) = e$ and $f(g^{-1}) = f(g)^{-1}$, which holds b
 *Packaging.* Direct, in both parts.
 
 <!-- unit: kind=proof id=grp.homs.kernel-normal.proof-left-and-right-fibres of=grp.homs.kernel-normal check=attacked -->
-**Proof B of parts 1 and 3: a fibre is a left coset and a right coset at once.**
+**Proof B of parts 1 and 3: a nonempty fibre is a left coset and a right coset at once.**
 
 *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
 
@@ -314,7 +314,7 @@ because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)
 
 *Witness.* $T = \lbrace e, (1\,2) \rbrace$ in $S_3$. It is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin T$. A kernel is normal, so $T$ is not a kernel.
 
-*Where the argument fails.* The proof of [[grp.homs.canonical-projection]] uses the product $(aN)(bN) = abN$ on the set of cosets. For $T$ that rule does not give a well-defined product on the left cosets of $T$, so there is no group $G/T$ to map to.
+*Where the argument fails.* The proof of [[grp.homs.canonical-projection]] uses the product $(aN)(bN) = abN$ on the set of cosets. For $T$ that rule does not give a well-defined product. In fact, if any group structure on the left cosets made the coset map a homomorphism, its kernel would be $T$, which is not normal.
 
 <!-- unit: kind=false-statement id=grp.homs.false-image-of-normal-is-normal check=attacked,script -->
 **False: "the image of a normal subgroup is a normal subgroup of the codomain" (surjectivity dropped from part 3 of [[grp.homs.image-of-normal-subgroup]]).**
@@ -576,7 +576,7 @@ $$f(g) L f(g)^{-1} = f(g) f(P) f(g)^{-1} = f(g P g^{-1}) = f(P) = L ,$$
 
 so $f(g) \in N_H(L)$, that is $g \in f^{-1}(N_H(L))$.
 
-(d) Let $f$ be the inclusion of $G = \lbrace e, (1\,2) \rbrace$ in $S_3$ and $L = \lbrace e, (1\,3) \rbrace$. Then $P = \lbrace e \rbrace$, whose normaliser is all of $G$. But $N_{S_3}(L) = L$ (conjugating $(1\,3)$ by $(1\,2)$ or by $(1\,2\,3)$ moves it), so $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
+(d) Let $f$ be the inclusion of $G = \lbrace e, (1\,2) \rbrace$ in $S_3$ and $L = \lbrace e, (1\,3) \rbrace$. Then $P = \lbrace e \rbrace$, whose normaliser is all of $G$. The normaliser contains $L$, so by Lagrange its order is $2$ or $6$. Conjugating $(1\,3)$ by $(1\,2)$ moves it outside $L$, ruling out order $6$. Hence $N_{S_3}(L) = L$, and $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
 
 **Techniques.** None from the registry. The solution pushes a conjugate through $f$ and reads off the definition of a normaliser.
 
@@ -740,7 +740,7 @@ Exercises 1, 4, 5, 7, 9 and 14 use none of these techniques; each says so in its
 
 - **What the lesson uses.** The description of normal subgroups by conjugates and by cosets ([[grp.cosets.normal-subgroup]]), the construction of $G/N$ ([[grp.cosets.quotient-group]]), the criterion for two cosets to be equal ([[grp.cosets.coset-equality]]), and the subgroup test ([[grp.foundations.subgroup]]). Nothing beyond the definition of a homomorphism is needed from the earlier lessons of the cluster. Examples and exercises also use Lagrange's theorem ([[grp.cosets.lagrange]]), that a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]), that a group of even order has an element of order $2$ ([[grp.foundations.even-order-involution]]), normalisers ([[grp.cosets.normaliser]]), that subgroups of abelian groups are normal ([[grp.cosets.abelian-all-normal]]), and, as forward references used only as concrete objects, the sign of a permutation ([[grp.permutations.sign]]) and the direct product ([[grp.products.direct-product]]).
 - **What it adds to normality.** [[grp.homs.kernel-normal]] is one more equivalent description of a normal subgroup: the kernels of homomorphisms out of $G$. It is often the quickest way to prove a subgroup normal (the alternating group, $SL_n$, the preimage of a normal subgroup, an intersection of normal subgroups).
-- **What uses it.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs the kernel to be normal in order to form $G/\ker f$, and it uses part 3 of [[grp.homs.kernel-normal]], that every fibre is a coset of the kernel. The formulas of [[grp.homs.image-preimage-formulas]], read for the projection $G \to G/N$, are the two halves of the correspondence theorem ([[grp.homs.correspondence]]): a subgroup containing $N$ is recovered from its image, and a subgroup of $G/N$ from its preimage. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) restricts the projection to a subgroup $A$ and uses that the preimage of its image is $AN$.
+- **What uses it.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) needs the kernel to be normal in order to form $G/\ker f$, and it uses part 3 of [[grp.homs.kernel-normal]], that every nonempty fibre is a coset of the kernel. The formulas of [[grp.homs.image-preimage-formulas]], read for the projection $G \to G/N$, are the two halves of the correspondence theorem ([[grp.homs.correspondence]]): a subgroup containing $N$ is recovered from its image, and a subgroup of $G/N$ from its preimage. The second isomorphism theorem ([[grp.homs.second-isomorphism]]) restricts the projection to a subgroup $A$ and uses that the preimage of its image is $AN$.
 - **What it illuminates.** With $f$ the projection, part 4 of [[grp.homs.image-preimage-formulas]] shows that $AN$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) without computing a product of cosets.
 - **What it is easily confused with.** Images behave worse than preimages: preimages of normal subgroups are always normal, images only onto the image of the map; preimages commute with intersections, images do not; $f(f^{-1}(L))$ is $L \cap \operatorname{im} f$, and $f^{-1}(f(A))$ is $A \ker f$. Each of these is a false statement or an exercise above, with a witness. The set rules hold for every map of sets; only the formulas with the kernel use the group structure.
 - No connection outside group theory was looked for, beyond the remark that the set rules are those of any map of sets.

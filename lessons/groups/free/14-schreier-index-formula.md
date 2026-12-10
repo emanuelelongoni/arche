@@ -112,7 +112,7 @@ connections:
     reason: The basis is the Schreier basis of the transversal of words a^m b^n.
 checks:
   scripts: [checks/schreier_index_formula.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 5, open: 0, note: "Mathematical review and independent SageMath checks of transitive actions and the grid basis."}
 ---
 
 # The index formula, coset graphs and finitely generated subgroups of free groups
@@ -125,7 +125,7 @@ The previous lesson proved that a subgroup of a free group is free and found a f
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-index-two-and-index-three check=script -->
+<!-- unit: kind=pair id=grp.free.pair-index-two-and-index-three check=attacked,script -->
 **The subgroups of index 2 and of index 3 in $F(a, b)$, drawn.**
 
 For a subgroup $H$ of finite index in $F(a, b)$, draw one point for each right coset of $H$ and, for each point $Hg$, an arrow labelled $a$ from $Hg$ to $Hga$ and an arrow labelled $b$ from $Hg$ to $Hgb$. Number the points, with $H$ itself numbered $1$. A drawing is given below by saying where the arrows labelled $a$ and those labelled $b$ lead.
@@ -171,7 +171,7 @@ Two things in this account need proof. That the round trips through the unused a
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.free.labelled-graph check=none -->
+<!-- unit: kind=definition id=grp.free.labelled-graph check=attacked -->
 **Definition (labelled graphs, walks, the subgroup of a based graph).** An *$X$-graph* $\Delta$ consists of a non-empty set $V$ of *vertices* and a set $E$ of *edges*; each edge $e$ has a *start* $\alpha(e) \in V$, an *end* $\omega(e) \in V$ and a *label* $\lambda(e) \in X$. One writes $u \xrightarrow{x} v$ for an edge with start $u$, end $v$ and label $x$. Loops ($\alpha(e) = \omega(e)$) and several edges with the same start and end are allowed, even with the same label. So these are not the graphs of [[grp.free.free-action-on-a-tree]], which have neither; coset graphs need both. A *based* $X$-graph is an $X$-graph with a chosen vertex $v_0$, the *base vertex*.
 
 - A *step* is a pair $(e, \varepsilon)$ of an edge and a sign $\varepsilon = \pm 1$. The step $(e, 1)$ goes from $\alpha(e)$ to $\omega(e)$ and *reads* the letter $\lambda(e)$; the step $(e, -1)$ goes from $\omega(e)$ to $\alpha(e)$ and reads $\lambda(e)^{-1}$. The *inverse* of the step $(e, \varepsilon)$ is $(e, -\varepsilon)$.
@@ -183,7 +183,7 @@ Two things in this account need proof. That the round trips through the unused a
 
 A morphism carries a walk to a walk with the same label. Deleting a backtrack $s_i, s_{i+1}$ from a walk leaves a walk with the same start and end, and deletes a pair $y\,y^{-1}$ from its label; so it does not change the value of the label.
 
-<!-- unit: kind=theorem id=grp.free.walks-in-folded-graphs check=none -->
+<!-- unit: kind=theorem id=grp.free.walks-in-folded-graphs check=attacked -->
 **Lemma (reading words in a folded graph).** Let $\Delta$ be a folded $X$-graph.
 
 1. *(Reading is deterministic.)* For a vertex $v$ and a letter $y \in X^{\pm}$ there is at most one step from $v$ that reads $y$, and at most one step to $v$ that reads $y$. Hence for a word $w$ there is at most one walk from $v$ with label $w$; if there is one, $w$ *can be read from* $v$, and its end is written $v \cdot w$. Then $v \cdot (ww') = (v \cdot w) \cdot w'$ whenever either side is defined, and $v \cdot w = v' \cdot w$ implies $v = v'$.
@@ -194,7 +194,7 @@ A morphism carries a walk to a walk with the same label. Deleting a backtrack $s
 
 Statement 4 is a membership test: to decide whether $g$ lies in the subgroup, read its reduced word from the base vertex. Statement 3 has no converse: $\rho(w)$ may be readable when $w$ is not.
 
-<!-- unit: kind=definition id=grp.free.coset-graph check=none -->
+<!-- unit: kind=definition id=grp.free.coset-graph check=attacked -->
 **Definition and proposition (the coset graph).** Let $H \le F = F(X)$. The *coset graph* $\Gamma_H$ is the based $X$-graph whose vertices are the right cosets $Hg$, with one edge $Hg \xrightarrow{x} Hgx$ for each coset $Hg$ and each $x \in X$, and with base vertex the coset $H$.
 
 1. $\Gamma_H$ is folded, complete and connected, and $(Hg) \cdot w = Hgw$ for every word $w$.
@@ -203,7 +203,7 @@ Statement 4 is a membership test: to decide whether $g$ lies in the subgroup, re
 
 This is the graph drawn for any group in [[grp.free.schreier-lemma.proof-cycles-in-the-coset-graph]]. If $H$ is normal, $\Gamma_H$ is the Cayley graph of $F/H$ for the images of $X$ ([[grp.free.cayley-graph]]), with an edge kept for each letter even when two letters have the same image. Which based graphs are coset graphs is answered by [[grp.free.folded-graph-embeds]], and the part of $\Gamma_H$ that matters when $H$ is finitely generated is the core, [[grp.free.core-graph]].
 
-<!-- unit: kind=theorem id=grp.free.folded-graph-embeds check=none -->
+<!-- unit: kind=theorem id=grp.free.folded-graph-embeds check=attacked -->
 **Theorem (a folded graph lies inside the coset graph of its subgroup).** Let $\Delta$ be a connected folded based $X$-graph with base vertex $v_0$, and let $H = L(\Delta, v_0)$.
 
 1. The rule $v_0 \cdot w \mapsto Hw$ is a well-defined injective map from the vertices of $\Delta$ to the vertices of $\Gamma_H$. Together with the map sending an edge $u \xrightarrow{x} v$ of $\Delta$ to the edge labelled $x$ that starts at the image of $u$, it is a morphism of based graphs $\eta \colon \Delta \to \Gamma_H$, injective on vertices and on edges. It is the only morphism of based graphs from $\Delta$ to $\Gamma_H$.
@@ -212,7 +212,7 @@ This is the graph drawn for any group in [[grp.free.schreier-lemma.proof-cycles-
 
 So a folded graph determines a subgroup, and the theorem says how much of the graph the subgroup determines: all of it when the graph is complete. For graphs that are not complete see statement 5 of [[grp.free.core-graph]].
 
-<!-- unit: kind=theorem id=grp.free.spanning-tree check=none -->
+<!-- unit: kind=theorem id=grp.free.spanning-tree check=attacked -->
 **Definition and lemma (spanning trees).** Let $\Delta$ be a connected $X$-graph with base vertex $v_0$. A *spanning tree* of $\Delta$ is a set $Y$ of edges such that for every vertex $v$ there is exactly one reduced walk from $v_0$ to $v$ all of whose steps use edges of $Y$. This walk is the *tree walk* to $v$, and its label is written $t_v$; so $t_{v_0} = \epsilon$.
 
 1. $\Delta$ has a spanning tree, and one in which every tree walk is a shortest walk from $v_0$ to its end. (If $V$ is infinite the proof makes one choice for each vertex.)
@@ -222,7 +222,7 @@ So a folded graph determines a subgroup, and the theorem says how much of the gr
 
 The definition speaks only of $Y$ and of the vertices: if $\Delta$ is a subgraph of $\Delta'$ with the same vertices, a spanning tree of $\Delta$ is a spanning tree of $\Delta'$.
 
-<!-- unit: kind=theorem id=grp.free.basis-from-spanning-tree check=none -->
+<!-- unit: kind=theorem id=grp.free.basis-from-spanning-tree check=attacked -->
 **Theorem (a free basis from a spanning tree).** Let $\Delta$ be a connected folded $X$-graph with base vertex $v_0$, let $H = L(\Delta, v_0)$, and let $Y$ be a spanning tree with tree labels $t_v$. For each edge $e$ of $\Delta$, with $u = \alpha(e)$, $v = \omega(e)$ and $x = \lambda(e)$, put
 
 $$g_e = t_u\, x\, t_v^{-1} \in F(X) .$$
@@ -236,7 +236,7 @@ $$\lvert E \rvert - \lvert V \rvert + 1 .$$
 
 In particular this number is not negative, and it depends only on the graph, not on the tree. For $\Delta = \Gamma_H$ the elements $g_e$ are the Schreier generators $\gamma(t, x)$ of the transversal $T_Y$, and the theorem is [[grp.free.schreier-basis]]. Here it is proved for graphs that need not be complete, which is what the later theorems use.
 
-<!-- unit: kind=theorem id=grp.free.schreier-index-formula check=none -->
+<!-- unit: kind=theorem id=grp.free.schreier-index-formula check=attacked -->
 **Theorem (the Schreier index formula).** Let $F$ be a free group of rank $n$, and let $H$ be a subgroup of finite index $k$.
 
 1. If $n$ is finite, $H$ is free of rank $k(n - 1) + 1$. Equivalently,
@@ -246,9 +246,9 @@ $$\operatorname{rank}(H) - 1 = [F : H] \,\bigl(\operatorname{rank}(F) - 1\bigr) 
 2. If $n$ is infinite, $H$ is free of rank $n$.
 3. In either case, if $F = F(X)$ and $T$ is a Schreier transversal of $H$, then exactly $k - 1$ of the pairs $(t, x)$ with $t \in T$ and $x \in X$ satisfy $tx \in T$ (the product being taken in $F$), one for each member of $T$ other than $\epsilon$; the other pairs give the free basis $\lbrace t\,x\,\overline{tx}^{\,-1} \rbrace$ of $H$.
 
-Both hypotheses are needed. For a subgroup of infinite index the rank can be any number from $0$ to countably infinite, whatever $n \ge 2$ is ([[grp.free.conjugates-free-of-infinite-rank]], [[grp.free.false-finitely-generated-subgroups-have-finite-index]]). For groups that are not free the formula fails ([[grp.free.false-index-formula-for-free-abelian-groups]]). The cases $k = 1$ (rank $n$), $n = 0$ (then $k = 1$ and the rank is $0$) and $n = 1$ (the subgroup of index $k$ in $\mathbb{Z}$ is infinite cyclic, of rank $1$) agree with the formula.
+Both hypotheses are needed. For each finite $n \ge 2$, a subgroup of infinite index can have any finite rank or countably infinite rank ([[grp.free.conjugates-free-of-infinite-rank]], [[grp.free.false-finitely-generated-subgroups-have-finite-index]]). For groups that are not free the formula fails ([[grp.free.false-index-formula-for-free-abelian-groups]]). The cases $k = 1$ (rank $n$), $n = 0$ (then $k = 1$ and the rank is $0$) and $n = 1$ (the subgroup of index $k$ in $\mathbb{Z}$ is infinite cyclic, of rank $1$) agree with the formula.
 
-<!-- unit: kind=theorem id=grp.free.counting-finite-index-subgroups check=script -->
+<!-- unit: kind=theorem id=grp.free.counting-finite-index-subgroups check=attacked,script -->
 **Theorem (counting the subgroups of a given index).** Let $n \ge 1$ and let $N(k)$ be the number of subgroups of index $k$ in $F_n$. Then $N(1) = 1$ and, for $k \ge 2$,
 
 $$N(k) = k\,(k!)^{n-1} - \sum_{j=1}^{k-1} \bigl((k - j)!\bigr)^{n-1} N(j) .$$
@@ -257,7 +257,7 @@ Along the way: the number of $n$-tuples of permutations of $\lbrace 1, \dots, k 
 
 For $F_2$ the values for $k = 1, \dots, 5$ are $1, 3, 13, 71, 461$. For $F_3$ the values for $k = 1, \dots, 4$ are $1, 7, 97, 2143$. For every $n$, $N(2) = 2^n - 1$.
 
-<!-- unit: kind=theorem id=grp.free.core-graph check=none -->
+<!-- unit: kind=theorem id=grp.free.core-graph check=attacked -->
 **Definition and theorem (the core of a subgroup).** Let $H \le F = F(X)$. The *core* of $H$, written $\mathrm{Core}(H)$, is the subgraph of the coset graph $\Gamma_H$ made of the vertices and the edges that lie on reduced closed walks at the base vertex $H$. (The empty walk is one, so the base vertex belongs to the core; if $H$ is trivial the core is that vertex alone.)
 
 1. $\mathrm{Core}(H)$ is connected and folded, and $L(\mathrm{Core}(H), H) = H$. So a reduced word lies in $H$ if and only if it is read along a closed walk at the base vertex of the core.
@@ -268,7 +268,7 @@ For $F_2$ the values for $k = 1, \dots, 5$ are $1, 3, 13, 71, 461$. For $F_3$ th
 
 In a finite graph the condition of statement 5 fails if some vertex other than $v_0$ is an end of only one edge, that edge not being a loop: a closed walk at $v_0$ that reaches such a vertex must turn straight back.
 
-<!-- unit: kind=theorem id=grp.free.folding check=none -->
+<!-- unit: kind=theorem id=grp.free.folding check=attacked -->
 **Theorem (folding).** Let $h_1, \dots, h_m$ be non-empty reduced words, $m \ge 1$, and $H = \langle h_1, \dots, h_m \rangle \le F(X)$.
 
 *The wedge.* Let $W$ be the based $X$-graph made of a base vertex $v_0$ and, for each $i$, a closed walk at $v_0$ of length $\ell(h_i)$ with label $h_i$, through $\ell(h_i) - 1$ new vertices and along $\ell(h_i)$ new edges; a letter $x \in X$ of $h_i$ is read along an edge pointing forwards and a letter $x^{-1}$ along an edge pointing backwards.
@@ -282,12 +282,12 @@ In a finite graph the condition of statement 5 fails if some vertex other than $
 
 In statement 3 the words must be reduced ([[grp.free.false-unreduced-generators-fold-to-the-core]]). The converse of the last clause of statement 4 is true: $m$ elements that generate a free group of rank $m$ are a free basis of it. That is [[grp.free.hopfian]], in a later lesson; it is not proved or used here. Where this lesson says that given generators *are* a free basis, it is because they are, up to inverses, the basis read off a spanning tree.
 
-<!-- unit: kind=theorem id=grp.free.fg-normal-subgroup-finite-index check=none -->
+<!-- unit: kind=theorem id=grp.free.fg-normal-subgroup-finite-index check=attacked -->
 **Theorem (finitely generated normal subgroups).** Let $N$ be a normal subgroup of a free group $F = F(X)$. If $N$ is finitely generated and $N \ne \lbrace e \rbrace$, then $N$ has finite index in $F$, and $X$ is finite.
 
 Equivalently: a non-trivial normal subgroup of infinite index in a free group is not finitely generated. Each hypothesis is needed: "normal" ([[grp.free.false-finitely-generated-subgroups-have-finite-index]]), "non-trivial" (the trivial subgroup of $F_2$) and "free" ([[grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group]]).
 
-<!-- unit: kind=theorem id=grp.free.kernel-to-z2-infinite-rank check=script -->
+<!-- unit: kind=theorem id=grp.free.kernel-to-z2-infinite-rank check=attacked,script -->
 **Theorem (the kernel of $F(a, b) \to \mathbb{Z} \times \mathbb{Z}$).** Let $\sigma \colon F(a, b) \to \mathbb{Z} \times \mathbb{Z}$ be the homomorphism with $\sigma(a) = (1, 0)$ and $\sigma(b) = (0, 1)$, so that $\sigma(w)$ is the pair of exponent sums of $a$ and of $b$ in $w$, and let $K = \ker \sigma$.
 
 1. The words $a^m b^n$ with $m, n \in \mathbb{Z}$ are a Schreier transversal of $K$.
@@ -300,7 +300,7 @@ are pairwise different and are a free basis of $K$.
 
 $K$ is the derived subgroup of $F(a, b)$ (Exercise 11). Its coset graph is the square grid: the vertices are the points of $\mathbb{Z} \times \mathbb{Z}$, with an edge labelled $a$ from $(m, n)$ to $(m + 1, n)$ and an edge labelled $b$ from $(m, n)$ to $(m, n + 1)$.
 
-<!-- unit: kind=theorem id=grp.free.finite-index-completion check=none -->
+<!-- unit: kind=theorem id=grp.free.finite-index-completion check=attacked -->
 **Theorem (a finitely generated subgroup is a free factor of a subgroup of finite index).** Let $H$ be a finitely generated subgroup of a free group $F = F(X)$. Say that $H$ is a *free factor* of a subgroup $K \ge H$ if some free basis of $K$ contains a free basis of $H$.
 
 1. There is a subgroup $K$ of finite index in $F$ such that $H$ is a free factor of $K$. It can be taken of index equal to the number of vertices of $\mathrm{Core}(H)$.
@@ -308,7 +308,7 @@ $K$ is the derived subgroup of $F(a, b)$ (Exercise 11). Its coset graph is the s
 
 The plan of the cluster states this for $F$ of finite rank; the proof does not use that. Statement 2 says that a finitely generated subgroup of a free group is the intersection of the subgroups of finite index that contain it. For $H$ trivial it says that every $g \ne e$ lies outside some subgroup of finite index, which is the residual finiteness of free groups ([[grp.free.residually-finite]], in a later lesson, where it is proved in other ways as well).
 
-<!-- unit: kind=theorem id=grp.free.intersection-of-fg-subgroups check=none -->
+<!-- unit: kind=theorem id=grp.free.intersection-of-fg-subgroups check=attacked -->
 **Theorem (the intersection of two finitely generated subgroups).** Let $(\Delta_1, v_1)$ and $(\Delta_2, v_2)$ be connected folded based $X$-graphs with subgroups $H_1$ and $H_2$. Their *product* $\Delta_1 \times \Delta_2$ is the $X$-graph whose vertices are the pairs $(u_1, u_2)$ of a vertex of each, and whose edges are the pairs $(e_1, e_2)$ of an edge of each with the same label $x$; the edge $(e_1, e_2)$ has label $x$, start $(\alpha(e_1), \alpha(e_2))$ and end $(\omega(e_1), \omega(e_2))$. Let $\Pi$ be the part of the product that can be reached from $(v_1, v_2)$: the vertices joined to $(v_1, v_2)$ by walks, and the edges between them.
 
 1. $\Pi$ is a connected folded graph, and $L(\Pi, (v_1, v_2)) = H_1 \cap H_2$.
@@ -318,7 +318,7 @@ The whole product need not be connected, and $\Pi$ need not be the core of $H_1 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.walks-in-folded-graphs.proof-one-step-at-a-time of=grp.free.walks-in-folded-graphs check=none -->
+<!-- unit: kind=proof id=grp.free.walks-in-folded-graphs.proof-one-step-at-a-time of=grp.free.walks-in-folded-graphs check=attacked -->
 **Proof of the lemma on reading words in a folded graph.**
 
 *Idea.* "Folded" says exactly that a vertex and a letter determine the step. Everything else follows one step at a time.
@@ -339,7 +339,7 @@ Let $g$ be read from $v_0$ with end $u$. If $w$ is the label of a closed walk at
 
 *Packaging.* Direct; induction on the length of a word in statement 1.
 
-<!-- unit: kind=proof id=grp.free.coset-graph.proof-compute-the-edges-at-a-coset of=grp.free.coset-graph check=none -->
+<!-- unit: kind=proof id=grp.free.coset-graph.proof-compute-the-edges-at-a-coset of=grp.free.coset-graph check=attacked -->
 **Proof of the proposition on the coset graph.**
 
 *Idea.* Write down the edges at a coset; the rest is the rule $Hg \mapsto Hgx$.
@@ -354,7 +354,7 @@ Let $g$ be read from $v_0$ with end $u$. If $w$ is the label of a closed walk at
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it of=grp.free.folded-graph-embeds check=none -->
+<!-- unit: kind=proof id=grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it of=grp.free.folded-graph-embeds check=attacked -->
 **Proof of the theorem that a folded graph lies inside the coset graph of its subgroup.**
 
 *Idea.* A vertex is recorded by the coset of any word that leads to it from the base. Two words leading to one vertex differ by a closed walk, hence lie in one coset. For the converse, a word $r$ of $H$ is read as a closed walk, and reading $r$ and then $q$ is, after cancellation, reading $p$.
@@ -377,7 +377,7 @@ Let $g$ be read from $v_0$ with end $u$. If $w$ is the label of a closed walk at
 
 *Packaging.* Direct. The technique is [[tech.check-well-definedness]] for the map and determinism of reading for the rest.
 
-<!-- unit: kind=proof id=grp.free.spanning-tree.proof-one-edge-towards-the-base-for-each-vertex of=grp.free.spanning-tree check=none -->
+<!-- unit: kind=proof id=grp.free.spanning-tree.proof-one-edge-towards-the-base-for-each-vertex of=grp.free.spanning-tree check=attacked -->
 **Proof of the lemma on spanning trees.**
 
 *Idea.* For existence, give each vertex one edge leading one step nearer to the base. For the count, each vertex other than the base owns the last edge of its tree walk.
@@ -413,9 +413,9 @@ Now let $v$ be a coset with representative $t \in T$. The walk $W(t)$ is a reduc
 
 *Uses.* [[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]]; [[grp.free.schreier-transversal]] (the definition).
 
-*Packaging.* Direct, with inductions on the distance from the base vertex and on the length of a walk. The choice of the edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the vertices can be listed (for instance when $X$ is countable and the graph is a coset graph) the first suitable edge in a fixed order can be taken.
+*Packaging.* Direct, with inductions on the distance from the base vertex and on the length of a walk. The choice of the edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the edges can be listed (for instance when $X$ is countable and the graph is a coset graph) the first suitable edge in the list can be taken.
 
-<!-- unit: kind=proof id=grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive of=grp.free.basis-from-spanning-tree check=none -->
+<!-- unit: kind=proof id=grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive of=grp.free.basis-from-spanning-tree check=attacked -->
 **Proof A of the theorem on a free basis from a spanning tree: the edges outside the tree survive.**
 
 *Idea.* A product of the elements $g_e^{\pm 1}$ is read along a closed walk that crosses the corresponding edges outside the tree in turn and travels inside the tree in between. If the product is a reduced word in the $g_e$, this walk does not backtrack, because a step inside the tree is never the inverse of a step outside it. A walk that does not backtrack in a folded graph reads a reduced word, and a non-empty reduced word is not the identity.
@@ -450,7 +450,7 @@ $$g_{e_1}^{\varepsilon_1} \cdots g_{e_n}^{\varepsilon_n} \ne e . \tag{2}$$
 
 *Packaging.* Direct. The technique is [[tech.walk-in-a-tree]] in the form used throughout this lesson: a product is shown not to be the identity by reading it along a walk that does not backtrack.
 
-<!-- unit: kind=proof id=grp.free.basis-from-spanning-tree.proof-schreier-basis-of-the-tree-transversal of=grp.free.basis-from-spanning-tree check=none -->
+<!-- unit: kind=proof id=grp.free.basis-from-spanning-tree.proof-schreier-basis-of-the-tree-transversal of=grp.free.basis-from-spanning-tree check=attacked -->
 **Proof B of the theorem on a free basis from a spanning tree, for complete graphs: it is the Schreier basis.**
 
 *Idea.* A complete folded graph is a coset graph, a spanning tree of it is a Schreier transversal, and the elements $g_e$ are the Schreier generators. The theorem of the previous lesson then applies.
@@ -471,7 +471,7 @@ Hence the elements $g_e$ with $e \notin Y$ are exactly the Schreier generators $
 
 **Comparing the two proofs.** Proof B covers complete graphs only, and it rests on the previous lesson, where the cancellation between two Schreier generators was followed letter by letter through four cases. Proof A covers every connected folded graph and is shorter, because the graph does the bookkeeping: "the middle letter survives" becomes "a step outside the tree is not the inverse of a step inside it". The ideas are related (both show that a marked piece of each generator survives in a product), but Proof A is not Proof B in other words: it does not use the previous lesson's theorem and gives a new proof of it, by taking $\Delta = \Gamma_H$. What Proof A needs in exchange is the language of walks in folded graphs. Proof A is the one that generalises: the core of a subgroup, a product of two graphs and a completed graph are all handled by it and not by Proof B.
 
-<!-- unit: kind=proof id=grp.free.schreier-index-formula.proof-count-schreier-generators of=grp.free.schreier-index-formula check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-index-formula.proof-count-schreier-generators of=grp.free.schreier-index-formula check=attacked -->
 **Proof A of the index formula: count the Schreier generators.**
 
 *Idea.* There are $kn$ pairs $(t, x)$. The Schreier generator of a pair is trivial exactly when $tx$ is again in the transversal, and that happens once for each member of the transversal other than $\epsilon$: a non-empty member is either some $t$ followed by a letter $x$, or it ends in $x^{-1}$ and multiplying by $x$ removes its last letter.
@@ -497,7 +497,7 @@ By statement 1 of [[grp.free.schreier-basis]], the Schreier generator $t\,x\,\ov
 
 *Packaging.* Direct; a bijection given with its inverse.
 
-<!-- unit: kind=proof id=grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph of=grp.free.schreier-index-formula check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph of=grp.free.schreier-index-formula check=attacked -->
 **Proof B of the index formula: edges minus vertices in the coset graph.**
 
 *Idea.* The coset graph has $k$ vertices and $kn$ edges. A spanning tree has $k - 1$ edges, and each of the other edges gives one element of a free basis.
@@ -514,7 +514,7 @@ For statement 3 let $T$ be a Schreier transversal. By statement 4 of [[grp.free.
 
 > **Stated, not proved.** In topology the number "vertices minus edges" of a finite graph is its Euler characteristic, and a covering of degree $k$ multiplies it by $k$. The coset graph of $H$ is a covering of degree $k$ of the graph with one vertex and $n$ loops, and the formula is that fact. The library has no units for covering spaces, and nothing in this lesson depends on this remark.
 
-<!-- unit: kind=proof id=grp.free.counting-finite-index-subgroups.proof-count-transitive-actions of=grp.free.counting-finite-index-subgroups check=none -->
+<!-- unit: kind=proof id=grp.free.counting-finite-index-subgroups.proof-count-transitive-actions of=grp.free.counting-finite-index-subgroups check=attacked -->
 **Proof of the counting theorem.**
 
 *Idea.* An $n$-tuple of permutations of $k$ points is a complete folded graph on those points. The connected ones with base point $1$ are the coset graphs of the subgroups of index $k$, each drawn in $(k-1)!$ ways. Sorting all tuples by the part of the graph connected to the point $1$ counts the connected ones recursively.
@@ -539,7 +539,7 @@ Dividing by $(k-1)!$ gives $k\,(k!)^{n-1} = \sum_{j=1}^{k} ((k-j)!)^{n-1} N(j)$.
 
 *Packaging.* Direct; the recursion comes from counting one set in two ways. The techniques are [[tech.classify-actions-up-to-equivalence]] in Step 1 and [[tech.partition-and-compare-sizes]] in Step 2. Only one proof is given: the lesson found no second idea short of generating functions, which the library does not have.
 
-<!-- unit: kind=proof id=grp.free.core-graph.proof-shortest-walk-to-a-circuit of=grp.free.core-graph check=none -->
+<!-- unit: kind=proof id=grp.free.core-graph.proof-shortest-walk-to-a-circuit of=grp.free.core-graph check=attacked -->
 **Proof of the theorem on the core.**
 
 *Idea.* Statement 2 carries the weight: a circuit anywhere in the graph is reached from the base by a shortest walk, and "shortest" prevents backtracking where the walk meets the circuit. The other statements compare walks in the core with walks in the coset graph.
@@ -555,7 +555,7 @@ Consider the closed walk at $v_0$: $q$, then $C'$, then the inverse of $q$. If $
 
 So the walk is reduced, and it passes through every step of $C$. In $\Gamma_H$ with $v_0 = H$ this says that the vertices and edges of $C$ are in the core.
 
-*Statement 3.* Let $H = \langle h_1, \dots, h_m \rangle$ with the $h_i$ reduced words, and let $U$ be the set of vertices and edges of $\Gamma_H$ on the closed walks at $H$ that read $h_1, \dots, h_m$. These walks are reduced, so $U$ lies in the core. Conversely let $W$ be a reduced closed walk at $H$; its label $w$ is a reduced word in $H$, so $w = \rho(u)$ for a word $u$ that is a concatenation of words $h_i$ and $h_i^{-1}$. The walk from $H$ that reads $u$ runs through closed walks reading $h_i$ or their inverses, so it stays in $U$. Delete backtracks from it until none is left. A deletion removes two steps and adds none, so the walk stays in $U$. The walk reached at the end is reduced, so its label is a reduced word ([[grp.free.walks-in-folded-graphs]], statement 2); that label is obtained from $u$ by deleting pairs $y\,y^{-1}$, so it is $\rho(u) = w$; and the only walk from $H$ with label $w$ is $W$ (statement 1 there). So $W$ lies in $U$. So the core is $U$; it has at most $\sum \ell(h_i)$ edges and is finite. If $H$ is finitely generated it is generated by finitely many reduced words, so the core is finite.
+*Statement 3.* Let $H = \langle h_1, \dots, h_m \rangle$ with the $h_i$ reduced words, and let $U$ consist of the base vertex $H$ and all vertices and edges of $\Gamma_H$ on the closed walks at $H$ that read $h_1, \dots, h_m$. These walks are reduced, so $U$ lies in the core. Conversely let $W$ be a reduced closed walk at $H$; its label $w$ is a reduced word in $H$, so $w = \rho(u)$ for a word $u$ that is a concatenation of words $h_i$ and $h_i^{-1}$. The walk from $H$ that reads $u$ runs through closed walks reading $h_i$ or their inverses, so it stays in $U$. Delete backtracks from it until none is left. A deletion removes two steps and adds none, so the walk stays in $U$. The walk reached at the end is reduced, so its label is a reduced word ([[grp.free.walks-in-folded-graphs]], statement 2); that label is obtained from $u$ by deleting pairs $y\,y^{-1}$, so it is $\rho(u) = w$; and the only walk from $H$ with label $w$ is $W$ (statement 1 there). So $W$ lies in $U$. So the core is $U$; it has at most $\sum \ell(h_i)$ edges and is finite. If $H$ is finitely generated it is generated by finitely many reduced words, so the core is finite.
 
 If the core is finite, it is a finite connected folded graph with subgroup $H$ (statement 1), and $H$ has a finite free basis by statement 4 of [[grp.free.basis-from-spanning-tree]]; so $H$ is finitely generated.
 
@@ -569,7 +569,7 @@ Let $H$ be finitely generated. If the index is finite, the core is $\Gamma_H$, w
 
 *Packaging.* Direct. In statement 2 the technique is [[tech.choose-an-extremal-object]]: a shortest walk to the circuit. In statement 4 the technique is [[tech.pigeonhole-on-powers]].
 
-<!-- unit: kind=proof id=grp.free.folding.proof-map-to-the-coset-graph of=grp.free.folding check=none -->
+<!-- unit: kind=proof id=grp.free.folding.proof-map-to-the-coset-graph of=grp.free.folding check=attacked -->
 **Proof of the theorem on folding (statements 1, 3 and 4, and Proof A of statement 2: a map to the coset graph).**
 
 *Idea.* The wedge maps to the coset graph of $H$, because each $h_i$ leads from $H$ back to $H$. Two edges that a fold identifies have the same image there, because the coset graph is folded. So every graph met while folding still maps to the coset graph, and its closed walks at the base read words of $H$ only.
@@ -590,7 +590,7 @@ Let $H$ be finitely generated. If the index is finite, the core is $\Gamma_H$, w
 
 *Packaging.* Direct; induction on the number of folds. The technique is [[tech.fold-a-labelled-graph]].
 
-<!-- unit: kind=proof id=grp.free.folding.proof-lift-walks-through-a-fold of=grp.free.folding check=none -->
+<!-- unit: kind=proof id=grp.free.folding.proof-lift-walks-through-a-fold of=grp.free.folding check=attacked -->
 **Proof B of statement 2 of the theorem on folding: lift walks through a fold.**
 
 *Idea.* Do not use the coset graph. Show directly that the wedge has subgroup $H$, and that a closed walk in the folded graph can be lifted to the graph before the fold at the cost of inserting detours that read $x^{-1}x$ or $xx^{-1}$.
@@ -611,7 +611,7 @@ By induction on the number of folds, every graph met has the subgroup $H$. $\bla
 
 **Comparing the two proofs.** Proof A uses the coset graph of $H$ as a target that is already folded: the invariant "there is a morphism to $\Gamma_H$" is kept by a fold for a one-line reason, and it gives $L \subseteq H$ at once. Proof B uses nothing but walks; it shows what a fold does to a closed walk (it may need a detour $x^{-1}x$, which is exactly a cancellation that the unfolded graph could not see), and it needs a separate look at the wedge. Proof A is shorter and explains why the folded graph is the core. Proof B is the one that works when no ambient subgroup is given in advance: it shows that folding *any* based graph keeps its subgroup.
 
-<!-- unit: kind=proof id=grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph of=grp.free.fg-normal-subgroup-finite-index check=none -->
+<!-- unit: kind=proof id=grp.free.fg-normal-subgroup-finite-index.proof-core-of-a-vertex-transitive-graph of=grp.free.fg-normal-subgroup-finite-index check=attacked -->
 **Proof A of the theorem on finitely generated normal subgroups: every vertex of the coset graph lies on a circuit.**
 
 *Idea.* For a normal subgroup the coset graph looks the same from every vertex: a word of $N$ is read as a closed walk at each vertex. A cyclically reduced word of $N$ therefore gives a circuit through every vertex, circuits lie in the core, and the core of a finitely generated subgroup is finite.
@@ -628,7 +628,7 @@ Then $\mathrm{Core}(N) = \Gamma_N$ by statement 4 of [[grp.free.core-graph]], so
 
 *Packaging.* Direct. The technique is [[tech.cyclically-reduce-first]]. The plan of the cluster describes this proof by saying that the coset graph of a normal subgroup is a Cayley graph of the quotient and so all its vertices look alike; the argument above uses only that the subgroup at every vertex is $N$ ([[grp.free.coset-graph]], statement 2), and it needs statement 2 of the theorem on the core to pass from "a circuit at the vertex" to "in the core", because the core is defined by walks from the base vertex.
 
-<!-- unit: kind=proof id=grp.free.fg-normal-subgroup-finite-index.proof-a-normal-free-factor-is-everything of=grp.free.fg-normal-subgroup-finite-index check=none -->
+<!-- unit: kind=proof id=grp.free.fg-normal-subgroup-finite-index.proof-a-normal-free-factor-is-everything of=grp.free.fg-normal-subgroup-finite-index check=attacked -->
 **Proof B of the theorem on finitely generated normal subgroups: a normal free factor is the whole group.**
 
 *Idea.* A finitely generated subgroup is a free factor of a subgroup of finite index. If the basis of the larger group had an element $b$ outside the basis of $N$, the conjugate $b\,a\,b^{-1}$ of a basis element $a$ of $N$ would be a reduced word in the larger basis that involves $b$, so it could not lie in $N$.
@@ -643,7 +643,7 @@ That $X$ is finite follows as in Proof A, or from the index formula: $N$ has fin
 
 **Comparing the two proofs.** Proof A looks at the coset graph of $N$ itself, which may be infinite, and shows that it is not. Proof B never looks at an infinite graph: it uses the completion theorem as a black box and then argues inside a free group with a basis split into two parts, where "normal" and "free factor" are incompatible unless one part is empty. Proof A gives more with no extra work: it shows that a finitely generated subgroup $H$ has finite index as soon as it *contains* a non-trivial normal subgroup of $F$ (Exercise 20). Proof B shows why normality matters: a free factor is as far from normal as a subgroup can be.
 
-<!-- unit: kind=proof id=grp.free.kernel-to-z2-infinite-rank.proof-schreier-basis-of-the-grid-transversal of=grp.free.kernel-to-z2-infinite-rank check=none -->
+<!-- unit: kind=proof id=grp.free.kernel-to-z2-infinite-rank.proof-schreier-basis-of-the-grid-transversal of=grp.free.kernel-to-z2-infinite-rank check=attacked -->
 **Proof of the theorem on the kernel of $F(a, b) \to \mathbb{Z} \times \mathbb{Z}$.**
 
 *Idea.* The words $a^m b^n$ reach every point of the grid, first along the row and then up the column. Multiplying by $b$ continues up the column and stays in the transversal. Multiplying by $a$ leaves the transversal unless the word is still on the bottom row.
@@ -664,7 +664,7 @@ If $n = 0$ then $ta = a^{m+1} \in T$ and $c_{m,0} = e$. If $n \ne 0$, the elemen
 
 *Packaging.* Direct. The technique is [[tech.rewrite-along-a-transversal]]. Statement 3 also follows from [[grp.free.fg-normal-subgroup-finite-index]], since $K$ is normal, non-trivial and of infinite index; that is a second proof of statement 3 by a different idea, and it gives no basis.
 
-<!-- unit: kind=proof id=grp.free.finite-index-completion.proof-extend-partial-permutations of=grp.free.finite-index-completion check=none -->
+<!-- unit: kind=proof id=grp.free.finite-index-completion.proof-extend-partial-permutations of=grp.free.finite-index-completion check=attacked -->
 **Proof of the theorem on completion to finite index.**
 
 *Idea.* In a finite folded graph each letter is a bijection from the set of vertices where an edge with that label starts to the set where one ends. The two complements have the same size, so the bijection extends to a permutation of all vertices. Adding the missing edges makes the graph complete without adding a vertex; a spanning tree stays a spanning tree, so the old basis is part of the new one.
@@ -683,7 +683,7 @@ If $n = 0$ then $ta = a^{m+1} \in T$ and $c_{m,0} = e$. If $n \ne 0$, the elemen
 
 *Packaging.* Direct, by construction. The technique is [[tech.extend-a-partial-permutation]]. Only one proof is given; the finiteness of the core is what makes the extension possible, and the lesson found no route that avoids it.
 
-<!-- unit: kind=proof id=grp.free.intersection-of-fg-subgroups.proof-fibre-product-of-core-graphs of=grp.free.intersection-of-fg-subgroups check=none -->
+<!-- unit: kind=proof id=grp.free.intersection-of-fg-subgroups.proof-fibre-product-of-core-graphs of=grp.free.intersection-of-fg-subgroups check=attacked -->
 **Proof of the theorem on intersections.**
 
 *Idea.* A word can be read in the product exactly when it can be read in both graphs, and it then leads to the pair of the two ends. So a word closes up at the base pair exactly when it closes up in both graphs.
@@ -704,10 +704,10 @@ If $n = 0$ then $ta = a^{m+1} \in T$ and $c_{m,0} = e$. If $n \ne 0$, the elemen
 
 In the examples a graph is given by listing its edges; vertices are numbered, and the base vertex is $1$ unless another is named.
 
-<!-- unit: kind=example id=grp.free.eg-ranks-and-indices check=script -->
+<!-- unit: kind=example id=grp.free.eg-ranks-and-indices check=attacked,script -->
 **Example (ranks from indices, and indices from ranks).** A subgroup of index $k$ in $F_2$ has rank $k + 1$: rank $3$, $4$, $7$ for $k = 2, 3, 6$. A subgroup of index $k$ in $F_3$ has rank $2k + 1$: rank $5$, $7$, $13$ for $k = 2, 3, 6$. So $F_2$ contains free groups of every finite rank $m \ge 2$ as subgroups of finite index, namely of index $m - 1$ (subgroups of every index exist: for instance the kernel of $F_2 \to C_k$ with $a \mapsto 1$, $b \mapsto 0$). $F_3$ contains only free groups of odd rank $m \ge 3$ as subgroups of finite index, and a subgroup of finite index and rank $m$ has index $(m-1)/2$. A subgroup of $F_3$ of rank $4$ exists ([[grp.free.conjugates-free-of-infinite-rank]] gives every rank inside $F_2 \le F_3$), and by the formula it must have infinite index. In general a subgroup of finite index in $F_n$, $n \ge 2$, that has rank $m$ has index $(m - 1)/(n - 1)$: the index is determined by the rank, once it is known to be finite.
 
-<!-- unit: kind=example id=grp.free.eg-index-three-not-normal check=script -->
+<!-- unit: kind=example id=grp.free.eg-index-three-not-normal check=attacked,script -->
 **Example (one coset graph, three subgroups).** Take the graph of the fifth row of the pair: vertices $1, 2, 3$ and edges
 
 $$1 \xrightarrow{a} 1, \quad 2 \xrightarrow{a} 3, \quad 3 \xrightarrow{a} 2, \qquad 1 \xrightarrow{b} 2, \quad 2 \xrightarrow{b} 1, \quad 3 \xrightarrow{b} 3 .$$
@@ -720,7 +720,7 @@ It is connected, folded and complete, so with base vertex $1$ it is the coset gr
 
 So $H$ is free on $a$, $b^2$, $ba^2b^{-1}$, $bab\,a^{-1}b^{-1}$, of rank $4 = 6 - 3 + 1$. Membership is read off the graph: $a \in H$ because of the loop at $1$; and $bab^{-1} \notin H$, because reading it from $1$ leads to $2$, then $3$, then backwards along $3 \xrightarrow{b} 3$ to $3 \ne 1$. So $H$ is not normal. By statement 4 of [[grp.free.walks-in-folded-graphs]] the same graph with base vertex $2$ has the subgroup $b^{-1}Hb$, and with base vertex $3$ the subgroup $(ba)^{-1}H(ba)$. The three based graphs are not isomorphic (only vertex $1$ has a loop labelled $a$, only vertex $3$ a loop labelled $b$), so these are three different subgroups: the conjugates of $H$. Changing the base vertex of a coset graph is conjugating the subgroup.
 
-<!-- unit: kind=example id=grp.free.eg-folding-two-loops check=script -->
+<!-- unit: kind=example id=grp.free.eg-folding-two-loops check=attacked,script -->
 **Example (the core of $\langle ab,\ a^2b^{-1} \rangle$ by folding, and what it tells).** Let $H = \langle ab, a^2b^{-1} \rangle \le F(a, b)$.
 
 *The wedge.* The closed walk reading $ab$ passes through a new vertex $p$; the one reading $a\,a\,b^{-1}$ through new vertices $q, r$, and its last letter $b^{-1}$ is read backwards along an edge from $1$ to $r$. So the wedge has the vertices $1, p, q, r$ and the five edges
@@ -751,7 +751,7 @@ At each vertex the edges starting there have different labels, and so have the e
 
 The two ways of failing are different: the word cannot be read, or it can be read and does not return.
 
-<!-- unit: kind=example id=grp.free.eg-fibre-product check=script -->
+<!-- unit: kind=example id=grp.free.eg-fibre-product check=attacked,script -->
 **Example (the product for $\langle a^2, b \rangle$ and $\langle a, b^2 \rangle$).** The core of $H_1 = \langle a^2, b \rangle$ has two vertices $p_0, p_1$ and the edges $p_0 \xrightarrow{a} p_1$, $p_1 \xrightarrow{a} p_0$, $p_0 \xrightarrow{b} p_0$ (the wedge is already folded). The core of $H_2 = \langle a, b^2 \rangle$ has two vertices $q_0, q_1$ and the edges $q_0 \xrightarrow{a} q_0$, $q_0 \xrightarrow{b} q_1$, $q_1 \xrightarrow{b} q_0$. The base vertices are $p_0$ and $q_0$.
 
 An edge of the product labelled $a$ pairs an $a$-edge of each: the only $a$-edge of the second graph is the loop at $q_0$, so the product has $(p_0, q_0) \xrightarrow{a} (p_1, q_0)$ and $(p_1, q_0) \xrightarrow{a} (p_0, q_0)$. The only $b$-edge of the first graph is the loop at $p_0$, so the product has $(p_0, q_0) \xrightarrow{b} (p_0, q_1)$ and $(p_0, q_1) \xrightarrow{b} (p_0, q_0)$. The fourth vertex $(p_1, q_1)$ is the start or end of no edge. So the product is not connected, and the part $\Pi$ reached from $(p_0, q_0)$ has $3$ vertices and $4$ edges. By [[grp.free.intersection-of-fg-subgroups]],
@@ -760,7 +760,7 @@ $$H_1 \cap H_2 \text{ is free of rank } 4 - 3 + 1 = 2 .$$
 
 With the spanning tree $(p_0, q_0) \xrightarrow{a} (p_1, q_0)$, $(p_0, q_0) \xrightarrow{b} (p_0, q_1)$, the two other edges give $a \cdot a$ and $b \cdot b$. So $\langle a^2, b \rangle \cap \langle a, b^2 \rangle = \langle a^2, b^2 \rangle$, free on $a^2, b^2$. Here $\Pi$ happens to be the core of the intersection. In Exercise 9(b) it is not.
 
-<!-- unit: kind=example id=grp.free.eg-completing-a-core check=script -->
+<!-- unit: kind=example id=grp.free.eg-completing-a-core check=attacked,script -->
 **Example (completing the core of $\langle a^2 \rangle$).** The core of $H = \langle a^2 \rangle \le F(a, b)$ has the vertices $1, 2$ and the edges $1 \xrightarrow{a} 2$, $2 \xrightarrow{a} 1$. The letter $a$ is already a permutation of the vertices; the letter $b$ has no edge. As in the proof of [[grp.free.finite-index-completion]], extend $b$ to a permutation of $\lbrace 1, 2 \rbrace$; there are two ways, and the tree $1 \xrightarrow{a} 2$ serves for both.
 
 - *$b$ fixes both vertices:* add $1 \xrightarrow{b} 1$ and $2 \xrightarrow{b} 2$. The subgroup $K$ is the kernel of $a \mapsto 1$, $b \mapsto 0$ onto $C_2$, with free basis $a^2$, $b$, $aba^{-1}$.
@@ -774,19 +774,19 @@ $$a^2, \qquad bab^{-1}, \qquad b^2, \qquad aba^{-1}$$
 
 of $K$ (from $2 \xrightarrow{a} 1$, $3 \xrightarrow{a} 3$, $3 \xrightarrow{b} 1$, $2 \xrightarrow{b} 2$), and again $a^2$ is one of its members. The other choice, $3 \xrightarrow{b} 2$ and $2 \xrightarrow{b} 1$, gives another subgroup of index $3$ that contains $a^2$ in a basis and does not contain $b$.
 
-<!-- unit: kind=example id=grp.free.eg-z2-finite-index-rank-two check=script -->
-**Non-example ($\mathbb{Z} \times \mathbb{Z}$: the rank does not grow).** Every subgroup of finite index $k$ in $\mathbb{Z} \times \mathbb{Z}$ needs exactly two generators, whatever $k$ is. It needs at most two because a subgroup of a free abelian group of rank $2$ is free abelian of rank at most $2$ ([[grp.abelian.subgroups-of-free-abelian]]). It is not cyclic: it contains $(k, 0)$ and $(0, k)$ (the quotient has order $k$, so $k$ times any element lies in the subgroup), and these are not multiples of one pair. The index formula would predict $k + 1$ generators. There are also far fewer subgroups: $\mathbb{Z} \times \mathbb{Z}$ has $1, 3, 4, 7, 6$ subgroups of index $1, \dots, 5$ (Exercise 15) against $1, 3, 13, 71, 461$ for $F_2$. The coset graph of a subgroup of index $k$ in $\mathbb{Z} \times \mathbb{Z}$, for the generators $(1,0)$ and $(0,1)$, still has $k$ vertices and $2k$ edges, and Schreier's lemma still gives $k + 1$ generators ([[grp.free.schreier-lemma]]). What is lost is their independence.
+<!-- unit: kind=example id=grp.free.eg-z2-finite-index-rank-two check=attacked,script -->
+**Non-example ($\mathbb{Z} \times \mathbb{Z}$: the rank does not grow).** Every subgroup of finite index $k$ in $\mathbb{Z} \times \mathbb{Z}$ needs exactly two generators, whatever $k$ is. It needs at most two because a subgroup of a free abelian group of rank $2$ is free abelian of rank at most $2$ ([[grp.abelian.subgroups-of-free-abelian]]). It is not cyclic: it contains $(k, 0)$ and $(0, k)$ (the quotient has order $k$, so $k$ times any element lies in the subgroup), and these are not multiples of one pair. The index formula would predict $k + 1$ generators. There are also far fewer subgroups: $\mathbb{Z} \times \mathbb{Z}$ has $1, 3, 4, 7, 6$ subgroups of index $1, \dots, 5$ (Exercise 15) against $1, 3, 13, 71, 461$ for $F_2$. The coset graph of a subgroup of index $k$ in $\mathbb{Z} \times \mathbb{Z}$, for the generators $(1,0)$ and $(0,1)$, still has $k$ vertices and $2k$ edges, and Schreier's lemma gives an upper bound of $k + 1$ generators ([[grp.free.schreier-lemma]]). What is lost is their independence.
 
-<!-- unit: kind=false-statement id=grp.free.false-index-formula-for-free-abelian-groups check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-index-formula-for-free-abelian-groups check=attacked,script -->
 **False: "a subgroup of index $k$ in a free abelian group of rank $n$ needs $k(n-1) + 1$ generators".**
 
-*Why it is tempting.* The count of Schreier generators, $kn - (k - 1)$, is made in any group: it uses only a transversal containing the identity and a generating set of $n$ elements.
+*Why it is tempting.* In a group with $n$ generators and a subgroup of index $k$, a spanning tree of the coset graph makes $k-1$ of the $kn$ Schreier candidates trivial. This gives an upper bound of $kn-(k-1)$ generators.
 
 *Witness.* $2\mathbb{Z} \times \mathbb{Z}$ has index $2$ in $\mathbb{Z} \times \mathbb{Z}$ and is generated by $(2, 0)$ and $(0, 1)$; it is free abelian of rank $2$, not $3$.
 
 *The step that fails.* Take the transversal $\lbrace (0,0), (1,0) \rbrace$ and the generators $x = (1,0)$, $y = (0,1)$. The four Schreier generators are $0$ (from the pair $((0,0), x)$), $(0,1)$ (from $((0,0), y)$), $(2,0)$ (from $((1,0), x)$) and $(0,1)$ (from $((1,0), y)$). Three pairs give a non-zero element, as the count says, and these do generate. But two of the three are *equal*. In the free group the corresponding elements are $b$, $a^2$ and $aba^{-1}$, and $aba^{-1} \ne b$. The step of the proof that fails is statement 3 of [[grp.free.schreier-basis]] (different pairs give different elements) and with it statement 4: both rest on the uniqueness of reduced words, which a group with the relation $ab = ba$ does not have.
 
-<!-- unit: kind=false-statement id=grp.free.false-finitely-generated-subgroups-have-finite-index check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-finitely-generated-subgroups-have-finite-index check=attacked,script -->
 **False: "a subgroup of $F(a, b)$ of rank $3$ has index $2$" (the rank determines the index).**
 
 *Why it is tempting.* The formula gives rank $k + 1$ for index $k$, and $k + 1 = 3$ has the one solution $k = 2$.
@@ -795,7 +795,7 @@ of $K$ (from $2 \xrightarrow{a} 1$, $3 \xrightarrow{a} 3$, $3 \xrightarrow{b} 1$
 
 *The step that fails.* The index formula has the hypothesis that the index is finite. It computes the rank from the index. It computes the index from the rank only for a subgroup already known to have finite index. The same witness shows that "finitely generated" does not imply "finite index", and that the hypothesis "normal" cannot be dropped from [[grp.free.fg-normal-subgroup-finite-index]]; so does the subgroup $\langle a \rangle$.
 
-<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-equal-index-are-conjugate check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-equal-index-are-conjugate check=attacked,script -->
 **False: "two subgroups of the same finite index in $F(a, b)$ are conjugate".**
 
 *Why it is tempting.* They have the same rank, so they are isomorphic; and in the pair the three subgroups with one drawing of index $3$ are conjugate.
@@ -804,7 +804,7 @@ of $K$ (from $2 \xrightarrow{a} 1$, $3 \xrightarrow{a} 3$, $3 \xrightarrow{b} 1$
 
 *The step that fails.* "Isomorphic" is a statement about the subgroups as groups; "conjugate" is about how they lie in $F(a, b)$. Conjugate subgroups have the same coset graph with different base vertices ([[grp.free.eg-index-three-not-normal]]); the three graphs of index $2$ are three different graphs. Among the thirteen subgroups of index $3$ there are seven conjugacy classes (Exercise 6).
 
-<!-- unit: kind=false-statement id=grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group check=attacked,script -->
 **False: "a non-trivial finitely generated normal subgroup of a finitely generated group has finite index".**
 
 *Why it is tempting.* It is true in free groups ([[grp.free.fg-normal-subgroup-finite-index]]), and free groups are the finitely generated groups with the fewest constraints.
@@ -813,7 +813,7 @@ of $K$ (from $2 \xrightarrow{a} 1$, $3 \xrightarrow{a} 3$, $3 \xrightarrow{b} 1$
 
 *The step that fails.* Proof A reads a cyclically reduced word of $N$ as a circuit at every vertex of the coset graph and concludes that every vertex is in the core. In $\mathbb{Z} \times \mathbb{Z}$ the element $(1, 0)$ does give a closed walk at every vertex of the coset graph (each coset $(0, n) + N$ has a loop labelled $(1,0)$), but the next step, "the core of a finitely generated subgroup is finite, and it contains every circuit", has no counterpart: that step used that a product of generators is read, after cancellation, inside the union of finitely many walks, and cancellation of $y\,y^{-1}$ is the only way two words of a free group can be equal. In the free group itself the hypothesis "normal" cannot be dropped: $\langle a \rangle$ in $F(a, b)$ has a core that is a single loop.
 
-<!-- unit: kind=false-statement id=grp.free.false-intersections-of-fg-subgroups-in-any-group check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-intersections-of-fg-subgroups-in-any-group check=attacked,script -->
 **False: "in every group the intersection of two finitely generated subgroups is finitely generated".**
 
 *Why it is tempting.* It is true in free groups ([[grp.free.intersection-of-fg-subgroups]]), in abelian groups (every subgroup of a finitely generated abelian group is finitely generated) and in finite groups.
@@ -830,7 +830,7 @@ a copy of the kernel of $\sigma_b$, which is the normal closure of $a$ in $F(a, 
 
 *The step that fails.* The proof for free groups represents each subgroup by a finite folded graph and reads the intersection off the product. In $F(a, b) \times \mathbb{Z}$ a subgroup is not the set of words read along the closed walks of a finite folded graph: the first step, statement 4 of [[grp.free.walks-in-folded-graphs]], uses that two words with the same value differ by cancellations of $y\,y^{-1}$ only.
 
-<!-- unit: kind=false-statement id=grp.free.false-membership-read-off-the-unfolded-graph check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-membership-read-off-the-unfolded-graph check=attacked,script -->
 **False: "an element of $\langle h_1, \dots, h_m \rangle$ is read along a closed walk of the wedge; no folding is needed for the membership test".**
 
 *Why it is tempting.* The wedge already has the right subgroup: the values of the labels of its closed walks are exactly the elements of $H$ ([[grp.free.folding]], statement 2).
@@ -839,7 +839,7 @@ a copy of the kernel of $\sigma_b$, which is the normal closure of $a$ in $F(a, 
 
 *The step that fails.* The element $a^2$ is the *value* of the label $a\,b\,b^{-1}a$ of a closed walk, $1, p, 1, q, 1$. In a folded graph the two steps reading $b$ and $b^{-1}$ would be inverse to each other and could be deleted (statement 3 of [[grp.free.walks-in-folded-graphs]]). In the wedge they run along two different edges labelled $b$ that end at $1$, so nothing can be deleted. Folding $q \xrightarrow{b} 1$ onto $p \xrightarrow{b} 1$ identifies $q$ with $p$; the folded graph has the edges $1 \xrightarrow{a} p$, $p \xrightarrow{b} 1$, $p \xrightarrow{a} 1$, and $a^2$ is read along $1, p, 1$.
 
-<!-- unit: kind=false-statement id=grp.free.false-unreduced-generators-fold-to-the-core check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-unreduced-generators-fold-to-the-core check=attacked,script -->
 **False: "folding the wedge of any words that generate $H$ gives the core of $H$".**
 
 *Why it is tempting.* The subgroup of the wedge is $H$ whether or not the words are reduced, and folds do not change it.
@@ -854,7 +854,7 @@ a copy of the kernel of $\sigma_b$, which is the normal closure of $a$ in $F(a, 
 
 In the exercises $[u, v] = u v u^{-1} v^{-1}$, and a graph is given by its list of edges, with base vertex $1$.
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** (a) What is the rank of a subgroup of index $5$ in $F_3$? Of a subgroup of index $4$ in $F_4$?
 
 (b) A subgroup of finite index in $F_2$ is free of rank $10$. What is its index?
@@ -876,7 +876,7 @@ In the exercises $[u, v] = u v u^{-1} v^{-1}$, and a graph is given by its list 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false?
 
 (a) A subgroup of infinite index in $F_2$ has infinite rank.
@@ -900,7 +900,7 @@ In the exercises $[u, v] = u v u^{-1} v^{-1}$, and a graph is given by its list 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $Q$ be a finite group of order $q$ and $f \colon F_n \to Q$ a surjective homomorphism. Find the rank of $\ker f$. Then say whether a surjective homomorphism exists, and give the rank of its kernel, for: $F_2 \to S_3$; $F_2 \to A_4$; $F_2 \to A_5$; $F_3 \to Q_8$.
 
 <details>
@@ -921,7 +921,7 @@ A surjection $F_n \to Q$ exists exactly when $Q$ is generated by $n$ elements ([
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** Let $n \ge 2$ and $m \ge 0$. Prove that $F_n$ has a subgroup of finite index that is isomorphic to $F_m$ if and only if $m = k(n - 1) + 1$ for some integer $k \ge 1$. Is this the same condition as "$n - 1$ divides $m - 1$"?
 
 <details>
@@ -939,7 +939,7 @@ A surjection $F_n \to Q$ exists exactly when $Q$ is generated by $n$ elements ([
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** How many subgroups of index $2$, and of index $3$, does $F_3$ have? How many subgroups of index $5$ does $F_2$ have? Find the number of subgroups of index $2$ in $F_n$ in a second way.
 
 <details>
@@ -961,7 +961,7 @@ $$N(5) = 5 \cdot 120 - (24 \cdot 1 + 6 \cdot 3 + 2 \cdot 13 + 1 \cdot 71) = 600 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Into how many conjugacy classes do the $13$ subgroups of index $3$ in $F_2$ fall, and how many of these subgroups are normal? Answer the same two questions for the $97$ subgroups of index $3$ in $F_3$.
 
 <details>
@@ -989,7 +989,7 @@ $$\frac{26 + 3 \cdot 0 + 2 \cdot 8}{6} = 7 \quad (n = 2), \qquad \frac{194 + 3 \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $H = \langle ab,\ ba,\ a^3 \rangle \le F(a, b)$.
 
 (a) Find the rank of $H$ and a free basis. Are the three given elements a free basis?
@@ -1027,7 +1027,7 @@ $$a^2 \cdot a = a^3, \qquad a \cdot b = ab, \qquad b \cdot a^{-2} = ba^{-2}$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For each of the subgroups
 
 $$H_1 = \langle a,\ b^2,\ bab^{-1} \rangle, \qquad H_2 = \langle a,\ b^2,\ ba^2b^{-1},\ bab\,a^{-1}b^{-1} \rangle$$
@@ -1057,7 +1057,7 @@ the graph of [[grp.free.eg-index-three-not-normal]]. It is complete, so $[F : H_
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the rank of the intersection, and a free basis of it, for
 
 (a) $\langle a,\ bab^{-1} \rangle$ and $\langle a^2,\ b \rangle$;
@@ -1091,7 +1091,7 @@ Here $\Pi$ is not the core of the intersection: the core of the trivial subgroup
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G$ be an infinite group and $f \colon F_2 \to G$ a surjective homomorphism. Prove that $\ker f$ is either trivial or a free group of countably infinite rank. Give an example of each. What does this say about the smallest normal subgroup of $F(a, b)$ containing $a^2$ and $b^2$?
 
 <details>
@@ -1109,7 +1109,7 @@ Let $N = \ker f$. It is a normal subgroup ([[grp.homs.kernel-normal]]) and $F_2/
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Let $K$ be the kernel of $\sigma \colon F(a, b) \to \mathbb{Z} \times \mathbb{Z}$ and $c_{m,n} = a^m b^n a\, b^{-n} a^{-(m+1)}$, as in the theorem on that kernel.
 
 (a) Prove that $c_{m,n} = [a^m, b^n]\,[a^{m+1}, b^n]^{-1}$ for all integers $m, n$.
@@ -1137,7 +1137,7 @@ $$a^m b^n a^{-m} b^{-n} \cdot b^n a^{m+1} b^{-n} a^{-(m+1)} = a^m b^n\, a\, b^{-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.12 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.12 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 12.** True or false?
 
 (a) Every subgroup of finite index in $F_2$ contains a normal subgroup of $F_2$ of finite index, and such a normal subgroup is free of finite rank.
@@ -1165,7 +1165,7 @@ $$a^m b^n a^{-m} b^{-n} \cdot b^n a^{m+1} b^{-n} a^{-(m+1)} = a^m b^n\, a\, b^{-
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** (a) Prove that each of the groups $\mathbb{Z} \times C_2$, the infinite dihedral group $C_2 \ast C_2$, and $C_2 \ast C_3$ has a free subgroup of finite index and is not free.
 
 (b) A theorem of Stallings and Swan, which is deep and is not proved in this library, says: *a group without elements of finite order other than $e$ that has a free subgroup of finite index is free.* Assuming it, prove: if a group $G$ without elements of finite order other than $e$ has a subgroup of index $k$ that is free of finite rank $m$, then $k$ divides $m - 1$. Deduce that no such $G$ has a subgroup of index $2$ that is free of rank $2$. Is the divisibility satisfied by the groups of (a)?
@@ -1187,7 +1187,7 @@ For the groups of (a), which do have elements of finite order: $\mathbb{Z} \time
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Let $H = \langle a^2, b \rangle \le F(a, b)$ and $g = aba^{-1}$. Find a finite set $\Omega$, a point $\omega \in \Omega$ and a homomorphism $\varphi \colon F(a, b) \to \mathrm{Sym}(\Omega)$ such that $\varphi(h)$ fixes $\omega$ for every $h \in H$ and $\varphi(g)$ does not fix $\omega$; or show that there is none.
 
 <details>
@@ -1211,7 +1211,7 @@ since it applies the step for $y_1$ first. So $\varphi(w)$ fixes the base vertex
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** (a) Prove that $F_n$, $n \ge 2$, has at least $(k!)^{n-1}$ subgroups of index $k$.
 
 (b) Prove that $\mathbb{Z} \times \mathbb{Z}$ has exactly $\sigma(k)$ subgroups of index $k$, where $\sigma(k)$ is the sum of the positive divisors of $k$.
@@ -1247,7 +1247,7 @@ So for $k \ge 4d^2 + 4$ the group $F_2$ has more subgroups of index $k$ than any
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $H_1$ and $H_2$ be finitely generated subgroups of $F(a, b)$, of ranks $m$ and $n$. How large can the rank of $H_1 \cap H_2$ be? Compute it for several pairs, including pairs of subgroups of finite index and pairs of infinite index. State a conjecture bounding the rank of the intersection in terms of $m$ and $n$. Prove it when both subgroups have finite index, and say when your bound is attained. Does your conjecture need a condition on $m$ and $n$?
 
 <details>
@@ -1289,11 +1289,11 @@ In a free group $F_q$ of rank $q \ge 2$ the same computation gives $r - 1 = [F_q
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.17 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.17 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 17.** The following argument claims to show that $H = \langle a,\ bab^{-1},\ b^2ab^{-2} \rangle$ is a normal subgroup of index $2$ in $F(a, b)$. Exactly one step is wrong. Which, and why? Is the conclusion true?
 
 1. The elements $b^nab^{-n}$, $n \in \mathbb{Z}$, are a free basis of the subgroup they generate, and so is any subset of them. So $H$ is free of rank $3$.
-2. A subgroup of index $k$ in $F(a, b)$ is free of rank $k + 1$.
+2. A subgroup of finite index $k$ in $F(a, b)$ is free of rank $k + 1$.
 3. So the index $k$ of $H$ satisfies $k + 1 = 3$.
 4. Hence $k = 2$.
 5. A subgroup of index $2$ is normal. So $H$ is normal of index $2$.
@@ -1311,7 +1311,7 @@ The conclusion is false. $H$ lies in the kernel of $F(a, b) \to \mathbb{Z}$, $a 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.18 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.18 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 18.** Let $\Delta$ be a connected folded $X$-graph with base vertex $v_0$ and subgroup $H = L(\Delta, v_0)$. The lines below, in the right order, prove: *if the words $p$ and $q$ can be read from $v_0$ and $Hp = Hq$, then $v_0 \cdot p = v_0 \cdot q$.* Two of the lines do not belong to the proof. Put the others in order.
 
 - (P) Since $p$ is read from $v_0$ to $u$, cancelling gives $v_0 \cdot \rho(p) = u$ as well. Hence $u = v$.
@@ -1338,7 +1338,7 @@ S, W, T, Q, V, P. The lines R and U do not belong.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.19 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.19 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 19.** Let $\Delta$ be a complete folded $X$-graph with finitely many vertices, and let $e$ be an edge, from $u$ to $u \cdot x$. The following argument shows that $e$ is the first edge of a cyclically reduced closed walk. Supply the missing step.
 
 1. Reading $x$ again and again from $u$ gives the vertices $u,\ u \cdot x,\ u \cdot x^2,\ \dots$
@@ -1356,7 +1356,7 @@ There are finitely many vertices, so two of the vertices in line 1 coincide: $u 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.20 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.20 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 20.** Let $H$ be a finitely generated subgroup of $F = F(X)$.
 
 (a) Suppose $H$ contains a normal subgroup $N \ne \lbrace e \rbrace$ of $F$. Prove that $H$ has finite index.
@@ -1392,7 +1392,7 @@ In both cases the hypothesis fails. So the index is finite.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.21 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.21 form=prove marking=judged level=3 check=attacked -->
 **Exercise 21.** Let $G$ be a group that has a subgroup $K$ of index $6$ which is free of rank $2$. Let $E$ be a subgroup of $G$ of finite index $k$ that is a free group. Prove that $6$ divides $k$ and that $E$ has rank $k/6 + 1$. Name a group $G$ to which this applies.
 
 <details>
@@ -1416,7 +1416,7 @@ Then $k\,i = 6\,j = 6\,i\,(r-1)$, and $k = 6(r - 1)$. So $6$ divides $k$ and $r 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.22 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.schreier-index-formula.22 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 22.** Let $H \ne \lbrace e \rbrace$ be a finitely generated subgroup of $F = F(X)$, and let $N_F(H)$ be its normaliser. Prove that $H$ has finite index in $N_F(H)$, at most the number of vertices of $\mathrm{Core}(H)$. Find $N_F(H)$ for $H = \langle a^3 \rangle \le F(a, b)$.
 
 <details>
@@ -1484,18 +1484,18 @@ Exercises 1 and 17 use no technique from the registry; each says so in its solut
 
 ## Check record
 
-Written on 9 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`. The writer's doubts are in `notes/14-schreier-index-formula.writer.md`.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Five objections were resolved concerning the range of ranks, a choice in the spanning-tree construction, the trivial core, the upper bound on the number of Schreier generators, and the exercise on finite index. SageMath independently enumerates the transitive actions and checks the grid-basis formulas in `../../audit/cas/sage/schreier_index_formula.py`. The writer’s doubts are in `notes/14-schreier-index-formula.writer.md`.
 
 **What the script checks.** `checks/schreier_index_formula.py` runs in a few seconds, in plain Python, and recomputes concrete claims; it proves no general statement. It implements reduced words in $a, b$ (and a third letter where $F_3$ is needed), labelled graphs as lists of edges, reading a word from a vertex, folding, the core, spanning trees and their bases, the product of two graphs, and the list of all subgroups of a given index as transitive tuples of permutations with a marked point. It asserts:
 
 - [[grp.free.pair-index-two-and-index-three]]: $3$ and $13$ subgroups, $4$ and $6$ edges, ranks $3$ and $4$, and the seven shapes of graph.
-- On instances, the general statements: for every subgroup of index at most $4$ in $F_2$, reading and cancelling ([[grp.free.walks-in-folded-graphs]]), that different based graphs have different subgroups ([[grp.free.folded-graph-embeds]], [[grp.free.coset-graph]]), that a tree basis satisfies no relation among products of at most $3$ of its elements and folds back to the coset graph ([[grp.free.basis-from-spanning-tree]]), and that the core is the whole graph ([[grp.free.core-graph]]); for every subgroup of index at most $5$ in $F_2$ and at most $4$ in $F_3$, the count of tree edges and of Schreier generators ([[grp.free.spanning-tree]], [[grp.free.schreier-index-formula]]); for $120$ random generating sets in $F_2$, that the folded graph does not depend on the order of folds or on a change of generators, that it accepts the right words of length at most $6$, and that the rank is edges minus vertices plus one ([[grp.free.folding]], [[grp.free.core-graph]]). These units stay `check=none`: a test on instances is not a check of a general statement.
+- On instances, the general statements: for every subgroup of index at most $4$ in $F_2$, reading and cancelling ([[grp.free.walks-in-folded-graphs]]), that different based graphs have different subgroups ([[grp.free.folded-graph-embeds]], [[grp.free.coset-graph]]), that a tree basis satisfies no relation among products of at most $3$ of its elements and folds back to the coset graph ([[grp.free.basis-from-spanning-tree]]), and that the core is the whole graph ([[grp.free.core-graph]]); for every subgroup of index at most $5$ in $F_2$ and at most $4$ in $F_3$, the count of tree edges and of Schreier generators ([[grp.free.spanning-tree]], [[grp.free.schreier-index-formula]]); for $120$ random generating sets in $F_2$, that the folded graph does not depend on the order of folds or on a change of generators, that it accepts the right words of length at most $6$, and that the rank is edges minus vertices plus one ([[grp.free.folding]], [[grp.free.core-graph]]). The general statements were checked separately by reading the proofs.
 - [[grp.free.counting-finite-index-subgroups]]: the recursion against a count by brute force, $1, 3, 13, 71, 461$ for $F_2$ and $1, 7, 97, 2143$ for $F_3$.
 - [[grp.free.kernel-to-z2-infinite-rank]]: on the window $\lvert m \rvert, \lvert n \rvert \le 3$, the transversal, the generators and the commutator identities of Exercise 11.
 - The six examples and the seven false statements: every graph, count, basis, membership test and witness stated.
 - Exercises 1 to 9, 11, 13 to 17, 20 and 22: every stated rank, count, graph, basis and membership. For Exercise 6 the classes are found by search; for Exercise 15 the comparison of $k!$ with $\sigma(k)$ for $k \le 5$; for Exercise 16 the seven rows and all pairs of subgroups of indices $2$ and $3$; for Exercise 20 the instance only; for Exercise 22 the two cores and the base vertices an automorphism can reach.
 
-**Units marked `check=none`.** All statements and proofs other than the two statements named above, and Exercises 10, 12, 18, 19 and 21, which contain no concrete claim that the script asserts beyond arithmetic. Units marked `script` contain concrete claims that the script asserts; their general arguments (for instance parts (a) and (b) of Exercise 20, and the bound of Exercise 22) are not checked by it.
+**Scope of the original script.** All statements and proofs other than the two statements named above, and Exercises 10, 12, 18, 19 and 21, which contain no concrete claim that the script asserts beyond arithmetic. Units marked `attacked,script` contain concrete claims that the script asserts; their general arguments (for instance parts (a) and (b) of Exercise 20, and the bound of Exercise 22) are not checked by it.
 
 **Stated, not proved.** The four items listed under "Stated without proof" in the Connections section. None of them is used in a proof.
 

@@ -35,7 +35,7 @@ The route follows `lessons/blueprint/grp.permutations.yaml` (16 lessons).
 | 06 | 19 | 23 (two rounds) | 0 | none |
 | 07 | 21 | 35 (two rounds) | 0 | none |
 | 08 | 20 | 23 (two rounds) | 0 | none |
-| 09 | 16 | not yet attacked | | |
+| 09 | 16 | 11 | 0 | 0 |
 
 ## Second run (5 December 2026)
 

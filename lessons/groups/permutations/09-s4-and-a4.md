@@ -118,7 +118,7 @@ connections:
     reason: The chain of a subgroup of order 2 in V in A_4 is a witness that normality is not transitive, and it shows why, since conjugation by A_4 permutes the three subgroups of order 2 of V.
 checks:
   scripts: [checks/s4_a4.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 11, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # $S_4$ and $A_4$: normal subgroups and the missing subgroup of order $6$
@@ -135,7 +135,7 @@ The order of the two sets, and the order inside each, does not matter: $21 \mid 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.permutations.pair-pairings-and-double-transpositions check=script -->
+<!-- unit: kind=pair id=grp.permutations.pair-pairings-and-double-transpositions check=attacked,script -->
 **Three pairings, and three products of two transpositions.**
 
 *Case 1: $S_4$ moving the pairings.* A permutation $\sigma$ carries the pairing $ab \mid cd$ to the pairing $\sigma(a)\sigma(b) \mid \sigma(c)\sigma(d)$. For instance $(1\,2\,3)$ carries $\pi_1 = 12 \mid 34$ to $23 \mid 14$, which is $\pi_3$. Working each entry out the same way:
@@ -179,15 +179,15 @@ An action of $S_4$ on three objects is a homomorphism from $S_4$ to the symmetri
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.permutations.normal-iff-union-of-classes check=none -->
+<!-- unit: kind=theorem id=grp.permutations.normal-iff-union-of-classes check=attacked -->
 **Theorem (normal means a union of classes).** Let $G$ be a group and $H \le G$. Then $H \trianglelefteq G$ if and only if $H$ is a union of conjugacy classes of $G$. If $G$ is finite and $H \trianglelefteq G$, then $|H|$ is the sum of the sizes of the classes contained in $H$; one of them is $\lbrace e \rbrace$, of size $1$; and the sum divides $|G|$.
 
 The forward half and the count are [[grp.cosets.normal-union-of-classes]]. The converse needs $H$ to be a subgroup: a union of classes containing $e$, of a size that divides $|G|$, need not be a subgroup ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]). In practice the theorem lists candidates, and each candidate must still be tested.
 
-<!-- unit: kind=theorem id=grp.permutations.klein-four-in-s4 check=script -->
+<!-- unit: kind=theorem id=grp.permutations.klein-four-in-s4 check=attacked,script -->
 **Theorem (the normal four-group of $S_4$).** $V = \lbrace e, d_1, d_2, d_3 \rbrace$ is a subgroup of $S_4$. It is abelian, each of its elements other than $e$ has order $2$, and the product of any two different elements of $V$ other than $e$ is the third. It is normal in $S_4$ and contained in $A_4$. Each element of $V$ other than $e$ moves every point, and for any two points $i, j$ exactly one element of $V$ sends $i$ to $j$.
 
-<!-- unit: kind=theorem id=grp.permutations.normal-subgroups-of-s4 check=script -->
+<!-- unit: kind=theorem id=grp.permutations.normal-subgroups-of-s4 check=attacked,script -->
 **Theorem (the normal subgroups of $S_4$ and of $A_4$).**
 
 1. The normal subgroups of $S_4$ are exactly $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$.
@@ -195,12 +195,12 @@ The forward half and the count are [[grp.cosets.normal-union-of-classes]]. The c
 
 Each list is a chain: each subgroup in it lies in the next.
 
-<!-- unit: kind=theorem id=grp.permutations.a4-not-simple check=script -->
+<!-- unit: kind=theorem id=grp.permutations.a4-not-simple check=attacked,script -->
 **Corollary ($A_4$ is not simple).** A group is *simple* if it is not trivial and its only normal subgroups are $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]). $A_4$ is not simple: $V$ is a normal subgroup of $A_4$ other than $\lbrace e \rbrace$ and $A_4$.
 
 Among the alternating groups $A_n$ with $n \ge 3$, $A_4$ is the only one that is not simple. $A_3$ has prime order $3$, so its only subgroups are $\lbrace e \rbrace$ and $A_3$. That $A_n$ is simple for $n \ge 5$ is [[grp.permutations.a5-simple]] and [[grp.permutations.an-simple]].
 
-<!-- unit: kind=theorem id=grp.permutations.s4-modulo-v4 check=script -->
+<!-- unit: kind=theorem id=grp.permutations.s4-modulo-v4 check=attacked,script -->
 **Theorem ($S_4$ modulo $V$).** Let $S = \lbrace \sigma \in S_4 : \sigma(4) = 4 \rbrace$, a copy of $S_3$ inside $S_4$, and let $\Pi$ be the set of the three pairings.
 
 1. $S \cap V = \lbrace e \rbrace$ and $S_4 = VS$: every element of $S_4$ can be written as $v s$ with $v \in V$ and $s \in S$, in exactly one way.
@@ -209,10 +209,10 @@ Among the alternating groups $A_n$ with $n \ge 3$, $A_4$ is the only one that is
 
 Proof A below proves parts 2 and 3, and Proof B proves all three by another route.
 
-<!-- unit: kind=theorem id=grp.permutations.a4-no-subgroup-of-order-6 check=script -->
+<!-- unit: kind=theorem id=grp.permutations.a4-no-subgroup-of-order-6 check=attacked,script -->
 **Theorem ($A_4$ has no subgroup of order $6$).** $A_4$ has order $12$, and no subgroup of $A_4$ has order $6$. Equivalently, $A_4$ has no subgroup of index $2$. So the converse of Lagrange's theorem is false: a divisor of the order of a finite group need not be the order of a subgroup.
 
-<!-- unit: kind=theorem id=grp.permutations.subgroups-of-a4 check=script -->
+<!-- unit: kind=theorem id=grp.permutations.subgroups-of-a4 check=attacked,script -->
 **Theorem (the ten subgroups of $A_4$).** $A_4$ has exactly ten subgroups:
 
 - the trivial subgroup;
@@ -225,7 +225,7 @@ Of these, exactly $\lbrace e \rbrace$, $V$ and $A_4$ are normal in $A_4$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition of=grp.permutations.normal-iff-union-of-classes check=none -->
+<!-- unit: kind=proof id=grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition of=grp.permutations.normal-iff-union-of-classes check=attacked -->
 **Proof that a subgroup is normal exactly when it is a union of classes.**
 
 *Idea.* "$g h g^{-1} \in H$ for every $g$ and every $h \in H$" says exactly that $H$ contains the class of each of its elements.
@@ -241,7 +241,7 @@ For the count, let $G$ be finite and $H \trianglelefteq G$. The classes containe
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]]; the forward half is [[grp.cosets.normal-union-of-classes]].
 *Packaging.* Direct, in both directions.
 
-<!-- unit: kind=proof id=grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products of=grp.permutations.klein-four-in-s4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products of=grp.permutations.klein-four-in-s4 check=attacked,script -->
 **Proof A that $V$ is a normal subgroup: a whole class, closed under products.**
 
 *Idea.* $d_1, d_2, d_3$ are all the permutations of cycle type $2, 2$, so they form one class; with $e$ they are closed under products; a subgroup that is a union of classes is normal.
@@ -257,7 +257,7 @@ For the count, let $G$ be finite and $H \trianglelefteq G$. The classes containe
 *Uses.* [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.klein-four-in-s4.proof-kernel-of-a-map-to-s3 of=grp.permutations.klein-four-in-s4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.klein-four-in-s4.proof-kernel-of-a-map-to-s3 of=grp.permutations.klein-four-in-s4 check=attacked,script -->
 **Proof B that $V$ is a normal subgroup: the kernel of the action on the pairings.**
 
 *Idea.* $V$ is the set of permutations that leave each of the three pairings where it is. That set is the kernel of a homomorphism, so it is a normal subgroup, with no need to multiply.
@@ -275,7 +275,7 @@ So $V = K$ is a normal subgroup of $S_4$. Each $d_i$ is even, so $V \subseteq A_
 
 This proof gives the subgroup and its normality at once, but not the multiplication of $V$ or the statement about points; Proof A gives those.
 
-<!-- unit: kind=proof id=grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes of=grp.permutations.normal-subgroups-of-s4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes of=grp.permutations.normal-subgroups-of-s4 check=attacked,script -->
 **Proof A of the lists of normal subgroups: add up class sizes.**
 
 *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$, of an order dividing the order of the group. Few sums of class sizes pass that test.
@@ -293,7 +293,7 @@ so $|N|$ is one of $1, 4, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24$. Of these only $
 
 The same computation for $S_4$ is [[grp.cosets.eg-normal-subgroups-of-s4]].
 
-<!-- unit: kind=proof id=grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain of=grp.permutations.normal-subgroups-of-s4 check=none -->
+<!-- unit: kind=proof id=grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain of=grp.permutations.normal-subgroups-of-s4 check=attacked -->
 **Proof B of the lists of normal subgroups: what one element forces.**
 
 *Idea.* A normal subgroup that contains one element contains its whole class, and the classes of $S_4$ generate large subgroups. Sort by the most "expensive" element present.
@@ -312,9 +312,9 @@ Conversely $\lbrace e \rbrace$ and $S_4$ are normal; $A_4$ is normal as the kern
 *Uses.* [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.generators-of-sn]], [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.alternating-group]], [[grp.permutations.klein-four-in-s4]], [[grp.cosets.lagrange]].
 *Packaging.* Cases on the element types present.
 
-**Comparing the two proofs.** Proof A uses nothing but the class sizes and arithmetic, and then has to test each candidate set for being a subgroup; it is quick when the sizes are known and fails silently when they are not. Proof B uses the generators of $S_4$ and $A_4$ and one product of two $4$-cycles, and needs no arithmetic; it shows more, namely which subgroup an element forces: the smallest normal subgroup containing $x$ is $V$, $A_4$ or $S_4$ according as $x$ is a product of two disjoint transpositions, a $3$-cycle, or odd. Proof B is the one that generalises to $A_n$ for $n \ge 5$, where a normal subgroup is forced to contain a $3$-cycle ([[grp.permutations.a5-simple]]); Proof A generalises to any group whose class sizes are known.
+**Comparing the two proofs.** Proof A uses nothing but the class sizes and arithmetic, and then has to test each candidate set for being a subgroup; it is quick when the sizes are known and fails silently when they are not. Proof B uses the generators of $S_4$ and $A_4$ and one product of two $4$-cycles, and avoids enumerating sums of class sizes; it shows more, namely which subgroup an element forces: the smallest normal subgroup containing $x$ is $V$, $A_4$ or $S_4$ according as $x$ is a product of two disjoint transpositions, a $3$-cycle, or odd. Proof B is the one that generalises to $A_n$ for $n \ge 5$, where a non-trivial normal subgroup must contain a $3$-cycle ([[grp.permutations.an-simple]]); Proof A generalises to any finite group whose class sizes are known.
 
-<!-- unit: kind=proof id=grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup of=grp.permutations.a4-not-simple check=none -->
+<!-- unit: kind=proof id=grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup of=grp.permutations.a4-not-simple check=attacked -->
 **Proof that $A_4$ is not simple.**
 
 *Idea.* $V$ is normal in $S_4$, so in $A_4$, and its order $4$ is neither $1$ nor $12$.
@@ -324,7 +324,7 @@ $A_4$ is not trivial. By [[grp.permutations.klein-four-in-s4]], $V \le A_4$ and 
 *Uses.* [[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].
 *Packaging.* Direct: a witness.
 
-<!-- unit: kind=proof id=grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings of=grp.permutations.s4-modulo-v4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings of=grp.permutations.s4-modulo-v4 check=attacked,script -->
 **Proof A of parts 2 and 3: permute the three pairings.**
 
 *Idea.* The action on the three pairings is a homomorphism to a copy of $S_3$ whose kernel is $V$. It is onto because its image contains an element of order $2$ and one of order $3$. The first isomorphism theorem does the rest.
@@ -338,23 +338,23 @@ For part 3: restrict $\varphi$ to $A_4$. Its kernel is $A_4 \cap V = V$, so by t
 *Uses.* [[grp.permutations.klein-four-in-s4]], [[grp.permutations.sym-depends-only-on-cardinality]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.permutations.s4-modulo-v4.proof-s3-is-a-complement of=grp.permutations.s4-modulo-v4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.s4-modulo-v4.proof-s3-is-a-complement of=grp.permutations.s4-modulo-v4 check=attacked,script -->
 **Proof B: the point stabiliser is a complement.**
 
 *Idea.* $S$ and $V$ meet only in $e$ and their orders multiply to $24$, so $S_4 = VS$; then the quotient map, restricted to $S$, is injective and onto.
 
 *Part 1.* $S \cap V = \lbrace e \rbrace$, as in Proof A: the elements of $V$ other than $e$ move every point. $V$ is normal ([[grp.permutations.klein-four-in-s4]]), so $VS$ is a subgroup ([[grp.cosets.product-is-subgroup]]), and by the product formula ([[grp.cosets.product-formula]]) it has $|V| \cdot |S| / |V \cap S| = 4 \cdot 6 / 1 = 24$ elements. So $VS = S_4$. If $v s = v' s'$ with $v, v' \in V$ and $s, s' \in S$, then $v'^{-1} v = s' s^{-1}$ lies in $V \cap S = \lbrace e \rbrace$, so $v = v'$ and $s = s'$.
 
-*Part 2.* Let $q : S_4 \to S_4/V$ be the quotient map, $q(\sigma) = \sigma V$, a homomorphism with kernel $V$ ([[grp.cosets.quotient-group]]). Its restriction to $S$ has kernel $S \cap V = \lbrace e \rbrace$, so it is injective. $S$ and $S_4/V$ both have $6$ elements, so it is a bijection, and $S_4/V \cong S \cong S_3$.
+*Part 2.* Let $q : S_4 \to S_4/V$ be the quotient map, $q(\sigma) = \sigma V$, a homomorphism with kernel $V$ ([[grp.cosets.quotient-group]]). Its restriction to $S$ has kernel $S \cap V = \lbrace e \rbrace$, so it is injective. $S$ and $S_4/V$ both have $6$ elements, so it is a bijection, and $S_4/V \cong S \cong S_3$. The pairing action also has kernel $V$ by the second proof of [[grp.permutations.klein-four-in-s4]], and hence has image of order $6$, the full symmetric group on the three pairings.
 
 *Part 3.* The same argument inside $A_4$: let $A = S \cap A_4 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, the even permutations fixing $4$. Then $A \cap V = \lbrace e \rbrace$, $|VA| = 4 \cdot 3 = 12$, so $VA = A_4$, and $a \mapsto aV$ is an isomorphism from $A$, which is cyclic of order $3$ and generated by $(1\,2\,3)$, onto $A_4/V$. $\blacksquare$
 
 *Uses.* [[grp.permutations.klein-four-in-s4]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct.
 
-**Comparing the two proofs.** Proof A builds a homomorphism from outside, by finding three objects for $S_4$ to permute, and gets the normality of $V$ free as a kernel; it would work with any set of three things that $S_4$ moves, and the isomorphism it gives says what each coset does: $(1\,2)V$ is the coset of permutations that fix $\pi_1$ and swap $\pi_2$ and $\pi_3$. Proof B works inside $S_4$, needs $V$ to be normal already, and gives more structure: the subgroup $S$ meets every coset of $V$ exactly once, so $S_4$ is put together from $V$ and $S$ (a semidirect product, in the language of [[grp.zoo.s4-quotient-by-v4]]). Proof A is how homomorphisms onto small symmetric groups are usually found; Proof B is how a group is recognised as built from a normal subgroup and a complement.
+**Comparing the two proofs.** Proof A builds a homomorphism from outside, by finding three objects for $S_4$ to permute, and gets the normality of $V$ free as a kernel; it would work with any action of $S_4$ on three objects whose image is the full symmetric group, and the isomorphism it gives says what each coset does: $(1\,2)V$ is the coset of permutations that fix $\pi_1$ and swap $\pi_2$ and $\pi_3$. Proof B works inside $S_4$, needs $V$ to be normal already, and gives more structure: the subgroup $S$ meets every coset of $V$ exactly once, so $S_4$ is put together from $V$ and $S$ (a semidirect product, in the language of [[grp.zoo.s4-quotient-by-v4]]). Proof A is how homomorphisms onto small symmetric groups are usually found; Proof B is how a group is recognised as built from a normal subgroup and a complement.
 
-<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square of=grp.permutations.a4-no-subgroup-of-order-6 check=script -->
+<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square of=grp.permutations.a4-no-subgroup-of-order-6 check=attacked,script -->
 **Proof A that $A_4$ has no subgroup of order $6$: every $3$-cycle is a square.**
 
 *Idea.* A subgroup of index $2$ contains every square. In $A_4$ every $3$-cycle is a square, and there are eight $3$-cycles, which do not fit in six places.
@@ -366,7 +366,7 @@ Let $a, b, c$ be distinct. Squaring the $3$-cycle $(a\,c\,b)$ moves each entry t
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes of=grp.permutations.a4-no-subgroup-of-order-6 check=script -->
+<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes of=grp.permutations.a4-no-subgroup-of-order-6 check=attacked,script -->
 **Proof B: no sum of class sizes is $6$.**
 
 *Idea.* A subgroup of index $2$ is normal, hence a union of classes; the class sizes of $A_4$ do not add up to $6$.
@@ -378,7 +378,7 @@ Suppose $H \le A_4$ and $|H| = 6$. Then $H$ has index $2$, so it is normal ([[gr
 
 This is part 2 of [[grp.permutations.normal-subgroups-of-s4]] read for the order $6$: $A_4$ has no normal subgroup of order $6$, and a subgroup of order $6$ would be normal.
 
-<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group of=grp.permutations.a4-no-subgroup-of-order-6 check=none -->
+<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group of=grp.permutations.a4-no-subgroup-of-order-6 check=attacked -->
 **Proof C: intersect with $V$.**
 
 *Idea.* A subgroup $H$ of order $6$ and $V$ would both be normal in $A_4$; counting forces their intersection to have order $2$, and a normal subgroup of order $2$ is central. But no element of order $2$ of $A_4$ is central.
@@ -394,7 +394,7 @@ $H \cap V$ is normal in $A_4$: if $x$ lies in both $H$ and $V$ and $g \in A_4$, 
 *Uses.* [[grp.cosets.index-two-normal]], [[grp.permutations.klein-four-in-s4]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.conjugation-relabels]].
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits of=grp.permutations.a4-no-subgroup-of-order-6 check=none -->
+<!-- unit: kind=proof id=grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits of=grp.permutations.a4-no-subgroup-of-order-6 check=attacked -->
 **Proof D: neither group of order $6$ fits inside $A_4$.**
 
 *Idea.* A group of order $6$ is $C_6$ or $S_3$. $A_4$ has no element of order $6$, and its elements of order $2$ commute with each other, while those of $S_3$ do not.
@@ -408,9 +408,9 @@ In $S_3$ the transpositions $(1\,2)$ and $(1\,3)$ have order $2$ and do not comm
 *Uses.* [[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].
 *Packaging.* Contradiction, by cases on the isomorphism type of $H$.
 
-**Comparing the four proofs.** Proofs A, B and C all begin by making $H$ normal through its index; they differ in what they then use. Proof A uses only that $A_4/H$ has order $2$, so that squares fall into $H$; it proves more than asked, that $A_4$ has no subgroup of index $2$ at all, and the same move works in any group in which the squares make up more than half of the group (it shows in [[grp.permutations.an-has-no-subgroup-of-index-two]] that no $A_n$ has a subgroup of index $2$, with generation in place of counting). Proof B uses the class sizes and is the special case of the list of normal subgroups. Proof C uses $V$ and the product formula; it needs the most machinery, and its pattern, two normal subgroups forced to meet in something small and central, is the one used later to pin down groups by their normal subgroups. Proof D is the only one that never uses the index: it would rule out a subgroup of order $6$ in any group whose elements have orders $1$, $2$, $3$ and whose elements of order $2$ commute, and it needs the classification of groups of order $6$. A and D are the most different ideas: one is about the quotient by $H$, the other about the inside of $H$.
+**Comparing the four proofs.** Proofs A, B and C all begin by making $H$ normal through its index; they differ in what they then use. Proof A uses only that $A_4/H$ has order $2$, so that squares fall into $H$; it proves directly that $A_4$ has no subgroup of index $2$, and the same count works in any finite group in which the squares make up more than half of the group (it shows in [[grp.permutations.an-has-no-subgroup-of-index-two]] that no $A_n$ has a subgroup of index $2$, with generation in place of counting). Proof B uses the class sizes and is the special case of the list of normal subgroups. Proof C uses $V$ and the product formula; it needs the most machinery, and its pattern, two normal subgroups forced to meet in something small and central, is the one used later to pin down groups by their normal subgroups. Proof D is the only one that never uses the index: it would rule out a subgroup of order $6$ in any group whose elements have orders $1$, $2$, $3$ and whose elements of order $2$ commute, and it needs the classification of groups of order $6$. A and D are the most different ideas: one is about the quotient by $H$, the other about the inside of $H$.
 
-<!-- unit: kind=proof id=grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders of=grp.permutations.subgroups-of-a4 check=script -->
+<!-- unit: kind=proof id=grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders of=grp.permutations.subgroups-of-a4 check=attacked,script -->
 **Proof that $A_4$ has exactly ten subgroups.**
 
 *Idea.* By Lagrange's theorem a subgroup has order $1, 2, 3, 4, 6$ or $12$. Prime orders give cyclic subgroups, order $4$ is forced into $V$, and order $6$ is excluded.
@@ -430,7 +430,7 @@ That makes $1 + 3 + 4 + 1 + 1 = 10$. The normal ones are those of [[grp.permutat
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.permutations.eg-cosets-of-v-in-s4 check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-cosets-of-v-in-s4 check=attacked,script -->
 **Example (the chain $\lbrace e \rbrace < V < A_4 < S_4$ and the six cosets of $V$).** Each group in the chain is normal in $S_4$, and the indices are $4$, $3$, $2$. The quotients are $V$ itself (order $4$), $A_4/V$ (cyclic of order $3$) and $S_4/A_4$ (order $2$); all three are abelian.
 
 The six left cosets of $V$ in $S_4$, each named by its one element fixing $4$ ([[grp.permutations.s4-modulo-v4]], part 1), are:
@@ -446,9 +446,9 @@ The six left cosets of $V$ in $S_4$, each named by its one element fixing $4$ ([
 
 Each row lists $s v$ for $v = e, d_1, d_2, d_3$ in that order; for instance $(1\,2) d_2 = (1\,2)(1\,3)(2\,4) = (1\,3\,2\,4)$. All four elements of a row act on the pairings in the same way, as they must: they differ by elements of $V$, the kernel. The cosets multiply as their representatives in $S_3$ do: $(1\,2)V \cdot (1\,3)V = (1\,2)(1\,3)V = (1\,3\,2)V$.
 
-Three things show in the table. The four even cosets $V$, $(1\,2\,3)V$, $(1\,3\,2)V$ make up $A_4$, and the two cosets of $3$-cycles are exactly the two classes of $3$-cycles of $A_4$ ([[grp.permutations.eg-class-splitting-a4]]). Each odd coset holds two transpositions and two $4$-cycles. And no row other than $V$ is a subgroup, since none contains $e$.
+Three things show in the table. The three even cosets $V$, $(1\,2\,3)V$, $(1\,3\,2)V$ make up $A_4$, and the two cosets of $3$-cycles are exactly the two classes of $3$-cycles of $A_4$ ([[grp.permutations.eg-class-splitting-a4]]). Each odd coset holds two transpositions and two $4$-cycles. And no row other than $V$ is a subgroup, since none contains $e$.
 
-<!-- unit: kind=example id=grp.permutations.eg-subgroups-of-s4-by-order check=script -->
+<!-- unit: kind=example id=grp.permutations.eg-subgroups-of-s4-by-order check=attacked,script -->
 **Example (the thirty subgroups of $S_4$).** Sorted by order:
 
 | order | number | the subgroups |
@@ -466,7 +466,7 @@ The count is $1 + 9 + 4 + 7 + 4 + 3 + 1 + 1 = 30$. The cyclic subgroups are coun
 
 So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ lacks one of order $6$. Every group of order less than $12$ has a subgroup of every order dividing its order (Exercise 16), so $A_4$, of order $12$, is a smallest group for which the converse of Lagrange's theorem fails; by Exercise 16(c) it is the only one of order $12$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-every-klein-four-in-s4-is-normal check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-every-klein-four-in-s4-is-normal check=attacked,script -->
 **False: "every subgroup of $S_4$ isomorphic to the Klein four-group is normal."**
 
 *Why it is tempting.* $V$ is a Klein four-group and is normal, and a subgroup isomorphic to it looks the same from inside.
@@ -475,7 +475,7 @@ So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ l
 
 *Where the argument fails.* Normality depends on how a subgroup sits in the group, not on its isomorphism type. $V$ is a union of classes of $S_4$; $W$ contains the transposition $(1\,2)$, whose class has six elements, and $W$ has room for only two of them.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-normal-in-normal-in-a4 check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-normal-in-normal-in-a4 check=attacked,script -->
 **False: "a normal subgroup of a normal subgroup of $A_4$ is normal in $A_4$."**
 
 *Why it is tempting.* Normality is a relation, and relations met early (inclusion, divisibility) are transitive.
@@ -484,7 +484,7 @@ So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ l
 
 *Where the argument fails.* Conjugation by an element $g$ of $A_4$ carries $V$ to itself, but only conjugation by elements of $V$ is known to carry $K$ to itself. Conjugation by $(1\,2\,3)$ is an automorphism of $V$ that permutes its three subgroups of order $2$ cyclically. The general statement is [[grp.cosets.false-normality-transitive]].
 
-<!-- unit: kind=false-statement id=grp.permutations.false-sn-maps-onto-s-n-minus-1 check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-sn-maps-onto-s-n-minus-1 check=attacked,script -->
 **False: "as $S_4$ maps onto $S_3$, so $S_5$ maps onto $S_4$."**
 
 *Why it is tempting.* $S_2$ maps onto $S_1$, $S_3$ maps onto $S_2$ by the sign, and $S_4$ maps onto $S_3$ by the action on the pairings. The pattern invites a guess.
@@ -493,7 +493,7 @@ So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ l
 
 *Where the argument fails.* The map $S_4 \to S_3$ comes from the normal subgroup $V$, which exists because three products of two disjoint transpositions, with $e$, are closed under products. For $n \ge 5$ the normal subgroups of $S_n$ are only $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]), so the only images of $S_n$ have order $n!$, $2$ or $1$.
 
-<!-- unit: kind=false-statement id=grp.permutations.false-even-order-has-index-two-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.permutations.false-even-order-has-index-two-subgroup check=attacked -->
 **False: "every group of even order has a subgroup of index $2$."**
 
 *Why it is tempting.* $S_n$ has $A_n$, $D_n$ has its rotations, every cyclic group of even order has one, and a group of even order has an element of order $2$ by Cauchy's theorem ([[grp.actions.cauchy]]), which looks like a start.
@@ -502,7 +502,7 @@ So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ l
 
 *Where the argument fails.* An element of order $2$ gives a subgroup of order $2$, not of index $2$. A subgroup of index $2$ must contain every square ([[grp.cosets.index-two-contains-squares]]), and in $A_4$ the squares are $e$ and the eight $3$-cycles, already nine of the twelve elements. The same statement is [[grp.cosets.false-even-order-has-index-two]]; it does hold for groups of order $2m$ with $m$ odd ([[grp.permutations.order-twice-odd]]).
 
-<!-- unit: kind=false-statement id=grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup check=attacked,script -->
 **False: "a union of conjugacy classes that contains $e$ and whose size divides the order of the group is a normal subgroup."**
 
 *Why it is tempting.* It is the converse of the counting half of [[grp.permutations.normal-iff-union-of-classes]], and for $S_4$ and $A_4$ every set that passed the arithmetic in Proof A turned out to be a subgroup.
@@ -513,7 +513,7 @@ So $S_4$ has a subgroup of every order dividing $24$, while its subgroup $A_4$ l
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Without using a formula for the size of a class, count the elements of $S_4$ of each cycle type by choosing their points. In particular show that $S_4$ has $6$ elements that are $4$-cycles and $3$ that are products of two disjoint transpositions. How many conjugacy classes does $S_4$ have? Which cycle types are even, and how many elements does $A_4$ have of each?
 
 <details>
@@ -535,7 +535,7 @@ Check: $1 + 6 + 8 + 6 + 3 = 24$. Two permutations are conjugate exactly when the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** (a) Compute the conjugates of $d_1$, $d_2$ and $d_3$ by $(1\,2)$ and by $(1\,2\,3\,4)$. Deduce that $V \trianglelefteq S_4$ without computing any other conjugate.
 (b) List the left cosets of $V$ in $A_4$. Which of them are conjugacy classes of $A_4$?
 
@@ -556,7 +556,7 @@ So conjugation by each of $g = (1\,2)$ and $g = (1\,2\,3\,4)$ carries $V$ onto $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** (a) Find the smallest normal subgroup of $S_4$ that contains $(1\,2)(3\,4)$. Is it the smallest subgroup of $S_4$ that contains $(1\,2)(3\,4)$?
 (b) Find the smallest normal subgroup of $S_4$ containing $(1\,2\,3)$, the one containing $(1\,2)$, and the one containing $(1\,2\,3\,4)$.
 (c) Find the smallest normal subgroup of $A_4$ that contains $(1\,2)(3\,4)$.
@@ -574,11 +574,11 @@ So conjugation by each of $g = (1\,2)$ and $g = (1\,2\,3\,4)$ carries $V$ onto $
 
 **Techniques.** [[tech.combine-all-conjugates]].
 
-**Where else.** The smallest normal subgroup containing a set is its normal closure, [[grp.cosets.normal-closure]], generated by all conjugates. For $n \ge 5$ the normal closure of any element of $A_n$ other than $e$ is $A_n$, which is [[grp.permutations.an-simple]]; in $S_4$ part (a) is the one place where it is smaller.
+**Where else.** The smallest normal subgroup containing a set is its normal closure, [[grp.cosets.normal-closure]], generated by all conjugates. For $n \ge 5$ the normal closure of any element of $A_n$ other than $e$ is $A_n$, which is [[grp.permutations.an-simple]]; in $S_4$ the non-identity even elements with smaller normal closure in $A_4$ are the double transpositions, as in parts (a) and (c).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find all normal subgroups of $S_3$, and all normal subgroups of the dihedral group $D_4 = \langle r, s \rangle$ of order $8$, where $r$ has order $4$, $s$ has order $2$ and $s r s^{-1} = r^{-1}$. How many does each group have?
 
 <details>
@@ -600,7 +600,7 @@ of sizes $1, 1, 2, 2, 2$. A normal subgroup has order dividing $8$ and equal to 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false? Give a reason or a witness for each.
 
 (a) $S_4$ has a normal subgroup of order $8$.
@@ -629,11 +629,11 @@ of sizes $1, 1, 2, 2, 2$. A normal subgroup has order dividing $8$ and equal to 
 
 **Techniques.** [[tech.conjugate-by-relabelling]], in (c).
 
-**Where else.** Statement (e) is the statement that every subgroup of order $3$ is maximal in $A_4$, used in [[grp.cosets.false-maximal-has-prime-index]]; statement (d) for $S_n$ is [[grp.permutations.centre-of-sn]].
+**Where else.** Statement (e), together with the list of subgroups, gives maximality of every subgroup of order $3$ in $A_4$, used in [[grp.cosets.false-maximal-has-prime-index]]; statement (d) for $S_n$ with $n \ge 3$ is [[grp.permutations.centre-of-sn]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Let $\varphi : S_4 \to \operatorname{Sym}(\Pi)$ send a permutation to the permutation it induces on the three pairings $\pi_1, \pi_2, \pi_3$.
 
 (a) Write $\varphi(\sigma)$ in cycle notation on $\pi_1, \pi_2, \pi_3$ for $\sigma = (1\,3)$, $(1\,2\,3\,4)$, $(2\,4)$, $(1\,4\,2)$.
@@ -654,7 +654,7 @@ of sizes $1, 1, 2, 2, 2$. A normal subgroup has order dividing $8$ and equal to 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.07 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.07 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $P$ be the set of $\sigma \in S_4$ that carry the pairing $\pi_1 = 12 \mid 34$ to itself. The following proof that $P = V \cup (1\,2)V$ has one step missing. Supply it, with its reason.
 
 1. $P$ is the stabiliser of $\pi_1$ for the action of $S_4$ on the three pairings, so it is a subgroup of $S_4$.
@@ -676,7 +676,7 @@ Without step 3, step 5 shows only that $P$ has at least $8$ elements. With it, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims that $S_4$ has no subgroup of order $6$. Its conclusion is false, so some step is wrong. Which step, and why?
 
 1. Suppose $H \le S_4$ and $|H| = 6$.
@@ -699,7 +699,7 @@ Without step 3, step 5 shows only that $P$ has at least $8$ elements. With it, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, in the right order, prove that $A_4$ has no subgroup of order $6$. Two lines do not belong. Give the order of the others.
 
 - A. These four $3$-cycles fix four different points, so they are distinct; their inverses are four further $3$-cycles in $H$, distinct from one another and from the first four, since the inverse of a $3$-cycle fixes the same point and is a different $3$-cycle.
@@ -722,11 +722,11 @@ D is false: Lagrange's theorem says the order of an element divides $|H|$, not t
 
 **Techniques.** [[tech.conjugate-by-relabelling]].
 
-**Where else.** Moving the fixed point of a $3$-cycle around by conjugation is also how all $3$-cycles are shown conjugate in $A_n$ for $n \ge 5$ ([[grp.permutations.three-cycles-conjugate-in-an]]); the four proofs of the same theorem are compared after Proof D of [[grp.permutations.a4-no-subgroup-of-order-6]].
+**Where else.** For $n \ge 5$, one conjugates between $3$-cycles in $A_n$ by relabelling the ordered support triple. If the relabelling is odd, composing it with the transposition of two letters outside the target support makes it even without changing the conjugate ([[grp.permutations.three-cycles-conjugate-in-an]]); the four proofs of the same theorem are compared after Proof D of [[grp.permutations.a4-no-subgroup-of-order-6]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** For each, find a subgroup of $S_4$ with the stated property, or show that none exists.
 
 (a) A subgroup of order $6$ that contains $(1\,2)(3\,4)$.
@@ -753,7 +753,7 @@ D is false: Lagrange's theorem says the order of an element divides $|H|$, not t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.11 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.11 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 11.** Count the homomorphisms (not only the surjective ones)
 
 (a) from $S_4$ to $C_2$; (b) from $S_4$ to $C_3$; (c) from $A_4$ to $C_3$; (d) from $A_4$ to $C_2$; (e) from $S_4$ to $S_3$.
@@ -773,15 +773,15 @@ The kernel of a homomorphism $f$ out of a group $G$ is a normal subgroup $K$, an
 
 (d) The kernel has index $1$ or $2$, and $A_4$ has no subgroup of index $2$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). Only the trivial one: $1$.
 
-(e) Kernel $S_4$: $1$. Kernel $A_4$: an injective homomorphism from $S_4/A_4$, of order $2$, to $S_3$ sends the non-identity coset to an element of order $2$: one of the $3$ transpositions. So $3$. Kernel $V$: $S_4/V \cong S_3$, and the injective homomorphisms from a group of order $6$ to $S_3$ are isomorphisms, as many as the automorphisms of $S_3$. An automorphism of $S_3$ permutes the three transpositions, the elements of order $2$, and is determined by what it does to them, since they generate $S_3$; so there are at most $3! = 6$. Conjugation by each of the $6$ elements of $S_3$ is an automorphism, and these are different because only $e$ is central in $S_3$; so there are exactly $6$ ([[grp.homs.automorphism-group]]). So $6$. Kernel $\lbrace e \rbrace$ would need an image of order $24$. Total $1 + 3 + 6 = 10$.
+(e) Kernel $S_4$: $1$. Kernel $A_4$: an injective homomorphism from $S_4/A_4$, of order $2$, to $S_3$ sends the non-identity coset to an element of order $2$: one of the $3$ transpositions. So $3$. Kernel $V$: $S_4/V \cong S_3$, and the injective homomorphisms from this quotient to $S_3$ are isomorphisms. Their number equals the number of automorphisms of $S_3$. An automorphism of $S_3$ permutes the three transpositions, the elements of order $2$, and is determined by what it does to them, since they generate $S_3$; so there are at most $3! = 6$. Conjugation by each of the $6$ elements of $S_3$ is an automorphism, and these are different because only $e$ is central in $S_3$; so there are exactly $6$ ([[grp.homs.automorphism-group]]). So $6$. Kernel $\lbrace e \rbrace$ would need an image of order $24$. Total $1 + 3 + 6 = 10$.
 
 **Techniques.** [[tech.list-the-possible-kernels]].
 
-**Where else.** [[grp.permutations.sign-is-unique]] is part (a) for every $S_n$; the same count for maps to abelian groups is done through the abelianisation in [[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]].
+**Where else.** [[grp.permutations.sign-is-unique]] is part (a) for $S_n$ with $n \ge 2$; the same count for maps to abelian groups is done through the abelianisation in [[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.12 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.12 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 12.** Two subgroups $H, K$ of a group $G$ are conjugate if $K = g H g^{-1}$ for some $g \in G$. Using the thirty subgroups of $S_4$ listed in [[grp.permutations.eg-subgroups-of-s4-by-order]], sort them into conjugacy classes of subgroups. For one subgroup in each class, find its normaliser in $S_4$ and check that the size of the class is the index of the normaliser. Then do the same for the ten subgroups of $A_4$, with conjugation by elements of $A_4$.
 
 <details>
@@ -807,7 +807,7 @@ The class sizes add up to $1 + 6 + 3 + 4 + 3 + 1 + 3 + 4 + 3 + 1 + 1 = 30$. $A_4
 
 *Method.* Conjugation by $g$ relabels the elements of $H$ ([[grp.permutations.conjugation-relabels]]), so conjugate subgroups contain elements of the same cycle types; and $S_4$ acts by conjugation on its subgroups, with the stabiliser of $H$ equal to $N_{S_4}(H)$, so the class of $H$ has $[S_4 : N_{S_4}(H)]$ members ([[grp.cosets.normaliser]], [[grp.actions.orbit-stabiliser]]).
 
-*Classes.* Subgroups generated by elements of one cycle type are conjugate, since the generators are; this gives the classes of $\langle (1\,2) \rangle$ (six), $\langle d_1 \rangle$ (three), $\langle (1\,2\,3) \rangle$ (four) and $\langle (1\,2\,3\,4) \rangle$ (three). The three subgroups of the form $W$ are conjugate, since a relabelling carries any pairing to any other; so are the four point stabilisers and the three pairing stabilisers. $V$, $A_4$ and $S_4$ are normal. Different rows contain different cycle types or have different orders, so they are not conjugate.
+*Classes.* Cyclic subgroups whose chosen generators have the same cycle type are conjugate, since the generators are; this gives the classes of $\langle (1\,2) \rangle$ (six), $\langle d_1 \rangle$ (three), $\langle (1\,2\,3) \rangle$ (four) and $\langle (1\,2\,3\,4) \rangle$ (three). The three subgroups of the form $W$ are conjugate, since a relabelling carries any pairing to any other; so are the four point stabilisers and the three pairing stabilisers. $V$, $A_4$ and $S_4$ are normal. Different rows contain different cycle types or have different orders, so they are not conjugate.
 
 *Normalisers.* $g$ normalises $\langle (1\,2) \rangle$ exactly when $g (1\,2) g^{-1} = (g(1)\,g(2))$ is $(1\,2)$, that is, when $g$ maps the set with elements $1, 2$ to itself: these are the four elements of $W$. $g$ normalises $\langle (1\,2\,3) \rangle$ exactly when $(g(1)\,g(2)\,g(3))$ is $(1\,2\,3)$ or $(1\,3\,2)$, that is, when $g$ maps the set with elements $1, 2, 3$ to itself, which is when $g(4) = 4$. For the other rows the class size is known from the sorting above, so the normaliser has order $24$ divided by it, and it remains to exhibit a subgroup of that order that normalises $H$. The stabiliser of $\pi_1$ normalises $\langle d_1 \rangle$, because $\sigma d_1 \sigma^{-1} = d_1$ exactly when $\sigma$ fixes $\pi_1$ (the pair). It also normalises $W$: it is $V \cup (1\,2)V$, it contains $(1\,2) \in W$, and conjugating $(1\,2)$ by $d_1, d_2, d_3$ gives $(1\,2), (3\,4), (3\,4)$, so $V$ normalises $W$. The stabiliser of $\pi_2$, which is $V \cup (1\,3)V$, normalises $\langle (1\,2\,3\,4) \rangle$: conjugating $(1\,2\,3\,4)$ by $d_1, d_2, d_3$ and by $(1\,3)$ relabels it as $(2\,1\,4\,3)$, $(3\,4\,1\,2)$, $(4\,3\,2\,1)$ and $(3\,2\,1\,4)$, each equal to $(1\,2\,3\,4)$ or its inverse $(1\,4\,3\,2)$. The point stabilisers have $4$ conjugates and the pairing stabilisers $3$, so each is a subgroup of order $6$ or $8$ whose normaliser has order $6$ or $8$, and it is its own normaliser.
 
@@ -819,7 +819,7 @@ The class sizes add up to $1 + 6 + 3 + 4 + 3 + 1 + 3 + 4 + 3 + 1 + 1 = 30$. $A_4
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Prove that $S_4$ has exactly three subgroups of order $8$, that they are the stabilisers of the three pairings, and that the intersection of the three is $V$.
 
 <details>
@@ -839,7 +839,7 @@ The three subgroups are conjugate, since the pairings form one orbit and stabili
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For $\sigma \in S_4$ let $c_\sigma : V \to V$ be $c_\sigma(v) = \sigma v \sigma^{-1}$. Prove that $\sigma \mapsto c_\sigma$ is a homomorphism from $S_4$ onto the automorphism group $\operatorname{Aut}(V)$, that $\operatorname{Aut}(V) \cong S_3$, and that the kernel is $V$. Conclude that $S_4/V \cong \operatorname{Aut}(V)$.
 
 <details>
@@ -861,7 +861,7 @@ This is the action of the pair, Case 2, written as a map into $\operatorname{Aut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.15 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.15 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 15.** The groups of order $12$ are $C_{12}$, $C_6 \times C_2$, $A_4$, the dihedral group $D_6$ of the twelve symmetries of a regular hexagon, and the dicyclic group $\mathrm{Dic}_3$, whose elements are $a^i x^j$ with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$, where $a$ has order $6$, $x^2 = a^3$ and $x a x^{-1} = a^{-1}$ ([[grp.classification.order-12]], [[grp.zoo.dic3]]). For each, count the elements of each order. Which of the counts tell $A_4$ apart from all the others?
 
 <details>
@@ -893,7 +893,7 @@ Each row adds up to $12$. Since the five rows are different, the count of elemen
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.16 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.permutations.s4-and-a4.16 form=explore marking=judged level=4 check=attacked -->
 **Exercise 16.** Call a finite group *full* if it has a subgroup of every order that divides its order.
 
 (a) Show that every group of order less than $12$ is full.
@@ -910,7 +910,7 @@ Each row adds up to $12$. Since the five rows are different, the count of elemen
 
 (c) Four of the five are full. Each has subgroups of orders $1$ and $12$, of orders $2$ and $3$ by Cauchy's theorem, and of order $4$, a Sylow $2$-subgroup ([[grp.sylow.existence]]). For order $6$: $C_{12}$ has $\langle g^2 \rangle$ for a generator $g$; $C_6 \times C_2$ has $C_6 \times \lbrace e \rbrace$; $D_6$ has its rotations; $\mathrm{Dic}_3$ has $\langle a \rangle$. $A_4$ has none. So $A_4$ is the only group of order $12$ that is not full, and with (a) it is a smallest group that is not full.
 
-(d) *Condition.* If $|G| = 2m$ with $m$ odd, then $G$ has a subgroup of index $2$: Cauchy's theorem gives an element of order $2$, and [[grp.permutations.order-twice-odd]], with $a = 1$, gives the subgroup, consisting of the $g$ whose left multiplication is an even permutation of $G$. *Test.* $12 = 4 \cdot 3$ is not of this form, so the condition does not apply to $A_4$, consistent with its having no subgroup of index $2$. *What $A_4$ shows.* "$m$ odd" cannot be weakened to "$|G|$ even", nor to "$|G| = 4m$ with $m$ odd": $A_4$ has order $4 \cdot 3$.
+(d) *Condition.* If $|G| = 2m$ with $m$ odd, then $G$ has a subgroup of index $2$: Cauchy's theorem gives an element of order $2$, and [[grp.permutations.order-twice-odd]], with $a = 1$, gives the subgroup, consisting of the $g$ whose left multiplication is an even permutation of $G$. *Test.* $12 = 4 \cdot 3$ is not of this form, so the condition does not apply to $A_4$, consistent with its having no subgroup of index $2$. *What $A_4$ shows.* Even order alone does not suffice, even when multiples of eight are excluded: $A_4$ has order $4 \cdot 3$.
 
 *What else a reader might find.* Fullness is not inherited by subgroups, by (b), and not by order alone: $S_4$ is full and the group $SL_2(\mathbb{F}_3)$ of $2 \times 2$ matrices of determinant $1$ over the field with three elements, also of order $24$, is not. Its elements are $1$ of order $1$, the matrix $-I$ of order $2$, $6$ of order $4$, $8$ of order $3$ and $8$ of order $6$. A subgroup of index $2$ would contain every square, hence $-I$ (the square of each element of order $4$) and the $8$ elements of order $3$ (each is the square of its own square); and with $x$ and $-I$ it contains $-x$, and for $x$ of order $3$ the elements $-x$ are the $8$ elements of order $6$. That is $1 + 1 + 8 + 8 = 18 > 12$ elements. A reader might also find that every finite abelian group is full ([[grp.abelian.converse-of-lagrange]]).
 
@@ -958,18 +958,30 @@ Each row adds up to $12$. Since the five rows are different, the count of elemen
 
 **[[tech.search-the-small-groups-first]] and [[tech.ask-for-the-converse]].** Exercise 16 asks for the converse of Lagrange's theorem and tests it on every group of order up to $12$. Where else: [[grp.cosets.false-converse-of-lagrange]]; [[grp.abelian.converse-of-lagrange]].
 
-Two moves in this lesson have no registered technique. *A subgroup of index $2$ contains every square* (Proof A of [[grp.permutations.a4-no-subgroup-of-order-6]], the false statement about groups of even order, Exercise 16(d)); and *intersect two normal subgroups and count* (Proof C, Exercises 10 and 13, which intersect with $A_4$). Exercises 8 and 10 use no registered technique and say what they use instead.
+Two moves in this lesson have no registered technique. *A subgroup of index $2$ contains every square* (Proof A of [[grp.permutations.a4-no-subgroup-of-order-6]], the false statement about groups of even order, Exercise 16(d)); and *intersect with a normal subgroup and count* (Proof C and Exercises 10 and 13). In Proof C both subgroups are normal, so their intersection is also normal in the ambient group. Exercises 8 and 10 use no registered technique and say what they use instead.
 
 ## Connections
 
 - **What the lesson uses.** The class sizes of $S_4$ ([[grp.permutations.eg-conjugacy-classes-of-s4]]) and of $A_4$ ([[grp.permutations.eg-class-splitting-a4]]), where the eight $3$-cycles split into two classes of $A_4$; the generators of $S_4$ and $A_4$ ([[grp.permutations.generators-of-sn]], [[grp.permutations.an-generated-by-3-cycles]]); and from other clusters the description of normal subgroups by classes ([[grp.cosets.normal-union-of-classes]]), the index-two facts ([[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]]), the product formula and the first isomorphism theorem.
-- **What uses it.** [[grp.cosets.false-converse-of-lagrange]] takes its witness from [[grp.permutations.a4-no-subgroup-of-order-6]]. Composition series of $S_4$, through the chain $\lbrace e \rbrace < V < A_4 < S_4$, and the solvability of $S_4$ start from [[grp.permutations.normal-subgroups-of-s4]]. The next lesson, [[grp.permutations.a5-simple]], runs the same arithmetic of class sizes for $A_5$ and finds nothing.
+- **What uses it.** [[grp.cosets.false-converse-of-lagrange]] takes its witness from [[grp.permutations.a4-no-subgroup-of-order-6]]. The composition series $\lbrace e \rbrace < \langle d_1 \rangle < V < A_4 < S_4$ and the solvability of $S_4$ start from [[grp.permutations.normal-subgroups-of-s4]]. The next lesson, [[grp.permutations.a5-simple]], runs the same arithmetic of class sizes for $A_5$ and finds nothing.
 - **What it contrasts with.** For $n \ge 5$ the normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]); $S_4$ has the extra $V$, which is why $S_4$ maps onto $S_3$ and $S_5$ does not map onto $S_4$ ([[grp.permutations.false-sn-maps-onto-s-n-minus-1]]). $A_4$ is not simple while $A_5$ is ([[grp.permutations.a5-simple]]). Every prime divisor of a group's order is the order of a subgroup ([[grp.actions.cauchy]]), but the composite divisor $6$ of $12$ is not, in $A_4$.
 - **The same results elsewhere.** The data sheets of $A_4$ and $S_4$ in the zoo cluster contain the same facts with some of the same proofs: [[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-normal-subgroups]], [[grp.zoo.s4-quotient-by-v4]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-subgroups]]. This lesson proves them from the permutation side, with several proofs each, and is the one the permutations route relies on.
-- **What it is easily confused with.** Normality is not an isomorphism invariant ([[grp.permutations.false-every-klein-four-in-s4-is-normal]]) and not transitive ([[grp.permutations.false-normal-in-normal-in-a4]]); a union of classes of a good size need not be a subgroup ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]); a group of even order need not have a subgroup of index $2$ ([[grp.permutations.false-even-order-has-index-two-subgroup]]).
+- **What it is easily confused with.** The abstract isomorphism type of a subgroup does not determine its normality in a given ambient group ([[grp.permutations.false-every-klein-four-in-s4-is-normal]]) and normality is not transitive ([[grp.permutations.false-normal-in-normal-in-a4]]); a union of classes of a good size need not be a subgroup ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]); a group of even order need not have a subgroup of index $2$ ([[grp.permutations.false-even-order-has-index-two-subgroup]]).
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No unit is marked `attacked` and none is disputed.
+**Attack, 10 December 2026.** An independent reviewer examined all 44 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the subgroup lists, witnesses and finite exercise calculations. The main statements and numerical exercise answers held. The following objections were resolved.
+
+1. The proof by an action on three objects requires image $S_3$. A sign action can have image of order two.
+2. Proof B now identifies the kernel and image of the pairing action in addition to the abstract quotient.
+3. There are three even cosets of $V$.
+4. The normal-subgroup proof comparison now specifies the finite class-size method and the non-trivial normal subgroup in $A_n$.
+5. The proof comparison for order six now records the exact index-two conclusion and the finite counting criterion.
+6. Exercise 9 now gives an even relabelling of the ordered support for the claim about $A_n$.
+7. Exercise 11 specifies the quotient $S_3$ in counting embeddings and the range $n \ge 2$ for the sign count.
+8. Exercise 12 restricts the cyclic subgroup argument to one chosen generator of each subgroup.
+9. Exercise 16 records what the order-twelve example actually refutes.
+10. The intersection count needs one normal subgroup. The two-normal-subgroup argument is the special case used in Proof C.
+11. Exercises 3 and 5 specify the exceptional cycle type and the range for a trivial centre. The Connections give a composition series with the step inside $V$ and distinguish abstract subgroup type from normality in an ambient group. Independent computations are in `lessons/audit/cas/sage/permutations-09.py`.
 
 **Script.** `checks/s4_a4.py` builds $S_4$, $A_4$ and $S_5$ as permutations composed right to left, lists every subgroup of $S_4$ and of $A_4$ by closing sets of generators, and asserts the concrete claims of the units marked `script`: the two tables of the pair and the kernel $V$; the multiplication, normality, evenness and point action of $V$; the lists of normal subgroups of $S_4$ and $A_4$, the class sizes and the sums of class sizes used in Proof A, and that $V$ is normal in $A_4$ and neither trivial nor all of $A_4$; the homomorphism to the symmetric group of the pairings, its kernel, the complement $S$ and the unique factorisation $vs$, and $A_4/V$ of order $3$; that $A_4$ has no subgroup of order $6$, that every $3$-cycle is the square of its inverse, and the class-size sums of Proof B; the ten subgroups of $A_4$ and which are normal; the six cosets of $V$ with their elements and actions; the thirty subgroups of $S_4$ by order and description; the witnesses of four false statements (the subgroup $W$, the chain through $\langle d_1 \rangle$, the $24$ conjugate $5$-cycles and the $5$-cycles as the only elements of order $5$ in $S_5$, the set of $40$ elements of $S_5$ and the product $(2\,4\,5)$); and the answers to Exercises 1 to 8 and 10 to 15, including the count of homomorphisms by brute force, the classes of subgroups with their normalisers, the three subgroups of order $8$, conjugation onto $\operatorname{Aut}(V)$, the element orders of models of the five groups of order $12$, and the element orders of $SL_2(\mathbb{F}_3)$ quoted in Exercise 16. The statements of the theorem on unions of classes, of the false statement about groups of even order, the proofs marked `none`, and Exercises 9 and 16 contain general arguments that no script checks.

@@ -118,7 +118,7 @@ connections:
     reason: A group with a cyclic normal subgroup A and cyclic quotient of order p is an extension with cyclic quotient; the data (r, s) with s fixed by the action, taken up to the change s -> s + c sigma, is the description of such extensions given there.
 checks:
   scripts: [checks/cyclic_maximal_subgroup.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # p-groups with a cyclic subgroup of index p
@@ -129,7 +129,7 @@ Names. $D_m$ is the dihedral group of order $2m$, so the dihedral group of order
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-d8-and-q16 check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-d8-and-q16 check=attacked,script -->
 **Two groups of order $16$ around a cyclic group of order $8$.**
 
 *Case 1: $D_8$, the symmetries of a regular octagon.* Let $x$ be the rotation through one eighth of a turn and $y$ a reflection ([[grp.zoo.dn]]). The rotations $e, x, \dots, x^7$ form a cyclic subgroup $\langle x \rangle$ of order $8$, the other eight symmetries are the reflections $x^c y$ with $0 \le c \le 7$, and
@@ -163,13 +163,13 @@ No other choice of the outside element helps. The outside elements are the $x^c 
 
 In both groups $x^a$ commutes with $y$ exactly when $x^a = x^{-a}$, that is $a \in \lbrace 0, 4 \rbrace$, and no element $x^a y$ commutes with $x$ (it conjugates $x$ to $x^{-1} \ne x$). So the centre is $\lbrace e, x^4 \rbrace$ in both. In the quotient by the centre the image of $x$ has order $4$, the image of $y$ inverts it and has square the identity (in $Q_{16}$ because $y^2 = x^4$ is now trivial): both quotients are $D_4$.
 
-Two questions remain, and this lesson answers them. Which other actions on $\langle x \rangle$ can an outside element have, when $\langle x \rangle$ has order $p^{n-1}$? An outside element of a group of order $p^n$ acts by $x \mapsto x^r$ with $r^p \equiv 1$, so this is a question about the units modulo $p^{n-1}$. And for each action, when can the outside element be corrected so that its $p$-th power is $e$? For $x \mapsto x^{-1}$ it cannot; for every other action it can.
+Two questions remain, and this lesson answers them. Which other actions on $\langle x \rangle$ can an outside element have, when $\langle x \rangle$ has order $p^{n-1}$? An outside element of a group of order $p^n$ acts by $x \mapsto x^r$ with $r^p \equiv 1$, so this is a question about the units modulo $p^{n-1}$. And for each action, when can the outside element be corrected so that its $p$-th power is $e$? For inversion the outside elements all have the same square, so the extension splits exactly when that square is already $e$. For the other non-trivial actions an outside element with $p$-th power $e$ always exists.
 
 </details>
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.pgroups.units-mod-prime-power check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.units-mod-prime-power check=attacked,script -->
 **Theorem (the units modulo a prime power).** Let $m \ge 1$ and write $U(p^m)$ for the group of units of the ring $\mathbb{Z}/p^m$ under multiplication ([[grp.zoo.units-mod-n]]); it has $p^{m-1}(p-1)$ elements, the residues prime to $p$.
 
 1. *The key congruences.* If $p$ is odd, then $(1 + p)^{p^j} \equiv 1 + p^{j+1} \pmod{p^{j+2}}$ for every $j \ge 0$. For $p = 2$, $\ 5^{2^j} \equiv 1 + 2^{j+2} \pmod{2^{j+3}}$ for every $j \ge 0$.
@@ -184,7 +184,7 @@ Two questions remain, and this lesson answers them. Which other actions on $\lan
 
 In the rest of the lesson the theorem is applied with modulus $N = p^{n-1}$, that is with $m = n - 1$: the exponents $p^{m-1}$ and $2^{m-1}$ become $p^{n-2}$ and $2^{n-2}$.
 
-<!-- unit: kind=theorem id=grp.pgroups.cyclic-index-p-normal-form check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.cyclic-index-p-normal-form check=attacked -->
 **Theorem (a cyclic subgroup of index $p$: data, normal form, existence).** Let $n \ge 2$ and $N = p^{n-1}$.
 
 1. *Data.* Let $G$ be a group of order $p^n$, let $x \in G$ have order $N$ and let $y \in G$ lie outside $\langle x \rangle$. Then $\langle x \rangle$ is normal in $G$, and there are integers $r$ and $s$, unique modulo $N$, with
@@ -207,14 +207,14 @@ In the rest of the lesson the theorem is applied with modulus $N = p^{n-1}$, tha
 
 So a group of order $p^n$ with a cyclic subgroup of index $p$ is determined, up to isomorphism, by one admissible pair of numbers; but different admissible pairs can give isomorphic groups, because the pair $(x, y)$ can be chosen in many ways. Part 5 says how the data changes when $y$ is replaced by $x^c y$ or by $y^j$. The classification consists of using these two changes to reach a shortest list.
 
-<!-- unit: kind=definition id=grp.pgroups.modular-group check=script -->
+<!-- unit: kind=definition id=grp.pgroups.modular-group check=attacked,script -->
 **Definition (the modular group $M_{p^n}$).** Let $n \ge 3$, and $n \ge 4$ if $p = 2$. The pair $(1 + p^{n-2},\ 0)$ is admissible: by the binomial theorem $(1 + p^{n-2})^p = 1 + p \cdot p^{n-2} + \cdots$, where every later term is divisible by $p^{2(n-2)}$, and $2(n-2) \ge n - 1$ because $n \ge 3$. The *modular group* $M_{p^n}$ is the group of order $p^n$ with a pair $(x, y)$ with this data:
 
 $$M_{p^n}: \qquad \lvert x \rvert = p^{n-1}, \qquad y \notin \langle x \rangle, \qquad y x y^{-1} = x^{1 + p^{n-2}}, \qquad y^p = e .$$
 
 It exists and is unique up to isomorphism by parts 4 and 3 of [[grp.pgroups.cyclic-index-p-normal-form]]. Since $y^p = e$ and $y \notin \langle x \rangle$, the subgroup $\langle y \rangle$ has order $p$ and meets $\langle x \rangle$ only in $e$, so $M_{p^n}$ is the semidirect product $\langle x \rangle \rtimes \langle y \rangle \cong C_{p^{n-1}} \rtimes C_p$ ([[grp.products.internal-semidirect-product]]) in which a generator of $C_p$ acts by $x \mapsto x^{1 + p^{n-2}}$. It is not abelian, because $1 + p^{n-2} \not\equiv 1 \pmod{p^{n-1}}$. For $n = 3$ and $p$ odd it is the group $C_{p^2} \rtimes C_p$ of [[grp.pgroups.order-p-cubed-models]]. For $p = 2$ and $n = 3$ the same recipe gives nothing new ([[grp.pgroups.false-four-families-at-order-8]]), which is why $n \ge 4$ is required there.
 
-<!-- unit: kind=definition id=grp.pgroups.dihedral-quaternion-semidihedral check=script -->
+<!-- unit: kind=definition id=grp.pgroups.dihedral-quaternion-semidihedral check=attacked,script -->
 **Definition (dihedral, generalised quaternion and semidihedral $2$-groups).** Let $p = 2$, so $N = 2^{n-1}$. Each of the following pairs is admissible, and each group is the group of order $2^n$ with a pair $(x, y)$ with the data shown; it exists and is unique up to isomorphism by [[grp.pgroups.cyclic-index-p-normal-form]].
 
 - *Dihedral*, $n \ge 3$: $D_{2^{n-1}}$ has data $(-1, 0)$, that is $y x y^{-1} = x^{-1}$ and $y^2 = e$. It is the group of symmetries of a regular polygon with $2^{n-1}$ sides, with $x$ a rotation through $1/2^{n-1}$ of a turn and $y$ a reflection ([[grp.zoo.dn]]).
@@ -223,7 +223,7 @@ It exists and is unique up to isomorphism by parts 4 and 3 of [[grp.pgroups.cycl
 
 The element $z = x^{2^{n-2}}$, the only involution of $\langle x \rangle$, appears in all of them; in $Q_{2^n}$ it is $y^2$.
 
-<!-- unit: kind=theorem id=grp.pgroups.cyclic-maximal-subgroup check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.cyclic-maximal-subgroup check=attacked,script -->
 **Theorem ($p$-groups with a cyclic subgroup of index $p$).** Let $G$ be a non-abelian group of order $p^n$ that has a cyclic subgroup of index $p$. Then $n \ge 3$, and:
 
 - if $p$ is odd, $G \cong M_{p^n}$;
@@ -241,7 +241,7 @@ Conversely, each group named is a non-abelian group of order $p^n$ with a cyclic
 
 Where the hypotheses are used: that $\lvert G \rvert$ is a prime power makes the cyclic subgroup normal and brings in the units modulo a prime power, whose short list of elements of order $p$ is the heart of the proof; without it the list is longer ([[grp.pgroups.false-index-two-cyclic-outside-2-groups]]). The abelian groups with a cyclic subgroup of index $p$ are $C_{p^n}$ and $C_{p^{n-1}} \times C_p$ (Exercise 14).
 
-<!-- unit: kind=theorem id=grp.pgroups.two-groups-of-maximal-class-data check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.two-groups-of-maximal-class-data check=attacked,script -->
 **Theorem (the four families of $2$-groups: involutions, centre, derived subgroup).** Let $n \ge 4$, let $G$ be one of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ with its pair $(x, y)$, and put $z = x^{2^{n-2}}$. The elements outside $\langle x \rangle$ are the $x^c y$ with $0 \le c < 2^{n-1}$, and:
 
 | | $D_{2^{n-1}}$ | $Q_{2^n}$ | $SD_{2^n}$ | $M_{2^n}$ |
@@ -254,9 +254,9 @@ Where the hypotheses are used: that $\lvert G \rvert$ is a prime power makes the
 
 For $n = 3$ the columns for $D_4$ and $Q_8$ hold as written (with $z = x^2$, $5$ involutions against $1$, and $Z(G) = G' = \lbrace e, x^2 \rbrace$).
 
-The first three families have a centre of order $2$ and a quotient $G/G'$ of order $4$, the least that a non-abelian $2$-group can have; these are $2$-groups *of maximal class* (their nilpotency class is $n - 1$, the largest possible for order $2^n$; see [[grp.nilpotent.dihedral-nilpotent]]). That they are the only $2$-groups of maximal class is true but is not proved in this lesson. The modular group is at the other extreme: its centre has index $4$ and its derived subgroup has order $2$.
+The first three families have a centre of order $2$ and a quotient $G/G'$ of order $4$, the least that a non-abelian $2$-group can have; these are $2$-groups *of maximal class* (their nilpotency class is $n - 1$, the largest possible for order $2^n$. In each family $G' = \langle x^2 \rangle$, and taking the commutator subgroup $[\langle x^{2^i} \rangle,G]$ gives $\langle x^{2^{i+1}} \rangle$, because $r-1$ is twice an odd number. See [[grp.nilpotent.dihedral-nilpotent]]). That they are the only $2$-groups of maximal class is true but is not proved in this lesson. The modular group is at the other extreme: its centre has index $4$ and its derived subgroup has order $2$.
 
-<!-- unit: kind=theorem id=grp.pgroups.modular-group-properties check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.modular-group-properties check=attacked,script -->
 **Theorem (the modular group).** Let $M = M_{p^n}$ with its pair $(x, y)$, where $n \ge 3$, and $n \ge 4$ if $p = 2$. Put $w = x^{p^{n-2}}$, an element of order $p$.
 
 1. $[y, x] = w$, the derived subgroup is $M' = \langle w \rangle$ of order $p$, and the centre is $Z(M) = \langle x^p \rangle$, of order $p^{n-2}$ and index $p^2$. In particular $M' \le Z(M)$.
@@ -269,7 +269,7 @@ The restriction $n \ge 4$ for $p = 2$ is used in parts 2 to 4: the exponent $2a 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.cyclic-index-p-normal-form.proof-cosets-and-a-central-quotient of=grp.pgroups.cyclic-index-p-normal-form check=none -->
+<!-- unit: kind=proof id=grp.pgroups.cyclic-index-p-normal-form.proof-cosets-and-a-central-quotient of=grp.pgroups.cyclic-index-p-normal-form check=attacked -->
 **Proof of the normal-form theorem.**
 
 *Idea.* The $p$ cosets of $\langle x \rangle$ are represented by $e, y, \dots, y^{p-1}$, which gives the normal form; the two congruences come from letting $y^p$ act on $x$ and letting $y$ act on $y^p$. For existence, start from a semidirect product in which the outside element has too large an order, and divide by a central subgroup that forces $y^p = x^s$.
@@ -313,7 +313,7 @@ For the derived subgroup, $[y, x] = y x y^{-1} x^{-1} = x^{r-1}$. The subgroup $
 *Uses.* [[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$), [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct; part 5 by induction on $j$. Part 4 is a construction: the semidirect product $S$ handles the action, and the central quotient handles $y^p = x^s$, so associativity never has to be checked by hand.
 
-<!-- unit: kind=proof id=grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p of=grp.pgroups.units-mod-prime-power check=none -->
+<!-- unit: kind=proof id=grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p of=grp.pgroups.units-mod-prime-power check=attacked -->
 **Proof A of the theorem on units: expand powers of $1 + p$ and of $5$.**
 
 *Idea.* Raising $1 + p^{j+1}u$ to the power $p$ multiplies the "distance from $1$" by exactly $p$, because every other term of the binomial expansion is too divisible by $p$ to matter. This gives the exact order of $1 + p$, and of $5$ when $p = 2$. For odd $p$ a primitive root modulo $p$ supplies the part of order $p - 1$.
@@ -343,7 +343,7 @@ An element $(-1)^a 5^b$ has square $5^{2b}$, which is $1$ exactly when $5^b$ has
 *Uses.* [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.internal-direct-product]].
 *Packaging.* Induction on $j$ for part 1; then direct.
 
-<!-- unit: kind=proof id=grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one of=grp.pgroups.units-mod-prime-power check=none -->
+<!-- unit: kind=proof id=grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one of=grp.pgroups.units-mod-prime-power check=attacked -->
 **Proof B of the list of involutions modulo $2^m$: solve $r^2 \equiv 1$ directly.**
 
 *Idea.* $r^2 - 1 = (r - 1)(r + 1)$ is a product of two consecutive even numbers. Only one of them can be divisible by $4$, so that one must carry almost all of the power of $2$.
@@ -361,7 +361,7 @@ Conversely each is a solution: $(\pm 1 + 2^{m-1})^2 = 1 \pm 2^m + 2^{2m-2}$, and
 
 **Comparing the two proofs.** Proof A finds the whole structure of the unit group, by measuring exactly how far a power of $1 + p$ (or of $5$) is from $1$; it needs a primitive root modulo $p$ for the cyclicity when $p$ is odd. Proof B finds only the solutions of $r^2 \equiv 1$ modulo $2^m$, which is all that the classification below needs for $p = 2$, and it uses nothing but the factorisation of $r^2 - 1$. The same direct method works for odd $p$, and gives the solutions of $r^p \equiv 1 \pmod{p^m}$ without knowing that $U(p^m)$ is cyclic (Exercise 19). Proof A is the one that generalises: its part 1 is the computation behind the structure of $1 + p\mathbb{Z}_p$ in the $p$-adic integers, which lies outside group theory and is not pursued here.
 
-<!-- unit: kind=proof id=grp.pgroups.two-groups-of-maximal-class-data.proof-square-the-outside-elements of=grp.pgroups.two-groups-of-maximal-class-data check=none -->
+<!-- unit: kind=proof id=grp.pgroups.two-groups-of-maximal-class-data.proof-square-the-outside-elements of=grp.pgroups.two-groups-of-maximal-class-data check=attacked -->
 **Proof of the data of the four families.**
 
 *Idea.* By the power formula $(x^c y)^2 = x^{c(1 + r) + s}$, so everything is read off from $1 + r$, $r - 1$ and $s$ modulo $2^{n-1}$.
@@ -383,7 +383,7 @@ $$(x^c y)^2 = x^{c(1 + r) + s} .$$
 *Uses.* [[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
 *Packaging.* Direct, one family at a time.
 
-<!-- unit: kind=proof id=grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two of=grp.pgroups.modular-group-properties check=none -->
+<!-- unit: kind=proof id=grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two of=grp.pgroups.modular-group-properties check=attacked -->
 **Proof A of the properties of the modular group: commutators are central.**
 
 *Idea.* The commutator $[y, x] = w$ is central of order $p$, so the formula for $(uv)^p$ in a group with central commutators applies, and its correction term $w^{ab \cdot p(p-1)/2}$ disappears when $p$ is odd.
@@ -403,7 +403,7 @@ because $y^p = e$. If $p$ is odd, $p(p-1)/2$ is a multiple of $p$ and $w^p = e$,
 *Uses.* [[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.modular-group-properties.proof-sum-a-geometric-series of=grp.pgroups.modular-group-properties check=none -->
+<!-- unit: kind=proof id=grp.pgroups.modular-group-properties.proof-sum-a-geometric-series of=grp.pgroups.modular-group-properties check=attacked -->
 **Proof B of part 2: sum a geometric series in the exponent.**
 
 *Idea.* The power formula of the normal-form theorem holds for every action $x \mapsto x^r$; for $r = 1 + p^{n-2}$ the series $1 + \rho + \cdots + \rho^{p-1}$ can be summed.
@@ -421,7 +421,7 @@ $$(x^a y^b)^p = x^{a(1 + \rho + \cdots + \rho^{p-1})} = \begin{cases} x^{ap} & p
 
 **Comparing the two proofs of part 2.** Both move every $y$ to the right of every $x$ and count what this costs; they are one idea with two ways of keeping the books. Proof A books the cost as a power of the central commutator $w$, and shows where the prime $2$ differs: the exponent $p(p-1)/2$ is a multiple of $p$ only for odd $p$. It needs the commutators to be central, which holds in $M_{p^n}$ and fails in the dihedral, quaternion and semidihedral groups of order at least $16$ (their derived subgroup $\langle x^2 \rangle$ is not central). Proof B books the cost in the exponent of $x$ and works for every action; it is the computation that gave the squares in the other three families.
 
-<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup of=grp.pgroups.cyclic-maximal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup of=grp.pgroups.cyclic-maximal-subgroup check=attacked -->
 **Proof A of the classification (every such group is on the list): let an outside element act, then correct it.**
 
 *Idea.* Take a generator $x$ of the cyclic subgroup and any $y_0$ outside it, with data $(r, s)$. The theorem on units leaves one kind of $r$ for odd $p$ and three for $p = 2$. Replacing $y_0$ by a power changes $r$; replacing it by $x^c y_0$ changes $s$ by $c\sigma$. In every case except $r = -1$ this is enough to reach $s = 0$.
@@ -457,7 +457,7 @@ Take $c = -t$ and $y = x^{-t} y_1$. Then $(x, y)$ is a pair with data $(1 + p^{n
 *Uses.* [[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].
 *Packaging.* Direct, with a case split on $p$ and then on $r$.
 
-<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map of=grp.pgroups.cyclic-maximal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map of=grp.pgroups.cyclic-maximal-subgroup check=attacked -->
 **Proof B of the classification for odd $p$: the kernel of the $p$-th power map.**
 
 *Idea.* For odd $p$ the group has central commutators of order $p$, so $g \mapsto g^p$ is a homomorphism. Its image is the centre, of order $p^{n-2}$, so its kernel has $p^2$ elements, and only $p$ of them lie in the cyclic subgroup. An outside element of order $p$ therefore exists without any correction by a power of $x$.
@@ -475,7 +475,7 @@ Then $(x, y_1)$ is a pair with data $(r', 0)$; again $r' \equiv 1 + k'p^{n-2}$ w
 *Uses.* [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3, 5, 6), [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.p-th-power-map-class-two]] (the one place where $p$ odd is used), [[grp.homs.first-isomorphism]], [[grp.foundations.subgroups-of-cyclic]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre of=grp.pgroups.cyclic-maximal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre of=grp.pgroups.cyclic-maximal-subgroup check=attacked -->
 **Proof that the groups on the list are different: count involutions.**
 
 *Idea.* An isomorphism preserves the number of involutions and the order of the centre, and the families differ in both.
@@ -489,11 +489,11 @@ in the order dihedral, semidihedral, modular, quaternion; they are four differen
 *Uses.* [[grp.pgroups.two-groups-of-maximal-class-data]].
 *Packaging.* Direct.
 
-**Comparing the proofs of the classification.** Proofs A and B answer the same question, "is there an element of order $p$ outside $A$ acting in the standard way?", in different ways. Proof A changes $y_0$ to $x^c y_0$ and computes the new $p$-th power from the sum $\sigma$; it works for every prime, and it shows exactly when the correction is possible: the equation $c\sigma + s \equiv 0$ must be solvable, and for $r = -1$ it is not, because $\sigma = 0$. That is the origin of the quaternion groups. Proof B never computes $\sigma$: it counts the solutions of $g^p = e$ through a homomorphism. It is the proof of [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map]] one level up, and it explains the role of the prime $2$ from another side: for $p = 2$ the map $g \mapsto g^2$ is not a homomorphism on these groups ([[grp.pgroups.false-p-th-power-map-homomorphism]]), and the number of solutions of $g^2 = e$ is $2^{n-1} + 2$, $2$, $2^{n-2} + 2$ or $4$ according to the family. Proof A is the one that generalises to other normal subgroups and other quotients, where it becomes the study of extensions with a cyclic quotient ([[grp.extensions.h2-of-cyclic]]). The proof of distinctness is not a third proof of the same thing: listing the groups and telling them apart are separate tasks, and both are needed.
+**Comparing the proofs of the classification.** Proofs A and B answer the same question, "is there an element of order $p$ outside $A$ acting in the standard way?", in different ways. Proof A changes $y_0$ to $x^c y_0$ and computes the new $p$-th power from the sum $\sigma$; it works for every prime, and it shows exactly when the correction is possible: the equation $c\sigma + s \equiv 0$ must be solvable, and for $p = 2$ and $r = -1$ this reduces to $s \equiv 0$, because $\sigma = 0$. That is the origin of the quaternion groups. Proof B never computes $\sigma$: it counts the solutions of $g^p = e$ through a homomorphism. It is the proof of [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map]] one level up, and it explains the role of the prime $2$ from another side: for $p = 2$ the map $g \mapsto g^2$ is not a homomorphism on these groups ([[grp.pgroups.false-p-th-power-map-homomorphism]]), and the number of solutions of $g^2 = e$ is $2^{n-1} + 2$, $2$, $2^{n-2} + 2$ or $4$ according to the family. Proof A is the one that generalises to other normal subgroups and other quotients, where it becomes the study of extensions with a cyclic quotient ([[grp.extensions.h2-of-cyclic]]). The proof of distinctness is not a third proof of the same thing: listing the groups and telling them apart are separate tasks, and both are needed.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-four-groups-of-order-16-with-element-of-order-8 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-four-groups-of-order-16-with-element-of-order-8 check=attacked,script -->
 **Example (the four non-abelian groups of order $16$ with an element of order $8$).** Take $n = 4$, so $N = 8$ and $z = x^4$. The theorem gives four groups, with data $(r, s)$ modulo $8$ equal to $(7, 0)$, $(7, 4)$, $(3, 0)$, $(5, 0)$.
 
 | | $D_8$ | $Q_{16}$ | $SD_{16}$ | $M_{16}$ |
@@ -517,19 +517,19 @@ $$\langle x \rangle, \qquad \langle x^2, y \rangle, \qquad \langle x^2, xy \rang
 
 each of order $8$. The first is $C_8$. In the second, $(x^2, y)$ is a pair with $y x^2 y^{-1} = (x^2)^r$ and $y^2 = x^s$: for $D_8$ and $SD_{16}$, $r \equiv -1 \pmod 4$ and $y^2 = e$, giving $D_4$; for $Q_{16}$, $y^2 = x^4 = (x^2)^2$, giving $Q_8$; for $M_{16}$, $r \equiv 1 \pmod 4$, so the subgroup is abelian, and it is $\langle x^2 \rangle \times \langle y \rangle \cong C_4 \times C_2$. In the third, $(xy)^2 = x^{1 + r + s}$ by the power formula: this is $e$ in $D_8$ (giving $D_4$), $x^4$ in $Q_{16}$ and in $SD_{16}$ (giving $Q_8$ both times, since $xy$ inverts $x^2$), and $x^6$ in $M_{16}$, where $xy$ therefore has order $8$ and the subgroup is $\langle xy \rangle \cong C_8$. So the semidihedral group contains one maximal subgroup of each of the three kinds: cyclic, dihedral, quaternion.
 
-<!-- unit: kind=example id=grp.pgroups.eg-modular-groups-of-order-27-and-81 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-modular-groups-of-order-27-and-81 check=attacked,script -->
 **Example (the modular groups $M_{27}$ and $M_{81}$).** For $p = 3$ and $n = 3$: $M_{27}$ has $x$ of order $9$, $y$ of order $3$ and $y x y^{-1} = x^4$. This is the group $C_9 \rtimes C_3$ of [[grp.pgroups.order-p-cubed-models]]. Its centre is $\langle x^3 \rangle$, of order $3$, which is also its derived subgroup. By part 2 of [[grp.pgroups.modular-group-properties]], $(x^a y^b)^3 = x^{3a}$; for instance $(xy)^3 = x^{1 + 4 + 16}\, y^3 = x^{21} = x^3$, as the power formula gives directly. So the elements with cube $e$ are the nine elements $x^{3i} y^b$, and $M_{27}$ has $8$ elements of order $3$ and $18$ of order $9$, like $C_9 \times C_3$.
 
 For $n = 4$: $M_{81}$ has $x$ of order $27$, $y$ of order $3$ and $y x y^{-1} = x^{10}$. Its centre is $\langle x^3 \rangle$, of order $9$; its derived subgroup is $\langle x^9 \rangle$, of order $3$; it has $8$ elements of order $3$, $18$ of order $9$ and $54$ of order $27$, like $C_{27} \times C_3$. Its centre has index $9$, so every class outside the centre has $3$ elements ([[grp.pgroups.central-quotient-of-order-p-squared]]) and there are $9 + 72/3 = 33$ conjugacy classes.
 
-<!-- unit: kind=example id=grp.pgroups.eg-c4-by-c4-no-element-of-order-8 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-c4-by-c4-no-element-of-order-8 check=attacked,script -->
 **Non-example ($C_4 \rtimes C_4$ has no cyclic subgroup of index $2$).** Let $G$ be the semidirect product $\langle a \rangle \rtimes \langle b \rangle$ of two cyclic groups of order $4$ in which $b a b^{-1} = a^{-1}$ ([[grp.products.semidirect-product]]). It has order $16$ and is not abelian. The subgroup $\langle a, b^2 \rangle$ is abelian, because $b^2$ acts on $a$ as the square of inversion, and it is $C_4 \times C_2$ with elements of order at most $4$. Every element of $G$ is $a^i b^j$, and those outside $\langle a, b^2 \rangle$ are the ones with $j$ odd. For odd $j$ the element $b^j$ also inverts $a$, and $b^{2j} = b^2$ because $b^4 = e$; so
 
 $$(a^i b^j)^2 = a^i\,(b^j a^i b^{-j})\,b^{2j} = a^i a^{-i} b^{2} = b^2,$$
 
 of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, and $G$ has exponent $4$: one element of order $1$, three of order $2$ and twelve of order $4$. It has no element of order $8$, so the theorem says nothing about it, and it is not one of $D_8$, $Q_{16}$, $SD_{16}$, $M_{16}$. The non-abelian groups of order $16$ without an element of order $8$ are taken up in [[grp.pgroups.order-16-list]].
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-units-mod-2-power-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-units-mod-2-power-cyclic check=attacked,script -->
 **False statement.** "The group of units of $\mathbb{Z}/2^m$ is cyclic for every $m$."
 
 *Why it is tempting.* It is true for every odd prime power, and for $2$ and $4$.
@@ -538,7 +538,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* The proof for odd $p$ shows that $1 + p$ has order $p^{m-1}$, through $(1 + p)^{p^j} \equiv 1 + p^{j+1} \pmod{p^{j+2}}$. For $p = 2$ and $j = 1$ this would say $3^2 \equiv 1 + 4 \pmod 8$, and it is false: $3^2 = 1 + 2 \cdot 2 + 2^2$, and the last term of the binomial expansion, which for odd $p$ is divisible by a higher power of $p$ than the middle one, is here equal to it. So $1 + 2$ has order $2$ modulo $8$, not $4$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-dihedral-or-quaternion-only check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-dihedral-or-quaternion-only check=attacked,script -->
 **False statement.** "A non-abelian $2$-group with a cyclic subgroup of index $2$ is dihedral or generalised quaternion."
 
 *Why it is tempting.* It is true at order $8$, and the best known examples at every order are of these two kinds. The argument runs: an outside element $y$ acts on $\langle x \rangle$ by an automorphism of order $2$, "so" it inverts $x$.
@@ -547,7 +547,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* At "so it inverts $x$". A cyclic group of order $4$ has only one automorphism of order $2$, inversion; a cyclic group of order $2^m$ with $m \ge 3$ has three, $x \mapsto x^{-1}$, $x \mapsto x^{1 + 2^{m-1}}$ and $x \mapsto x^{-1 + 2^{m-1}}$ ([[grp.pgroups.units-mod-prime-power]]). The last two give the modular and semidihedral groups.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-four-families-at-order-8 check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-four-families-at-order-8 check=attacked,script -->
 **False statement.** "The four families give four non-abelian groups of order $8$."
 
 *Why it is tempting.* The four pairs of data make sense for $n = 3$: $N = 4$, and $-1$, $-1 + 2^{n-2} = 1$, $1 + 2^{n-2} = 3$ are residues modulo $4$.
@@ -556,7 +556,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* The three residues $-1$, $1 + 2^{n-2}$, $-1 + 2^{n-2}$ are different from one another and from $1$ modulo $2^{n-1}$ only when $n \ge 4$. Modulo $4$ the only residue of order $2$ is $-1$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-modular-distinguished-by-order-statistics check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-modular-distinguished-by-order-statistics check=attacked,script -->
 **False statement.** "$M_{p^n}$ and $C_{p^{n-1}} \times C_p$ can be told apart by their numbers of elements of each order."
 
 *Why it is tempting.* One group is abelian and the other is not, and for the other three families of $2$-groups the number of involutions already separates everything.
@@ -565,7 +565,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* The order of $x^a y^b$ is decided by its $p$-th power, and in $M_{p^n}$ that is $x^{ap}$ (raised to an odd power when $p = 2$, which does not change its order), exactly as if $x$ and $y$ commuted: the commutator $w$ enters $(x^a y^b)^p$ only through $w^{ab\,p(p-1)/2}$, which is trivial or harmless. The two groups are told apart by commutativity, or by the order of the centre, not by element orders. The same happens at order $p^3$ ([[grp.pgroups.false-order-statistics-determine-p-cubed]]).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-all-proper-subgroups-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-all-proper-subgroups-cyclic check=attacked,script -->
 **False statement.** "A non-abelian $p$-group has a proper subgroup that is not cyclic."
 
 *Why it is tempting.* It is true for every odd $p$, and for all non-abelian $2$-groups but one (Exercise 12). The argument runs: take a central element $c$ of order $p$ and an element $g$ of order $p$ outside $\langle c \rangle$; then $\langle c, g \rangle \cong C_p \times C_p$ is not cyclic, and it has order $p^2$, less than the order of a non-abelian $p$-group.
@@ -574,7 +574,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* At "an element $g$ of order $p$ outside $\langle c \rangle$". In $Q_8$ the only element of order $2$ is the central one. The groups with exactly one subgroup of order $p$ are the subject of [[grp.pgroups.unique-subgroup-of-order-p]].
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-cyclic-index-p-always-splits check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-cyclic-index-p-always-splits check=attacked,script -->
 **False statement.** "If a non-abelian $p$-group $G$ has a cyclic subgroup $A$ of index $p$, then $A$ has a complement: $G = A \rtimes H$ for a subgroup $H$ of order $p$."
 
 *Why it is tempting.* It is true for odd $p$, and for the dihedral, semidihedral and modular $2$-groups: in each, the element $y$ of the definition has order $p$ and $\langle y \rangle$ is a complement. Proof A of the classification seems to produce such a $y$ every time, by correcting $y_0$ to $x^c y_0$.
@@ -583,7 +583,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 *Where the argument fails.* The correction changes $y_0^p = x^s$ to $x^{c\sigma + s}$ with $\sigma = 1 + r + \cdots + r^{p-1}$. For $r = -1$ and $p = 2$, $\sigma = 0$: every outside element has the same square, and if that square is $z$ it cannot be removed. Compare [[grp.pgroups.false-q8-is-split]].
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-index-two-cyclic-outside-2-groups check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-index-two-cyclic-outside-2-groups check=attacked,script -->
 **False statement.** "Let $m \ge 3$ be odd. A non-abelian group of order $2m$ with a cyclic subgroup of index $2$ is the dihedral group $D_m$."
 
 *Why it is tempting.* It is true when $m$ is a power of an odd prime, by the argument of this lesson: an outside element $y$ acts on $\langle x \rangle$ by $x \mapsto x^r$ with $r^2 \equiv 1$ and $r \not\equiv 1 \pmod m$; the units modulo an odd prime power form a cyclic group, with the single involution $-1$; and $y^2 = x^s$ with $-2s \equiv 0 \pmod m$ forces $s \equiv 0$.
@@ -596,7 +596,7 @@ of order $2$. So every element outside $\langle a, b^2 \rangle$ has order $4$, a
 
 In the exercises, "the four groups of order $2^n$" are $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$ and $M_{2^n}$ with $n \ge 4$, each with its pair $(x, y)$ as in the definitions, and $z = x^{2^{n-2}}$.
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the moduli $8$, $16$, $9$ and $27$: write the group of units as a product of cyclic groups, say whether it is cyclic, and list its elements of order $2$ and its elements of order $3$.
 
 <details>
@@ -623,7 +623,7 @@ In the exercises, "the four groups of order $2^n$" are $D_{2^{n-1}}$, $Q_{2^n}$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Each of the following is a group of order $16$ with an element $x$ of order $8$ and an element $y \notin \langle x \rangle$:
 
 - (a) $y x y^{-1} = x^7$, $y^2 = e$;
@@ -654,7 +654,7 @@ The groups are $D_8$, $Q_{16}$, $SD_{16}$ and $M_{16}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $n \ge 4$. For each of the four groups of order $2^n$, list the subgroups of index $2$ and identify each up to isomorphism.
 
 <details>
@@ -683,7 +683,7 @@ The groups are $D_8$, $Q_{16}$, $SD_{16}$ and $M_{16}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** Let $n \ge 4$. Prove that $G/G'$ has order $4$ when $G$ is the dihedral, generalised quaternion or semidihedral group of order $2^n$, and order $2^{n-1}$ when $G = M_{2^n}$. Identify $G/G'$ in each case, and deduce, without counting involutions, that $M_{2^n}$ is not isomorphic to any of the other three.
 
 <details>
@@ -703,7 +703,7 @@ Let $(r, s)$ be the data and $N = 2^{n-1}$. As in part 6 of [[grp.pgroups.cyclic
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness.
 
 - (a) Every subgroup of the modular group $M_{p^n}$ is normal.
@@ -731,7 +731,7 @@ If $w^{-1} y$ were in $\langle y \rangle$, then $w$ would be in $\langle y \rang
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.06 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.06 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 6.** Let $M = M_{p^n}$. Prove that $M$ has exactly $p + 1$ maximal subgroups, that exactly $p$ of them are cyclic, and that any two different maximal subgroups meet in $Z(M)$.
 
 <details>
@@ -755,7 +755,7 @@ The remaining maximal subgroup is $\langle x^p, y \rangle = Z(M) \langle y \rang
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** A *complement* to a normal subgroup $A$ of $G$ is a subgroup $H$ with $H \cap A = \lbrace e \rbrace$ and $HA = G$. How many complements does $\langle x \rangle$ have in each of: $D_{2^{n-1}}$ and $Q_{2^n}$ for $n \ge 3$; $SD_{2^n}$ and $M_{2^n}$ for $n \ge 4$; $M_{p^n}$ for $p$ odd and $n \ge 3$?
 
 <details>
@@ -775,7 +775,7 @@ Let $A = \langle x \rangle$, of index $p$. If $H$ is a complement then $\lvert H
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims that for $n \ge 3$ a group $G$ of order $2^n$ with an element $x$ of order $2^{n-1}$ and an element $y \notin \langle x \rangle$ with $y x y^{-1} = x^{-1}$ is always dihedral. Exactly one step is wrong. Which, and why?
 
 1. $y^2$ lies in $\langle x \rangle$, say $y^2 = x^s$. Since $y$ commutes with $y^2$ and inverts every element of $\langle x \rangle$, $x^s = x^{-s}$, so $s \equiv 0$ or $s \equiv 2^{n-2} \pmod{2^{n-1}}$.
@@ -798,7 +798,7 @@ In terms of the power formula: replacing $y$ by $x^c y$ changes $s$ to $c\sigma 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $p$ be odd and let $G$ be a non-abelian group of order $p^n$ with an element $x$ of order $p^{n-1}$. The lines below, in the right order, prove that $G \cong M_{p^n}$. Two lines do not belong. Put the others in order.
 
 - **A.** Writing $y_1^p = x^{s_1}$: since $y_1$ commutes with $y_1^p$, $s_1 p^{n-2} \equiv 0 \pmod{p^{n-1}}$, so $s_1 = pt$ for an integer $t$.
@@ -826,7 +826,7 @@ The order is forced. D introduces $y_0$ and $r$. G derives the two facts about $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find each of the following, or show that none exists.
 
 - (a) A non-abelian $2$-group with exactly $3$ involutions and an element of order $8$.
@@ -850,7 +850,7 @@ The order is forced. D introduces $y_0$ and $r$. G derives the two facts about $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.11 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.11 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 11.** Let $n \ge 4$ and let $G$ be the dihedral, the generalised quaternion or the semidihedral group of order $2^n$. Prove that $G/Z(G)$ is the dihedral group of order $2^{n-1}$. What is $G/Z(G)$ for $G = D_4$ and $G = Q_8$?
 
 <details>
@@ -876,7 +876,7 @@ So the three families cannot be told apart by their central quotients, although 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $G$ be a finite $p$-group in which every subgroup other than $G$ itself is cyclic. Prove that $G$ is cyclic, or $G \cong C_p \times C_p$, or $G \cong Q_8$. Check that each of these has the property.
 
 <details>
@@ -904,7 +904,7 @@ In each of these cases $G$ has a proper subgroup that is not cyclic. The only gr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.13 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.13 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 13.** Identify, up to isomorphism, a Sylow $2$-subgroup of $GL_2(\mathbb{F}_3)$ and a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$. You may start from the matrix $g = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$.
 
 <details>
@@ -936,7 +936,7 @@ The only involution in $\langle g \rangle$ is $g^4 = -I \ne y$, so $y \notin \la
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $G$ be an abelian group of order $p^n$, $n \ge 1$, with a cyclic subgroup of index $p$. Prove that $G \cong C_{p^n}$ or $G \cong C_{p^{n-1}} \times C_p$.
 
 <details>
@@ -956,7 +956,7 @@ In the language of the lesson, the data is $(1, s)$, $\sigma = p$, and replacing
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** Let $n \ge 4$. Prove that the dihedral group of order $2^n$ is generated by two involutions, and that none of $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ is generated by involutions at all.
 
 <details>
@@ -978,7 +978,7 @@ The same argument shows that $D_4$ is generated by two involutions and $Q_8$ is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** For each of the four groups of order $32$:
 
 - (a) count the subgroups of order $2$ and the subgroups of order $4$, separating the subgroups of order $4$ into cyclic ones and those isomorphic to $V_4$;
@@ -1009,7 +1009,7 @@ The same argument shows that $D_4$ is generated by two involutions and $Q_8$ is 
 
 *Proof for the first three.* In these groups every element $g$ outside $\langle x \rangle$ has $g^2 \in \lbrace e, z \rbrace$, and $z$ is central. So $\langle g, z \rangle = \lbrace e, z, g, zg \rbrace$ is a subgroup of order $4$ (cyclic if $g^2 = z$, a Klein four-group if $g^2 = e$), and it contains exactly two outside elements, $g$ and $zg$. So the $2^{n-1}$ outside elements are sorted into $2^{n-2}$ pairs $\lbrace g, zg \rbrace$, each spanning with $z$ one subgroup of order $4$, and different pairs give different subgroups. Conversely a subgroup $H$ of order $4$ not inside $\langle x \rangle$ meets $\langle x \rangle$ in a subgroup of order $2$ (by the count used in (a)), which is $\lbrace e, z \rbrace$; so $H = \lbrace e, z, g, zg \rbrace$ for an outside $g$. Inside $\langle x \rangle$ there is exactly one subgroup of order $4$. Total: $2^{n-2} + 1$. The three families differ in how the $2^{n-2}$ outside subgroups split into cyclic ones and Klein four-groups ($0 + 2^{n-2}$, $2^{n-2} + 0$, $2^{n-3} + 2^{n-3}$), but not in their number.
 
-*Proof for $M_{2^n}$.* The arguments of (a) were made for general $n$: $M_{2^n}$ has $4$ elements of order $4$, so $4/2 = 2$ cyclic subgroups of order $4$, and $2$ involutions outside $\langle x \rangle$, so $2/2 = 1$ Klein four-group: three in all. Here most outside elements have order greater than $4$, so the pairing above does not apply. $\blacksquare$
+*Proof for $M_{2^n}$.* The arguments of (a) were made for general $n$: $M_{2^n}$ has $4$ elements of order $4$, so $4/2 = 2$ cyclic subgroups of order $4$, and $2$ involutions outside $\langle x \rangle$, so $2/2 = 1$ Klein four-group: three in all. Here some outside elements have order greater than $4$, so the pairing above does not apply. $\blacksquare$
 
 A reader might go on to count the subgroups of order $8$, or to compare the subgroups of $M_{2^n}$ with those of $C_{2^{n-1}} \times C_2$, order by order.
 
@@ -1019,7 +1019,7 @@ A reader might go on to count the subgroups of order $8$, or to compare the subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Find the number of conjugacy classes of each of the four groups of order $2^n$ ($n \ge 4$) and of $M_{p^n}$ for odd $p$ ($n \ge 3$), with proof.
 
 <details>
@@ -1049,7 +1049,7 @@ For $n = 4$ this gives $7$, $7$, $7$ and $10$. The same count for $D_4$ and $Q_8
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.18 form=fill-step marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.18 form=fill-step marking=rule level=1 check=attacked,script -->
 **Exercise 18.** Fill in the missing step of this proof that $5^{2^j} = 1 + 2^{j+2} u_j$ with $u_j$ odd, for every $j \ge 0$.
 
 1. For $j = 0$: $5 = 1 + 2^2 \cdot 1$.
@@ -1066,13 +1066,13 @@ Then deduce the order of $5$ modulo $64$.
 
 *The order modulo $64 = 2^6$.* With $j = 4$: $5^{16} = 1 + 2^6 u_4 \equiv 1 \pmod{64}$. With $j = 3$: $5^8 = 1 + 2^5 u_3$ with $u_3$ odd, so $5^8 \equiv 33 \not\equiv 1 \pmod{64}$. The order of $5$ divides $16$ and does not divide $8$, so it is $16 = 2^{6-2}$.
 
-**Techniques.** [[tech.expand-one-plus-nilpotent-binomially]]: $5 = 1 + 4$ is raised to a power by expanding, and the terms divisible by a high power of $2$ are discarded.
+**Techniques.** [[tech.expand-one-plus-nilpotent-binomially]]: $5 = 1 + 4$ is raised to a power by expanding, and the quadratic term is included to verify the parity of the new coefficient.
 
 **Where else.** [[grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p]]; the definition of $C_{p^2} \rtimes C_p$ in [[grp.pgroups.order-p-cubed-models]], where $(1 + p)^p \equiv 1 \pmod{p^2}$; Exercise 19.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.19 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.19 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 19.** Let $p$ be an odd prime, $m \ge 2$, and $r$ an integer with $r^p \equiv 1 \pmod{p^m}$. Prove, without using that the group of units modulo $p^m$ is cyclic, that $r \equiv 1 \pmod{p^{m-1}}$. Where does your argument break down for $p = 2$?
 
 <details>
@@ -1088,7 +1088,7 @@ $$r^p \equiv 1 + p^{j+1} u \pmod{p^{j+2}} ,$$
 
 and since $p \nmid u$, $r^p - 1$ is divisible by $p^{j+1}$ and not by $p^{j+2}$. As $p^m$ divides $r^p - 1$, $m \le j + 1$, that is $j \ge m - 1$, and $r = 1 + p^j u \equiv 1 \pmod{p^{m-1}}$. $\blacksquare$
 
-*For $p = 2$.* Two steps fail. First, $r^2 \equiv 1$ gives only that $r$ is odd, which is all that $r \equiv 1 \pmod 2$ says; this is harmless. Second, for $r = 1 + 2^j u$ the expansion is $r^2 = 1 + 2^{j+1} u + 2^{2j} u^2$, and when $j = 1$ the last term is not divisible by $2^{j+2} = 8$: it is as large as the middle term. For example $r = 3 = 1 + 2$ has $r^2 = 9 = 1 + 8$, divisible by $2^3$, not just by $2^2$. Indeed $r = -1$ satisfies $r^2 \equiv 1$ modulo every $2^m$ and is not $\equiv 1 \pmod{2^{m-1}}$ for $m \ge 3$. For $j \ge 2$ the argument does work for $p = 2$: if $r \equiv 1 \pmod 4$ and $r^2 \equiv 1 \pmod{2^m}$, then $r \equiv 1 \pmod{2^{m-1}}$.
+*For $p = 2$.* The initial step still gives $r \equiv 1 \pmod 2$. The failure is in the binomial expansion: for $r = 1 + 2^j u$ the expansion is $r^2 = 1 + 2^{j+1} u + 2^{2j} u^2$, and when $j = 1$ the last term is not divisible by $2^{j+2} = 8$: it is as large as the middle term. For example $r = 3 = 1 + 2$ has $r^2 = 9 = 1 + 8$, divisible by $2^3$, not just by $2^2$. Indeed $r = -1$ satisfies $r^2 \equiv 1$ modulo every $2^m$ and is not $\equiv 1 \pmod{2^{m-1}}$ for $m \ge 3$. For $j \ge 2$ the argument does work for $p = 2$: if $r \equiv 1 \pmod 4$ and $r^2 \equiv 1 \pmod{2^m}$, then $r \equiv 1 \pmod{2^{m-1}}$.
 
 **Techniques.** [[tech.expand-one-plus-nilpotent-binomially]].
 
@@ -1096,7 +1096,7 @@ and since $p \nmid u$, $r^p - 1$ is divisible by $p^{j+1}$ and not by $p^{j+2}$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.20 form=compute marking=rule level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.20 form=compute marking=rule level=4 check=attacked,script -->
 **Exercise 20.** Let $n \ge 4$. Find the order of the automorphism group of each of the four groups of order $2^n$.
 
 <details>
@@ -1126,7 +1126,7 @@ So in every case the automorphism group is a $2$-group. (For $Q_8$ this fails: $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.21 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.cyclic-maximal-subgroup.21 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 21.** True or false? Give a proof or a witness.
 
 - (a) For $n \ge 3$, $Q_{2^n}$ is the semidirect product of two of its subgroups, each different from $\lbrace e \rbrace$.
@@ -1204,7 +1204,7 @@ Exercises 1, 12 and parts of 5, 10, 15 and 21 use none of these techniques; each
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, no unit is marked `attacked`, and nothing here has been read by a mathematician. No unit is disputed.
+**Attack, 10 December 2026.** The mathematical review re-derived the group construction, the classification, the power formulas, and the exercise solutions. [SageMath checks](../../audit/cas/sage/pgroups-11.py) enumerate the finite families independently, check nilpotency and automorphism orders, and recompute the unit congruences and the matrix example.
 
 **Script.** `checks/cyclic_maximal_subgroup.py` is plain Python and runs in about fifteen seconds. It builds every group of the lesson from the product rule of the normal-form theorem, $(a, b) = x^a y^b$, and compares this model with independent ones through explicit isomorphisms: the dihedral groups as permutations of the vertices of a polygon, the generalised quaternion groups as $2 \times 2$ matrices over $\mathbb{F}_{97}$ (which contains roots of unity of order $2^{n-1}$ for $n \le 6$; the complex matrices of the text are not used), and the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$ as matrices. A line of its output starting `ok` names a unit whose concrete claims were asserted; a line starting `instances` names a general statement that was only tested on the cases listed.
 
@@ -1218,6 +1218,6 @@ Units marked `script`, and what is asserted:
 - the three examples and the seven false statements: the element orders, counts, centres, derived subgroups, class numbers and named subgroups stated in them;
 - Exercises 1 to 8, 10 to 13 and 15 to 21: the stated answers, in the cases named in the script's output (for general $n$, the values $n = 4, 5, 6$ or $n = 4, 5$; for Exercise 20 the count of automorphisms was made for $n = 4$ in two independent ways and for $n = 5$ as the number of pairs with the same data).
 
-Units marked `none`: all nine proofs (the script prints a line for Proof B of the theorem on units, whose four square roots of $1$ it asserts for $3 \le m \le 9$, and `instances` lines for four other proofs, but a proof is an argument and none is marked `script`); the normal-form theorem (tested as instances: the product rule is associative for all admissible data at orders $8$ to $125$, the power formula, the formulas for the centre and the derived subgroup, the change of data under $y \mapsto x^c y$ and $y \mapsto y^j$, and the construction of part 4 at orders $8$, $16$, $27$); Exercise 9 (an ordering of lines, with nothing to compute) and Exercise 14 (tested as instances at orders $8$ to $125$).
+Units without a `script` mark: all nine proofs (the script prints a line for Proof B of the theorem on units, whose four square roots of $1$ it asserts for $3 \le m \le 9$, and `instances` lines for four other proofs, but a proof is an argument and none is marked `script`); the normal-form theorem (tested as instances: the product rule is associative for all admissible data at orders $8$ to $125$, the power formula, the formulas for the centre and the derived subgroup, the change of data under $y \mapsto x^c y$ and $y \mapsto y^j$, and the construction of part 4 at orders $8$, $16$, $27$); Exercise 9 (an ordering of lines, with nothing to compute) and Exercise 14 (tested as instances at orders $8$ to $125$).
 
 **What a checker should look at first.** The lesson is marked hard in the plan. The places where an error would do most damage are: part 4 of the normal-form theorem (the central quotient of the semidirect product); the inequalities on exponents in part 1 of the theorem on units and in Exercise 19; cases (ii) and (iii) of Proof A at $p = 2$, with the sums $\sigma = 2(1 + 2^{n-3})$ and $\sigma = 2^{n-2}$; the use of $n \ge 4$ for the modular group at $p = 2$; and the counts of Exercises 16(c), 17 and 20, which are proved for all $n$ but scripted only for small $n$.

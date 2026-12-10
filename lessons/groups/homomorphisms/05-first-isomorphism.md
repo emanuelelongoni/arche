@@ -405,7 +405,7 @@ Compared with the proof that checks exponents ([[grp.homs.homs-from-cyclic.proof
 
 | Group | Homomorphism | Kernel | Image | Conclusion |
 |---|---|---|---|---|
-| $GL_n(\mathbb{R})$ | $A \mapsto \det A$, to $\mathbb{R}^{\times}$ | $SL_n(\mathbb{R})$ | $\mathbb{R}^{\times}$ | $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^{\times}$ |
+| $GL_n(\mathbb{R})$, $n \ge 1$ | $A \mapsto \det A$, to $\mathbb{R}^{\times}$ | $SL_n(\mathbb{R})$ | $\mathbb{R}^{\times}$ | $GL_n(\mathbb{R})/SL_n(\mathbb{R}) \cong \mathbb{R}^{\times}$ |
 | $(\mathbb{R}, +)$ | $t \mapsto e^{2\pi i t}$, to $\mathbb{C}^{\times}$ | $\mathbb{Z}$ | $\mathbb{T}$ | $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ |
 | $\mathbb{C}^{\times}$ | $z \mapsto \lvert z \rvert$, to $\mathbb{R}^{\times}$ | $\mathbb{T}$ | $\mathbb{R}_{>0}$ | $\mathbb{C}^{\times}/\mathbb{T} \cong \mathbb{R}_{>0}$ |
 | $\mathbb{C}^{\times}$ | $z \mapsto z / \lvert z \rvert$, to $\mathbb{C}^{\times}$ | $\mathbb{R}_{>0}$ | $\mathbb{T}$ | $\mathbb{C}^{\times}/\mathbb{R}_{>0} \cong \mathbb{T}$ |
@@ -703,13 +703,13 @@ By consequence 3 of [[grp.homs.first-isomorphism]], the homomorphic images of $G
 
 (b) With $r$ a rotation of order $4$ and $s$ a reflection, the normal subgroups of $D_4$ are $\lbrace e \rbrace$; the centre $\langle r^2 \rangle$; the three subgroups of order $4$, namely $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; and $D_4$. The quotient by the centre has order $4$, and every element of $D_4$ has its square in $\lbrace e, r^2 \rbrace$ (rotations square to $e$ or $r^2$, reflections to $e$), so every square in the quotient is the identity and the quotient is $V_4$. The quotients by the subgroups of order $4$ have order $2$.
 
-(c) The normal subgroups of $Q_8$ are $\lbrace 1 \rbrace$; the centre $\lbrace 1, -1 \rbrace$; $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ of order $4$; and $Q_8$. The quotient by the centre is $V_4$, since $i^2 = j^2 = k^2 = -1$ lies in the centre. The others have order $2$ or $1$.
+(c) The normal subgroups of $Q_8$ are $\lbrace 1 \rbrace$; the centre $\lbrace 1, -1 \rbrace$; $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ of order $4$; and $Q_8$. The quotient by the centre is $V_4$, since $i^2 = j^2 = k^2 = -1$ lies in the centre. The quotient by the trivial subgroup is $Q_8$, those by the three subgroups of order $4$ have order $2$, and the quotient by $Q_8$ is trivial.
 
 The groups $D_4$ and $Q_8$ are not isomorphic ($D_4$ has five elements of order $2$ and $Q_8$ has one), yet apart from the groups themselves they have the same homomorphic images.
 
 **Techniques.** [[tech.list-the-possible-kernels]].
 
-**Where else.** For $S_n$ with $n \ge 5$ the list has only three entries, by [[grp.permutations.homomorphic-images-of-sn]]. A group whose only homomorphic images are itself and the trivial group is a simple group ([[grp.homs.simple-group]]).
+**Where else.** For $S_n$ with $n \ge 5$ the list has only three entries, by [[grp.permutations.homomorphic-images-of-sn]]. A nontrivial finite group whose only homomorphic images up to isomorphism are itself and the trivial group is simple ([[grp.homs.simple-group]]).
 
 </details>
 

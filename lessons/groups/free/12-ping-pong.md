@@ -92,7 +92,7 @@ connections:
     reason: The proof writes down a reduced sequence for every product of the two commutators and uses that the reduced form is unique.
 checks:
   scripts: [checks/ping_pong.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 6, open: 0, note: "Mathematical audit and SageMath checks of congruence subgroups, rotations and shear relations."}
 ---
 
 # The ping-pong lemma and free subgroups of matrix groups
@@ -107,7 +107,7 @@ $$T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad L = \begin{pmatrix} 1
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-shears-by-two-and-by-one check=script -->
+<!-- unit: kind=pair id=grp.free.pair-shears-by-two-and-by-one check=attacked,script -->
 **Two pairs of shears of the plane.**
 
 Divide the plane, with the two diagonals $|x| = |y|$ removed, into two regions:
@@ -143,7 +143,7 @@ The argument of Case 1 is the *ping-pong lemma* ([[grp.free.ping-pong]]). The re
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.free.ping-pong check=none -->
+<!-- unit: kind=theorem id=grp.free.ping-pong check=attacked -->
 **Theorem (the ping-pong lemma).** Let a group $G$ act on a set $\Omega$. Let $(a_i)_{i \in I}$ be a family of elements of $G$, let $(x_i)_{i \in I}$ be distinct symbols, and let $\varphi \colon F(\lbrace x_i : i \in I \rbrace) \to G$ be the homomorphism with $\varphi(x_i) = a_i$ for every $i$ ([[grp.free.universal-property]]).
 
 1. *(Two elements, two sets.)* Let $a, b \in G$, and let $A, B$ be subsets of $\Omega$ that are **disjoint** and **non-empty**, with
@@ -160,15 +160,15 @@ Then $\varphi$ is injective.
 
 3. *(With a point outside the sets.)* Let $I$ be any set, let $(X_i)_{i \in I}$ be subsets of $\Omega$ and let $p \in \Omega$ be a point that lies in none of them, with
 
-$$a_i^n \cdot p \in X_i \quad\text{and}\quad a_i^n \cdot X_j \subseteq X_i \qquad \text{for all } i \ne j \text{ in } I \text{ and every integer } n \ne 0 .$$
+$$a_i^n \cdot p \in X_i \quad (i \in I,\ n\ne 0), \qquad a_i^n \cdot X_j \subseteq X_i \quad (i,j \in I,\ i\ne j,\ n\ne 0),$$
 
-Then $\varphi$ is injective.
+where $n$ ranges over the integers. Then $\varphi$ is injective.
 
 In each case the conclusion says: the elements $a_i$ are pairwise different, no non-empty reduced word in them has value $e$, and they are a free basis of the subgroup $\langle a_i : i \in I \rangle$ ([[grp.free.basis-criterion]]). In particular each $a_i$ has infinite order.
 
 Statement 1 is statement 2 for a family of two. What is used where: the inclusions are used for **every** non-zero exponent, since a block of a reduced word can have any non-zero exponent ([[grp.free.false-ping-pong-checked-on-generators-only]]). In statements 1 and 2, "disjoint" and "non-empty" are used once, at the end, to find a point that is moved; Exercise 10 shows how much of them is needed. With three or more sets, statement 2 needs no conjugation in its proof; with exactly two it does. Statement 3 needs neither disjointness nor conjugation: the point $p$ does their work.
 
-<!-- unit: kind=theorem id=grp.free.ping-pong-on-generators check=none -->
+<!-- unit: kind=theorem id=grp.free.ping-pong-on-generators check=attacked -->
 **Theorem (ping-pong with a set for each generator and one for each inverse).** Let a group $G$ act on a set $\Omega$, and let $(a_i)_{i \in I}$, $(x_i)_{i \in I}$ and $\varphi$ be as in [[grp.free.ping-pong]]. For each $i \in I$ let $X_i^{+}$ and $X_i^{-}$ be subsets of $\Omega$, such that the sets $X_i^{+}, X_i^{-}$ ($i \in I$) are pairwise disjoint, as a family of $2|I|$ sets. Let $p \in \Omega$ lie in none of them. Suppose that for every $i \in I$
 
 $$a_i \cdot (\Omega \setminus X_i^{-}) \subseteq X_i^{+} .$$
@@ -177,7 +177,7 @@ Then $\varphi$ is injective, so the $a_i$ are a free basis of the subgroup they 
 
 The condition says: $a_i$ throws everything outside $X_i^-$ into $X_i^+$. It is equivalent to $a_i^{-1} \cdot (\Omega \setminus X_i^{+}) \subseteq X_i^{-}$, so $a_i^{-1}$ throws everything outside $X_i^+$ into $X_i^-$. Here only the element $a_i$ itself is tested, not its powers; the price is two sets for each element and a stronger demand on what $a_i$ does.
 
-<!-- unit: kind=theorem id=grp.free.ping-pong-for-free-products check=none -->
+<!-- unit: kind=theorem id=grp.free.ping-pong-for-free-products check=attacked -->
 **Theorem (the ping-pong lemma for free products).** Let a group $G$ act on a set $\Omega$, let $H$ and $K$ be subgroups of $G$, and let $f \colon H \ast K \to G$ be the homomorphism induced by the two inclusions ([[grp.free.free-product-normal-form]], statement 3). So $f$ sends a reduced sequence $[x_1, \dots, x_k]$, whose terms are non-identity elements taken alternately from $H$ and from $K$, to the product $x_1 x_2 \cdots x_k$ in $G$.
 
 1. *(Two sets.)* Let $A, B$ be disjoint, non-empty subsets of $\Omega$ with
@@ -198,7 +198,7 @@ In each case: no product $x_1 x_2 \cdots x_k$ with $k \ge 1$ of non-identity ele
 
 The hypothesis on three elements in statement 1 cannot be dropped: [[grp.free.false-ping-pong-with-two-groups-of-order-two]].
 
-<!-- unit: kind=theorem id=grp.free.sanov-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.free.sanov-subgroup check=attacked -->
 **Theorem (two shears by at least two).** Let $m$ be a real number with $|m| \ge 2$. Then the matrices
 
 $$a_m = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}, \qquad b_m = \begin{pmatrix} 1 & 0 \\ m & 1 \end{pmatrix}$$
@@ -207,7 +207,7 @@ are a free basis of the subgroup of $SL_2(\mathbb{R})$ that they generate. For $
 
 The bound $|m| \ge 2$ is what the proof needs; for $m = 1$ the conclusion is false ([[grp.free.false-unipotent-pair-is-free]]). For $|m| < 2$ the conclusion is sometimes true and sometimes false (Exercise 18).
 
-<!-- unit: kind=theorem id=grp.free.mobius-action-on-irrationals check=none -->
+<!-- unit: kind=theorem id=grp.free.mobius-action-on-irrationals check=attacked -->
 **Lemma (integer matrices act on the irrational numbers).** Let $\Omega = \mathbb{R} \setminus \mathbb{Q}$ be the set of irrational real numbers. For $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in SL_2(\mathbb{Z})$ and $z \in \Omega$ put
 
 $$M \ast z = \frac{pz + q}{rz + s} .$$
@@ -219,7 +219,7 @@ $$M \ast z = \frac{pz + q}{rz + s} .$$
 
 Here $\lbrace I, -I \rbrace$ is a normal subgroup of $SL_2(\mathbb{Z})$ because $-I$ commutes with every matrix; the quotient is the group $PSL_2(\mathbb{Z})$ of [[grp.linear.projective-groups]], taken over the integers.
 
-<!-- unit: kind=theorem id=grp.free.psl2z-is-free-product check=none -->
+<!-- unit: kind=theorem id=grp.free.psl2z-is-free-product check=attacked -->
 **Theorem ($PSL_2(\mathbb{Z})$ is the free product of a group of order 2 and a group of order 3).**
 
 1. $S^2 = -I$ and $U^3 = -I$. So $S$ has order $4$ and $U$ has order $6$ in $SL_2(\mathbb{Z})$, and their images $\overline{S}$ and $\overline{U}$ in $PSL_2(\mathbb{Z})$ have orders $2$ and $3$.
@@ -232,7 +232,7 @@ is an isomorphism. So $PSL_2(\mathbb{Z})$, with the inclusions of $\langle \over
 
 $SL_2(\mathbb{Z})$ itself is not the free product of $\langle S \rangle$ and $\langle U \rangle$, because $S^2 = U^3$ is a non-identity element of both (Exercise 14).
 
-<!-- unit: kind=theorem id=grp.free.free-product-contains-free-group check=none -->
+<!-- unit: kind=theorem id=grp.free.free-product-contains-free-group check=attacked -->
 **Theorem (a free subgroup of rank 2 in a free product).** Let $G$ and $H$ be groups, let $g_1, g_2$ be two different non-identity elements of $G$, and let $h$ be a non-identity element of $H$. In $G \ast H$ put
 
 $$u = g_1 h g_1^{-1} h^{-1}, \qquad v = g_2 h g_2^{-1} h^{-1} .$$
@@ -241,7 +241,7 @@ Then $u \ne v$, and $u, v$ are a free basis of the subgroup $\langle u, v \rangl
 
 So if $G$ has at least three elements and $H$ at least two, then $G \ast H$ has a subgroup that is free of rank $2$. The exception is real: $C_2 \ast C_2$ has none ([[grp.free.false-every-free-product-contains-a-free-group-of-rank-2]]).
 
-<!-- unit: kind=theorem id=grp.free.conjugates-free-of-infinite-rank check=none -->
+<!-- unit: kind=theorem id=grp.free.conjugates-free-of-infinite-rank check=attacked -->
 **Theorem (the conjugates of one generator by the powers of the other).** In $F = F(a, b)$ put $c_n = b^n a\, b^{-n}$ for $n \in \mathbb{Z}$.
 
 1. The elements $c_n$, $n \in \mathbb{Z}$, are pairwise different and are a free basis of the subgroup $C = \langle c_n : n \in \mathbb{Z} \rangle$.
@@ -250,7 +250,7 @@ So if $G$ has at least three elements and $H$ at least two, then $G \ast H$ has 
 
 By [[grp.free.rank]] free groups of different ranks are not isomorphic, so statement 2 gives infinitely many subgroups of $F_2$ no two of which are isomorphic.
 
-<!-- unit: kind=theorem id=grp.free.free-subgroup-of-so3 check=none -->
+<!-- unit: kind=theorem id=grp.free.free-subgroup-of-so3 check=attacked -->
 **Theorem (two rotations of space that satisfy no relation).** Let
 
 $$\alpha = \frac{1}{3} \begin{pmatrix} 1 & -2\sqrt{2} & 0 \\ 2\sqrt{2} & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}, \qquad \beta = \frac{1}{3} \begin{pmatrix} 3 & 0 & 0 \\ 0 & 1 & -2\sqrt{2} \\ 0 & 2\sqrt{2} & 1 \end{pmatrix} .$$
@@ -261,7 +261,7 @@ The same holds for the rotations through $\theta$ about any two perpendicular ax
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.ping-pong.proof-follow-a-point-through-the-word of=grp.free.ping-pong check=none -->
+<!-- unit: kind=proof id=grp.free.ping-pong.proof-follow-a-point-through-the-word of=grp.free.ping-pong check=attacked -->
 **Proof of the ping-pong lemma: follow a set through the word.**
 
 *Idea.* Read a reduced word block by block from the right. Each block throws the set reached so far into the set of its own element. If the word begins and ends with the same symbol, a set belonging to a different symbol ends up inside a set disjoint from it, so the word moved something. Every other word becomes of that shape after conjugation by a power of its first symbol.
@@ -295,9 +295,9 @@ Steps 2 and 3 cover every non-empty reduced word. This proves statement 2, and s
 *Uses.* [[grp.actions.action]], [[grp.free.universal-property]], [[x.grp.free.reduced-words.12]] (block form), [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].
 *Packaging.* Direct, with a downward induction along the blocks of the word ([[tech.play-ping-pong]]), and a conjugation to reduce one kind of word to another ([[tech.conjugate-to-a-convenient-form]]).
 
-**One idea, three packagings.** The three statements are proved by the same induction; the mathematics offers no second idea here that the writer knows of. They differ in how the last step finds something that is moved: a set belonging to a third index (statement 2 with three or more sets), a set after a conjugation (two sets), or a point kept outside all the sets (statement 3). Statement 3 is the easiest to apply when a spare point exists. The form with two sets is needed when the sets fill the space, as in the theorem on two shears.
+**One idea, three packagings.** The three statements are proved by the same induction; the mathematics offers no second idea here that the writer knows of. They differ in how the last step finds something that is moved: a set belonging to a third index (statement 2 with three or more sets), a set after a conjugation (two sets), or a point kept outside all the sets (statement 3). Statement 3 is the easiest to apply when a spare point exists. The form with two sets applies even when they fill the space, as in the action on the positive and negative irrationals below. For shears by two, the points outside the two regions lie on the diagonals, and each of them stays on a diagonal under at least one of a shear and its inverse.
 
-<!-- unit: kind=proof id=grp.free.ping-pong-on-generators.proof-each-letter-lands-in-its-own-set of=grp.free.ping-pong-on-generators check=none -->
+<!-- unit: kind=proof id=grp.free.ping-pong-on-generators.proof-each-letter-lands-in-its-own-set of=grp.free.ping-pong-on-generators check=attacked -->
 **Proof of the form with a set for each generator and each inverse.**
 
 *Idea.* Give every letter $y$ (a symbol or an inverse symbol) the set $D(y)$ into which it throws things. Reading a reduced word from the right, the point is in $D$ of the letter just applied; the next letter is not the inverse of that one, so the point is outside the set the next letter cannot handle.
@@ -317,7 +317,7 @@ For $r = 1$: $\varphi(w) \cdot p \in D(y_1)$, and $p \notin D(y_1)$. So $\varphi
 *Uses.* [[grp.actions.action]], [[grp.free.universal-property]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.free.basis-criterion]].
 *Packaging.* Direct, with a downward induction along the letters of the word ([[tech.play-ping-pong]]).
 
-<!-- unit: kind=proof id=grp.free.ping-pong-for-free-products.proof-conjugate-to-start-and-end-in-the-larger-group of=grp.free.ping-pong-for-free-products check=none -->
+<!-- unit: kind=proof id=grp.free.ping-pong-for-free-products.proof-conjugate-to-start-and-end-in-the-larger-group of=grp.free.ping-pong-for-free-products check=attacked -->
 **Proof of the ping-pong lemma for free products.**
 
 *Idea.* The same game with the terms of a reduced sequence in place of blocks. A sequence that begins and ends in $H$ throws $B$ into $A$. To bring another sequence to that shape one conjugates by an element of $H$ that is neither $e$ nor the element that would cancel the first term; this is where a third element of $H$ is needed.
@@ -343,9 +343,9 @@ Let $[x_1, \dots, x_k]$, $k \ge 1$, be a non-empty reduced sequence of $H \ast K
 *Uses.* [[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].
 *Packaging.* Direct; cases by the subgroups of the first and last terms, three of them reduced to the first by a conjugation ([[tech.conjugate-to-a-convenient-form]]).
 
-**The two lemmas compared.** The lemma for elements is the lemma for subgroups applied to the infinite cyclic groups $\langle a_i \rangle$: the hypothesis "for every $n \ne 0$" is the hypothesis "for every non-identity element", an infinite cyclic group has more than three elements, and a free product of infinite cyclic groups is free on their generators ([[grp.free.free-product-presentation]], consequence (a)). So one could prove the second lemma and deduce the first. They are stated separately because the first is the one met most often, and because its hypothesis hides the point that the second makes visible: the conjugation in case (iii) needs room in the group, and for two groups of order $2$ there is none.
+**The two lemmas compared.** The lemma for elements is the lemma for subgroups applied to the cyclic groups $\langle a_i \rangle$. Under the hypotheses each $a_i$ has infinite order, since a non-zero power moves a point out of its set, or moves the point outside the sets. Thus the hypothesis "for every $n \ne 0$" is the hypothesis "for every non-identity element", an infinite cyclic group has more than three elements, and a free product of infinite cyclic groups is free on their generators ([[grp.free.free-product-presentation]], consequence (a)). So one could prove the second lemma and deduce the first. They are stated separately because the first is the one met most often, and because its hypothesis hides the point that the second makes visible: the conjugation in case (iii) needs room in the group, and for two groups of order $2$ there is none.
 
-<!-- unit: kind=proof id=grp.free.sanov-subgroup.proof-two-regions-of-the-plane of=grp.free.sanov-subgroup check=script -->
+<!-- unit: kind=proof id=grp.free.sanov-subgroup.proof-two-regions-of-the-plane of=grp.free.sanov-subgroup check=attacked,script -->
 **Proof of the theorem on two shears: two regions of the plane.**
 
 *Idea.* The regions $|x| > |y|$ and $|x| < |y|$ of the pair. A power of $a_m$ adds a multiple of $y$ of size at least $2|y|$ to $x$; if $|x|$ was smaller than $|y|$ it is now larger.
@@ -373,7 +373,7 @@ By statement 1 of [[grp.free.ping-pong]], $a_m$ and $b_m$ are a free basis of th
 
 No second proof with a different idea is given. The argument is the one of [[x.grp.free.reduced-words.16]], where $m = 2$; Exercise 18 shows what a different kind of argument (the trace of a product, and the fact that the entries of a word are polynomials in $m$) can say about other values of $m$.
 
-<!-- unit: kind=proof id=grp.free.mobius-action-on-irrationals.proof-read-the-map-off-a-column of=grp.free.mobius-action-on-irrationals check=none -->
+<!-- unit: kind=proof id=grp.free.mobius-action-on-irrationals.proof-read-the-map-off-a-column of=grp.free.mobius-action-on-irrationals check=attacked -->
 **Proof of the lemma on the action on irrational numbers.**
 
 *Idea.* $M \ast z$ is the ratio of the two coordinates of the vector $M (z, 1)$. Multiplying a vector by a non-zero number does not change that ratio, and matrix multiplication is associative.
@@ -399,7 +399,7 @@ with non-zero numbers $\lambda, \mu$. So $(MN)(z, 1)$ is a non-zero multiple of 
 *Uses.* [[grp.actions.action]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.psl2z-is-free-product.proof-positive-and-negative-numbers of=grp.free.psl2z-is-free-product check=script -->
+<!-- unit: kind=proof id=grp.free.psl2z-is-free-product.proof-positive-and-negative-numbers of=grp.free.psl2z-is-free-product check=attacked,script -->
 **Proof A of the theorem on $PSL_2(\mathbb{Z})$: positive and negative numbers.**
 
 *Idea.* Generation is the Euclidean algorithm on the first column of a matrix. For injectivity, let $PSL_2(\mathbb{Z})$ act on the irrational numbers: the element of order $2$ exchanges the positive and the negative numbers, and both non-identity powers of the element of order $3$ send the positive numbers to negative ones. That is the ping-pong lemma for free products, and the group with three elements is the one that needs them.
@@ -439,7 +439,7 @@ Now let $w$ be a non-empty reduced sequence of $C_2 \ast C_3$. Its terms are $s$
 
 Note which group is which. The powers of $\overline{U}$ send positive numbers to negative ones, but they do not send all negative numbers to positive ones: $\overline{U} \cdot z = -1/(z+1)$ is negative for $-1 < z < 0$. So $\overline{U}$ has to play the part of $H$, whose elements are only asked to move $B$. The sets $A$ and $B$ fill $\Omega$, so no point is left over for the form with a point, and the hypothesis on three elements is what makes the lemma apply.
 
-<!-- unit: kind=proof id=grp.free.psl2z-is-free-product.proof-products-of-two-positive-matrices of=grp.free.psl2z-is-free-product check=script -->
+<!-- unit: kind=proof id=grp.free.psl2z-is-free-product.proof-products-of-two-positive-matrices of=grp.free.psl2z-is-free-product check=attacked,script -->
 **Proof B of injectivity in statement 3: products of $T$ and $L$ have no negative entry.**
 
 *Idea.* Group a reduced sequence into pairs $s u$ and $s u^2$. These go to $\overline{T}$ and $\overline{L}$, and a product of matrices $T$ and $L$ has entries $\ge 0$ that add up to at least $3$. What is left over at the two ends is one of six small matrices, each of which has entries of both signs or is $\pm I$.
@@ -480,7 +480,7 @@ If $k \ge 1$: $P$ is non-negative with entry sum at least $3$. It is not $I$ (en
 
 **Comparing Proofs A and B.** Proof A needs an action and two sets, and computes nothing beyond three signs. It is the proof that generalises: the same picture, with other regions, handles other pairs of matrices (Exercise 7), and it explains the form of the answer. Proof B needs no action. It uses a fact special to these matrices, that $T$ and $L$ have no negative entry, and a list of six cases; in return it shows something Proof A hides: every element of $PSL_2(\mathbb{Z})$ is, up to a factor from the list at each end, a product of $T$'s and $L$'s, which is how the Euclidean algorithm writes it ([[grp.free.eg-a-matrix-as-a-word-in-the-two-generators]]).
 
-<!-- unit: kind=proof id=grp.free.free-product-contains-free-group.proof-a-syllable-of-each-factor-survives of=grp.free.free-product-contains-free-group check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-contains-free-group.proof-a-syllable-of-each-factor-survives of=grp.free.free-product-contains-free-group check=attacked -->
 **Proof of the theorem on the two commutators: a term of each factor survives.**
 
 *Idea.* Each of $u, v, u^{-1}, v^{-1}$ is a reduced sequence of four terms. When two of them are multiplied, the terms at the junction either stay apart, or merge into one term $g_i^{-1} g_j$ that is not $e$ because $g_1 \ne g_2$, at most after one pair $h^{-1} h$ has cancelled. In every case the last two terms of the right-hand factor are untouched, so the argument can be repeated.
@@ -524,7 +524,7 @@ This proves $(\mathrm{P}_r)$ for all $r$. In particular $c_1 \cdots c_n$ has at 
 
 Which term survives can be read off from the cases: the $h$ in second place of a factor of positive type, and the $h^{-1}$ in third place of a factor of negative type, are never touched. No second proof is given. One could let $G \ast H$ act on its reduced sequences by left multiplication and take for the two sets the sequences that begin with $g_1, h$ or $h, g_1$, and those that begin with $g_2, h$ or $h, g_2$; checking the hypotheses of [[grp.free.ping-pong]] for all powers of $u$ and $v$ comes down to the same four cases, so it is the same idea in other packaging.
 
-<!-- unit: kind=proof id=grp.free.conjugates-free-of-infinite-rank.proof-ping-pong-on-reduced-words of=grp.free.conjugates-free-of-infinite-rank check=none -->
+<!-- unit: kind=proof id=grp.free.conjugates-free-of-infinite-rank.proof-ping-pong-on-reduced-words of=grp.free.conjugates-free-of-infinite-rank check=attacked -->
 **Proof A of the theorem on conjugates: ping-pong on the reduced words.**
 
 *Idea.* Let $F$ act on itself by left multiplication, and let $X_n$ be the set of reduced words that begin with $b^n$ followed by $a$ or $a^{-1}$. A non-zero power of $c_n = b^n a b^{-n}$, applied to a word of $X_m$ with $m \ne n$, undoes $b^m$ only in part and leaves a word that begins $b^n a^{\pm 1}$.
@@ -548,7 +548,7 @@ The word on the right is reduced: $b^n$ (possibly empty), then the block $a^k$ w
 *Uses.* [[grp.free.ping-pong]], [[grp.free.paths-in-the-tree]], [[grp.free.reduced-words]], [[grp.free.basis-criterion]], [[grp.free.rank]], [[grp.cosets.normal-closure]], [[grp.cosets.quotient-group]].
 *Packaging.* Direct: verify the hypotheses of the lemma ([[tech.play-ping-pong]], [[tech.let-the-group-act]]).
 
-<!-- unit: kind=proof id=grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form of=grp.free.conjugates-free-of-infinite-rank check=none -->
+<!-- unit: kind=proof id=grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form of=grp.free.conjugates-free-of-infinite-rank check=attacked -->
 **Proof B of statement 1: read off the reduced form.**
 
 *Idea.* In a product of powers of different conjugates, the $b^{-n}$ at the end of one factor and the $b^{n'}$ at the start of the next combine to $b^{n' - n}$, which is not empty because $n' \ne n$. What remains is visibly a reduced word containing a letter $a$.
@@ -564,7 +564,7 @@ On the right, the blocks in $a$ have the non-zero exponents $k_i$, the blocks in
 
 **Comparing Proofs A and B.** Both rest on one computation, that $b^{-n} b^{m}$ leaves a non-empty block when $m \ne n$. Proof B uses it once and gets more: the reduced form of every element of $C$, and its length $|n_1| + |n_r| + \sum |k_i| + \sum |n_{i+1} - n_i|$. It is available because the ambient group is free and its normal form is known. Proof A uses the computation as the hypothesis of the lemma and needs only an action, so it is the pattern for groups where no normal form is at hand; inside a free group it is a longer road to the same place. Statement 3 is independent of both.
 
-<!-- unit: kind=proof id=grp.free.free-subgroup-of-so3.proof-reduce-mod-3 of=grp.free.free-subgroup-of-so3 check=script -->
+<!-- unit: kind=proof id=grp.free.free-subgroup-of-so3.proof-reduce-mod-3 of=grp.free.free-subgroup-of-so3 check=attacked,script -->
 **Proof of the theorem on two rotations: reduce modulo 3.**
 
 *Idea.* After clearing the denominator $3$ and the factor $\sqrt2$, the four rotations $\alpha^{\pm 1}, \beta^{\pm 1}$ become integer matrices, and a word of length $k$ equal to the identity would make their product $3^k I$, which is $0$ modulo $3$. Modulo $3$ each of the four matrices is a column times a row, so a product of them is a product of numbers times one column times one row; the numbers are non-zero exactly when no letter is followed by its inverse.
@@ -612,7 +612,7 @@ This proof is not a ping-pong argument in the sense of the lemma: no two sets ar
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.free.eg-the-game-played-by-hand check=script -->
+<!-- unit: kind=example id=grp.free.eg-the-game-played-by-hand check=attacked,script -->
 **Example (the game played by hand).** Let $a = a_2$ and $b = b_2$ be the shears by two of the pair, with the regions $A$ ($|x| > |y|$) and $B$ ($|x| < |y|$).
 
 *A word that begins and ends with $a$.* Take $w = a^2 b^{-1} a$, a reduced word of four letters and three blocks. Start at $(0, 1) \in B$ and apply the blocks from the right:
@@ -627,7 +627,7 @@ $$(0, 1) \ \xrightarrow{a^{-1}}\ (-2, 1) \ \xrightarrow{b^{-1}}\ (-2, 5) \ \xrig
 
 alternately in $A$ and $B$, ending in $A$. So $a w a^{-1} \ne I$, hence $w \ne I$. (Indeed $w = \begin{pmatrix} 21 & -8 \\ 8 & -3 \end{pmatrix}$.) The choice $t = -1$ would have been useless: $a^{-1} w a = b\, a^{-1} b^{-1} a$ begins with $b$.
 
-<!-- unit: kind=example id=grp.free.eg-three-matrices-and-their-product check=script -->
+<!-- unit: kind=example id=grp.free.eg-three-matrices-and-their-product check=attacked,script -->
 **Example (two shears and their product: which pairs are free bases).** With $a = a_2$, $b = b_2$ let $c = ab = \begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}$, and let $\Gamma = \langle a, b \rangle$, free on $\lbrace a, b \rbrace$ by [[grp.free.sanov-subgroup]].
 
 - $\lbrace a, b \rbrace$ is a free basis of $\Gamma$.
@@ -637,7 +637,7 @@ alternately in $A$ and $B$, ending in $A$. So $a w a^{-1} \ne I$, hence $w \ne I
 
 So every pair works and the triple does not. One could also play ping-pong directly with $a$ and $c$, but the regions would have to be found again; the change of basis costs nothing.
 
-<!-- unit: kind=example id=grp.free.eg-a-free-subgroup-of-c2-c3 check=script -->
+<!-- unit: kind=example id=grp.free.eg-a-free-subgroup-of-c2-c3 check=attacked,script -->
 **Example (a free subgroup of rank 2 in $C_2 \ast C_3$).** Write $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. Apply [[grp.free.free-product-contains-free-group]] with $G = C_3$ (three elements), $H = C_2$, $g_1 = b$, $g_2 = b^2$, $h = a$. Since $a^{-1} = a$ and $b^{-1} = b^2$:
 
 $$u = b\,a\,b^2 a = [b, \mathbf{a}, b^2, a], \qquad v = b^2 a\, b\, a = [b^2, \mathbf{a}, b, a], \qquad u^{-1} = [a, b, \mathbf{a}, b^2], \qquad v^{-1} = [a, b^2, \mathbf{a}, b] .$$
@@ -650,7 +650,7 @@ The term in bold is the one that the proof shows is never touched. Three product
 
 So $u$ and $v$ generate a free group of rank $2$ inside $C_2 \ast C_3$, although every element of the two factors has finite order. By [[grp.free.psl2z-is-free-product]] the same is true of the corresponding matrices in $PSL_2(\mathbb{Z})$.
 
-<!-- unit: kind=example id=grp.free.eg-three-conjugates-of-rank-three check=script -->
+<!-- unit: kind=example id=grp.free.eg-three-conjugates-of-rank-three check=attacked,script -->
 **Example (a free group of rank 3 inside $F(a, b)$).** By [[grp.free.conjugates-free-of-infinite-rank]] with $N = \lbrace 0, 1, 2 \rbrace$, the elements
 
 $$c_0 = a, \qquad c_1 = b\,a\,b^{-1}, \qquad c_2 = b^2 a\, b^{-2}$$
@@ -661,7 +661,7 @@ $$c_2\, c_1^{-1} c_0^2\, c_1 = b^2\, a\, b^{-1}\, a^{-1}\, b^{-1}\, a^2\, b\, a\
 
 The exponents of $b$ are $n_1 = 2$, then the differences $1 - 2$, $0 - 1$, $1 - 0$, then $-n_4 = -1$; none of the inner ones is $0$. The same subgroup shows that a subgroup of a group with two generators can need three: by [[grp.free.free-group-needs-rank-generators]] a free group of rank $3$ is not generated by two elements.
 
-<!-- unit: kind=example id=grp.free.eg-a-matrix-as-a-word-in-the-two-generators check=script -->
+<!-- unit: kind=example id=grp.free.eg-a-matrix-as-a-word-in-the-two-generators check=attacked,script -->
 **Example (a matrix written as a word in the generators of orders 2 and 3).** Let $M = \begin{pmatrix} 7 & 5 \\ 4 & 3 \end{pmatrix}$, of determinant $21 - 20 = 1$. All entries are positive, and the Euclidean algorithm can be run with $T$ and $L$ alone: subtract the smaller row from the larger as often as it fits.
 
 - Row 1 minus row 2 (multiply on the left by $T^{-1}$): $\begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$.
@@ -676,7 +676,7 @@ This is an alternating product of ten factors, the image under $f$ of the reduce
 
 A product of $T$'s and $L$'s with positive exponents corresponds to an alternating word with no cancellation at all. That is the observation behind Proof B.
 
-<!-- unit: kind=example id=grp.free.eg-every-free-basis-plays-ping-pong check=script -->
+<!-- unit: kind=example id=grp.free.eg-every-free-basis-plays-ping-pong check=attacked,script -->
 **Example (every free basis plays ping-pong somewhere).** The lemma has a converse. Let $a, b$ be a free basis of a group $F$; we may take $F = F(a, b)$. Let $F$ act on the set $\Omega$ of its reduced words by left multiplication, and let
 
 $$A = \lbrace \text{reduced words that begin with } a \text{ or } a^{-1} \rbrace, \qquad B = \lbrace \text{reduced words that begin with } b \text{ or } b^{-1} \rbrace .$$
@@ -685,14 +685,14 @@ They are disjoint and non-empty. If $r \in B$ and $n \ne 0$, then the word $a^n 
 
 So the hypotheses of the lemma are not only sufficient: two elements are a free basis of the group they generate if and only if that group has an action with two such sets. The lemma does not say how to find the action, and in practice that is the whole difficulty. In the tree of reduced words ([[grp.free.paths-in-the-tree]]) the sets $D(y)$ are the four branches at the vertex $\epsilon$.
 
-<!-- unit: kind=example id=grp.free.eg-three-non-examples check=script -->
+<!-- unit: kind=example id=grp.free.eg-three-non-examples check=attacked,script -->
 **Non-examples (three pairs that look like players).**
 
 1. *Shears by one.* $T$ and $L$ have infinite order and do not commute ($TL = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, $LT = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$), but they are not a free basis: [[grp.free.false-unipotent-pair-is-free]].
 2. *Two rotations about one axis.* Let $\alpha$ be the rotation of [[grp.free.free-subgroup-of-so3]] and $\alpha' = \alpha^2$, or any other rotation about the $z$-axis. They commute, so the non-empty reduced word $x\,y\,x^{-1} y^{-1}$ has value $I$. The proof modulo $3$ used that $c(\alpha^\epsilon)^{\mathsf T} c(\beta^{\epsilon'})$ is not divisible by $3$, a fact about these two axes; for two rotations about one axis there is nothing to put in its place.
 3. *The maps $x \mapsto 2x$ and $x \mapsto 2x + 1$.* They throw the integers into two disjoint sets of integers, the even and the odd numbers, and still satisfy a relation: [[grp.free.false-positive-ping-pong-gives-a-free-group]].
 
-<!-- unit: kind=false-statement id=grp.free.false-unipotent-pair-is-free check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-unipotent-pair-is-free check=attacked,script -->
 **False statement.** "The matrices $T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $L = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ are a free basis of the group they generate."
 
 *Why it is tempting.* Their squares $T^2 = a_2$ and $L^2 = b_2$ are a free basis of the group they generate. $T$ and $L$ have infinite order, they do not commute, and the regions $|x| > |y|$ and $|x| < |y|$ look as natural for them as for their squares.
@@ -701,16 +701,16 @@ So the hypotheses of the lemma are not only sufficient: two elements are a free 
 
 *The step that fails.* In the proof of [[grp.free.sanov-subgroup]], the second inequality $|nm||y| - |x| \ge 2|y| - |x|$ needs $|nm| \ge 2$. With $m = 1$ and $n = \pm 1$ it is false, and so is the conclusion: $T(-1, 2) = (1, 2)$ stays in $B$. For $|n| \ge 2$ the inclusion $T^n \cdot B \subseteq A$ does hold; the lemma asks for every non-zero $n$.
 
-<!-- unit: kind=false-statement id=grp.free.false-ping-pong-with-two-groups-of-order-two check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-ping-pong-with-two-groups-of-order-two check=attacked,script -->
 **False statement.** "Let $H$ and $K$ be subgroups of a group acting on $\Omega$, and $A, B$ disjoint non-empty subsets with $h \cdot B \subseteq A$ for all $h \in H$, $h \ne e$, and $k \cdot A \subseteq B$ for all $k \in K$, $k \ne e$. Then the subgroup generated by $H$ and $K$ is their free product." (Statement 1 of [[grp.free.ping-pong-for-free-products]] without the hypothesis on three elements.)
 
 *Why it is tempting.* It is the hypothesis of the lemma for elements, word for word, and there no condition on sizes appears.
 
 *Witness.* Let $G = S_2$ act on $\Omega = \lbrace 1, 2 \rbrace$, let $H = K = \lbrace e, (1\,2) \rbrace$, $A = \lbrace 1 \rbrace$, $B = \lbrace 2 \rbrace$. The only non-identity element $(1\,2)$ sends $B$ onto $A$ and $A$ onto $B$. All hypotheses hold. The subgroup generated by $H$ and $K$ has order $2$, and $C_2 \ast C_2$ is infinite ([[grp.free.false-free-product-of-finite-groups-is-finite]]): the reduced sequence with first term $(1\,2) \in H$ and second term $(1\,2) \in K$ has value $e$. If one prefers $H \ne K$: let $V_4 = \lbrace e, \sigma, \tau, \sigma\tau \rbrace$ with $\sigma = (1\,2)(3\,4)$, $\tau = (1\,4)(2\,3)$ act on $\lbrace 1, 2, 3, 4 \rbrace$, $H = \langle \sigma \rangle$, $K = \langle \tau \rangle$, $A = \lbrace 1, 3 \rbrace$, $B = \lbrace 2, 4 \rbrace$. Then $\sigma \cdot B = A$ and $\tau \cdot A = B$, and $\langle H, K \rangle = V_4$ is finite: the reduced sequence $[\sigma, \tau, \sigma, \tau]$ has value $e$.
 
-*The step that fails.* Cases (ii) to (iv) of the proof. A sequence $[h, k]$ that begins in $H$ and ends in $K$ must be conjugated by an element of $H$ other than $e$ and $h^{-1}$; when $H = \lbrace e, h \rbrace$ and $h^{-1} = h$ there is none. Case (i) still holds in the witness: a sequence that begins and ends in $H$ has odd length, and its value is not $e$, because it maps $B$ into $A$. Statement 2 of the lemma does not apply either, because $A \cup B$ is all of $\Omega$ and there is no point $p$ outside. Compare the two reflections of the line in [[grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong]]: there both groups have order $2$ as well, and the point $\tfrac13$ outside both sets is what rescues the argument.
+*The step that fails.* Cases (iii) and (iv) of the proof. A sequence $[h, k]$ that begins in $H$ and ends in $K$ must be conjugated by an element of $H$ other than $e$ and $h^{-1}$; when $H = \lbrace e, h \rbrace$ and $h^{-1} = h$ there is none. Case (i) still holds in the witness: a sequence that begins and ends in $H$ has odd length, and its value is not $e$, because it maps $B$ into $A$. Statement 2 of the lemma does not apply either, because $A \cup B$ is all of $\Omega$ and there is no point $p$ outside. Compare the two reflections of the line in [[grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong]]: there both groups have order $2$ as well, and the point $\tfrac13$ outside both sets is what rescues the argument.
 
-<!-- unit: kind=false-statement id=grp.free.false-positive-ping-pong-gives-a-free-group check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-positive-ping-pong-gives-a-free-group check=attacked,script -->
 **False statement.** "Let a group act on a set $\Omega$, let $a, b$ be elements and $Y$ a non-empty subset of $\Omega$ such that $a \cdot Y$ and $b \cdot Y$ are disjoint subsets of $Y$. Then $a$ and $b$ are a free basis of the group they generate."
 
 *Why it is tempting.* It is a ping-pong picture with one table: each player sends everything into its own half. And part of the conclusion is true. Two different *positive* words (words in the letters $a$ and $b$ with no inverses) always have different values. Proof: suppose two different positive words have the same value. Cancelling their common prefix, which is legitimate in a group, gives positive words $w_1, w_2$ with equal values such that either they begin with different letters, or one of them is empty and the other is not. Every positive word maps $Y$ into $Y$, and a non-empty one that begins with $a$ maps $Y$ into $a \cdot Y$ (with $b$: into $b \cdot Y$). In the first case the two values map $Y$ into the disjoint sets $a \cdot Y$ and $b \cdot Y$, and $Y$ is not empty, so the values differ. In the second case the empty word maps $Y$ onto $Y$ and the other maps $Y$ into, say, $a \cdot Y$; equal values would give $Y \subseteq a \cdot Y$ and then $b \cdot Y \subseteq Y \subseteq a \cdot Y$, contradicting that $b \cdot Y$ is non-empty and disjoint from $a \cdot Y$. So $a$ and $b$ generate a free monoid.
@@ -727,7 +727,7 @@ a non-empty reduced word of six letters with value the identity map. So $a, b$ a
 
 *The step that fails.* The ping-pong lemma needs the inclusions for negative powers too. Here $a^{-1} \cdot Y = \tfrac12 \mathbb{Z}$ is not inside $Y$: the inverses throw points out of the table. Note also that the statement as it stands could not be repaired by taking $Y = \Omega$: for a group element, $a \cdot \Omega = \Omega$, so $a \cdot \Omega$ and $b \cdot \Omega$ are never disjoint. (The maps $x \mapsto 2x$, $x \mapsto 2x + 1$ are not permutations of $\mathbb{Z}$; that is why the group must act on the larger set $\mathbb{Q}$.)
 
-<!-- unit: kind=false-statement id=grp.free.false-every-free-product-contains-a-free-group-of-rank-2 check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-every-free-product-contains-a-free-group-of-rank-2 check=attacked,script -->
 **False statement.** "A free product of two non-trivial groups contains a free subgroup of rank $2$."
 
 *Why it is tempting.* [[grp.free.free-product-contains-free-group]] gives one whenever a factor has at least three elements, and free products look as far from abelian as a group can be.
@@ -736,7 +736,7 @@ a non-empty reduced word of six letters with value the identity map. So $a, b$ a
 
 *The step that fails.* The theorem needs two different non-identity elements $g_1 \ne g_2$ in one factor, to make $g_1^{-1} g_2 \ne e$ in cases (iii) and (iv). With both factors of order $2$ there is only one commutator to form, $stst = (st)^2$, and $C_2 \ast C_2$ is the only free product of two non-trivial groups for which the theorem gives nothing.
 
-<!-- unit: kind=false-statement id=grp.free.false-ping-pong-checked-on-generators-only check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-ping-pong-checked-on-generators-only check=attacked,script -->
 **False statement.** "In the ping-pong lemma it is enough to check the generators and their inverses: if $A, B$ are disjoint and non-empty, $a \cdot B \subseteq A$, $a^{-1} \cdot B \subseteq A$, $b \cdot A \subseteq B$ and $b^{-1} \cdot A \subseteq B$, then $a$ and $b$ are a free basis of the group they generate."
 
 *Why it is tempting.* A reduced word is a product of the four letters $a^{\pm 1}, b^{\pm 1}$, and it seems that the game can be followed letter by letter.
@@ -753,7 +753,7 @@ Then $a$ and $a^{-1} = \overline{U}^2$ send $B$ into $A$, and $b = b^{-1}$ sends
 
 In the exercises $T, L, S, U$ are the four matrices fixed at the start of the lesson, $a = a_2 = T^2$ and $b = b_2 = L^2$ are the shears by two, $A$ and $B$ are the regions $|x| > |y|$ and $|x| < |y|$ of the plane, and a bar denotes the image of a matrix of $SL_2(\mathbb{Z})$ in $PSL_2(\mathbb{Z})$. "Free basis" always means: free basis of the subgroup generated.
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $g = b\, a^{-1} b^2$. (a) Starting from the point $(1, 0)$, apply $b^2$, then $a^{-1}$, then $b$. Give the three points reached and say in which of the regions $A$, $B$ each lies. (b) Compute the matrix $g$. (c) Explain how (a) shows that $g \ne I$ without (b).
 
 <details>
@@ -773,7 +773,7 @@ In the exercises $T, L, S, U$ are the four matrices fixed at the start of the le
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.02 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.02 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find a non-empty reduced word in two symbols $x, y$ whose value is the identity matrix when $x \mapsto T$ and $y \mapsto L$, or show that there is none.
 
 <details>
@@ -791,7 +791,7 @@ Also $L^{-1} T = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$ and $L^{-1} T L^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Let $\Gamma = \langle a, b \rangle \le SL_2(\mathbb{Z})$. (a) How many homomorphisms are there from $\Gamma$ to $S_3$? (b) How many subgroups of index $2$ does $\Gamma$ have?
 
 <details>
@@ -813,7 +813,7 @@ Without the theorem neither count is accessible: for a pair of matrices with a r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.04 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.04 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) If two elements $g, h$ of a group are a free basis, then so are $g^2, h^2$.
@@ -843,7 +843,7 @@ Without the theorem neither count is accessible: for a pair of matrices with a r
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** (a) Write $\overline{M_1}$, for $M_1 = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$, as a product of factors $\overline{S}$, $\overline{U}$, $\overline{U}^2$ in which factors $\overline{S}$ alternate with powers of $\overline{U}$. (b) The same for $M_2 = \begin{pmatrix} 2 & -5 \\ 1 & -2 \end{pmatrix}$. (c) What are the orders of $\overline{M_2}$ in $PSL_2(\mathbb{Z})$ and of $M_2$ in $SL_2(\mathbb{Z})$?
 
 <details>
@@ -867,7 +867,7 @@ No two neighbours lie in the same subgroup, so this is already alternating: nine
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.06 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.06 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 6.** A group acts on a set $\Omega$; $A, B$ are disjoint non-empty subsets; $g, h$ are elements with $g^n \cdot B \subseteq A$ and $h^n \cdot A \subseteq B$ for all $n \ne 0$. The following proof that no non-empty reduced word in $x, y$ has value $e$ at $(g, h)$ has one step missing. Supply it.
 
 > Let $w$ be a non-empty reduced word, written in blocks, and $\underline{w}$ its value.
@@ -893,7 +893,7 @@ Both conditions on $t$ are needed. With $t = 0$ nothing changes. With $t = -n_1$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** Let $\Omega$ be the set of lines through the origin of $\mathbb{R}^2$. An invertible matrix maps lines through the origin to lines through the origin, and this is an action of $GL_2(\mathbb{R})$ on $\Omega$. For a real number $\lambda > 0$ let $\sigma$ and $\tau$ be the permutations of $\Omega$ given by $S$ and by $\begin{pmatrix} 1 & \lambda \\ 0 & 1 \end{pmatrix}$, and let $f \colon C_2 \ast \mathbb{Z} \to \mathrm{Sym}(\Omega)$ be the homomorphism that sends the generator of $C_2$ to $\sigma$ and the generator $1$ of $\mathbb{Z}$ to $\tau$.
 
 (a) Check that $\sigma^2 = \mathrm{id}$, so that $f$ exists. (b) Prove that $f$ is injective if $\lambda \ge 2$. (c) Prove that $f$ is not injective if $\lambda = 1$.
@@ -919,11 +919,11 @@ using $\lambda \ge 2$. So $\tau^n \cdot A' \subseteq B'$ for every $n \ne 0$. In
 
 **Techniques.** [[tech.play-ping-pong]]; [[tech.let-the-group-act]] for the passage from vectors to lines, which is what turns the element $S$ of order $4$ into a permutation of order $2$.
 
-**Where else.** [[grp.free.psl2z-is-free-product]] is the case $\lambda = 1$ done correctly, with $C_3$ in place of $\mathbb{Z}$; the action on lines is [[grp.linear.projective-line-action]]; the inequality is the one of [[grp.free.sanov-subgroup]].
+**Where else.** For $\lambda=1$, replacing the shear $T$ by the product $ST=U$ gives the generating pair of orders $2$ and $3$ in [[grp.free.psl2z-is-free-product]]; the action on lines is [[grp.linear.projective-line-action]]; the inequality is the one of [[grp.free.sanov-subgroup]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims to prove that $T$ and $L$ are a free basis. Exactly one step is wrong. Which, and why?
 
 > (1) For every integer $n$, $T^n (x, y) = (x + ny, y)$ and $L^n (x, y) = (x, y + nx)$.
@@ -938,7 +938,7 @@ using $\lambda \ge 2$. So $\tau^n \cdot A' \subseteq B'$ for every $n \ne 0$. In
 
 **Answer.** Step (4).
 
-From $|n| \ge 1$ and $|x| < |y|$ one gets only $|n||y| - |x| \ge |y| - |x| > 0$. The claimed bound $|n||y| - |x| > |y|$ needs $(|n| - 1)|y| > |x|$, which is false for $|n| = 1$ unless $x = 0$. Example: $(x, y) = (-1, 2)$ and $n = 1$ give $|n||y| - |x| = 1 < 2$; and indeed $T(-1, 2) = (1, 2)$ is in $B$, not in $A$. Steps (1), (2), (3) are correct; (5) follows from (3) and (4), and (6) is the correct proof of the lemma from (2) and (5).
+From $|n| \ge 1$ and $|x| < |y|$ one gets only $|n||y| - |x| \ge |y| - |x| > 0$. The claimed bound $|n||y| - |x| > |y|$ needs $(|n| - 1)|y| > |x|$, which is false for $|n| = 1$, even when $x=0$. Example: $(x, y) = (-1, 2)$ and $n = 1$ give $|n||y| - |x| = 1 < 2$; and indeed $T(-1, 2) = (1, 2)$ is in $B$, not in $A$. Steps (1), (2), (3) are correct; (5) follows from (3) and (4), and (6) is the correct proof of the lemma from (2) and (5).
 
 The conclusion is false as well: $T L^{-1} T$ has order $4$. With $2$ in place of $1$ in the matrices, step (4) becomes $2|n||y| - |x| \ge 2|y| - |x| > |y|$, which is correct.
 
@@ -948,7 +948,7 @@ The conclusion is false as well: $T L^{-1} T$ has order $4$. With $2$ in place o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** A group acts on a set $\Omega$. Elements $g_x, g_y, g_z$ and non-empty, pairwise disjoint subsets $X, Y, Z$ of $\Omega$ are given, such that every non-zero power of each element maps the two sets of the other two elements into its own set (for instance $g_x^n \cdot Y \subseteq X$ and $g_x^n \cdot Z \subseteq X$ for $n \ne 0$). The lines below, in the right order, prove that no non-empty reduced word in three symbols $x, y, z$ has value $e$ at $(g_x, g_y, g_z)$. Two lines do not belong. Give the order and the two lines that do not belong.
 
 - **A.** Since $W$ is non-empty there is a point $q \in W$; and since $W$ is disjoint from the set of the first block, $q$ does not lie in that set.
@@ -975,7 +975,7 @@ D is not wrong, but it is not needed: with three sets there is always a third sy
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** A group acts on a set $\Omega$, and $g, h$ are elements and $A, B$ subsets with $g^n \cdot B \subseteq A$ and $h^n \cdot A \subseteq B$ for all $n \ne 0$.
 
 (a) Prove that if $B$ is not a subset of $A$, then $g, h$ are a free basis. (So "disjoint and non-empty" can be weakened to "$B \not\subseteq A$".)
@@ -993,11 +993,11 @@ D is not wrong, but it is not needed: with three sets there is always a third sy
 
 **Techniques.** [[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]].
 
-**Where else.** The remark after [[grp.free.ping-pong]] that statement 3 needs no disjointness is found the same way. Two closed intervals of a line that share an endpoint are the usual way such touching sets arise: for the maps $z \mapsto z + 2$ and $z \mapsto z/(2z+1)$, which are $a$ and $b$ acting as in [[grp.free.mobius-action-on-irrationals]], the sets $|z| \ge 1$ and $|z| \le 1$ of real numbers would touch at $\pm 1$ if rational points were kept.
+**Where else.** The remark after [[grp.free.ping-pong]] that statement 3 needs no disjointness is found the same way. For an example with overlap, start with the action of $F(x,y)$ on reduced words from [[grp.free.eg-every-free-basis-plays-ping-pong]], adjoin a fixed point and include it in each of the two regions. The inclusions persist and the regions meet in just that point.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.11 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.11 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Let $P = \mathbb{Z} \ast C_2$, with $\mathbb{Z} = \lbrace x^n : n \in \mathbb{Z} \rbrace$ written multiplicatively and $C_2 = \lbrace e, c \rbrace$. Every non-identity element of the two factors either has infinite order and generates an abelian group, or has order $2$. Find two elements of $P$ that are a free basis, with proof, or show that there are none.
 
 <details>
@@ -1019,7 +1019,7 @@ The subgroup $\langle x, cxc \rangle$ is normal: conjugation by $c$ exchanges th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** In $F(a, b)$ let $w_n = a^n b^n$ for $n \ge 1$. Prove that the elements $w_1, w_2, w_3, \dots$ are a free basis.
 
 <details>
@@ -1042,7 +1042,7 @@ By [[grp.free.basis-criterion]] the $w_n$ are pairwise different and are a free 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** (a) Which positive integers occur as orders of elements of finite order in $SL_2(\mathbb{Z})$? (b) How many elements of order $2$ does $SL_2(\mathbb{Z})$ have?
 
 <details>
@@ -1068,7 +1068,7 @@ A check by another route: a matrix of determinant $1$ satisfies $M^2 - tM + I = 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.14 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.14 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 14.** Let $C_4 = \langle s \rangle$ and $C_6 = \langle u \rangle$, and let $F \colon C_4 \ast C_6 \to SL_2(\mathbb{Z})$ be the homomorphism with $s \mapsto S$, $u \mapsto U$. Prove that $F$ is onto and not injective, and that $SL_2(\mathbb{Z})$ is not isomorphic to a free product of two non-trivial groups in any way.
 
 <details>
@@ -1080,7 +1080,7 @@ Not injective: $s^2$ and $u^3$ are non-identity elements of $C_4$ and $C_6$, so 
 
 No isomorphism with any free product: the matrix $-I$ commutes with every matrix and is not $I$, so the centre of $SL_2(\mathbb{Z})$ is not trivial. The centre of a free product of two non-trivial groups is trivial (statement 5 of [[grp.free.torsion-in-free-products]]), and an isomorphism carries the centre onto the centre. So $SL_2(\mathbb{Z}) \not\cong G \ast H$ for non-trivial $G$, $H$.
 
-What $SL_2(\mathbb{Z})$ is instead: the largest group generated by an element $s$ of order dividing $4$ and an element $u$ of order dividing $6$ with $s^2 = u^3$, that is, $\langle s, u \mid s^4, u^6, s^2 u^{-3} \rangle$. This is a free product "with the subgroups of order $2$ glued together"; it is stated here without proof, and the library has no unit for it.
+What $SL_2(\mathbb{Z})$ is instead: the largest group generated by an element $s$ of order dividing $4$ and an element $u$ of order dividing $6$ with $s^2 = u^3$, that is, $\langle s, u \mid s^4, u^6, s^2 u^{-3} \rangle$. To see this, write $P$ for the presented group and $z=s^2=u^3$ in $P$. The element $z$ is central since it is a power of each generator, and satisfies $z^2=e$. The map $P\to SL_2(\mathbb Z)$ induced by $s\mapsto S$, $u\mapsto U$ sends $z$ to $-I$, so is injective on $\langle z\rangle$. The quotient $P/\langle z\rangle$ is presented by $s^2,u^3$ and maps isomorphically to $PSL_2(\mathbb Z)$ by [[grp.free.psl2z-is-free-product]]. Thus the kernel of $P\to SL_2(\mathbb Z)$ lies in $\langle z\rangle$ and is trivial.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]]: the centre.
 
@@ -1088,7 +1088,7 @@ What $SL_2(\mathbb{Z})$ is instead: the largest group generated by an element $s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $\Gamma = \langle a, b \rangle$, where $a = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $b = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, and let
 
 $$\Gamma' = \left\lbrace \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in SL_2(\mathbb{Z}) \ :\ q \text{ and } r \text{ even},\ \ p \equiv s \equiv 1 \pmod 4 \right\rbrace .$$
@@ -1122,7 +1122,7 @@ $$[SL_2(\mathbb{Z}) : \Gamma] = [SL_2(\mathbb{Z}) : \Gamma(2)]\,[\Gamma(2) : \Ga
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Prove that $C_2 \ast C_3$ has a normal subgroup of index $6$ that is free of rank $2$, and identify the quotient group.
 
 <details>
@@ -1144,7 +1144,7 @@ Carrying $N$ back by the isomorphism $f \colon C_2 \ast C_3 \to PSL_2(\mathbb{Z}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Prove that the rotations
 
 $$\alpha' = \frac15 \begin{pmatrix} 3 & -4 & 0 \\ 4 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}, \qquad \beta' = \frac15 \begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & -4 \\ 0 & 4 & 3 \end{pmatrix}$$
@@ -1186,7 +1186,7 @@ No factor $r_i c_{i+1}$ is divisible by $5$, because $\gamma_{i+1} \ne \gamma_i^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.ping-pong.18 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.ping-pong.18 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 18.** For a real number $m \ne 0$ let $a_m = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix}$ and $b_m = \begin{pmatrix} 1 & 0 \\ m & 1 \end{pmatrix}$. The theorem on two shears settles $|m| \ge 2$. Explore $|m| < 2$.
 
 (a) Compute the trace of $a_m^p\, b_m^q$ for integers $p, q$.
@@ -1225,7 +1225,7 @@ which is $I$ only for $m = 0$.
 
 (f) The argument of (e) gives more. Let $m_0 = 3 - 2\sqrt2 \approx 0.17$. The map $\kappa \colon u + v\sqrt2 \mapsto u - v\sqrt2$ ($u, v$ rational) respects sums and products of such numbers and fixes the rationals. So for a polynomial $P$ with integer coefficients, $P(\kappa(m_0)) = \kappa(P(m_0))$. If $w(a_{m_0}, b_{m_0}) = I$ for a non-empty reduced $w$, apply $\kappa$ to each entry: $w(a_{m_1}, b_{m_1}) = I$ with $m_1 = \kappa(m_0) = 3 + 2\sqrt2 > 2$, contradicting the theorem. So $a_{m_0}, b_{m_0}$ are a free basis, although $m_0 < 2$ and the two regions of the plane are of no use for it.
 
-*What else a reader might find.* For $m = \tfrac1k$ the group generated contains elements of finite order; for other rational $m$ in $(0, 2)$ this lesson decides nothing. The writer recalls, without having checked a source, that every rational $m$ with $0 < |m| < 2$ that has been examined gives a pair that is not free, and that whether this holds for all of them is an open question. One can also ask the question for complex $m$: the proof of the theorem works unchanged on $\mathbb{C}^2$ for complex $m$ with $|m| \ge 2$.
+*What else a reader might find.* For $m = \tfrac1k$ the group generated contains elements of finite order; for other rational $m$ in $(0, 2)$ this lesson decides nothing. Conjugation by $\operatorname{diag}(1,m)$ replaces $a_m,b_m$ by the upper shear with entry $1$ and the lower shear with entry $m^2$. The [rational non-freeness conjecture](https://arxiv.org/abs/2512.20524) predicts non-freeness for every rational lower entry in $(0,4)$, and includes the case of rational $m$ with $0<|m|<2$. One can also ask the question for complex $m$: the proof of the theorem works unchanged on $\mathbb{C}^2$ for complex $m$ with $|m| \ge 2$.
 
 **Techniques.** [[tech.tabulate-and-guess]] for (c) and (d); [[tech.distinguish-by-an-invariant]] in the form "the trace decides the order" for (b); for (e) and (f) a move that is not in the registry: an identity between polynomials with integer coefficients that fails at one value of the variable fails at every value that the first can be carried to by a map respecting sums and products.
 
@@ -1268,7 +1268,7 @@ Exercises 2 and 8 use none of these; each says so in its solution. Parts (e) and
 
 ## Check record
 
-Written on 9 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`. The writer's doubts are in `notes/12-ping-pong.writer.md`.
+**Mathematical audit, 10 December 2026.** Re-derived the arguments and checked the exercise solutions. Ran the existing Python check and an independent SageMath check for the congruence subgroups, rotations and shear relations. The writer's doubts are in `notes/12-ping-pong.writer.md`.
 
 **What the script checks.** `checks/ping_pong.py` runs in a few seconds and recomputes concrete claims with exact integer and rational arithmetic; it proves no general statement. It implements $2 \times 2$ and $3 \times 3$ integer matrices, matrices up to sign, the action on rational test points, reduced words in a free group, reduced sequences in $C_2 \ast C_3$ and in $\mathbb{Z} \ast C_2$, and affine maps of $\mathbb{Q}$. It asserts:
 
@@ -1282,7 +1282,9 @@ Written on 9 December 2026. **Not yet attacked**: no second agent has read this 
 - The five false statements: the relation and the orders in each witness; for [[grp.free.false-positive-ping-pong-gives-a-free-group]] that the maps are bijections of $\mathbb{Q}$ with the stated inclusions on a window of integers and that the stated word is the identity map.
 - Exercises 1 to 5, 7, 8 and 10 to 18: every stated matrix, word, order, count and index. For Exercise 15 the descent is run on a sample of matrices of $\Gamma'$ and the index is confirmed by counting modulo $4$; for Exercise 17 all reduced words of length at most $7$; for Exercise 18 the trace formula, the orders, the commutator, and for part (f) that no reduced word of length at most $7$ has value $I$ at $m_0$. The general arguments of Exercises 10 to 18 are not checked by this; parts (d) and (e) of Exercise 18 are tested on a few values only.
 
-**Units marked `check=none`.** All nine theorem statements; the proofs of the three forms of the lemma, of the lemma on the action on irrational numbers, of the theorem on commutators in a free product and both proofs of the theorem on conjugates; and Exercises 6 and 9 (a missing step and an ordering of lines). These are general arguments; the script tests several of them on the instances listed above, which is not a check of the statements. Four proof units are marked `script` (the two regions of the plane, both proofs for $PSL_2(\mathbb{Z})$, the proof modulo $3$) because they contain matrices, formulas and tables that the script asserts; their general claims are tested on instances only.
+**Units without a `script` mark.** All nine theorem statements; the proofs of the three forms of the lemma, of the lemma on the action on irrational numbers, of the theorem on commutators in a free product and both proofs of the theorem on conjugates; and Exercises 6 and 9 (a missing step and an ordering of lines). These are general arguments; the script tests several of them on the instances listed above, which is not a check of the statements. Four proof units are marked `script` (the two regions of the plane, both proofs for $PSL_2(\mathbb{Z})$, the proof modulo $3$) because they contain matrices, formulas and tables that the script asserts; their general claims are tested on instances only.
+
+**Objections resolved.** Fixed the singleton case in the spare-point lemma, corrected the region and inequality claims and the scope of the failed free-product cases. Supplied the missing argument for the presentation of the integral special linear group and verified the formulation of the rational non-freeness conjecture.
 
 **Departures from the plan.**
 

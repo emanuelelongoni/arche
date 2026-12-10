@@ -142,7 +142,7 @@ connections:
     reason: In a finite p-group the minimal normal subgroups are elementary abelian of rank 1, because the group acts on them through a p-group, which fixes a non-zero vector.
 checks:
   scripts: [checks/minimal_normal_subgroups.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review and independent SageMath checks of finite normal subgroups and socles."}
 ---
 
 # Minimal normal subgroups, characteristically simple groups and the socle
@@ -153,7 +153,7 @@ A maximal normal subgroup $M$ of $G$ has a simple quotient $G/M$ ([[grp.homs.max
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap check=script -->
+<!-- unit: kind=pair id=grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap check=attacked,script -->
 **Two normal subgroups with nothing normal inside them.**
 
 *Case 1: $V_4$ inside $A_4$.* The subgroup $V_4 = \lbrace e, a, b, c \rbrace$ is normal in $A_4$, because it consists of $e$ and all the permutations of cycle type $2 + 2$, and conjugation keeps the cycle type. It is not a simple group: it is abelian, so its subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle c \rangle$ of order $2$ are normal in $V_4$, and $V_4 = \langle a \rangle \times \langle b \rangle$ since $ab = c$. But none of the three is normal in $A_4$. Conjugating by $t = (1\,2\,3)$ replaces each entry of a cycle by its image under $t$, so
@@ -187,7 +187,7 @@ The cases differ in how much choice there is. In $V_4$ any two of the three subg
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroup check=attacked -->
 **Definition and theorem (minimal normal subgroups and their structure).** A *minimal normal subgroup* of $G$ is a normal subgroup $N$ of $G$ with $N \ne 1$ such that the only normal subgroups of $G$ contained in $N$ are $1$ and $N$.
 
 Let $N$ be a minimal normal subgroup of a group $G$, and suppose that $N$ is finite. Then:
@@ -197,7 +197,7 @@ Let $N$ be a minimal normal subgroup of a group $G$, and suppose that $N$ is fin
 
 The definition involves the normal subgroups *of $G$* inside $N$, not the normal subgroups of $N$: in the language of [[grp.series.operator-group]], $N$ is a normal subgroup that is simple as a $G$-group under conjugation ([[grp.series.special-cases-of-operators]], part 2). $G$ itself may be infinite. Finiteness of $N$ is used twice: to find $S$, and to stop the construction of the product. Without it the conclusion can fail ([[grp.solvable.false-infinite-abelian-minimal-normal-is-elementary]], whose witness is a minimal normal subgroup isomorphic to $(\mathbb{Q}, +)$).
 
-<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroup-exists check=none -->
+<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroup-exists check=attacked -->
 **Lemma (finding and moving minimal normal subgroups).**
 
 1. Let $G$ be finite and $L \trianglelefteq G$ with $L \ne 1$. Then $L$ contains a minimal normal subgroup of $G$. In particular a non-trivial finite group has a minimal normal subgroup.
@@ -206,7 +206,7 @@ The definition involves the normal subgroups *of $G$* inside $N$, not the normal
 
 Part 1 needs finiteness ([[grp.series.false-every-group-has-a-minimal-normal-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.series.direct-factors-and-normality check=none -->
+<!-- unit: kind=theorem id=grp.series.direct-factors-and-normality check=attacked -->
 **Lemma (conjugation inside a direct product).** Let $N$ be the internal direct product of $S_1, \dots, S_k$, and for $x \in N$ write $x = x_1 x_2 \cdots x_k$ with $x_j \in S_j$.
 
 1. For $i \ne j$, $S_i \cap S_j = 1$ and every element of $S_i$ commutes with every element of $S_j$.
@@ -216,7 +216,7 @@ Part 1 needs finiteness ([[grp.series.false-every-group-has-a-minimal-normal-sub
 
 Part 3 is special to direct factors: for an arbitrary normal subgroup $S$ of $N$, a normal subgroup of $S$ need not be normal in $N$ ([[grp.zoo.false-normal-in-normal-is-normal]]).
 
-<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroups-commute check=none -->
+<!-- unit: kind=theorem id=grp.series.minimal-normal-subgroups-commute check=attacked -->
 **Theorem (a minimal normal subgroup lies inside, or meets only in $e$).** Let $G$ be any group.
 
 1. Let $M$ be a minimal normal subgroup of $G$ and $L$ a normal subgroup of $G$. Then either $M \le L$ or $M \cap L = 1$. In the second case every element of $M$ commutes with every element of $L$, and $ML$ is the internal direct product $M \times L$.
@@ -224,7 +224,7 @@ Part 3 is special to direct factors: for an arbitrary normal subgroup $S$ of $N$
 
 Part 1 uses minimality of $M$ only; $L$ is any normal subgroup. Without minimality it fails: in $D_4$ the normal subgroups $\langle r \rangle$ and $\langle r^2, s \rangle$ meet in $\langle r^2 \rangle$, which is neither of them and not trivial.
 
-<!-- unit: kind=theorem id=grp.series.characteristically-simple-group check=none -->
+<!-- unit: kind=theorem id=grp.series.characteristically-simple-group check=attacked -->
 **Definition and theorem (characteristically simple groups).** A group $G$ is *characteristically simple* if $G \ne 1$ and the only characteristic subgroups of $G$ are $1$ and $G$.
 
 Let $G$ be a finite group. The following are equivalent.
@@ -236,12 +236,12 @@ In (ii) there are two kinds. If $S$ is abelian, then $S \cong C_p$ for a prime $
 
 A simple group is characteristically simple, since characteristic subgroups are normal. The trivial group is excluded by convention, as it is from the simple groups ([[grp.homs.simple-group]]). Finiteness is needed for (i) $\Rightarrow$ (ii) ([[grp.series.false-characteristically-simple-is-a-product-of-simple-groups]]); the proof of (ii) $\Rightarrow$ (i) does not use it, except that $k$ is finite.
 
-<!-- unit: kind=theorem id=grp.series.minimal-normal-is-characteristically-simple check=none -->
+<!-- unit: kind=theorem id=grp.series.minimal-normal-is-characteristically-simple check=attacked -->
 **Theorem (minimal normal subgroups are characteristically simple).** Let $N$ be a minimal normal subgroup of any group $G$. Then $N$ is characteristically simple.
 
 The converse fails: a normal subgroup that is characteristically simple need not be minimal normal ([[grp.series.false-characteristically-simple-normal-subgroup-is-minimal-normal]]).
 
-<!-- unit: kind=theorem id=grp.series.normal-subgroups-of-products-of-simple-groups check=none -->
+<!-- unit: kind=theorem id=grp.series.normal-subgroups-of-products-of-simple-groups check=attacked -->
 **Theorem (normal subgroups of a product of non-abelian simple groups).** Let $G$ be the internal direct product of subgroups $S_1, \dots, S_k$, $k \ge 1$, each of which is a non-abelian simple group. The $S_i$ need not be isomorphic to one another and need not be finite. For a subset $I$ of $\lbrace 1, \dots, k \rbrace$ let $S_I$ be the product of the $S_i$ with $i \in I$, with $S_\emptyset = 1$.
 
 1. The normal subgroups of $G$ are exactly the $2^k$ subgroups $S_I$, and $S_I \le S_J$ if and only if $I \subseteq J$.
@@ -251,7 +251,7 @@ The converse fails: a normal subgroup that is characteristically simple need not
 
 "Non-abelian" cannot be dropped ([[grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups]]).
 
-<!-- unit: kind=theorem id=grp.series.abelian-or-centreless-minimal-normal check=none -->
+<!-- unit: kind=theorem id=grp.series.abelian-or-centreless-minimal-normal check=attacked -->
 **Theorem (the two kinds of minimal normal subgroup).** Let $N$ be a finite minimal normal subgroup of a group $G$. Then exactly one of the following holds.
 
 - (A) $N$ is abelian. Then there is a prime $p$ such that $N$ is an elementary abelian $p$-group, of order $p^k$ with $k \ge 1$. Written additively, $N$ is a vector space over $\mathbb{F}_p$ on which each $c_g$, $g \in G$, acts as an invertible linear map, and the only subspaces carried into themselves by every $c_g$ are $0$ and $N$.
@@ -259,7 +259,7 @@ The converse fails: a normal subgroup that is characteristically simple need not
 
 In case (A) the factors of a decomposition $N = S_1 \times \cdots \times S_k$ into subgroups of order $p$ are not determined by $N$, and conjugation by $G$ need not permute them ([[grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted]]). The abelian case is [[grp.solvable.abelian-minimal-normal-prime-exponent]] together with [[grp.solvable.minimal-normal-irreducible-action]]; it is the only case that occurs in a solvable group.
 
-<!-- unit: kind=theorem id=grp.series.socle check=none -->
+<!-- unit: kind=theorem id=grp.series.socle check=attacked -->
 **Definition and theorem (the socle).** The *socle* of a group $G$, written $\operatorname{Soc}(G)$, is the subgroup generated by all the minimal normal subgroups of $G$. If $G$ has no minimal normal subgroup, $\operatorname{Soc}(G) = 1$.
 
 1. $\operatorname{Soc}(G)$ is a characteristic subgroup of $G$, for every group $G$.
@@ -273,7 +273,7 @@ Part 2 is stated for finite groups because its proof adds the minimal normal sub
 
 The proofs come in the order in which they depend on one another, which is not the order of the statements.
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup-exists.proof-least-order-and-transport of=grp.series.minimal-normal-subgroup-exists check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup-exists.proof-least-order-and-transport of=grp.series.minimal-normal-subgroup-exists check=attacked -->
 **Proof of the lemma on finding and moving minimal normal subgroups.**
 
 *Idea.* A non-trivial normal subgroup of least order has nothing normal inside it. An automorphism carries the whole pattern of normal subgroups to itself.
@@ -287,7 +287,7 @@ The proofs come in the order in which they depend on one another, which is not t
 *Uses.* [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-closure]].
 *Packaging.* Direct; part 1 chooses an extremal object.
 
-<!-- unit: kind=proof id=grp.series.direct-factors-and-normality.proof-other-factors-commute of=grp.series.direct-factors-and-normality check=none -->
+<!-- unit: kind=proof id=grp.series.direct-factors-and-normality.proof-other-factors-commute of=grp.series.direct-factors-and-normality check=attacked -->
 **Proof of the lemma on conjugation inside a direct product.**
 
 *Idea.* Different factors commute elementwise, so conjugating an element of $S_i$ by $x$ only feels the $i$-th coordinate of $x$.
@@ -303,7 +303,7 @@ The proofs come in the order in which they depend on one another, which is not t
 *Uses.* [[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-subgroups-commute.proof-commutators-fall-in-the-intersection of=grp.series.minimal-normal-subgroups-commute check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-subgroups-commute.proof-commutators-fall-in-the-intersection of=grp.series.minimal-normal-subgroups-commute check=attacked -->
 **Proof of the theorem "inside, or meeting only in $e$".**
 
 *Idea.* $M \cap L$ is a normal subgroup of $G$ inside $M$, so minimality leaves two possibilities. When the intersection is trivial, every commutator $m l m^{-1} l^{-1}$ lies in it.
@@ -315,7 +315,7 @@ The proofs come in the order in which they depend on one another, which is not t
 *Uses.* [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].
 *Packaging.* Direct, with one case ruled out by contradiction in part 2. The move is [[tech.trap-a-commutator-in-two-normal-subgroups]].
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-is-characteristically-simple.proof-characteristic-in-normal-is-normal of=grp.series.minimal-normal-is-characteristically-simple check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-is-characteristically-simple.proof-characteristic-in-normal-is-normal of=grp.series.minimal-normal-is-characteristically-simple check=attacked -->
 **Proof that a minimal normal subgroup is characteristically simple.**
 
 *Idea.* A characteristic subgroup of $N$ cannot be moved by conjugation by elements of $G$, because conjugation restricts to an automorphism of $N$.
@@ -325,7 +325,7 @@ $N \ne 1$ by definition. Let $C$ be a characteristic subgroup of $N$. Since $N \
 *Uses.* [[grp.homs.characteristic-in-normal]].
 *Packaging.* Direct. The move is [[tech.pass-through-a-characteristic-subgroup]].
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates of=grp.series.minimal-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates of=grp.series.minimal-normal-subgroup check=attacked -->
 **Proof A of the structure theorem: a largest direct product of conjugates.**
 
 *Idea.* Take a minimal normal subgroup $S$ of $N$. Multiply together as many conjugates of $S$ as will form a direct product. If the product missed some conjugate of $S$, that conjugate would meet it only in $e$ and the product could be enlarged. So the product contains every conjugate of $S$, hence is normal in $G$, hence is $N$.
@@ -345,7 +345,7 @@ $N \ne 1$ by definition. Let $C$ be a characteristic subgroup of $N$. Since $N \
 
 Two points in this proof are easy to get wrong. In Step 3 the alternative "inside, or meeting only in $e$" is applied in the group $N$, where $T$ is minimal normal; $T$ is not a normal subgroup of $G$, so the theorem cannot be applied in $G$. And Step 5 comes after Step 4: before $N$ is known to be a direct product with $S$ as a factor, a normal subgroup of $S$ has no reason to be normal in $N$.
 
-<!-- unit: kind=proof id=grp.series.normal-subgroups-of-products-of-simple-groups.proof-commutator-with-a-factor of=grp.series.normal-subgroups-of-products-of-simple-groups check=none -->
+<!-- unit: kind=proof id=grp.series.normal-subgroups-of-products-of-simple-groups.proof-commutator-with-a-factor of=grp.series.normal-subgroups-of-products-of-simple-groups check=attacked -->
 **Proof A of the theorem on products of non-abelian simple groups: commutators with a factor.**
 
 *Idea.* If some element of a normal subgroup $K$ has a non-trivial $i$-th coordinate, its commutator with a suitable element of $S_i$ is a non-trivial element of $K \cap S_i$; simplicity then puts all of $S_i$ inside $K$.
@@ -367,7 +367,7 @@ So $K \cap S_i \ne 1$. For $u \in S_i$, $u (K \cap S_i) u^{-1} \subseteq K \cap 
 *Uses.* [[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.simple-group]], [[grp.cosets.centre]].
 *Packaging.* Direct, by two inclusions. The move in part 1 is [[tech.commutate-to-shrink-support]]: commutating with an element of one factor removes every other coordinate.
 
-<!-- unit: kind=proof id=grp.series.normal-subgroups-of-products-of-simple-groups.proof-centralisers-of-the-missing-factors of=grp.series.normal-subgroups-of-products-of-simple-groups check=none -->
+<!-- unit: kind=proof id=grp.series.normal-subgroups-of-products-of-simple-groups.proof-centralisers-of-the-missing-factors of=grp.series.normal-subgroups-of-products-of-simple-groups check=attacked -->
 **Proof B of part 1: centralisers of the factors that are missed.**
 
 *Idea.* A normal subgroup $K$ either contains a factor $S_i$ or meets it only in $e$, and in the second case $K$ centralises $S_i$. The centraliser of $S_i$ is the product of the other factors.
@@ -379,7 +379,7 @@ Let $K \trianglelefteq G$. For each $i$, $K \cap S_i$ is a normal subgroup of th
 
 *Comparing the two proofs.* Both rest on $Z(S_i) = 1$ and on a commutator of an element of $K$ with an element of $S_i$, so they are close relatives. Proof A works element by element: it starts from the coordinates that occur in $K$ and manufactures an element of $K \cap S_i$. Proof B works subgroup by subgroup: it starts from the factors contained in $K$ and shows that $K$ has no coordinates elsewhere. Proof A shows the computation that makes the theorem true and is the one that adapts to other settings, such as the simplicity of $A_n$, where a commutator is chosen to cancel most of a permutation ([[grp.permutations.an-simple]]). Proof B shows where "non-abelian" enters most plainly: for abelian $S_i$ the centraliser $C_G(S_i)$ is all of $G$, and the inclusion $K \le C_G(S_i)$ says nothing. That is exactly the room the diagonal subgroup of $C_2 \times C_2$ lives in.
 
-<!-- unit: kind=proof id=grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images of=grp.series.characteristically-simple-group check=none -->
+<!-- unit: kind=proof id=grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images of=grp.series.characteristically-simple-group check=attacked -->
 **Proof of the theorem on finite characteristically simple groups.**
 
 *Idea.* For (i) $\Rightarrow$ (ii), run Proof A of the structure theorem with all automorphisms of $G$ in place of the conjugations. For (ii) $\Rightarrow$ (i), a characteristic subgroup is normal, so in the non-abelian case it is a product of some factors, and an automorphism exchanging two factors moves it; in the abelian case it is a subspace, and the invertible linear maps move any non-zero vector to any other.
@@ -401,7 +401,7 @@ The equivalence with "$G \cong S \times \cdots \times S$" is the passage between
 *Uses.* [[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]], [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]], [[grp.products.internal-product-of-many]].
 *Packaging.* (i) $\Rightarrow$ (ii): choice of an extremal object, as in Proof A of the structure theorem. (ii) $\Rightarrow$ (i): direct, in two cases, with a contradiction in Case 1.
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-through-characteristically-simple of=grp.series.minimal-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-through-characteristically-simple of=grp.series.minimal-normal-subgroup check=attacked -->
 **Proof B of part 1 of the structure theorem: through characteristically simple groups.**
 
 *Idea.* $N$ is a finite characteristically simple group, and those have just been described.
@@ -413,7 +413,7 @@ $N$ is characteristically simple by [[grp.series.minimal-normal-is-characteristi
 
 This proves part 1 only. The factors it produces are images of one minimal normal subgroup of $N$ under automorphisms of $N$, which need not be conjugations by elements of $G$; so part 2, with factors conjugate in $G$, needs Proof A (or, in the non-abelian case, the transitivity proved in [[grp.series.abelian-or-centreless-minimal-normal]]).
 
-<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-intersect-conjugates-of-a-maximal-normal-subgroup of=grp.series.minimal-normal-subgroup check=none -->
+<!-- unit: kind=proof id=grp.series.minimal-normal-subgroup.proof-intersect-conjugates-of-a-maximal-normal-subgroup of=grp.series.minimal-normal-subgroup check=attacked -->
 **Proof C of part 1 of the structure theorem: from the top, by intersecting conjugates of a maximal normal subgroup.**
 
 *Idea.* Instead of multiplying small normal subgroups of $N$ until the product is $N$, intersect large ones until the intersection is $1$. A maximal normal subgroup $K$ of $N$ has simple quotient, the conjugates of $K$ under $G$ intersect in $1$, and a shortest list of conjugates with trivial intersection embeds $N$ onto the product of the quotients.
@@ -437,7 +437,7 @@ is surjective. For $j = 1$ this is the quotient map. Let $j \ge 2$, assume $\psi
 
 *Comparing the three proofs.* Proofs A and B are one idea. B applies to $N$ a theorem whose proof is A's construction with the automorphisms of $N$ in place of the conjugations by $G$; what B adds is the observation that only "characteristically simple" was needed, so the same structure belongs to groups that are not given as subgroups of anything. A gives more than B: the factors are conjugates of one another in $G$. Proof C is a different idea, the same construction turned upside down ([[tech.dualise-the-statement]]): products of minimal normal subgroups become intersections of maximal normal subgroups, "meets the product only in $e$" becomes "together with the intersection generates $N$", and the internal direct product becomes an embedding into a product of quotients. C does not use the lemma on direct factors or the alternative "inside, or meeting only in $e$", and it shows $S$ as a quotient $N/K$, which is how the simple pieces of a group appear in a composition series ([[grp.series.composition-series]]); but it gives the factors only up to isomorphism. Both A and C need $N$ finite, A to find a minimal normal subgroup of $N$ and C to find a maximal one.
 
-<!-- unit: kind=proof id=grp.series.abelian-or-centreless-minimal-normal.proof-elements-of-order-p-form-a-characteristic-subgroup of=grp.series.abelian-or-centreless-minimal-normal check=none -->
+<!-- unit: kind=proof id=grp.series.abelian-or-centreless-minimal-normal.proof-elements-of-order-p-form-a-characteristic-subgroup of=grp.series.abelian-or-centreless-minimal-normal check=attacked -->
 **Proof of the theorem on the two kinds.**
 
 *Idea.* The centre of $N$ is characteristic in $N$, so it is $N$ or $1$. If it is $N$, the elements with $x^p = e$ form a non-trivial characteristic subgroup, hence everything. If it is $1$, the simple factors are non-abelian, they are the only minimal normal subgroups of $N$, and the product of one orbit of them under $G$ is normal in $G$.
@@ -455,7 +455,7 @@ For $g \in G$ the restriction of $c_g$ to $N$ is an automorphism of $N$, so it p
 
 There is a second way to split the cases, set as Exercise 19: the derived subgroup of $N$ is characteristic too, so $N$ is abelian or equal to its derived subgroup. The two splits agree, and neither proof of the dichotomy "abelian or not" needs the structure theorem; only the description of case (B) does.
 
-<!-- unit: kind=proof id=grp.series.socle.proof-add-minimal-normal-subgroups-one-at-a-time of=grp.series.socle check=none -->
+<!-- unit: kind=proof id=grp.series.socle.proof-add-minimal-normal-subgroups-one-at-a-time of=grp.series.socle check=attacked -->
 **Proof of the theorem on the socle.**
 
 *Idea.* Automorphisms permute the minimal normal subgroups, so they fix the subgroup these generate. To write the socle as a direct product, run through the minimal normal subgroups and keep each one that is not already inside the product of those kept so far.
@@ -477,7 +477,7 @@ For infinite groups part 2 remains true if "direct product" is read as the restr
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-minimal-normal-subgroups-of-standard-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-minimal-normal-subgroups-of-standard-groups check=attacked,script -->
 **Example (minimal normal subgroups and socles of eight groups).** By part 3 of [[grp.series.minimal-normal-subgroup-exists]], the minimal normal subgroups of a finite group are found among the normal closures of single elements: they are the non-trivial normal subgroups with no smaller non-trivial normal subgroup inside.
 
 | Group | Normal subgroups | Minimal normal subgroups | Socle |
@@ -495,17 +495,17 @@ In $C_{12}$ every subgroup is normal, and there is one of each order dividing $1
 
 The table shows both kinds of [[grp.series.abelian-or-centreless-minimal-normal]]: elementary abelian of rank $1$ (in $C_{12}$, $D_4$, $Q_8$, $D_6$, and $1 \times C_2$), elementary abelian of rank $2$ ($V_4$ in $A_4$ and $S_4$), and non-abelian simple with $k = 1$ ($A_5$).
 
-<!-- unit: kind=example id=grp.series.eg-centre-of-a-p-group-and-an-in-sn check=script -->
+<!-- unit: kind=example id=grp.series.eg-centre-of-a-p-group-and-an-in-sn check=attacked,script -->
 **Example (two families: $p$-groups, and $S_n$).** *Finite $p$-groups.* In a non-trivial finite $p$-group $G$ the minimal normal subgroups are exactly the subgroups of order $p$ of the centre ([[grp.pgroups.minimal-normal-order-p]]). So every minimal normal subgroup is of kind (A) with $k = 1$, and the socle is the subgroup $\lbrace z \in Z(G) : z^p = e \rbrace$ generated by them. In $D_4$ and $Q_8$ the centre has order $2$ and is the only minimal normal subgroup. In $C_4 \times C_2$ the three subgroups of order $2$ are the minimal normal subgroups, and the socle has order $4$.
 
 *Symmetric groups.* For $n \ge 5$ the normal subgroups of $S_n$ are $1$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]), so $A_n$ is the only minimal normal subgroup of $S_n$ and is its socle. It is of kind (B) with $k = 1$: a non-abelian simple group ([[grp.permutations.an-simple]]). For $n = 4$ the pattern breaks: the minimal normal subgroup of $S_4$ is $V_4$, of kind (A).
 
-<!-- unit: kind=example id=grp.series.eg-growing-a-direct-product-of-conjugates-in-v4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-growing-a-direct-product-of-conjugates-in-v4 check=attacked,script -->
 **Example (Proof A at work on $V_4$ in $A_4$).** Take $G = A_4$ and $N = V_4$. Step 1: a minimal normal subgroup of the group $V_4$ is any subgroup of order $2$; take $S = \langle a \rangle$. Its conjugates in $A_4$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, as computed in the pair. Step 2: start with the list $T_1 = \langle a \rangle$, with product $P = \langle a \rangle$. The conjugate $\langle b \rangle$ is not inside $P$, so it meets $P$ only in $e$, and the list grows to $\langle a \rangle, \langle b \rangle$ with product $\langle a \rangle \times \langle b \rangle = V_4$. Step 3: the remaining conjugate $\langle c \rangle$ lies in the product, since $c = ab$; the list cannot grow. Step 4: $P = V_4 = N$. So $k = 2$ and $N \cong C_2 \times C_2$.
 
 Had the second conjugate been $\langle c \rangle$, the result would have been the decomposition $\langle a \rangle \times \langle c \rangle$. The longest independent list is not unique, only its length is.
 
-<!-- unit: kind=example id=grp.series.eg-characteristically-simple-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-characteristically-simple-groups check=attacked,script -->
 **Example (characteristically simple groups, and two that are not).**
 
 - $C_p^n$ for a prime $p$ and $n \ge 1$, by (ii) $\Rightarrow$ (i) of [[grp.series.characteristically-simple-group]] with $S = C_p$. For $n \ge 2$ it is not simple.
@@ -515,7 +515,7 @@ Had the second conjugate been $\langle c \rangle$, the result would have been th
 
 By [[grp.series.minimal-normal-is-characteristically-simple]], neither $C_4$ nor $S_3$ can be a minimal normal subgroup of any group, while $C_2 \times C_2$ and $A_5 \times A_5$ are ones, in $A_4$ and in the group $W$ of the pair.
 
-<!-- unit: kind=example id=grp.series.eg-groups-without-minimal-normal-subgroups check=none -->
+<!-- unit: kind=example id=grp.series.eg-groups-without-minimal-normal-subgroups check=attacked -->
 **Example (no minimal normal subgroup: $\mathbb{Z}$ and the infinite dihedral group).** In $\mathbb{Z}$ the non-trivial subgroups are the $n\mathbb{Z}$ with $n \ge 1$ ([[grp.zoo.z-subgroups]]), all normal, and $n\mathbb{Z}$ contains $2n\mathbb{Z}$, which is non-trivial and smaller. So $\mathbb{Z}$ has no minimal normal subgroup and $\operatorname{Soc}(\mathbb{Z}) = 1$.
 
 The infinite dihedral group $D_\infty$ ([[grp.zoo.infinite-dihedral]]) is generated by $r$ of infinite order and $s$ of order $2$ with $s r s^{-1} = r^{-1}$; its elements are the $r^i$ and the $r^i s$, $i \in \mathbb{Z}$, all different. Every subgroup $\langle r^n \rangle$ is normal: $r$ commutes with $r^n$ and $s r^n s^{-1} = r^{-n}$. Let $K \ne 1$ be a normal subgroup. If $K \le \langle r \rangle$, then $K = \langle r^n \rangle$ for some $n \ge 1$, and $K$ contains the smaller non-trivial normal subgroup $\langle r^{2n} \rangle$. Otherwise $K$ contains some $r^i s$, and then it contains
@@ -526,18 +526,18 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 **Dropping hypotheses.** *Finiteness of $N$ in the structure theorem.* The translations in the group of affine maps $x \mapsto ax + b$ of $\mathbb{Q}$ form a minimal normal subgroup isomorphic to $(\mathbb{Q}, +)$ ([[grp.solvable.false-infinite-abelian-minimal-normal-is-elementary]]), and $\mathbb{Q}$ is not a product of simple groups (see the third false statement below). *Finiteness of $G$ in the existence lemma:* the second false statement. *Finiteness in the theorem on characteristically simple groups:* the third. *"Non-abelian" in the theorem on products:* the fourth. *Minimality in "inside or meeting only in $e$":* the remark after that theorem.
 
-<!-- unit: kind=false-statement id=grp.series.false-minimal-normal-subgroup-is-simple check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-minimal-normal-subgroup-is-simple check=attacked,script -->
 **False: "a minimal normal subgroup is a simple group."**
 
 *Why it is tempting.* A maximal normal subgroup has a simple quotient, and "nothing normal inside" sounds like the definition of a simple group. The tempting argument: a normal subgroup $K$ of $N$ is normal in $G$, so it is $1$ or $N$.
 
 *Witness.* $V_4$ in $A_4$: it is a minimal normal subgroup (Case 1 of the pair) and it is not simple, since $\langle a \rangle$ is a normal subgroup of $V_4$ of order $2$.
 
-*Where the argument fails.* At "a normal subgroup $K$ of $N$ is normal in $G$": $\langle a \rangle \trianglelefteq V_4 \trianglelefteq A_4$, but $(1\,2\,3)\, a\, (1\,2\,3)^{-1} = c \notin \langle a \rangle$. Minimality restricts the normal subgroups of $G$ inside $N$, which are fewer than the normal subgroups of $N$.
+*Where the argument fails.* At "a normal subgroup $K$ of $N$ is normal in $G$": $\langle a \rangle \trianglelefteq V_4 \trianglelefteq A_4$, but $(1\,2\,3)\, a\, (1\,2\,3)^{-1} = c \notin \langle a \rangle$. Minimality restricts the normal subgroups of $G$ inside $N$, which can be a proper subset of the normal subgroups of $N$.
 
 *$12$ is the least order of a witness.* Let $N$ be a minimal normal subgroup of a finite group $G$ that is not simple. By [[grp.series.minimal-normal-subgroup]], $N \cong S^k$ with $S$ simple and $k \ge 2$, so $|N| = |S|^k$ is at least $4$ and is not a prime. Also $N \ne G$, since a group that is a minimal normal subgroup of itself has no normal subgroups other than $1$ and itself and is simple. So $|N|$ is a proper divisor of $|G|$. For $|G| < 12$ the only possibility is $|G| = 8$ and $|N| = 4$. But a group of order $8$ is a $2$-group, and its minimal normal subgroups have order $2$ ([[grp.pgroups.minimal-normal-order-p]]). So $|G| \ge 12$.
 
-<!-- unit: kind=false-statement id=grp.series.false-every-group-has-a-minimal-normal-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-every-group-has-a-minimal-normal-subgroup check=attacked -->
 **False: "every non-trivial group has a minimal normal subgroup."**
 
 *Why it is tempting.* In a finite group one takes a non-trivial normal subgroup of least order.
@@ -546,7 +546,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 *Where the argument fails.* At "of least order": every non-trivial subgroup of $\mathbb{Z}$ is infinite, and among infinite subgroups one of least order need not be minimal under inclusion. The proof of part 1 of [[grp.series.minimal-normal-subgroup-exists]] concludes $K' = K$ from $K' \le K$ and $|K'| \ge |K|$, which is valid only for finite sets.
 
-<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-is-a-product-of-simple-groups check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-is-a-product-of-simple-groups check=attacked -->
 **False: "every characteristically simple group is a direct product of simple groups."**
 
 *Why it is tempting.* It is true for finite groups, and the definition of "characteristically simple" does not mention finiteness.
@@ -555,7 +555,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 *Where the argument fails.* The proof of (i) $\Rightarrow$ (ii) begins by choosing a minimal normal subgroup of $G$. $\mathbb{Q}$ has none: if $H$ is a non-trivial subgroup and $h_0 \in H$ is not zero, then the subgroup $\lbrace 2 n h_0 : n \in \mathbb{Z} \rbrace$ is non-trivial, lies in $H$, and does not contain $h_0$, because $2n h_0 = h_0$ would give $2n = 1$. Every subgroup of the abelian group $\mathbb{Q}$ is normal, so $H$ is not minimal normal.
 
-<!-- unit: kind=false-statement id=grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups check=attacked,script -->
 **False: "for a simple group $S$, the normal subgroups of $S \times S$ are $1$, $S \times 1$, $1 \times S$ and $S \times S$."**
 
 *Why it is tempting.* It is true for non-abelian $S$ ([[grp.series.normal-subgroups-of-products-of-simple-groups]]), and each factor has no normal subgroups to offer.
@@ -564,7 +564,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 *Where the argument fails.* Proof A needs an element $s \in S_i$ that does not commute with the coordinate $x_i$; in an abelian factor there is none, and the commutator $s x s^{-1} x^{-1}$ is always $e$. In Proof B, $C_G(S_i)$ is the whole group.
 
-<!-- unit: kind=false-statement id=grp.series.false-socle-is-a-minimal-normal-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-socle-is-a-minimal-normal-subgroup check=attacked,script -->
 **False: "the socle of a non-trivial finite group is a minimal normal subgroup."**
 
 *Why it is tempting.* In many small groups ($S_3$, $D_4$, $Q_8$, $A_4$, $S_4$, $S_5$) there is only one minimal normal subgroup, and then it is the socle.
@@ -575,7 +575,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 *$4$ is the least order of a witness.* Groups of order $2$ and $3$ have prime order, so they are simple and are their own unique minimal normal subgroup. Of the two groups of order $4$, $C_4$ has the single minimal normal subgroup of order $2$, and $V_4$ is the witness.
 
-<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-normal-subgroup-is-minimal-normal check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-characteristically-simple-normal-subgroup-is-minimal-normal check=attacked,script -->
 **False: "a normal subgroup of $G$ that is characteristically simple is a minimal normal subgroup of $G$."**
 
 *Why it is tempting.* It is the converse of [[grp.series.minimal-normal-is-characteristically-simple]], and for subgroups of prime order it holds.
@@ -584,7 +584,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 *Where the argument fails.* "Characteristically simple" says that no proper non-trivial subgroup of $N$ is kept by *all* automorphisms of $N$. Minimal normality asks that none be kept by the automorphisms $c_g$, $g \in G$, which may be few: in an abelian group $G$ they are all the identity map.
 
-<!-- unit: kind=false-statement id=grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted check=attacked,script -->
 **False: "if a finite minimal normal subgroup $N$ of $G$ is the internal direct product of simple subgroups $S_1, \dots, S_k$, then conjugation by each element of $G$ permutes $S_1, \dots, S_k$."**
 
 *Why it is tempting.* It is true when $N$ is not abelian (case (B) of [[grp.series.abelian-or-centreless-minimal-normal]]), and Proof A builds $N$ out of conjugates of one subgroup.
@@ -595,7 +595,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the groups $C_{60}$, $C_8$, $D_5$ and $Q_8$, list the minimal normal subgroups and give the order of the socle.
 
 <details>
@@ -615,7 +615,7 @@ so $K$ contains the non-trivial normal subgroup $\langle r^2 \rangle$, which is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** (a) Find all minimal normal subgroups of $S_3 \times S_3$, and the order of its socle. (b) The group $S_4$ acts on its minimal normal subgroup $V_4$ by conjugation. Which elements of $S_4$ act as the identity map of $V_4$?
 
 <details>
@@ -637,7 +637,7 @@ So the minimal normal subgroups are $A_3 \times 1$ and $1 \times A_3$, both of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) Every non-trivial finite group has a minimal normal subgroup.
@@ -671,7 +671,7 @@ So the minimal normal subgroups are $A_3 \times 1$ and $1 \times A_3$, both of o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $M$ be a minimal normal subgroup of a group $G$ and $L$ a normal subgroup of $G$ that does not contain $M$. Show that $ML/L$ is a minimal normal subgroup of $G/L$, and that it is isomorphic to $M$.
 
 <details>
@@ -699,7 +699,7 @@ The isomorphism $m \mapsto mL$ also commutes with conjugation: $g m g^{-1} \maps
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $G$ be a finite group. (a) Show that the following are equivalent: (i) for some prime $p$, $G$ has a normal subgroup $P \ne 1$ whose order is a power of $p$; (ii) $G$ has an abelian minimal normal subgroup. (b) Give a non-trivial finite group for which (i) and (ii) fail.
 
 <details>
@@ -717,7 +717,7 @@ The isomorphism $m \mapsto mL$ also commutes with conjugation: $g m g^{-1} \maps
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.06 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.06 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 6.** Let $S$ and $T$ be simple groups, abelian or not, and $G = S \times T$. Show that the normal subgroups of $G$ are exactly $1$, $S \times 1$, $1 \times T$ and $G$, unless $S$ and $T$ are both cyclic of the same prime order $p$. How many normal subgroups does $G$ have in that exceptional case?
 
 <details>
@@ -733,7 +733,7 @@ Write $S_1 = S \times 1$ and $T_1 = 1 \times T$; both are normal in $G$ and simp
 
 Therefore, unless $S \cong T \cong C_p$, Case 3 does not occur and the normal subgroups are the four listed (they are four different subgroups).
 
-*The exceptional case.* $G = C_p \times C_p$ is abelian, so every subgroup is normal. Its subgroups have order $1$, $p$ or $p^2$. Each of the $p^2 - 1$ non-identity elements has order $p$ and generates a subgroup of order $p$ containing $p - 1$ of them, and two different subgroups of order $p$ share only $e$; so there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. In all, $G$ has $p + 3$ normal subgroups: the four listed and $p - 1$ more, each of them the set of pairs $(x, \varphi(x))$ for an isomorphism $\varphi : S \to T$.
+*The exceptional case.* $G = C_p \times C_p$ is abelian, so every subgroup is normal. Its subgroups have order $1$, $p$ or $p^2$. Each of the $p^2 - 1$ non-identity elements has order $p$ and generates a subgroup of order $p$ containing $p - 1$ of them, and two different subgroups of order $p$ share only $e$; so there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. In all, $G$ has $p + 3$ normal subgroups: the four listed and $p - 1$ more, each of them the graph of an isomorphism $\varphi : S \to T$. For a subgroup of order $p$ other than the two factors, both coordinate projections have trivial kernel and are onto, so composing the inverse of the first projection with the second gives $\varphi$. Conversely each such graph is a subgroup of order $p$.
 
 **Techniques.** [[tech.project-onto-a-factor]] (intersect $K$ with each factor, then look at what remains); [[tech.trap-a-commutator-in-two-normal-subgroups]] in Case 3.
 
@@ -741,7 +741,7 @@ Therefore, unless $S \cong T \cong C_p$, Case 3 does not occur and the normal su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.07 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.07 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 7.** For each of $m = 4$, $m = 9$ and $m = 8$, find the least possible order of a finite group that has a minimal normal subgroup of order $m$, and give such a group.
 
 <details>
@@ -777,7 +777,7 @@ so $T$ has order $7$, and a non-zero subspace carried into itself by $T$ contain
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $G$ be a finite group with exactly one minimal normal subgroup $N$, and suppose that $N$ is not abelian. (a) Show that $C_G(N) = 1$. (b) Show that $G$ is isomorphic to a subgroup of $\operatorname{Aut}(N)$ that contains all the inner automorphisms of $N$, and that $Z(G) = 1$. (c) Show by an example that (a) can fail when $N$ is abelian.
 
 <details>
@@ -797,7 +797,7 @@ Examples of (b): $S_5$ inside $\operatorname{Aut}(A_5)$, and the group $W$ of th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $G$ be a finite group with exactly one minimal normal subgroup $N$. (a) Show that every normal subgroup $L \ne 1$ of $G$ contains $N$. (b) Let $G$ act on a set $X$. Show that the action is faithful if and only if some element of $N$ moves some point of $X$. (c) For a subgroup $H$ of $G$, show that the action of $G$ on the left cosets of $H$ is faithful if and only if $N \not\le H$. What does this say about $S_4$ acting on the cosets of $D_4$?
 
 <details>
@@ -817,7 +817,7 @@ $S_4$ has the single minimal normal subgroup $V_4$, and a subgroup $D_4$ of orde
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.10 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.10 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 10.** In the following argument one step is missing. Supply it.
 
 > Let $N$ be the internal direct product of subgroups $S_1, \dots, S_k$, and suppose $S_1$ is a minimal normal subgroup of $N$. Let $K$ be a normal subgroup of $S_1$. *(Missing step: $K$ is a normal subgroup of $N$.)* Since $S_1$ is a minimal normal subgroup of $N$, $K = 1$ or $K = S_1$. Hence $S_1$ is a simple group.
@@ -839,7 +839,7 @@ A correct answer must use that $N$ is the *direct product* of $S_1$ with the oth
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.11 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.11 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 11.** The following "proof" claims that a minimal normal subgroup $N$ of a finite group $G$ is a simple group. Exactly one step is wrong. Which one, and why?
 
 1. $N \ne 1$, by the definition of a minimal normal subgroup.
@@ -864,7 +864,7 @@ What is true is that the subgroup generated by all the $g K g^{-1}$ is normal in
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $M_1$, $M_2$, $M_3$ be three different minimal normal subgroups of a group $G$ with $M_3 \le M_1 M_2$. The lines below, in a suitable order, prove that $M_1$ is abelian. Two of the lines do not belong to the proof. Give an order for the others.
 
 - (P) Choose $x \in M_3$ with $x \ne e$. As $M_3 \le M_1 M_2$, $x = m_1 m_2$ with $m_1 \in M_1$ and $m_2 \in M_2$; and $m_1 \ne e$, since otherwise $x = m_2$ would lie in $M_3 \cap M_2$, which has just been shown to be $1$.
@@ -891,7 +891,7 @@ By symmetry $M_2$ is abelian too, and then so is $M_3 \le M_1 M_2$. The example 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** (a) For which $n \ge 2$ does the cyclic group $C_n$ have exactly one minimal normal subgroup? (b) Work out the minimal normal subgroups of $D_n$ for $n = 3, 4, 5, 6$, guess for which $n \ge 3$ there is exactly one, and prove your guess. (c) What happens for $n = 1$ and $n = 2$? (d) Describe the socle of $D_n$ for $n \ge 3$.
 
 <details>
@@ -909,7 +909,7 @@ By symmetry $M_2$ is abelian too, and then so is $M_3 \le M_1 M_2$. The example 
 
 (d) For $n \ge 3$ the socle of $D_n$ is the socle of $\langle r \rangle$: the subgroup of $\langle r \rangle$ whose order is the product of the different primes dividing $n$. It is cyclic; for $D_6$ it is $\langle r \rangle$ and for $D_{12}$ it is $\langle r^2 \rangle$, of order $6$.
 
-*What else one might find.* The number of minimal normal subgroups of $D_n$ ($n \ge 3$) and of $C_n$ is the number of different primes dividing $n$. All of them are cyclic of prime order, so of kind (A) with $k = 1$; a dihedral group never has a minimal normal subgroup of rank $2$ except $D_2$ itself, where every subgroup is normal. A group with exactly one minimal normal subgroup is sometimes called *monolithic*; Exercises 8 and 9 show what that gives.
+*What else one might find.* The number of minimal normal subgroups of $D_n$ ($n \ge 3$) and of $C_n$ is the number of different primes dividing $n$. All of them are cyclic of prime order, so of kind (A) with $k = 1$; In $D_2$ the socle has rank $2$, and each of its three minimal normal subgroups has rank $1$. Thus every minimal normal subgroup of a finite dihedral group has prime order. A group with exactly one minimal normal subgroup is sometimes called *monolithic*; Exercises 8 and 9 show what that gives.
 
 **Techniques.** [[tech.tabulate-and-guess]]; [[tech.look-at-the-smallest-case]] for $n = 1, 2$, where the pattern breaks.
 
@@ -917,7 +917,7 @@ By symmetry $M_2$ is abelian too, and then so is $M_3 \le M_1 M_2$. The example 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.14 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.14 form=prove marking=judged level=4 check=attacked -->
 **Exercise 14.** Let $S$ be a non-abelian simple group, $k \ge 1$, and $G = S \times \cdots \times S$ ($k$ factors), with coordinate subgroups $S_1, \dots, S_k$.
 
 (a) Show that every automorphism $\alpha$ of $G$ determines a permutation $\pi_\alpha$ of $\lbrace 1, \dots, k \rbrace$ with $\alpha(S_i) = S_{\pi_\alpha(i)}$, and that $\alpha \mapsto \pi_\alpha$ is a surjective homomorphism from $\operatorname{Aut}(G)$ to the symmetric group $\operatorname{Sym}(k)$ of all permutations of $\lbrace 1, \dots, k \rbrace$.
@@ -951,7 +951,7 @@ For $S = C_2$ and $k = 2$ the first step fails: $C_2 \times C_2$ has three minim
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ and $H$ be groups. (a) Show that if $M$ is a minimal normal subgroup of $G \times H$, then the image of $M$ under the projection to $G$ is either trivial or a minimal normal subgroup of $G$. (b) Prove that $\operatorname{Soc}(G \times H) = \operatorname{Soc}(G) \times \operatorname{Soc}(H)$. (c) Is every minimal normal subgroup of $G \times H$ of the form $M \times 1$ or $1 \times M'$, with $M$ minimal normal in $G$ and $M'$ minimal normal in $H$?
 
 <details>
@@ -975,7 +975,7 @@ Nothing here used finiteness; if a factor has no minimal normal subgroup, its so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.16 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.16 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 16.** Let $p$ be a prime and $E = C_p \times C_p$. (a) How many minimal normal subgroups does $E$ have, and what is its socle? (b) In how many ways can $E$ be written as an internal direct product $X \times Y$ of two subgroups of order $p$, if $X \times Y$ and $Y \times X$ count as the same way? Give the number for $p = 2, 3, 5$. (c) Answer (b) for $A_5 \times A_5$ in place of $E$, with $X$ and $Y$ proper non-trivial subgroups.
 
 <details>
@@ -995,7 +995,7 @@ $$\binom{p+1}{2} = \frac{p(p+1)}{2}, \qquad \text{which is } 3,\ 6,\ 15 \text{ f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.17 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.17 form=prove marking=judged level=2 check=attacked -->
 **Exercise 17.** Let $N$ be a minimal normal subgroup of a finite group $G$, let $p$ be a prime dividing $|N|$, and let $P$ be a Sylow $p$-subgroup of $N$. (a) Show that if $P$ is normal in $N$, then $N = P$, and $N$ is an elementary abelian $p$-group. (b) Deduce that no finite group has a minimal normal subgroup of order $pq$ with $p < q$ primes.
 
 <details>
@@ -1015,7 +1015,7 @@ So, for instance, no finite group has a minimal normal subgroup of order $6$, $1
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.18 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.18 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 18.** Let $N$ be a minimal normal subgroup of a finite group $G$, not abelian, written as an internal direct product $N = S_1 \times \cdots \times S_k$ of simple subgroups. (a) Show that $k = [G : N_G(S_1)]$ and that $k$ divides $[G : N]$. (b) Suppose $|N| = 3600$ and $N$ is not simple. Show that $[G : N]$ is even.
 
 <details>
@@ -1037,7 +1037,7 @@ The group $W$ of the pair is an example: $[W : B] = 2$, and $N_W(A) = B$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.19 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.minimal-normal-subgroups.19 form=prove marking=judged level=2 check=attacked -->
 **Exercise 19.** Write $N'$ for the derived subgroup of a group $N$, the subgroup generated by all $x y x^{-1} y^{-1}$ with $x, y \in N$. (a) Let $N$ be a minimal normal subgroup of a group $G$, finite or not. Show that either $N$ is abelian, or $Z(N) = 1$ and $N' = N$. (b) Give a finite group $H$ with $Z(H) = 1$ and $H' = H$ that is not a minimal normal subgroup of any group.
 
 <details>
@@ -1047,7 +1047,7 @@ The group $W$ of the pair is an example: $[W : B] = 2$, and $N_W(A) = B$.
 
 (b) $H = A_5 \times A_6$. Its centre is $Z(A_5) \times Z(A_6) = 1$ and its derived subgroup is $A_5' \times A_6' = A_5 \times A_6$ ([[grp.products.centre-of-product]], parts 3 and 4; $A_n' = A_n$ for $n \ge 5$ by [[grp.solvable.an-perfect]], and $Z(A_n) = 1$ because $A_n$ is simple and not abelian). By part 4 of [[grp.series.normal-subgroups-of-products-of-simple-groups]], every automorphism of $H$ permutes the two subgroups $A_5 \times 1$ and $1 \times A_6$; they have different orders, $60$ and $360$, so each is mapped to itself. So $A_5 \times 1$ is a characteristic subgroup of $H$ other than $1$ and $H$, and $H$ is not characteristically simple. By [[grp.series.minimal-normal-is-characteristically-simple]], $H$ is not a minimal normal subgroup of any group.
 
-So the two conditions in (a) are necessary for a non-abelian group to occur as a minimal normal subgroup, but not sufficient; the structure theorem gives the exact condition for finite groups, a direct product of copies of one simple group.
+For a finite group $N$ to occur as a minimal normal subgroup, the exact condition is that $N$ be a nonempty direct product of copies of one simple group. The structure theorem gives necessity. For sufficiency, such an $N$ is characteristically simple, and in the semidirect product $N\rtimes\operatorname{Aut}(N)$ any normal subgroup contained in $N$ is invariant under every automorphism of $N$. So the only such subgroups are $1$ and $N$.
 
 **Techniques.** [[tech.pass-through-a-characteristic-subgroup]] in (a). In (b) the two factors are told apart by their orders, which automorphisms preserve; no registry technique records that move for subgroups.
 
@@ -1109,7 +1109,7 @@ Exercises 1 and 10 use no registry technique.
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning normality inside a minimal normal subgroup, the graph description in Exercise 6, the ranks in the dihedral case, and the converse in Exercise 19. SageMath independently checks the finite normal-subgroup and socle tables, automorphism order, and the three smallest irreducible actions in `../../audit/cas/sage/minimal_normal_subgroups.py`.
 
 **Script.** `checks/minimal_normal_subgroups.py` is plain Python with its own permutation arithmetic (products composed right to left, as in the lesson). It finds minimal normal subgroups as the minimal normal closures of single elements, and all normal subgroups as joins of such closures. It asserts:
 

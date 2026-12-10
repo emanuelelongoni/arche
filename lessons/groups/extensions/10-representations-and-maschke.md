@@ -80,7 +80,7 @@ connections:
     reason: The planned lesson on characters describes a representation by the irreducible summands that complete reducibility provides, and compares two of them with Schur's lemma.
 checks:
   scripts: [checks/representations_and_maschke.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Linear representations, Maschke's theorem and Schur's lemma
@@ -89,7 +89,7 @@ Throughout, $G$ is a group with identity $e$, $F$ is a field, and vector spaces 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-permuting-coordinates check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-permuting-coordinates check=attacked,script -->
 **Two groups permuting coordinates.**
 
 *Case 1: $S_3$ permuting the coordinates of $\mathbb{Q}^3$.* Let $e_1, e_2, e_3$ be the standard basis of $\mathbb{Q}^3$ and let a permutation $\sigma \in S_3$ act by $\sigma \cdot e_i = e_{\sigma(i)}$, extended linearly. So $\sigma$ carries the entry standing in place $i$ to place $\sigma(i)$. The six images of a vector $v = (a, b, c)$ are
@@ -119,7 +119,7 @@ Maschke's theorem ([[grp.extensions.maschke]]) says that the same averaging find
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.linear-representation check=none -->
+<!-- unit: kind=definition id=grp.extensions.linear-representation check=attacked -->
 **Definition (linear representation, and the words that go with it).** A *linear representation* of $G$ on a vector space $V$ over $F$ is a homomorphism of groups
 
 $$\rho : G \to GL(V) .$$
@@ -139,7 +139,7 @@ Let $(V, \rho)$ and $(V', \rho')$ be representations of $G$ over $F$.
 
 A one-dimensional representation is irreducible, because a space of dimension $1$ has no subspaces other than $0$ and itself.
 
-<!-- unit: kind=theorem id=grp.extensions.kernel-and-image-invariant check=none -->
+<!-- unit: kind=theorem id=grp.extensions.kernel-and-image-invariant check=attacked -->
 **Lemma (kernels, images and eigenspaces of homomorphisms are invariant).** Let $T : V \to V'$ be a homomorphism of representations of $G$, with $G$ acting by $\rho$ on $V$ and by $\rho'$ on $V'$.
 
 1. $\ker T$ is an invariant subspace of $V$ and $\operatorname{im} T$ is an invariant subspace of $V'$.
@@ -148,21 +148,21 @@ A one-dimensional representation is irreducible, because a space of dimension $1
 
 No hypothesis is made on $G$, on $F$ or on the dimensions.
 
-<!-- unit: kind=theorem id=grp.extensions.maschke check=none -->
+<!-- unit: kind=theorem id=grp.extensions.maschke check=attacked -->
 **Theorem (Maschke).** Let $G$ be a finite group and $F$ a field in which $|G|$ is invertible, that is, the characteristic of $F$ does not divide $|G|$ (characteristic $0$ is allowed). Let $V$ be a finite-dimensional representation of $G$ over $F$ and let $W$ be an invariant subspace of $V$. Then $W$ has an invariant complement: there is an invariant subspace $U$ with
 
 $$V = W \oplus U .$$
 
-Three hypotheses carry weight. That $G$ is finite and that $|G|$ is invertible in $F$ are both needed: see [[grp.extensions.false-maschke-for-infinite-groups]] and [[grp.extensions.maschke-converse]]. That $V$ has finite dimension is used by Proof A in one place only, to choose a linear projection of $V$ onto $W$; Proof B uses it for the perpendicular complement. The complement is in general not unique ([[grp.extensions.false-invariant-complement-is-unique]]).
+Without finiteness of $G$ or invertibility of $|G|$ in $F$ the conclusion can fail, as in [[grp.extensions.false-maschke-for-infinite-groups]] and [[grp.extensions.maschke-converse]]. Proof A can also handle arbitrary dimensions if a basis of $W$ is extended to a basis of $V$ using the axiom of choice. Proof B uses finite dimension for the perpendicular complement. The complement is in general not unique ([[grp.extensions.false-invariant-complement-is-unique]]).
 
-<!-- unit: kind=theorem id=grp.extensions.complete-reducibility check=none -->
+<!-- unit: kind=theorem id=grp.extensions.complete-reducibility check=attacked -->
 **Theorem (complete reducibility).** Let $G$ be a finite group and $F$ a field in which $|G|$ is invertible. Then every finite-dimensional representation $V$ of $G$ over $F$ is completely reducible: there are irreducible invariant subspaces $U_1, \dots, U_k$, with $k \ge 0$, such that
 
 $$V = U_1 \oplus \dots \oplus U_k .$$
 
 The subspaces $U_i$ are in general not determined by $V$; over an algebraically closed field the number of them isomorphic to a given irreducible representation is (Exercise 15).
 
-<!-- unit: kind=theorem id=grp.extensions.maschke-converse check=none -->
+<!-- unit: kind=theorem id=grp.extensions.maschke-converse check=attacked -->
 **Theorem (the converse of Maschke's theorem).** Let $G$ be a finite group and $F$ a field whose characteristic $p$ divides $|G|$. In the regular representation $F[G]$ let
 
 $$S = \Big\lbrace \sum_{g \in G} a_g e_g \ :\ \sum_{g \in G} a_g = 0 \Big\rbrace$$
@@ -171,7 +171,7 @@ be the subspace of vectors of coordinate sum $0$. Then $S$ is an invariant subsp
 
 Together with [[grp.extensions.maschke]]: for a finite group $G$ and a field $F$, every invariant subspace of every finite-dimensional representation of $G$ over $F$ has an invariant complement if and only if $|G|$ is invertible in $F$.
 
-<!-- unit: kind=theorem id=grp.extensions.schur-lemma check=none -->
+<!-- unit: kind=theorem id=grp.extensions.schur-lemma check=attacked -->
 **Theorem (Schur's lemma).** Let $V$ and $V'$ be irreducible representations of a group $G$ over a field $F$.
 
 1. Every homomorphism of representations $T : V \to V'$ is either zero or an isomorphism. This holds for every group, every field and every dimension.
@@ -179,12 +179,12 @@ Together with [[grp.extensions.maschke]]: for a finite group $G$ and a field $F$
 
 In part 2 both extra hypotheses are needed: see [[grp.extensions.false-schur-scalar-over-any-field]] and [[grp.extensions.false-schur-scalar-in-infinite-dimension]]. In matrix terms part 2 says: if a matrix commutes with every $\rho(g)$ of an irreducible representation $\rho : G \to GL_n(F)$ over an algebraically closed field, it is a scalar matrix.
 
-<!-- unit: kind=theorem id=grp.extensions.commuting-maps-common-eigenvector check=none -->
+<!-- unit: kind=theorem id=grp.extensions.commuting-maps-common-eigenvector check=attacked -->
 **Lemma (commuting maps have a common eigenvector).** Let $F$ be algebraically closed, let $V \ne 0$ be a finite-dimensional vector space over $F$, and let $\mathcal{A}$ be a set of linear maps $V \to V$ any two of which commute. Then there is a non-zero vector $v \in V$ that is an eigenvector of every map in $\mathcal{A}$: for each $A \in \mathcal{A}$ there is $\lambda_A \in F$ with $Av = \lambda_A v$.
 
 The set $\mathcal{A}$ may be infinite. If $\mathcal{A} = \rho(H)$ for a representation $\rho$ of a group $H$, then $h \mapsto \lambda_{\rho(h)}$ is a homomorphism $H \to F^\times$, because $\rho(hh')v = \rho(h)\rho(h')v$ and $v \ne 0$.
 
-<!-- unit: kind=theorem id=grp.extensions.irreducibles-of-abelian-groups check=none -->
+<!-- unit: kind=theorem id=grp.extensions.irreducibles-of-abelian-groups check=attacked -->
 **Theorem (abelian groups are the groups whose irreducible complex representations are lines).** Let $G$ be a finite group.
 
 1. If $G$ is abelian, then every irreducible representation of $G$ over $\mathbb{C}$ has dimension $1$.
@@ -194,7 +194,7 @@ An irreducible representation of a finite group is finite-dimensional, whatever 
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.kernel-and-image-invariant.proof-move-the-map-past-the-action of=grp.extensions.kernel-and-image-invariant check=none -->
+<!-- unit: kind=proof id=grp.extensions.kernel-and-image-invariant.proof-move-the-map-past-the-action of=grp.extensions.kernel-and-image-invariant check=attacked -->
 **Proof of the lemma on kernels and images.**
 
 *Idea.* The defining equation $T\rho(g) = \rho'(g)T$ lets $T$ be moved past the action, in either direction.
@@ -208,7 +208,7 @@ An irreducible representation of a finite group is finite-dimensional, whatever 
 *Uses.* [[grp.extensions.linear-representation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.maschke.proof-average-a-projection of=grp.extensions.maschke check=none -->
+<!-- unit: kind=proof id=grp.extensions.maschke.proof-average-a-projection of=grp.extensions.maschke check=attacked -->
 **Proof A of Maschke's theorem: average a projection.**
 
 *Idea.* An invariant complement of $W$ is the kernel of a projection onto $W$ that commutes with the group. Linear algebra gives a projection onto $W$ that need not commute with the group; averaging its conjugates over the group gives one that does.
@@ -236,7 +236,7 @@ The first equality uses $\rho(h)\rho(g) = \rho(hg)$ and $\rho(g)^{-1}\rho(h)^{-1
 *Uses.* [[grp.extensions.linear-representation]], [[grp.extensions.kernel-and-image-invariant]]; from linear algebra, the extension of a basis of a subspace to a basis of the space. Techniques: [[tech.average-over-the-group]], [[tech.reindex-a-product-along-a-bijection]] (Step 4, for a sum), [[tech.split-with-a-section]] (the map $\pi$ is a homomorphism of representations $V \to W$ whose composite with the inclusion $W \to V$ is the identity of $W$).
 *Packaging.* Direct and constructive: $U$ is given by a formula in terms of $\pi_0$.
 
-<!-- unit: kind=proof id=grp.extensions.maschke.proof-average-an-inner-product of=grp.extensions.maschke check=none -->
+<!-- unit: kind=proof id=grp.extensions.maschke.proof-average-an-inner-product of=grp.extensions.maschke check=attacked -->
 **Proof B of Maschke's theorem, for $F = \mathbb{R}$ or $F = \mathbb{C}$: average an inner product.**
 
 *Idea.* If the group preserves an inner product, the perpendicular of an invariant subspace is invariant. An arbitrary inner product need not be preserved; the sum of its translates under the group is.
@@ -270,7 +270,7 @@ because $\rho(h^{-1})w \in W$, as $W$ is invariant, and $u \in W^\perp$. So $\rh
 - Proof B never divides. It uses the order of $\mathbb{R}$ instead: a sum of positive numbers is positive. That has no counterpart in characteristic $p$, where $1 + \dots + 1$ can be $0$. In exchange Proof B gives more over $\mathbb{R}$ and $\mathbb{C}$: an inner product preserved by the group, so that in an orthonormal basis for it every $\rho(g)$ is an orthogonal or unitary matrix (Exercise 18 uses this), and a complement of each invariant subspace that depends on no choice beyond that of the inner product.
 - Proof A generalises in a direction that Proof B does not: if $H \le G$ has finite index $n$ invertible in $F$ and $\pi_0$ is a projection onto $W$ that commutes with $\rho(h)$ for all $h \in H$, then $\tfrac{1}{n}\sum_t \rho(t)\pi_0\rho(t)^{-1}$, summed over a left transversal of $H$, does not depend on the transversal and commutes with all of $G$, by the same two steps. So an invariant subspace with a complement invariant under $H$ has one invariant under $G$; here $G$ may be infinite. Maschke's theorem is the case $H = \lbrace e \rbrace$.
 
-<!-- unit: kind=proof id=grp.extensions.complete-reducibility.proof-induct-on-the-dimension of=grp.extensions.complete-reducibility check=none -->
+<!-- unit: kind=proof id=grp.extensions.complete-reducibility.proof-induct-on-the-dimension of=grp.extensions.complete-reducibility check=attacked -->
 **Proof of complete reducibility.**
 
 *Idea.* Split off an invariant subspace with Maschke's theorem and repeat; the dimension goes down, so the process stops.
@@ -280,7 +280,7 @@ Strong induction on $n = \dim V$. If $n = 0$, $V$ is the sum of no subspaces. Le
 *Uses.* [[grp.extensions.maschke]].
 *Packaging.* Strong induction on the dimension.
 
-<!-- unit: kind=proof id=grp.extensions.maschke-converse.proof-a-complement-would-be-a-fixed-line of=grp.extensions.maschke-converse check=none -->
+<!-- unit: kind=proof id=grp.extensions.maschke-converse.proof-a-complement-would-be-a-fixed-line of=grp.extensions.maschke-converse check=attacked -->
 **Proof of the converse of Maschke's theorem.**
 
 *Idea.* A complement of $S$ would be a line on which the group acts by the identity. But the only fixed vectors of the regular representation are the multiples of the sum of all basis vectors, and that sum lies in $S$ exactly when $|G| = 0$ in $F$.
@@ -298,7 +298,7 @@ Strong induction on $n = \dim V$. If $n = 0$, $V$ is the sum of no subspaces. Le
 *Uses.* [[grp.extensions.linear-representation]] (the regular representation). Technique: [[tech.interpret-the-fixed-points]] (a fixed vector of the regular representation is a vector with all coefficients equal).
 *Packaging.* Contradiction.
 
-<!-- unit: kind=proof id=grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant of=grp.extensions.schur-lemma check=none -->
+<!-- unit: kind=proof id=grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant of=grp.extensions.schur-lemma check=attacked -->
 **Proof of part 1 of Schur's lemma: the kernel and the image are invariant.**
 
 *Idea.* An irreducible representation leaves the kernel and the image of a homomorphism only two possibilities each.
@@ -308,7 +308,7 @@ Let $T : V \to V'$ be a homomorphism of representations with $T \ne 0$. By item 
 *Uses.* [[grp.extensions.kernel-and-image-invariant]].
 *Packaging.* Direct, by cases on $T = 0$ or $T \ne 0$.
 
-<!-- unit: kind=proof id=grp.extensions.schur-lemma.proof-subtract-an-eigenvalue of=grp.extensions.schur-lemma check=none -->
+<!-- unit: kind=proof id=grp.extensions.schur-lemma.proof-subtract-an-eigenvalue of=grp.extensions.schur-lemma check=attacked -->
 **Proof of part 2 of Schur's lemma: subtract an eigenvalue.**
 
 *Idea.* Subtracting an eigenvalue from $T$ gives a homomorphism that is not injective; by part 1 it must be zero.
@@ -320,7 +320,7 @@ Let $T : V \to V$ be a homomorphism of representations. Since $V$ is irreducible
 
 The two halves have different ideas, one for each: part 1 is about invariant subspaces and uses nothing about the field; part 2 adds the existence of an eigenvalue. No second proof of either half is given here. For part 2 a variant applies the lemma on eigenspaces directly (the eigenspace $\ker(T - \lambda\,\mathrm{id})$ is invariant and non-zero, so it is $V$); that is the same idea, since it is part 1 with the kernel written out.
 
-<!-- unit: kind=proof id=grp.extensions.commuting-maps-common-eigenvector.proof-restrict-to-an-eigenspace of=grp.extensions.commuting-maps-common-eigenvector check=none -->
+<!-- unit: kind=proof id=grp.extensions.commuting-maps-common-eigenvector.proof-restrict-to-an-eigenspace of=grp.extensions.commuting-maps-common-eigenvector check=attacked -->
 **Proof of the lemma on commuting maps.**
 
 *Idea.* An eigenspace of one of the maps is carried to itself by all the others, so the problem can be restricted to it; if the eigenspace is smaller than $V$, induct.
@@ -334,7 +334,7 @@ Otherwise choose $A \in \mathcal{A}$ that is not a scalar multiple of the identi
 *Uses.* From linear algebra, the existence of an eigenvalue over an algebraically closed field. Technique: [[tech.eigenspaces-of-commuting-maps-are-invariant]].
 *Packaging.* Strong induction on the dimension.
 
-<!-- unit: kind=proof id=grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars of=grp.extensions.irreducibles-of-abelian-groups check=none -->
+<!-- unit: kind=proof id=grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars of=grp.extensions.irreducibles-of-abelian-groups check=attacked -->
 **Proof A of the theorem on abelian groups: commuting operators are scalars.**
 
 *Idea.* In an abelian group each $\rho(g)$ commutes with the whole action, so Schur's lemma makes it a scalar; then every subspace is invariant. For the converse, let the group act on its own regular representation, which is faithful and falls apart into lines.
@@ -346,7 +346,7 @@ Otherwise choose $A \in \mathcal{A}$ that is not a scalar multiple of the identi
 *Uses.* [[grp.extensions.schur-lemma]], [[grp.extensions.complete-reducibility]], [[grp.extensions.linear-representation]], [[grp.permutations.cayley]]. Techniques: [[tech.commute-with-an-irreducible-action]] (part 1); [[tech.let-the-group-act]] and [[tech.act-on-itself-by-translation]] (part 2: the group acts on the space built on its own elements, and the action is faithful).
 *Packaging.* Part 1 direct, with a contradiction for the dimension; part 2 direct.
 
-<!-- unit: kind=proof id=grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector of=grp.extensions.irreducibles-of-abelian-groups check=none -->
+<!-- unit: kind=proof id=grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector of=grp.extensions.irreducibles-of-abelian-groups check=attacked -->
 **Proof B of part 1: a common eigenvector spans an invariant line.**
 
 *Idea.* The operators of an abelian group commute, so they have a common eigenvector; the line through it is invariant, and an irreducible representation that contains an invariant line is that line.
@@ -361,16 +361,16 @@ Part 2 is not proved again; Proof A's argument for it uses neither Schur's lemma
 **Comparing the two proofs of part 1.** Both rest on one fact of linear algebra, that a linear map of a non-zero finite-dimensional complex space has an eigenvalue, and both use that an eigenspace of a map commuting with the action is carried to itself. They differ in which subspace they test against irreducibility and so in what they give beyond the theorem.
 
 - Proof A tests an eigenspace of $\rho(g)$ against the irreducibility of $V$ (inside Schur's lemma) and concludes that $\rho(g)$ is a scalar. That conclusion is about single elements: in an irreducible complex representation of any finite group, every element of the centre acts as a scalar. Exercise 11 turns this into a statement about groups.
-- Proof B never uses irreducibility until its last line. Before that it shows that every non-zero finite-dimensional complex representation of an abelian group, reducible or not, contains an invariant line. It needs no finiteness of the group and no Maschke. Exercises 4, 13 and 16 use it for an abelian subgroup of a non-abelian group, where Proof A has nothing to say because the operators of the subgroup do not commute with the whole action.
+- Proof B never uses irreducibility until its last line. Before that it shows that every non-zero finite-dimensional complex representation of an abelian group, reducible or not, contains an invariant line. It needs no finiteness of the group and no Maschke. Exercises 13 and 16 use this for the restriction to an abelian subgroup of a non-abelian group, where the restricted representation need not be irreducible. Exercise 4 uses it for an abelian image.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-one-dimensional-representations check=none -->
+<!-- unit: kind=example id=grp.extensions.eg-one-dimensional-representations check=attacked -->
 **Example (one-dimensional representations are homomorphisms to $F^\times$).** A representation on the space $F$ is a homomorphism $\lambda : G \to GL_1(F) = F^\times$, the group of non-zero elements of $F$ under multiplication: $g$ acts as multiplication by $\lambda(g)$. Every one-dimensional representation is isomorphic to one of these (send a chosen non-zero vector to $1$). Two of them, $\lambda$ and $\mu$, are isomorphic only if they are equal: an isomorphism $F \to F$ is multiplication by some $c \ne 0$, and $c\lambda(g) = \mu(g)c$ gives $\lambda(g) = \mu(g)$. So the one-dimensional representations of $G$ over $F$, up to isomorphism, are the homomorphisms $G \to F^\times$.
 
 For $F = \mathbb{C}$ these are the characters of $G$ in the sense of [[grp.abelian.character]]. By [[grp.extensions.irreducibles-of-abelian-groups]] they are all the irreducible complex representations of a finite abelian group $A$, and by [[grp.abelian.dual-group]] there are exactly $|A|$ of them. For the cyclic group $C_n = \langle c \rangle$ they are $c \mapsto \zeta^k$ for $k = 0, 1, \dots, n - 1$, where $\zeta = e^{2\pi i/n}$.
 
-<!-- unit: kind=example id=grp.extensions.eg-standard-representation-of-s3 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-standard-representation-of-s3 check=attacked,script -->
 **Example (the plane of sum zero is an irreducible representation of $S_3$).** Let $S_3$ permute the coordinates of $F^3$ as in Case 1 of the pair, with $F = \mathbb{Q}$ or $\mathbb{C}$, and let $S$ be the invariant plane of vectors with coordinate sum $0$. In the basis $b_1 = e_1 - e_2$, $b_2 = e_2 - e_3$ of $S$,
 
 $$(1\,2) \mapsto \begin{pmatrix} -1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad (2\,3) \mapsto \begin{pmatrix} 1 & 0 \\ 1 & -1 \end{pmatrix},$$
@@ -381,7 +381,7 @@ because $(1\,2) \cdot b_1 = -b_1$, $(1\,2) \cdot b_2 = e_1 - e_3 = b_1 + b_2$, $
 
 Hence $F^3 = L \oplus S$ is a decomposition into irreducible subrepresentations, of dimensions $1$ and $2$: the complement that the pair found by averaging cannot be split further. The group $S_3$ is not abelian, and it has an irreducible complex representation of dimension $2$, as part 2 of [[grp.extensions.irreducibles-of-abelian-groups]] requires of every non-abelian finite group. The same argument works over any field in which $2 \ne 0$ and $3 \ne 0$. Over a field of characteristic $3$ it fails at the last step, since there $(1, -2, 1) = (1, 1, -2)$: the vector $(1, 1, 1)$ lies in $S$ and spans an invariant line (Exercise 3).
 
-<!-- unit: kind=example id=grp.extensions.eg-averaging-a-projection check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-averaging-a-projection check=attacked,script -->
 **Example (Proof A at work: a complement that is not invariant is corrected).** Let $S_3$ permute the coordinates of $\mathbb{Q}^3$ and let $W = S$ be the plane of coordinate sum $0$. The line $\mathbb{Q}e_3$ is a complement of $S$ as a vector space, but it is not invariant. The projection onto $S$ that kills $e_3$ is
 
 $$\pi_0(v) = v - (v_1 + v_2 + v_3)\, e_3 ,$$
@@ -392,7 +392,7 @@ $$\pi(v) = \frac{1}{6} \sum_{\sigma \in S_3} \sigma\, \pi_0\, \sigma^{-1}(v) = v
 
 The kernel of $\pi$ is the line $L$ of constant vectors. Averaging has replaced the complement $\mathbb{Q}e_3$, which the group moves, by the complement $L$, which it does not.
 
-<!-- unit: kind=example id=grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three check=attacked,script -->
 **Example (Proof B at work: an inner product preserved by a matrix of order $3$).** Let
 
 $$M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}, \qquad M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}, \qquad M^3 = I .$$
@@ -403,7 +403,7 @@ $$S = I + M^{\mathsf{T}} M + (M^2)^{\mathsf{T}} M^2 = \begin{pmatrix} 1 & 0 \\ 0
 
 that is, $\langle u, v \rangle = 4u_1v_1 - 2u_1v_2 - 2u_2v_1 + 4u_2v_2$. It is positive: $\langle v, v \rangle = 4v_1^2 - 4v_1v_2 + 4v_2^2 = 2v_1^2 + 2v_2^2 + 2(v_1 - v_2)^2$. And $M$ preserves it: $M^{\mathsf{T}} S M = S$. In a basis that is orthonormal for this inner product, $M$ is therefore a matrix preserving the dot product, of determinant $1$ and order $3$: a rotation by a third of a turn.
 
-<!-- unit: kind=example id=grp.extensions.eg-regular-representation-of-c3-over-three-fields check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-regular-representation-of-c3-over-three-fields check=attacked,script -->
 **Example (the regular representation of $C_3$ over $\mathbb{C}$, $\mathbb{Q}$ and $\mathbb{F}_3$).** Let $C_3 = \langle c \rangle$ and take the basis $e_e, e_c, e_{c^2}$ of $F[C_3]$, so that $\rho(c)$ sends $e_e \mapsto e_c \mapsto e_{c^2} \mapsto e_e$. Let $s = e_e + e_c + e_{c^2}$, a fixed vector, and let $S$ be the plane of coordinate sum $0$. A subspace is invariant exactly when $\rho(c)$ carries it into itself, since $\rho(c^2) = \rho(c)^2$.
 
 *Over $\mathbb{C}$: three lines.* Let $\omega = e^{2\pi i/3}$ and $v_k = e_e + \omega^{-k} e_c + \omega^{-2k} e_{c^2}$ for $k = 0, 1, 2$. Then $\rho(c)v_k = e_c + \omega^{-k}e_{c^2} + \omega^{-2k}e_e = \omega^k v_k$, using $\omega^{-2k} = \omega^{k}$. The $v_k$ are eigenvectors of $\rho(c)$ for three different eigenvalues, so they are a basis, and $\mathbb{C}[C_3] = \mathbb{C}v_0 \oplus \mathbb{C}v_1 \oplus \mathbb{C}v_2$: one line for each of the three characters $c \mapsto \omega^k$ of $C_3$.
@@ -416,7 +416,7 @@ $$0 \ \subset\ \mathbb{F}_3 s = \ker N \ \subset\ S = \ker N^2 \ \subset\ \mathb
 
 (Here $\ker N$ is the space of fixed vectors, which is $\mathbb{F}_3 s$ as in the proof of [[grp.extensions.maschke-converse]], and $S$ is an invariant plane, so it is $\ker N^2$.) Neither $\mathbb{F}_3 s$ nor $S$ has an invariant complement, and $\mathbb{F}_3[C_3]$ is not a direct sum of irreducible subrepresentations. This is [[grp.extensions.maschke-converse]] for $C_3$, and more: the representation cannot be split at all (Exercise 17).
 
-<!-- unit: kind=false-statement id=grp.extensions.false-maschke-in-any-characteristic check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-maschke-in-any-characteristic check=attacked,script -->
 **False: "Maschke's theorem holds over every field."**
 
 *Why it is tempting.* The statement to be proved never mentions division; only the proof does. And every example over $\mathbb{Q}$, $\mathbb{R}$ or $\mathbb{C}$ splits.
@@ -425,7 +425,7 @@ $$0 \ \subset\ \mathbb{F}_3 s = \ker N \ \subset\ S = \ker N^2 \ \subset\ \mathb
 
 *Where the argument fails.* In Step 2 of Proof A: $|G| = 2$ is $0$ in $\mathbb{F}_2$, so the sum cannot be divided by it. Without the division the sum of the conjugates of a projection onto $W$ sends $W$ to $0$ (Exercise 8). Proof B has no starting point, since no notion of positivity exists in $\mathbb{F}_2$. In the terms of the pair: over $\mathbb{F}_2$ the fixed vector $(1, 1)$ has coordinate sum $0$, so the line $L$ and the line $S$ of the pair are the same line.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-maschke-for-infinite-groups check=none -->
+<!-- unit: kind=false-statement id=grp.extensions.false-maschke-for-infinite-groups check=attacked -->
 **False: "Maschke's theorem holds for infinite groups over $\mathbb{C}$."**
 
 *Why it is tempting.* In characteristic $0$ every non-zero integer is invertible, so the hypothesis on the order seems to be about the field only.
@@ -438,7 +438,7 @@ The line $\mathbb{C}e_1$ is invariant, since $\rho(n)e_1 = e_1$. An invariant li
 
 *Where the argument fails.* In Step 2 of Proof A, and in Step 1 of Proof B: the sum over the group has infinitely many terms and is not defined. The move that found the witness is [[tech.test-against-infinite-groups]]: a proof that sums over the group says nothing about $\mathbb{Z}$. The witness also shows that complete reducibility fails, and that part 2 of [[grp.extensions.irreducibles-of-abelian-groups]] cannot be proved for infinite groups by the route of Proof A, which splits a faithful representation into lines.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-invariant-complement-is-unique check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-invariant-complement-is-unique check=attacked,script -->
 **False: "the invariant complement in Maschke's theorem is unique."**
 
 *Why it is tempting.* Proof A ends with a formula for the complement, and in the pair there was only one choice: the complement of the constant vectors had to be the vectors of sum $0$.
@@ -449,7 +449,7 @@ The line $\mathbb{C}e_1$ is invariant, since $\rho(n)e_1 = e_1$. An invariant li
 
 *What is true.* Let $U$ be an invariant complement of $W$ in a finite-dimensional representation $V$. For each homomorphism of representations $\varphi : U \to W$ the graph $\lbrace u + \varphi(u) : u \in U \rbrace$ is an invariant complement of $W$, and every invariant complement of $W$ is the graph of exactly one such $\varphi$. So the complement is unique exactly when the only homomorphism of representations $U \to W$ is zero. (Proof. The graph $\Gamma$ of $\varphi$ is a subspace, and it is invariant because $\rho(g)(u + \varphi(u)) = \rho(g)u + \varphi(\rho(g)u)$. If $u + \varphi(u) \in W$ then $u \in W \cap U = 0$, so $\Gamma \cap W = 0$; and $u = (u + \varphi(u)) - \varphi(u)$ shows $W + \Gamma \supseteq W + U = V$. Different $\varphi$ give different graphs, since $u + \varphi(u) = u' + \psi(u')$ forces $u - u' \in U \cap W = 0$. Conversely let $U'$ be an invariant complement of $W$ and $p'$ the projection of $V$ onto $W$ with kernel $U'$, a homomorphism of representations as in Exercise 15. Put $\varphi = -p'|_U$. Then $u + \varphi(u) = u - p'(u) \in U'$ for $u \in U$, so the graph of $\varphi$ lies in $U'$, and it has the same dimension as $U'$, namely $\dim V - \dim W$.) In the pair it is: $W = L$ carries the trivial action, so a homomorphism $\varphi : S \to L$ satisfies $\varphi(g \cdot v) = \varphi(v)$ and kills every vector $v - g \cdot v$ with $v \in S$; in Case 1 these include $(1, -1, 0) - (1\,2) \cdot (1, -1, 0) = (2, -2, 0)$ and $(1, -1, 0) - (1\,3) \cdot (1, -1, 0) = (1, 0, -1)$, which span $S$, and in Case 2 they include $(1, -1) - t \cdot (1, -1) = (2, -2)$, which spans $S$. So $\varphi = 0$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-schur-scalar-over-any-field check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-schur-scalar-over-any-field check=attacked,script -->
 **False: "a homomorphism from an irreducible representation to itself is a scalar, over any field."**
 
 *Why it is tempting.* Part 1 of Schur's lemma holds over every field, and part 2 is usually met only over $\mathbb{C}$.
@@ -460,7 +460,7 @@ The line $\mathbb{C}e_1$ is invariant, since $\rho(n)e_1 = e_1$. An invariant li
 
 *The same witness refutes two neighbours.* "Every irreducible representation of a finite abelian group has dimension $1$, over any field": here is one of dimension $2$ over $\mathbb{R}$. And "a representation irreducible over $F$ stays irreducible over a larger field": over $\mathbb{C}$ the vectors $(1, -\omega)$ and $(1, -\omega^2)$, with $\omega = e^{2\pi i/3}$, are eigenvectors of $M$ for the eigenvalues $\omega$ and $\omega^2$, and span two invariant lines.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-schur-scalar-in-infinite-dimension check=none -->
+<!-- unit: kind=false-statement id=grp.extensions.false-schur-scalar-in-infinite-dimension check=attacked -->
 **False: "over $\mathbb{C}$, a homomorphism from an irreducible representation to itself is a scalar, whatever the dimension."**
 
 *Why it is tempting.* The field is algebraically closed, which looks like the whole point of part 2.
@@ -473,7 +473,7 @@ The line $\mathbb{C}e_1$ is invariant, since $\rho(n)e_1 = e_1$. An invariant li
 
 In the exercises, "representation" means a linear representation as in [[grp.extensions.linear-representation]], and when a group is said to permute the coordinates of $F^n$ it acts by $\sigma \cdot e_i = e_{\sigma(i)}$ as in the pair.
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $C_4 = \langle c \rangle$ and
 
 $$J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
@@ -507,7 +507,7 @@ Over $\mathbb{C}$ and $\mathbb{F}_5$ the two invariant lines are complements of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $(V, \rho)$ be a representation of a group $G$ over $\mathbb{R}$, and let $\langle\ ,\ \rangle$ be an inner product on $V$ with $\langle \rho(g)u, \rho(g)v \rangle = \langle u, v \rangle$ for all $g \in G$ and $u, v \in V$. Let $W$ be an invariant subspace and $W^\perp$ the set of vectors perpendicular to all of $W$. Supply the missing expression, and the reason for each of the two equalities beside it, in this proof that $W^\perp$ is invariant.
 
 > Let $u \in W^\perp$, $h \in G$ and $w \in W$. Then $\langle \rho(h)u, w \rangle = \ \underline{\qquad\qquad}\ = 0$. So $\rho(h)u \in W^\perp$.
@@ -529,7 +529,7 @@ The group need not be finite for this step. Finiteness is needed to produce a pr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.03 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.03 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Find a representation of $S_3$ over the field $\mathbb{F}_3$ and an invariant subspace of it that has no invariant complement, or show that none exists.
 
 <details>
@@ -553,7 +553,7 @@ This agrees with [[grp.extensions.maschke]]: $|S_3| = 6$ is $0$ in $\mathbb{F}_3
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Let $\rho : G \to GL_2(\mathbb{C})$ be a representation of a finite group $G$. Then $\rho$ is reducible if and only if the group $\rho(G)$ is abelian.
 
 <details>
@@ -573,7 +573,7 @@ The second half does not use that $G$ is finite. The first half does: the group 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** Let $p$ be a prime, $G$ a group of order $p^n$ with $n \ge 0$, and $(V, \rho)$ a representation of $G$ over $\mathbb{F}_p$ with $V$ finite-dimensional and $V \ne 0$.
 
 (a) Show that there is a non-zero vector fixed by every element of $G$.
@@ -598,7 +598,7 @@ So the only irreducible representation of a $p$-group over $\mathbb{F}_p$, up to
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.06 form=order-lines marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.06 form=order-lines marking=rule level=1 check=attacked -->
 **Exercise 6.** Let $G$ be a finite group, $F$ a field in which $|G|$ is invertible, $(V, \rho)$ a representation of $G$ over $F$, and
 
 $$P = \frac{1}{|G|} \sum_{g \in G} \rho(g) .$$
@@ -628,7 +628,7 @@ The hypothesis that $|G|$ is invertible is used to define $P$ and in line A. In 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Write each of these representations as a direct sum of irreducible invariant subspaces, giving a basis of each summand.
 
 (a) $S_3$ permuting the coordinates of $\mathbb{C}^3$.
@@ -659,7 +659,7 @@ The decomposition in (b) is the only one: an invariant line is spanned by an eig
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.08 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.08 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 8.** The following argument claims to prove that for a finite group $G$ and any field $F$, every invariant subspace $W$ of a finite-dimensional representation $(V, \rho)$ of $G$ over $F$ has an invariant complement. Exactly one step is wrong. Which, and why?
 
 > (1) Choose a linear map $\pi_0 : V \to V$ with $\pi_0(V) \subseteq W$ and $\pi_0(w) = w$ for all $w \in W$.
@@ -674,7 +674,7 @@ The decomposition in (b) is the only one: an invariant line is spanned by an eig
 
 **Answer.** Step (5), at "Since $|G| \ne 0$, the restriction of $\sigma$ to $W$ is invertible".
 
-The equation $\sigma(w) = |G|\,w$ is correct. But $|G|\,w$ means $w + \dots + w$ with $|G|$ terms, which is $(|G| \cdot 1_F)\,w$, and the element $|G| \cdot 1_F$ of $F$ is $0$ when the characteristic of $F$ divides $|G|$, although the integer $|G|$ is not $0$. In that case $\sigma$ kills $W$: the restriction of $\sigma$ to $W$ is the zero map, the opposite of invertible. Steps (1) to (4) are correct over every field, and step (6) follows correctly from (5).
+The equation $\sigma(w) = |G|\,w$ is correct. But $|G|\,w$ means $w + \dots + w$ with $|G|$ terms, which is $(|G| \cdot 1_F)\,w$, and the element $|G| \cdot 1_F$ of $F$ is $0$ when the characteristic of $F$ divides $|G|$, although the integer $|G|$ is not $0$. In that case $\sigma$ kills $W$: the restriction of $\sigma$ to $W$ is the zero map, which is not invertible when $W \ne 0$. Steps (1) to (4) are correct over every field, and step (6) follows correctly from (5).
 
 *A case where the conclusion fails.* Let $C_2$ swap the coordinates of $\mathbb{F}_2^2$, $W$ the line through $(1, 1)$, and $\pi_0(x, y) = (y, y)$, which maps into $W$ and fixes $(1, 1)$. The conjugate of $\pi_0$ by the swap is $(x, y) \mapsto (x, x)$. So
 
@@ -690,7 +690,7 @@ When $|G|$ is invertible in $F$ the argument is correct as it stands, and $U = \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Up to isomorphism, how many one-dimensional representations over $\mathbb{C}$ has each of the groups $S_3$, $A_4$, $Q_8$, $D_4$?
 
 <details>
@@ -713,7 +713,7 @@ None of the four groups is abelian, so by part 2 of [[grp.extensions.irreducible
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.10 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.10 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 10.** Call a matrix in $GL_n(F)$ *diagonalisable over* a field $K$ containing $F$ if it is conjugate in $GL_n(K)$ to a diagonal matrix.
 
 (a) Let $p$ be a prime. Find a matrix of finite order in $GL_2(\mathbb{F}_p)$ that is not diagonalisable over any field containing $\mathbb{F}_p$, or show that none exists.
@@ -736,7 +736,7 @@ The two parts differ in one thing only: $|\langle u \rangle| = p$ is $0$ in $\ma
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group that has a faithful irreducible representation over $\mathbb{C}$. Show that the centre $Z(G)$ is cyclic.
 
 <details>
@@ -756,7 +756,7 @@ For example an abelian group that is not cyclic, such as $V_4$, has no faithful 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Find a finite group $G$ and an irreducible representation of $G$ on $\mathbb{C}^2$ whose restriction to every proper subgroup of $G$ is reducible, or show that none exists.
 
 <details>
@@ -782,7 +782,7 @@ Any non-abelian finite group all of whose proper subgroups are abelian, together
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite group, $A$ an abelian subgroup of $G$, and $V$ an irreducible representation of $G$ over $\mathbb{C}$. Show that $\dim V \le [G : A]$.
 
 <details>
@@ -806,7 +806,7 @@ With $A = \lbrace e \rbrace$ this is the bound $\dim V \le |G|$ of the remark af
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $p$ be a prime and let $A$ be a finite abelian group with $a^p = e$ for every $a \in A$. Let $G$ be a finite group whose order is not divisible by $p$, acting on $A$ by automorphisms: each $g \in G$ gives an automorphism $a \mapsto g \cdot a$ of $A$, and this is an action of $G$ on the set $A$. Let $B \le A$ be a subgroup with $g \cdot B = B$ for all $g \in G$. Show that there is a subgroup $C \le A$ with $g \cdot C = C$ for all $g \in G$ such that $A$ is the internal direct product of $B$ and $C$.
 
 <details>
@@ -826,7 +826,7 @@ Without the group $G$ the statement is the existence of complements in an elemen
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $F$ be algebraically closed and let $V$ be a finite-dimensional representation of a group $G$ over $F$ with $V = U_1 \oplus \dots \oplus U_k$, each $U_i$ an irreducible invariant subspace. Let $X$ be a finite-dimensional irreducible representation of $G$ over $F$, and let $H$ be the set of homomorphisms of representations $X \to V$, a vector space over $F$ under addition and scaling of maps. Show that
 
 $$\dim H = \text{the number of indices } i \text{ with } U_i \cong X .$$
@@ -854,7 +854,7 @@ So in the situation of [[grp.extensions.complete-reducibility]] over an algebrai
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.16 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.16 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 16.** True or false? Every finite group whose centre is cyclic has a faithful irreducible representation over $\mathbb{C}$.
 
 <details>
@@ -878,7 +878,7 @@ No claim is made that $18$ is the least order of a witness.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $p$ be a prime and $G$ a group of order $p^n$ with $n \ge 1$. Show that in the regular representation $\mathbb{F}_p[G]$ no invariant subspace other than $0$ and $\mathbb{F}_p[G]$ has an invariant complement. Deduce that $\mathbb{F}_p[G]$ is reducible and is not the direct sum of two non-zero invariant subspaces.
 
 <details>
@@ -902,7 +902,7 @@ So over $\mathbb{F}_p$ the regular representation of a $p$-group fails Maschke's
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.18 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.18 form=explore marking=judged level=3 check=attacked -->
 **Exercise 18.** Let $O_2$ be the group of real $2 \times 2$ matrices that preserve the dot product of $\mathbb{R}^2$.
 
 (a) Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ and $T = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, and let $H$ be the subgroup of $GL_2(\mathbb{R})$ they generate. Find the order of $H$. Is $H$ contained in $O_2$? Find an inner product on $\mathbb{R}^2$ that every element of $H$ preserves.
@@ -931,7 +931,7 @@ So $BgB^{-1} \in O_2$.
 
 (d) By (b) and (c) every finite subgroup of $GL_2(\mathbb{R})$ is isomorphic, by a conjugation, to a finite subgroup of $O_2$. The elements of $O_2$ are the rotations about the origin and the reflections in lines through the origin ([[grp.linear.o2-rotations-and-reflections]]), and its finite subgroups are the cyclic groups generated by a rotation through $2\pi/n$ and the dihedral groups generated by such a rotation and a reflection ([[grp.linear.finite-subgroups-of-o2]]). So the answer is: the cyclic groups $C_n$ and the dihedral groups $D_n$ of order $2n$, for $n \ge 1$, and nothing else. All of them occur, already inside $O_2$. (Here $D_1 \cong C_2$ and $D_2 \cong V_4$; see [[grp.zoo.eg-d1-and-d2]].)
 
-*What else a reader might find.* The inner product in (a) is the only one preserved by $H$, up to a positive factor: if $u^{\mathsf{T}}S_1v$ and $u^{\mathsf{T}}S_2v$ are both preserved, the matrix $S_1^{-1}S_2$ commutes with every element of $H$, and it is a scalar by part 2 of [[grp.extensions.schur-lemma]], because $H$ is not abelian and so acts irreducibly on $\mathbb{C}^2$ (Exercise 4). In the basis of (c) the group $H$ becomes the symmetry group of an equilateral triangle. The same argument in $GL_n(\mathbb{C})$, with a Hermitian inner product, shows that every finite subgroup is conjugate to a group of unitary matrices. Over $\mathbb{Q}$ fewer groups occur: by Exercise 19 a finite subgroup of $GL_2(\mathbb{Q})$ is conjugate to a group of integer matrices, and a rotation of finite order with integer entries has order $1, 2, 3, 4$ or $6$ ([[grp.linear.crystallographic-restriction]]).
+*What else a reader might find.* The inner product in (a) is the only one preserved by $H$, up to a positive factor: if $u^{\mathsf{T}}S_1v$ and $u^{\mathsf{T}}S_2v$ are both preserved, the matrix $S_1^{-1}S_2$ commutes with every element of $H$, and it is a scalar by part 2 of [[grp.extensions.schur-lemma]], because $H$ is not abelian and so acts irreducibly on $\mathbb{C}^2$ (Exercise 4). In the basis of (c) the group $H$ becomes the symmetry group of an equilateral triangle. The same argument in $GL_n(\mathbb{C})$, with a Hermitian inner product, shows that every finite subgroup is conjugate to a group of unitary matrices. Over $\mathbb{Q}$ fewer groups occur: by Exercise 19 a finite subgroup of $GL_2(\mathbb{Q})$ is conjugate to a group of integer matrices, and a finite-order integer matrix conjugate over $\mathbb{R}$ to a rotation has order $1, 2, 3, 4$ or $6$ ([[grp.linear.crystallographic-restriction]]).
 
 **Techniques.** [[tech.average-over-the-group]], without the division.
 
@@ -939,7 +939,7 @@ So $BgB^{-1} \in O_2$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.representations-and-maschke.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $G$ be a finite subgroup of $GL_n(\mathbb{Q})$. Show that there is $B \in GL_n(\mathbb{Q})$ such that every matrix $B^{-1}gB$, $g \in G$, has integer entries.
 
 <details>
@@ -971,7 +971,7 @@ Since $B^{-1}g^{-1}B$ also has integer entries, each $B^{-1}gB$ lies in the grou
 
 **[[tech.reindex-a-product-along-a-bijection]]: a sum over the group is unchanged by a translation of its index.** Proposed by this cluster (`proposals.yaml`). Used here in Step 4 of Proof A and Step 3 of Proof B of [[grp.extensions.maschke]], in line E of Exercise 6 and in Step 1 of Exercise 19. Where else: [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]]; items 1 and 2 of [[grp.extensions.order-kills-cohomology]].
 
-**[[tech.split-with-a-section]]: split a map by building a homomorphism back.** Used here in Proof A of [[grp.extensions.maschke]]: an invariant complement of $W$ is the kernel of a homomorphism of representations $\pi : V \to W$ whose composite with the inclusion of $W$ is the identity, and the proof builds $\pi$. Where else: [[grp.extensions.split-iff-complement]], where a complement of a normal subgroup is the image of a homomorphic section; [[grp.products.complement]].
+**[[tech.split-with-a-section]]: split a map by building a homomorphism back.** Used here in Proof A of [[grp.extensions.maschke]]: an invariant complement of $W$ is the kernel of a homomorphism of representations $\pi : V \to W$ that becomes the identity of $W$ when precomposed with the inclusion $W \hookrightarrow V$, and the proof builds $\pi$. Where else: [[grp.extensions.split-iff-complement]], where a complement of a normal subgroup is the image of a homomorphic section; [[grp.products.complement]].
 
 **[[tech.interpret-the-fixed-points]]: say what a fixed point means.** Used here in the proof of [[grp.extensions.maschke-converse]] (a fixed vector of the regular representation has all its coefficients equal), in Exercise 3 (a line fixed up to sign by the transpositions) and in Exercise 17. Where else: [[grp.sylow.conjugacy]], where a fixed coset means a containment of subgroups; [[grp.pgroups.normal-meets-centre]], where an element fixed under conjugation is central.
 
@@ -1005,7 +1005,13 @@ Exercises 1, 2 and 10 use none of these techniques, and the solutions of Exercis
 
 ## Check record
 
-**Attack.** Written on 9 December 2026. This lesson has not been attacked: no second agent has re-derived its proofs or solutions, and no unit is marked `attacked`. The front matter records this.
+**Attack, 10 December 2026.** The mathematical review re-derived the two Maschke arguments, the modular converse, Schur's lemma and the arguments in the exercises. [SageMath checks](../../audit/cas/sage/extensions-10.py) recompute averaged forms, modular invariant subspaces, exact cyclotomic eigenvectors, linear-character counts and the integral conjugation example.
+
+- The projection proof of Maschke's theorem extends to infinite dimension by basis extension. The perpendicular-complement argument here remains finite-dimensional.
+- The common-eigenvector comparison distinguishes the abelian image of Exercise 4 from the restrictions in Exercises 13 and 16.
+- Exercise 8 now handles the zero subspace, where the zero endomorphism is invertible.
+- The crystallographic remark now uses a matrix conjugate to a rotation. Its integer form need not itself preserve the dot product.
+- The retraction identity is explicitly the composite on the invariant subspace.
 
 **Script.** `checks/representations_and_maschke.py` is plain Python with exact arithmetic: rational numbers, integers modulo a prime, and the two quadratic fields $\mathbb{Q}(i)$ and $\mathbb{Q}(\omega)$, in which the complex eigenvectors of the lesson have their entries. Permutations compose right to left and act on basis vectors by $\sigma \cdot e_i = e_{\sigma(i)}$, as in the lesson. Over $\mathbb{F}_p$ it lists all subspaces of the space by brute force and tests each for invariance. Over $\mathbb{Q}$ and $\mathbb{C}$, where that is not possible, it tests irreducibility by computing the dimension of the space of matrices commuting with the representation (a rank, which is the same over $\mathbb{Q}$ and over $\mathbb{C}$), or by the discriminant of a characteristic polynomial. It asserts every concrete claim of the units marked `script`:
 

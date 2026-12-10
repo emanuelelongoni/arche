@@ -90,7 +90,7 @@ connections:
     reason: For the p-th power map of a finite abelian group the two Fitting factors are the p-part and the set of elements of order prime to p (Exercise 14).
 checks:
   scripts: [checks/fitting_lemma.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: "2026-12-10 mathematics review with SageMath. Four mathematical corrections."
 ---
 
 # Normal endomorphisms and Fitting's lemma
@@ -101,7 +101,7 @@ Throughout, $1$ stands for the trivial subgroup $\lbrace e \rbrace$ and for a tr
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-a-matrix-and-squaring-on-c12 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-a-matrix-and-squaring-on-c12 check=attacked,script -->
 **A matrix on $\mathbb{R}^3$, and squaring on $C_{12}$.**
 
 *Case 1: a linear map.* Let $T : \mathbb{R}^3 \to \mathbb{R}^3$ be the linear map with matrix
@@ -133,7 +133,7 @@ Two things were used without comment. Both sequences did stop; in $\mathbb{R}^3$
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.series.normal-endomorphism check=none -->
+<!-- unit: kind=definition id=grp.series.normal-endomorphism check=attacked -->
 **Definition (normal endomorphism; nilpotent endomorphism).** Let $G$ be a group. An endomorphism $f$ of $G$ is *normal* if
 
 $$f(g x g^{-1}) = g\, f(x)\, g^{-1} \qquad \text{for all } g, x \in G .$$
@@ -154,16 +154,16 @@ Four remarks.
 3. "Normal" is a condition on the map, and it is stronger than "the image is a normal subgroup" (Exercise 3 (a)).
 4. If $G \ne 1$, a nilpotent endomorphism is not injective: if $f$ is injective then so is $f^m$, and $0$ is not injective on a group with more than one element. In particular no endomorphism of a group $G \ne 1$ is both nilpotent and an automorphism. On the trivial group the one endomorphism is both.
 
-<!-- unit: kind=theorem id=grp.series.normal-endomorphism-properties check=none -->
+<!-- unit: kind=theorem id=grp.series.normal-endomorphism-properties check=attacked -->
 **Theorem (what normal endomorphisms preserve).** Let $G$ be a group.
 
 1. If $f$ and $h$ are normal endomorphisms of $G$, then so is $f \circ h$. So every power $f^k$ of a normal endomorphism is normal. If $f$ is normal and bijective, then $f^{-1}$ is normal.
 2. Let $f$ be a normal endomorphism and $N \trianglelefteq G$. Then $f(N) \trianglelefteq G$. In particular $\operatorname{im} f^k \trianglelefteq G$ for every $k \ge 0$.
 3. An endomorphism $f$ of $G$ is normal if and only if, for every $g \in G$, the element $g^{-1} f(g)$ commutes with every element of $\operatorname{im} f$, that is, $g^{-1} f(g) \in C_G(\operatorname{im} f)$. In particular, if $f$ is normal and surjective, then $g^{-1} f(g) \in Z(G)$ for every $g \in G$.
 
-Part 2 is what the rest of the lesson needs. The kernels $\ker f^k$ are normal subgroups for every endomorphism ([[grp.homs.kernel-normal]]); the images are normal only because $f$ is. For an endomorphism that is not normal the image of a normal subgroup, even of $G$ itself, need not be normal ([[grp.homs.false-image-of-normal-is-normal]]; [[grp.series.eg-retraction-of-s3]]).
+Part 2 is what the rest of the lesson needs. The kernels $\ker f^k$ are normal subgroups for every endomorphism ([[grp.homs.kernel-normal]]); normality of $f$ guarantees normality of the images. For an endomorphism that is not normal the image of a normal subgroup, even of $G$ itself, need not be normal ([[grp.homs.false-image-of-normal-is-normal]]; [[grp.series.eg-retraction-of-s3]]).
 
-<!-- unit: kind=theorem id=grp.series.endomorphism-chains-stabilise check=none -->
+<!-- unit: kind=theorem id=grp.series.endomorphism-chains-stabilise check=attacked -->
 **Theorem (the two chains of an endomorphism).** Let $f$ be an endomorphism of a group $G$. For $k \ge 0$ put $K_k = \ker f^k$ and $I_k = \operatorname{im} f^k$.
 
 1. *Two monotone sequences.* $1 = K_0 \le K_1 \le K_2 \le \cdots$ and $G = I_0 \ge I_1 \ge I_2 \ge \cdots$. Every $K_k$ is a normal subgroup of $G$. If $f$ is normal, every $I_k$ is a normal subgroup of $G$.
@@ -177,7 +177,7 @@ Parts 1, 2 and 4 use no chain condition, and only the last sentence of part 1 us
 
 Part 4 separates the two halves of Fitting's lemma. The descending chain is responsible for "the image and the kernel together give $G$", and the ascending chain for "they meet only in $e$".
 
-<!-- unit: kind=theorem id=grp.series.fitting-lemma check=none -->
+<!-- unit: kind=theorem id=grp.series.fitting-lemma check=attacked -->
 **Theorem (Fitting's lemma).** Let $G$ be a group that satisfies Max-n and Min-n, and let $f$ be a normal endomorphism of $G$. Then there is an integer $n \ge 0$ such that $\ker f^m = \ker f^n$ and $\operatorname{im} f^m = \operatorname{im} f^n$ for all $m \ge n$. For any such $n$, put
 
 $$H = \operatorname{im} f^n, \qquad K = \ker f^n .$$
@@ -196,12 +196,12 @@ Where each hypothesis is used:
 
 Every finite group satisfies both chain conditions, and so does every group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]). None of the three hypotheses can be dropped: see [[grp.series.false-fitting-for-arbitrary-endomorphisms]] and [[grp.series.false-fitting-without-chain-conditions]]. The first power does not always do ([[grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor]]).
 
-<!-- unit: kind=theorem id=grp.series.fitting-lemma-with-operators check=none -->
+<!-- unit: kind=theorem id=grp.series.fitting-lemma-with-operators check=attacked -->
 **Theorem (Fitting's lemma for a group with operators).** Let $W$ be a set and $G$ a group with operator set $W$ ([[grp.series.operator-group]]). Suppose that every ascending sequence and every descending sequence of normal $W$-subgroups of $G$ is eventually constant. Let $f : G \to G$ be a $W$-homomorphism that is also a normal endomorphism of $G$. Then the conclusions of [[grp.series.fitting-lemma]] hold, and the stable image $H$ and the stable kernel $K$ are normal $W$-subgroups of $G$.
 
-With $W$ empty this is Fitting's lemma. The hypothesis is weaker than Max-n and Min-n when $W$ is not empty, because there are fewer normal $W$-subgroups than normal subgroups; that is the point of the operator form. A vector space of finite dimension $d \ge 1$ over an infinite field is an abelian group with neither chain condition on subgroups, and with both on subspaces.
+With $W$ empty this is Fitting's lemma. The hypothesis can be weaker than Max-n and Min-n, since only normal subgroups invariant under every operator are considered; that is the point of the operator form. A vector space of finite dimension $d \ge 1$ over an infinite field is an abelian group with neither chain condition on subgroups, and with both on subspaces.
 
-<!-- unit: kind=theorem id=grp.series.indecomposable-normal-endomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.series.indecomposable-normal-endomorphisms check=attacked -->
 **Theorem (in an indecomposable group a normal endomorphism is nilpotent or an automorphism).** Let $G$ be an indecomposable group ([[grp.series.indecomposable-group]]) that satisfies Max-n and Min-n, and let $f$ be a normal endomorphism of $G$. Then exactly one of the following holds:
 
 - $f$ is nilpotent;
@@ -213,7 +213,7 @@ There is a converse, which needs no chain condition: if $G \ne 1$ is decomposabl
 
 "Exactly one" uses that an indecomposable group is not $1$. The theorem says nothing about endomorphisms that are not normal ([[grp.series.false-fitting-for-arbitrary-endomorphisms]]), and it fails without either chain condition ([[grp.series.false-fitting-without-chain-conditions]]).
 
-<!-- unit: kind=theorem id=grp.series.sum-of-endomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.series.sum-of-endomorphisms check=attacked -->
 **Theorem (the sum of two endomorphisms).** Let $f$ and $g$ be endomorphisms of a group $G$, and let $s : G \to G$ be the map $s(x) = f(x)\, g(x)$.
 
 1. $s$ is an endomorphism of $G$ if and only if every element of $\operatorname{im} f$ commutes with every element of $\operatorname{im} g$. When this holds we say that *the sum of $f$ and $g$ is defined* and write $f + g$ for $s$. Then $g + f$ is defined as well and $g + f = f + g$.
@@ -224,14 +224,14 @@ $$h \circ (f + g) = h \circ f + h \circ g, \qquad (f + g) \circ h = f \circ h + 
 
 The sum is a partial operation. $f + 0$ is always defined and equals $f$. The sum $f + f$ is defined exactly when $\operatorname{im} f$ is abelian, and the sum of the identity with itself is defined only in an abelian group ([[grp.series.false-sum-of-endomorphisms-is-an-endomorphism]]). In an abelian group every sum is defined, and the endomorphisms form a ring under $+$ and $\circ$ (Exercise 10 (a)). The name "sum" comes from that case, where the group is usually written additively and $(f + g)(x) = f(x) + g(x)$.
 
-<!-- unit: kind=theorem id=grp.series.sum-of-nilpotent-normal-endomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.series.sum-of-nilpotent-normal-endomorphisms check=attacked -->
 **Theorem (a sum of nilpotent normal endomorphisms is nilpotent).** Let $G$ be an indecomposable group that satisfies Max-n and Min-n. Let $f$ and $g$ be nilpotent normal endomorphisms of $G$ whose sum is defined. Then $f + g$ is nilpotent.
 
 Read the other way, by the dichotomy of [[grp.series.indecomposable-normal-endomorphisms]]: if $f$ and $g$ are normal endomorphisms of $G$ and $f + g$ is defined and is an automorphism, then $f$ or $g$ is an automorphism. This is the form in which the theorem is used in [[grp.series.krull-remak-schmidt]], where projections add up to the identity.
 
 The hypothesis that $G$ is indecomposable cannot be dropped ([[grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent]]). A sum of two automorphisms can be nilpotent: on $C_2$ the sum $\mathrm{id} + \mathrm{id}$ is $x \mapsto x^2 = e$. A nilpotent normal endomorphism plus a normal automorphism is an automorphism (Exercise 13).
 
-<!-- unit: kind=theorem id=grp.series.fitting-decomposition-of-a-linear-map check=none -->
+<!-- unit: kind=theorem id=grp.series.fitting-decomposition-of-a-linear-map check=attacked -->
 **Theorem (the Fitting decomposition of a linear map).** Let $V$ be a vector space of finite dimension $d$ over a field $F$, and let $T : V \to V$ be a linear map. Then there is an integer $n$ with $0 \le n \le d$ such that $\operatorname{im} T^m = \operatorname{im} T^n$ and $\ker T^m = \ker T^n$ for all $m \ge n$, and for any such $n$
 
 $$V = \operatorname{im} T^n \oplus \ker T^n .$$
@@ -242,7 +242,7 @@ This is [[grp.series.fitting-lemma-with-operators]] for the additive group of $V
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.normal-endomorphism-properties.proof-conjugate-and-compare of=grp.series.normal-endomorphism-properties check=none -->
+<!-- unit: kind=proof id=grp.series.normal-endomorphism-properties.proof-conjugate-and-compare of=grp.series.normal-endomorphism-properties check=attacked -->
 **Proof of the theorem on what normal endomorphisms preserve.**
 
 *Idea.* Each part moves a conjugation past $f$, which is what the definition allows. Part 3 computes $f(g x g^{-1})$ twice, once as a homomorphism and once as a normal map, and compares.
@@ -268,7 +268,7 @@ and the steps can be reversed. So $f$ is normal if and only if $g^{-1} f(g)$ com
 *Uses.* [[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].
 *Packaging.* Direct. Part 3 is [[tech.evaluate-a-product-two-ways]]: the one element $f(g x g^{-1})$ is evaluated by two different rules.
 
-<!-- unit: kind=proof id=grp.series.endomorphism-chains-stabilise.proof-apply-the-chain-conditions-to-kernels-and-images of=grp.series.endomorphism-chains-stabilise check=none -->
+<!-- unit: kind=proof id=grp.series.endomorphism-chains-stabilise.proof-apply-the-chain-conditions-to-kernels-and-images of=grp.series.endomorphism-chains-stabilise check=attacked -->
 **Proof of the theorem on the two chains.**
 
 *Idea.* The kernels of the powers increase and the images decrease. Kernels are normal for free and images are normal because $f$ is, so each chain condition on normal subgroups applies to one of the sequences. Part 4 is two short computations, each of which can be run backwards.
@@ -290,7 +290,7 @@ Suppose $I_n = I_{n+1}$. For every $k$ we have $f(I_k) = f(f^k(G)) = I_{k+1}$. S
 
 The mathematics offers one idea here. It is the idea of Proof A of [[grp.series.endomorphisms-under-chain-conditions]], applied to both sequences at once.
 
-<!-- unit: kind=proof id=grp.series.fitting-lemma.proof-stabilise-then-split of=grp.series.fitting-lemma check=none -->
+<!-- unit: kind=proof id=grp.series.fitting-lemma.proof-stabilise-then-split of=grp.series.fitting-lemma check=attacked -->
 **Proof A of Fitting's lemma: stop both chains, then split.**
 
 *Idea.* Take $n$ beyond the point where both chains have stopped. Then $f^n$ and $f^{2n}$ have the same image, which lets every $x$ be corrected by an element of the image so that it falls into the kernel; and they have the same kernel, which makes $f^n$ injective on its own image.
@@ -308,7 +308,7 @@ Now let $G = H' \times K'$ be as in the statement. The restriction of $f$ to $K'
 *Uses.* [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]]; [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].
 *Packaging.* Direct. [[tech.iterate-until-the-chain-stabilises]] finds $n$; [[tech.recognise-a-product-from-inside]] concludes.
 
-<!-- unit: kind=proof id=grp.series.fitting-lemma.proof-count-orders-in-a-finite-group of=grp.series.fitting-lemma check=none -->
+<!-- unit: kind=proof id=grp.series.fitting-lemma.proof-count-orders-in-a-finite-group of=grp.series.fitting-lemma check=attacked -->
 **Proof B of part 1 of Fitting's lemma, for a finite group: count.**
 
 *Idea.* In a finite group only the images need to be followed. Once $f^n$ maps its image onto itself, it is injective there because the image is a finite set; and then the orders of the image and the kernel multiply to $|G|$, which leaves no room for their product to be smaller than $G$.
@@ -328,7 +328,7 @@ so $HK = G$. Finally $K$ is normal as a kernel and $H$ is normal because $f^n$ i
 
 **Comparing the two.** These are two ideas. Proof A follows both chains and uses each for one half of the conclusion; nothing in it is counted, so it works for infinite groups and, word for word, for groups with operators. Proof B follows the images only and gets both halves from them: the trivial intersection from finiteness of the set $H$, and the product from an equality of orders. It never mentions that the kernels stop, although they do (in a finite group $|K_k| = |G| / |I_k|$, so the two sequences stop at the same step). Proof B shows what Proof A hides, that for a finite group one chain is enough; Proof A shows what Proof B hides, which half of the conclusion each chain condition pays for. Both use the normality of $f$ at the same place, to make $H$ normal. Proof B covers part 1 only; parts 2 and 3 are proved as in Proof A.
 
-<!-- unit: kind=proof id=grp.series.fitting-lemma-with-operators.proof-kernels-and-images-are-admissible of=grp.series.fitting-lemma-with-operators check=none -->
+<!-- unit: kind=proof id=grp.series.fitting-lemma-with-operators.proof-kernels-and-images-are-admissible of=grp.series.fitting-lemma-with-operators check=attacked -->
 **Proof of the operator form.**
 
 *Idea.* The kernels and the images of the powers of a $W$-homomorphism are $W$-subgroups. So the two sequences consist of normal $W$-subgroups, the hypothesis stops them, and from there on Proof A does not mention the chain conditions again.
@@ -338,7 +338,7 @@ Let $w \in W$ and $k \ge 0$. The map $f^k$ is a $W$-homomorphism: $f^k(w(x)) = w
 *Uses.* [[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].
 *Packaging.* Direct; the earlier proof is reread with "normal $W$-subgroup" for "normal subgroup" ([[tech.carry-over-by-analogy]]).
 
-<!-- unit: kind=proof id=grp.series.indecomposable-normal-endomorphisms.proof-one-factor-must-be-trivial of=grp.series.indecomposable-normal-endomorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.indecomposable-normal-endomorphisms.proof-one-factor-must-be-trivial of=grp.series.indecomposable-normal-endomorphisms check=attacked -->
 **Proof of the dichotomy.**
 
 *Idea.* An indecomposable group cannot be a direct product of two subgroups both different from $1$. So in its Fitting decomposition the stable image or the stable kernel is $1$.
@@ -356,7 +356,7 @@ For the two consequences: a normal endomorphism that is not injective, or not su
 *Uses.* [[grp.series.fitting-lemma]]; [[grp.series.indecomposable-group]].
 *Packaging.* Direct, by two cases. The mathematics offers one idea here: the statement is Fitting's lemma read in a group that has no decompositions.
 
-<!-- unit: kind=proof id=grp.series.sum-of-endomorphisms.proof-expand-the-product of=grp.series.sum-of-endomorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.sum-of-endomorphisms.proof-expand-the-product of=grp.series.sum-of-endomorphisms check=attacked -->
 **Proof of the theorem on sums.**
 
 *Idea.* Write out $s(xy)$ and $s(x)s(y)$. They differ by the order of two middle factors, $f(y)$ and $g(x)$.
@@ -380,7 +380,7 @@ The images of $f \circ h$ and $g \circ h$ are contained in $\operatorname{im} f$
 *Uses.* [[grp.homs.homomorphism]].
 *Packaging.* Direct: [[tech.evaluate-a-product-two-ways]]. The first equation of part 3 uses that $h$ is a homomorphism; the second does not use anything about $h$ beyond its being a map into $G$ composed on the right.
 
-<!-- unit: kind=proof id=grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem of=grp.series.sum-of-nilpotent-normal-endomorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem of=grp.series.sum-of-nilpotent-normal-endomorphisms check=attacked -->
 **Proof A of the theorem on sums of nilpotents: commuting nilpotents and the expansion of a power.**
 
 *Idea.* If $f + g$ were an automorphism $h$, dividing by $h$ would give two normal endomorphisms $a$ and $b$ with $a + b = \mathrm{id}$. They are nilpotent by the dichotomy, and they commute. Expanding $\mathrm{id} = (a + b)^m$ as in the binomial theorem, every term contains a high power of $a$ or of $b$ and vanishes; so the identity would be $0$.
@@ -414,7 +414,7 @@ So $h$ is not an automorphism, and by the dichotomy $h = f + g$ is nilpotent. $\
 *Uses.* [[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]], part 1.
 *Packaging.* Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences in $W_m$ with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i} a^i b^{m-i}$", but the proof needs only that every term vanishes, and so never has to ask whether a repeated term such as $a \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].
 
-<!-- unit: kind=proof id=grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other of=grp.series.sum-of-nilpotent-normal-endomorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other of=grp.series.sum-of-nilpotent-normal-endomorphisms check=attacked -->
 **Proof B of the theorem on sums of nilpotents: the kernel of $b$ is fixed by $a$.**
 
 *Idea.* If $a + b = \mathrm{id}$, an element killed by $b$ is fixed by $a$. A nilpotent map fixes only $e$. So $b$ is injective, and then it cannot be nilpotent.
@@ -428,7 +428,7 @@ Let $x \in \ker b$. Then $x = a(x)\, b(x) = a(x)$. Applying $a$ repeatedly, $x =
 
 **Comparing the two.** Both proofs divide by $h$ and both need the dichotomy three times: for $h$, and to see that $a$ and $b$ are nilpotent. After that they differ. Proof A uses both nilpotencies and the fact that $a$ and $b$ commute, and it is the argument that shows, in any ring, that the sum of two commuting nilpotent elements is nilpotent. Proof B uses that $a$ is nilpotent and that $b$ is not injective, and nothing about commuting; it is the argument that shows that $1 - a$ is invertible when $a$ is nilpotent. Proof B is shorter and proves more along the way: for any two endomorphisms of any group with $a + b = \mathrm{id}$ and $a$ nilpotent, $b$ is injective. Proof A is the one that a reader who knows rings will recognise. Neither removes the hypothesis that $G$ is indecomposable, which enters through the dichotomy; in $V_4$ the theorem fails.
 
-<!-- unit: kind=proof id=grp.series.fitting-decomposition-of-a-linear-map.proof-vector-space-as-an-operator-group of=grp.series.fitting-decomposition-of-a-linear-map check=none -->
+<!-- unit: kind=proof id=grp.series.fitting-decomposition-of-a-linear-map.proof-vector-space-as-an-operator-group of=grp.series.fitting-decomposition-of-a-linear-map check=attacked -->
 **Proof A of the theorem on linear maps: a vector space is a group with operators.**
 
 *Idea.* Let the scalars act on the additive group of $V$. Then the admissible subgroups are the subspaces, a linear map is an operator endomorphism, and finite dimension gives both chain conditions. The operator form of Fitting's lemma does the rest.
@@ -442,7 +442,7 @@ For the bound on $n$: take $n$ least with $\ker T^n = \ker T^{n+1}$. Since $n$ i
 *Uses.* [[grp.series.fitting-lemma-with-operators]]; [[grp.series.special-cases-of-operators]], part 6; [[grp.series.endomorphism-chains-stabilise]], part 2. The last paragraph uses the rank–nullity formula $\dim \operatorname{im} S + \dim \ker S = \dim V$ for a linear map $S$ of $V$, from linear algebra.
 *Packaging.* Direct, by specialising a theorem: [[tech.carry-over-by-analogy]], run in the direction from groups to vector spaces.
 
-<!-- unit: kind=proof id=grp.series.fitting-decomposition-of-a-linear-map.proof-ranks-of-powers-stabilise of=grp.series.fitting-decomposition-of-a-linear-map check=none -->
+<!-- unit: kind=proof id=grp.series.fitting-decomposition-of-a-linear-map.proof-ranks-of-powers-stabilise of=grp.series.fitting-decomposition-of-a-linear-map check=attacked -->
 **Proof B of the theorem on linear maps: the ranks of the powers stop falling.**
 
 *Idea.* The ranks of $T^0, T^1, T^2, \dots$ are a non-increasing sequence of integers between $0$ and $d$. At the step where the rank stops falling, $T^n$ maps its image onto itself, so it is injective there by a count of dimensions; and the dimensions of the image and the kernel add up to $d$.
@@ -462,7 +462,7 @@ so $H + K = V$, and $V = H \oplus K$. The restriction of $T$ to $H$ maps $H$ ont
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-power-maps-on-cyclic-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-power-maps-on-cyclic-groups check=attacked,script -->
 **Example (the map $x \mapsto x^k$ on $C_n$).** Let $C_n = \langle g \rangle$ and $f(x) = x^k$ with $k \ge 0$. It is an endomorphism because $C_n$ is abelian, and it is normal for the same reason. Split $n$ as
 
 $$n = n_1 n_2, \qquad n_2 = \text{the largest divisor of } n \text{ that is coprime to } k ,$$
@@ -484,7 +484,7 @@ The reason: $f^m(x) = x^{k^m}$, so $\ker f^m$ is the set of solutions of $x^{k^m
 
 The first row is Case 2 of the pair. The second row is the map $x \mapsto x^3$ on $C_{12} = C_4 \times C_3$: it is an automorphism of the factor of order $4$ and sends the factor of order $3$ to $e$ in one step. In the rows with stable image of order $1$ the map is nilpotent, and in the row $k = 5$ it is an automorphism. The script confirms the table, and the rule for all $n \le 40$ and $0 \le k \le n$.
 
-<!-- unit: kind=example id=grp.series.eg-normal-endomorphisms-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-normal-endomorphisms-of-small-groups check=attacked,script -->
 **Example (how many endomorphisms are normal).** Counted by the script, by trying every assignment of images to generators:
 
 | group | endomorphisms | normal endomorphisms |
@@ -498,7 +498,7 @@ In $V_4$ every endomorphism is normal, as in every abelian group. In $S_3$ the o
 
 All four groups except $V_4$ are indecomposable, and in each of them every normal endomorphism is nilpotent or an automorphism, as the dichotomy says. Among the $16$ endomorphisms of $V_4$ there are six that are neither (Exercise 16).
 
-<!-- unit: kind=example id=grp.series.eg-central-homomorphism-added-to-the-identity check=script -->
+<!-- unit: kind=example id=grp.series.eg-central-homomorphism-added-to-the-identity check=attacked,script -->
 **Example (a homomorphism to the centre, and the identity plus it).** Let $z : G \to Z(G)$ be a homomorphism. Regarded as an endomorphism of $G$, it is normal: $z(g x g^{-1}) = z(g) z(x) z(g)^{-1} = z(x)$ because $Z(G)$ is abelian, and $g\, z(x)\, g^{-1} = z(x)$ because $z(x)$ is central.
 
 The image of $z$ is central, so it commutes with the image of $\mathrm{id}$, and the sum $\mathrm{id} + z$ is defined: it is the map
@@ -509,7 +509,7 @@ By part 2 of [[grp.series.sum-of-endomorphisms]] it is a normal endomorphism. It
 
 Conversely every normal automorphism has the form $\mathrm{id} + z$ (Exercise 4). The automorphisms of this form are the *central automorphisms* of [[grp.series.central-automorphism]], and they are what relates two direct decompositions of the same group in [[grp.series.remak-decompositions-and-central-automorphisms]].
 
-<!-- unit: kind=example id=grp.series.eg-projections-and-their-sum check=script -->
+<!-- unit: kind=example id=grp.series.eg-projections-and-their-sum check=attacked,script -->
 **Example (the two projections of a direct product).** Let $G = A \times B$ and let $\pi_A : ab \mapsto a$ and $\pi_B : ab \mapsto b$ be the projections ($a \in A$, $b \in B$). By part 1 of [[grp.series.direct-factors-and-idempotents]] they are normal endomorphisms with $\pi_A \circ \pi_A = \pi_A$ and $\pi_B \circ \pi_B = \pi_B$. Their images $A$ and $B$ commute elementwise, so the sum is defined, and
 
 $$\pi_A + \pi_B = \mathrm{id}, \qquad \pi_A \circ \pi_B = \pi_B \circ \pi_A = 0 ,$$
@@ -518,7 +518,7 @@ since $(\pi_A + \pi_B)(ab) = ab$ and $\pi_A(b) = e$, $\pi_B(a) = e$.
 
 Suppose $A \ne 1$ and $B \ne 1$. Then $\pi_A$ is not injective, since it kills $B$, and it is not nilpotent, since $\pi_A^m = \pi_A \ne 0$ for every $m \ge 1$. So $\pi_A$ is a normal endomorphism that is neither nilpotent nor an automorphism: this is the converse in [[grp.series.indecomposable-normal-endomorphisms]]. The Fitting decomposition of $G$ for $\pi_A$ is $A \times B$ itself, with $n = 1$. And $\pi_A + \pi_B = \mathrm{id}$ is a sum of two normal endomorphisms, neither an automorphism, that is an automorphism: the theorem on sums of nilpotents has no analogue for "not an automorphism" in a decomposable group. The script checks all of this for $S_3 \times C_2$.
 
-<!-- unit: kind=example id=grp.series.eg-fitting-factor-that-is-a-twisted-copy-of-s3 check=script -->
+<!-- unit: kind=example id=grp.series.eg-fitting-factor-that-is-a-twisted-copy-of-s3 check=attacked,script -->
 **Example (a stable image that is not the factor one expects).** Let $G = S_3 \times C_4$ with $C_4 = \langle c \rangle$, and let $\varepsilon : S_3 \to \lbrace 0, 1 \rbrace$ be $0$ on even permutations and $1$ on odd ones. Define
 
 $$\varphi(\sigma, c^j) = \big(\sigma,\ c^{\,2j + 2\varepsilon(\sigma)}\big) .$$
@@ -533,7 +533,7 @@ $$H = \lbrace (\sigma, c^{2\varepsilon(\sigma)}) : \sigma \in S_3 \rbrace .$$
 
 $H$ is a subgroup of order $6$ isomorphic to $S_3$, and $G = H \times K$. But $H$ is not the subgroup $S_3 \times 1$: the odd permutations appear in $H$ with second coordinate $c^2$. So $G$ has two direct decompositions with the same second factor, $G = (S_3 \times 1) \times K = H \times K$, and Fitting's lemma for this $\varphi$ finds the less visible one. On $H$ the map $\varphi$ is the identity; on $K$ it is $c \mapsto c^2 \mapsto e$. That a direct factor is not determined as a subgroup by its complement is taken up in [[grp.series.krull-remak-schmidt]].
 
-<!-- unit: kind=example id=grp.series.eg-fitting-decomposition-of-two-matrices check=script -->
+<!-- unit: kind=example id=grp.series.eg-fitting-decomposition-of-two-matrices check=attacked,script -->
 **Example (two matrices).** Over $\mathbb{R}$, let
 
 $$A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} .$$
@@ -542,12 +542,12 @@ For $A$: the image is the plane spanned by $e_1, e_2$ and the kernel is the line
 
 The matrix $T$ of the pair lies between the two: $n = 2$, with a stable image of dimension $1$. In terms of eigenvalues, when the characteristic polynomial splits, the stable kernel is the generalised eigenspace for the eigenvalue $0$ and the stable image is the sum of the generalised eigenspaces for the other eigenvalues. The Fitting decomposition is the coarsest part of the Jordan decomposition: it separates the eigenvalue $0$ from the rest and does nothing more. The sentence on eigenvalues is quoted from linear algebra and is not used elsewhere in the lesson.
 
-<!-- unit: kind=example id=grp.series.eg-retraction-of-s3 check=script -->
+<!-- unit: kind=example id=grp.series.eg-retraction-of-s3 check=attacked,script -->
 **Non-example (an endomorphism of $S_3$ that is not normal).** Let $t = (1\,2)$ and define $\rho : S_3 \to S_3$ by $\rho(\sigma) = e$ for $\sigma \in A_3$ and $\rho(\sigma) = t$ for $\sigma \notin A_3$. It is the sign homomorphism followed by an isomorphism of $\lbrace \pm 1 \rbrace$ with $\langle t \rangle$, so it is an endomorphism, with $\ker \rho = A_3$ and $\operatorname{im} \rho = \langle t \rangle$. Since $\rho(t) = t$, we have $\rho \circ \rho = \rho$.
 
 $\rho$ is not normal: with $c = (1\,2\,3)$, the element $c t c^{-1}$ is a transposition other than $t$, and $\rho(c t c^{-1}) = t \ne c\, t\, c^{-1} = c\, \rho(t)\, c^{-1}$. Its image $\langle t \rangle$ is not a normal subgroup. Both chains of $\rho$ are constant from the first step, $\ker \rho^k = A_3$ and $\operatorname{im} \rho^k = \langle t \rangle$ for $k \ge 1$, and $S_3 = A_3 \langle t \rangle$ with $A_3 \cap \langle t \rangle = 1$. So everything in Fitting's lemma holds except that the product is not direct.
 
-<!-- unit: kind=false-statement id=grp.series.false-fitting-for-arbitrary-endomorphisms check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-fitting-for-arbitrary-endomorphisms check=attacked,script -->
 **False: "for every endomorphism $f$ of a finite group $G$, if $n$ is so large that the kernels and the images of the powers of $f$ are constant from $n$ on, then $G = \operatorname{im} f^n \times \ker f^n$; in particular every endomorphism of a finite indecomposable group is nilpotent or an automorphism."**
 
 *Why it is tempting.* A finite group satisfies every chain condition on all subgroups, so the images of the powers of any endomorphism stop, and parts 4 (a) and (b) of the theorem on the two chains need no normality. It looks as if "normal" were only there to make Min-n applicable.
@@ -558,7 +558,7 @@ Order $6$ is the least possible: a group of order less than $6$ is abelian, all 
 
 *Where the argument fails.* At the last step of Proof A: "$H$ is normal because $f^n$ is a normal endomorphism". What survives without normality is $G = KH$ with $K \trianglelefteq G$ and $K \cap H = 1$, a semidirect product (Exercise 8).
 
-<!-- unit: kind=false-statement id=grp.series.false-fitting-without-chain-conditions check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-fitting-without-chain-conditions check=attacked -->
 **False: "Fitting's lemma holds for every normal endomorphism of every group", and likewise with only one of Max-n and Min-n.**
 
 *Why it is tempting.* The two chain conditions enter the proof only through the choice of $n$, and nothing in the statement shows that each of them is needed, or that an endomorphism of an infinite group cannot be handled by some limiting choice of $H$ and $K$.
@@ -571,7 +571,7 @@ Both groups are abelian, so both maps are normal. Both groups are indecomposable
 
 *Where the argument fails.* At the choice of $n$ in Proof A. In $\mathbb{Z}$ there is no $n_2$ with $I_{n_2} = I_{n_2 + 1}$, and part 4 (a) of the theorem on the two chains then says that $G = I_n K_n$ fails for every $n \ge 1$. In $\mathbb{Z}(p^\infty)$ there is no $n_1$ with $K_{n_1} = K_{n_1+1}$, and part 4 (b) says that $I_n \cap K_n = 1$ fails for every $n \ge 1$.
 
-<!-- unit: kind=false-statement id=grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor check=attacked,script -->
 **False: "the image of a normal endomorphism of a finite group is a direct factor, with the kernel as a complement."**
 
 *Why it is tempting.* It is true for idempotent normal endomorphisms ([[grp.series.direct-factors-and-idempotents]]), the first isomorphism theorem gives $|G| = |\operatorname{im} f|\,|\ker f|$ for every endomorphism, and both subgroups are normal.
@@ -580,7 +580,7 @@ Both groups are abelian, so both maps are normal. Both groups are indecomposable
 
 *Where the argument fails.* The orders multiply to $|G|$, but $\operatorname{im} f \cap \ker f$ need not be $1$: by part 4 (b) of the theorem on the two chains that requires $\ker f = \ker f^2$, and here $\ker f^2 = C_4$. Only the image of a high enough power is a direct factor. For $f^2 = 0$ the decomposition is $C_4 = 1 \times C_4$.
 
-<!-- unit: kind=false-statement id=grp.series.false-nilpotent-normal-endomorphism-is-trivial check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-nilpotent-normal-endomorphism-is-trivial check=attacked,script -->
 **False: "a nilpotent normal endomorphism of an indecomposable group is $0$."**
 
 *Why it is tempting.* In $S_3$, $A_4$, $S_4$ and $D_5$ it is true: their only normal endomorphisms are $0$ and the identity. And for a field in place of a group, the only nilpotent element is $0$; the endomorphisms of a group of prime order form a field.
@@ -589,7 +589,7 @@ Both groups are abelian, so both maps are normal. Both groups are indecomposable
 
 *Where the argument fails.* The dichotomy leaves room for many nilpotent endomorphisms; what it forbids is anything between nilpotent and bijective. What is true in general is that a nilpotent normal endomorphism has its image inside the centre (Exercise 15), which is why there is none except $0$ in a group with trivial centre.
 
-<!-- unit: kind=false-statement id=grp.series.false-sum-of-endomorphisms-is-an-endomorphism check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-sum-of-endomorphisms-is-an-endomorphism check=attacked,script -->
 **False: "the map $x \mapsto f(x) g(x)$ is an endomorphism for any two endomorphisms $f, g$."**
 
 *Why it is tempting.* For abelian groups it is true, and it is how the sum of two linear maps or of two homomorphisms into an abelian group is defined.
@@ -598,7 +598,7 @@ Both groups are abelian, so both maps are normal. Both groups are indecomposable
 
 *Where the argument fails.* In $s(x)s(y) = f(x)\,g(x)\,f(y)\,g(y)$ the two middle factors must be exchanged to reach $s(xy)$, and $g(x)$ need not commute with $f(y)$. The criterion is part 1 of [[grp.series.sum-of-endomorphisms]].
 
-<!-- unit: kind=false-statement id=grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent check=attacked,script -->
 **False: "in any finite group, the sum of two nilpotent normal endomorphisms, when it is defined, is nilpotent."**
 
 *Why it is tempting.* It is the theorem on sums of nilpotents without the word "indecomposable", and that word looks like a leftover from the setting of the lesson.
@@ -615,7 +615,7 @@ The writer looked for the other missing hypothesis as well: two nilpotent endomo
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $C_n = \langle g \rangle$ and $f(x) = x^k$. For each pair $(n, k)$ below, find the least $n_0$ such that the kernels and the images of the powers of $f$ are constant from $n_0$ on, and give generators of the stable image $H$ and of the stable kernel $K$.
 
 $$(12, 3), \qquad (60, 6), \qquad (72, 2), \qquad (36, 6), \qquad (35, 6) .$$
@@ -647,7 +647,7 @@ Since $f^m(x) = x^{k^m}$, the kernel of $f^m$ is the subgroup of order $\gcd(k^m
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.02 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.02 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 2.** Let $f$ be an endomorphism of a group $G$ and suppose that $\ker f^n = \ker f^{2n}$. The following argument shows that $f^n$ is injective on $\operatorname{im} f^n$. Supply the missing step.
 
 1. Let $z \in \operatorname{im} f^n$ with $f^n(z) = e$. Write $z = f^n(x)$ with $x \in G$.
@@ -667,7 +667,7 @@ The restriction of $f^n$ to the subgroup $\operatorname{im} f^n$ is a homomorphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 - (a) An endomorphism of $G$ whose image is a normal subgroup of $G$ is a normal endomorphism.
@@ -700,7 +700,7 @@ The restriction of $f^n$ to the subgroup $\operatorname{im} f^n$ is a homomorphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $\alpha$ be an automorphism of a group $G$. Prove that the following are equivalent.
 
 - (i) $\alpha$ is a normal endomorphism.
@@ -732,7 +732,7 @@ A remark on (i). By form (a) of the definition, (i) says that $\alpha$ commutes 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** How many normal endomorphisms does each of the groups $V_4$, $S_3$, $D_4$ and $Q_8$ have? Describe them.
 
 <details>
@@ -762,7 +762,7 @@ Total: $4 + 4 = 8$, namely $z$ and $\mathrm{id} + z$ for the four $z$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** The lines below, in some order, prove: *if $G$ satisfies Min-n and $f$ is a normal endomorphism of $G$, then there is $n$ with $G = (\operatorname{im} f^n)(\ker f^n)$.* Put the lines of the proof in order. Two lines do not belong.
 
 - **A.** Put $k = f^n(y)^{-1} x$. Then $f^n(k) = f^{2n}(y)^{-1} f^n(x) = e$.
@@ -788,7 +788,7 @@ D and G produce a descending sequence of normal subgroups; B applies Min-n to it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to prove: *for every endomorphism $f$ of a finite group $G$ there is $n \ge 1$ with $G = \operatorname{im} f^n \times \ker f^n$.* Exactly one step is wrong. Which, and why?
 
 1. The kernels of $f, f^2, \dots$ increase and the images decrease. As $G$ is finite, there is $n \ge 1$ with $\ker f^n = \ker f^{2n}$ and $\operatorname{im} f^n = \operatorname{im} f^{2n}$. Put $H = \operatorname{im} f^n$ and $K = \ker f^n$.
@@ -812,7 +812,7 @@ Steps 1, 2 and 3 are correct for every endomorphism of a finite group, and step 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $f$ be an endomorphism of a finite group $G$, not assumed normal.
 
 - (a) Prove that there is $n$ such that, with $K = \ker f^n$ and $H = \operatorname{im} f^n$: $K \trianglelefteq G$, $KH = G$ and $K \cap H = 1$; $f$ maps $H$ bijectively onto $H$; and $f(K) \le K$ with $f^n$ equal to $0$ on $K$. What kind of product of $K$ and $H$ is $G$?
@@ -841,7 +841,7 @@ $u$ is not normal: $u(r \cdot r \cdot r^{-1}) = u(r) = s$, while $r\, u(r)\, r^{
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.09 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.09 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find a group $G$ of the least possible order that has an endomorphism $f$ with
 
 $$\ker f \ne \ker f^2 \ne \ker f^3 ,$$
@@ -867,7 +867,7 @@ is a chain of subgroups with three strict inclusions. By Lagrange's theorem the 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Let $A$ be an abelian group.
 
 - (a) Prove that the endomorphisms of $A$, with the sum of this lesson and with composition, form a ring with identity.
@@ -894,7 +894,7 @@ If $p \mid m$ and $p \mid m'$ then $p \mid m + m'$: a sum of two nilpotents is n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.**
 
 - (a) Let $G$ be a group that satisfies Min-n, and let $f$ be an injective normal endomorphism of $G$. Prove that $f$ is surjective.
@@ -918,7 +918,7 @@ A second proof of (c) reads it off the Fitting decomposition $G = H \times K$: $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $B : \mathbb{Q}^3 \to \mathbb{Q}^3$ be the linear map with matrix
 
 $$B = \begin{pmatrix} -1 & -2 & -1 \\ 2 & 2 & 2 \\ 1 & 2 & 1 \end{pmatrix} .$$
@@ -952,7 +952,7 @@ which is the matrix $T$ of the pair. Since $B^3 = 2B^2$, nothing changes after t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be an indecomposable group that satisfies Max-n and Min-n. Let $f$ be a nilpotent normal endomorphism and $\alpha$ a normal automorphism of $G$, and suppose that $f + \alpha$ is defined.
 
 - (a) Prove that $f + \alpha$ is an automorphism.
@@ -979,7 +979,7 @@ So $h \circ \alpha^{-1}$ is an injective normal endomorphism of $G \ne 1$. It is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Let $A$ be a finite abelian group, written multiplicatively, let $p$ be a prime, and let $f_p : A \to A$ be the map $x \mapsto x^p$.
 
 - (a) Find the Fitting decomposition of $A$ for $f_p$, and the least $n$ from which the kernels and images of the powers of $f_p$ are constant, for $A = C_{12}$ and for $A = C_4 \times C_6$, each with $p = 2, 3, 5$.
@@ -1021,7 +1021,7 @@ the decomposition of a finite abelian group into its primary parts ([[grp.abelia
 
 (d) For $f_m : x \mapsto x^m$ the same proof gives: $K$ is the set of elements whose order divides a power of $m$, which is the product of the $A_p$ over the primes $p$ dividing $m$; $H$ is the set of elements of order coprime to $m$, the product of the other $A_p$; and the least $n$ is the least $j$ such that $m^j$ is divisible by the order of every element of $K$. For cyclic $A$ this is the rule of [[grp.series.eg-power-maps-on-cyclic-groups]].
 
-*What else a reader might find.* The projection of $A$ onto $A_{p'}$ along $A_p$ is itself a power map $x \mapsto x^c$, for any $c$ with $c \equiv 0$ modulo the order of $A_p$ and $c \equiv 1$ modulo the order of $A_{p'}$; this is how [[grp.abelian.primary-decomposition.proof-bezout-idempotents]] proceeds. For a non-abelian group $x \mapsto x^p$ is not an endomorphism, and the elements of $p$-power order need not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]).
+*What else a reader might find.* The projection of $A$ onto $A_{p'}$ along $A_p$ is itself a power map $x \mapsto x^c$, for any $c$ with $c \equiv 0$ modulo the order of $A_p$ and $c \equiv 1$ modulo the order of $A_{p'}$; this is how [[grp.abelian.primary-decomposition.proof-bezout-idempotents]] proceeds. For a non-abelian group $x \mapsto x^p$ need not be an endomorphism, and the elements of $p$-power order need not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]).
 
 **Techniques.** [[tech.tabulate-and-guess]] for (a) and the conjecture; [[tech.iterate-until-the-chain-stabilises]], through Fitting's lemma, for the proof.
 
@@ -1029,7 +1029,7 @@ the decomposition of a finite abelian group into its primary parts ([[grp.abelia
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.15 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.15 form=prove marking=judged level=4 check=attacked -->
 **Exercise 15.** Let $f$ be a normal endomorphism of a group $G$. Write $[x, y] = x y x^{-1} y^{-1}$, and $G'$ for the subgroup generated by all $[x, y]$.
 
 - (a) Prove that $f(f(d)) = f(d)$ for every $d \in G'$.
@@ -1069,7 +1069,7 @@ For $n \ge 3$ the group $S_n$ is finite, indecomposable ([[grp.series.decomposit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.16 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.fitting-lemma.16 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 16.** Let $V_4 = \lbrace e, a, b, ab \rbrace$.
 
 - (a) Of its $16$ endomorphisms, how many are automorphisms, how many are nilpotent, and how many are neither?
@@ -1110,7 +1110,7 @@ So in $V_4$ the sum of two different non-zero nilpotent endomorphisms is never n
 
 **[[tech.iterate-until-the-chain-stabilises]]: form the kernels and the images of the powers of an endomorphism and let a chain condition stop them.** This is the whole of [[grp.series.endomorphism-chains-stabilise]] and the first step of Proof A of Fitting's lemma; Exercises 6, 11 and 14 use it. Where else: [[grp.series.endomorphisms-under-chain-conditions]], where one chain at a time is followed; [[grp.series.direct-decomposition-exists]], with the factors of repeated splittings in place of kernels and images; [[grp.series.composition-series-iff-chain-conditions]].
 
-**[[tech.dualise-the-statement]]: exchange kernels with images, ascending with descending, injective with surjective.** The two halves of part 4 of the theorem on the two chains are mirror images, and so are the two witnesses $\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$. The mirror does not preserve normality: kernels are normal and images are not, and that asymmetry is the reason for the word "normal" in the lesson (Exercise 11). Where else: [[grp.series.endomorphisms-under-chain-conditions]]; [[grp.series.max-and-min-are-independent]].
+**[[tech.dualise-the-statement]]: exchange kernels with images, ascending with descending, injective with surjective.** The two halves of part 4 of the theorem on the two chains are mirror images, and so are the two witnesses $\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$. The mirror does not preserve normality: kernels are always normal and images need not be, and that asymmetry is the reason for the word "normal" in the lesson (Exercise 11). Where else: [[grp.series.endomorphisms-under-chain-conditions]]; [[grp.series.max-and-min-are-independent]].
 
 **[[tech.ask-what-the-proof-used]]: mark where each hypothesis enters.** The list under Fitting's lemma assigns one half of the conclusion to each chain condition and two jobs to normality; Exercise 7 finds the flaw by looking where normality should have been used, and Exercise 8 states what remains when it is removed. Where else: [[grp.series.direct-factors-and-idempotents]], part 2, which does the same for idempotent endomorphisms; [[grp.actions.orbit-stabiliser]].
 
@@ -1136,12 +1136,12 @@ Exercises 1, 2, 4, 9, 12 and 13 use no registry technique.
 - **The idempotent case.** For a normal endomorphism with $f \circ f = f$ both chains are constant from the first step, and Fitting's lemma with $n = 1$ is part 1 of the theorem on idempotents; there no chain condition is needed, because nothing has to be stopped. Fitting's lemma says that under the chain conditions every normal endomorphism behaves, after enough iterations, like a projection on which an automorphism and a nilpotent map have been superposed.
 - **The abelian and linear cases.** In an abelian group every endomorphism is normal and every sum is defined, and the endomorphisms form a ring. For a finite-dimensional vector space the lemma is [[grp.series.fitting-decomposition-of-a-linear-map]]. For the power maps of a finite abelian group it gives the primary decomposition ([[grp.abelian.primary-decomposition]], Exercise 14); the proof there by idempotent power maps ([[grp.abelian.primary-decomposition.proof-bezout-idempotents]]) constructs directly the projections that Fitting's lemma finds by iteration.
 - **What uses it.** The next lesson. [[grp.series.krull-remak-schmidt]] compares two Remak decompositions of a group with both chain conditions. Its exchange step ([[grp.series.exchange-property]]) restricts the projections of one decomposition to an indecomposable factor of the other; they add up to the identity there, so by [[grp.series.sum-of-nilpotent-normal-endomorphisms]] one of them is not nilpotent, and by [[grp.series.indecomposable-normal-endomorphisms]] it is an automorphism. The normal automorphisms themselves, which by Exercise 4 are the maps $x \mapsto x\,z(x)$ with $z : G \to Z(G)$ a homomorphism, are the central automorphisms of [[grp.series.central-automorphism]].
-- **Easily confused.** A normal endomorphism is more than an endomorphism with normal image. The image of a normal endomorphism is normal but need not be a direct factor; the image of a high power is. Fitting's lemma for an endomorphism that is not normal gives a semidirect product only. "Nilpotent endomorphism" has nothing to do with nilpotent groups ([[grp.nilpotent.nilpotent-group]]). The sum of two endomorphisms is not always defined, and "$f + f$" is defined only when $\operatorname{im} f$ is abelian.
+- **Easily confused.** A normal endomorphism is more than an endomorphism with normal image. The image of a normal endomorphism is normal but need not be a direct factor; under both chain conditions the image of a sufficiently high power is. For an arbitrary endomorphism of a finite group the stable image and stable kernel give a semidirect product, which is direct exactly when the stable image is normal. "Nilpotent endomorphism" has nothing to do with nilpotent groups ([[grp.nilpotent.nilpotent-group]]). The sum of two endomorphisms is not always defined, and "$f + f$" is defined only when $\operatorname{im} f$ is abelian.
 - **Looked for and not found.** A second idea for the dichotomy, which seems to be Fitting's lemma and nothing else. A witness showing that "normal" is needed in the theorem on sums of nilpotents: the script found none among the indecomposable groups it tries, and the writer does not know whether one exists. A witness showing that the chain conditions are needed in that same theorem: the endomorphism rings of $\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{Z}(p^\infty)$ have no nilpotent elements except $0$, so these groups do not provide one.
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked. The writer's doubts are in `notes/12-fitting-lemma.writer.md`.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked linear maps, finite endomorphisms and power maps with `lessons/audit/cas/sage/fitting_lemma.py`. Corrected the scope of the operator hypothesis, the power-map and image-normality claims, and the hypotheses needed for the stable splitting.
 
 **Script.** `checks/fitting_lemma.py` is plain Python with its own permutation arithmetic. It finds every endomorphism of a finite group by trying every assignment of images to a generating set, and tests normality, kernels, images and powers directly. It asserts:
 

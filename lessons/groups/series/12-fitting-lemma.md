@@ -90,7 +90,7 @@ connections:
     reason: For the p-th power map of a finite abelian group the two Fitting factors are the p-part and the set of elements of order prime to p (Exercise 14).
 checks:
   scripts: [checks/fitting_lemma.py]
-  attack: "2026-12-10 mathematics review with SageMath. Four mathematical corrections."
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 # Normal endomorphisms and Fitting's lemma

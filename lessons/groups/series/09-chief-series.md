@@ -154,7 +154,7 @@ connections:
     reason: The inductive proof takes a minimal normal subgroup inside the last non-trivial term of the given normal series.
 checks:
   scripts: [checks/chief_series.py]
-  attack: "2026-12-10 mathematics review with SageMath. Two mathematical corrections."
+  attack: {date: "2026-12-10", objections: 2, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 # Chief series and chief factors

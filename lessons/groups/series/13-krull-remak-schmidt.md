@@ -122,7 +122,7 @@ connections:
     reason: For decompositions as a semidirect product the normal factor is not determined up to isomorphism, as D_4 shows with C_4 and V_4.
 checks:
   scripts: [checks/krull_remak_schmidt.py]
-  attack: "2026-12-10 mathematics review with SageMath. Four mathematical corrections."
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 # The Krull–Remak–Schmidt theorem

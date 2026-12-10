@@ -162,7 +162,7 @@ connections:
     reason: A cyclic group whose order has two different prime factors is split by the coprime factorisation of its order.
 checks:
   scripts: [checks/indecomposable_groups.py]
-  attack: "2026-12-10 mathematics review with SageMath. Five mathematical corrections."
+  attack: {date: "2026-12-10", objections: 5, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 # Indecomposable groups and the existence of direct decompositions

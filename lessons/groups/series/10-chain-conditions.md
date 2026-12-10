@@ -122,7 +122,7 @@ connections:
     reason: A finitely generated abelian group satisfies Max; the two-generator group of maps of the rationals does not, because its translation subgroup is not finitely generated.
 checks:
   scripts: [checks/chain_conditions.py]
-  attack: "2026-12-10 mathematics review with SageMath. Three mathematical corrections."
+  attack: {date: "2026-12-10", objections: 3, open: 0, note: "Mathematical review with SageMath."}
 ---
 
 # The ascending and descending chain conditions

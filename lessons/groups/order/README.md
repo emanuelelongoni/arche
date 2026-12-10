@@ -35,7 +35,7 @@ This cluster is background for the rest of the group-theory library: every lesso
 | 09-lattice.md | 16 | 21 | 0 | 0 | three rounds, all answered |
 | 10-closure-operator.md | 20 | 13 | 0 | 0 | two rounds, all answered |
 | 11-subgroup-lattice.md | 18 | 11 | 0 | 0 | two rounds, all answered |
-| 12-modular-lattice.md | 18 | 0 | 0 | 0 | written; first attack running |
+| 12-modular-lattice.md | 18 | 6 | 0 | 0 | first mathematical attack complete |
 | 13-mixed-sheet.md | 21 | 6 | 0 | 0 | first attack answered; second attack running |
 
 ## Departures from the blueprint

@@ -51,14 +51,14 @@ The first writing run, on 4 December 2026, was cut short at 18:33 UTC with work 
 | [`linear`](groups/linear/) | 12 | 16 | 7 | 6 |
 | [`extensions`](groups/extensions/) | 12 | 12 | 9 | 8 |
 | [`zoo`](groups/zoo/) | 14 | 16 | 14 | 9 |
-| [`order`](groups/order/) | 13 | 13 | 12 | 11 |
+| [`order`](groups/order/) | 13 | 13 | 13 | 11 |
 
 In all, **220 of the 254 planned lessons**. Between them they hold 9,960 units, among them 3,897 exercises with full solutions, 1,261 false statements with witnesses and 2,049 proofs, and 220 check scripts. 22 technique lessons are written, 18 of them attacked.
 
 How far the lessons were checked:
 
-- 184 of the 220 cluster lessons have had at least one attack by an agent that saw only the finished lesson; 165 of them record a second round. Objections recorded as open: 0. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
-- The twelve lessons listed in the previous snapshot have now been attacked. One lesson written later, `order/12`, still awaits its first attack.
+- 185 of the 220 cluster lessons have had at least one attack by an agent that saw only the finished lesson; 165 of them record a second round. Objections recorded as open: 0. Each lesson's front matter (`checks.attack`) gives its count, and its Check record says what each round examined.
+- The twelve lessons listed in the previous snapshot have now been attacked. The five older lessons that were awaiting a first attack have since received one with SageMath.
 - 36 lessons were written on 9 December 2026 by writers alone. Of these, 35 still await their first attack. Their front matter says "not yet attacked", none of their units carries the `attacked` mark, and each has a file under its cluster's `notes/` in which the writer lists the units it was least sure of, its departures from the plan and its overlaps with other clusters. Each cluster's README lists its lessons from this run.
 - Units marked disputed: 1, Exercise 11 of the technique lesson `define-on-generators-and-check-relations`, found by the GAP check of 9 December 2026 ([`audit/cas/REPORT.md`](audit/cas/REPORT.md)). One sentence of its solution is false; the answer stands.
 

@@ -176,18 +176,18 @@ connections:
     reason: The lattice of subsets of a set, with complement X \ A, is the standard Boolean algebra, and statement 4 shows that its complements are forced by distributivity.
 checks:
   scripts: [checks/modular_lattice.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 6, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Modular and distributive lattices, Dedekind's law and the normal subgroups
 
-In every lattice, $x \vee (y \wedge z) \le (x \vee y) \wedge z$ whenever $x \le z$ ([[grp.order.lattice-inequalities]]). The lattices in which this is always an equality are the *modular* lattices. The normal subgroups of any group form one; the subgroups of a group need not. This lesson proves that, finds the single five-element lattice that stands in the way of modularity, matches the intervals on opposite sides of a "diamond" $a \wedge b, a, b, a \vee b$, shows that maximal chains in a modular lattice all have the same length, and then does the same for the stronger distributive law, which for subgroups singles out the cyclic groups.
+In every lattice, $x \vee (y \wedge z) \le (x \vee y) \wedge z$ whenever $x \le z$ ([[grp.order.lattice-inequalities]]). The lattices in which this is always an equality are the *modular* lattices. The normal subgroups of any group form one; the subgroups of a group need not. This lesson proves that, finds the single five-element lattice that stands in the way of modularity, matches the intervals on opposite sides of a "diamond" $a \wedge b, a, b, a \vee b$, shows that in a modular interval with a finite maximal chain all maximal chains have that same finite length, and then does the same for the stronger distributive law, which for subgroups singles out the locally cyclic groups. In a finite group this is equivalent to being cyclic.
 
 Throughout, $L$ is a lattice with order $\le$, meet $\wedge$ and join $\vee$ ([[grp.order.lattice]]). For a group $G$, $\operatorname{Sub}(G)$ is the lattice of its subgroups, with $H \wedge K = H \cap K$ and $H \vee K = \langle H \cup K \rangle$ ([[grp.order.subgroup-lattice]]), and $\operatorname{NSub}(G)$ is the lattice of its normal subgroups ([[grp.order.normal-subgroup-lattice]]). $HK = \lbrace hk : h \in H, k \in K \rbrace$ is the product set; $H$ and $K$ *permute* if $HK = KH$. $D(n)$ is the set of positive divisors of $n$ ordered by divisibility and $\mathcal{P}(X)$ the set of subsets of $X$ ordered by inclusion. For $a \le b$ the *interval* $[a, b]$ is the set of $x$ with $a \le x \le b$ ([[grp.order.interval-and-down-set]]); it is a sublattice, since $a \le x, y \le b$ gives $a \le x \wedge y$ and $x \vee y \le b$. We write $x \lessdot y$ when $y$ covers $x$ ([[grp.order.covering-and-hasse]]). $D_4 = \langle r, s \rangle$, with $r$ of order $4$, $s$ of order $2$ and $srs^{-1} = r^{-1}$, has centre $Z = \langle r^2 \rangle$ and the subgroups $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and $K_2 = \lbrace e, r^2, rs, r^3 s \rbrace$ of order $4$, as in [[grp.order.eg-subgroup-lattices-of-small-groups]].
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.order.pair-q8-and-d4 check=script -->
+<!-- unit: kind=pair id=grp.order.pair-q8-and-d4 check=attacked,script -->
 **The same three-letter identity in two groups of order 8.**
 
 *Case 1: $Q_8$.* $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$. Its six subgroups are $\lbrace 1 \rbrace$, $Z = \lbrace \pm 1 \rbrace$, $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$ ([[grp.zoo.q8]]), and every one of them is normal ([[grp.zoo.q8-hamiltonian]]). So for any two subgroups $H$, $K$ the product $HK$ is a subgroup and is their join ([[grp.order.join-of-subgroups]], statement 4). Take $H = Z$, $L = \langle i \rangle$, so that $H \le L$, and $K = \langle j \rangle$. Then
@@ -215,7 +215,7 @@ A lattice in which the identity for joins holds whenever $H \le L$ is called *mo
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.order.modular-lattice check=none -->
+<!-- unit: kind=theorem id=grp.order.modular-lattice check=attacked -->
 **Definition and theorem (modular lattices; the normal subgroups).** A lattice $L$ is *modular* if
 
 $$x \vee (y \wedge z) = (x \vee y) \wedge z \qquad \text{for all } x, y, z \in L \text{ with } x \le z . \tag{M}$$
@@ -228,7 +228,7 @@ $$x \vee (y \wedge z) = (x \vee y) \wedge z \qquad \text{for all } x, y, z \in L
 
 For subgroups $H \le L$ and $K$, (M) reads $\langle H, K \cap L \rangle = \langle H, K \rangle \cap L$. It holds as soon as $H$ and $K$ permute ([[grp.cosets.modular-identity-for-permuting-subgroups]]) and can fail when they do not ([[grp.order.false-subgroup-lattice-modular]]). A modular subgroup lattice does not force subgroups to permute ([[grp.order.false-modular-means-permutable]]).
 
-<!-- unit: kind=theorem id=grp.order.pentagon-criterion check=none -->
+<!-- unit: kind=theorem id=grp.order.pentagon-criterion check=attacked -->
 **Theorem (the pentagon criterion).** The *pentagon* $N_5$ is the lattice with five elements $0 < a < c < 1$ and $0 < b < 1$, where $b$ is incomparable with $a$ and with $c$ ([[grp.order.eg-pentagon-and-diamond]]). For a lattice $L$ the following are equivalent.
 
 1. $L$ is modular.
@@ -239,7 +239,7 @@ More precisely, if $x \le z$ and $x \vee (y \wedge z) \ne (x \vee y) \wedge z$, 
 
 Five elements ordered like $N_5$ that are not a sublattice are no obstruction ([[grp.order.false-pentagon-as-subposet]]), and the hypothesis $x \le y$ in statement 2 cannot be dropped ([[grp.order.false-cancellation-without-comparability]]).
 
-<!-- unit: kind=theorem id=grp.order.diamond-isomorphism check=none -->
+<!-- unit: kind=theorem id=grp.order.diamond-isomorphism check=attacked -->
 **Theorem (the diamond isomorphism).**
 
 1. Let $L$ be modular and $a, b \in L$. The maps
@@ -252,7 +252,7 @@ are mutually inverse lattice isomorphisms. In particular $a$ covers $a \wedge b$
 
 Statement 2 holds although $\operatorname{Sub}(G)$ need not be modular. Without modularity statement 1 fails: in $N_5$ the intervals $[c \wedge b, c] = \lbrace 0, a, c \rbrace$ and $[b, c \vee b] = \lbrace b, 1 \rbrace$ do not even have the same size (Exercise 9). The name comes from the Hasse diagram of $a \wedge b$, $a$, $b$, $a \vee b$, a diamond: the theorem matches the interval along its lower side from $a \wedge b$ to $a$ with the interval along the opposite upper side from $b$ to $a \vee b$.
 
-<!-- unit: kind=theorem id=grp.order.modular-chain-lengths check=none -->
+<!-- unit: kind=theorem id=grp.order.modular-chain-lengths check=attacked -->
 **Theorem (maximal chains in a modular lattice).** Let $L$ be modular and $a \le b$ in $L$. A chain in $[a, b]$ that is maximal among the chains in $[a, b]$ contains $a$ and $b$, and a finite chain $a = x_0 < x_1 < \cdots < x_n = b$ is maximal among them exactly when $x_{i - 1} \lessdot x_i$ for every $i$. Call such a finite chain a *maximal chain from $a$ to $b$*, of length $n$ ([[grp.order.chains-and-antichains]]).
 
 1. Any two finite maximal chains from $a$ to $b$ have the same length.
@@ -263,7 +263,7 @@ $$d(x) + d(y) = d(x \wedge y) + d(x \vee y) .$$
 
 Applied to $\operatorname{NSub}(G)$ for a finite group $G$, statement 1 says that any two chief series of $G$ have the same length (Exercise 11). Without modularity statement 1 fails ([[grp.order.eg-chains-in-a4]]), and its converse is false ([[grp.order.false-equal-chain-lengths-imply-modular]]).
 
-<!-- unit: kind=theorem id=grp.order.distributive-lattice check=none -->
+<!-- unit: kind=theorem id=grp.order.distributive-lattice check=attacked -->
 **Definition and theorem (distributive lattices and Boolean algebras).** A lattice $L$ is *distributive* if
 
 $$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z) \qquad \text{for all } x, y, z \in L . \tag{D}$$
@@ -284,7 +284,7 @@ $$x'' = x, \qquad (x \wedge y)' = x' \vee y', \qquad (x \vee y)' = x' \wedge y',
 
 The converse of statement 2 fails: the diamond $M_3$ is modular and not distributive ([[grp.order.eg-pentagon-and-diamond]]), and $\operatorname{Sub}(V_4)$ is a copy of it ([[grp.order.false-abelian-subgroup-lattice-distributive]]).
 
-<!-- unit: kind=theorem id=grp.order.m3-n5-criterion check=none -->
+<!-- unit: kind=theorem id=grp.order.m3-n5-criterion check=attacked -->
 **Theorem (the criterion with the pentagon and the diamond).** The *diamond* $M_3$ is the lattice with five elements $0 < p, q, r < 1$, where $p$, $q$, $r$ are pairwise incomparable. For a lattice $L$ the following are equivalent.
 
 1. $L$ is distributive.
@@ -297,7 +297,7 @@ $$d = (x \wedge y) \vee (y \wedge z) \vee (z \wedge x), \qquad u = (x \vee y) \w
 
 then $d$, $(x \wedge u) \vee d$, $(y \wedge u) \vee d$, $(z \wedge u) \vee d$, $u$ are five distinct elements forming a sublattice isomorphic to $M_3$.
 
-<!-- unit: kind=theorem id=grp.order.ore-locally-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.order.ore-locally-cyclic check=attacked -->
 **Definition and theorem (Ore's theorem: distributive subgroup lattices).** A group is *locally cyclic* if every finitely generated subgroup of it is cyclic.
 
 1. A locally cyclic group is abelian.
@@ -308,7 +308,7 @@ The additive group $\mathbb{Q}$ is locally cyclic and not cyclic ([[grp.order.fa
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.order.modular-lattice.proof-dedekind-law-for-products of=grp.order.modular-lattice check=none -->
+<!-- unit: kind=proof id=grp.order.modular-lattice.proof-dedekind-law-for-products of=grp.order.modular-lattice check=attacked -->
 **Proof A of the theorem on modular lattices: Dedekind's law, with joins read as products.**
 
 *Idea.* For permuting subgroups the join is the product set, and for product sets Dedekind's law $H(K \cap L) = HK \cap L$ holds whenever $H \le L$.
@@ -328,7 +328,7 @@ For (a): $\operatorname{NSub}(G)$ is a sublattice of $\operatorname{Sub}(G)$, an
 *Uses.* [[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.order.modular-lattice.proof-count-with-the-product-formula of=grp.order.modular-lattice check=none -->
+<!-- unit: kind=proof id=grp.order.modular-lattice.proof-count-with-the-product-formula of=grp.order.modular-lattice check=attacked -->
 **Proof B of statement 3, for finite groups: count with the product formula.**
 
 *Idea.* Do not chase elements. Show that the two sides $A \le B$ of (M) have the same intersection with $K$ and the same product with $K$; then the product formula forces $|A| = |B|$.
@@ -354,7 +354,7 @@ and the denominators are equal, so $|A| = |B|$. Since $A \subseteq B$ and both a
 
 **Comparing the two proofs.** Both use the hypothesis in one place only, to replace joins by products. After that, Proof A follows one element through the product and works for every group, finite or not; it is the proof that carries over to modules and to any setting where a join is a sum. Proof B needs finiteness and never looks at an element: it shows that $A \le B$ cannot be told apart by $K$, which is exactly the cancellation of the pentagon criterion ([[grp.order.pentagon-criterion]], statement 2), and lets counting finish. So the two proofs are two different ideas, and Proof B shows in advance why cancellation and modularity are the same thing.
 
-<!-- unit: kind=proof id=grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon of=grp.order.pentagon-criterion check=none -->
+<!-- unit: kind=proof id=grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon of=grp.order.pentagon-criterion check=attacked -->
 **Proof of the pentagon criterion.**
 
 *Idea.* A modular lattice cancels by absorption and one use of (M). The pentagon does not cancel. And a triple at which (M) fails spans a pentagon: the two sides of (M) are the middle of a chain, and $y$ stands beside it.
@@ -386,7 +386,7 @@ by absorption, the hypothesis, commutativity, (M) applied to $x \le y$ with $z$ 
 
 No proof with a different idea is given. The implication from 1 to 3 can also be had at once from statement 2 of [[grp.order.modular-lattice]]: a sublattice of a modular lattice is modular, and $N_5$ is not.
 
-<!-- unit: kind=proof id=grp.order.diamond-isomorphism.proof-modular-law-twice of=grp.order.diamond-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.order.diamond-isomorphism.proof-modular-law-twice of=grp.order.diamond-isomorphism check=attacked -->
 **Proof A of the diamond isomorphism: the modular law twice.**
 
 *Idea.* Going up by $\vee b$ and coming back by $\wedge a$ is one instance of (M); going the other way round is another.
@@ -414,7 +414,7 @@ the last because $M \le HN = NH$. So the two maps are mutually inverse. Both pre
 *Uses.* [[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]], [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]].
 *Packaging.* Direct: two maps, each composite computed.
 
-<!-- unit: kind=proof id=grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence of=grp.order.diamond-isomorphism check=none -->
+<!-- unit: kind=proof id=grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence of=grp.order.diamond-isomorphism check=attacked -->
 **Proof B of statement 2: the second isomorphism theorem between two correspondences.**
 
 *Idea.* $H/(H \cap N)$ and $HN/N$ are isomorphic groups, and the correspondence theorem identifies the subgroups of each with an interval of $\operatorname{Sub}(G)$.
@@ -434,7 +434,7 @@ For $K \in [H \cap N, H]$, $\theta_\ast(\alpha(K)) = \lbrace kN : k \in K \rbrac
 
 **Comparing the two proofs.** Proof A is the lattice proof: it uses only the modular law, so in a group it needs only Dedekind's law for the two triples it meets, and it works word for word in every modular lattice. Proof B uses group theory throughout and proves statement 2 only, but it shows more: the matching of intervals comes from an isomorphism of groups, so it keeps indices for infinite groups as well, and it explains why the map is $K \mapsto KN$: the image of $K$ in $G/N$ is a copy of $K/(K \cap N)$. Proof B is the move of [[tech.slide-across-the-diamond]]; Proof A is its shadow in the lattice. The two ideas are different, though both meet the same identity $KN \cap H = K$, Proof A as Dedekind's law and Proof B as the injectivity of $\theta$.
 
-<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-induct-across-a-diamond of=grp.order.modular-chain-lengths check=none -->
+<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-induct-across-a-diamond of=grp.order.modular-chain-lengths check=attacked -->
 **Proof A of statement 1: induct across a diamond.**
 
 *Idea.* If two maximal chains from $a$ start with different covers $x_1$ and $y_1$, then $x_1 \vee y_1$ covers both, by the diamond isomorphism. A chain through $x_1 \vee y_1$ can then be compared with each of the two, in intervals where the induction hypothesis applies.
@@ -456,7 +456,7 @@ Now $x_1 \lessdot c$ followed by that chain is a maximal chain from $x_1$ to $b$
 *Uses.* [[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].
 *Packaging.* Induction on the length $n$ of one maximal chain, with the statement quantified over all intervals.
 
-<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover of=grp.order.modular-chain-lengths check=none -->
+<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover of=grp.order.modular-chain-lengths check=attacked -->
 **Proof B of statements 1 and 2: push any chain above the first cover.**
 
 *Idea.* Join every element of a chain with the first step $x_1$ of a maximal chain. The chain lands in $[x_1, b]$, where induction applies, and by cancellation at most one step of it collapses.
@@ -472,7 +472,7 @@ So every finite chain in $[a, b]$ has at most $n + 1$ elements, and therefore ev
 *Uses.* [[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].
 *Packaging.* Induction on $n$; the conclusion about maximal chains by applying the bound in both directions.
 
-<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond of=grp.order.modular-chain-lengths check=none -->
+<!-- unit: kind=proof id=grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond of=grp.order.modular-chain-lengths check=attacked -->
 **Proof of statement 3: measure both sides of a diamond.**
 
 *Idea.* The intervals $[x \wedge y, x]$ and $[y, x \vee y]$ are isomorphic, so their maximal chains have the same length, and these lengths are differences of values of $d$.
@@ -490,7 +490,7 @@ Now let $x, y \in L$. By statement 1 of [[grp.order.diamond-isomorphism]], $\var
 
 **Comparing the proofs of statements 1 and 2.** Proof A uses the diamond isomorphism twice, once to see that $x_1 \vee y_1$ covers both $x_1$ and $y_1$ and once to push a chain across, and proves statement 1 only; it needs finite maximal chains on both sides and says nothing about chains that might be infinite. Proof B uses only cancellation and proves the stronger statement 2, so it also rules out infinite chains in $[a, b]$ once one finite maximal chain exists. Proof A is the lattice form, turned upside down, of the usual proof of the Jordan–Hölder theorem ([[grp.series.jordan-holder]]), which compares two composition series whose terms just below $G$ are different subgroups $M$ and $N$ through $M \cap N$, as Proof A compares two chains whose terms just above $a$ differ through $x_1 \vee y_1$; Proof B is the lattice form of pushing a series into a quotient, as in [[tech.restrict-and-project-a-series]]: joining with $x_1$ plays the part of passing to $G/N$. Neither proof is the refinement argument of the Schreier theorem ([[grp.series.schreier-refinement]]), which would also work here.
 
-<!-- unit: kind=proof id=grp.order.distributive-lattice.proof-expand-and-absorb of=grp.order.distributive-lattice check=none -->
+<!-- unit: kind=proof id=grp.order.distributive-lattice.proof-expand-and-absorb of=grp.order.distributive-lattice check=attacked -->
 **Proof of the theorem on distributive lattices: expand and absorb.**
 
 *Idea.* Expand with the distributive law and remove terms by absorption; complements are compared by expanding $y \wedge 1$.
@@ -528,9 +528,9 @@ by (D$'$) with first argument $x' \vee y'$. So $x' \vee y'$ is the complement of
 *Uses.* [[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]], [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].
 *Packaging.* Direct; statement 1 one way and then by duality.
 
-Only one proof is given. Statement 2 could not be taken instead from the criterion below, since the proof of that criterion uses statement 2 through the pentagon criterion.
+For statement 2 there is also a proof using the criteria below. Distributive cancellation excludes an $N_5$ sublattice by [[grp.order.m3-n5-criterion]], so [[grp.order.pentagon-criterion]] gives modularity.
 
-<!-- unit: kind=proof id=grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond of=grp.order.m3-n5-criterion check=none -->
+<!-- unit: kind=proof id=grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond of=grp.order.m3-n5-criterion check=attacked -->
 **Proof of the criterion with the pentagon and the diamond.**
 
 *Idea.* Distributivity cancels by one expansion. $N_5$ and $M_3$ do not cancel. A lattice with no pentagon is modular, and in a modular lattice a triple at which (D) fails is pulled into a diamond by squeezing it between the join $d$ of its pairwise meets and the meet $u$ of its pairwise joins.
@@ -562,7 +562,7 @@ by absorption, the hypothesis, (D), the hypothesis, (D) read backwards with $y$ 
 *Uses.* [[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]].
 *Packaging.* A cycle of three implications; the last by contradiction, with the diamond built explicitly and its joins obtained from its meets by duality ([[tech.dualise-the-statement]]).
 
-<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-reduce-to-a-cyclic-subgroup of=grp.order.ore-locally-cyclic check=none -->
+<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-reduce-to-a-cyclic-subgroup of=grp.order.ore-locally-cyclic check=attacked -->
 **Proof A of Ore's theorem: statement 1, and "locally cyclic implies distributive", by reducing to one cyclic subgroup.**
 
 *Idea.* To test $g \in A \cap (B \vee C)$ only finitely many elements are needed, and they lie in one cyclic subgroup, whose subgroup lattice is a lattice of divisors.
@@ -582,7 +582,7 @@ the inclusion by monotonicity, since $A' \cap B' \subseteq A \cap B$ and $A' \ca
 *Uses.* [[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.maps-induced-on-subgroups]], [[grp.order.distributive-lattice]], [[grp.order.sublattice-and-homomorphism]], [[grp.order.lattice-inequalities]], [[grp.order.join-of-subgroups]], [[grp.foundations.subgroups-of-cyclic]].
 *Packaging.* Direct; one element at a time.
 
-<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient of=grp.order.ore-locally-cyclic check=none -->
+<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient of=grp.order.ore-locally-cyclic check=attacked -->
 **Proof B of "distributive implies locally cyclic": first $ab = ba$, then a quotient $C_p \times C_p$.**
 
 *Idea.* Distributivity applied to $\langle ab \rangle$, $\langle a \rangle$, $\langle b \rangle$ makes $ab$ a product of elements commuting with $a$. Once the group is abelian, a two-generator subgroup that is not cyclic has a quotient $C_p \times C_p$, whose three subgroups of order $p$ form a diamond.
@@ -608,7 +608,7 @@ The elements of $X \cap \langle a \rangle$ are powers of $a$, so they commute wi
 *Uses.* [[grp.cosets.centraliser]], [[grp.order.distributive-lattice]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.cosets.product-formula]], [[grp.abelian.finitely-generated-structure]], [[grp.order.maps-induced-on-subgroups]].
 *Packaging.* Direct for Step 1; contradiction for Step 4; induction on the number of generators for Step 5.
 
-<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts of=grp.order.ore-locally-cyclic check=none -->
+<!-- unit: kind=proof id=grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts of=grp.order.ore-locally-cyclic check=attacked -->
 **Proof C of statement 3, "only if": one prime at a time.**
 
 *Idea.* A finite abelian group is the product of its primary parts. A $p$-group with a distributive subgroup lattice has only one maximal subgroup, and an element outside it generates. Cyclic groups of coprime orders multiply to a cyclic group.
@@ -626,7 +626,7 @@ Let $G$ be finite with $\operatorname{Sub}(G)$ distributive. By Step 1 of Proof 
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.order.eg-pentagon-and-diamond check=script -->
+<!-- unit: kind=example id=grp.order.eg-pentagon-and-diamond check=attacked,script -->
 **Example (the pentagon and the diamond, with all their meets and joins).** In each lattice, comparable elements have the smaller as meet and the larger as join, so only the incomparable pairs need listing.
 
 | Lattice | Elements | Incomparable pairs | Meet | Join |
@@ -640,7 +640,7 @@ $M_3$ is modular. If $x \le z$ and $x \ne z$, then $x = 0$ or $z = 1$, since no 
 
 More generally let $M_n$, for $n \ge 1$, have a least element, a greatest element and $n$ pairwise incomparable elements between. The same three cases show that $M_n$ is modular for every $n$. $M_1$ is a chain of three elements and $M_2$ is a copy of $\mathcal{P}(\lbrace 1, 2 \rbrace)$, so both are distributive; for $n \ge 3$ any three middle elements with $0$ and $1$ form a sublattice isomorphic to $M_3$, so $M_n$ is not distributive.
 
-<!-- unit: kind=example id=grp.order.eg-diamonds-among-normal-subgroups check=script -->
+<!-- unit: kind=example id=grp.order.eg-diamonds-among-normal-subgroups check=attacked,script -->
 **Example (diamonds among the subgroups of $V_4$, $Q_8$ and $D_4$).**
 
 - $V_4 = \lbrace e, a, b, ab \rbrace$ has the five subgroups $\lbrace e \rbrace$, $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$, $V_4$; any two of the middle three meet in $\lbrace e \rbrace$ and generate $V_4$ ([[grp.zoo.v4]]). So $\operatorname{Sub}(V_4) = \operatorname{NSub}(V_4)$ is a copy of $M_3$.
@@ -649,7 +649,7 @@ More generally let $M_n$, for $n \ge 1$, have a least element, a greatest elemen
 
 By the correspondence theorem the last two diamonds are $\operatorname{Sub}(Q_8/Z)$ and $\operatorname{Sub}(D_4/Z)$, and both quotients are copies of $V_4$ ([[grp.zoo.d4-quotient-by-centre]]; for $Q_8$ because $Q_8/Z$ has order $4$ and every element of it has order at most $2$, as $i^2, j^2, k^2 \in Z$). So $\operatorname{NSub}(Q_8)$ and $\operatorname{NSub}(D_4)$ are modular, by statement 3 of [[grp.order.modular-lattice]], and not distributive, by [[grp.order.m3-n5-criterion]].
 
-<!-- unit: kind=example id=grp.order.eg-diamond-isomorphism-in-divisors-and-s4 check=script -->
+<!-- unit: kind=example id=grp.order.eg-diamond-isomorphism-in-divisors-and-s4 check=attacked,script -->
 **Example (the diamond isomorphism in $D(60)$ and in $S_4$).**
 
 *In $D(60)$*, distributive and so modular, take $a = 12$ and $b = 10$: $a \wedge b = \gcd(12, 10) = 2$ and $a \vee b = \operatorname{lcm}(12, 10) = 60$. The intervals are $[2, 12] = \lbrace 2, 4, 6, 12 \rbrace$ and $[10, 60] = \lbrace 10, 20, 30, 60 \rbrace$, and
@@ -669,19 +669,19 @@ Each step is multiplied by $5$, so ratios along the two intervals agree, as indi
 
 The indices match: $[\langle (1\,2) \rangle : \lbrace e \rbrace] = 2 = 8/4$, $[\langle (1\,2\,3) \rangle : \lbrace e \rbrace] = 3 = 12/4$, $[H : \langle (1\,2\,3) \rangle] = 2 = 24/12$. This is the table of [[grp.order.eg-correspondence-s4-over-v4]] read from inside $H$. And $\operatorname{Sub}(S_4)$ is not modular: it contains $\operatorname{Sub}(D)$ for a subgroup $D \cong D_4$ as the interval $[\lbrace e \rbrace, D]$, which is isomorphic to $\operatorname{Sub}(D_4)$ ([[grp.order.maps-induced-on-subgroups]]) and so contains a pentagon ([[grp.order.false-subgroup-lattice-modular]]). So statement 2 is a fact about groups that does not need the whole lattice to be modular.
 
-<!-- unit: kind=example id=grp.order.eg-chains-in-a4 check=script -->
+<!-- unit: kind=example id=grp.order.eg-chains-in-a4 check=attacked,script -->
 **Example (maximal chains of two lengths in $\operatorname{Sub}(A_4)$).** Let $V \le A_4$ be the normal four-group. In $\operatorname{Sub}(A_4)$:
 
 $$\lbrace e \rbrace \lessdot \langle (1\,2)(3\,4) \rangle \lessdot V \lessdot A_4 \qquad\text{and}\qquad \lbrace e \rbrace \lessdot \langle (1\,2\,3) \rangle \lessdot A_4 .$$
 
 The first chain has steps of prime index, so each step is a cover (a subgroup strictly between would have an order strictly between, dividing the larger and divisible by the smaller). In the second, a subgroup strictly between $\langle (1\,2\,3) \rangle$ and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $\operatorname{Sub}(A_4)$ has maximal chains from $\lbrace e \rbrace$ to $A_4$ of lengths $3$ and $2$, and by [[grp.order.modular-chain-lengths]] it is not modular. A pentagon is visible: $\langle (1\,2\,3) \rangle$ meets $\langle (1\,2)(3\,4) \rangle$ and $V$ in $\lbrace e \rbrace$ (coprime orders), and its join with either has order divisible by $6$, so is $A_4$; so $\lbrace e \rbrace, \langle (1\,2)(3\,4) \rangle, V, \langle (1\,2\,3) \rangle, A_4$ form a copy of $N_5$. Its normal subgroups, by contrast, form the chain $\lbrace e \rbrace < V < A_4$ ([[grp.zoo.a4-normal-subgroups]]), which is distributive.
 
-<!-- unit: kind=example id=grp.order.eg-power-set-boolean-algebra check=script -->
+<!-- unit: kind=example id=grp.order.eg-power-set-boolean-algebra check=attacked,script -->
 **Example (the Boolean algebra of subsets, and the subgroups of $C_{30}$).** Let $X$ be any set. In $\mathcal{P}(X)$ meet is $\cap$, join is $\cup$, the least element is $\varnothing$ and the greatest is $X$. It is distributive ([[grp.order.eg-power-set-lattice]]), and the complement of $A$ is $X \setminus A$, the only one by statement 4 of [[grp.order.distributive-lattice]]. So $\mathcal{P}(X)$ is a Boolean algebra, and De Morgan's laws $X \setminus (A \cap B) = (X \setminus A) \cup (X \setminus B)$ and $X \setminus (A \cup B) = (X \setminus A) \cap (X \setminus B)$ are its laws $(x \wedge y)' = x' \vee y'$ and $(x \vee y)' = x' \wedge y'$.
 
 For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the primes $2, 3, 5$ whose positions lie in $A$: $\varnothing \mapsto 1$, $\lbrace 1 \rbrace \mapsto 2$, $\lbrace 2 \rbrace \mapsto 3$, $\lbrace 3 \rbrace \mapsto 5$, $\lbrace 1, 2 \rbrace \mapsto 6$, $\lbrace 1, 3 \rbrace \mapsto 10$, $\lbrace 2, 3 \rbrace \mapsto 15$, $X \mapsto 30$. Intersections go to $\gcd$s and unions to $\operatorname{lcm}$s, so this is a lattice isomorphism $\mathcal{P}(X) \to D(30)$, and the complement of $d$ in $D(30)$ is $30/d$. Through [[grp.order.subgroups-of-cyclic-as-divisors]], $\operatorname{Sub}(C_{30})$ is a Boolean algebra too: the complement of the subgroup of order $d$ is the subgroup of order $30/d$. Exercise 12 shows that $\operatorname{Sub}(C_n)$ has complements exactly when $n$ has no square factor, and [[grp.order.boolean-subgroup-lattice]] returns to Boolean subgroup lattices of arbitrary finite groups.
 
-<!-- unit: kind=example id=grp.order.eg-small-groups-sorted check=script -->
+<!-- unit: kind=example id=grp.order.eg-small-groups-sorted check=attacked,script -->
 **Example (the groups of order at most 12, sorted).** By the classifications ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-up-to-15]], [[grp.classification.order-12]]) the groups of order at most $12$ are the cyclic groups $C_1, \dots, C_{12}$ and $V_4$, $S_3$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$, $C_3 \times C_3$, $D_5$, $C_6 \times C_2$, $A_4$, $D_6$, $\mathrm{Dic}_3$.
 
 | Subgroup lattice | Groups | Reason |
@@ -701,7 +701,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *$\mathrm{Dic}_3$.* Write it as $\langle a, b \rangle$ with $a$ of order $6$, $b$ of order $4$, $bab^{-1} = a^{-1}$ and $b^2 = a^3$ ([[grp.zoo.dic3-data-sheet]]). Its only element of order $2$ is $a^3$, its elements of order $3$ are $a^2, a^4$, and its elements of order $4$ are the six $a^i b$. So its subgroups are: $\lbrace e \rbrace$; $\langle a^3 \rangle$; $\langle a^2 \rangle$; $\langle a \rangle$, the only subgroup of order $6$ (by Cauchy's theorem one of order $6$ contains elements of orders $2$ and $3$, so $a^3$ and $a^2$, hence $a^5 = a^2 a^3$, of order $6$); the three cyclic subgroups $\langle b \rangle$, $\langle ab \rangle$, $\langle a^2 b \rangle$ of order $4$, each $\lbrace e, a^3, a^i b, a^{i + 3} b \rbrace$ (a subgroup of order $4$ with one element of order $2$ is cyclic); and $\mathrm{Dic}_3$. Every subgroup of even order contains an element of order $2$ ([[grp.actions.cauchy]]), so every subgroup except $\lbrace e \rbrace$ and $\langle a^2 \rangle$ contains $a^3$. Suppose $p < x < z < q$ and $y$ formed a pentagon, with $y \wedge z = p$ and $y \vee x = q$. Chains of subgroups have at most $\Omega(12) + 1 = 4$ elements, so $p = \lbrace e \rbrace$, $q = \mathrm{Dic}_3$, and $z$ has order $4$ or $6$, so contains $a^3$. Then $y \cap z = \lbrace e \rbrace$ forces $a^3 \notin y$, so $y = \langle a^2 \rangle$. If $x = \langle a^3 \rangle$, $y \vee x = \langle a \rangle \ne q$; and $x$ cannot be $\langle a^2 \rangle = y$. So there is no pentagon, and $\operatorname{Sub}(\mathrm{Dic}_3)$ is modular by [[grp.order.pentagon-criterion]], although $\langle b \rangle$ and $\langle ab \rangle$ do not permute: their product has $4 \cdot 4 / 2 = 8$ elements, which does not divide $12$.
 
-<!-- unit: kind=false-statement id=grp.order.false-subgroup-lattice-modular check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-subgroup-lattice-modular check=attacked,script -->
 **False: "the subgroup lattice of every group is modular: $H \vee (K \cap L) = (H \vee K) \cap L$ whenever $H \le L$."**
 
 *Why it is tempting.* It holds for normal subgroups and for every abelian group ([[grp.order.modular-lattice]]), and it is Dedekind's law ([[grp.cosets.dedekind-law]]) with products written as joins.
@@ -712,16 +712,16 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *Where the argument fails.* Replacing $\langle s \rangle \langle rs \rangle$ by the join $\langle s \rangle \vee \langle rs \rangle$. The product has $4$ elements and the join $8$, because $\langle s \rangle$ and $\langle rs \rangle$ do not permute.
 
-<!-- unit: kind=false-statement id=grp.order.false-normal-l-suffices check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-normal-l-suffices check=attacked,script -->
 **False: "the modular law for subgroups $H \le L$ and $K$ holds as soon as $L$ is normal."**
 
 *Why it is tempting.* Normality of one subgroup makes joins with it into products, and $L$ is the subgroup that appears on both sides.
 
 *Witness.* The same triple in $D_4$: $L = K_1$ has index $2$, so it is normal, and the law fails.
 
-*Where the argument fails.* The joins in the law are $H \vee K$ and $H \vee (K \cap L)$; $L$ is never joined with anything. What is needed is that $H$ and $K$ permute (Exercise 8(e)). That follows when $H$ is normal or when $K$ is normal, but not from normality of $L$.
+*Where the argument fails.* The joins in the law are $H \vee K$ and $H \vee (K \cap L)$; $L$ is never joined with anything. A sufficient condition is that $H$ and $K$ permute (Exercise 8(e)). That follows when $H$ is normal or when $K$ is normal, but not from normality of $L$.
 
-<!-- unit: kind=false-statement id=grp.order.false-equal-chain-lengths-imply-modular check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-equal-chain-lengths-imply-modular check=attacked,script -->
 **False: "a finite lattice in which all maximal chains from the least to the greatest element have the same length is modular."**
 
 *Why it is tempting.* It is the converse of statement 1 of [[grp.order.modular-chain-lengths]], and in the pentagon itself the two maximal chains have lengths $3$ and $2$.
@@ -730,7 +730,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *Where the argument fails.* In the pentagon sublattice the side through $\langle rs \rangle$ is short, but in $\operatorname{Sub}(D_4)$ it is not a maximal chain: $\langle rs \rangle < K_2 < D_4$. Equal lengths in the whole lattice say nothing about its sublattices, while modularity is inherited by every sublattice.
 
-<!-- unit: kind=false-statement id=grp.order.false-pentagon-as-subposet check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-pentagon-as-subposet check=attacked,script -->
 **False: "a lattice that contains five elements ordered like $N_5$ is not modular."**
 
 *Why it is tempting.* The pentagon criterion says that $N_5$ is the obstruction to modularity, and "contains" sounds like enough.
@@ -739,7 +739,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *Where the argument fails.* The criterion asks for a *sublattice*. In the induced order $\lbrace 1, 2, 4, 3, 12 \rbrace$ is a lattice, but its join of $2$ and $3$ is $12$, not the $6$ of $D(12)$ ([[grp.order.false-sublattice-is-subposet-lattice]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-abelian-subgroup-lattice-distributive check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-abelian-subgroup-lattice-distributive check=attacked,script -->
 **False: "the subgroup lattice of an abelian group is distributive."**
 
 *Why it is tempting.* For abelian groups every join is a product, which makes the lattice modular; and the first abelian examples, the cyclic groups, have lattices of divisors, which are distributive.
@@ -748,16 +748,16 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *Where the argument fails.* Products turn Dedekind's law into the modular law, which needs $H \le L$. The distributive law has no such comparability, and the set identity $H(K \cap L) = HK \cap HL$ behind it is false even for products ([[grp.cosets.false-distributive-law-for-products]]).
 
-<!-- unit: kind=false-statement id=grp.order.false-cancellation-without-comparability check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-cancellation-without-comparability check=attacked,script -->
 **False: "if $H \cap K = H \cap L$ and $HK = HL$, then $K = L$."**
 
 *Why it is tempting.* With $K \le L$ added it is true for any subgroups of any group: taking inverses turns $HK = HL$ into $KH = LH$, and then [[grp.cosets.dedekind-cancellation]] applies.
 
 *Witness.* $V_4$ with $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle ab \rangle$: $H \cap K = H \cap L = \lbrace e \rbrace$ and $HK = HL = V_4$, but $K \ne L$. This is [[grp.cosets.false-cancellation-without-containment]] with the letters moved.
 
-*Where the argument fails.* In lattice terms the statement is cancellation without comparability, statement 2 of [[grp.order.m3-n5-criterion]], which is equivalent to distributivity; $\operatorname{Sub}(V_4)$ is the diamond $M_3$, where it fails. With $K \le L$ only cancellation for comparable elements is needed, the form in [[grp.order.pentagon-criterion]], and for product sets that form always holds.
+*Where the argument fails.* Replacing the products by joins gives the lattice cancellation law without comparability, statement 2 of [[grp.order.m3-n5-criterion]], which is equivalent to distributivity. In the $V_4$ witness the products are joins and $\operatorname{Sub}(V_4)$ is the diamond $M_3$, where the law fails. With $K \le L$ only cancellation for comparable elements is needed, the form in [[grp.order.pentagon-criterion]], and for product sets that form always holds.
 
-<!-- unit: kind=false-statement id=grp.order.false-modular-means-permutable check=script -->
+<!-- unit: kind=false-statement id=grp.order.false-modular-means-permutable check=attacked,script -->
 **False: "if the subgroup lattice of $G$ is modular, then any two subgroups of $G$ permute."**
 
 *Why it is tempting.* Permuting subgroups give a modular lattice (statement 3 of [[grp.order.modular-lattice]]), and in the first witness to non-modularity, $D_4$, the failure comes from two subgroups that do not permute.
@@ -766,7 +766,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 *Where the argument fails.* Statement 3 is a sufficient condition. The modular law only constrains triples $H \le L$ and $K$; in $S_3$ every such triple has $H = L$, $H = \lbrace e \rbrace$ or $L = S_3$, and (M) holds there whatever the products do.
 
-<!-- unit: kind=false-statement id=grp.order.false-distributive-means-cyclic check=none -->
+<!-- unit: kind=false-statement id=grp.order.false-distributive-means-cyclic check=attacked -->
 **False: "a group with a distributive subgroup lattice is cyclic."**
 
 *Why it is tempting.* For finite groups it is true ([[grp.order.ore-locally-cyclic]], statement 3), and the proof in the finite case looks as if it uses nothing about finiteness.
@@ -777,7 +777,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each triple, with $x \le z$, compute $x \vee (y \wedge z)$ and $(x \vee y) \wedge z$, and say whether they agree.
 
 (a) In $\operatorname{Sub}(A_4)$: $x = \langle (1\,2)(3\,4) \rangle$, $y = \langle (1\,2\,3) \rangle$, $z = V$, the normal four-group.
@@ -801,7 +801,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a reason or a witness.
 
 (a) A sublattice of a modular lattice is modular.
@@ -831,7 +831,7 @@ For $X = \lbrace 1, 2, 3 \rbrace$, send a subset $A$ to the product of the prime
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** In a distributive lattice, let $x \wedge z = y \wedge z$ and $x \vee z = y \vee z$. Supply the missing expression, and the reasons for the equalities on each side of it.
 
 $$x = x \wedge (x \vee z) = x \wedge (y \vee z) = \underline{\qquad\qquad} = (x \wedge y) \vee (y \wedge z) = y \wedge (x \vee z) = y \wedge (y \vee z) = y .$$
@@ -849,7 +849,7 @@ The equality before the gap is the distributive law (D) applied to $x \wedge (y 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.04 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.04 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Find, with proof:
 
 (a) a group of least order whose subgroup lattice is not distributive;
@@ -876,7 +876,7 @@ The equality before the gap is the distributive law (D) applied to $x \wedge (y 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.05 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.05 form=prove marking=judged level=2 check=attacked -->
 **Exercise 5.** (a) Prove that a lattice $L$ is modular if and only if
 
 $$(x \wedge z) \vee (y \wedge z) = \bigl((x \wedge z) \vee y\bigr) \wedge z \qquad \text{for all } x, y, z \in L .$$
@@ -904,7 +904,7 @@ The point of (a) is that it replaces a law with a hypothesis by an identity with
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.06 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.06 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 6.** The lines below, in the right order, prove that a failure of the modular law gives two elements with the same meet and the same join with $y$. Two lines do not belong. Give the order and name the two lines.
 
 - **A.** Let $x \le z$, with $u = x \vee (y \wedge z)$ different from $v = (x \vee y) \wedge z$. By the modular inequality, $u < v$.
@@ -929,7 +929,7 @@ A introduces $u$ and $v$ and must come first. C uses the value of $v \wedge y$ f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.07 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.07 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 7.** Find the one wrong step.
 
 *Claim.* For subgroups $H \le L$ and $K$ of any group $G$, $H \vee (K \cap L) = (H \vee K) \cap L$.
@@ -953,7 +953,7 @@ The product $AB$ is the join of $A$ and $B$ only when $AB = BA$ ([[grp.order.joi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $H \le L$ and $K$ be subgroups of a group $G$. Does $H \vee (K \cap L) = (H \vee K) \cap L$ follow from each of these hypotheses?
 
 (a) $H \trianglelefteq G$. (b) $K \trianglelefteq G$. (c) $K \cap L \trianglelefteq G$. (d) $H$ and $K \cap L$ permute. (e) $H$ and $K$ permute.
@@ -969,7 +969,7 @@ The product $AB$ is the join of $A$ and $B$ only when $AB = BA$ ([[grp.order.joi
 
 (c) and (d): the triple of the pair, in $D_4$, $H = \langle s \rangle$, $K = \langle rs \rangle$, $L = K_1$. There $K \cap L = \lbrace e \rbrace$, which is normal and permutes with $H$, and the law fails.
 
-So of the conditions on these subgroups, it is the one on $H$ and $K$ that matters.
+Permutability of $H$ and $K$ suffices. Permutability involving only $K\cap L$ does not suffice.
 
 **Techniques.** [[tech.apply-dedekind-modular-law]]: in (e), Dedekind's law is applied to the factorisation $HK$ intersected with $L \ge H$.
 
@@ -977,7 +977,7 @@ So of the conditions on these subgroups, it is the one on $H$ and $K$ that matte
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** (a) In $D(60)$ let $a = 20$ and $b = 6$. List $[a \wedge b, a]$ and $[b, a \vee b]$ and the values of $x \mapsto x \vee b$ and $y \mapsto y \wedge a$.
 
 (b) In $\operatorname{NSub}(D_4)$ let $a = \langle r \rangle$ and $b = K_1$. Do the same.
@@ -1001,7 +1001,7 @@ So of the conditions on these subgroups, it is the one on $H$ and $K$ that matte
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Find the lengths of all maximal chains from the least to the greatest element in (a) $\operatorname{NSub}(S_4)$, (b) $\operatorname{Sub}(C_{60})$, (c) $\operatorname{Sub}(Q_8)$, (d) $\operatorname{Sub}(A_4)$. In (b) also count the maximal chains. Which of the four lattices does the theorem on chain lengths show to be non-modular?
 
 <details>
@@ -1025,7 +1025,7 @@ Lattices (a), (b), (c) are modular anyway: (a) and (c) by statement 3 of [[grp.o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** (a) A chief series of a finite group $G$ is a chain $\lbrace e \rbrace = N_0 < N_1 < \cdots < N_k = G$ of normal subgroups of $G$ with no normal subgroup of $G$ strictly between consecutive terms. Prove that any two chief series of $G$ have the same length.
 
 (b) Let $P$ be a finite abelian $p$-group. For $H \le P$ let $d(H)$ be the length of a maximal chain from $\lbrace e \rbrace$ to $H$ in $\operatorname{Sub}(P)$. Show that $d(H) = \log_p |H|$, and read the formula $d(x) + d(y) = d(x \wedge y) + d(x \vee y)$ in $\operatorname{Sub}(P)$.
@@ -1049,7 +1049,7 @@ the product formula ([[grp.cosets.product-formula]]). So for abelian $p$-groups 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.12 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.12 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 12.** In a lattice with $0$ and $1$, an element $y$ is a complement of $x$ if $x \wedge y = 0$ and $x \vee y = 1$; the lattice is *complemented* if every element has a complement.
 
 (a) Show that in $M_3$ each of $p, q, r$ has two complements, and find a subgroup of $V_4$ with two complements in $\operatorname{Sub}(V_4)$.
@@ -1059,7 +1059,7 @@ the product formula ([[grp.cosets.product-formula]]). So for abelian $p$-groups 
 <details>
 <summary>Solution</summary>
 
-(a) $p \wedge q = p \wedge r = 0$ and $p \vee q = p \vee r = 1$, so $q$ and $r$ are complements of $p$; likewise for $q$ and $r$. In $V_4 = \lbrace e, a, b, ab \rbrace$, $\langle a \rangle$ has the complements $\langle b \rangle$ and $\langle ab \rangle$, since $\operatorname{Sub}(V_4)$ is $M_3$. Each of these is also a complement in the sense of groups: $\langle a \rangle \langle b \rangle = \langle a \rangle \langle ab \rangle = V_4$, with trivial intersection. Uniqueness of complements needs distributivity ([[grp.order.distributive-lattice]], statement 4), and $M_3$ is not distributive.
+(a) $p \wedge q = p \wedge r = 0$ and $p \vee q = p \vee r = 1$, so $q$ and $r$ are complements of $p$; likewise for $q$ and $r$. In $V_4 = \lbrace e, a, b, ab \rbrace$, $\langle a \rangle$ has the complements $\langle b \rangle$ and $\langle ab \rangle$, since $\operatorname{Sub}(V_4)$ is $M_3$. Each of these is also a complement in the sense of groups: $\langle a \rangle \langle b \rangle = \langle a \rangle \langle ab \rangle = V_4$, with trivial intersection. Distributivity guarantees uniqueness of complements ([[grp.order.distributive-lattice]], statement 4). The modular lattice $M_3$ shows that modularity alone does not.
 
 (b) $\operatorname{Sub}(C_n) \cong D(n)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]), so the question is whether every $d \mid n$ has some $e \mid n$ with $\gcd(d, e) = 1$ and $\operatorname{lcm}(d, e) = n$.
 
@@ -1073,7 +1073,7 @@ If $p^2 \mid n$ for a prime $p$, take $d = p$. A complement $e$ would have $\gcd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Prove that a lattice is distributive if and only if it satisfies the *median identity*
 
 $$(x \wedge y) \vee (y \wedge z) \vee (z \wedge x) = (x \vee y) \wedge (y \vee z) \wedge (z \vee x) \qquad \text{for all } x, y, z .$$
@@ -1099,7 +1099,7 @@ The identity is symmetric in $x, y, z$ and self-dual, unlike (D); in a distribut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.14 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.14 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 14.** (a) Decide whether $\operatorname{NSub}(G)$ is distributive for $G = S_3, A_4, S_4, V_4, Q_8, D_4$.
 
 (b) Prove that if a group $G$ has a normal subgroup $N$ with $G/N \cong C_p \times C_p$ for a prime $p$, then $\operatorname{NSub}(G)$ is not distributive.
@@ -1119,7 +1119,7 @@ The identity is symmetric in $x, y, z$ and self-dual, unlike (D); in a distribut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.15 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.15 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Find a sublattice isomorphic to $M_3$ or to $N_5$ in each of these lattices: (a) $\operatorname{Sub}(C_3 \times C_3)$; (b) $\operatorname{Sub}(S_3)$; (c) the partitions of $\lbrace 1, 2, 3 \rbrace$ ordered by refinement, finer below; (d) the partitions of $\lbrace 1, 2, 3, 4 \rbrace$ ordered the same way. In (c) and (d), the meet of two partitions is the partition into the non-empty intersections of their blocks, and their join is the partition into the classes of the equivalence relation generated by "in the same block of one of them".
 
 <details>
@@ -1143,7 +1143,7 @@ Now $a$ refines $c$. The blocks of $b$ meet those of $a$ and of $c$ in single po
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** (a) Prove that every subgroup and every quotient of a locally cyclic group is locally cyclic.
 
 (b) Show that the Prüfer group $C_{p^\infty}$ is locally cyclic and not cyclic, and that $\mathbb{Q} \times C_2$ is not locally cyclic.
@@ -1165,7 +1165,7 @@ Now $a$ refines $c$. The blocks of $b$ meet those of $a$ and of $c$ in single po
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** For which $n \ge 3$ is the subgroup lattice of the dihedral group $D_n$, of order $2n$, modular? Compute small cases, state a conjecture and prove it. Is $\operatorname{Sub}(D_n)$ ever distributive?
 
 <details>
@@ -1191,7 +1191,7 @@ If $n$ is not prime, choose a divisor $d$ of $n$ with $1 < d < n$. Put $H = \lan
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.order.modular-lattice.18 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.order.modular-lattice.18 form=prove marking=judged level=4 check=attacked -->
 **Exercise 18.** (a) Let $L$ be a finite modular lattice with least element $0$ and greatest element $1$, in which $1$ is the join of the atoms (the elements covering $0$). Prove that every element of $L$ has a complement.
 
 (b) Deduce that in a finite elementary abelian $p$-group $E$ every subgroup $H$ has a subgroup $K$ with $H \cap K = \lbrace e \rbrace$ and $HK = E$.
@@ -1252,7 +1252,7 @@ Exercises 1, 2, 3, 5, 6, 7, 10, 12, 13 and 15 use no technique from the registry
 ## Connections
 
 - **What the lesson uses.** The inequalities of [[grp.order.lattice-inequalities]], which make each of the two laws a single inequality to prove; sublattices and lattice isomorphisms ([[grp.order.sublattice-and-homomorphism]]); for groups, Dedekind's law ([[grp.cosets.dedekind-law]]), the description of joins of permuting subgroups ([[grp.order.join-of-subgroups]]) and the correspondence theorem as a lattice isomorphism ([[grp.order.correspondence-lattice-isomorphism]]). Ore's theorem uses the structure of finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]) in Proof B and, in Proof C, the primary decomposition and the maximal subgroups of $p$-groups.
-- **Dedekind's law against the modular law.** Dedekind's law for products holds for every triple $H \le L$, $K$; the modular law for joins is the same equation with products read as joins, and it holds exactly when the joins involved are products. In $D_4$ the two come apart ([[grp.order.pair-q8-and-d4]], [[grp.cosets.false-modular-law-for-joins]]).
+- **Dedekind's law against the modular law.** Dedekind's law for products holds for every triple $H \le L$, $K$; the modular law for joins is the same equation with products read as joins, so the identity for joins follows whenever the joins involved are products. In $D_4$ the two come apart ([[grp.order.pair-q8-and-d4]], [[grp.cosets.false-modular-law-for-joins]]).
 - **What uses it.** A chief series is a maximal chain in the modular lattice $\operatorname{NSub}(G)$, so chief series have one length ([[grp.series.chief-series]], Exercise 11); the Jordan–Hölder theorem ([[grp.series.jordan-holder]]) has the same shape, and Proof A of [[grp.order.modular-chain-lengths]] is its lattice form. The diamond isomorphism is the second isomorphism theorem seen in the subgroup lattice ([[grp.homs.second-isomorphism]]). The mixed sheet returns to Boolean subgroup lattices and to groups with one maximal subgroup ([[grp.order.boolean-subgroup-lattice]], [[grp.order.one-maximal-subgroup]]).
 - **Generalises and specialises.** Statement 3 of [[grp.order.modular-lattice]] specialises to $\operatorname{NSub}(G)$ and to Dedekind groups ([[grp.cosets.dedekind-group]]). The Boolean algebra $\mathcal{P}(X)$ ([[grp.order.eg-power-set-lattice]]) is the model case of [[grp.order.distributive-lattice]]. Exercise 11(b) shows that for abelian $p$-groups the length formula of a modular lattice is the product formula.
 - **Easily confused.** Modular with distributive ($M_3$, [[grp.order.false-abelian-subgroup-lattice-distributive]]). Containing five elements ordered like $N_5$ with containing $N_5$ as a sublattice ([[grp.order.false-pentagon-as-subposet]]). Equal lengths of maximal chains with modularity ([[grp.order.false-equal-chain-lengths-imply-modular]]). Modular subgroup lattice with permuting subgroups ([[grp.order.false-modular-means-permutable]]). Distributive with cyclic, for infinite groups ([[grp.order.false-distributive-means-cyclic]]).
@@ -1260,6 +1260,13 @@ Exercises 1, 2, 3, 5, 6, 7, 10, 12, 13 and 15 use no technique from the registry
 
 ## Check record
 
-**Attack.** None yet. No second agent has examined this lesson, so no unit is marked `attacked`, and no objection has been raised or answered.
+**Attack, 10 December 2026.** An independent mathematical review examined all 53 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the finite claims. The independent checks are in `lessons/audit/cas/sage/order-12.py`. They cover the 24 groups of orders 1–12 up to isomorphism, the subgroup and normal-subgroup lattice examples, all lattices on at most five elements up to isomorphism, and the finite exercise calculations.
+
+1. The introduction states the finite-chain hypothesis and the locally cyclic conclusion for arbitrary groups.
+2. Permutability is sufficient for the modular identity on subgroup joins. The check found a strict triple in $S_3\times C_2$ with nonpermuting subgroups where the identity holds; the claims of necessity were removed.
+3. The two forms of cancellation now distinguish equality of product sets from equality of joins.
+4. Distributivity is stated as a sufficient condition for uniqueness of complements.
+5. The proof comparison now gives the independent derivation of modularity from distributive cancellation and the pentagon criterion.
+6. The exercise summary distinguishes permutability of $H$ and $K$ from permutability only with $K\cap L$.
 
 **Script.** `checks/modular_lattice.py` builds every group used here as a permutation group, finds all its subgroups, and computes meets and joins of finite lattices from their order. It asserts the concrete claims of the units marked `script`: the pair (all six subgroups of $Q_8$ normal, every product a join, $\operatorname{Sub}(Q_8)$ modular, the two triples, and in $D_4$ the triple, $HK = \lbrace e, s, rs, r^3 \rbrace$, $HK \cap L = H$ and $KH \ne HK$); the tables of $N_5$, $M_3$ and $M_n$ for $n \le 6$; the three diamonds among normal subgroups; the diamond isomorphism in $D(60)$ and in $S_4$ over $V$, with indices; the two chain lengths and the pentagon in $A_4$; the Boolean algebra $\mathcal{P}(\lbrace 1, 2, 3 \rbrace)$, its complements and De Morgan laws, its isomorphism with $D(30)$ and $\operatorname{Sub}(C_{30})$; for each of the $24$ groups of order at most $12$ and for $S_4$, whether its subgroup lattice is modular and whether it is distributive (and that distributive means cyclic for each), with the subgroups of $\mathrm{Dic}_3$ in the lesson's notation and the pentagon in $S_3 \times C_2$; the witnesses of the false statements, including that the five-element lattices number $5$ and only $N_5$ among them is not modular, that the modular law holds in all these groups whenever $H$ or $K$ is normal, and that groups of order less than $8$ have chains of at most three subgroups; and the answers to Exercises 1, 2, 4, 8, 9, 10, 12, 13, 14, 15 and 17. Some of what it asserts covers instances only: in Exercise 12 it checks $n \le 100$, in Exercise 17 it checks $3 \le n \le 12$, in Exercise 13 the lattices with at most five elements, in Exercise 18 all lattices with at most five elements and two elementary abelian groups, and in statement 3 of [[grp.order.modular-lattice]] and Exercise 11(b) a few groups; the general claims in those units rest on their proofs. The units [[grp.order.modular-lattice]], Exercise 11 and Exercise 18 are not marked `script` for that reason.

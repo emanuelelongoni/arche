@@ -134,7 +134,7 @@ connections:
     reason: Part (d) finds the normal subgroups of S_n for n at least 5 from the action on 2-element subsets, without using that A_n is simple.
 checks:
   scripts: [checks/iwasawa.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review and independent SageMath checks of the finite actions."}
 ---
 
 # Iwasawa's criterion for simplicity
@@ -155,7 +155,7 @@ Matrices follow the conventions of the cluster: vectors are columns, $E_{12}(b) 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-a5-on-five-points-and-sl2-f5-on-six check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-a5-on-five-points-and-sl2-f5-on-six check=attacked,script -->
 **Two cases: $A_5$ on five points, and $SL_2(\mathbb{F}_5)$ on the six points of the projective line.**
 
 *Case 1.* $A_5$ acts on $\lbrace 1, 2, 3, 4, 5 \rbrace$. Only the identity fixes every point. The stabiliser of the point $5$ is $A_4$, the even permutations of $\lbrace 1, 2, 3, 4 \rbrace$, of order $12$. Inside it sits
@@ -204,7 +204,7 @@ Iwasawa's criterion ([[grp.linear.iwasawa]]) says that these four properties for
 
 In this section $G$ acts on $X$ with kernel $K$, as at the top.
 
-<!-- unit: kind=theorem id=grp.linear.primitive-iff-maximal-stabiliser check=none -->
+<!-- unit: kind=theorem id=grp.linear.primitive-iff-maximal-stabiliser check=attacked -->
 **Theorem (blocks and the subgroups above a stabiliser).** Let $G$ act transitively on $X$, let $X$ have at least two points, and let $x \in X$.
 
 1. If $H$ is a subgroup with $G_x \le H \le G$, then $H \cdot x$ is a block containing $x$.
@@ -214,7 +214,7 @@ In this section $G$ acts on $X$ with kernel $K$, as at the top.
 
 This is [[grp.permutations.primitive-iff-stabiliser-maximal]]; it is proved here because every later proof of this lesson uses statement 4. Transitivity is used in the second half of statement 3, to get $G_B \cdot x = B$, and in statement 4. The hypothesis that $X$ has at least two points is used only in statement 4, to know that $G_x \ne G$.
 
-<!-- unit: kind=theorem id=grp.linear.normal-subgroups-of-primitive-groups check=none -->
+<!-- unit: kind=theorem id=grp.linear.normal-subgroups-of-primitive-groups check=attacked -->
 **Theorem (normal subgroups of primitive groups).** Let $N \trianglelefteq G$.
 
 1. For $g \in G$ and $x \in X$, $g(N \cdot x) = N \cdot (g \cdot x)$: every element of $G$ carries each orbit of $N$ onto an orbit of $N$. If $G$ is transitive on $X$, every orbit of $N$ is a block.
@@ -223,14 +223,14 @@ This is [[grp.permutations.primitive-iff-stabiliser-maximal]]; it is proved here
 
 Statement 1 does not need primitivity, and its first sentence does not need transitivity ([[grp.actions.normal-subgroup-orbits-equal-size]] has it together with the fact that the orbits of $N$ have one size). Normality of $N$ is needed in statements 1 and 2: in $A_5$ on five points the subgroup $\langle (1\,2\,3) \rangle$ is neither inside $K = \lbrace e \rbrace$ nor transitive. Statement 2 is [[grp.permutations.normal-subgroup-of-primitive-group]] and statement 3 is [[grp.permutations.two-transitive-is-primitive]].
 
-<!-- unit: kind=theorem id=grp.linear.transitive-subgroup-factorisation check=none -->
+<!-- unit: kind=theorem id=grp.linear.transitive-subgroup-factorisation check=attacked -->
 **Theorem (a transitive subgroup and a point stabiliser fill the group).** Let $H \le G$ be a subgroup that is transitive on $X$, and let $x \in X$. Then
 
 $$G = H\,G_x = \lbrace hs : h \in H,\ s \in G_x \rbrace .$$
 
 $H$ need not be normal. This is one direction of [[grp.actions.transitive-subgroup-factorisation]], which also has the converse: if $G$ is transitive and $G = HG_x$ then $H$ is transitive.
 
-<!-- unit: kind=theorem id=grp.linear.iwasawa check=none -->
+<!-- unit: kind=theorem id=grp.linear.iwasawa check=attacked -->
 **Theorem (Iwasawa's criterion).** Let $G$ act primitively on $X$ with kernel $K$. Suppose that for some point $x \in X$ there is a subgroup $A$ of $G$ such that
 
 - (i) $A \le G_x$ and $A$ is normal in $G_x$;
@@ -244,7 +244,7 @@ Then:
 
 Each hypothesis is used once. Primitivity makes a normal subgroup outside $K$ transitive, so that $G = NG_x$. Normality of $A$ in $G_x$ makes $NA$ normal in $G = NG_x$. Hypothesis (iii) then gives $G = NA$. That $A$ is abelian makes $G/N$ abelian. Perfectness turns "$N$ contains $G'$" into "$N = G$". None can be dropped: see the false statements below. The subgroup $A$ is not assumed normal in $G$. If it were, (iii) would say $A = G$, so $G$ would be abelian.
 
-<!-- unit: kind=theorem id=grp.linear.iwasawa-with-solvable-subgroup check=none -->
+<!-- unit: kind=theorem id=grp.linear.iwasawa-with-solvable-subgroup check=attacked -->
 **Theorem (the criterion with a solvable subgroup).** Let $G$ act primitively on $X$ with kernel $K$, let $x \in X$, and let $A$ be a subgroup satisfying (i) and (iii) of [[grp.linear.iwasawa]] that is *solvable* ([[grp.solvable.solvable-group]]) but perhaps not abelian.
 
 1. Every normal subgroup $N$ of $G$ either is contained in $K$ or satisfies $G = NA$; in the second case $G/N$ is solvable.
@@ -253,7 +253,7 @@ Each hypothesis is used once. Primitivity makes a normal subgroup outside $K$ tr
 
 In statement 1 the conclusion "$N$ contains $G'$" is lost: see [[grp.linear.false-solvable-version-without-perfect]]. Statement 3 takes $A = G_x$; part of its proof is that hypothesis (iii) then holds without being assumed.
 
-<!-- unit: kind=theorem id=grp.linear.a5-by-iwasawa check=script -->
+<!-- unit: kind=theorem id=grp.linear.a5-by-iwasawa check=attacked,script -->
 **Theorem ($A_5$ is simple, by the criterion).** Let $A_5$ act on $X = \lbrace 1, 2, 3, 4, 5 \rbrace$.
 
 1. The action is $2$-transitive, hence primitive, and its kernel is $\lbrace e \rbrace$.
@@ -264,7 +264,7 @@ In statement 1 the conclusion "$N$ contains $G'$" is lost: see [[grp.linear.fals
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.primitive-iff-maximal-stabiliser.proof-blocks-are-orbits-of-overgroups of=grp.linear.primitive-iff-maximal-stabiliser check=none -->
+<!-- unit: kind=proof id=grp.linear.primitive-iff-maximal-stabiliser.proof-blocks-are-orbits-of-overgroups of=grp.linear.primitive-iff-maximal-stabiliser check=attacked -->
 **Proof of the theorem on blocks and the subgroups above a stabiliser.**
 
 *Idea.* A subgroup containing $G_x$ sweeps $x$ out to a block, and a block is remembered by the subgroup of elements that keep it in place. Check that each construction lands where it should and that the two undo one another.
@@ -289,7 +289,7 @@ Suppose $G_x$ is maximal, and let $B$ be any block. Choose $b \in B$ and, by tra
 
 *Packaging.* Direct; statement 4 is two implications, each direct.
 
-<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks of=grp.linear.normal-subgroups-of-primitive-groups check=none -->
+<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks of=grp.linear.normal-subgroups-of-primitive-groups check=attacked -->
 **Proof A of statements 1 and 2 on normal subgroups: the orbits of $N$ are blocks.**
 
 *Idea.* Because $gN = Ng$, an element $g$ carries the orbit of $x$ under $N$ onto the orbit of $g \cdot x$. So the orbits of $N$ are permuted by $G$, which makes each of them a block ([[tech.use-orbits-of-a-normal-subgroup-as-blocks]]).
@@ -306,7 +306,7 @@ Now let $G$ be transitive and $B = N \cdot x$. For $g \in G$ the set $gB = N \cd
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal of=grp.linear.normal-subgroups-of-primitive-groups check=none -->
+<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal of=grp.linear.normal-subgroups-of-primitive-groups check=attacked -->
 **Proof B of statement 2 on normal subgroups: $NG_x$ lies above a maximal subgroup.**
 
 *Idea.* The product $NG_x$ is a subgroup containing the maximal subgroup $G_x$, so it is $G_x$ or $G$ ([[tech.supplement-a-maximal-subgroup]]). The first case puts $N$ inside every stabiliser; the second makes $N$ transitive.
@@ -321,7 +321,7 @@ Let the action be primitive and fix $x \in X$. By statement 4 of [[grp.linear.pr
 
 *Packaging.* Direct, in two cases.
 
-<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser of=grp.linear.normal-subgroups-of-primitive-groups check=none -->
+<!-- unit: kind=proof id=grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser of=grp.linear.normal-subgroups-of-primitive-groups check=attacked -->
 **Proof of statement 3: in a $2$-transitive action the stabiliser of a point is maximal.**
 
 *Idea.* A subgroup $H$ strictly above $G_x$ contains an element moving $x$. Any other element moving $x$ differs from it only by elements of $G_x$, since $G_x$ can carry one point other than $x$ to any other.
@@ -334,7 +334,7 @@ Let the action be $2$-transitive. It is transitive: given $x, x' \in X$, choose 
 
 **Comparing the proofs.** Proofs A and B of statement 2 are two views of one correspondence, the one in [[grp.linear.primitive-iff-maximal-stabiliser]]: Proof A works on the side of blocks and Proof B on the side of subgroups, and the block $N \cdot x$ of Proof A corresponds to the subgroup $NG_x$ of Proof B. Proof A needs nothing beyond the definition of a block, and it shows more: for any transitive group the orbits of a normal subgroup form a system of blocks, which is what goes wrong in [[grp.linear.false-iwasawa-without-primitive]]. Proof B is the form in which the result is used in the criterion, since it produces the factorisation $G = NG_x$ in the same breath. Statement 3 also has a proof on the side of blocks: a block containing $x$ and $y \ne x$ is pushed onto any third point by an element fixing $x$. That proof is given under [[grp.linear.sl-two-transitive-on-points]]; the proof here is its translation to subgroups. Read in double cosets, the proof here says that $G = G_x \cup G_xhG_x$ for any $h \notin G_x$; for $GL_2(F)$ acting on the projective line, with $x = \infty$, this is the decomposition $GL_2(F) = B \cup BwB$ of [[grp.linear.bruhat-gl2]].
 
-<!-- unit: kind=proof id=grp.linear.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element of=grp.linear.transitive-subgroup-factorisation check=none -->
+<!-- unit: kind=proof id=grp.linear.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element of=grp.linear.transitive-subgroup-factorisation check=attacked -->
 **Proof of the factorisation $G = HG_x$.**
 
 *Idea.* Given $g$, let $H$ do what $g$ does to the point $x$; what is left over fixes $x$ ([[tech.frattini-argument]]).
@@ -345,7 +345,7 @@ Let $g \in G$. Since $H$ is transitive there is $h \in H$ with $h \cdot x = g \c
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser of=grp.linear.iwasawa check=none -->
+<!-- unit: kind=proof id=grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser of=grp.linear.iwasawa check=attacked -->
 **Proof A of Iwasawa's criterion: $NA$ is normal, so it is everything.**
 
 *Idea.* A normal subgroup $N$ outside $K$ is transitive, so $G = NG_x$. Both $N$ and $G_x$ normalise $NA$, so $NA$ is normal in $G$. A normal subgroup containing $A$ contains every conjugate of $A$, so $NA = G$, and then $G/N$ is a quotient of the abelian group $A$.
@@ -372,7 +372,7 @@ $A$ is abelian by hypothesis (ii), so $A/(A \cap N)$ is abelian, so $G/N$ is abe
 
 *Packaging.* Direct. Techniques: [[tech.multiply-by-a-normal-subgroup]] (the subgroup $NA$), [[tech.slide-across-the-diamond]] (step 5), [[tech.catch-one-generator-and-conjugate]] in the form "a normal subgroup containing $A$ contains all its conjugates" (step 4).
 
-<!-- unit: kind=proof id=grp.linear.iwasawa.proof-pass-to-the-quotient of=grp.linear.iwasawa check=none -->
+<!-- unit: kind=proof id=grp.linear.iwasawa.proof-pass-to-the-quotient of=grp.linear.iwasawa check=attacked -->
 **Proof B of statement 1 of the criterion: look at $A$ from inside $G/N$.**
 
 *Idea.* In $G/N$ the image of $G_x$ is everything, so the image of $A$ is a normal subgroup of $G/N$. A normal subgroup is its own only conjugate; so the hypothesis that the conjugates of $A$ generate $G$ says, in $G/N$, that the image of $A$ is the whole group ([[tech.work-in-a-quotient]]).
@@ -389,7 +389,7 @@ For every $g \in G$, $\pi(gAg^{-1}) = \pi(g)\pi(A)\pi(g)^{-1} = \pi(A)$, by the 
 
 **Comparing the proofs.** Proofs A and B have the same idea in two packagings, and count as one: "the image of $A$ in $G/N$ is normal" is the statement "$NA$ is normal in $G$" read through the correspondence between subgroups of $G/N$ and subgroups of $G$ containing $N$. Proof A stays inside $G$ and needs the second isomorphism theorem to name the quotient. Proof B needs no isomorphism theorem, and shows why the hypothesis is about *conjugates* of $A$: in the quotient they all become one subgroup. Neither is more general than the other. No proof of the criterion by a different idea is known to the writer. Exercise 6 gives a third packaging, element by element, which never mentions that $NA$ is normal.
 
-<!-- unit: kind=proof id=grp.linear.iwasawa-with-solvable-subgroup.proof-perfect-and-solvable-is-trivial of=grp.linear.iwasawa-with-solvable-subgroup check=none -->
+<!-- unit: kind=proof id=grp.linear.iwasawa-with-solvable-subgroup.proof-perfect-and-solvable-is-trivial of=grp.linear.iwasawa-with-solvable-subgroup check=attacked -->
 **Proof of the criterion with a solvable subgroup.**
 
 *Idea.* The first four steps of Proof A never used that $A$ is abelian, so $G = NA$ still holds and $G/N$ is a quotient of $A$, hence solvable. If $G$ is perfect then $G/N$ is perfect too, and a group that is both perfect and solvable is trivial.
@@ -410,7 +410,7 @@ So $M = G$, which is (iii), and statement 2 applies. $\blacksquare$
 
 *Packaging.* Direct; inside statement 3, one case is excluded by contradiction. Techniques: [[tech.ask-what-the-proof-used]] (rereading Proof A for where "abelian" enters); [[tech.slide-across-the-diamond]] in statement 1; [[tech.combine-all-conjugates]] and [[tech.supplement-a-maximal-subgroup]] in statement 3.
 
-<!-- unit: kind=proof id=grp.linear.a5-by-iwasawa.proof-check-the-hypotheses of=grp.linear.a5-by-iwasawa check=script -->
+<!-- unit: kind=proof id=grp.linear.a5-by-iwasawa.proof-check-the-hypotheses of=grp.linear.a5-by-iwasawa check=attacked,script -->
 **Proof that $A_5$ is simple: check the hypotheses.**
 
 *Idea.* Each of the four hypotheses of the criterion is a short computation with cycle types. Conjugation relabels the points of a cycle ([[grp.permutations.conjugation-relabels]]): $\sigma(a\,b)(c\,d)\sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$.
@@ -439,12 +439,12 @@ and $5$ is fixed. So $[x, y] = xyx^{-1}y^{-1} = (1\,2)(3\,4)$, and $(1\,2)(3\,4)
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-s4-on-four-points check=script -->
+<!-- unit: kind=example id=grp.linear.eg-s4-on-four-points check=attacked,script -->
 **Example ($S_4$ on four points: the hypotheses fail, as they must).** $S_4$ acts $2$-transitively, hence primitively, and faithfully on $\lbrace 1, 2, 3, 4 \rbrace$. The stabiliser of $4$ is $S_3$, the permutations of $\lbrace 1, 2, 3 \rbrace$. Its abelian normal subgroups are $\lbrace e \rbrace$ and $A_3 = \langle (1\,2\,3) \rangle$; the three subgroups of order $2$ are not normal in $S_3$. The conjugates of $A_3$ in $S_4$ are the four subgroups generated by a $3$-cycle, and they generate $A_4$, which has order $12$: every $3$-cycle is even, and the $3$-cycles generate $A_4$. So no subgroup $A$ satisfies (i), (ii) and (iii).
 
 That is as it must be, because the conclusion of the criterion is false for this action. The four-group $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is normal in $S_4$, is not contained in $K = \lbrace e \rbrace$, and does not contain $S_4' = A_4$. (That $S_4' = A_4$: the quotient $S_4/A_4$ has order $2$, so $S_4' \le A_4$; and $[(a\,b), (a\,c)] = (a\,b\,c)$ for distinct $a, b, c$, so $S_4'$ contains the $3$-cycles.) Following Proof A with $N = V_4$ and $A = A_3$: steps 1 to 3 go through, with $NA = V_4A_3 = A_4$, which is indeed normal. Step 4 stops, because the conjugates of $A_3$ generate only $A_4$.
 
-<!-- unit: kind=example id=grp.linear.eg-s4-on-three-points check=script -->
+<!-- unit: kind=example id=grp.linear.eg-s4-on-three-points check=attacked,script -->
 **Example ($S_4$ on three points: the criterion finds all normal subgroups).** There are three ways to split $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs:
 
 $$x_1 = \lbrace \lbrace 1,2 \rbrace, \lbrace 3,4 \rbrace \rbrace, \qquad x_2 = \lbrace \lbrace 1,3 \rbrace, \lbrace 2,4 \rbrace \rbrace, \qquad x_3 = \lbrace \lbrace 1,4 \rbrace, \lbrace 2,3 \rbrace \rbrace .$$
@@ -455,22 +455,22 @@ The stabiliser of $x_2$ has order $24/3 = 8$. It contains $c = (1\,2\,3\,4)$, wh
 
 The criterion applies and says: every normal subgroup of $S_4$ is contained in $V_4$ or contains $S_4' = A_4$. A normal subgroup inside $V_4$ that contains one of the three products of two disjoint transpositions contains all three, since they are conjugate; so it is $\lbrace e \rbrace$ or $V_4$. A subgroup containing $A_4$, which has index $2$, is $A_4$ or $S_4$. So the normal subgroups of $S_4$ are exactly $\lbrace e \rbrace$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]). The same group that defeated the criterion on four points yields to it on three: the criterion is about an action, not only about a group. $S_4$ is not perfect, and $G/K \cong S_3$ is not simple.
 
-<!-- unit: kind=example id=grp.linear.eg-frobenius-group-of-order-20 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-frobenius-group-of-order-20 check=attacked,script -->
 **Example (the Frobenius group of order $20$).** Let $G = F_{20}$ be the group of maps $x \mapsto cx + k$ of $\mathbb{F}_5$, with $c \in \mathbb{F}_5^\ast$ and $k \in \mathbb{F}_5$ ([[grp.zoo.f20]]). It acts faithfully on the five elements of $\mathbb{F}_5$, and $2$-transitively: for $x \ne y$ and $x' \ne y'$ the map with $c = (x' - y')/(x - y)$ and $k = x' - cx$ sends $x$ to $x'$ and $y$ to $y'$. The stabiliser of $0$ is $G_0 = \lbrace x \mapsto cx \rbrace$, cyclic of order $4$. Take $A = G_0$. It is abelian and normal in itself. Its conjugates generate a normal subgroup $M$ containing the maximal subgroup $G_0$; and $G_0$ is not normal, since conjugating $x \mapsto 2x$ by the translation $x \mapsto x + 1$ gives $x \mapsto 2x - 1$. So $M = G$.
 
 The criterion gives: every normal subgroup of $F_{20}$ other than $\lbrace e \rbrace$ contains the derived subgroup. The derived subgroup is the group $T$ of the five translations: the map $G \to \mathbb{F}_5^\ast$, $(x \mapsto cx + k) \mapsto c$, is a homomorphism onto an abelian group with kernel $T$, so $G' \le T$; and $G' \ne \lbrace e \rbrace$ because $G$ is not abelian, while $T$ has prime order. The subgroups containing $T$ correspond to the subgroups of $G/T \cong C_4$, of orders $1$, $2$, $4$. So $F_{20}$ has exactly four normal subgroups, of orders $1$, $5$, $10$ and $20$, in agreement with [[grp.zoo.f20-data-sheet]].
 
-<!-- unit: kind=example id=grp.linear.eg-sl2-f3-on-four-points check=script -->
+<!-- unit: kind=example id=grp.linear.eg-sl2-f3-on-four-points check=attacked,script -->
 **Example ($SL_2(\mathbb{F}_3)$ on the four points of the projective line).** $G = SL_2(\mathbb{F}_3)$ has order $24$ and acts $2$-transitively on $P^1(\mathbb{F}_3) = \lbrace \infty, 0, 1, 2 \rbrace$ with kernel $K = \lbrace I, -I \rbrace$ ([[grp.linear.psl2-two-transitive]]). The stabiliser of $\infty$ is the group of upper triangular matrices of determinant $1$, of order $2 \cdot 3 = 6$, and $A = \lbrace E_{12}(b) : b \in \mathbb{F}_3 \rbrace$ is an abelian normal subgroup of it of order $3$, by the computation of Case 2. The conjugates of $A$ contain $E_{12}(b)$ and $E_{21}(b) = wE_{12}(-b)w^{-1}$, where $w$ is the matrix with rows $(0, -1)$ and $(1, 0)$, and these generate $SL_2(\mathbb{F}_3)$ ([[grp.linear.transvections-generate]]). So hypotheses (i), (ii) and (iii) hold.
 
 Conclusion: every normal subgroup of $SL_2(\mathbb{F}_3)$ lies in $\lbrace I, -I \rbrace$ or contains the derived subgroup, which is the quaternion subgroup $Q$ of order $8$ and index $3$ ([[grp.zoo.sl2-f3-quaternion-subgroup]]). That leaves $\lbrace I \rbrace$, $\lbrace I, -I \rbrace$, $Q$ and $G$, and all four are normal. Here $G \ne G'$, and $G/K = PSL_2(\mathbb{F}_3)$, of order $12$, is not simple: the image of $Q$ is a normal subgroup of order $4$. This is one of the two exceptions in [[grp.linear.psl-simple]], and the criterion shows where the exception comes from: hypotheses (i) to (iii) hold over every field, and only perfectness fails ([[grp.linear.sl-perfect]]).
 
-<!-- unit: kind=example id=grp.linear.eg-flags-are-not-primitive check=script -->
+<!-- unit: kind=example id=grp.linear.eg-flags-are-not-primitive check=attacked,script -->
 **Example (which stabilisers are maximal: points against flags).** $GL_n(F)$ acts transitively on the complete flags of $F^n$, and the stabiliser of the standard flag is the group $B$ of invertible upper triangular matrices ([[grp.linear.flag-action]]). For $n \ge 3$, $B$ is not a maximal subgroup ([[grp.linear.false-borel-is-maximal]]): exactly $2^{n-1}$ subgroups contain it ([[grp.linear.parabolic-subgroups]]). By statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]] the action on flags is not primitive, and by statement 3 the blocks containing the standard flag correspond to those $2^{n-1}$ subgroups. In $GL_3(\mathbb{F}_2)$, of order $168$, there are $21$ flags and four subgroups containing $B$, of orders $8$, $24$, $24$ and $168$; the corresponding blocks have $1$, $3$, $3$ and $21$ flags. One block of size $3$ consists of the flags with the same point as the standard flag, the other of those with the same line.
 
 So the criterion cannot be run on the action on flags when $n \ge 3$. The action on points is the one to use: the stabiliser of a point is one of the $n - 1$ maximal subgroups containing $B$ (statement 4 of [[grp.linear.parabolic-subgroups]]), in agreement with the $2$-transitivity of [[grp.linear.sl-two-transitive-on-points]]. For $n = 2$ flags are points, and $B$ is maximal.
 
-<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-perfect check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-perfect check=attacked,script -->
 **False statement (no need for $G = G'$).** "Let $G$ act faithfully and primitively on $X$, and let a point stabiliser have an abelian normal subgroup $A$ whose conjugates generate $G$. Then $G$ is simple."
 
 *Why it is tempting.* The first three hypotheses are the ones that mention the action, and they do all the work in the proof up to $G = NA$. Perfectness is a property of the abstract group, checked separately, and is easily forgotten.
@@ -479,7 +479,7 @@ So the criterion cannot be run on the action on flags when $n \ge 3$. The action
 
 *The step that fails.* Proof A reaches $G/N \cong A/(A \cap N)$, abelian, hence $N \ge G'$. Here $G' = A_3 \ne G$, and $N = A_3$ does contain $G'$. The step from "$N \ge G'$" to "$N = G$" is the one that needs $G = G'$. Other witnesses in this lesson: $S_4$ on three points, $F_{20}$, $SL_2(\mathbb{F}_3)$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-primitive check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-primitive check=attacked,script -->
 **False statement (transitive is enough).** "Let $G$ be perfect and act faithfully and transitively on $X$, and let a point stabiliser have an abelian normal subgroup $A$ whose conjugates generate $G$. Then $G$ is simple."
 
 *Why it is tempting.* Transitivity is what makes all point stabilisers conjugate, and the proof seems to be about one stabiliser. Primitivity enters at one place only, in step 1.
@@ -488,7 +488,7 @@ So the criterion cannot be run on the action on flags when $n \ge 3$. The action
 
 *The step that fails.* Step 1. The normal subgroup $N = \lbrace I, -I \rbrace$ is not contained in $K = \lbrace I \rbrace$ and is not transitive: its orbits are the $12$ pairs $\lbrace v, -v \rbrace$. These pairs are blocks, as statement 1 of [[grp.linear.normal-subgroups-of-primitive-groups]] says they must be. The four non-zero multiples of a vector form a larger block. On the side of subgroups: the stabiliser $A$ of $e_1$, of order $5$, lies strictly inside the stabiliser of the point $\langle e_1 \rangle$, of order $20$, so it is not maximal. Passing from the vectors to the blocks $\langle v \rangle$ gives the action on $P^1(\mathbb{F}_5)$ of Case 2, which is primitive.
 
-<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-generation check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-without-generation check=attacked,script -->
 **False statement (no need for the conjugates of $A$ to generate $G$).** "Let $G$ be perfect and act faithfully and primitively on $X$, and let a point stabiliser have an abelian normal subgroup $A$. Then $G$ is simple."
 
 *Why it is tempting.* It reads like "a perfect group with a faithful primitive action and a stabiliser of a suitable shape is simple"; the condition on conjugates looks like a technicality.
@@ -508,7 +508,7 @@ This is an action: $(g, h) \cdot ((g', h') \cdot x) = g g' x h'^{-1} h^{-1} = (g
 
 *The step that fails.* With $A = \lbrace e \rbrace$ and $N = S \times \lbrace e \rbrace$: $N$ is transitive, $G = NG_e$, and $NA = N$ is normal. Step 4 fails: $NA$ contains every conjugate of $A$, but these generate $\lbrace e \rbrace$, not $G$, so nothing forces $NA = G$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-with-any-normal-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-with-any-normal-subgroup check=attacked,script -->
 **False statement ($A$ may be any normal subgroup of the stabiliser).** "Let $G$ be perfect and act faithfully and primitively on $X$, and let a point stabiliser have a normal subgroup $A$ whose conjugates generate $G$. Then $G$ is simple."
 
 *Why it is tempting.* Steps 1 to 4 of Proof A never use that $A$ is abelian, and they are the steps that involve the action. One is left with $G = NA$ and may feel that the work is done.
@@ -517,7 +517,7 @@ This is an action: $(g, h) \cdot ((g', h') \cdot x) = g g' x h'^{-1} h^{-1} = (g
 
 *The step that fails.* Step 5. With $N = A_5 \times \lbrace e \rbrace$ one has $G = ND$ and $G/N \cong D/(D \cap N) \cong A_5$, which is not abelian, so nothing puts $G'$ inside $N$. The stabiliser $D \cong A_5$ is not solvable either, in agreement with [[grp.linear.iwasawa-with-solvable-subgroup]].
 
-<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-with-any-abelian-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-iwasawa-with-any-abelian-subgroup check=attacked,script -->
 **False statement ($A$ need not be normal in the stabiliser).** "Let $G$ act primitively on $X$ with kernel $K$, and let a point stabiliser contain an abelian subgroup $A$ whose conjugates generate $G$. Then every normal subgroup of $G$ lies in $K$ or contains $G'$; and if $G$ is perfect, $G/K$ is simple."
 
 *Why it is tempting.* Hypothesis (i) is used in one line of the proof, and "an abelian subgroup whose conjugates generate" already sounds strong: a transposition in $S_n$, a transvection in $SL_n(F)$.
@@ -528,7 +528,7 @@ This is an action: $(g, h) \cdot ((g', h') \cdot x) = g g' x h'^{-1} h^{-1} = (g
 
 *The step that fails.* Step 3. For $s \in G_x$ the proof needs $sAs^{-1} = A$ to get $s(NA)s^{-1} = NA$. In $S_4$ with $N = V_4$: $NA = V_4\langle (1\,2) \rangle$ has order $8$ and is not normal in $S_4$, since a normal subgroup containing $(1\,2)$ contains all transpositions.
 
-<!-- unit: kind=false-statement id=grp.linear.false-solvable-version-without-perfect check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-solvable-version-without-perfect check=attacked,script -->
 **False statement (the first conclusion survives for solvable $A$).** "Let $G$ act primitively on $X$ with kernel $K$, and let a point stabiliser have a solvable normal subgroup $A$ whose conjugates generate $G$. Then every normal subgroup of $G$ lies in $K$ or contains $G'$."
 
 *Why it is tempting.* The theorem with a solvable subgroup has the same second conclusion as the criterion, so one expects the same first conclusion.
@@ -537,7 +537,7 @@ This is an action: $(g, h) \cdot ((g', h') \cdot x) = g g' x h'^{-1} h^{-1} = (g
 
 *The step that fails.* Step 5. $G/N \cong A/(A \cap N)$ is here $S_4/V_4 \cong S_3$: solvable, as statement 1 of [[grp.linear.iwasawa-with-solvable-subgroup]] says, but not abelian. "Solvable quotient" forces $N = G$ only when $G$ is perfect.
 
-<!-- unit: kind=false-statement id=grp.linear.false-perfect-two-transitive-is-simple check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-perfect-two-transitive-is-simple check=attacked,script -->
 **False statement (perfect and $2$-transitive is enough).** "A perfect group with a faithful $2$-transitive action is simple."
 
 *Why it is tempting.* The examples one meets first, $A_n$ for $n \ge 5$ and $PSL_n(F)$, are all perfect and $2$-transitive, and $2$-transitivity is a strong condition: it already forces every non-trivial normal subgroup to be transitive.
@@ -555,7 +555,7 @@ In both cases $H$ is transitive on the non-zero vectors (the first column of a m
 
 In the exercises, "the criterion" is [[grp.linear.iwasawa]], and (i), (ii), (iii) are its three hypotheses on $A$.
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $G = D_5$, the group of the ten symmetries of a regular pentagon, acting on the five vertices.
 
 (a) What is the stabiliser of a vertex?
@@ -580,7 +580,7 @@ In the exercises, "the criterion" is [[grp.linear.iwasawa]], and (i), (ii), (iii
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $A_5$ let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $P = \langle (1\,2\,3\,4\,5) \rangle$.
 
 (a) How many conjugates has $V$ in $A_5$, and how many elements lie in their union?
@@ -605,7 +605,7 @@ In the exercises, "the criterion" is [[grp.linear.iwasawa]], and (i), (ii), (iii
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.03 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.03 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 3.** True or false: if $G$ is a simple group, then every transitive action of $G$ on a set with at least two points is primitive.
 
 <details><summary>Solution</summary>
@@ -624,7 +624,7 @@ What is true is the converse direction of Exercise 9: the primitive actions of a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.04 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.04 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 4.** True or false: if $G$ acts primitively on $X$ and $N$ is a normal subgroup of $G$ that is transitive on $X$, then the action of $N$ on $X$ is primitive.
 
 <details><summary>Solution</summary>
@@ -633,13 +633,13 @@ What is true is the converse direction of Exercise 9: the primitive actions of a
 
 $A_4$ acts $2$-transitively on $\lbrace 1, 2, 3, 4 \rbrace$: given $a \ne b$ and $c \ne d$, take $\sigma \in S_4$ with $\sigma(a) = c$, $\sigma(b) = d$, and if $\sigma$ is odd multiply it on the right by the transposition of the two points other than $a, b$. So the action is primitive (statement 3 of [[grp.linear.normal-subgroups-of-primitive-groups]]). The four-group $V_4$ is normal in $A_4$ and transitive: its elements send $1$ to $1, 2, 3, 4$. But $\lbrace 1, 2 \rbrace$ is a block for $V_4$: the four elements of $V_4$ send it to $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 3, 4 \rbrace$.
 
-**Techniques.** None from the registry. The solution tests the statement on the smallest primitive group with a proper transitive normal subgroup.
+**Techniques.** None from the registry. Degree four is the least possible for this failure, since a transitive action of degree two or three is primitive.
 
 **Where else.** The same witness is planned as [[grp.permutations.false-normal-subgroup-of-primitive-is-primitive]]. Statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]] gives transitivity of $N$ and no more.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.05 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.05 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 5.** Let $N \trianglelefteq G$, let $x \in X$ with $G = NG_x$, and let $A \trianglelefteq G_x$. Here is a proof that $NA \trianglelefteq G$ with one line missing. Supply it, with its reasons.
 
 1. $NA$ is a subgroup of $G$, because $N$ is normal.
@@ -662,7 +662,7 @@ This is the only line that uses $A \trianglelefteq G_x$. If $A$ is merely a subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.06 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.06 form=prove marking=judged level=2 check=attacked -->
 **Exercise 6.** Let $G$ be a group, $N \trianglelefteq G$, and $S \le G$ a subgroup with $G = NS$. Let $A \trianglelefteq S$.
 
 (a) Show, by a direct computation with elements, that $gag^{-1} \in NA$ for all $g \in G$ and $a \in A$.
@@ -691,7 +691,7 @@ This computation proves statement 1 of the criterion without ever showing that $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following "proof" claims more than the criterion does. Exactly one step is wrong. Which, and why?
 
 *Claim.* Let $G$ act primitively on $X$ with kernel $K$, let $A$ satisfy (i), (ii) and (iii) at the point $x$, and let $N \trianglelefteq G$ with $N \not\le K$. Then $G$ is abelian.
@@ -719,7 +719,7 @@ Steps 1, 2 and 3 are steps of Proof A. Steps 5 and 6 follow correctly from step 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $G$ act on $X$, let $x \in X$, and let $N \trianglelefteq G$ act *regularly* on $X$: $N$ is transitive, and only the identity of $N$ fixes a point.
 
 (a) Show that every element of $G$ can be written in exactly one way as $ns$ with $n \in N$ and $s \in G_x$. What structure does this give $G$?
@@ -748,7 +748,7 @@ and $sns^{-1} \in N$ because $N$ is normal. So $\varphi$ carries the action of $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** Let $G$ be a simple group and $H$ a maximal subgroup of $G$, of finite index $n$.
 
 (a) Show that $G$ acts faithfully and primitively on a set with $n$ points.
@@ -773,7 +773,7 @@ Maximality of $H$ was used only for primitivity. For any subgroup $H \ne G$ of f
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.10 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.10 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 10.** Let $G$ act faithfully and primitively on $X$, and suppose that the stabiliser $G_x$ of a point is abelian. Prove that one of the following holds.
 
 - $G_x = \lbrace e \rbrace$ and $G$ is cyclic of prime order.
@@ -789,7 +789,7 @@ By statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]], $G_x$ is a ma
 
 The criterion now says that every normal subgroup $N$ either lies in $K = \lbrace e \rbrace$ or contains $G'$. It remains to see that $G' \ne \lbrace e \rbrace$. If $G' = \lbrace e \rbrace$ then $G$ is abelian, and a faithful transitive action of an abelian group is regular ([[grp.actions.abelian-faithful-transitive-is-regular]]), so $G_x = \lbrace e \rbrace$, against the assumption. $\blacksquare$
 
-In the second case $G'$ is the unique minimal normal subgroup of $G$: it is a non-trivial normal subgroup contained in all the others. Instances: $D_5$ with $G' = C_5$ (Exercise 1), $F_{20}$ with $G' = C_5$, $S_3$ with $G' = A_3$, and $A_4$ on four points, where $G_x$ has order $3$ and $G' = V_4$.
+In the second case $G'$ is the unique minimal normal subgroup of $G$: it is a non-trivial normal subgroup contained in every non-trivial normal subgroup. Instances: $D_5$ with $G' = C_5$ (Exercise 1), $F_{20}$ with $G' = C_5$, $S_3$ with $G' = A_3$, and $A_4$ on four points, where $G_x$ has order $3$ and $G' = V_4$.
 
 **Techniques.** [[tech.iwasawa-criterion]]; [[tech.combine-all-conjugates]] together with [[tech.supplement-a-maximal-subgroup]] for hypothesis (iii).
 
@@ -797,7 +797,7 @@ In the second case $G'$ is the unique minimal normal subgroup of $G$: it is a no
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G$ be a finite group acting faithfully and primitively on $X$, and let $N \ne \lbrace e \rbrace$ be an abelian normal subgroup of $G$.
 
 (a) Show that $N$ acts regularly on $X$, so that $|X| = |N|$.
@@ -828,7 +828,7 @@ In the second case $G'$ is the unique minimal normal subgroup of $G$: it is a no
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be a finite group acting $2$-transitively on $X$, and let $N$ be a normal subgroup of $G$ that acts regularly on $X$. Prove that $N$ is abelian and that all its non-identity elements have the same prime order. ($N$ is not assumed abelian.)
 
 <details><summary>Solution</summary>
@@ -851,7 +851,7 @@ So $|X| = |N|$ is a power of a prime, and $N$ is an elementary abelian group. Th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** Let $G$ be the group of the $42$ maps $x \mapsto cx + k$ of $\mathbb{F}_7$, with $c \in \mathbb{F}_7^\ast$ and $k \in \mathbb{F}_7$. How many normal subgroups has $G$, and what are their orders?
 
 <details><summary>Solution</summary>
@@ -870,7 +870,7 @@ The subgroups of $G$ containing $T$ correspond to the subgroups of $G/T$, which 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Find a finite group $G$ with a faithful transitive action on a set $X$ such that the stabiliser $G_x$ of a point is abelian, the conjugates of $G_x$ generate $G$, and some normal subgroup $N \ne \lbrace e \rbrace$ of $G$ does not contain $G'$. Say which hypothesis of the criterion your example violates, and how.
 
 <details><summary>Solution</summary>
@@ -889,7 +889,7 @@ Let $r$ be the rotation through $40^\circ$ and $s$ the reflection in the axis th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.15 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.15 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 15.** Let $n \ge 7$, and let $A_n$ act on the set $X$ of all $3$-element subsets of $\lbrace 1, \dots, n \rbrace$ by $g \cdot T = g(T)$. Put $S = \lbrace 1, 2, 3 \rbrace$ and let $H$ be the stabiliser of $S$.
 
 (a) Let any group $G$ act transitively on a set, and let $B$ be a block containing a point $x$. Show that $B$ is a union of orbits of $G_x$, and that $gB = B$ whenever $g \cdot x \in B$.
@@ -947,7 +947,7 @@ By (c) and the criterion, $A_n = A_n/K$ is simple.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** For $1 \le k \le n - 1$ let $S_n$ act on the set $X_k$ of all $k$-element subsets of $\lbrace 1, \dots, n \rbrace$.
 
 (a) For $n = 4$, $k = 2$, find a block that is neither a point nor everything.
@@ -983,7 +983,7 @@ So for $n \ge 5$ the action on $X_2$ is primitive. It is not $2$-transitive, sin
 
 This was obtained without knowing that $A_n$ is simple. For $n = 4$ the action on $X_2$ is not primitive, and the conclusion is false as well, because of $V_4$.
 
-(e) The restriction to $A_n$ of the action on $X_2$ is still primitive for $n \ge 5$: the argument of (b) only needs that the stabiliser of $P$ in $A_n$ has the same three orbits, and it does, since a permutation fixing $P$ and carrying $T$ to $T'$ can be made even by multiplying it by $(1\,2)$ if $T$ is disjoint from $P$, or by a transposition of two points outside $P \cup T$ if $T$ meets $P$ in one point (there are $n - 3 \ge 2$ such points); and $A_n$ is transitive on $X_2$ for the same reason.
+(e) The restriction to $A_n$ of the action on $X_2$ is still primitive for $n \ge 5$: the argument of (b) only needs that the stabiliser of $P$ in $A_n$ has the same three orbits, and it does, since a permutation fixing $P$ and carrying $T$ to $T'$ can be made even by multiplying it on the right by $(1\,2)$ if $T$ is disjoint from $P$, or by a transposition of two points outside $P \cup T$ if $T$ meets $P$ in one point (there are $n - 3 \ge 2$ such points); and $A_n$ is transitive on $X_2$ for the same reason.
 
 *$A_5$.* The stabiliser of $\lbrace 1, 2 \rbrace$ has order $60/10 = 6$, and $A = \langle (3\,4\,5) \rangle$ is an abelian normal subgroup of it: an element of the stabiliser permutes $\lbrace 3, 4, 5 \rbrace$. The conjugates of $A$ contain all $3$-cycles. With perfectness, the criterion gives a second proof that $A_5$ is simple.
 
@@ -997,7 +997,7 @@ This was obtained without knowing that $A_n$ is simple. For $n = 4$ the action o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.17 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.17 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 17.** True or false: for $S_5$ acting on $\lbrace 1, 2, 3, 4, 5 \rbrace$, the stabiliser of a point has an abelian normal subgroup whose conjugates in $S_5$ generate $S_5$.
 
 <details><summary>Solution</summary>
@@ -1014,7 +1014,7 @@ So the criterion cannot be applied to this action. Its conclusion is true for it
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.18 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.18 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 18.** Let $G$ act primitively on $X$ with kernel $K$, let $x \in X$ and let $N \trianglelefteq G$. The lines below, in the right order and with two of them removed, prove that $N \le K$ or $N$ is transitive, treating the case $NG_x = G_x$ before the case $NG_x = G$. Give the order, and say which two lines do not belong and why.
 
 - (A) Then for every $g \in G$, $N = gNg^{-1} \le gG_xg^{-1} = G_{g \cdot x}$.
@@ -1041,7 +1041,7 @@ The order is forced: (C) needs the subgroup of (E); (G), (A), (H) are the first 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.iwasawa.19 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.iwasawa.19 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 19.** Let $G$ be a finite perfect group acting faithfully and primitively on $X$.
 
 (a) Suppose the order of a point stabiliser is a power of a prime. Show that $G$ is simple.
@@ -1058,7 +1058,7 @@ The order is forced: (C) needs the subgroup of (E); (G), (A), (H) are the first 
 
 (c) $S_3$ on three points: faithful, primitive, with point stabilisers of order $2$, and not simple. It is not perfect, since $S_3' = A_3$.
 
-In (a) and (b) nothing about the action beyond primitivity was needed, and no subgroup $A$ had to be found: a solvable stabiliser is its own $A$. For instance, $A_5$ on five points has the stabiliser $A_4$, of order $12$, which is solvable; that proves $A_5$ simple without locating $V_4$ and without checking hypothesis (iii).
+Primitivity and solvability of the stabiliser give simplicity of the faithful quotient $G/K$. Faithfulness identifies this quotient with $G$. In both parts the solvable stabiliser itself serves as $A$. For instance, $A_5$ on five points has the stabiliser $A_4$, of order $12$, which is solvable; that proves $A_5$ simple without locating $V_4$ and without checking hypothesis (iii).
 
 **Techniques.** [[tech.iwasawa-criterion]], in its form for solvable stabilisers.
 
@@ -1107,18 +1107,16 @@ In (a) and (b) nothing about the action beyond primitivity was needed, and no su
 
 ## Check record
 
-Written 9 December 2026 by the lesson's writer. **Not yet attacked:** no second agent has read this lesson, no unit carries the mark `attacked`, and nothing here has been read by a mathematician. The writer's doubts are in `notes/09-iwasawa.writer.md`.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the least degree in Exercise 4, minimal normal subgroups, the direction of the parity correction, and the role of faithfulness. SageMath independently checks normal closures, normal subgroups and the affine examples in `../../audit/cas/sage/iwasawa.py`.
 
 **What the script asserts.** `checks/iwasawa.py` (plain Python, no libraries) builds each group as a set of permutations and asserts the concrete claims of the units marked `check=script`:
 
 - the pair: orders, kernels, stabilisers, the subgroup $A$, the number of its conjugates, the size of their union and what they generate, the derived subgroups and the orders of all normal subgroups, for $A_5$ on $5$ points and $SL_2(\mathbb{F}_5)$ on $6$;
 - [[grp.linear.a5-by-iwasawa]]: the commutator $[(1\,2\,3), (1\,2\,4)]$, the identity $(a\,b)(d\,e)\cdot(b\,c)(d\,e) = (a\,b\,c)$ for all choices of five points, the class of $15$ elements, and each hypothesis of the criterion;
 - the five examples and the seven false statements: every order, every normal closure and derived subgroup named, primitivity or its failure, the block named, and the list of orders of normal subgroups; the groups of order $960$, $1344$ and $3600$ are built in full;
-- Exercises 1 to 4, 7, 8, 10, 13 to 17 and 19 (and instances of the statements of Exercises 11 and 12, which stay `check=none`): the answers, the witnesses, the table of Exercise 15(c), the orbit sizes $1, 4, 12, 18$ for $A_7$ on $35$ subsets, primitivity of $S_n$ on $k$-subsets for all $n \le 7$, and the hypotheses and conclusion of the criterion for $S_5$, $S_6$, $A_5$, $A_6$ on $2$-subsets and $A_7$ on $3$-subsets.
+- Exercises 1 to 4, 7, 8, 10, 13 to 17 and 19 (and instances of the statements of Exercises 11 and 12): the answers, the witnesses, the table of Exercise 15(c), the orbit sizes $1, 4, 12, 18$ for $A_7$ on $35$ subsets, primitivity of $S_n$ on $k$-subsets for all $n \le 7$, and the hypotheses and conclusion of the criterion for $S_5$, $S_6$, $A_5$, $A_6$ on $2$-subsets and $A_7$ on $3$-subsets.
 
-For the four general theorems the script also tests the statement on a batch of seventeen small transitive groups, and tests the conclusion of the criterion in each instance where it checks the hypotheses. It does so on the normal closure of one element from each conjugacy class; this is enough, because every normal subgroup $N \not\le K$ contains such a closure that is not in $K$, and a subgroup containing one that contains $G'$ contains $G'$. These tests are evidence about instances and prove nothing in general; the units of the theorems and of their proofs stay `check=none`.
-
-Units with `check=none` have been checked by nobody but their writer.
+For the four general theorems the script also tests the statement on a batch of seventeen small transitive groups, and tests the conclusion of the criterion in each instance where it checks the hypotheses. It does so on the normal closure of one element from each conjugacy class; this is enough, because every normal subgroup $N \not\le K$ contains such a closure that is not in $K$, and a subgroup containing one that contains $G'$ contains $G'$. The general theorems were verified by reading their proofs.
 
 **Departures from the plan.**
 

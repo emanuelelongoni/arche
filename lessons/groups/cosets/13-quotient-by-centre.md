@@ -100,7 +100,7 @@ connections:
     reason: "The proof writes an element of the subgroup as a product of two outside elements that commute; for a subgroup that is not central the two factors need not commute, and the infinite dihedral group fails."
 checks:
   scripts: [checks/quotient_by_centre.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 4, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # When the quotient by the centre is cyclic
@@ -111,7 +111,7 @@ The last lesson found the centre of many groups. This one asks what the quotient
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.cosets.pair-d4-and-q8-central-quotients check=script -->
+<!-- unit: kind=pair id=grp.cosets.pair-d4-and-q8-central-quotients check=attacked,script -->
 **Two groups of order 8 with a centre of order 2.**
 
 *Case 1: the symmetries of a square.* Label the corners $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ be the quarter turn and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. The eight elements of $D_4$ are
@@ -145,12 +145,12 @@ A third case says the same from the other side: $Z(S_3) = \lbrace e \rbrace$, so
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.cosets.quotient-by-centre-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.cosets.quotient-by-centre-cyclic check=attacked -->
 **Theorem (a cyclic quotient by the centre).** If $G/Z(G)$ is cyclic, then $G$ is abelian; so $Z(G) = G$ and $G/Z(G)$ is the trivial group. Equivalently: if $G$ is not abelian, then $G/Z(G)$ is not cyclic.
 
 No finiteness is assumed. In particular $G/Z(G)$ is never infinite cyclic, and never cyclic of any order greater than $1$.
 
-<!-- unit: kind=theorem id=grp.cosets.cyclic-over-central check=none -->
+<!-- unit: kind=theorem id=grp.cosets.cyclic-over-central check=attacked -->
 **Theorem (a cyclic quotient by a central subgroup).** Let $N$ be a subgroup of $G$ contained in $Z(G)$.
 
 1. $N$ is normal in $G$.
@@ -159,7 +159,7 @@ No finiteness is assumed. In particular $G/Z(G)$ is never infinite cyclic, and n
 
 Part 2 is the main theorem when $N = Z(G)$. The word *central* in the hypothesis cannot be weakened to *abelian and normal* ([[grp.cosets.false-cyclic-over-abelian-normal]]), and the word *cyclic* cannot be weakened to *abelian* ([[grp.cosets.false-abelian-central-quotient]]).
 
-<!-- unit: kind=theorem id=grp.cosets.central-quotient-not-prime check=none -->
+<!-- unit: kind=theorem id=grp.cosets.central-quotient-not-prime check=attacked -->
 **Theorem (the index of the centre).** Let $G$ be a group.
 
 1. $[G : Z(G)]$ is not a prime number.
@@ -168,7 +168,7 @@ Part 2 is the main theorem when $N = Z(G)$. The word *central* in the hypothesis
 
 Parts 1 and 2 assume nothing about finiteness. Part 3 is empty when $p = q$, since a group of order $p^2$ is abelian (Exercise 8).
 
-<!-- unit: kind=theorem id=grp.cosets.commutator-powers check=none -->
+<!-- unit: kind=theorem id=grp.cosets.commutator-powers check=attacked -->
 **Lemma (commutators and their powers).** For $x, y \in G$ write
 
 $$[x, y] = x y x^{-1} y^{-1},$$
@@ -181,7 +181,7 @@ the *commutator* of $x$ and $y$. This is the convention of this cluster; some bo
 
 The hypotheses of part 3 matter. In $S_3$ with $x = (1\,2)$ and $y = (1\,2\,3)$, the commutator is $c = (1\,2\,3) = y$, which commutes with $y$, and indeed $[x, y^2] = (1\,3\,2) = c^2$. But $c$ does not commute with $x$, and $[x^2, y] = [e, y] = e \ne c^2$.
 
-<!-- unit: kind=theorem id=grp.cosets.periodic-outside-centre check=none -->
+<!-- unit: kind=theorem id=grp.cosets.periodic-outside-centre check=attacked -->
 **Proposition (orders outside the centre control all orders).** Suppose $Z(G) \ne G$. Let $z \in Z(G)$ and let $y$ be an element of $G$ outside $Z(G)$. Then $zy$ and $y^{-1}$ both lie outside $Z(G)$, they commute, and $z = (zy)\, y^{-1}$. Consequently:
 
 1. If $zy$ and $y$ have finite orders $a$ and $b$, then $z$ has finite order dividing $\operatorname{lcm}(a, b)$.
@@ -190,7 +190,7 @@ The hypotheses of part 3 matter. In $S_3$ with $x = (1\,2)$ and $y = (1\,2\,3)$,
 
 The hypothesis $Z(G) \ne G$ cannot be dropped: in the abelian group $\mathbb{Z}$ no element lies outside the centre, so the condition in part 2 holds with nothing to check, and $\mathbb{Z}$ is not periodic. Nor can $Z(G)$ be replaced by an arbitrary proper subgroup ([[grp.cosets.false-periodic-outside-a-proper-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.cosets.commuting-probability check=none -->
+<!-- unit: kind=theorem id=grp.cosets.commuting-probability check=attacked -->
 **Theorem (at most five eighths of the pairs commute).** Let $G$ be a finite group that is not abelian, let $k$ be the number of its conjugacy classes, and let
 
 $$P = \lbrace (x, y) \in G \times G : xy = yx \rbrace .$$
@@ -205,7 +205,7 @@ Finiteness is needed for the counts to make sense; it is the only use of it.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.cosets.quotient-by-centre-cyclic.proof-power-times-central of=grp.cosets.quotient-by-centre-cyclic check=none -->
+<!-- unit: kind=proof id=grp.cosets.quotient-by-centre-cyclic.proof-power-times-central of=grp.cosets.quotient-by-centre-cyclic check=attacked -->
 **Proof A of the main theorem: every element is a power of $g$ times a central element.**
 
 *Idea.* If the coset $gZ$ generates $G/Z$, then every element of $G$ is $g^i z$ with $z$ central, and two such products commute.
@@ -219,7 +219,7 @@ In the first line $z$ was moved past $g^j$ because $z$ is central; in the second
 *Uses.* [[grp.cosets.quotient-group]], [[grp.cosets.centre]], [[grp.foundations.cyclic-group]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything of=grp.cosets.quotient-by-centre-cyclic check=none -->
+<!-- unit: kind=proof id=grp.cosets.quotient-by-centre-cyclic.proof-centraliser-is-everything of=grp.cosets.quotient-by-centre-cyclic check=attacked -->
 **Proof B of the main theorem: the generator is central.**
 
 *Idea.* The centraliser of $g$ contains $Z$ and $g$. If $gZ$ generates $G/Z$, these two together generate $G$, so $g$ commutes with everything; then the generator of $G/Z$ is the identity coset.
@@ -231,7 +231,7 @@ Write $Z = Z(G)$ and suppose $G/Z$ is generated by $gZ$. As in Proof A, every el
 
 **Comparing the two proofs.** Both start from the same description of $G$ as the set of products $g^i z$. Proof A then multiplies two arbitrary elements and watches them commute. Proof B never multiplies two arbitrary elements: it tests one element, the generator, against a generating set, using that a centraliser is a subgroup. That is the move of [[tech.check-on-generators]]. Proof B reaches the sharper form of the conclusion at once (the generator coset is the identity, so the quotient is trivial), while Proof A reaches "abelian" and then needs the definition of the centre to get "trivial". Both carry over to a central subgroup $N$ in place of $Z(G)$. Proof B generalises in a direction Proof A does not show so plainly: a group generated by its centre and any set of pairwise commuting elements is abelian, by the same test on generators (Exercise 5).
 
-<!-- unit: kind=proof id=grp.cosets.cyclic-over-central.proof-power-times-central of=grp.cosets.cyclic-over-central check=none -->
+<!-- unit: kind=proof id=grp.cosets.cyclic-over-central.proof-power-times-central of=grp.cosets.cyclic-over-central check=attacked -->
 **Proof of the theorem on a central subgroup.**
 
 *Idea.* Proof A of the main theorem used only that the elements it moved were central. Any central subgroup will do in place of $Z(G)$.
@@ -249,7 +249,7 @@ where $n$ and $m$ were moved past powers of $g$ and past each other because they
 *Uses.* [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Direct. The computation of part 2 is the computation of Proof A of the main theorem; it is the same idea, not a second one.
 
-<!-- unit: kind=proof id=grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic of=grp.cosets.central-quotient-not-prime check=none -->
+<!-- unit: kind=proof id=grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic of=grp.cosets.central-quotient-not-prime check=attacked -->
 **Proof A of the theorem on the index of the centre: a quotient of prime order is cyclic.**
 
 *Idea.* A quotient of prime order is cyclic, and a cyclic quotient by the centre is trivial. A non-cyclic group of order $4$ is a four-group. In order $pq$ the only divisors are $1$, $p$, $q$ and $pq$.
@@ -263,7 +263,7 @@ where $n$ and $m$ were moved past powers of $g$ and past each other because they
 *Uses.* [[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.centre]], [[grp.cosets.lagrange]].
 *Packaging.* Part 1 by contradiction; parts 2 and 3 by elimination of cases.
 
-<!-- unit: kind=proof id=grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser of=grp.cosets.central-quotient-not-prime check=none -->
+<!-- unit: kind=proof id=grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser of=grp.cosets.central-quotient-not-prime check=attacked -->
 **Proof B of part 1: factor the index through a centraliser.**
 
 *Idea.* If $G$ is not abelian, a centraliser sits strictly between $Z(G)$ and $G$, so the index of the centre is a product of two indices, each at least $2$.
@@ -279,7 +279,7 @@ Suppose $[G : Z(G)]$ is finite. By [[grp.cosets.index-multiplicative]], $[G : Z(
 
 **Comparing the two proofs of part 1.** Proof A goes through the quotient group and the main theorem; it says *why* the index cannot be prime: the quotient would be cyclic. Proof B uses no quotient group at all, only cosets, indices and centralisers, and it gives more: for every non-central $x$, the size $[G : C_G(x)]$ of the conjugacy class of $x$ is a proper divisor, greater than $1$, of $[G : Z(G)]$. That extra information is what gives the equality case of [[grp.cosets.commuting-probability]] and part (b) of Exercise 16. The two proofs have different ideas.
 
-<!-- unit: kind=proof id=grp.cosets.commutator-powers.proof-conjugate-a-power of=grp.cosets.commutator-powers check=none -->
+<!-- unit: kind=proof id=grp.cosets.commutator-powers.proof-conjugate-a-power of=grp.cosets.commutator-powers check=attacked -->
 **Proof of the lemma on commutators.**
 
 *Idea.* Conjugating $y^k$ by $x$ gives the $k$-th power of $x y x^{-1} = c y$, and when $c$ commutes with $y$ that power is $c^k y^k$.
@@ -297,7 +297,7 @@ For the second statement, suppose $c$ commutes with $x$. Then so does $c^{-1} = 
 *Uses.* [[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element of=grp.cosets.periodic-outside-centre check=none -->
+<!-- unit: kind=proof id=grp.cosets.periodic-outside-centre.proof-split-through-an-outside-element of=grp.cosets.periodic-outside-centre check=attacked -->
 **Proof of the proposition on orders outside the centre.**
 
 *Idea.* A central element $z$ is the product of the two outside elements $zy$ and $y^{-1}$, and because $z$ is central these two commute; the order of a product of commuting elements of finite order is finite.
@@ -313,7 +313,7 @@ Write $Z = Z(G)$. If $zy$ were in $Z$, then $y = z^{-1}(zy)$ would be a product 
 *Uses.* [[grp.cosets.centre]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]].
 *Packaging.* Direct. The move (write an element of a proper subgroup as a product of two elements outside it) has no entry in the technique registry yet; [[grp.cosets.false-periodic-outside-a-proper-subgroup]] shows why the commuting of the two factors is the heart of it.
 
-<!-- unit: kind=proof id=grp.cosets.commuting-probability.proof-bound-centralisers-and-centre of=grp.cosets.commuting-probability check=none -->
+<!-- unit: kind=proof id=grp.cosets.commuting-probability.proof-bound-centralisers-and-centre of=grp.cosets.commuting-probability check=attacked -->
 **Proof of the bound on commuting pairs.**
 
 *Idea.* Count the pairs by their first coordinate: a central $x$ contributes $|G|$ pairs and any other $x$ at most $|G|/2$. At most a quarter of the elements are central.
@@ -335,7 +335,7 @@ Dividing by $n$ turns $|P| = kn \le \frac58 n^2$ into $k \le \frac58 n$, with th
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.cosets.eg-commuting-fractions check=script -->
+<!-- unit: kind=example id=grp.cosets.eg-commuting-fractions check=attacked,script -->
 **Example (how many pairs commute in $S_3$, $D_4$ and $Q_8$).**
 
 *$S_3$.* The identity commutes with all $6$ elements. Each 3-cycle has centraliser $A_3$, of order $3$, and each transposition $(a\,b)$ has centraliser $\lbrace e, (a\,b) \rbrace$, of order $2$ ([[grp.cosets.eg-centralisers-in-s3-d4-q8]]). So $|P| = 6 + 3 + 3 + 2 + 2 + 2 = 18$, which is $3 \times 6$ for the $3$ classes of $S_3$, and the fraction of commuting pairs is $18/36 = 1/2$.
@@ -350,10 +350,10 @@ Dividing by $n$ turns $|P| = kn \le \frac58 n^2$ into $k \le \frac58 n$, with th
 
 For $S_3$ the intermediate bound $n(n+z)/2 = 6 \cdot 7/2 = 21$ is not reached: it would need every non-central centraliser to have index $2$, and the centralisers of the transpositions have index $3$. Exercise 1 continues the table.
 
-<!-- unit: kind=example id=grp.cosets.eg-orders-6-10-15 check=none -->
+<!-- unit: kind=example id=grp.cosets.eg-orders-6-10-15 check=attacked -->
 **Example (orders $6$, $10$ and $15$).** By part 3 of [[grp.cosets.central-quotient-not-prime]], a non-abelian group of order $6 = 2 \cdot 3$ or $10 = 2 \cdot 5$ has trivial centre, whichever group it is. For $S_3$ and $D_5$ this agrees with direct computation ([[grp.cosets.eg-centres-of-small-groups]], [[grp.cosets.eg-centre-of-dn]] for $n$ odd). For order $15 = 3 \cdot 5$ the same conclusion would hold, but there is nothing to apply it to: every group of order $15$ is cyclic ([[grp.sylow.order-pq]], used here without proof). By contrast, order $8 = 2 \cdot 2 \cdot 2$ has three prime factors, and both non-abelian groups of order $8$ have a centre of order $2$; order $12$ allows a centre of order $1$ ($A_4$) or $2$ ($D_6$).
 
-<!-- unit: kind=example id=grp.cosets.eg-unitriangular check=none -->
+<!-- unit: kind=example id=grp.cosets.eg-unitriangular check=attacked -->
 **Example (the upper unitriangular $3 \times 3$ matrices over the field with $p$ elements).** Let $p$ be a prime and let $U$ be the set of matrices
 
 $$\begin{pmatrix} 1 & a & b \\ 0 & 1 & c \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_p ,$$
@@ -366,7 +366,7 @@ $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
 
 *The quotient.* The rule $(a, b, c) \mapsto (a, c)$ turns products into sums, by the formula above, and it is onto $\mathbb{F}_p \times \mathbb{F}_p$; two matrices have the same image exactly when they lie in the same coset of $Z(U)$. So $U/Z(U)$ is isomorphic to the additive group $\mathbb{F}_p \times \mathbb{F}_p$, of order $p^2$, in which every element other than $0$ has order $p$. It is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]] requires, and $[U : Z(U)] = p^2$ is not prime, as [[grp.cosets.central-quotient-not-prime]] requires. For $p = 2$ the group $U$ is a copy of $D_4$. The script checks the multiplication formula, the centre, the quotient and the class count $p^2 + p - 1$ for $p = 2, 3, 5$; these are instances.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-abelian-central-quotient check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-abelian-central-quotient check=attacked,script -->
 **False: "if $G/Z(G)$ is abelian, then $G$ is abelian."**
 
 *Why it is tempting.* It is true with *cyclic* in place of *abelian*, and cyclic groups are the first abelian groups one meets.
@@ -375,7 +375,7 @@ $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
 
 *Where the argument fails.* Proof A of the main theorem wrote every element as $g^i z$ with one and the same $g$. A four-group needs two generating cosets, $xZ$ and $yZ$, and nothing makes $x$ and $y$ commute. All that an abelian quotient gives is $[x, y] \in Z(G)$ (part 2 of [[grp.cosets.quotient-inherits]]): in $D_4$, $[r, s] = r s r^{-1} s^{-1} = r^2$, central but not $e$; in $Q_8$, $[i, j] = -1$.
 
-<!-- unit: kind=false-statement id=grp.cosets.false-cyclic-over-abelian-normal check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-cyclic-over-abelian-normal check=attacked,script -->
 **False: "if $N$ is an abelian normal subgroup of $G$ and $G/N$ is cyclic, then $G$ is abelian."**
 
 *Why it is tempting.* The proof of [[grp.cosets.cyclic-over-central]] seems to use only that elements of $N$ commute, and an abelian normal subgroup looks almost central.
@@ -384,7 +384,7 @@ $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
 
 *Where the argument fails.* In $g^i n\, g^j m = g^{i+j} n m$ the element $n$ is moved past $g^j$, which needs $n$ to commute with $g$, not only with the other elements of $N$. Here $n = (1\,2\,3)$ and $g = (1\,2)$ do not commute. An abelian normal subgroup need not be central ([[grp.cosets.false-normal-abelian-is-central]]).
 
-<!-- unit: kind=false-statement id=grp.cosets.false-central-quotient-has-trivial-centre check=script -->
+<!-- unit: kind=false-statement id=grp.cosets.false-central-quotient-has-trivial-centre check=attacked,script -->
 **False: "the centre of $G/Z(G)$ is trivial."**
 
 *Why it is tempting.* Dividing by the centre seems to remove everything that commutes, so nothing central should remain.
@@ -393,7 +393,7 @@ $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
 
 *Where the argument fails.* A coset $xZ$ is central in $G/Z$ when $[x, g] \in Z$ for every $g$ (part 2 of [[grp.cosets.quotient-inherits]] applied to $x$ and $g$): $x$ commutes with everything up to a central factor, which is weaker than $x$ being central. In $D_4$, $[r, g]$ is $e$ or $r^2$ for every $g$, so $rZ$ is central in $D_4/Z$ although $r$ is not central in $D_4$. What is true is weaker: $G/Z(G)$ is never a non-trivial cyclic group. Repeating the passage to the centre of the quotient builds the upper central series ([[grp.nilpotent.upper-central-series]]); compare [[grp.cosets.false-centre-of-quotient]].
 
-<!-- unit: kind=false-statement id=grp.cosets.false-periodic-outside-a-proper-subgroup check=none -->
+<!-- unit: kind=false-statement id=grp.cosets.false-periodic-outside-a-proper-subgroup check=attacked -->
 **False: "if $H$ is a proper subgroup of $G$ and every element outside $H$ has finite order, then every element of $G$ has finite order."** (The hypothesis of [[grp.cosets.periodic-outside-centre]] that the subgroup is the centre, weakened.)
 
 *Why it is tempting.* The first half of that proof works for any proper subgroup: for $h \in H$ and $y \notin H$, both $hy$ and $y^{-1}$ lie outside $H$, and $h = (hy)\,y^{-1}$.
@@ -404,7 +404,7 @@ $$(a, b, c)(a', b', c') = (a + a',\ b + b' + a c',\ c + c') .$$
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of $A_4$, $D_5$ and $S_4$ find the order of the centre, the number of conjugacy classes, the number of ordered pairs $(x, y)$ with $xy = yx$, and the fraction of all ordered pairs that commute.
 
 <details>
@@ -434,7 +434,7 @@ All three fractions are below $5/8$, as they must be.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false? Give a proof or a witness for each.
 
 (a) There is a group $G$ with $G/Z(G)$ cyclic of order $4$.
@@ -464,7 +464,7 @@ All three fractions are below $5/8$, as they must be.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.03 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.03 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 3.** Let $G$ be a non-abelian group. Using only that $[G : Z(G)]$ is neither $1$ nor a prime, list the possible orders of $Z(G)$ when $|G|$ is (a) $21$, (b) $12$, (c) $16$, (d) $30$.
 
 <details>
@@ -487,7 +487,7 @@ The list is what this one fact allows, not what occurs: Exercise 16 shows that n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** Let $D_6$ be the group of symmetries of a regular hexagon, with $r$ the rotation by $60^\circ$ and $s$ a reflection, so that $s r s^{-1} = r^{-1}$. Find $Z(D_6)$, list the cosets of $Z(D_6)$, and decide whether $D_6/Z(D_6)$ is abelian.
 
 <details>
@@ -507,7 +507,7 @@ A non-abelian quotient by the centre is the opposite extreme from the cyclic one
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.05 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.05 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 5.** *Claim.* Let $x, y \in G$ with $xy = yx$, and suppose $G$ is generated by $Z(G)$, $x$ and $y$. Then $G$ is abelian. Put five of the lines below in order to make a proof. Two lines do not belong.
 
 - **A.** Hence $x \in Z(G)$; in the same way, exchanging the roles of $x$ and $y$, $y \in Z(G)$.
@@ -535,7 +535,7 @@ With $y = e$ the claim is part 3 of [[grp.cosets.cyclic-over-central]]. The hypo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.06 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.06 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find the wrong step.
 
 *Claim.* If $G/Z(G)$ is abelian, then $G$ is abelian.
@@ -557,7 +557,7 @@ The claim is false ([[grp.cosets.false-abelian-central-quotient]]); steps (1), (
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Find the wrong step.
 
 *Claim.* In a finite non-abelian group $G$, at most half of the ordered pairs $(x, y)$ satisfy $xy = yx$.
@@ -577,7 +577,7 @@ $C_G(x) = G$ exactly when $x$ is central (part 2 of [[grp.cosets.centraliser-san
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** (a) Let $G$ be a group in which $Z(G)$ has finite index less than $4$. Prove that $G$ is abelian. In particular a finite group with $|Z(G)| > |G|/4$ is abelian.
 (b) Let $p$ be a prime. Prove that every group of order $p^2$ is abelian. You may use that a group of order $p^n$, $n \ge 1$, has a centre with more than one element.
 
@@ -594,7 +594,7 @@ $C_G(x) = G$ exactly when $x$ is central (part 2 of [[grp.cosets.centraliser-san
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.09 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.09 form=prove marking=judged level=2 check=attacked -->
 **Exercise 9.** For $g \in G$ let $c_g : G \to G$ be the map $c_g(x) = g x g^{-1}$. These maps are automorphisms of $G$, $c_g c_h = c_{gh}$, and $c_{g^{-1}}$ is the inverse of $c_g$; so they form a group $\operatorname{Inn}(G)$ under composition, the *inner automorphisms*.
 
 (a) Show that $c_g = c_h$ if and only if $h^{-1} g \in Z(G)$.
@@ -618,7 +618,7 @@ The rule $gZ(G) \mapsto c_g$ is, by (a), a well-defined bijection from $G/Z(G)$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.10 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.10 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Let $G$ be a non-abelian group of order $6$. Without identifying $G$, find $|Z(G)|$, the possible orders of $C_G(x)$ for $x \ne e$, and the sizes of the conjugacy classes of $G$.
 
 <details>
@@ -638,7 +638,7 @@ The rule $gZ(G) \mapsto c_g$ is, by (a), a well-defined bijection from $G/Z(G)$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.11 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.11 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 11.** True or false? Give a proof or a witness for each.
 
 (a) Let $G$ be a group with $[G : Z(G)] = 2$ and let $a \notin Z(G)$. Then $az \notin Z(G)$ for every $z \in Z(G)$, the coset $aZ(G)$ has as many elements as $Z(G)$, and $G$ is the union of the two disjoint sets $Z(G)$ and $aZ(G)$.
@@ -662,7 +662,7 @@ The rule $gZ(G) \mapsto c_g$ is, by (a), a well-defined bijection from $G/Z(G)$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.12 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.12 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 12.** (a) Find a non-abelian group $G$ of the smallest possible order such that $G/Z(G)$ is abelian, and prove that no smaller group will do, without using a list of the small groups.
 (b) Find an infinite group $G$ with $G/Z(G)$ a four-group.
 
@@ -681,7 +681,7 @@ The rule $gZ(G) \mapsto c_g$ is, by (a), a well-defined bijection from $G/Z(G)$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.13 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.13 form=compute marking=rule level=2 check=attacked -->
 **Exercise 13.** For which $n \ge 3$ do exactly $5/8$ of the ordered pairs of elements of $D_n$ commute? Answer in two ways: from the number of conjugacy classes of $D_n$, and from the order of its centre.
 
 <details>
@@ -701,7 +701,7 @@ The two answers agree. The script checks $3 \le n \le 30$; these are instances.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Prove that in every non-abelian group some element outside the centre has order greater than $2$ (possibly infinite).
 
 <details>
@@ -721,7 +721,7 @@ In $S_3$ the 3-cycles, in $D_4$ the quarter turns $r^{\pm 1}$ and in $Q_8$ the e
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** Let $p$ be a prime and $G$ a non-abelian group of order $p^3$. You may use that $|Z(G)| = p$ ([[x.grp.cosets.centre-and-centralisers.22]]).
 
 (a) Show that every element of $G/Z(G)$ other than the identity has order $p$, so that $g^p \in Z(G)$ for every $g \in G$.
@@ -748,7 +748,7 @@ Write $Z = Z(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G$ be a group with $G/Z(G)$ a four-group. Write $Z = Z(G)$ and $[x, y] = x y x^{-1} y^{-1}$.
 
 (a) Show that $g^2 \in Z$ for every $g \in G$.
@@ -772,11 +772,11 @@ Write $Z = Z(G)$.
 
 **Techniques.** [[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c), [[tech.lift-from-a-quotient]] in (d).
 
-**Where else.** $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of (c) gives commutators of order $p$ in the groups of Exercise 15.
+**Where else.** $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of (c) gives non-trivial commutators of order $p$ in the groups of Exercise 15.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let $N$ be a normal subgroup of $G$.
 
 (a) Prove that if $G/N$ has trivial centre, then $Z(G) \subseteq N$; and that $Z(G) \cap N \subseteq Z(N)$ always.
@@ -803,7 +803,7 @@ A positive instance: $G = S_3 \times S_3$ with $N = S_3 \times \lbrace e \rbrace
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.18 form=example-hunt marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.18 form=example-hunt marking=rule level=3 check=attacked -->
 **Exercise 18.** For which $n \le 24$ is there a group of order $n$ in which exactly $5/8$ of the ordered pairs of elements commute? Give a group for each such $n$ and prove that the other $n$ have none.
 
 <details>
@@ -821,7 +821,7 @@ A positive instance: $G = S_3 \times S_3$ with $N = S_3 \times \lbrace e \rbrace
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.19 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.19 form=explore marking=judged level=3 check=attacked -->
 **Exercise 19.** The bound $5/8$ is reached only by groups of even order. Look for a better bound when $|G|$ is odd.
 
 (a) Compute the fraction of commuting pairs in the unitriangular group of order $27$ ([[grp.cosets.eg-unitriangular]] with $p = 3$), and in a non-abelian group of order $21$, which has trivial centre and five conjugacy classes.
@@ -845,11 +845,11 @@ $$|P| \le zn + (n - z)\frac{n}{p} = n\left(\frac{n}{p} + z\Bigl(1 - \frac1p\Bigr
 
 **Techniques.** [[tech.count-two-ways]].
 
-**Where else.** [[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses the same divisibility of class sizes by $p$.
+**Where else.** [[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses divisibility by $p$ of noncentral class sizes in a $p$-group.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.20 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.20 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 20.** Let $G$ be a non-abelian group in which every cyclic subgroup is normal. Write $[x, y] = x y x^{-1} y^{-1}$.
 
 (a) Let $x, y \in G$. Show that $[x, y]$ lies in $\langle x \rangle \cap \langle y \rangle$, so that $[x, y] = x^n = y^m$ for some integers $n$ and $m$, and that $[x, y]$ commutes with both $x$ and $y$.
@@ -871,7 +871,7 @@ $$|P| \le zn + (n - z)\frac{n}{p} = n\left(\frac{n}{p} + z\Bigl(1 - \frac1p\Bigr
 
 (e) $i^{-1} = -i$ and $j^{-1} = -j$, so $[i, j] = ij(-i)(-j) = k \cdot ij = k \cdot k = -1$. And $-1 = i^2 = j^2$, so $n = m = 2$; $-1$ is central; and $(-1)^2 = 1$, as (b) predicts.
 
-A group in which every cyclic subgroup is normal has every subgroup $X$ normal, since for $x \in X$ and $g \in G$, $g x g^{-1} \in \langle x \rangle \subseteq X$ (as in [[x.grp.cosets.normal-calculus.16]]); so these are the non-abelian Dedekind groups ([[grp.cosets.dedekind-group]]), and the exercise shows that every Hamiltonian group is periodic. The script checks (a) and the identity $x y^k x^{-1} = c^k y^k$ in $Q_8 \times C_n$ for $n = 1, 2, 3, 5, 6$, in which every cyclic subgroup is normal; these are instances.
+A group in which every cyclic subgroup is normal has every subgroup $X$ normal, since for $x \in X$ and $g \in G$, $g x g^{-1} \in \langle x \rangle \subseteq X$ (as in [[x.grp.cosets.normal-calculus.16]]); so the non-abelian groups in the exercise are exactly the non-abelian Dedekind groups ([[grp.cosets.dedekind-group]]), and the exercise shows that every Hamiltonian group is periodic. The script checks (a) and the identity $x y^k x^{-1} = c^k y^k$ in $Q_8 \times C_n$ for $n = 1, 2, 3, 5, 6$, in which every cyclic subgroup is normal; these are instances.
 
 **Techniques.** [[tech.trap-a-commutator-in-two-normal-subgroups]] in (a), [[tech.compute-with-central-commutators]] in (b), [[tech.test-against-infinite-groups]] in (d).
 
@@ -879,7 +879,7 @@ A group in which every cyclic subgroup is normal has every subgroup $X$ normal, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.21 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.cosets.quotient-by-centre.21 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 21.** Which groups of order at most $8$ occur as $G/Z(G)$ for some group $G$? The groups of order at most $8$ are the cyclic groups $C_1, \dots, C_8$, the four-group $V_4$, $S_3$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]]).
 
 <details>
@@ -938,13 +938,20 @@ Exercises 1, 4, 6, 7, 13 and 14 use none of these techniques; each says so in it
 - **What the results use.** The centre and centralisers of the previous lesson ([[grp.cosets.centre]], [[grp.cosets.centraliser-sandwich]], [[grp.cosets.class-size-is-index]]), the quotient group ([[grp.cosets.quotient-group]]), Lagrange's theorem and the multiplicativity of the index. The lemma on commutators uses only that conjugation preserves products.
 - **How they fit together.** [[grp.cosets.cyclic-over-central]] generalises [[grp.cosets.quotient-by-centre-cyclic]] to any central subgroup. [[grp.cosets.central-quotient-not-prime]] follows from the main theorem (Proof A) or from the centraliser sandwich (Proof B). [[grp.cosets.commuting-probability]] uses part 2 of it to bound the centre. [[grp.cosets.periodic-outside-centre]] uses only that central elements commute with everything.
 - **What uses them.** Groups of order $p^2$ are abelian ([[grp.pgroups.order-p-squared]], Exercise 8), and a non-abelian group of order $p^3$ has central quotient $C_p \times C_p$ ([[grp.pgroups.order-p-cubed]], Exercise 15). The group of inner automorphisms is isomorphic to $G/Z(G)$ ([[grp.homs.inner-automorphisms]], Exercise 9). Hamiltonian groups ([[grp.cosets.dedekind-group]]) are periodic (Exercise 20). The next lesson compares centralisers with normalisers ([[grp.cosets.centraliser-normal-in-normaliser]]).
-- **What generalises them.** Iterating "take the centre of the quotient" gives the upper central series ([[grp.nilpotent.upper-central-series]]); the main theorem says that the second step of that series is never reached by a cyclic quotient. Exercise 21 asks which groups occur as $G/Z(G)$ at all, the start of the theory of central extensions ([[grp.extensions.central-extension]]).
+- **What generalises them.** Iterating "take the centre of the quotient" gives the upper central series ([[grp.nilpotent.upper-central-series]]); the main theorem says that a cyclic first quotient is already trivial and the series has reached $G$ at the first step. Exercise 21 asks which groups occur as $G/Z(G)$ at all, the start of the theory of central extensions ([[grp.extensions.central-extension]]).
 - **Easily confused with.** An abelian quotient by the centre does not make $G$ abelian; a cyclic quotient by an abelian normal subgroup does not make $G$ abelian; the quotient by the centre can have a large centre; and elements of finite order outside an arbitrary proper subgroup do not make a group periodic. Each is a false statement above with a witness.
 - No connection outside group theory was looked for, beyond reading [[grp.cosets.commuting-probability]] as a statement about probability.
 
 ## Check record
 
-**Attack.** This lesson has not been attacked. No second agent has re-derived its proofs or solutions, and no unit is marked `attacked`. The front matter records this.
+**Attack, 10 December 2026.** An independent reviewer examined all 43 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the finite examples, witnesses and exercise calculations. Four mathematical qualifications were made.
+
+1. Exercise 16 refers to non-trivial commutators when it gives order $p$.
+2. Exercise 19 uses a lower bound for general finite groups. Divisibility by $p$ in the cited proof applies to $p$-groups. The order-$21$ example has class sizes $1,3,3,7,7$.
+3. Exercise 20 specifies the non-abelian case of the Dedekind group characterisation.
+4. The upper central series reaches $G$ at its first step if the quotient by the centre is cyclic.
+
+The independent checks include all 144 group isomorphism types of orders 1–32, the named products and quotient witnesses, the dihedral groups $D_n$ with $3 \le n \le 50$, and unitriangular matrices over fields of orders $2$, $3$ and $5$. General results and infinite examples were checked by reasoning. Independent computations are in `lessons/audit/cas/sage/cosets-13.py`.
 
 **Script.** `checks/quotient_by_centre.py` is plain Python. It builds every finite group it uses from its elements ($S_3$, $S_4$, $A_4$, $D_4$ in the labelling of the pair, $D_n$ for $3 \le n \le 30$, $Q_8$, the unitriangular groups over the fields with $2$, $3$ and $5$ elements, a non-abelian group of order $21$, a non-abelian group of order $12$ with a cyclic subgroup of index $2$ other than $D_6$, the group of order $64$ of Exercise 21, and direct products), composes permutations right to left as the lesson does, and computes centres, centralisers, classes and quotients by brute force. It asserts every concrete claim of the units marked `script`: the pair (the eight permutations, the centre, the cosets, the three subgroups $\langle Z, g \rangle$ and their equality with centralisers, the squares, the quaternion products), the example on commuting fractions, the witnesses of the three false statements so marked (including the permutation products and the claims of minimality, checked against the groups of order less than $8$), and the answers to Exercises 1, 2, 3, 4, 6, 7, 10, 11, 17, 20(e) and the four witnesses of Exercise 21.
 

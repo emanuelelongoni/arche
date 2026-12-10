@@ -96,7 +96,7 @@ connections:
     reason: Free groups of different finite ranks are told apart by counting homomorphisms to C_2; statement 3 here is the same count for any finite presentation, with the rank of the exponent-sum matrix subtracted.
 checks:
   scripts: [checks/tietze.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 4, open: 0, note: "Mathematical audit and SageMath checks of presentations, abelian invariants and homomorphism counts."}
 ---
 
 
@@ -110,7 +110,7 @@ For a word $r$ in $X$, a letter $x \in X$ and a word $w$, write $r[x := w]$ for 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-braid-relation-and-cyclic-group-of-order-six check=script -->
+<!-- unit: kind=pair id=grp.free.pair-braid-relation-and-cyclic-group-of-order-six check=attacked,script -->
 **Two pairs of presentations.**
 
 *Case 1: $B = \langle x, y \mid xyx = yxy \rangle$ and $T = \langle a, b \mid a^2 = b^3 \rangle$.* Nothing about the two lists suggests the same group. In $B$, give names to two elements: $a = xyx$ and $b = xy$. Then
@@ -141,7 +141,7 @@ Each step keeps the group, for a reason that can be stated once and for all ([[g
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.free.tietze-transformations check=none -->
+<!-- unit: kind=definition id=grp.free.tietze-transformations check=attacked -->
 **Definition (Tietze moves).** Let $X$ be a set and $R$ a set of words in $X$. Each of the following replaces the pair $(X, R)$ by a pair $(X', R')$; it is called a *Tietze move* (or *Tietze transformation*) from the presentation $\langle X \mid R \rangle$ to the presentation $\langle X' \mid R' \rangle$.
 
 - **(T1) Add a relator.** Let $s$ be a word in $X$ that is a consequence of $R$. Put $X' = X$ and $R' = R \cup \lbrace s \rbrace$.
@@ -153,9 +153,9 @@ The side conditions are part of the moves. In (T2) the relator must follow from 
 
 *The moves come in inverse pairs.* If $(X, R')$ comes from $(X, R)$ by (T1) with $s \notin R$, then $s$ is a consequence of $R = R' \setminus \lbrace s \rbrace$, so (T2) leads back; and (T1) undoes (T2), since the removed relator is a consequence of what remains. If $(X', R')$ comes from $(X, R)$ by (T3), then $z \in X'$, $w$ is a word in $X' \setminus \lbrace z \rbrace = X$, and $z$ occurs in no word of $R$, because these are words in $X$; so (T4) leads back. And (T3) undoes (T4): $z \notin X \setminus \lbrace z \rbrace$ and $w$ is a word in $X \setminus \lbrace z \rbrace$. A move (T1) with $s \in R$ changes nothing and is left out of every count.
 
-Each move changes the set of relators by exactly one word. The moves (T3) and (T4) do not change the deficiency $\lvert X \rvert - \lvert R \rvert$ of a finite presentation; (T1) lowers it by one and (T2) raises it by one.
+Each move that changes the presentation adds or removes exactly one relator. The moves (T3) and (T4) do not change the deficiency $\lvert X \rvert - \lvert R \rvert$ of a finite presentation; (T1) lowers it by one and (T2) raises it by one.
 
-<!-- unit: kind=theorem id=grp.free.tietze-moves-preserve-the-group check=none -->
+<!-- unit: kind=theorem id=grp.free.tietze-moves-preserve-the-group check=attacked -->
 **Theorem (Tietze moves preserve the group).** Let $\langle X' \mid R' \rangle$ be obtained from $\langle X \mid R \rangle$ by one Tietze move. Then there is exactly one isomorphism
 
 $$\tau \colon \langle X \mid R \rangle \to \langle X' \mid R' \rangle \quad \text{with} \quad \tau(\bar x) = \bar x \ \text{ for every } x \in X \cap X' ,$$
@@ -168,7 +168,7 @@ the bar on the left being taken in $\langle X \mid R \rangle$ and on the right i
 
 Call $\tau$ the *move isomorphism*. A finite sequence of moves from $\langle X \mid R \rangle$ to $\langle Y \mid S \rangle$ therefore gives an isomorphism $\langle X \mid R \rangle \to \langle Y \mid S \rangle$, the composite of the move isomorphisms.
 
-<!-- unit: kind=theorem id=grp.free.generator-elimination check=none -->
+<!-- unit: kind=theorem id=grp.free.generator-elimination check=attacked -->
 **Theorem (eliminating a generator).** Let $X$ be a set, $R$ a set of words in $X$, $x \in X$, and $w$ a word in $X \setminus \lbrace x \rbrace$ with $x^{-1} w \in R$. Put
 
 $$R^{\ast} = \lbrace\, r[x := w] : r \in R,\ r \ne x^{-1}w \,\rbrace ,$$
@@ -182,7 +182,7 @@ a set of words in $X \setminus \lbrace x \rbrace$.
 
 In words: a generator that some relator expresses through the others may be struck out, provided it is replaced by that expression in every other relator. A generator that occurs twice or more in every relator in which it occurs cannot be removed in this way ([[grp.free.false-any-generator-in-a-relator-can-be-eliminated]]).
 
-<!-- unit: kind=theorem id=grp.free.tietze check=none -->
+<!-- unit: kind=theorem id=grp.free.tietze check=attacked -->
 **Theorem (Tietze).** Let $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ be finite presentations: $X$, $R$, $Y$, $S$ are finite. The following are equivalent.
 
 1. The groups $\langle X \mid R \rangle$ and $\langle Y \mid S \rangle$ are isomorphic.
@@ -190,16 +190,16 @@ In words: a generator that some relator expresses through the others may be stru
 
 More exactly: for every isomorphism $\theta \colon \langle X \mid R \rangle \to \langle Y \mid S \rangle$ there is a finite sequence of Tietze moves from the first presentation to the second whose move isomorphisms compose to $\theta$.
 
-*What the theorem does not give.* The proof needs the isomorphism $\theta$ before it produces the moves, so it is no method for deciding whether two presentations give isomorphic groups, and it gives no bound on the length of the words the moves introduce (the words that express one set of generators in the other, and the products of conjugates that certify each added relator); the *number* of moves in the proof is fixed by the sizes of the two presentations. Stated without proof: there is no procedure that decides, for every pair of finite presentations, whether the two groups are isomorphic (Adian and Rabin, 1955 to 1958); see [[grp.free.word-problem]]. *Finiteness is needed* for statement 2 as it stands: $\langle a \mid a^2, a^4, a^6, \dots \rangle$ and $\langle a \mid a^2 \rangle$ are the same group ([[grp.free.false-infinitely-many-relators-means-not-finitely-presented]]), but each move changes the set of relators by one word, so after finitely many moves from the first presentation infinitely many relators are still present.
+*What the theorem does not give.* The proof needs the isomorphism $\theta$ before it produces the moves, so it is no method for deciding whether two presentations give isomorphic groups, and it gives no bound on the length of the words the moves introduce (the words that express one set of generators in the other, and the products of conjugates that certify each added relator); the sizes of the two presentations bound the *number* of moves in the proof. Stated without proof: there is no procedure that decides, for every pair of finite presentations, whether the two groups are isomorphic ([undecidability of the isomorphism problem](https://www.cambridge.org/core/books/abs/groups-combinatorics-and-geometry/testing-for-isomorphism-between-finitely-presented-groups/02804DB9558830FD034C477A22CE9F8D)); see [[grp.free.word-problem]]. *Finiteness is needed* for statement 2 as it stands: $\langle a \mid a^2, a^4, a^6, \dots \rangle$ and $\langle a \mid a^2 \rangle$ are the same group ([[grp.free.false-infinitely-many-relators-means-not-finitely-presented]]), but each move changes the set of relators by one word, so after finitely many moves from the first presentation infinitely many relators are still present.
 
-<!-- unit: kind=theorem id=grp.free.finitely-presented-on-any-generators check=none -->
+<!-- unit: kind=theorem id=grp.free.finitely-presented-on-any-generators check=attacked -->
 **Theorem (a finitely presented group needs only finitely many of any relators).** Let $X$ be a finite set and $R$ a set of words in $X$, finite or infinite, and suppose that the group $G = \langle X \mid R \rangle$ is finitely presented, that is, isomorphic to $\langle Y \mid S \rangle$ for some finite $Y$ and $S$. Then there is a finite subset $R_0 \subseteq R$ of which every word in $R$ is a consequence. So $\langle\!\langle R_0 \rangle\!\rangle = \langle\!\langle R \rangle\!\rangle$ and $\langle X \mid R_0 \rangle = \langle X \mid R \rangle$.
 
 So being finitely presented does not depend on the finite generating set chosen: if one finite presentation exists, then on any finite set of generators finitely many of the relations among them already imply all the others. The theorem is also how one shows that a group is *not* finitely presented: exhibit generators $X$, finite in number, and relators $r_1, r_2, \dots$ presenting it, such that for every $n$ some $r_m$ is not a consequence of $r_1, \dots, r_n$. (No such example is proved in this lesson; the lamplighter group of [[grp.free.eg-stated-without-proof]] is one.)
 
 *The hypothesis that $X$ is finite is needed.* $\langle x_1, x_2, \dots \mid x_1, x_2, \dots \rangle$ is the trivial group, which is finitely presented. But for a finite set $R_0$ of these relators, some $x_m$ is not in $R_0$, and sending $x_m \mapsto 1$ and every other generator to $0$ gives a homomorphism $\langle X \mid R_0 \rangle \to \mathbb{Z}$ ([[grp.free.von-dyck]]) under which $\bar x_m \mapsto 1$; so $x_m$ is not a consequence of $R_0$.
 
-<!-- unit: kind=theorem id=grp.free.trefoil-two-presentations check=script -->
+<!-- unit: kind=theorem id=grp.free.trefoil-two-presentations check=attacked,script -->
 **Theorem (two presentations of one group).** Let $B = \langle x, y \mid xyx = yxy \rangle$ and $T = \langle a, b \mid a^2 = b^3 \rangle$, that is, $B = \langle x, y \mid xyx\,y^{-1}x^{-1}y^{-1} \rangle$ and $T = \langle a, b \mid a^2 b^{-3} \rangle$.
 
 1. There is an isomorphism $\theta \colon B \to T$ with $\theta(\bar x) = \bar b^{-1} \bar a$ and $\theta(\bar y) = \bar a^{-1} \bar b^{2}$. Its inverse sends $\bar a \mapsto \bar x \bar y \bar x$ and $\bar b \mapsto \bar x \bar y$. The presentation of $T$ is obtained from that of $B$ by a finite sequence of Tietze moves.
@@ -209,7 +209,7 @@ So being finitely presented does not depend on the finite generating set chosen:
 
 The group $B$ is the braid group on three strands, met as $B_3$ in [[grp.free.false-braid-relations-present-sn]]. It is also the group that topology attaches to the trefoil knot (stated only; nothing here uses it), which is where the name of the unit comes from.
 
-<!-- unit: kind=theorem id=grp.free.invariants-from-presentations check=script -->
+<!-- unit: kind=theorem id=grp.free.invariants-from-presentations check=attacked,script -->
 **Theorem (invariants that can be read off a presentation).**
 
 1. Let $\theta \colon G_1 \to G_2$ be an isomorphism of groups and $H$ any group. Then $f \mapsto f \circ \theta$ is a bijection from $\mathrm{Hom}(G_2, H)$ to $\mathrm{Hom}(G_1, H)$, and it matches the homomorphisms onto $H$ with one another. Also $\theta(G_1') = G_2'$, so $\theta$ induces an isomorphism $G_1/G_1' \cong G_2/G_2'$ of the largest abelian quotients.
@@ -222,7 +222,7 @@ So if two presentations give different numbers of homomorphisms into some finite
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.tietze-moves-preserve-the-group.proof-same-normal-closure-or-inverse-homs of=grp.free.tietze-moves-preserve-the-group check=none -->
+<!-- unit: kind=proof id=grp.free.tietze-moves-preserve-the-group.proof-same-normal-closure-or-inverse-homs of=grp.free.tietze-moves-preserve-the-group check=attacked -->
 **Proof A that the moves preserve the group (equal normal closures; two homomorphisms that undo each other).**
 
 *Idea.* Adding or removing a consequence does not change the normal closure, so the group is literally the same. For a new generator $z = w$, von Dyck's theorem gives a homomorphism in each direction, one forgetting nothing and one sending $z$ to $w$, and they undo each other.
@@ -246,7 +246,7 @@ The composite $\beta \circ \alpha$ fixes each $\bar x^P$, and these generate $P$
 *Uses.* [[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.tietze-moves-preserve-the-group.proof-kernel-of-the-substitution of=grp.free.tietze-moves-preserve-the-group check=none -->
+<!-- unit: kind=proof id=grp.free.tietze-moves-preserve-the-group.proof-kernel-of-the-substitution of=grp.free.tietze-moves-preserve-the-group check=attacked -->
 **Proof B of the case (T3) (the kernel of the substitution $z := w$).**
 
 *Idea.* Substituting $w$ for $z$ is a homomorphism from the free group on $X \cup \lbrace z \rbrace$ onto the free group on $X$. Follow it by the quotient map to $P$ and compute the kernel: it is exactly the normal closure of $R$ and $z^{-1}w$. The first isomorphism theorem then identifies $Q$ with $P$.
@@ -270,7 +270,7 @@ So $K = M$. By [[grp.homs.first-isomorphism]], $f$ induces an isomorphism $\bar 
 
 **The two proofs compared.** Proof A never looks inside the groups: it uses only that homomorphisms out of a presented group are fixed by images of generators that satisfy the relators, and the same argument works wherever von Dyck's theorem does. Proof B works in the free groups and proves more than the isomorphism: it shows that $M = \lbrace u \in F(X') : \psi(u) \in N \rbrace$. So a word in $X \cup \lbrace z \rbrace$ has value $e$ in $Q$ exactly when the word obtained by substituting $w$ for $z$ has value $e$ in $P$. Proof A hides this, although it can be recovered from it (apply $\beta$). Proof B uses the first isomorphism theorem and the description of free groups by reduced words; Proof A needs neither. The ideas are different: A constructs an inverse, B computes a kernel.
 
-<!-- unit: kind=proof id=grp.free.generator-elimination.proof-inverse-homomorphisms-for-any-relator-set of=grp.free.generator-elimination check=none -->
+<!-- unit: kind=proof id=grp.free.generator-elimination.proof-inverse-homomorphisms-for-any-relator-set of=grp.free.generator-elimination check=attacked -->
 **Proof A of generator elimination: statements 1 and 3, for any set of relators.**
 
 *Idea.* In the first group $x$ and $w$ have the same value, so a relator and its substituted form have the same value. That gives homomorphisms both ways by von Dyck's theorem, and they undo each other.
@@ -300,7 +300,7 @@ In each case $x^{-1}w$ is freely equal to a conjugate of $r_0$ or of $r_0^{-1}$,
 *Uses.* [[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]]. Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.generator-elimination.proof-two-tietze-moves of=grp.free.generator-elimination check=none -->
+<!-- unit: kind=proof id=grp.free.generator-elimination.proof-two-tietze-moves of=grp.free.generator-elimination check=attacked -->
 **Proof B of generator elimination: statements 2 and 4, by Tietze moves (and statement 1 again when $R$ is finite).**
 
 *Idea.* Substituting $w$ for $x$ in one relator changes it by a consequence of $x^{-1}w$: add the substituted relator, then remove the original. When every relator has been treated, $x$ occurs only in $x^{-1}w$, and the pair can be removed.
@@ -323,7 +323,7 @@ After these at most $2m$ moves the relators are $R_m = \lbrace x^{-1}w \rbrace \
 
 **The two proofs compared.** They rest on the same observation, equation (1): where $x$ and $w$ have equal values, a word and its substituted form have equal values. Proof A turns it into two homomorphisms, exactly as Proof A of the theorem on moves did for (T3), and so covers infinitely many relators. Proof B turns it into moves, which is what Tietze's theorem needs, but it handles one relator at a time and so covers finite $R$ only. They are two packagings of one idea, not two ideas.
 
-<!-- unit: kind=proof id=grp.free.tietze.proof-pass-through-the-union-presentation of=grp.free.tietze check=none -->
+<!-- unit: kind=proof id=grp.free.tietze.proof-pass-through-the-union-presentation of=grp.free.tietze check=attacked -->
 **Proof of Tietze's theorem.**
 
 *Idea.* Use the isomorphism to express each set of generators through the other. Starting from the first presentation, add the second set of generators with these expressions as definitions; then every relator of the second presentation, and the expression of each first generator through the second, has become a consequence and can be added. The presentation reached contains both, and it is reached in the same way from the second presentation. Go up from one side and come down on the other.
@@ -359,7 +359,7 @@ the same quotient of $F(X \cup Y)$ as $P_1$. The move isomorphisms of Step 2 are
 
 *One proof only.* The writer knows no proof of this theorem with a different idea: every proof passes through a presentation containing both. Where finiteness is used: only to make the number of moves finite. If a move were allowed to add or remove a whole set of relators or of generators at once, the same four steps would join any two presentations of isomorphic groups; this lesson does not use that form.
 
-<!-- unit: kind=proof id=grp.free.finitely-presented-on-any-generators.proof-finitely-many-relators-used-in-the-translation of=grp.free.finitely-presented-on-any-generators check=none -->
+<!-- unit: kind=proof id=grp.free.finitely-presented-on-any-generators.proof-finitely-many-relators-used-in-the-translation of=grp.free.finitely-presented-on-any-generators check=attacked -->
 **Proof of the theorem on finitely presented groups.**
 
 *Idea.* Translate the finite presentation $\langle Y \mid S \rangle$ into the generators $X$: finitely many words in $X$ say "the relators of $S$ hold" and "each $x$ is the right word in the $y$". Each is a consequence of $R$, and each uses only finitely many relators of $R$. Those relators are enough to rebuild the isomorphism.
@@ -389,7 +389,7 @@ Now let $r \in R$. Then $q(\bar r^{G_0}) = \bar r^{G} = e$, so $\bar r^{G_0} = e
 
 *What the proof needed.* Not an abstract isomorphism $\langle X \mid R_0 \rangle \cong \langle X \mid R \rangle$ but injectivity of the natural map $q$; an abstract isomorphism would not show that the remaining relators are consequences ([[x.grp.free.tietze.05]], part (c)). No second proof with a different idea is given; the argument is the "way up" of the proof of Tietze's theorem, stopped when the finitely many words of $T_0$ have been found.
 
-<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-substitute-and-eliminate of=grp.free.trefoil-two-presentations check=script -->
+<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-substitute-and-eliminate of=grp.free.trefoil-two-presentations check=attacked,script -->
 **Proof A of statement 1 of the theorem on $B$ and $T$ (Tietze moves).**
 
 *Idea.* Add the names $a = xyx$ and $b = xy$; derive $a^2 = b^3$ and the expressions of $x$ and $y$; eliminate $x$ and $y$; see that the old relation has become a consequence of the new one.
@@ -425,7 +425,7 @@ Each step is a finite sequence of Tietze moves (for step 4 by statement 2 of [[g
 *Uses.* [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]], [[grp.free.consequence-of-relations]]. Technique: [[tech.change-the-presentation]].
 *Packaging.* Direct; a sequence of moves.
 
-<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-mutually-inverse-homomorphisms of=grp.free.trefoil-two-presentations check=script -->
+<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-mutually-inverse-homomorphisms of=grp.free.trefoil-two-presentations check=attacked,script -->
 **Proof B of statement 1 (two homomorphisms that undo each other).**
 
 *Idea.* The substitutions of the pair define homomorphisms in both directions by von Dyck's theorem, and the composites fix the generators.
@@ -441,7 +441,7 @@ Each step is a finite sequence of Tietze moves (for step 4 by statement 2 of [[g
 
 **The two proofs compared.** They make the same four computations: $a^2 = b^3$ from the braid relation, the braid relation from $a^2 = b^3$, and the two recoveries of the generators. Proof A files them as moves, and its table is what the proof of Tietze's theorem produces from the isomorphism of Proof B, tidied. Proof B is shorter and needs no bookkeeping. Proof A is the one to imitate when the second presentation is not known in advance: one adds names for promising words and watches what the relations become. As with generator elimination, this is one idea in two packagings.
 
-<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-models-in-z-and-s3 of=grp.free.trefoil-two-presentations check=script -->
+<!-- unit: kind=proof id=grp.free.trefoil-two-presentations.proof-models-in-z-and-s3 of=grp.free.trefoil-two-presentations check=attacked,script -->
 **Proof of statements 2, 3 and 4.**
 
 *Idea.* Each property is shown by a homomorphism to a group where it can be computed; the largest abelian quotient is found by simplifying its presentation.
@@ -459,7 +459,7 @@ by $\bar x B' \mapsto \bar x$, $\bar y B' \mapsto \bar y$. In $A$ the generators
 *Uses.* [[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]], [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]], [[tech.change-the-presentation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.invariants-from-presentations.proof-count-solutions-of-the-relators of=grp.free.invariants-from-presentations check=none -->
+<!-- unit: kind=proof id=grp.free.invariants-from-presentations.proof-count-solutions-of-the-relators of=grp.free.invariants-from-presentations check=attacked -->
 **Proof of the theorem on invariants.**
 
 *Idea.* An isomorphism carries homomorphisms to homomorphisms and commutators to commutators. For a presented group the homomorphisms are the solutions of the relators, and into $C_p$ the relators become linear equations over a field.
@@ -475,7 +475,7 @@ by $\bar x B' \mapsto \bar x$, $\bar y B' \mapsto \bar y$. In $A$ the generators
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.free.eg-c2-times-c3-to-c6 check=script -->
+<!-- unit: kind=example id=grp.free.eg-c2-times-c3-to-c6 check=attacked,script -->
 **Example (from $\langle a, b \mid a^2, b^3, aba^{-1}b^{-1} \rangle$ to $\langle c \mid c^6 \rangle$, move by move).** This is Case 2 of the pair. All eight presentations below have order $6$ (the script recomputes each).
 
 1. Start: $\langle a, b \mid a^2,\ b^3,\ aba^{-1}b^{-1} \rangle$.
@@ -487,9 +487,9 @@ by $\bar x B' \mapsto \bar x$, $\bar y B' \mapsto \bar y$. In $A$ the generators
 7. Eliminate $b$ by the relator $b^{-1}c^4$, replacing $b$ by $c^4$: $b^3 \to c^{12}$; $c^3bc^{-3}b^{-1} \to c^3c^4c^{-3}c^{-4}$, whose reduced form is $\epsilon$; $c^2 b \to c^6$. Result: $\langle c \mid c^6,\ c^{12} \rangle$.
 8. (T2): remove $c^{12} = (c^6)^2$, a consequence of $c^6$. Result: $\langle c \mid c^6 \rangle$.
 
-The composite move isomorphism sends $\bar a \mapsto \bar c^3$ and $\bar b \mapsto \bar c^4 = \bar c^{-2}$, and its inverse sends $\bar c \mapsto \bar a \bar b$. Counting single moves: $1 + 3$ in steps 2 to 5; in step 6, two moves for each of the three relators that involve $a$ ($a^2$, the commutator, $c^{-1}ab$), and one (T4), so seven, of which the (T1) for $a^2$ changes nothing because $c^6$ is already present; in step 7, likewise two for each of the three relators involving $b$ and one (T4); and one in step 8.
+The composite move isomorphism sends $\bar a \mapsto \bar c^3$ and $\bar b \mapsto \bar c^4 = \bar c^{-2}$, and its inverse sends $\bar c \mapsto \bar a \bar b$. Counting single moves: $1 + 3$ in steps 2 to 5; in step 6, two moves for each of the three relators that involve $a$ ($a^2$, the commutator, $c^{-1}ab$), and one (T4), so seven, of which the (T1) for $a^2$ changes nothing because $c^6$ is already present; in step 7, two moves each for $b^3$ and the commutator, one (T2) for $c^2b$ because its substituted form $c^6$ is present, one (T4), and one (T2) for the empty relator; and one in step 8.
 
-<!-- unit: kind=example id=grp.free.eg-dihedral-and-quaternion-by-moves check=script -->
+<!-- unit: kind=example id=grp.free.eg-dihedral-and-quaternion-by-moves check=attacked,script -->
 **Example (the two presentations of $D_n$, and two of $Q_8$, joined by moves).**
 
 *$D_n$.* Join $\langle r, s \mid r^n,\ s^2,\ srsr \rangle$ to $\langle u, v \mid u^2,\ v^2,\ (uv)^n \rangle$ ([[grp.free.dihedral-presentation]]), $n \ge 1$.
@@ -504,7 +504,7 @@ The composite sends $\bar r \mapsto \bar u \bar v$, $\bar s \mapsto \bar u$, the
 
 *$Q_8$, same generators.* $\langle a, b \mid a^4,\ a^2b^{-2},\ bab^{-1}a \rangle$ and $\langle a, b \mid a^2b^{-2},\ b^2(ab)^{-2} \rangle$ ([[grp.free.quaternion-presentation]]) have the same generators, so only (T1) and (T2) are needed: the two sets of relators have the same normal closure. From the first set: $a^2 = b^2$ and $bab^{-1} = a^{-1}$ give $(ab)^2 = a\,(bab^{-1})\,b^2 = a\,a^{-1}\,b^2 = b^2$; so $b^2(ab)^{-2}$ is a consequence, and (T1) adds it. From the second set, $a^2 = b^2 = abab$: cancelling $b$ on the right in $b^2 = abab$ gives $b = aba$, so $bab^{-1} = a^{-1}$; and $a^2 = b^2$ commutes with $b$, so $a^2 = b a^2 b^{-1} = (bab^{-1})^2 = a^{-2}$ and $a^4 = e$. So $bab^{-1}a$ and $a^4$ are consequences of $\lbrace a^2b^{-2},\ b^2(ab)^{-2} \rbrace$, and two moves (T2) remove them. Three moves in all.
 
-<!-- unit: kind=example id=grp.free.eg-three-generators-to-q8 check=script -->
+<!-- unit: kind=example id=grp.free.eg-three-generators-to-q8 check=attacked,script -->
 **Example ($\langle a, b, c \mid ab = c,\ bc = a,\ ca = b \rangle$ is $Q_8$).** The relators are $abc^{-1}$, $bca^{-1}$, $cab^{-1}$: each generator is the product of the two before it, cyclically.
 
 1. In $abc^{-1}$ the generator $c$ occurs once. By statement 3 of [[grp.free.generator-elimination]] (with $u = ab$, $v = \epsilon$, $\varepsilon = -1$, so $w = vu = ab$) it can be eliminated: replace $c$ by $ab$ in the other two relators. $bca^{-1} \to b\,ab\,a^{-1}$ and $cab^{-1} \to ab\,a\,b^{-1}$. Result:
@@ -515,7 +515,7 @@ $$\langle a, b \mid bab = a,\ aba = b \rangle .$$
 
 So the group has order $8$, and it is $Q_8$ with $\bar a \mapsto A$, $\bar b \mapsto B$, $\bar c \mapsto AB$ in the notation of [[grp.free.quaternion-presentation]]. The same pattern with four generators gives a cyclic group ([[x.grp.free.tietze.08]]).
 
-<!-- unit: kind=example id=grp.free.eg-telling-apart-by-counting check=script -->
+<!-- unit: kind=example id=grp.free.eg-telling-apart-by-counting check=attacked,script -->
 **Example (telling $\langle a, b \mid a^2, b^2 \rangle$ from $\langle a, b \mid a^2, b^3 \rangle$).** Both groups are infinite, generated by two elements of finite order, and no sequence of moves suggests itself. Count homomorphisms instead ([[grp.free.invariants-from-presentations]]). A homomorphism to $C_2$ or to $C_3$ is a pair of images of $a$ and $b$ satisfying the two relators.
 
 | Target | $\langle a, b \mid a^2, b^2 \rangle$ | $\langle a, b \mid a^2, b^3 \rangle$ |
@@ -525,16 +525,16 @@ So the group has order $8$, and it is $Q_8$ with $\bar a \mapsto A$, $\bar b \ma
 
 The counts differ, so the groups are not isomorphic. By statement 3 of [[grp.free.invariants-from-presentations]] the same numbers come from ranks: the exponent-sum matrices are $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$ and $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$; modulo $2$ their ranks are $0$ and $1$, giving $2^2$ and $2^1$; modulo $3$ their ranks are $2$ and $1$, giving $3^0$ and $3^1$.
 
-<!-- unit: kind=example id=grp.free.eg-a-trivial-group-in-disguise check=script -->
+<!-- unit: kind=example id=grp.free.eg-a-trivial-group-in-disguise check=attacked,script -->
 **Non-example (a presentation that no single obvious move simplifies).** Let $P = \langle a, b \mid aba^{-1} = b^2,\ bab^{-1} = a^2 \rangle$, with relators $r_1 = aba^{-1}b^{-2}$ and $r_2 = bab^{-1}a^{-2}$. Each generator occurs at least twice in each relator, so no generator can be eliminated; neither relator is a consequence of the other, since each one alone presents an infinite group ([[x.grp.free.presentations.05]], part (b), and the same with the letters exchanged), while the two together present a trivial one; and counting homomorphisms to abelian groups shows only that $P$ has no abelian quotient other than the trivial one (the exponent sums give $b = 0$ and $a = 0$). Yet $P$ is trivial ([[x.grp.free.presentations.05]], part (a)). As moves:
 
 1. (T1): add the relator $ba$. It is a consequence: $r_1$ says $aba^{-1}b^{-1} = b$ and $r_2$ says $bab^{-1}a^{-1} = a$; the two left sides are inverse to each other, so $b = a^{-1}$. As a product of conjugates, in the free group, $ba = \big(b\, r_2^{-1}\, b^{-1}\big)\, r_1^{-1}$.
 2. In $ba$ the generator $a$ occurs once: $a = b^{-1}$ (statement 3 of [[grp.free.generator-elimination]]). Eliminate $a$: $r_1 \to b^{-1}\,b\,b\,b^{-2}$, with reduced form $b^{-1}$, and $r_2 \to b\,b^{-1}\,b^{-1}\,b^{2}$, with reduced form $b$. Result: $\langle b \mid b^{-1},\ b \rangle$.
 3. (T2): remove $b^{-1}$, the inverse of the other relator. In the relator $b$ the generator $b$ occurs once, with $u = v = \epsilon$ and $w = \epsilon$: eliminate it. Result: $\langle\ \mid\ \rangle$, the presentation with no generators, of the trivial group.
 
-The derivation is short once found. What the presentation does not offer is any sign of where to start: the move that unlocks it, step 1, *adds* a relator before anything can be removed. This is the general situation. Tietze's theorem promises a sequence of moves whenever two finite presentations give isomorphic groups, but the sequence may have to make the presentation longer before it gets shorter, and nothing in the theorem or its proof bounds by how much. A second presentation of the trivial group, in which the first step is harder to see, is [[x.grp.free.tietze.11]].
+The derivation is short once found. What the presentation does not offer is any sign of where to start: the move that unlocks it, step 1, *adds* a relator before anything can be removed. This is the general situation. Tietze's theorem promises a sequence of moves whenever two finite presentations give isomorphic groups, but the sequence may have to make the presentation longer before it gets shorter, and the relator lengths introduced by the proof have no stated bound. A second presentation of the trivial group, in which the first step is harder to see, is [[x.grp.free.tietze.11]].
 
-<!-- unit: kind=false-statement id=grp.free.false-deficiency-is-an-invariant check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-deficiency-is-an-invariant check=attacked,script -->
 **False: "the number of generators minus the number of relators is the same for all finite presentations of a group."**
 
 *Why it is tempting.* A vector space has a dimension, a free group has a rank, and "generators minus relations" looks like the same kind of count; the moves (T3) and (T4) do leave it unchanged.
@@ -543,7 +543,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* At the moves (T1) and (T2): adding a consequence changes the count of relators and not the group. Only the direction of the failure is free: redundant relators can always be added, so the deficiency can be made as negative as one likes, but it cannot be raised at will. For instance a finite group has no presentation of positive deficiency ([[grp.free.positive-deficiency-infinite]]).
 
-<!-- unit: kind=false-statement id=grp.free.false-remove-all-redundant-relators-at-once check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-remove-all-redundant-relators-at-once check=attacked,script -->
 **False: "if each of several relators is a consequence of the other relators, they may all be removed together."**
 
 *Why it is tempting.* Each removal, taken alone, is a move (T2), and the group does not change under moves.
@@ -552,7 +552,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* (T2) requires the relator to be a consequence of the relators that remain *at the time it is removed*. After $a^{-2}$ has been removed, $a^2$ is the only relator, and it is not a consequence of the empty set: in $\langle a \mid\ \rangle \cong \mathbb{Z}$ it has the value $2 \ne 0$. The second removal is not a move. Exercise 9 hides the same mistake in a longer argument.
 
-<!-- unit: kind=false-statement id=grp.free.false-infinitely-many-relators-means-not-finitely-presented check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-infinitely-many-relators-means-not-finitely-presented check=attacked,script -->
 **False: "a group given by infinitely many relators on finitely many generators is not finitely presented."**
 
 *Why it is tempting.* "Finitely presented" sounds like a property of the presentation one is looking at.
@@ -561,7 +561,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* Finitely presented means that *some* presentation is finite. What is true is [[grp.free.finitely-presented-on-any-generators]]: if the group is finitely presented and the generators are finitely many, then finitely many of the given relators imply the rest, as $a^2$ does here. To prove that a group is not finitely presented one must show that no finite subset of the relators implies the rest.
 
-<!-- unit: kind=false-statement id=grp.free.false-abelianisation-z-means-infinite-cyclic check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-abelianisation-z-means-infinite-cyclic check=attacked,script -->
 **False: "a group whose largest abelian quotient is $\mathbb{Z}$ is infinite cyclic."**
 
 *Why it is tempting.* For an abelian group it is true, the largest abelian quotient being the group itself; and the count of homomorphisms to every $C_p$ is the same as for $\mathbb{Z}$.
@@ -570,7 +570,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* The largest abelian quotient sees only $G/G'$ and forgets $G'$ entirely. Two groups with different largest abelian quotients are different; two groups with the same one may or may not be.
 
-<!-- unit: kind=false-statement id=grp.free.false-any-generator-in-a-relator-can-be-eliminated check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-any-generator-in-a-relator-can-be-eliminated check=attacked,script -->
 **False: "a generator that occurs in a relator can be eliminated by solving the relator for it."**
 
 *Why it is tempting.* In [[grp.free.eg-three-generators-to-q8]] and in the pair, every relation used for an elimination was first solved for one generator; it looks as if any relation can be.
@@ -579,7 +579,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* Solving $a^2 = b^3$ for $a$ would need a square root of $b^3$ expressed as a word in $b$, and there is none: the hypothesis of statement 3 of [[grp.free.generator-elimination]] is that the generator occurs *exactly once* in the relator, and here $a$ occurs twice. With a second relator things can change: in $\langle a, b \mid a^2b^{-3},\ aba^{-1}b^{-1} \rangle$ the element $ab^{-1}$ generates ([[x.grp.free.tietze.03]]), but to see it one must first add a new generator.
 
-<!-- unit: kind=false-statement id=grp.free.false-a-defined-generator-can-always-be-removed check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-a-defined-generator-can-always-be-removed check=attacked,script -->
 **False: "if $z^{-1}w$ is a relator, the generator $z$ and this relator may be struck out."**
 
 *Why it is tempting.* The relator says $z = w$, so $z$ looks superfluous; the conditions on $w$ and on the other relators in (T4) are easy to overlook.
@@ -592,7 +592,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 *Where the argument fails.* (T4) is the reverse of (T3), and (T3) adds a symbol that is new, defined by a word in the old generators, to relators that are words in the old generators. In Proof A of [[grp.free.tietze-moves-preserve-the-group]] the homomorphism $\beta$ sends $z$ to the value of $w$ in the smaller group; if $w$ involves $z$ there is no such value, and if another relator involves $z$ it is not a relator of the smaller presentation at all. The correct procedure when $z$ occurs elsewhere is to substitute first.
 
-<!-- unit: kind=false-statement id=grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic check=attacked,script -->
 **False: "two groups with the same largest abelian quotient and the same number of homomorphisms into $C_2$, $C_3$ and $S_3$ are isomorphic"; and, for infinite groups, the same with all finite groups in place of these three.**
 
 *Why it is tempting.* In [[grp.free.eg-telling-apart-by-counting]] two counts were enough, and it is natural to read agreement of several invariants as evidence of isomorphism.
@@ -605,7 +605,7 @@ The derivation is short once found. What the presentation does not offer is any 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each presentation, remove one generator and name the group.
 
 (a) $\langle a, b, c \mid c^{-1}ab,\ a^2,\ b^2,\ c^2 \rangle$.
@@ -632,7 +632,7 @@ In each part [[grp.free.generator-elimination]] applies.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $G = \langle a, b, c \mid a^2b^2,\ b^3c^3,\ a^6c^{-6} \rangle$. Find the number of homomorphisms from $G$ to $C_p$ for $p = 2, 3, 5, 7$.
 
 <details>
@@ -656,7 +656,7 @@ read modulo $p$. Over the integers the third row is $3$ times the first minus $2
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Name the group $\langle a, b \mid ab = ba,\ a^2 = b^3 \rangle$, and give an element that generates it, as a word in $a$ and $b$.
 
 <details>
@@ -680,7 +680,7 @@ Result: $\langle c \mid\ \rangle \cong \mathbb{Z}$ ([[grp.free.cyclic-and-abelia
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** Show that $\langle a, b \mid aba = bab,\ a^2 \rangle \cong S_3$.
 
 <details>
@@ -704,7 +704,7 @@ Hence $G = \langle a, b \mid a^2,\ b^2,\ (ab)^3 \rangle$, which has order $6$ by
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** True or false? Give a proof or a witness.
 
 (a) If a group has a presentation with $2$ generators and $3$ relators, then it has no presentation with $2$ generators and $1$ relator.
@@ -734,7 +734,7 @@ Hence $G = \langle a, b \mid a^2,\ b^2,\ (ab)^3 \rangle$, which has order $6$ by
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.06 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.06 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 6.** For each pair, decide whether the two presentations define isomorphic groups.
 
 (a) $\langle x, y \mid xyx = yxy \rangle$ and $\langle x, y \mid xyxy = yxyx \rangle$.
@@ -763,7 +763,7 @@ $12 \ne 6$, so the groups are not isomorphic.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.07 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.07 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 7.** In $B = \langle x, y \mid xyx = yxy \rangle$ let $z = (xyx)^2$. Show that $z = (xy)^3$, that $z$ commutes with every element of $B$, and that $z$ has infinite order.
 
 <details>
@@ -783,7 +783,7 @@ Write $a = xyx$ and $b = xy$, elements of $B$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Name the group
 
 $$\langle x_1, x_2, x_3, x_4 \mid x_1x_2 = x_3,\ x_2x_3 = x_4,\ x_3x_4 = x_1,\ x_4x_1 = x_2 \rangle .$$
@@ -806,11 +806,11 @@ Result: $\langle x_1 \mid x_1^{-5} \rangle = \langle x_1 \mid x_1^5 \rangle \con
 
 **Techniques.** [[tech.change-the-presentation]].
 
-**Where else.** [[grp.free.eg-three-generators-to-q8]] is the same pattern with three generators, where the answer is $Q_8$; [[x.grp.free.tietze.01]]. With five generators the same pattern gives $C_{11}$ and with six an infinite group (stated only); the pattern does not predict the answer.
+**Where else.** [[grp.free.eg-three-generators-to-q8]] is the same pattern with three generators, where the answer is $Q_8$; [[x.grp.free.tietze.01]]. With five generators the same pattern gives $C_{11}$ and with six an infinite group ([Fibonacci groups](https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/tlm3.12007)); the pattern does not predict the answer.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.09 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.09 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Here is an argument that $P = \langle a, b \mid a^4,\ b^4,\ a^2b^{-2},\ aba^{-1}b^{-1} \rangle$ is infinite. Exactly one step is wrong. Which, and why? What is the order of $P$?
 
 1. $a^4$ is a consequence of the other three relators: $a^4 = (a^2)^2 = (b^2)^2 = b^4 = e$.
@@ -834,7 +834,7 @@ Steps 1 and 2 are each correct. Step 3 removes both relators on the strength of 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.10 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.10 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The groups $\langle a \mid a^6 \rangle$ and $\langle b, c \mid b^2,\ c^3,\ bcb^{-1}c^{-1} \rangle$ are isomorphic, by an isomorphism sending $\bar a \mapsto \bar b \bar c$. Four of the following six lines, in the right order, are a sequence of Tietze moves (several moves to a line) from the first presentation to the second. Give the order. Two lines do not belong; say why.
 
 - A. Remove the generator $a$ together with the relator $a^{-1}bc$.
@@ -858,7 +858,7 @@ This is the proof of [[grp.free.tietze]] carried out for the given isomorphism $
 
 The order is forced. B needs the generators $b$, $c$, so it follows D. F cannot precede B: without the relators of B, the relator $a^6$ is not a consequence of $b^{-1}a^3$ and $c^{-1}a^4$ (send $a \mapsto 1$, $b \mapsto 3$, $c \mapsto 4$ in $\mathbb{Z}$: these two relators get the value $0$ and $a^6$ the value $6$). A cannot precede F, since before F the generator $a$ occurs in other relators.
 
-*C does not belong*: $a^6$ is not of the form $a^{-1}w$ with $w$ a word not involving $a$, so this is no move (T4); carried out at the start it would turn $C_6$ into the presentation with no generators. *E does not belong*: at every stage the group is cyclic of order $6$, generated by $\bar a$, and $\bar b = \bar a^3 \ne \bar a$ wherever $b$ is present, so $a^{-1}b$ is never a consequence.
+*C does not belong*: $a^6$ is not of the form $a^{-1}w$ with $w$ a word not involving $a$, so this is no move (T4); carried out at the start it would turn $C_6$ into the presentation with no generators. *E does not belong*: at each stage with both symbols present, the group is cyclic of order $6$ with generator $\bar a$ and $\bar b = \bar a^3 \ne \bar a$, so $a^{-1}b$ is never a consequence.
 
 **Techniques.** [[tech.change-the-presentation]].
 
@@ -866,7 +866,7 @@ The order is forced. B needs the generators $b$, $c$, so it follows D. F cannot 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.11 form=fill-step marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.11 form=fill-step marking=judged level=3 check=attacked,script -->
 **Exercise 11.** The following argument shows that $P = \langle a, b \mid aba = bab,\ a^4 = b^5 \rangle$ is the trivial group. Step 2 is missing. Supply it, with its proof.
 
 1. Put $\Delta = aba$, an element of $P$. By the first relation, $\Delta = bab$ as well.
@@ -897,7 +897,7 @@ The same argument shows that $\langle a, b \mid aba = bab,\ a^n = b^{n+1} \rangl
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.12 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.12 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 12.** For $k = 2$, for $k = 3$, and then for every $k \ge 2$, find a presentation of the trivial group with one generator and $k$ relators in which no relator is a consequence of the other $k - 1$.
 
 <details>
@@ -911,11 +911,11 @@ The same argument shows that $\langle a, b \mid aba = bab,\ a^n = b^{n+1} \rangl
 
 **Techniques.** None from the registry: the solution identifies the subgroup of $\mathbb{Z}$ generated by finitely many integers and chooses the integers.
 
-**Where else.** [[x.grp.free.tietze.05]], part (b); [[grp.free.false-deficiency-is-an-invariant]], since these are presentations of one group with deficiencies $0, -1, -2, \dots$ none of which can be improved by a move (T2); [[grp.products.crt]], where the same numbers $N/p_i$ appear.
+**Where else.** [[x.grp.free.tietze.05]], part (b); [[grp.free.false-deficiency-is-an-invariant]], since these are presentations of one group with deficiencies $-1, -2, -3, \dots$ none of which can be improved by a move (T2); [[grp.products.crt]], where the same numbers $N/p_i$ appear.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $X$ be a finite set and $R$ a set of words in $X$ such that $\langle X \mid R \rangle$ is a finite group. Show that there is a finite subset $R_0 \subseteq R$ with $\langle X \mid R_0 \rangle = \langle X \mid R \rangle$.
 
 <details>
@@ -935,7 +935,7 @@ For instance, in $\langle a, b \mid a^2,\ b^2,\ (ab)^3,\ (ab)^6,\ (ab)^9, \dots 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.14 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.14 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 14.** For a word $w$ in $a, b$ and their inverses let $G_w = \langle a, b \mid a^2,\ b^2,\ w \rangle$.
 
 (a) Find $G_w$ for $w = ab$, $aba$, $abab$, $ab^{-1}ab$, $a^3b^3$, $ababab$.
@@ -973,7 +973,7 @@ Likewise $G_w$ does not change when $w$ is replaced by a conjugate or by its inv
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.15 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.15 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 15.** Let $B = \langle x, y \mid xyx = yxy \rangle$.
 
 (a) How many homomorphisms are there from $B$ to $S_3$? How many are onto?
@@ -1004,7 +1004,7 @@ Total $12$. A pair with $\eta = \xi$ has cyclic image; two different transpositi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $m, n \ge 2$, let $d = \gcd(m, n)$, and let $G = \langle a, b \mid a^m = b^n \rangle$.
 
 (a) Show that the largest abelian quotient of $G$ is isomorphic to $C_d \times \mathbb{Z}$.
@@ -1040,7 +1040,7 @@ So $g \circ f$ fixes the generators of $A$. Both composites are identity maps an
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.tietze.17 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.tietze.17 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 17.** Let $G_1$ and $G_2$ be finite groups such that, for every finite group $H$, the number of homomorphisms from $G_1$ to $H$ equals the number of homomorphisms from $G_2$ to $H$. Show that $G_1 \cong G_2$.
 
 <details>
@@ -1058,7 +1058,7 @@ the last sum over the proper subgroups of $K$.
 
 *Conclusion.* Take $K = G_2$. Then $s(G_1, G_2) = s(G_2, G_2) \ge 1$, because the identity map is onto. So there is a homomorphism of $G_1$ onto $G_2$, and $\lvert G_1 \rvert \ge \lvert G_2 \rvert$. By symmetry $\lvert G_2 \rvert \ge \lvert G_1 \rvert$. So the orders are equal, and a map of $G_1$ onto $G_2$ between finite sets of equal size is a bijection: the homomorphism is an isomorphism. $\blacksquare$
 
-The hypothesis was used only for the finitely many groups $H$ that are subgroups of $G_1$ or of $G_2$. The statement fails for infinite groups ([[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]], Witness 2), where the last step, from "onto in both directions" to "isomorphic", is not available.
+The hypothesis was used only for the finitely many groups $H$ that are subgroups of $G_1$ or of $G_2$. The statement fails for infinite groups ([[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]], Witness 2). The equality for finite targets cannot in that case be applied with the groups themselves as targets.
 
 **Techniques.** [[tech.sort-homomorphisms-by-image]], [[tech.compare-sizes-to-force-equality]].
 
@@ -1105,19 +1105,21 @@ The hypothesis was used only for the finitely many groups $H$ that are subgroups
 
 ## Check record
 
-Written on 9 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`.
+**Mathematical audit, 10 December 2026.** Re-derived the moves, generator substitutions, and exercise arguments. Ran the existing Python check and an independent SageMath check for the finite presentations, exponent-sum invariants and homomorphism counts.
 
 **What the script checks.** `checks/tietze.py` runs in under a second and recomputes concrete claims; it proves no general statement. It contains a free-reduction routine, a substitution routine, its own coset enumeration (used only to recompute orders of finite presented groups and to test whether a word has value $e$ in a finite presented group), permutations, and a brute-force count of homomorphisms into small groups. A claim that a word is a consequence in an *infinite* group is asserted through an explicit product of conjugates of relators, checked by free reduction; no claim of infiniteness is asserted from an enumeration that fails to close. It asserts:
 
 - [[grp.free.pair-braid-relation-and-cyclic-group-of-order-six]]: the substitutions of Case 1 (images of $xy$, $xyx$, $yxy$; the two recoveries as free identities) and the orders and substitutions of Case 2.
 - [[grp.free.trefoil-two-presentations]] and its three proofs: the image of the braid relator is $a b^{-3} a$, a conjugate of $a^2b^{-3}$; the image of $a^2b^{-3}$ is a conjugate of the braid relator; both composites are the identity in the free groups; the exponent sums; the permutations in $S_3$; the counts of homomorphisms into $C_2, C_3, C_5, C_7$ and $S_3$ agree for the two presentations.
 - [[grp.free.invariants-from-presentations]], statement 3: the formula against a brute-force count for eight presentations and $p = 2, 3, 5, 7$. Statements 1 and 2 are not checked by the script.
-- [[grp.free.generator-elimination]] and [[grp.free.tietze-moves-preserve-the-group]]: finite instances only (equal orders before and after), and the four free identities in the proof of statement 3 of generator elimination. These units keep `check=none`.
+- [[grp.free.generator-elimination]] and [[grp.free.tietze-moves-preserve-the-group]]: finite instances only (equal orders before and after), and the four free identities in the proof of statement 3 of generator elimination. These units have no `script` mark.
 - The five examples: every presentation in the chains has the stated order; each added relator has value $e$ in the group before it; every substituted relator is the word printed; the certificate $ba = (b r_2^{-1} b^{-1}) r_1^{-1}$.
 - The seven false statements: the orders of the finite witnesses, the counts $4$, $1$, $10$ for $D_4$ and $Q_8$ and $36$ against $28$ into $D_4$. For [[grp.free.false-infinitely-many-relators-means-not-finitely-presented]] only the first seven truncations are checked. Witness 2 of [[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]] (the group $\mathbb{Q}$) is a proof in the text and is not checked by the script.
 - Exercises 1 to 17: every order, count, rank and substituted word in the answers. For Exercise 11 the orders for $n = 2, 3, 4$ and the two identities for $\Delta$ as certificates; for Exercise 14 all words of length at most $6$ (normal form, parity, value in the model of the infinite dihedral group) and the order of $G_w$ by enumeration for all words of length at most $4$ and one word for each further normal form; for Exercise 16 the arithmetic of the two composites and the permutation model for $2 \le m, n \le 6$; for Exercise 17 five pairs of small groups. The general arguments of Exercises 5(c), 5(d), 13 and 17 are not checked by the script; they carry `check=script` because their concrete instances are, and the doubts file says so.
 
-**Units marked `check=none`.** The definition, the theorems [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]], [[grp.free.tietze]], [[grp.free.finitely-presented-on-any-generators]], and all their proofs, and the proof of [[grp.free.invariants-from-presentations]]: these are general arguments with no concrete claim the script could settle.
+**Units without a `script` mark.** The definition, the theorems [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]], [[grp.free.tietze]], [[grp.free.finitely-presented-on-any-generators]], and all their proofs, and the proof of [[grp.free.invariants-from-presentations]]: these are general arguments with no concrete claim the script could settle.
+
+**Objections resolved.** Distinguished the bound on the number of moves from the lengths of substituted relators. Corrected the elementary move count, the range of deficiencies, and the use of finiteness in the homomorphism-count argument. Checked the quoted Fibonacci group and undecidability claims against references.
 
 **Departures from the plan.**
 

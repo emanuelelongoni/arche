@@ -122,7 +122,7 @@ connections:
     reason: For decompositions as a semidirect product the normal factor is not determined up to isomorphism, as D_4 shows with C_4 and V_4.
 checks:
   scripts: [checks/krull_remak_schmidt.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: "2026-12-10 mathematics review with SageMath. Four mathematical corrections."
 ---
 
 # The Krull–Remak–Schmidt theorem
@@ -133,7 +133,7 @@ Throughout, Max-n and Min-n are the ascending and descending chain conditions on
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.series.pair-decompositions-of-v4-and-of-s3-times-s3 check=script -->
+<!-- unit: kind=pair id=grp.series.pair-decompositions-of-v4-and-of-s3-times-s3 check=attacked,script -->
 **Two groups that split into two indecomposable factors: $V_4$ and $S_3 \times S_3$.**
 
 *Case 1: the Klein four-group.* Let $V_4 = \lbrace e, a, b, ab \rbrace$ ([[grp.zoo.v4]]). Its subgroups of order $2$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$. Any two of them meet only in $e$ and their product has four elements, so $V_4$ is the internal direct product of any two of them:
@@ -161,13 +161,13 @@ In $S_3 \times S_3$ more is true: the factors are determined as subgroups. In $V
 
 ## Statements
 
-**Projections.** Let a group $G$ be the internal direct product of normal subgroups $A_1, \dots, A_r$ ($r \ge 1$), so that every $x \in G$ is $x = a_1 a_2 \cdots a_r$ with uniquely determined $a_i \in A_i$, the *components* of $x$ ([[grp.products.internal-product-of-many]]). The *projection onto $A_i$ belonging to the decomposition* is the map $\varepsilon_i : G \to G$, $x \mapsto a_i$. Since $G = A_i \times B_i$, where $B_i$ is the product of the $A_k$ with $k \ne i$, the map $\varepsilon_i$ is the projection $ab \mapsto a$ of that decomposition into two factors. So by part 1 of [[grp.series.direct-factors-and-idempotents]] it is a normal idempotent endomorphism of $G$ with image $A_i$ and kernel $B_i$. It depends on the whole decomposition, not only on $A_i$. For every $x \in G$
+**Projections.** Let a group $G$ be the internal direct product of normal subgroups $A_1, \dots, A_r$ ($r \ge 1$), so that every $x \in G$ is $x = a_1 a_2 \cdots a_r$ with uniquely determined $a_i \in A_i$, the *components* of $x$ ([[grp.products.internal-product-of-many]]). The *projection onto $A_i$ belonging to the decomposition* is the map $\varepsilon_i : G \to G$, $x \mapsto a_i$. Since $G = A_i \times B_i$, where $B_i$ is the product of the $A_k$ with $k \ne i$, the map $\varepsilon_i$ is the projection $ab \mapsto a$ of that decomposition into two factors. So by part 1 of [[grp.series.direct-factors-and-idempotents]] it is a normal idempotent endomorphism of $G$ with image $A_i$ and kernel $B_i$. It depends on $A_i$ and its complement $B_i$. Refining the decomposition of $B_i$ does not change $\varepsilon_i$. For every $x \in G$
 
 $$x = \varepsilon_1(x)\, \varepsilon_2(x) \cdots \varepsilon_r(x) ,$$
 
 and $\varepsilon_i(a) = a$ for $a \in A_i$, while $\varepsilon_i(a) = e$ for $a \in A_k$ with $k \ne i$.
 
-<!-- unit: kind=theorem id=grp.series.sum-of-several-normal-endomorphisms check=none -->
+<!-- unit: kind=theorem id=grp.series.sum-of-several-normal-endomorphisms check=attacked -->
 **Lemma (a sum of several endomorphisms; when it is an automorphism).** Let $H$ be a group and let $f_1, \dots, f_s$ ($s \ge 1$) be endomorphisms of $H$ such that, for all $j \ne k$, every element of $\operatorname{im} f_j$ commutes with every element of $\operatorname{im} f_k$.
 
 1. The map $x \mapsto f_1(x)\, f_2(x) \cdots f_s(x)$ is an endomorphism of $H$, and it does not depend on the order in which the factors are written. It is written $f_1 + \dots + f_s$. If every $f_j$ is normal, then so is $f_1 + \dots + f_s$.
@@ -175,7 +175,7 @@ and $\varepsilon_i(a) = a$ for $a \in A_i$, while $\varepsilon_i(a) = e$ for $a 
 
 For $s = 2$, part 1 is [[grp.series.sum-of-endomorphisms]] and part 2 is [[grp.series.sum-of-nilpotent-normal-endomorphisms]] read through the dichotomy of [[grp.series.indecomposable-normal-endomorphisms]]. Part 1 uses no hypothesis on $H$. In part 2 the hypothesis that $H$ is indecomposable cannot be dropped: the two projections of $V_4 = \langle a \rangle \times \langle b \rangle$ are normal, their sum is the identity, and neither is an automorphism. More than one $f_j$ may be an automorphism: on $C_3$ the identity is the sum of $x \mapsto x^2$ and $x \mapsto x^2$.
 
-<!-- unit: kind=theorem id=grp.series.exchange-property check=none -->
+<!-- unit: kind=theorem id=grp.series.exchange-property check=attacked -->
 **Theorem (the exchange property).**
 
 *Part 1: one factor.* Let $G$ be a group with two direct decompositions
@@ -206,14 +206,14 @@ Where the hypotheses enter in part 1: (a) needs nothing. (b) needs that $H$ is i
 
 In part 2 the decomposition in the display is the first decomposition for $i = 0$ and the second for $i = r$; each step replaces one $H_i$ by one $K_i$ and keeps the product direct.
 
-<!-- unit: kind=theorem id=grp.series.krull-remak-schmidt check=none -->
+<!-- unit: kind=theorem id=grp.series.krull-remak-schmidt check=attacked -->
 **Theorem (Krull–Remak–Schmidt).** Let $G \ne 1$ be a group that satisfies Max-n and Min-n. Then $G$ has a Remak decomposition, and if
 
 $$G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_s$$
 
 are two Remak decompositions of $G$, then $r = s$ and there is a permutation $\sigma$ of $\lbrace 1, \dots, r \rbrace$ with $H_i \cong K_{\sigma(i)}$ for every $i$.
 
-So the number of factors of a Remak decomposition and the isomorphism types of the factors, counted with multiplicity, depend only on $G$. In particular this holds for every finite group and for every group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
+So the number of factors of a Remak decomposition and the isomorphism types of the factors, counted with multiplicity, depend only on $G$. In particular this holds for every non-trivial finite group and for every non-trivial group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
 
 What the theorem does not say:
 
@@ -223,7 +223,7 @@ What the theorem does not say:
 
 Where the hypotheses are used. Existence needs one chain condition ([[grp.series.direct-decomposition-exists]]). In the comparison, both chain conditions are used for one purpose only: each $H_i$ inherits them, so that [[grp.series.sum-of-several-normal-endomorphisms]] applies to the normal endomorphisms of $H_i$. Normality of the subgroups is what makes the projections normal endomorphisms; for decompositions as a semidirect product there is no such theorem ([[grp.series.false-semidirect-decompositions-are-unique]]).
 
-<!-- unit: kind=theorem id=grp.series.central-automorphism check=none -->
+<!-- unit: kind=theorem id=grp.series.central-automorphism check=attacked -->
 **Definition and theorem (central endomorphisms and central automorphisms).** Let $G$ be a group. An endomorphism $f$ of $G$ is *central* if $x^{-1} f(x) \in Z(G)$ for every $x \in G$. A *central automorphism* is an automorphism that is central. The set of central automorphisms of $G$ is written $\operatorname{Aut}_c(G)$.
 
 1. *Central endomorphisms are the maps $\mathrm{id} + z$.* For every homomorphism $z : G \to Z(G)$ the map $\mathrm{id} + z : x \mapsto x\, z(x)$ is a central endomorphism of $G$. Every central endomorphism $f$ is of this form for exactly one $z$, namely $z(x) = x^{-1} f(x)$. Every central endomorphism is a normal endomorphism ([[grp.series.normal-endomorphism]]).
@@ -239,8 +239,8 @@ The correspondence in part 1 is between homomorphisms and central *endomorphisms
 
 Without a chain condition the last sentence of part 4 fails: on $\mathbb{Z}$, with $z$ the identity, $\mathrm{id} + z$ is $x \mapsto 2x$, which is injective and not surjective.
 
-<!-- unit: kind=theorem id=grp.series.remak-decompositions-and-central-automorphisms check=none -->
-**Theorem (two Remak decompositions differ by a central automorphism).** Let $G$ be a group that satisfies Max-n and Min-n.
+<!-- unit: kind=theorem id=grp.series.remak-decompositions-and-central-automorphisms check=attacked -->
+**Theorem (two Remak decompositions differ by a central automorphism).** Let $G \ne 1$ be a group that satisfies Max-n and Min-n.
 
 1. Let $G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_r$ be two Remak decompositions, with projections $\pi_i$ onto $H_i$ and $p_i$ onto $K_i$, and with the $K_i$ numbered as in part 2 of [[grp.series.exchange-property]]. Then
 
@@ -256,7 +256,7 @@ $$|\mathcal{R}(G)| = \frac{|\operatorname{Aut}_c(G)|}{|S|} ,$$
 
 The first sentence of part 2 holds for every group. Part 1 is where the chain conditions are used, through the exchange property, and the transitivity in part 2 and the count in part 3 rest on part 1.
 
-<!-- unit: kind=theorem id=grp.series.unique-decomposition-without-central-automorphisms check=none -->
+<!-- unit: kind=theorem id=grp.series.unique-decomposition-without-central-automorphisms check=attacked -->
 **Theorem (when the factors are unique as subgroups).**
 
 1. *Trivial centre; no chain condition.* Let $G$ be a group with $Z(G) = 1$, and let $G = A \times B$ and $G = K \times M$ be two decompositions of $G$ into two factors. Then
@@ -268,7 +268,7 @@ $$K = (K \cap A) \times (K \cap B) .$$
 
 "Exactly one" and "no other" are meant for decompositions taken as sets of subgroups. Part 1 covers groups that part 2 does not reach, since it assumes no chain condition ([[grp.series.eg-centreless-group-without-chain-conditions]]); part 2 covers groups with non-trivial centre, provided they are equal to their derived subgroup. The hypothesis of part 2 is sufficient and not necessary: $C_4$ has four homomorphisms to its centre and one Remak decomposition. Exercise 11 gives a condition that is necessary and sufficient.
 
-<!-- unit: kind=theorem id=grp.series.cancellation-and-roots check=none -->
+<!-- unit: kind=theorem id=grp.series.cancellation-and-roots check=attacked -->
 **Theorem (cancellation and roots under both chain conditions).** Let $G$, $H$ and $K$ be groups, each of which satisfies Max-n and Min-n.
 
 1. If $G \times H \cong G \times K$, then $H \cong K$.
@@ -278,7 +278,7 @@ The hypotheses can be stated on the products. A product of two groups with Max-n
 
 Without chain conditions part 1 fails ([[grp.series.false-cancellation-in-all-groups]]).
 
-<!-- unit: kind=theorem id=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=none -->
+<!-- unit: kind=theorem id=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=attacked -->
 **Theorem (products of cyclic groups of prime power order).** Let $q_1, \dots, q_a$ and $q'_1, \dots, q'_b$ be prime powers greater than $1$ ($a, b \ge 0$). Then
 
 $$C_{q_1} \times \cdots \times C_{q_a} \;\cong\; C_{q'_1} \times \cdots \times C_{q'_b}$$
@@ -289,7 +289,7 @@ This is the uniqueness half of the classification of finite abelian groups, part
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time of=grp.series.sum-of-several-normal-endomorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time of=grp.series.sum-of-several-normal-endomorphisms check=attacked -->
 **Proof of the lemma on a sum of several endomorphisms.**
 
 *Idea.* Add the summands one at a time. Each partial sum is an endomorphism whose image still commutes with the image of the next summand, so the theorems of the previous lesson on two summands apply at every step.
@@ -305,7 +305,7 @@ So $f_s$ is an automorphism, or $g$ is. In the second case the induction hypothe
 *Uses.* [[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]], [[grp.series.sum-of-nilpotent-normal-endomorphisms]].
 *Packaging.* Induction on the number of summands, twice; inside part 2, a contradiction.
 
-<!-- unit: kind=proof id=grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism of=grp.series.exchange-property check=none -->
+<!-- unit: kind=proof id=grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism of=grp.series.exchange-property check=attacked -->
 **Proof of the exchange property.**
 
 *Idea.* Send $H$ into $K_j$ by one projection and back by the other. These round trips are normal endomorphisms of $H$ which add up to the identity, so one of them is an automorphism. For that $j$, the way out $H \to K_j$ is injective and its image is a direct factor of $K_j$; since $K_j$ is indecomposable the image is all of $K_j$. Then $K_j$ can stand where $H$ stood.
@@ -355,7 +355,7 @@ So $P(r)$ holds: $r \le s$, and $G = K_1 \times \cdots \times K_r$. If $s > r$, 
 
 **A second way to finish Step 6, for finite groups only.** Once $K_j \cap L = 1$ and $K_j \cong H$ are known, the product set $K_j L$ has $|K_j|\,|L| = |H|\,|L| = |G|$ elements, so $K_j L = G$. This is the same step with counting in place of the surjectivity of $\beta$; it is not a second idea, and it does not reach infinite groups.
 
-<!-- unit: kind=proof id=grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time of=grp.series.krull-remak-schmidt check=none -->
+<!-- unit: kind=proof id=grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time of=grp.series.krull-remak-schmidt check=attacked -->
 **Proof of the Krull–Remak–Schmidt theorem.**
 
 *Idea.* Replace the factors of the first decomposition by factors of the second, one at a time, keeping the product direct. Each replacement pairs an $H_i$ with a $K_j$ isomorphic to it. When all the $H_i$ have been replaced, the $K_j$ that were used already give all of $G$, so none is left over.
@@ -367,7 +367,7 @@ A Remak decomposition exists by [[grp.series.direct-decomposition-exists]], sinc
 
 **On a second proof.** The writer knows no proof of the theorem for all groups with Max-n and Min-n that avoids the exchange of one factor at a time. For special classes there are proofs with other ideas, and the lesson gives two: for finite abelian groups, by counting solutions of $x^{p^k} = e$ (Proof B of [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]]); and for groups with trivial centre, by centralisers, where no chain condition is needed and the factors are even unique as subgroups (Proof B of [[grp.series.unique-decomposition-without-central-automorphisms]]).
 
-<!-- unit: kind=proof id=grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate of=grp.series.central-automorphism check=none -->
+<!-- unit: kind=proof id=grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate of=grp.series.central-automorphism check=attacked -->
 **Proof of the theorem on central endomorphisms and automorphisms.**
 
 *Idea.* Apply the map to a conjugate $g x g^{-1}$ in two ways: as a homomorphism, and as a map that commutes with conjugation. The two answers agree exactly when $g^{-1} \alpha(g)$ commutes with every value of the map; for a surjective map that means it is central.
@@ -413,7 +413,7 @@ Now let $G$ satisfy Max-n and Min-n and let $f = \mathrm{id} + z$ be injective. 
 
 Part 2 could also be read off from part 3 of [[grp.series.normal-endomorphism-properties]], which says that an endomorphism $f$ is normal exactly when every $g^{-1} f(g)$ centralises $\operatorname{im} f$; the computation above is that argument for a surjective $f$.
 
-<!-- unit: kind=proof id=grp.series.remak-decompositions-and-central-automorphisms.proof-assemble-the-exchange-isomorphisms of=grp.series.remak-decompositions-and-central-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.remak-decompositions-and-central-automorphisms.proof-assemble-the-exchange-isomorphisms of=grp.series.remak-decompositions-and-central-automorphisms check=attacked -->
 **Proof of the theorem that two Remak decompositions differ by a central automorphism.**
 
 *Idea.* The exchange property provides isomorphisms $H_i \to K_i$ that are restrictions of the projections $p_i$. Put them together factor by factor. The result is a sum of composites of projections, hence a normal endomorphism; it is bijective because it is an isomorphism on each factor; and a normal automorphism is central.
@@ -433,7 +433,7 @@ for $k = 2, \dots, r$. By [[grp.products.internal-product-of-many]] the $\alpha(
 *Uses.* [[grp.series.exchange-property]], [[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.central-automorphism]], [[grp.series.normal-endomorphism-properties]], [[grp.products.internal-product-of-many]], [[grp.actions.orbit-stabiliser]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre of=grp.series.unique-decomposition-without-central-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre of=grp.series.unique-decomposition-without-central-automorphisms check=attacked -->
 **Proof A of the uniqueness theorem (part 2): there is no central automorphism to move the factors.**
 
 *Idea.* Two Remak decompositions differ by a central automorphism, and a central automorphism is $x \mapsto x z(x)$ for a homomorphism $z$ into the centre. If there is no such $z$ except the trivial one, the two decompositions are the same.
@@ -447,7 +447,7 @@ Let $K$ be an indecomposable direct factor of $G$, say $G = K \times M$. If $M =
 *Uses.* [[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors of=grp.series.unique-decomposition-without-central-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors of=grp.series.unique-decomposition-without-central-automorphisms check=attacked -->
 **Proof B of the uniqueness theorem (part 1): each factor is the centraliser of its complement.**
 
 *Idea.* In a group with trivial centre, a direct factor $K$ is recovered from its complement $M$ as the centraliser $C_G(M)$. The components of an element of $K$ in any other decomposition $A \times B$ still commute with $M$, so they lie in $K$. Hence $K$ splits along $A \times B$, and an indecomposable $K$ falls entirely into $A$ or into $B$.
@@ -473,7 +473,7 @@ So every indecomposable direct factor of $G$ is one of the $H_i$. If $K_1, \dots
 
 **Comparing the two.** Proof A rests on the whole chain of this lesson and the last: Fitting's lemma, the theorem on sums, the exchange property and the central automorphism. It needs both chain conditions, and it covers every group with no non-trivial homomorphism to its centre, including groups with non-trivial centre that are equal to their derived subgroup. Proof B uses nothing but commuting elements and Dedekind's law. It needs no chain condition and no endomorphisms, and it shows more for the groups it reaches: in a group with trivial centre *every* direct factor $K$, indecomposable or not, splits as $(K \cap A) \times (K \cap B)$ along any decomposition $A \times B$. It does not reach a group with non-trivial centre, because Step 1 fails there: in $V_4 = \langle a \rangle \times \langle b \rangle$ the centraliser of $\langle b \rangle$ is $V_4$ and not $\langle a \rangle$. Proof B also gives the Krull–Remak–Schmidt theorem itself for groups with trivial centre that have a Remak decomposition, without Fitting's lemma. Proof A is the one that generalises, since it explains the failure of uniqueness in every other group by naming what moves the factors.
 
-<!-- unit: kind=proof id=grp.series.cancellation-and-roots.proof-compare-remak-decompositions of=grp.series.cancellation-and-roots check=none -->
+<!-- unit: kind=proof id=grp.series.cancellation-and-roots.proof-compare-remak-decompositions of=grp.series.cancellation-and-roots check=attacked -->
 **Proof A of cancellation and roots: count the factors of each type.**
 
 *Idea.* By the Krull–Remak–Schmidt theorem a group with both chain conditions has, for each indecomposable group $T$, a well-defined number of factors isomorphic to $T$. These numbers add when a product is formed, and they determine the group up to isomorphism. Cancellation is then subtraction of whole numbers, and taking roots is division.
@@ -491,7 +491,7 @@ So every indecomposable direct factor of $G$ is one of the $H_i$. If $K_1, \dots
 *Uses.* [[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].
 *Packaging.* Direct, from the main theorem.
 
-<!-- unit: kind=proof id=grp.series.cancellation-and-roots.proof-count-homomorphisms of=grp.series.cancellation-and-roots check=none -->
+<!-- unit: kind=proof id=grp.series.cancellation-and-roots.proof-count-homomorphisms of=grp.series.cancellation-and-roots check=attacked -->
 **Proof B of cancellation and roots, for finite groups only: count homomorphisms.**
 
 *Idea.* For a finite test group $T$, the number of homomorphisms from $T$ into a product is the product of the numbers for the factors. So these numbers can be divided, where Proof A subtracted. A finite group is determined by the numbers of homomorphisms it receives.
@@ -503,7 +503,7 @@ This is Proof A of [[grp.products.cancellation]], which is written out there ([[
 
 **Comparing the two.** Proof A needs the Krull–Remak–Schmidt theorem and gives more than the conclusion: it names the factors that $H$ and $K$ share. It works for infinite groups with both chain conditions. Proof B never looks inside the groups and needs none of this lesson, but it counts, so the groups $H$ and $K$ must be finite; it does reach some cases outside Proof A, in which the cancelled group is infinite and receives only finitely many homomorphisms from each finite group, as explained under [[grp.products.cancellation]]. Proof A subtracts multiplicities and Proof B divides counts; the two ideas are different, and each is the same in both parts of the theorem.
 
-<!-- unit: kind=proof id=grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-specialise-the-general-theorem of=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=none -->
+<!-- unit: kind=proof id=grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-specialise-the-general-theorem of=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=attacked -->
 **Proof A of the theorem on products of cyclic groups: apply the general theorem.**
 
 *Idea.* A cyclic group of prime power order is indecomposable, so each side is a Remak decomposition of the same finite group, and the general theorem matches the factors.
@@ -513,7 +513,7 @@ If $a = b$ and the second list is a rearrangement of the first, the two products
 *Uses.* [[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers of=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=none -->
+<!-- unit: kind=proof id=grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers of=grp.series.krull-remak-schmidt-for-finite-abelian-groups check=attacked -->
 **Proof B of the theorem on products of cyclic groups: count the solutions of $x^{p^k} = e$.**
 
 *Idea.* The number of elements $x$ with $x^{p^k} = e$ is the same in isomorphic groups, and in a product of cyclic groups it can be read off from the orders of the factors. Comparing the counts for $p^k$ and $p^{k-1}$ gives the number of factors whose order is divisible by $p^k$.
@@ -531,11 +531,11 @@ An isomorphism $P \to P'$ maps $P[m]$ bijectively onto $P'[m]$ for every $m$. So
 *Uses.* [[grp.abelian.size-of-killed-subgroup]].
 *Packaging.* Direct; a count of an invariant.
 
-**Comparing the two.** Proof A is a three-line consequence of a deep theorem; Proof B is elementary and self-contained, and is the proof given in the cluster on abelian groups ([[grp.abelian.type-of-p-group-unique]]). Proof B shows something Proof A hides: the list of orders can be computed from the group, by counting elements. Proof A shows what Proof B hides: nothing about commutativity is needed for the factors to be determined. Proof B does not generalise to non-abelian groups, where the indecomposable factors are not cyclic and counting elements of each order does not determine the group: $C_4 \times C_4$ and $C_2 \times Q_8$ both have one element of order $1$, three of order $2$ and twelve of order $4$, and they are not isomorphic, since only the first is abelian.
+**Comparing the two.** Proof A is a three-line consequence of a deep theorem; Proof B is elementary and self-contained, and is the proof given in the cluster on abelian groups ([[grp.abelian.type-of-p-group-unique]]). Proof B shows something Proof A hides: the list of orders can be computed from the group, by counting elements. Proof A shows what Proof B hides: nothing about commutativity is needed for the factors to be determined. Proof B does not generalise to non-abelian groups, where indecomposable factors can be non-cyclic and counting elements of each order does not determine the group: $C_4 \times C_4$ and $C_2 \times Q_8$ both have one element of order $1$, three of order $2$ and twelve of order $4$, and they are not isomorphic, since only the first is abelian.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.series.eg-exchange-in-c2-times-c4 check=script -->
+<!-- unit: kind=example id=grp.series.eg-exchange-in-c2-times-c4 check=attacked,script -->
 **Example (the exchange, step by step, in $C_2 \times C_4$).** Let $G = \langle a \rangle \times \langle b \rangle$ with $|a| = 2$ and $|b| = 4$. Besides this decomposition $G$ has the Remak decomposition
 
 $$G = K_1 \times K_2, \qquad K_1 = \langle a b^2 \rangle, \quad K_2 = \langle ab \rangle = \lbrace e,\ ab,\ b^2,\ ab^3 \rbrace ,$$
@@ -556,7 +556,7 @@ which carries $\langle b \rangle$ to $K_2$ and $\langle a \rangle$ to $K_1$.
 
 The example shows why the theorem on sums is needed: the round trips $f_j$ are not all zero or bijective, and one must know that they cannot all be nilpotent.
 
-<!-- unit: kind=example id=grp.series.eg-remak-decompositions-of-three-abelian-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-remak-decompositions-of-three-abelian-groups check=attacked,script -->
 **Example (all Remak decompositions of $V_4$, $C_2 \times C_4$ and $C_6 \times C_2$).**
 
 - $V_4$ has three: the three pairs of subgroups of order $2$ (the pair of this lesson).
@@ -569,7 +569,7 @@ In each group the decompositions have the same types of factors: $C_2, C_2$; the
 - $|\operatorname{Aut}(C_2 \times C_4)| = 8$ ([[grp.products.eg-aut-of-c4-times-c2]]), and the automorphisms keeping $\langle a \rangle$ and $\langle b \rangle$ are $a \mapsto a$, $b \mapsto b^{\pm 1}$: $8/2 = 4$.
 - $|\operatorname{Aut}(C_6 \times C_2)| = 12$, and four automorphisms keep the set $\lbrace \langle c^2 \rangle, \langle c^3 \rangle, \langle d \rangle \rbrace$ (they may exchange $c^3$ and $d$, and may invert $c^2$): $12/4 = 3$.
 
-<!-- unit: kind=example id=grp.series.eg-two-decompositions-of-d6 check=script -->
+<!-- unit: kind=example id=grp.series.eg-two-decompositions-of-d6 check=attacked,script -->
 **Example ($D_6 \cong S_3 \times C_2$: two choices of the factor $S_3$, one of the centre).** Let $D_6 = \langle r, s \rangle$ be the dihedral group of order $12$, with $r^6 = s^2 = e$ and $s r s^{-1} = r^{-1}$. By part 2 of [[grp.series.decomposition-of-dihedral-groups]] it has exactly two decompositions into two factors,
 
 $$D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle = \langle r^2, sr \rangle \times \langle r^3 \rangle ,$$
@@ -582,7 +582,7 @@ $$\theta : \quad r \mapsto r, \qquad s \mapsto s r^3 .$$
 
 $\theta$ fixes $Z$ and carries $\langle r^2, s \rangle$ to $\langle r^2, s r^3 \rangle = \langle r^2, sr \rangle$, because $s r^3 = (sr) r^2$. Part 3 of [[grp.series.remak-decompositions-and-central-automorphisms]] gives the count $2 / 1 = 2$: only the identity keeps the first decomposition.
 
-<!-- unit: kind=example id=grp.series.eg-central-automorphisms-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.series.eg-central-automorphisms-of-small-groups check=attacked,script -->
 **Example (homomorphisms to the centre, and central automorphisms, of some small groups).** For each group the table gives the order of the centre, the number of homomorphisms $z : G \to Z(G)$, and the number of those for which $\mathrm{id} + z$ is an automorphism, which is $|\operatorname{Aut}_c(G)|$.
 
 | $G$ | order of $Z(G)$ | homomorphisms to $Z(G)$ | central automorphisms |
@@ -600,14 +600,14 @@ For the abelian groups the last column is the order of the automorphism group. F
 
 The number of Remak decompositions is not the number of central automorphisms: $D_4$ is indecomposable and has four central automorphisms, each of which maps $D_4$ to itself.
 
-<!-- unit: kind=example id=grp.series.eg-decompositions-unique-as-subgroups check=none -->
+<!-- unit: kind=example id=grp.series.eg-decompositions-unique-as-subgroups check=attacked -->
 **Example ($S_3 \times S_3$, $S_3 \times A_4$ and $A_5 \times A_5$: unique as subgroups).** Each of these groups has trivial centre, since the centre of a product is the product of the centres ([[grp.products.centre-of-product]]) and $S_3$, $A_4$, $A_5$ have trivial centre. Each is finite. The factors shown are indecomposable: $S_3$ and $A_4$ by part 3 of [[grp.series.decomposition-of-dihedral-groups]], and $A_5$ because it is simple ([[grp.permutations.a5-simple]]). So by [[grp.series.unique-decomposition-without-central-automorphisms]] the two coordinate subgroups are the only indecomposable direct factors, and the decomposition shown is the only Remak decomposition. For $A_5 \times A_5$ the second hypothesis of part 2 holds as well: a simple non-abelian group has no abelian quotient other than $1$, and neither has a product of two such groups, since in an abelian quotient of $A_5 \times A_5$ the image of each coordinate subgroup is an abelian quotient of $A_5$, hence trivial, and the two coordinate subgroups generate the group.
 
 The script confirms the statement for $S_3 \times S_3$ and $S_3 \times A_4$ by listing normal subgroups; it does not treat $A_5 \times A_5$, of order $3600$.
 
 A consequence used in the cluster on products: an automorphism of such a group must permute the members of its one Remak decomposition (part 2 of [[grp.series.remak-decompositions-and-central-automorphisms]]), which is how [[grp.products.aut-of-power]] finds the automorphisms of $S_3^n$.
 
-<!-- unit: kind=example id=grp.series.eg-centreless-group-without-chain-conditions check=none -->
+<!-- unit: kind=example id=grp.series.eg-centreless-group-without-chain-conditions check=attacked -->
 **Example (a group without Min-n whose factors are unique: $D_\infty \times D_\infty$).** Let $D_\infty = \langle r, s \rangle$ be the infinite dihedral group ([[grp.zoo.infinite-dihedral]]): $r$ has infinite order, $s^2 = e$ and $s r s^{-1} = r^{-1}$. Its elements are the rotations $r^k$ and the reflections $s r^k$.
 
 - *$D_\infty$ is indecomposable.* Let $N \ne 1$ be a normal subgroup. If $N$ contains a reflection $x = s r^k$, it contains $r x r^{-1} = s r^{k-2}$ and so $x \cdot r x r^{-1} = s r^k s r^{k-2} = r^{-2}$. So $N$ contains a rotation $r^m$ with $m \ne 0$ in every case. Two normal subgroups other than $1$, containing $r^m$ and $r^n$ with $m, n \ne 0$, both contain $r^{mn} \ne e$. By part 1 of [[grp.series.indecomposability-criteria]], $D_\infty$ is indecomposable.
@@ -616,26 +616,26 @@ A consequence used in the cluster on products: an automorphism of such a group m
 
 So $G = D_\infty \times D_\infty$ has trivial centre and does not satisfy Min-n (its quotient $D_\infty$ does not, and Min-n passes to quotients). Part 2 of the uniqueness theorem and the Krull–Remak–Schmidt theorem do not apply to $G$. Part 1 of [[grp.series.unique-decomposition-without-central-automorphisms]] does: the two coordinate subgroups form the only Remak decomposition of $G$.
 
-<!-- unit: kind=example id=grp.series.eg-cancellation-used check=script -->
+<!-- unit: kind=example id=grp.series.eg-cancellation-used check=attacked,script -->
 **Example (cancellation used to identify a group).** Let $G$ be a finite group with $G \times C_2 \cong D_6$. Then $G \cong S_3$: by [[grp.series.eg-two-decompositions-of-d6]], $D_6 \cong S_3 \times C_2$, so $G \times C_2 \cong S_3 \times C_2$, and part 1 of [[grp.series.cancellation-and-roots]] cancels $C_2$. Without the theorem one would argue that $G$ has order $6$ and is not abelian, and then use that $S_3$ is the only non-abelian group of order $6$; cancellation needs no classification.
 
-<!-- unit: kind=example id=grp.series.eg-cancellation-identifies-a-complement check=script -->
+<!-- unit: kind=example id=grp.series.eg-cancellation-identifies-a-complement check=attacked,script -->
 **Example (the eight Remak decompositions of $D_4 \times C_2$).** Let $G = D_4 \times \langle t \rangle$ with $D_4 = \langle r, s \rangle$ ([[grp.zoo.d4]]) and $t^2 = e$. Its centre is $\lbrace e, r^2, t, r^2 t \rbrace$ and its derived subgroup is $\langle r^2 \rangle$.
 
 By the Krull–Remak–Schmidt theorem every Remak decomposition of $G$ is $G = N \times C$ with $N \cong D_4$ and $C \cong C_2$. In such a decomposition $C = \langle c \rangle$ with $c$ central of order $2$, and $N$ has index $2$ and does not contain $c$. Conversely, let $c$ be a central element of order $2$ and $N$ a subgroup of index $2$ with $c \notin N$. Then $N$ and $\langle c \rangle$ are normal, meet only in $e$, and their product has $16$ elements; so $G = N \times \langle c \rangle$. Is this a Remak decomposition, that is, is $N$ indecomposable? Yes, and cancellation shows it without looking at $N$: $N \times C_2 \cong G \cong D_4 \times C_2$, so $N \cong D_4$ by [[grp.series.cancellation-and-roots]].
 
 Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, which kills the derived subgroup; so every subgroup of index $2$ contains $r^2$, and $c$ is $t$ or $r^2 t$. A homomorphism $\varphi : G \to C_2$ is determined by the values at $r$, $s$, $t$, which may be chosen freely, and $\varphi(r^2 t) = \varphi(t)$. For either choice of $c$, the condition $c \notin \ker \varphi$ is that $\varphi(t)$ is not the identity, which leaves $4$ homomorphisms. The condition is the same for both choices of $c$, so there are four subgroups $N$, each of which can be used with $\langle t \rangle$ and with $\langle r^2 t \rangle$. So $G$ has $4 \cdot 2 = 8$ Remak decompositions.
 
-<!-- unit: kind=false-statement id=grp.series.false-factors-are-unique-as-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-factors-are-unique-as-subgroups check=attacked,script -->
 **False: "the indecomposable factors of a finite group are unique as subgroups."**
 
 *Why it is tempting.* The theorem says that the factors are unique up to isomorphism and order, and for many familiar groups ($C_n$, $S_3 \times S_3$) they are unique as subgroups.
 
 *Witness.* $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$, and $\langle b \rangle \ne \langle ab \rangle$. Order $4$ is least: a group of order $1$, $2$ or $3$ is trivial or of prime order, so it has no decomposition or only itself, and $C_4$ is indecomposable.
 
-*Where the tempting argument fails.* The exchange property gives $G = K_j \times L$ and an isomorphism $H \to K_j$; it does not give $H = K_j$. The isomorphism is the restriction of a projection, which moves each element of $H$ by an element of the centre, and in $V_4$ the centre is everything. Only when no homomorphism $G \to Z(G)$ other than the trivial one exists does the argument give equality.
+*Where the tempting argument fails.* The exchange property gives $G = K_j \times L$ and an isomorphism $H \to K_j$; it does not give $H = K_j$. The isomorphism is the restriction of a projection, which moves each element of $H$ by an element of the centre, and in $V_4$ the centre is everything. If the only homomorphism $G \to Z(G)$ is trivial, this argument forces equality. Exercise 11 gives a necessary and sufficient condition for uniqueness of the decomposition under the chain conditions.
 
-<!-- unit: kind=false-statement id=grp.series.false-direct-factor-is-a-product-of-given-factors check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-direct-factor-is-a-product-of-given-factors check=attacked,script -->
 **False: "if $G = H_1 \times \cdots \times H_r$ with indecomposable factors, then every direct factor of $G$ is the product of some of the $H_i$."**
 
 *Why it is tempting.* It is true for the direct factors one sees first, and it is true up to isomorphism (Exercise 18). It is also true as stated when $Z(G) = 1$, by part 1 of [[grp.series.unique-decomposition-without-central-automorphisms]].
@@ -644,7 +644,7 @@ Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, w
 
 *Where the tempting argument fails.* The argument "decompose the direct factor $A$ and its complement, and compare with $H_1, \dots, H_r$" produces a second Remak decomposition, and the theorem then matches its members with the $H_i$ only up to isomorphism.
 
-<!-- unit: kind=false-statement id=grp.series.false-two-decompositions-share-a-factor check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-two-decompositions-share-a-factor check=attacked,script -->
 **False: "any two Remak decompositions of a finite group have a subgroup in common."**
 
 *Why it is tempting.* The exchange property replaces the factors one at a time, so two decompositions seem to be joined by a path along which neighbours share all but one factor; and in $V_4$ any two of the three decompositions do share a subgroup, because they are pairs taken from only three subgroups.
@@ -653,7 +653,7 @@ Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, w
 
 *Where the tempting argument fails.* Neighbours on the path share all but one factor, but the two ends need not share any: in the witness the path is $\lbrace \langle a \rangle, \langle b \rangle \rbrace$, $\lbrace \langle a \rangle, \langle ab \rangle \rbrace$, $\lbrace \langle ab^2 \rangle, \langle ab \rangle \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.series.false-any-isomorphic-factor-can-be-exchanged check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-any-isomorphic-factor-can-be-exchanged check=attacked -->
 **False: "in the exchange property, any $K_j$ that is isomorphic to $H$ can take the place of $H$: if $G = H \times L = K_1 \times \cdots \times K_s$ with all of $H, K_1, \dots, K_s$ indecomposable and $K_j \cong H$, then $G = K_j \times L$."**
 
 *Why it is tempting.* The theorem ends with an isomorphism $H \cong K_j$, and it is easy to remember it as "isomorphic factors are interchangeable".
@@ -662,7 +662,7 @@ Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, w
 
 *Where the tempting argument fails.* Part (c) of the exchange property starts from an index $j$ for which the round trip $f_j = \pi \circ p_j$ is an automorphism of $H$, and an abstract isomorphism $K_j \cong H$ does not provide that. In the witness $p_1(a) = e$, so $f_1$ is the trivial map.
 
-<!-- unit: kind=false-statement id=grp.series.false-every-central-endomorphism-is-an-automorphism check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-every-central-endomorphism-is-an-automorphism check=attacked -->
 **False: "for every homomorphism $z : G \to Z(G)$ the map $x \mapsto x\, z(x)$ is an automorphism of $G$; so the central automorphisms of $G$ correspond to the elements of $\operatorname{Hom}(G, Z(G))$."**
 
 *Why it is tempting.* The map is always an endomorphism, it differs from the identity only by central elements, and for groups such as $D_4$ and $Q_8$ the statement is true.
@@ -671,7 +671,7 @@ Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, w
 
 *Where the tempting argument fails.* The proposed inverse is $x \mapsto x\, z(x)^{-1}$. Composing gives $x \mapsto x\, z(x)^{-1} z(x)\, z(z(x))^{-1} = x\, z(z(x))^{-1}$, which is $x$ only if $z \circ z$ is trivial. That holds when $z$ kills the centre, for example when $Z(G)$ lies in the derived subgroup, and it fails in the witness, where $z \circ z = \mathrm{id}$.
 
-<!-- unit: kind=false-statement id=grp.series.false-cancellation-in-all-groups check=none -->
+<!-- unit: kind=false-statement id=grp.series.false-cancellation-in-all-groups check=attacked -->
 **False: "if $G \times H \cong G \times K$ then $H \cong K$, for all groups."**
 
 *Why it is tempting.* It is true for finite groups and for all groups with Max-n and Min-n ([[grp.series.cancellation-and-roots]]), and it looks like a law of arithmetic.
@@ -680,7 +680,7 @@ Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, w
 
 *Where the tempting argument fails.* Proof A of cancellation uses the numbers $m_T$, which are defined only for groups with both chain conditions, and $G$ satisfies neither: the subgroups of sequences vanishing in the first $m$ places decrease strictly, and the subgroups of sequences vanishing beyond the first $m$ places increase strictly. No such numbers can exist for $G$: additivity would give $m_{\mathbb{Z}}(G) + 1 = m_{\mathbb{Z}}(G)$. Proof B needs finite groups. Both chain conditions fail in this witness at once; the lesson gives no witness in which only one of them fails.
 
-<!-- unit: kind=false-statement id=grp.series.false-semidirect-decompositions-are-unique check=script -->
+<!-- unit: kind=false-statement id=grp.series.false-semidirect-decompositions-are-unique check=attacked,script -->
 **False: "the factors of a decomposition of a finite group as a semidirect product are unique up to isomorphism."**
 
 *Why it is tempting.* A semidirect product is the next thing after a direct product, and for composition series the factors are unique whether or not anything splits ([[grp.series.jordan-holder]]).
@@ -697,7 +697,7 @@ In the first, the normal subgroup is cyclic of order $4$; in the second it is $\
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** List all Remak decompositions, as sets of subgroups, of each of the groups
 
 $$V_4 = \lbrace e, a, b, ab \rbrace, \qquad C_2 \times C_4 = \langle a \rangle \times \langle b \rangle, \qquad C_6 \times C_2 = \langle c \rangle \times \langle d \rangle ,$$
@@ -727,7 +727,7 @@ All three groups are finite, so by [[grp.series.krull-remak-schmidt]] every Rema
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** How many Remak decompositions, as sets of subgroups, has $D_6$? How many has $S_3 \times C_2 \times C_2$?
 
 <details>
@@ -751,7 +751,7 @@ Every choice of $N$ and of $\lbrace C, C' \rbrace$ gives a decomposition: $G = N
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Let $G = H \times L$, let $\pi : G \to H$ be the projection $hl \mapsto h$, and let $K$ be a subgroup of $G$ with $\pi(K) = H$. The following argument shows that $G = KL$. Supply the missing step.
 
 1. Let $g \in G$.
@@ -772,7 +772,7 @@ This is Step 6 in the proof of part 1 (c) of [[grp.series.exchange-property]]. T
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $G$ be a group and, for $g \in G$, let $c_g$ be the inner automorphism $x \mapsto g x g^{-1}$. Prove that $c_g$ is a central automorphism of $G$ if and only if the coset $gZ(G)$ lies in the centre of $G/Z(G)$. Deduce that every inner automorphism of $G$ is central if and only if $G/Z(G)$ is abelian, and that in a group with trivial centre no inner automorphism except the identity is central.
 
 <details>
@@ -794,7 +794,7 @@ The cosets $gZ$ that are central in $G/Z$ form the second term of the upper cent
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For each of the groups $D_4$, $Q_8$, $S_3 \times C_2$ and $C_2 \times C_4$, find the number of homomorphisms from the group to its centre and the number of central automorphisms.
 
 <details>
@@ -818,7 +818,7 @@ By parts 1 and 4 of [[grp.series.central-automorphism]], the central automorphis
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.06 form=prove marking=judged level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.06 form=prove marking=judged level=1 check=attacked -->
 **Exercise 6.** Let $G$ be any group, with no chain condition assumed, and suppose that $G = H \times K$ and $G = H \times L$ with the same subgroup $H$. Prove that $K \cong L$. Show by an example that $K$ and $L$ need not be equal. Why does this not prove that $G = H \times K = H' \times L$ with $H \cong H'$ implies $K \cong L$?
 
 <details>
@@ -836,7 +836,7 @@ If $H$ and $H'$ are only isomorphic, the quotients $G/H$ and $G/H'$ are quotient
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.07 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.07 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 7.** True or false?
 
 - (a) $C_2 \times D_4 \cong C_2 \times Q_8$.
@@ -855,7 +855,7 @@ If $H$ and $H'$ are only isomorphic, the quotients $G/H$ and $G/H'$ are quotient
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** For $T = C_2$, $T = C_4$ and $T = V_4$, find the number of homomorphisms from $T$ to $C_2 \times D_4$ and from $T$ to $C_2 \times Q_8$. Which of the three test groups tell the two groups apart?
 
 <details>
@@ -889,7 +889,7 @@ By [[grp.products.hom-counts-determine-group]], two finite groups that are not i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.09 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.09 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 9.** True or false? Give a proof or a witness.
 
 - (a) A finite group has only finitely many Remak decompositions.
@@ -924,7 +924,7 @@ because the central elements $z(x), z(y)$ can be moved together and cancel. (Equ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G \ne 1$ be a finite group with a Remak decomposition $G = H_1 \times \cdots \times H_r$.
 
 - (a) Prove that $r$ is at most the length of a chief series of $G$.
@@ -953,7 +953,7 @@ So $r = n$ exactly when every $H_i$ is simple.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.11 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.11 form=prove marking=judged level=3 check=attacked -->
 **Exercise 11.** Let $G \ne 1$ be a group that satisfies Max-n and Min-n, with a Remak decomposition $G = H_1 \times \cdots \times H_r$. Prove that the following are equivalent.
 
 - (i) $G$ has no other Remak decomposition (as a set of subgroups).
@@ -984,7 +984,7 @@ and in the same way $\theta'(\theta(x)) = x$. So $\theta$ is an automorphism. By
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.12 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.12 form=explore marking=judged level=3 check=attacked -->
 **Exercise 12.** This exercise is about finite abelian groups.
 
 - (a) Count the Remak decompositions of $C_p \times C_p$ for $p = 2$, $3$ and $5$.
@@ -1018,7 +1018,7 @@ It is a different one. $\langle xy \rangle \ne \langle x \rangle$, since otherwi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.13 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.13 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 13.** The following argument claims to prove that the two members of a Remak decomposition of a finite group are unique as subgroups. Exactly one step is wrong. Which, and why?
 
 *Claim.* Let $G$ be a finite group with Remak decompositions $G = H_1 \times H_2 = K_1 \times K_2$. Then $\lbrace H_1, H_2 \rbrace = \lbrace K_1, K_2 \rbrace$.
@@ -1045,7 +1045,7 @@ The claim itself is false, with the same witness. What is true is that the proje
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.14 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.14 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Find, or show that none exists:
 
 - (a) a finite group with exactly two Remak decompositions (as sets of subgroups);
@@ -1067,7 +1067,7 @@ The claim itself is false, with the same witness. What is true is that the proje
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.15 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.15 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 15.** Let $H \ne 1$ and $K$ be groups with $K$ indecomposable, and let $\alpha : H \to K$ and $\beta : K \to H$ be homomorphisms such that $\beta \circ \alpha$ is an automorphism of $H$ and $\alpha(H)$ is a normal subgroup of $K$. The lines below, put in the right order, prove that $\alpha$ and $\beta$ are isomorphisms. Two of the lines do not belong to the proof. Give the order of the other five.
 
 - (A) Hence $k = \alpha(h) \cdot \alpha(h)^{-1} k$ lies in $\alpha(H) \ker \beta$; so $K = \alpha(H) \ker \beta$.
@@ -1093,7 +1093,7 @@ This is Steps 1 to 5 of the proof of part 1 (c) of [[grp.series.exchange-propert
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G$ be a group whose centre is contained in its derived subgroup $G'$. No chain condition is assumed.
 
 - (a) Prove that $\mathrm{id} + z$ is an automorphism of $G$ for every homomorphism $z : G \to Z(G)$.
@@ -1121,7 +1121,7 @@ The set $\operatorname{Hom}(G, Z(G))$ is an abelian group under the pointwise pr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.17 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.17 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 17.** Sort the four groups
 
 $$C_4 \times C_6, \qquad C_2 \times C_{12}, \qquad C_{24}, \qquad C_2 \times C_2 \times C_6$$
@@ -1145,7 +1145,7 @@ By [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]] two such product
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.18 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.18 form=prove marking=judged level=2 check=attacked -->
 **Exercise 18.** Let $G \ne 1$ be a group that satisfies Max-n and Min-n, with a Remak decomposition $G = H_1 \times \cdots \times H_r$.
 
 - (a) Prove that every direct factor $A$ of $G$ is isomorphic to the direct product of the $H_i$ with $i$ in some subset $I$ of $\lbrace 1, \dots, r \rbrace$. (For $I$ empty the product is the trivial group.)
@@ -1167,7 +1167,7 @@ By [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]] two such product
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.19 form=compute marking=rule level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.series.krull-remak-schmidt.19 form=compute marking=rule level=4 check=attacked -->
 **Exercise 19.** Let $a, b \ge 0$ with $a + b \ge 1$, and let $G = S_3^{\,a} \times C_2^{\,b}$ be the direct product of $a$ copies of $S_3$ and $b$ copies of $C_2$. Find the number of central automorphisms of $G$ and the number of Remak decompositions of $G$ (as sets of subgroups), as formulas in $a$ and $b$.
 
 <details>
@@ -1235,7 +1235,7 @@ Exercises 1, 3 and 18 use no registry technique.
 
 ## Check record
 
-Written 9 December 2026. **Not yet attacked:** no second agent has read this lesson, and nothing in it has been read by a mathematician. Units are marked `check=none`, or `check=script` where the script asserts their concrete claims; no unit is marked attacked. The writer's doubts are in `notes/13-krull-remak-schmidt.writer.md`.
+Written 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the exchange and uniqueness arguments. SageMath/GAP independently enumerates finite Remak decompositions and central automorphisms in `lessons/audit/cas/sage/krull_remak_schmidt.py`, including the decomposition of $A_5 \times A_5$. Corrected the dependence of projections on complements, the scope of the non-trivial-group statements, and two overstatements about uniqueness and non-cyclic factors.
 
 **Script.** `checks/krull_remak_schmidt.py` is plain Python with its own permutation arithmetic. It finds all normal subgroups of a finite group as joins of normal closures of elements, all Remak decompositions by splitting recursively into complementary normal subgroups, and all homomorphisms by trying every assignment of images to a generating set. It asserts:
 
@@ -1252,7 +1252,7 @@ Written 9 December 2026. **Not yet attacked:** no second agent has read this les
 - Exercise 11: the criterion, in each of the $24$ groups;
 - [[grp.series.central-automorphism]], parts 1, 2 and 4, in twelve groups; Exercise 4 in six groups; Exercise 9 (d) in five; Exercise 12 (a) for $p = 2, 3, 5$ and the value $28$ for $C_2^3$; Exercise 16 for $D_4$ and $Q_8$; Exercise 19 for seven pairs $(a, b)$; the counting formula of Proof B for abelian groups on eight lists of orders, and the remark on $C_4 \times C_4$ and $C_2 \times Q_8$.
 
-Nothing about an infinite group is tested: the examples on $D_\infty \times D_\infty$ and on the direct sum of copies of $\mathbb{Z}$, and the remark on $\mathbb{Z}$ under the theorem on central automorphisms, are argued in the text only. $A_5 \times A_5$ is not tested.
+Nothing about an infinite group is tested: the examples on $D_\infty \times D_\infty$ and on the direct sum of copies of $\mathbb{Z}$, and the remark on $\mathbb{Z}$ under the theorem on central automorphisms, are argued in the text only. The original Python script does not test $A_5 \times A_5$; the SageMath script does.
 
 **Departures from the plan.**
 

@@ -84,7 +84,7 @@ connections:
     reason: One proof that the units mod p form a cyclic group takes an element of largest order and uses the lcm construction to show that its order is a multiple of every other order.
 checks:
   scripts: [checks/coprime_orders.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Products of commuting elements, coprime orders and torsion
@@ -101,7 +101,7 @@ Five facts about integers are used without proof, and are cited by these names.
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-sums-mod-12-and-a-product-in-s3 check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-sums-mod-12-and-a-product-in-s3 check=attacked,script -->
 **Orders of sums mod $12$, and of one product in $S_3$.**
 
 *Case 1: the residues mod $12$ under addition.* The order of a residue $k$ is $12 / \gcd(12, k)$ ([[grp.foundations.eg-orders-of-residues-mod-12]]). Take two pairs of residues.
@@ -118,7 +118,7 @@ Five facts about integers are used without proof, and are cited by these names.
 
 Only the first instance gives the product of the orders. It has two properties together: the two elements commute, and their orders are coprime.
 
-The third instance has coprime orders $2$ and $3$, but $ab \ne ba$. The argument one would like to make, $(ab)^k = a^k b^k$, is not available: here $(ab)^2 = e$ while $a^2 b^2 = b^2 = (1\,3\,2) \ne e$. Without commutativity the orders of $a$ and $b$ say nothing about the order of $ab$ ([[grp.foundations.false-order-of-product-divides-lcm]], [[grp.foundations.false-product-of-finite-orders-finite]]).
+The third instance has coprime orders $2$ and $3$, but $ab \ne ba$. The argument one would like to make, $(ab)^k = a^k b^k$, is not available: here $(ab)^2 = e$ while $a^2 b^2 = b^2 = (1\,3\,2) \ne e$. Without commutativity, the order of $ab$ need not be finite, and even when it is finite it need not divide the least common multiple of the two orders ([[grp.foundations.false-order-of-product-divides-lcm]], [[grp.foundations.false-product-of-finite-orders-finite]]).
 
 The second instance has commuting elements, but the orders $6$ and $6$ are not coprime, and the two elements are inverse to one another. For commuting elements $(ab)^k = a^k b^k$ does hold, so $(ab)^6 = e$ and the order of the product divides $6$; how far below $6$ it can fall depends on how much the powers of $a$ and the powers of $b$ have in common. Here $10 = 5 \cdot 2$ is itself a multiple of $2$, and the two residues have the same multiples.
 
@@ -128,7 +128,7 @@ The general facts are the theorem on coprime orders ([[grp.foundations.commuting
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.foundations.commuting-coprime-orders check=none -->
+<!-- unit: kind=theorem id=grp.foundations.commuting-coprime-orders check=attacked -->
 **Theorem (commuting elements of coprime orders).** Let $a, b \in G$ with $ab = ba$, of finite orders $m = |a|$ and $n = |b|$, and suppose $\gcd(m, n) = 1$. Then:
 
 1. $|ab| = mn$;
@@ -137,14 +137,14 @@ The general facts are the theorem on coprime orders ([[grp.foundations.commuting
 
 Both hypotheses are needed. Without $ab = ba$ the conclusion fails in $S_3$ ([[grp.foundations.false-coprime-orders-without-commuting]]); the hypothesis is used at one step of each proof, to write $(ab)^k = a^k b^k$. Without coprimality part 1 always fails: commuting elements whose orders are not coprime never have a product of order $mn$ ([[grp.foundations.false-factorisation-without-coprimality]]). Part 2 is proved inside Proof A and part 3 inside Proof C.
 
-<!-- unit: kind=theorem id=grp.foundations.pairwise-coprime-orders-product check=none -->
+<!-- unit: kind=theorem id=grp.foundations.pairwise-coprime-orders-product check=attacked -->
 **Corollary (several commuting elements of pairwise coprime orders).** Let $r \ge 1$ and let $a_1, \dots, a_r \in G$ commute in pairs, with finite orders $n_1, \dots, n_r$ that are coprime in pairs: $\gcd(n_i, n_j) = 1$ for $i \ne j$. Then
 
 $$|a_1 a_2 \cdots a_r| = n_1 n_2 \cdots n_r .$$
 
 Coprime in pairs is more than having no common divisor of all the $n_i$ together: $2, 3, 2$ have greatest common divisor $1$, and in $\mathbb{Z}/6$ the residues $3, 2, 3$, of orders $2, 3, 2$, add up to $8 = 2$, of order $3$ and not $12$.
 
-<!-- unit: kind=theorem id=grp.foundations.order-of-commuting-product check=none -->
+<!-- unit: kind=theorem id=grp.foundations.order-of-commuting-product check=attacked -->
 **Theorem (the order of a product of two commuting elements).** Let $a, b \in G$ with $ab = ba$, of finite orders $m = |a|$ and $n = |b|$. Put $L = \operatorname{lcm}(m, n)$ and $d = \gcd(m, n)$, let $C = \langle a \rangle \cap \langle b \rangle$ be the set of elements that are both a power of $a$ and a power of $b$, and let $c = |C|$. Then:
 
 1. $ab$ has finite order, and $|ab|$ divides $L$;
@@ -156,7 +156,7 @@ So $|ab|$ is one of the multiples of $L/d$ that divide $L$. Since $c$ divides $d
 
 Parts 2 and 3 are lower bounds and part 1 an upper bound; none of them is a formula for $|ab|$. In $\mathbb{Z}/12$ the residues $2$ and $2$ have $L/d = L/c = 1$ and $L = 6$, and their sum has order $3$. The converse of part 4 is false ([[grp.foundations.false-order-lcm-forces-trivial-intersection]]), and the conclusion $|ab| = L$ fails for some commuting pairs ([[grp.foundations.false-commuting-product-order-is-lcm]]). Exercise 20 limits the primes that can divide $L / |ab|$.
 
-<!-- unit: kind=theorem id=grp.foundations.coprime-factorisation check=none -->
+<!-- unit: kind=theorem id=grp.foundations.coprime-factorisation check=attacked -->
 **Theorem (splitting an element of order $mn$ with $m$, $n$ coprime).** Let $g \in G$ have finite order $mn$, where $m, n \ge 1$ and $\gcd(m, n) = 1$. Then there is exactly one pair $(x, y)$ of elements of $G$ with
 
 $$g = xy, \qquad xy = yx, \qquad |x| = m, \qquad |y| = n .$$
@@ -167,7 +167,7 @@ $$x = g^{vn}, \qquad y = g^{um} .$$
 
 The exponents are $vn$ and $um$, not $n$ and $m$: the product $g^n g^m = g^{m+n}$ is not $g$ unless $m = 1$ or $n = 1$ (Exercise 5). Uniqueness is among commuting pairs; a non-commuting pair with the same orders and the same product can exist ([[grp.foundations.false-factorisation-unique-without-commuting]]). Coprimality cannot be dropped: an element of order $4$ is not a product of two commuting elements of order $2$ ([[grp.foundations.false-factorisation-without-coprimality]]). Together with [[grp.foundations.commuting-coprime-orders]] the theorem says that $(x, y) \mapsto xy$ is a bijection from the commuting pairs with $|x| = m$, $|y| = n$ onto the elements of order $mn$.
 
-<!-- unit: kind=theorem id=grp.foundations.primary-factorisation-of-element check=none -->
+<!-- unit: kind=theorem id=grp.foundations.primary-factorisation-of-element check=attacked -->
 **Corollary (the factors of prime power order of an element).** Let $g \in G$ have finite order $N = q_1 q_2 \cdots q_r$, where $r \ge 1$ and $q_1, \dots, q_r \ge 1$ are coprime in pairs. Then there is exactly one $r$-tuple $(x_1, \dots, x_r)$ of elements of $G$ that commute in pairs, with
 
 $$g = x_1 x_2 \cdots x_r \qquad \text{and} \qquad |x_i| = q_i \text{ for every } i .$$
@@ -176,7 +176,7 @@ Each $x_i$ is a power of $g$: $x_i = g^{e_i}$ for any integer $e_i$ with $e_i \e
 
 The main case: if $N = p_1^{k_1} \cdots p_r^{k_r}$ with distinct primes $p_i$ and every $k_i \ge 1$, take $q_i = p_i^{k_i}$. Then $g$ is in exactly one way a product of pairwise commuting elements of orders $p_1^{k_1}, \dots, p_r^{k_r}$; the factor $x_i$ is called the *$p_i$-part* of $g$. For $N = 30$ the exponents are $15, 10, 6$ ([[grp.foundations.eg-order-30-split-into-three-factors]]).
 
-<!-- unit: kind=theorem id=grp.foundations.element-of-lcm-order check=none -->
+<!-- unit: kind=theorem id=grp.foundations.element-of-lcm-order check=attacked -->
 **Theorem (an element of order $\operatorname{lcm}(m, n)$).** Let $a, b \in G$ with $ab = ba$, of finite orders $m$ and $n$. Then some product of a power of $a$ and a power of $b$ has order $\operatorname{lcm}(m, n)$. One such product is found as follows. Let
 
 $$m' = \prod_{p \,:\, v_p(m) \ge v_p(n)} p^{v_p(m)}, \qquad n' = \prod_{p \,:\, v_p(m) < v_p(n)} p^{v_p(n)},$$
@@ -187,7 +187,7 @@ $$\left| a^{m/m'}\, b^{n/n'} \right| = \operatorname{lcm}(m, n) .$$
 
 In words: each prime is given to whichever of $m$ and $n$ contains it to the higher power (to $m$ in a tie), and each of $a$, $b$ is cut down to the part of its order made of its own primes. The product $ab$ itself need not have order $\operatorname{lcm}(m, n)$ ([[grp.foundations.false-commuting-product-order-is-lcm]]). The simpler choice $m' = m$, $n' = n / \gcd(m, n)$ is not always coprime: for $m = 2$, $n = 4$ it gives $2$ and $2$. The same lemma is stated in the abelian cluster as [[grp.abelian.element-of-lcm-order]].
 
-<!-- unit: kind=definition id=grp.foundations.mixed-group check=none -->
+<!-- unit: kind=definition id=grp.foundations.mixed-group check=attacked -->
 **Definition (the torsion elements of a group; mixed groups).** Recall from [[grp.foundations.torsion]] that an element of finite order is a *torsion element*, that a *torsion group* is one in which every element has finite order, and that a group is *torsion-free* if $e$ is its only element of finite order. For a group $G$ write
 
 $$T(G) = \lbrace x \in G : x \text{ has finite order} \rbrace$$
@@ -202,12 +202,12 @@ Three properties of $T(G)$ hold in every group, with their reasons.
 
 So in an abelian group $T(G)$ is a subgroup (Exercise 11; it is the torsion subgroup of [[grp.abelian.torsion-subgroup]]). In general it is not ([[grp.foundations.false-torsion-elements-form-subgroup]]).
 
-<!-- unit: kind=definition id=grp.foundations.exponent-of-group check=none -->
+<!-- unit: kind=definition id=grp.foundations.exponent-of-group check=attacked -->
 **Definition (the exponent of a group).** Let $G$ be a group. If there is an integer $n \ge 1$ with $x^n = e$ for every $x \in G$, then $G$ has *finite exponent*, and the least such $n$ is the *exponent* of $G$, written $\exp(G)$. If there is no such $n$, then $G$ has *infinite exponent*.
 
 The word is the one used for a single element in [[grp.foundations.order-of-element]], where an exponent of $g$ is any integer $k$ with $g^k = e$: the exponent of $G$ is the least positive integer that is an exponent of every element of $G$ at once. The trivial group has exponent $1$ and is the only group that does. The same definition, with the same convention for infinite exponent, is [[grp.abelian.exponent-of-a-group]]. A group of finite exponent is a torsion group; the converse is false ([[grp.foundations.false-torsion-group-finite-exponent]]). A group of finite exponent need not be finite ([[grp.foundations.eg-zero-one-sequences]], of exponent $2$).
 
-<!-- unit: kind=theorem id=grp.foundations.exponent-and-element-orders check=none -->
+<!-- unit: kind=theorem id=grp.foundations.exponent-and-element-orders check=attacked -->
 **Theorem (the exponent and the orders of the elements).** Let $G$ be a group.
 
 1. Suppose $G$ has finite exponent $n = \exp(G)$. Then for every integer $k$: $x^k = e$ for all $x \in G$ if and only if $n$ divides $k$. In particular the order of every element of $G$ is finite and divides $n$.
@@ -225,7 +225,7 @@ $$(ab)^k = a^k b^k \quad \text{for every integer } k . \qquad (\ast)$$
 
 Since $a^{mn} = (a^m)^n = e$ and $b^{mn} = (b^n)^m = e$ ([[grp.foundations.laws-of-exponents]]), $(\ast)$ gives $(ab)^{mn} = e$. So $ab$ has finite order, and by the criterion of [[grp.foundations.order-of-element]] its order divides $mn$. What the three proofs do differently is to show that $mn$ divides the order.
 
-<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-powers-meet-trivially of=grp.foundations.commuting-coprime-orders check=none -->
+<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-powers-meet-trivially of=grp.foundations.commuting-coprime-orders check=attacked -->
 **Proof A of the theorem on coprime orders: the powers of $a$ and the powers of $b$ share only $e$.**
 
 *Idea.* If $(ab)^k = e$ then $a^k = b^{-k}$ is at once a power of $a$ and a power of $b$. The order of such an element divides both $m$ and $n$, so it is $1$.
@@ -237,7 +237,7 @@ Since $a^{mn} = (a^m)^n = e$ and $b^{mn} = (b^n)^m = e$ ([[grp.foundations.laws-
 *Uses.* [[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]; the fact that coprime divisors multiply.
 *Packaging.* Direct. The technique is [[tech.squeeze-by-coprime-divisibility]]: one number, the order of $z$, divides two coprime numbers.
 
-<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor of=grp.foundations.commuting-coprime-orders check=none -->
+<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor of=grp.foundations.commuting-coprime-orders check=attacked -->
 **Proof B of part 1: raise to the $n$-th power to remove $b$.**
 
 *Idea.* Raising $(ab)^k = e$ to the power $n$ kills the factor $b$ and leaves $a^{kn} = e$. So $m$ divides $kn$, and, being coprime to $n$, divides $k$.
@@ -251,7 +251,7 @@ By the criterion of [[grp.foundations.order-of-element]], $m$ divides $kn$. Sinc
 *Uses.* [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]]; Euclid's lemma and the fact that coprime divisors multiply.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors of=grp.foundations.commuting-coprime-orders check=none -->
+<!-- unit: kind=proof id=grp.foundations.commuting-coprime-orders.proof-bezout-recovers-the-factors of=grp.foundations.commuting-coprime-orders check=attacked -->
 **Proof C of parts 1 and 3: $a$ and $b$ are powers of $ab$.**
 
 *Idea.* With $um + vn = 1$, the power $(ab)^{vn}$ kills $b$ and leaves $a^{vn} = a^{1 - um} = a$. So $a$ is a power of $ab$, and the order of a power divides the order of the element.
@@ -269,7 +269,7 @@ and in the same way $(ab)^{um} = a^{um} b^{um} = b^{um} = b^{1 - vn} = b$. This 
 
 **Comparing the three proofs.** Each uses $ab = ba$ exactly once, in $(\ast)$, and each uses coprimality once more than the fact that coprime divisors multiply: Proof A to conclude that an element whose order divides $m$ and $n$ is $e$, Proof B in Euclid's lemma, Proof C in Bézout's identity. Proof A isolates the reason, $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, and that is the form which survives when the orders are not coprime: part 4 of [[grp.foundations.order-of-commuting-product]] has the same proof with "$C = \lbrace e \rbrace$" as a hypothesis. Proof B needs no subgroup and no auxiliary integers, and it is the one that still gives something for arbitrary $m$ and $n$: the bound $L/d$ of part 2 of that theorem. Proof C shows more than the order: it recovers $a$ and $b$ from $ab$ with explicit exponents, which is the existence half of [[grp.foundations.coprime-factorisation]] read backwards, and it shows that $\langle a, b \rangle$ is cyclic. Proofs A and B are close (both prove $a^k = e$ from $(ab)^k = e$), but A goes through an element and B through an exponent; C has a different idea.
 
-<!-- unit: kind=proof id=grp.foundations.pairwise-coprime-orders-product.proof-induct-on-the-number-of-factors of=grp.foundations.pairwise-coprime-orders-product check=none -->
+<!-- unit: kind=proof id=grp.foundations.pairwise-coprime-orders-product.proof-induct-on-the-number-of-factors of=grp.foundations.pairwise-coprime-orders-product check=attacked -->
 **Proof of the corollary on several factors.**
 
 *Idea.* Multiply the factors on one at a time; the product of the first $r - 1$ commutes with the last and has order coprime to its order.
@@ -279,7 +279,7 @@ Induction on $r$. For $r = 1$ the claim is $|a_1| = n_1$. Let $r \ge 2$ and supp
 *Uses.* [[grp.foundations.commuting-coprime-orders]].
 *Packaging.* Induction on the number $r$ of factors.
 
-<!-- unit: kind=proof id=grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor of=grp.foundations.order-of-commuting-product check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor of=grp.foundations.order-of-commuting-product check=attacked -->
 **Proof A of parts 1 and 2 of the theorem on a commuting product: raise to the $n$-th power.**
 
 *Idea.* The same computation as Proof B above. Without coprimality, "$m$ divides $kn$" no longer gives "$m$ divides $k$", only "$m / d$ divides $k$".
@@ -293,7 +293,7 @@ Here $a, b$ commute, $|a| = m$, $|b| = n$, $L = \operatorname{lcm}(m, n)$ and $d
 *Uses.* [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]]; Euclid's lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$.
 *Packaging.* Direct. This proof does not reach parts 3 and 4.
 
-<!-- unit: kind=proof id=grp.foundations.order-of-commuting-product.proof-measure-the-shared-powers of=grp.foundations.order-of-commuting-product check=none -->
+<!-- unit: kind=proof id=grp.foundations.order-of-commuting-product.proof-measure-the-shared-powers of=grp.foundations.order-of-commuting-product check=attacked -->
 **Proof B of all four parts: measure what the powers of $a$ and of $b$ share.**
 
 *Idea.* If $(ab)^k = e$ then $a^k = b^{-k}$ lies in $C = \langle a \rangle \cap \langle b \rangle$, so its $c$-th power is $e$. That gives $a^{kc} = e = b^{kc}$, so $L$ divides $kc$.
@@ -313,7 +313,7 @@ Let $k$ be an integer with $(ab)^k = e$. By $(\ast)$, $a^k b^k = e$, so $z = a^k
 
 **Comparing the two proofs.** Proof A is arithmetic on exponents: it never looks at an element other than $a$, $b$ and $ab$, and it gives the bound $L/d$, which depends on $m$ and $n$ alone. Proof B looks at the subgroup $C$ of shared powers and gives the bound $L/c$, which is at least as good and is the right explanation of the extreme cases: when $C = \lbrace e \rbrace$ the order is $L$, and when $b = a^{-1}$ the subgroup $C$ is all of $\langle a \rangle$ and the bound is $1$. Proof B needs more of the theory (the subgroups of a cyclic group, and that the order of an element divides the order of a finite group). Proof A is the one that generalises to more than two factors by induction; Proof B is the one that explains the orders of products of disjoint cycles (Exercise 15) and of pairs in a product of two groups (Exercise 14), where $C$ is visibly $\lbrace e \rbrace$ and the orders need not be coprime.
 
-<!-- unit: kind=proof id=grp.foundations.coprime-factorisation.proof-bezout-split of=grp.foundations.coprime-factorisation check=none -->
+<!-- unit: kind=proof id=grp.foundations.coprime-factorisation.proof-bezout-split of=grp.foundations.coprime-factorisation check=attacked -->
 **Proof A of the coprime factorisation: split the exponent $1$ as $vn + um$.**
 
 *Idea.* With $um + vn = 1$, $g = g^{vn} g^{um}$. The first factor has order $m$ and the second order $n$; and any commuting factorisation $g = x'y'$ with these orders satisfies $g^{vn} = x'$ and $g^{um} = y'$, by the computation of Proof C above.
@@ -337,7 +337,7 @@ and likewise $g^{um} = x'^{\,um} y'^{\,um} = y'^{\,um} = y'^{\,1 - vn} = y'$. So
 *Uses.* [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]]; Bézout's identity.
 *Packaging.* Direct: a construction, then uniqueness by computing the constructed elements from any competitor. The technique is [[tech.bezout-on-exponents]].
 
-<!-- unit: kind=proof id=grp.foundations.coprime-factorisation.proof-count-the-products-then-squeeze of=grp.foundations.coprime-factorisation check=none -->
+<!-- unit: kind=proof id=grp.foundations.coprime-factorisation.proof-count-the-products-then-squeeze of=grp.foundations.coprime-factorisation check=attacked -->
 **Proof B of the coprime factorisation: count products, then compare two factorisations.**
 
 *Idea.* The subgroups $\langle g^n \rangle$ and $\langle g^m \rangle$ have $m$ and $n$ elements and share only $e$, so the $mn$ products $xy$ with $x$ in the first and $y$ in the second are all different. There are only $mn$ powers of $g$, so every power of $g$, including $g$, is such a product. No Bézout coefficients are needed.
@@ -359,7 +359,7 @@ This proof shows that $x \in \langle g^n \rangle$ and $y \in \langle g^m \rangle
 
 **Comparing the two proofs.** Proof A is constructive: it names the factors, $g^{vn}$ and $g^{um}$, and its uniqueness argument is one line of exponents. Proof B never solves $um + vn = 1$. It gets existence from a count, which shows more: every element of $\langle g \rangle$, not only $g$, is in exactly one way a product of an element of $\langle g^n \rangle$ and an element of $\langle g^m \rangle$. Its uniqueness argument compares two factorisations directly and shows where commutativity of $x'$ and $y'$ enters: it is what makes $x'$ commute with $x$. The count in Proof B is the form that becomes the decomposition of a cyclic group, and later of any finite abelian group, as a product of subgroups ([[grp.products.crt]], [[grp.abelian.primary-decomposition]]); the exponents of Proof A are what one computes with.
 
-<!-- unit: kind=proof id=grp.foundations.primary-factorisation-of-element.proof-exponents-then-peel-off-one-factor of=grp.foundations.primary-factorisation-of-element check=none -->
+<!-- unit: kind=proof id=grp.foundations.primary-factorisation-of-element.proof-exponents-then-peel-off-one-factor of=grp.foundations.primary-factorisation-of-element check=attacked -->
 **Proof of the corollary on factors of prime power order.**
 
 *Idea.* Existence: write down the exponents $e_i$ and check them. Uniqueness: split off $x_1$ from the product of the others, which has order $N / q_1$, and use the uniqueness for two factors.
@@ -379,7 +379,7 @@ In particular $g^{e_i}$ does not depend on the choice of $e_i$. $\blacksquare$
 *Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]], [[grp.foundations.coprime-factorisation]]; Bézout's identity and the fact that pairwise coprime divisors multiply.
 *Packaging.* Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into its parts of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element instead of on a whole abelian group.
 
-<!-- unit: kind=proof id=grp.foundations.element-of-lcm-order.proof-split-the-lcm-into-coprime-parts of=grp.foundations.element-of-lcm-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.element-of-lcm-order.proof-split-the-lcm-into-coprime-parts of=grp.foundations.element-of-lcm-order check=attacked -->
 **Proof A of the lcm theorem: split $\operatorname{lcm}(m, n)$ into coprime parts taken from $m$ and from $n$.**
 
 *Idea.* Powers of $a$ and of $b$ commute, and suitable powers have coprime orders $m'$ and $n'$ with $m'n' = \operatorname{lcm}(m, n)$. Then the coprime-orders theorem applies.
@@ -396,7 +396,7 @@ The elements $a^{m/m'}$ and $b^{n/n'}$ commute by statement 1 of [[grp.foundatio
 *Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]]; prime factorisation.
 *Packaging.* Direct; a construction.
 
-<!-- unit: kind=proof id=grp.foundations.element-of-lcm-order.proof-element-of-largest-order of=grp.foundations.element-of-lcm-order check=none -->
+<!-- unit: kind=proof id=grp.foundations.element-of-lcm-order.proof-element-of-largest-order of=grp.foundations.element-of-lcm-order check=attacked -->
 **Proof B of the existence statement: an element of largest order among the $a^i b^j$.**
 
 *Idea.* Among the finitely many elements $a^i b^j$ take one of largest order $M$. If the order of some other one did not divide $M$, one prime would show it, and a product of two suitable powers would have order larger than $M$.
@@ -412,7 +412,7 @@ By the claim, $m = |a|$ and $n = |b|$ divide $M$, so $L$ divides $M$. And $M$ di
 
 **Comparing the two proofs.** Both come down to the coprime-orders theorem applied to two powers whose orders have been made coprime, so they share their core. They differ in how the powers are found. Proof A decides for every prime at once which of $a$ and $b$ supplies it, and writes the answer down. Proof B never factorises $m$ and $n$ fully: it takes any element of largest order and repairs it one prime at a time, by contradiction. Proof B's claim is the stronger statement, and it is the one used later: in a finite abelian group an element of largest order has order divisible by every element order ([[grp.abelian.exponent]], Exercise 12).
 
-<!-- unit: kind=proof id=grp.foundations.exponent-and-element-orders.proof-divide-by-the-exponent of=grp.foundations.exponent-and-element-orders check=none -->
+<!-- unit: kind=proof id=grp.foundations.exponent-and-element-orders.proof-divide-by-the-exponent of=grp.foundations.exponent-and-element-orders check=attacked -->
 **Proof of the theorem on the exponent and the orders.**
 
 *Idea.* The integers $k$ with $x^k = e$ for all $x$ are closed under subtraction of multiples of one another, so division with remainder by the least positive one leaves remainder $0$. The rest compares two numbers that each divide the other.
@@ -430,7 +430,7 @@ By the claim, $m = |a|$ and $n = |b|$ divide $M$, so $L$ divides $M$. And $M$ di
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-sums-in-z12-against-the-bounds check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-sums-in-z12-against-the-bounds check=attacked,script -->
 **Example (sums in $\mathbb{Z}/12$ against the bounds).** In $\mathbb{Z}/12$ every two elements commute. For residues $a, b$ of orders $m, n$, put $L = \operatorname{lcm}(m, n)$, $d = \gcd(m, n)$ and let $c$ be the number of residues that are multiples of both $a$ and $b$, as in [[grp.foundations.order-of-commuting-product]]. The theorem says that the order of $a + b$ divides $L$ and is a multiple of $L/c$, which is a multiple of $L/d$.
 
 | $a$ | $b$ | $m$ | $n$ | $L$ | $L/d$ | $c$ | $L/c$ | order of $a + b$ |
@@ -450,14 +450,14 @@ For instance, in the third row the multiples of $6$ are $\lbrace 0, 6 \rbrace$ a
 
 What the table shows. The first two rows have coprime orders, and the order of the sum is $mn$. Rows four and five have the same $m$, $n$ and $c$, and the sums have orders $2$ and $6$: the lower bound and the upper bound are both attained, so the numbers $m$, $n$, $c$ do not determine the order of the product. Row three attains the upper bound $L$ although $c \ne 1$. Row seven lies strictly between the bounds $1$ and $6$. In a cyclic group such as $\mathbb{Z}/12$ one has $c = d$ in every row, because a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), so the subgroup of order $d$ of $\langle a \rangle$ and that of $\langle b \rangle$ coincide; in other groups $c$ can be smaller than $d$ (Exercise 10).
 
-<!-- unit: kind=example id=grp.foundations.eg-element-of-order-12-from-orders-4-and-6 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-element-of-order-12-from-orders-4-and-6 check=attacked,script -->
 **Example (building an element of order $\operatorname{lcm}(m, n)$).** *Orders $4$ and $6$.* Let $a, b$ commute with $|a| = 4$ and $|b| = 6$. The prime $2$ occurs to the power $2$ in $4$ and $1$ in $6$, so it goes to $m$; the prime $3$ occurs in $6$ only, so it goes to $n$. Hence $m' = 4$, $n' = 3$, and the theorem [[grp.foundations.element-of-lcm-order]] gives the element $a^{4/4} b^{6/3} = a b^2$, of order $12$. In $\mathbb{Z}/12$ with $a = 3$ and $b = 2$ this is $3 + 2 \cdot 2 = 7$, of order $12$.
 
 For these two orders the construction was not needed: $ab$ itself has order $12$ whenever $a, b$ commute with orders $4$ and $6$ (in the instance, $3 + 2 = 5$ has order $12$). The reason is that no prime occurs to the same positive power in $4$ and in $6$ (Exercise 20).
 
 *Orders $6$ and $10$.* Now the prime $2$ occurs to the power $1$ in both. The tie gives $2$ to $m$: $m' = 6$, $n' = 5$, and the element is $a^{6/6} b^{10/5} = a b^2$, of order $30$. Here the construction is needed. In $\mathbb{Z}/30$ take $a = 5$, of order $6$, and $b = 3$, of order $10$. Then $a + b = 8$ has order $15$, not $30$, while $a + 2b = 11$ has order $30$.
 
-<!-- unit: kind=example id=grp.foundations.eg-order-30-split-into-three-factors check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-order-30-split-into-three-factors check=attacked,script -->
 **Example (an element of order $30$ as a product of its powers of orders $2$, $3$ and $5$).** Let $g$ have order $30 = 2 \cdot 3 \cdot 5$. In [[grp.foundations.primary-factorisation-of-element]] take $q_1, q_2, q_3 = 2, 3, 5$, so $N_1, N_2, N_3 = 15, 10, 6$. The exponents must satisfy $e_1 \equiv 1 \pmod 2$ and $e_1 \equiv 0 \pmod{15}$; $e_2 \equiv 1 \pmod 3$ and $e_2 \equiv 0 \pmod{10}$; $e_3 \equiv 1 \pmod 5$ and $e_3 \equiv 0 \pmod 6$. The choices $e_1 = 15$, $e_2 = 10$, $e_3 = 6$ work, and
 
 $$g = g^{15} \cdot g^{10} \cdot g^{6}, \qquad |g^{15}| = 2, \quad |g^{10}| = 3, \quad |g^{6}| = 5 ,$$
@@ -466,7 +466,7 @@ the exponents adding up to $31 \equiv 1 \pmod{30}$. That the exponents are exact
 
 *An instance.* In $(\mathbb{Z}/31)^\times$ the unit $3$ has order $30$. Its powers are $3^{15} = 30$, of order $2$ (it is $-1$); $3^{10} = 25$, of order $3$; and $3^{6} = 16$, of order $5$. And $30 \cdot 25 \cdot 16 = 12000 = 387 \cdot 31 + 3$, so the product is $3$.
 
-<!-- unit: kind=example id=grp.foundations.eg-exponents-of-small-groups check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-exponents-of-small-groups check=attacked,script -->
 **Example (exponents of some small groups).** By part 3 of [[grp.foundations.exponent-and-element-orders]], the exponent of a finite group is the least common multiple of the orders of its elements. Here $V_4$ is the Klein four-group, $Q_8$ the quaternion group, $D_4$ the group of the eight symmetries of a square, and $\mathbb{Z}/4 \times \mathbb{Z}/6$ the group of pairs $(x, y)$ with $x \in \mathbb{Z}/4$, $y \in \mathbb{Z}/6$ under addition in each entry ([[grp.products.direct-product]]).
 
 | group | order | orders of elements | exponent | largest order of an element |
@@ -483,14 +483,14 @@ the exponents adding up to $31 \equiv 1 \pmod{30}$. That the exponents are exact
 
 In every row the exponent divides the order of the group, and the largest order of an element divides the exponent. The exponent can equal the order of the group without the group being cyclic ($S_3$), and it can be much smaller ($V_4$). In $V_4$, $Q_8$, $D_4$ and $\mathbb{Z}/4 \times \mathbb{Z}/6$ some element has order equal to the exponent; in $S_3$, $A_4$, $S_4$, $A_5$ and $S_5$ none has. The two groups of order $24$ have the same exponent. In $\mathbb{Z}/4 \times \mathbb{Z}/6$ the element $(1, 1)$ has order $12$.
 
-<!-- unit: kind=example id=grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1 check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1 check=attacked,script -->
 **Example (torsion elements of $\mathbb{C}^\times$ and of the reals mod $1$).** *The non-zero complex numbers under multiplication.* An element $z \in \mathbb{C}^\times$ has finite order exactly when $z^k = 1$ for some $k \ge 1$, that is, when $z$ is a root of unity. So $T(\mathbb{C}^\times)$ is the set $\mu$ of all roots of unity. The number $2$ has infinite order and $-1$ has order $2$, so $\mathbb{C}^\times$ is mixed. The set $\mu$ is a subgroup, as it must be in an abelian group: if $z^k = 1$ and $w^l = 1$ then $(zw)^{kl} = 1$ and $(z^{-1})^k = 1$.
 
 *The reals mod $1$.* Let $R$ be the set of real numbers $x$ with $0 \le x < 1$, with the operation $x \oplus y = x + y$ if $x + y < 1$ and $x \oplus y = x + y - 1$ otherwise. This is an abelian group with identity $0$: $x \oplus y$ is the fractional part of $x + y$, the fractional part of a sum does not change when a summand is changed by an integer, which gives associativity, and the inverse of $x \ne 0$ is $1 - x$. It is a model of the group $\mathbb{R}/\mathbb{Z}$ ([[grp.zoo.circle]]), and the rational numbers in it form the group $T$ of [[x.grp.foundations.generated-subgroup.13]]. The $k$-fold sum $x \oplus \dots \oplus x$ is the fractional part of $kx$, so it is $0$ exactly when $kx$ is an integer. Hence $x$ has finite order exactly when $x$ is rational, and a rational $x = a/b$ in lowest terms with $0 \le a < b$ has order $b$: $kx = ka/b$ is an integer exactly when $b$ divides $ka$, that is, when $b$ divides $k$. So $T(R)$ is the set of rational numbers in $[0, 1)$; the element $3/8$ has order $8$; and an irrational number such as $\sqrt{2} - 1$ has infinite order. $R$ is mixed.
 
 The two halves are one example seen twice: $x \mapsto \cos(2\pi x) + i \sin(2\pi x)$ carries $R$ onto the complex numbers of modulus $1$, sums to products, and the rationals in $[0, 1)$ onto $\mu$.
 
-<!-- unit: kind=example id=grp.foundations.eg-glide-reflections-with-equal-squares check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-glide-reflections-with-equal-squares check=attacked,script -->
 **Example (two glide reflections with the same square, in a torsion-free group).** In an abelian torsion-free group an element has at most one square root: $x^2 = y^2$ gives $(xy^{-1})^2 = e$, so $xy^{-1} = e$ (Exercise 17). Without commutativity this fails.
 
 For integers $k, l$ let $f_{k,l}$ be the map of the plane $\mathbb{R}^2$ to itself
@@ -511,7 +511,7 @@ $$\alpha^2 = f_{2,\ -0 + 0} = f_{2,0}, \qquad \beta^2 = f_{2,\ -1 + 1} = f_{2,0}
 
 both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commute: $\alpha\beta = f_{2,-1}$ and $\beta\alpha = f_{2,1}$. And $\alpha\beta^{-1} = f_{1,0} \circ f_{-1,1} = f_{0,-1}$ is a translation, of infinite order, although $\alpha^2 = \beta^2$: the step "$x^2 = y^2$ gives $(xy^{-1})^2 = e$" needs $xy = yx$. (The whole group of isometries of the plane is not torsion-free, since it contains reflections; the example needs the subgroup $K$.)
 
-<!-- unit: kind=false-statement id=grp.foundations.false-coprime-orders-without-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-coprime-orders-without-commuting check=attacked,script -->
 **False: "if $|a| = m$ and $|b| = n$ are coprime, then $|ab| = mn$."**
 
 *Why it is tempting.* It is the theorem [[grp.foundations.commuting-coprime-orders]] with the hypothesis $ab = ba$ left out, and in the abelian groups where one first computes orders (residues, units) the hypothesis is never visible.
@@ -520,7 +520,7 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* At $(\ast)$, the first step of each of the three proofs: $(ab)^k = a^k b^k$ needs $ab = ba$. Here $(ab)^2 = e$, while $a^2 b^2 = b^2 = (1\,3\,2) \ne e$. With the same witness, part 2 of the theorem still holds ($\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, since its proof does not use commutativity), and part 3 fails: $\langle a, b \rangle = S_3$ is not cyclic.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-commuting-product-order-is-lcm check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-commuting-product-order-is-lcm check=attacked,script -->
 **False: "if $ab = ba$, then $|ab| = \operatorname{lcm}(|a|, |b|)$."**
 
 *Why it is tempting.* It is true for coprime orders, it is true for disjoint cycles, and $|ab|$ does always divide the least common multiple.
@@ -529,7 +529,7 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* From $(ab)^k = e$ one gets $a^k = b^{-k}$, and the tempting step is to conclude $a^k = e$ and $b^k = e$. That needs $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ (part 4 of [[grp.foundations.order-of-commuting-product]]). In the witness $\langle a \rangle = \langle b \rangle$, and $a^1 = b^{-1}$ is not $e$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-order-lcm-forces-trivial-intersection check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-order-lcm-forces-trivial-intersection check=attacked,script -->
 **False: "if $ab = ba$ and $|ab| = \operatorname{lcm}(|a|, |b|)$, then $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$."**
 
 *Why it is tempting.* It is the converse of part 4 of [[grp.foundations.order-of-commuting-product]], and the lower bound $L/c$ of part 3 equals $L$ only when $c = 1$.
@@ -538,7 +538,7 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* Part 3 says that $|ab|$ is a multiple of $L/c$; it does not say that $|ab|$ equals $L/c$. Here $L/c = 2$ and $|ab| = 4$. A lower bound that is attained in some cases was read as a formula.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-factorisation-without-coprimality check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-factorisation-without-coprimality check=attacked,script -->
 **False: "an element of order $mn$ is a product of two commuting elements of orders $m$ and $n$."**
 
 *Why it is tempting.* It is [[grp.foundations.coprime-factorisation]] without the hypothesis $\gcd(m, n) = 1$, and $g^n$ and $g^m$ do have orders $m$ and $n$ for every factorisation of the order.
@@ -549,7 +549,7 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* In Proof A of the factorisation, at Bézout's identity: there are no integers with $um + vn = 1$ when $d > 1$. In Proof B, at $A \cap B = \lbrace e \rbrace$: for $|g| = 4$ and $m = n = 2$ both subgroups are $\langle g^2 \rangle = \lbrace e, g^2 \rbrace$, and the four products $xy$ are $e, g^2, g^2, e$: they fill only $\lbrace e, g^2 \rbrace$ and never reach $g$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-factorisation-unique-without-commuting check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-factorisation-unique-without-commuting check=attacked,script -->
 **False: "if $|g| = mn$ with $\gcd(m, n) = 1$, there is only one pair $(x, y)$ with $g = xy$, $|x| = m$ and $|y| = n$."**
 
 *Why it is tempting.* It is the uniqueness in [[grp.foundations.coprime-factorisation]] with the condition $xy = yx$ left out, and that condition looks like a conclusion: the pair the theorem constructs consists of powers of $g$.
@@ -558,7 +558,7 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* In the uniqueness part of Proof A, $(x'y')^{vn} = x'^{\,vn} y'^{\,vn}$ needs $x'y' = y'x'$; in Proof B, the first step "$x'$ commutes with $g$" does.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-torsion-elements-form-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-torsion-elements-form-subgroup check=attacked,script -->
 **False: "the elements of finite order of a group form a subgroup."**
 
 *Why it is tempting.* The set $T(G)$ contains $e$ and is closed under inverses and conjugates in every group, and in every abelian group it is a subgroup (Exercise 11).
@@ -567,29 +567,29 @@ both squares are the translation $(x, y) \mapsto (x + 2, y)$. They do not commut
 
 *Where the argument fails.* Closure under products is the third property listed in [[grp.foundations.mixed-group]], and it was stated for commuting elements only: it rests on $(xy)^k = x^k y^k$. Here $sr \ne rs$, since $rs(x) = 1 + x$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-element-of-order-exponent check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-element-of-order-exponent check=attacked,script -->
 **False: "a finite group has an element whose order is the exponent of the group."**
 
 *Why it is tempting.* It is true in cyclic groups, where the exponent is the order of a generator, and in all abelian groups (Exercise 12). And the name suggests one element's exponent.
 
 *Witness.* $S_3$ has elements of orders $1, 2, 3$ only, so its exponent is $\operatorname{lcm}(1, 2, 3) = 6$, and it has no element of order $6$ ([[grp.foundations.eg-exponents-of-small-groups]]).
 
-*No smaller witness exists.* A witness cannot be abelian (Exercise 12), and every group of order at most $5$ is abelian. For orders $1, 2, 3, 5$: an element $g \ne e$ has order dividing the order of the group ([[grp.foundations.order-divides-group-order]]), which is a prime, so $g$ has that order and generates the group ([[grp.foundations.order-of-cyclic-group]]); cyclic groups are abelian ([[grp.foundations.cyclic-is-abelian]]). For order $4$: element orders divide $4$; if some element has order $4$ the group is cyclic, and otherwise $x^2 = e$ for all $x$ and the group is abelian by [[grp.foundations.exponent-two-abelian]].
+*No smaller witness exists.* A witness cannot be abelian (Exercise 12), and every group of order at most $5$ is abelian. The group of order $1$ is trivial. For orders $2, 3, 5$: an element $g \ne e$ has order dividing the order of the group ([[grp.foundations.order-divides-group-order]]), which is a prime, so $g$ has that order and generates the group ([[grp.foundations.order-of-cyclic-group]]); cyclic groups are abelian ([[grp.foundations.cyclic-is-abelian]]). For order $4$: element orders divide $4$; if some element has order $4$ the group is cyclic, and otherwise $x^2 = e$ for all $x$ and the group is abelian by [[grp.foundations.exponent-two-abelian]].
 
 *Where the argument fails.* For commuting elements of orders $2$ and $3$ the product has order $6$ ([[grp.foundations.commuting-coprime-orders]]); in $S_3$ no element of order $2$ commutes with an element of order $3$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-torsion-group-finite-exponent check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-torsion-group-finite-exponent check=attacked,script -->
 **False: "a torsion group has finite exponent."**
 
 *Why it is tempting.* In a finite group both hold, and "every element satisfies some $x^k = e$" reads much like "some $k$ satisfies $x^k = e$ for every element". The two differ in the order of the quantifiers.
 
-*Witness.* The group $\mu$ of all complex roots of unity ([[grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1]]). Every element has finite order. For each $n \ge 1$ the number $\cos(2\pi/n) + i \sin(2\pi/n)$ has order $n$, so the orders are unbounded, and by part 2 of [[grp.foundations.exponent-and-element-orders]] there is no finite exponent. The rationals in $[0, 1)$ under addition mod $1$, where $1/n$ has order $n$, are the same witness in additive form.
+*Witness.* The group $\mu$ of all complex roots of unity ([[grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1]]). Every element has finite order. For each $n \ge 1$ the number $\cos(2\pi/n) + i \sin(2\pi/n)$ has order $n$, so the orders are unbounded, and by part 2 of [[grp.foundations.exponent-and-element-orders]] there is no finite exponent. The rationals in $[0, 1)$ under addition mod $1$, where the class of $1/n$ has order $n$, are the same witness in additive form.
 
 *Where the argument fails.* Each element $x$ supplies its own exponent $|x|$; a common exponent must be a common multiple of all of them, and infinitely many different positive integers have none.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each pair of commuting elements $a, b$ below, find $m = |a|$, $n = |b|$, the order of the product (the sum, in $\mathbb{Z}/20$), and the numbers $L = \operatorname{lcm}(m, n)$ and $L / \gcd(m, n)$. Say in each case whether the order of the product is $L$, is $L / \gcd(m, n)$, or lies strictly between them.
 
 (a) $a = 4$, $b = 5$ in $\mathbb{Z}/20$. (b) $a = 2$, $b = 6$ in $\mathbb{Z}/20$. (c) $a = 10$, $b = 5$ in $\mathbb{Z}/20$.
@@ -619,7 +619,7 @@ In (a) and (d) the orders are coprime and the product has order $mn$ ([[grp.foun
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** (a) Let $g$ have order $12$. Find exponents $i, j$ with $0 \le i, j < 12$ such that $g^i$ has order $4$, $g^j$ has order $3$ and $g^i g^j = g$.
 (b) Carry this out for $g = 2$ in $(\mathbb{Z}/13)^\times$, which has order $12$.
 (c) Let $g$ have order $360 = 8 \cdot 9 \cdot 5$. Find exponents $e_1, e_2, e_3$ with $0 \le e_i < 360$ such that $g^{e_1}, g^{e_2}, g^{e_3}$ have orders $8, 9, 5$ and $g^{e_1} g^{e_2} g^{e_3} = g$.
@@ -641,7 +641,7 @@ In (a) and (d) the orders are coprime and the product has order $mn$ ([[grp.foun
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** True or false? Throughout, $a$ and $b$ are elements of finite order of a group.
 
 (a) If $ab = ba$, then $|ab| = |a| \cdot |b|$.
@@ -658,7 +658,7 @@ In (a) and (d) the orders are coprime and the product has order $mn$ ([[grp.foun
 
 (b) This is part 1 of [[grp.foundations.order-of-commuting-product]]: with $L$ the least common multiple, $(ab)^L = a^L b^L = e$.
 
-(c) Let $m = |a|$, $n = |b|$, $d = \gcd(m, n)$. By (b), $|ab|$ divides $\operatorname{lcm}(m, n) = mn/d$, so $mn = |ab| \le mn/d$, which forces $d = 1$.
+(c) Let $m = |a|$, $n = |b|$, $d = \gcd(m, n)$. By part 1 of [[grp.foundations.order-of-commuting-product]], $|ab|$ divides $\operatorname{lcm}(m, n) = mn/d$, so $mn = |ab| \le mn/d$, which forces $d = 1$.
 
 (d) In $S_3$, $(1\,2)$ and $(1\,2\,3)$ have orders $2$ and $3$ and their product $(2\,3)$ has order $2$ ([[grp.foundations.false-coprime-orders-without-commuting]]).
 
@@ -668,7 +668,7 @@ In (a) and (d) the orders are coprime and the product has order $mn$ ([[grp.foun
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Let $a, b$ commute, with $|a| = m$, $|b| = n$ and $\gcd(m, n) = 1$. The following argument shows that if $(ab)^k = e$ then $m$ divides $k$. One step is missing. Supply it, with its reason.
 
 (1) Raise $(ab)^k = e$ to the power $n$: $(ab)^{kn} = e$.
@@ -692,7 +692,7 @@ The argument is the first half of Proof B of [[grp.foundations.commuting-coprime
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.05 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.05 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 5.** Let $g$ have order $mn$ with $\gcd(m, n) = 1$. The following argument claims that $g = g^n g^m$. Exactly one step is wrong. Which, and why? For which $m, n$ is the claim true?
 
 (1) $|g^n| = mn / \gcd(mn, n) = m$ and $|g^m| = mn / \gcd(mn, m) = n$.
@@ -703,7 +703,7 @@ The argument is the first half of Proof B of [[grp.foundations.commuting-coprime
 <details>
 <summary>Solution</summary>
 
-**Answer.** Step (4). A cyclic group of order $mn$ has $\varphi(mn)$ generators ([[grp.foundations.generators-of-cyclic]]), not one. The claim is true exactly when $m = 1$ or $n = 1$.
+**Answer.** Step (4). A cyclic group of order $mn$ has $\varphi(mn)$ generators ([[grp.foundations.generators-of-cyclic]]), which can be more than one. The claim is true exactly when $m = 1$ or $n = 1$.
 
 Steps (1) to (3) are correct: (1) is [[grp.foundations.order-of-power]], (2) is [[grp.foundations.commuting-coprime-orders]], and (3) is part 2 of [[grp.foundations.order-of-cyclic-group]]. They show that $g^n g^m = g^{m+n}$ is a generator of $\langle g \rangle$. For $m = 4$, $n = 3$ it is $g^7$, which generates $\langle g \rangle$ and is not $g$.
 
@@ -717,7 +717,7 @@ The correct factors are $g^{vn}$ and $g^{um}$ with $um + vn = 1$ ([[grp.foundati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.06 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.06 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 6.** The following argument claims that in every group $G$ the set $T(G)$ of elements of finite order is a subgroup. Exactly one step is wrong. Which, and why? Give a group in which the conclusion fails, and say for which groups the argument is valid.
 
 (1) $e$ has order $1$, so $e \in T(G)$.
@@ -740,7 +740,7 @@ The other steps are correct in every group: (1) and (2) are the first two proper
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.07 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.07 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 7.** Let $a, b$ commute, with $|a| = m$, $|b| = n$ and $\gcd(m, n) = 1$. The lines below, in the right order, prove that $|ab| = mn$. Two lines do not belong. Give the order, and name the two lines.
 
 - **A.** Next, since $\gcd(m, n) = 1$, choose integers $u, v$ with $um + vn = 1$.
@@ -767,7 +767,7 @@ G is false: the order of $c^k$ is $|c| / \gcd(|c|, k)$, not $|c| / k$ ([[grp.fou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** (a) Let $a, b$ commute, with $|a| = 12$ and $|b| = 18$. Find exponents $i, j$ such that $a^i b^j$ has order $36$ whatever the group. Evaluate your element for $a = 3$, $b = 2$ in $\mathbb{Z}/36$ and confirm its order.
 (b) In $(\mathbb{Z}/31)^\times$ let $a = 6$ and $b = 29$. Find $|a|$, $|b|$ and $|ab|$. Then find a product of a power of $a$ and a power of $b$ whose order is $\operatorname{lcm}(|a|, |b|)$.
 
@@ -788,7 +788,7 @@ For the least common multiple: the prime $2$ occurs to the same power in $6$ and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.09 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.09 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 9.** Find the exponent of each group, and say whether the group has an element whose order is the exponent.
 
 (a) $(\mathbb{Z}/24)^\times$. (b) $(\mathbb{Z}/16)^\times$. (c) $A_4$. (d) $S_5$. (e) The pairs $(x, y)$ with $x \in \mathbb{Z}/6$, $y \in \mathbb{Z}/10$, under addition in each entry.
@@ -816,7 +816,7 @@ In each case the exponent is the least common multiple of the element orders (pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.10 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.10 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 10.** In each part give commuting elements $a, b$ of some group with $|a| = 6$ and $|b| = 10$ and the stated property, or show that none exist.
 
 (a) $|ab| = 15$. (b) $|ab| = 30$. (c) $|ab| = 6$. (d) $|ab| = 30$, with $a$ and $b$ in a cyclic group.
@@ -840,7 +840,7 @@ In each case the exponent is the least common multiple of the element orders (pa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** (a) Let $G$ be an abelian group. Prove that the set $T(G)$ of its elements of finite order is a subgroup.
 (b) Let $n \ge 2$ and let $G$ be the set of pairs $(x, y)$ with $x \in \mathbb{Z}$ and $y \in \mathbb{Z}/n$, under addition in each entry. Find $T(G)$, and decide whether $G$ is a torsion group, torsion-free or mixed.
 
@@ -861,7 +861,7 @@ a subgroup with $n$ elements. Since $(0, 1)$ has order $n \ge 2$ and $(1, 0)$ ha
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be an abelian group of finite exponent (for instance a finite abelian group). Prove that $G$ has an element whose order is $\exp(G)$.
 
 <details>
@@ -881,7 +881,7 @@ Commutativity was used once, to apply the lcm theorem to $h$ and $x$. In $S_3$ t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.13 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.13 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 13.** (a) In $(\mathbb{Z}/13)^\times$ the elements $5$ and $3$ have orders $4$ and $3$ (Exercise 1). Use them to write down an element of order $12$.
 (b) In $(\mathbb{Z}/31)^\times$ find the orders of $30$, $5$ and $2$, and use them to write down an element of order $30$.
 (c) In $(\mathbb{Z}/41)^\times$ find the orders of $3$ and $10$, and use them to write down an element of order $40$.
@@ -908,7 +908,7 @@ All these groups are abelian, so [[grp.foundations.pairwise-coprime-orders-produ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $m, n \ge 1$ and let $G$ be the set of pairs $(x, y)$ with $x \in \mathbb{Z}/m$ and $y \in \mathbb{Z}/n$, under addition in each entry; it is an abelian group with $mn$ elements and identity $(0, 0)$.
 
 (a) Prove that the order of $(x, y)$ is $\operatorname{lcm}(|x|, |y|)$, where $|x|$ is the order of $x$ in $\mathbb{Z}/m$ and $|y|$ that of $y$ in $\mathbb{Z}/n$.
@@ -929,7 +929,7 @@ All these groups are abelian, so [[grp.foundations.pairwise-coprime-orders-produ
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.15 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.15 form=prove marking=judged level=3 check=attacked -->
 **Exercise 15.** In the symmetric group $S_N$ let $\sigma$ be a cycle of length $k \ge 2$ and $\tau$ a cycle of length $l \ge 2$, and suppose that no point is moved by both. You may use that a cycle of length $k$ has order $k$.
 
 (a) Prove that $\sigma\tau = \tau\sigma$.
@@ -954,7 +954,7 @@ For example $(1\,2\,3\,4)(5\,6)$ has order $4$, not $8$: the theorem on coprime 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $p \ne q$ be primes and let $G$ be an abelian group of order $pq$. Prove that $G$ is cyclic.
 
 <details>
@@ -980,7 +980,7 @@ Commutativity is needed: $S_3$ has order $2 \cdot 3$ and is not cyclic.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** (a) Let $G$ be a torsion-free abelian group, $n \ge 1$ and $x, y \in G$ with $x^n = y^n$. Prove that $x = y$.
 (b) Let $K$ be the group of the maps $f_{k,l}(x, y) = (x + k, (-1)^k y + l)$ of the plane, $k, l \in \mathbb{Z}$, of [[grp.foundations.eg-glide-reflections-with-equal-squares]], with $f_{k,l} \circ f_{k',l'} = f_{k+k',\, (-1)^k l' + l}$. Find all $f \in K$ with $f^2 = f_{2,0}$, and all $f \in K$ with $f^2 = f_{0,2}$.
 (c) Which step of your proof of (a) fails in $K$?
@@ -1002,7 +1002,7 @@ By the composition rule, $(f_{k,l})^2 = f_{2k,\, (-1)^k l + l}$. For this to be 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.18 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.18 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 18.** True or false? Give a proof or a witness.
 
 (a) A group of finite exponent is finite.
@@ -1029,7 +1029,7 @@ By the composition rule, $(f_{k,l})^2 = f_{2k,\, (-1)^k l + l}$. For this to be 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.19 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.19 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 19.** Say that a group has property (P) if any two of its elements whose orders are finite and coprime commute.
 
 (a) Decide whether $S_3$, $Q_8$ and $A_4$ have (P), and explain why every abelian group has (P).
@@ -1064,7 +1064,7 @@ Suppose $n$ is not a power of $2$. Then an odd prime $p$ divides $n$. Put $b = n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.20 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.coprime-orders.20 form=prove marking=judged level=4 check=attacked -->
 **Exercise 20.** Let $a, b$ commute, with finite orders $m$ and $n$; put $L = \operatorname{lcm}(m, n)$ and $k = |ab|$. Recall that $v_p(x)$ is the exponent of the prime $p$ in $x$.
 
 (a) Let $p$ be a prime with $v_p(m) \ne v_p(n)$. Prove that $v_p(k) = v_p(L)$.
@@ -1127,18 +1127,22 @@ Exercises 4, 5, 9, 11 and 20 use none of these techniques as the registry record
 
 ## Connections
 
-- **What this lesson uses.** The criterion that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element]]), the formula for the order of a power ([[grp.foundations.order-of-power]]), and the rule $(ab)^k = a^k b^k$ for commuting elements ([[grp.foundations.commuting-powers]]) carry every proof. Proof B of the theorem on a commuting product also uses the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]) and the fact that the order of an element divides the order of a finite group ([[grp.foundations.order-divides-group-order]]). The definitions of torsion come from [[grp.foundations.torsion]]; the false statements [[grp.foundations.false-order-of-product-divides-lcm]] and [[grp.foundations.false-product-of-finite-orders-finite]] of an earlier lesson already showed that nothing of this lesson holds without commutativity.
+- **What this lesson uses.** The criterion that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element]]), the formula for the order of a power ([[grp.foundations.order-of-power]]), and the rule $(ab)^k = a^k b^k$ for commuting elements ([[grp.foundations.commuting-powers]]) carry every proof. Proof B of the theorem on a commuting product also uses the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]) and the fact that the order of an element divides the order of a finite group ([[grp.foundations.order-divides-group-order]]). The definitions of torsion come from [[grp.foundations.torsion]]; the false statements [[grp.foundations.false-order-of-product-divides-lcm]] and [[grp.foundations.false-product-of-finite-orders-finite]] of an earlier lesson give counterexamples to the finiteness and upper-divisibility claims when the factors do not commute.
 - **What uses it.** The counting criterion for cyclic groups and the proof that the units mod $p$ are cyclic ([[grp.foundations.primitive-root-mod-p]], in [[lesson.grp.foundations.cyclic-by-counting]]) use the lcm theorem through an element of largest order. In the abelian cluster, [[grp.abelian.exponent]] is Exercise 12, [[grp.abelian.torsion-subgroup]] is Exercise 11, and [[grp.abelian.primary-decomposition]] turns the factorisation of one element into a decomposition of the whole group. The order of a permutation as the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]) is part 4 of the theorem on a commuting product (Exercise 15).
 - **What it specialises and generalises.** The theorem on coprime orders is the case $\gcd(m, n) = 1$ of [[grp.foundations.order-of-commuting-product]]. It has the same idea as the Chinese remainder theorem ([[grp.products.crt]]): $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic exactly when $m$ and $n$ are coprime (Exercise 14), and Proof B of [[grp.foundations.coprime-factorisation]] is that theorem inside one cyclic group. The units [[grp.foundations.element-of-lcm-order]] and [[grp.foundations.exponent-of-group]] state the same lemma and the same definition as [[grp.abelian.element-of-lcm-order]] and [[grp.abelian.exponent-of-a-group]]; they are given here because the route of this cluster needs them before the abelian cluster.
-- **What it is easily confused with.** "The order of a product is the least common multiple" is true for disjoint cycles and for pairs in a product, false for commuting elements in general ([[grp.foundations.false-commuting-product-order-is-lcm]]), and has no content without commutativity ([[grp.foundations.false-coprime-orders-without-commuting]]). The exponent of a group is not the largest order of an element ([[grp.foundations.false-element-of-order-exponent]]), and it is not the exponent of an element in the sense of [[grp.foundations.order-of-element]]. A torsion group need not have finite exponent ([[grp.foundations.false-torsion-group-finite-exponent]]), and a group of finite exponent need not be finite (Exercise 18). The torsion elements form a subgroup in abelian groups and not in general ([[grp.foundations.false-torsion-elements-form-subgroup]], [[grp.zoo.infinite-dihedral]]).
+- **What it is easily confused with.** "The order of a product is the least common multiple" is true for disjoint cycles and for pairs in a product, false for commuting elements in general ([[grp.foundations.false-commuting-product-order-is-lcm]]), and can fail for noncommuting elements ([[grp.foundations.false-coprime-orders-without-commuting]]). The exponent of a group is not the largest order of an element ([[grp.foundations.false-element-of-order-exponent]]), and it is not the exponent of an element in the sense of [[grp.foundations.order-of-element]]. A torsion group need not have finite exponent ([[grp.foundations.false-torsion-group-finite-exponent]]), and a group of finite exponent need not be finite (Exercise 18). The torsion elements form a subgroup in abelian groups and not in general ([[grp.foundations.false-torsion-elements-form-subgroup]], [[grp.zoo.infinite-dihedral]]).
 - **Not found.** No connection was looked for outside group theory, apart from the arithmetic of the integers that the proofs use.
 
 ## Check record
 
-**Written** on 9 December 2026. **Not yet attacked**: no second agent has re-derived any proof or solution, so no unit is marked `attacked`, and the front matter records no objections.
+**Attack, 10 December 2026.** The mathematical review examined the units, including both existence and uniqueness arguments for coprime factorisations and the prime-by-prime proof in Exercise 20. [SageMath checks](../../audit/cas/sage/foundations-13.py) recompute orders, factorisations and intersections in finite examples and test the affine maps with integer matrices.
+
+- The discussion of noncommutativity now specifies which conclusions can fail. The exponent theorem, for example, applies to arbitrary groups.
+- The minimum-order argument for a witness to an unattained exponent treats the trivial group separately from groups of prime order.
+- In the rational torsion witness, the class of the fraction has order equal to its denominator. The class notation also covers the identity for denominator one.
+- Exercise 3(c) now invokes the product theorem for commuting pairs, which applies in an arbitrary group.
+- Exercise 5 now allows cyclic groups with exactly one generator, including the groups of orders one and two.
 
 **Script.** `checks/coprime_orders.py` asserts every concrete claim of the units marked `script`: the orders in the pair and the two products in $S_3$; every entry of the table of sums in $\mathbb{Z}/12$, with the two intersections named under it; the split of $\operatorname{lcm}$ for the orders $(4, 6)$, $(6, 10)$ and $(12, 18)$ and the orders of the residues named in that example, together with a search showing that commuting elements of orders $4$ and $6$ have a product of order $12$ in every $\mathbb{Z}/n$ with $n \le 60$ and in $\mathbb{Z}/4 \times \mathbb{Z}/6$; the exponents $15, 10, 6$ and the powers of $3$ mod $31$; every row of the table of exponents ($Q_8$ is built from quaternions, $D_4$ as maps of $\mathbb{Z}/4$, the permutation groups with sympy); the order of each fraction $a/b$ mod $1$ for $b < 30$; the composition rule of the group $K$ against the maps themselves at sample points, associativity and inverses on a box of indices, and every product named in the example; the witnesses of the eight false statements, including the two products of permutations in $S_6$; and the answers to Exercises 1, 2, 3, 5, 8, 9, 10, 13, 17, 18 and 19, including the conjugation rule of Exercise 19(b) for every $b, c$ and every $n \le 24$. For Exercise 10(c) and (d) it searches all pairs in $\mathbb{Z}/6 \times \mathbb{Z}/10$ and in $\mathbb{Z}/30$, $\mathbb{Z}/60$, $\mathbb{Z}/90$; for Exercise 17 it searches a box of indices; for Exercise 19 it tests $D_n$ for all $n \le 24$. These searches are tests on instances of the general parts of those answers, while the concrete values are asserted exactly.
 
-The script also tests the theorems on instances: the two bounds, the divisibility of $d$ by $c$ and the case $c = 1$ for all pairs in $\mathbb{Z}/n$, $n \le 60$, and in eight unit groups; the recovery of $a$ and $b$ from $ab$ by Bézout exponents; the lcm construction in the unit groups; existence and uniqueness of the factorisation for eight lists of pairwise coprime numbers, by exhaustive search in $\mathbb{Z}/N$ for $N \le 60$; the exponent as a least common multiple dividing the order, for the groups above; and the statements of Exercises 14, 15, 16 and 20 on ranges of small cases. These are instances only, so the theorems, their proofs and those four exercises are marked `none`. For Exercise 20 the script asserts the two examples of part (d) and tests parts (a) to (c) on $\mathbb{Z}/n$ for $n \le 60$ and on nine groups of pairs, among them $\mathbb{Z}/4 \times \mathbb{Z}/6$ and $\mathbb{Z}/12 \times \mathbb{Z}/18$; the claims of (c) are about all groups, so the exercise is marked `none`. Exercises 4, 6, 7, 11 and 12 are also marked `none`: their content is a proof.
-
-**Not checked by anything.** Every proof in the Proofs section and every proof inside a solution. In particular the uniqueness argument of Proof B of the coprime factorisation, the uniqueness induction in the corollary on prime power factors, the second solution of Exercise 16 and part (a) of Exercise 20 have been worked through by the writer only.
+The script also tests the theorems on instances: the two bounds, the divisibility of $d$ by $c$ and the case $c = 1$ for all pairs in $\mathbb{Z}/n$, $n \le 60$, and in eight unit groups; the recovery of $a$ and $b$ from $ab$ by Bézout exponents; the lcm construction in the unit groups; existence and uniqueness of the factorisation for eight lists of pairwise coprime numbers, by exhaustive search in $\mathbb{Z}/N$ for $N \le 60$; the exponent as a least common multiple dividing the order, for the groups above; and the statements of Exercises 14, 15, 16 and 20 on ranges of small cases. These are instances only, and did not earn those theorems, proofs or exercises a script mark. For Exercise 20 the script asserts the two examples of part (d) and tests parts (a) to (c) on $\mathbb{Z}/n$ for $n \le 60$ and on nine groups of pairs, among them $\mathbb{Z}/4 \times \mathbb{Z}/6$ and $\mathbb{Z}/12 \times \mathbb{Z}/18$; the claims of (c) are about all groups, so the exercise has no script mark. Exercises 4, 6, 7, 11 and 12 also have no script mark.

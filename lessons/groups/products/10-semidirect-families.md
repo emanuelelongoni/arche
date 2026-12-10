@@ -170,7 +170,7 @@ connections:
     reason: The maps x -> ax + b of Z/n with a a unit form the holomorph of C_n.
 checks:
   scripts: [checks/semidirect_families.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 3, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Families built as semidirect products: dihedral, affine, symmetric, Euclidean
@@ -181,7 +181,7 @@ The lessons before this one built the semidirect product $N \rtimes_\varphi H$ (
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.products.pair-pentagon-and-affine-maps-of-z5 check=script -->
+<!-- unit: kind=pair id=grp.products.pair-pentagon-and-affine-maps-of-z5 check=attacked,script -->
 **Two groups of maps of $\mathbb{Z}/5$.**
 
 *Case 1: the symmetries of a regular pentagon.* Label the corners $0, 1, 2, 3, 4$ in order. The ten symmetries act on the labels as the ten maps
@@ -232,7 +232,7 @@ What differs is the size of $M$ and so the way it acts on $T$. In Case 1 the one
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.products.dihedral-as-semidirect check=none -->
+<!-- unit: kind=theorem id=grp.products.dihedral-as-semidirect check=attacked -->
 **Theorem (dihedral groups as semidirect products).** Let $n \ge 3$, and let $r, s \in D_n$ be as in the conventions.
 
 1. $r$ has order $n$, $s$ has order $2$, $s \notin \langle r \rangle$, and $s r s^{-1} = r^{-1}$. The subgroup $\langle r \rangle$ of rotations is normal, of index $2$.
@@ -247,7 +247,7 @@ For $n = 1$ and $n = 2$ the map $x \mapsto -x$ is the identity of $\mathbb{Z}/n$
 
 *The infinite dihedral group.* Let $D_\infty$ be the group of the maps $x \mapsto x + k$ and $x \mapsto -x + k$ of $\mathbb{Z}$, $k \in \mathbb{Z}$, under composition ([[grp.zoo.infinite-dihedral]]). With $r : x \mapsto x + 1$ and $s : x \mapsto -x$, statements 1 to 3 hold with $n$ replaced by "infinite order": $\langle r \rangle$ is infinite cyclic and normal of index $2$, $s r s^{-1} = r^{-1}$, every element is $r^i s^j$ for exactly one $i \in \mathbb{Z}$ and $j \in \lbrace 0, 1 \rbrace$, and $D_\infty \cong \mathbb{Z} \rtimes_{-1} C_2$.
 
-<!-- unit: kind=theorem id=grp.products.generalised-dihedral check=none -->
+<!-- unit: kind=theorem id=grp.products.generalised-dihedral check=attacked -->
 **Definition and theorem (generalised dihedral groups).** Let $A$ be an abelian group. Inversion $\iota : a \mapsto a^{-1}$ is an automorphism of $A$ with $\iota \circ \iota = \mathrm{id}$ ([[grp.homs.inversion-automorphism]]), so there is a homomorphism from $C_2 = \lbrace e, s \rbrace$ to $\operatorname{Aut}(A)$ sending $s$ to $\iota$. The *generalised dihedral group* of $A$ is
 
 $$\operatorname{Dih}(A) = A \rtimes_\iota C_2 ,$$
@@ -261,7 +261,7 @@ with product $(a, e)(b, h) = (ab, h)$ and $(a, s)(b, h) = (a b^{-1}, sh)$. Ident
 
 By the theorem above, $\operatorname{Dih}(C_n) \cong D_n$ for every $n \ge 1$ and $\operatorname{Dih}(\mathbb{Z}) \cong D_\infty$. The hypothesis that $A$ is abelian is needed for the definition: for a non-abelian group, inversion is not an automorphism.
 
-<!-- unit: kind=definition id=grp.products.affine-group check=none -->
+<!-- unit: kind=definition id=grp.products.affine-group check=attacked -->
 **Definition and proposition (affine groups).** Let $F$ be a field.
 
 *The affine group of the line.* $\operatorname{Aff}(F)$ is the set of maps $f_{a,b} : F \to F$, $x \mapsto ax + b$, with $a \in F^\times$ and $b \in F$. The pair $(a, b)$ is determined by the map, since $b = f_{a,b}(0)$ and $a = f_{a,b}(1) - b$; $a$ is the *multiplier* of $f_{a,b}$. Since
@@ -284,7 +284,7 @@ $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} . \qquad (\da
 
 *In dimension $n$.* For $n \ge 1$, $AGL_n(F)$ is the group of maps $x \mapsto Ax + b$ of $F^n$ with $A \in GL_n(F)$ and $b \in F^n$. In the same way, $(Ax + b) \circ (Cx + d) = ACx + (Ad + b)$, the translations form a normal subgroup isomorphic to $(F^n, +)$, the maps fixing $0$ form a subgroup isomorphic to $GL_n(F)$, and $AGL_n(F) \cong F^n \rtimes GL_n(F)$ with $GL_n(F)$ acting on $F^n$ by $b \mapsto Ab$. So $\operatorname{Aff}(F) = AGL_1(F)$. The same groups appear in the cluster on linear groups as [[grp.linear.affine-group]].
 
-<!-- unit: kind=theorem id=grp.products.affine-group-classes check=none -->
+<!-- unit: kind=theorem id=grp.products.affine-group-classes check=attacked -->
 **Theorem (fixed points and conjugacy classes in the affine group of a line).** Let $F$ be a field and $G = \operatorname{Aff}(F)$.
 
 1. A translation other than the identity fixes no point of $F$. Every $f_{a,b}$ with $a \ne 1$ fixes exactly one point, namely $b/(1 - a)$.
@@ -294,7 +294,7 @@ $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} . \qquad (\da
 
 Part 1 uses division by $1 - a$, so it needs $F$ to be a field; over the ring $\mathbb{Z}/n$ it fails ([[grp.products.false-affine-fixed-point-over-rings]]).
 
-<!-- unit: kind=theorem id=grp.products.sn-as-semidirect check=none -->
+<!-- unit: kind=theorem id=grp.products.sn-as-semidirect check=attacked -->
 **Theorem (symmetric groups as semidirect products).**
 
 1. Let $n \ge 2$ and let $t \in S_n$ be an odd permutation with $t^2 = e$, for example a transposition. Then $S_n = A_n \rtimes \langle t \rangle$.
@@ -307,7 +307,7 @@ Also $A_4 = V \rtimes \langle (1\,2\,3) \rangle$ and $A_4 / V \cong C_3$.
 
 For $n = 2$, part 1 reads $S_2 = \lbrace e \rbrace \rtimes S_2$, and $S_2 \cong A_2 \times C_2$ does hold; this is why part 2 needs $n \ge 3$.
 
-<!-- unit: kind=theorem id=grp.products.euclidean-group check=none -->
+<!-- unit: kind=theorem id=grp.products.euclidean-group check=attacked -->
 **Theorem (the isometries of Euclidean space).** Let $n \ge 1$. Write $|x|$ for the length of $x \in \mathbb{R}^n$ and $\langle x, y \rangle$ for the standard inner product, so that $|x|^2 = \langle x, x \rangle$. An *isometry* of $\mathbb{R}^n$ is a map $f : \mathbb{R}^n \to \mathbb{R}^n$ with $|f(x) - f(y)| = |x - y|$ for all $x, y$; nothing else is assumed, not even that $f$ is a bijection. Let $O(n)$ be the group of real $n \times n$ matrices $A$ with $A^{\mathsf{T}} A = I$ ([[grp.linear.orthogonal-group]]).
 
 1. Every isometry $f$ is $x \mapsto Ax + b$ for exactly one pair $(A, b)$ with $A \in O(n)$ and $b \in \mathbb{R}^n$; here $b = f(0)$. Conversely every such map is an isometry.
@@ -320,7 +320,7 @@ So $E(n) \cong \mathbb{R}^n \rtimes O(n)$, with $O(n)$ acting on $\mathbb{R}^n$ 
 
 The matrix $A$ is the *linear part* of $f$, and $f \mapsto A$ is a surjective homomorphism $E(n) \to O(n)$ with kernel $T$. For $n = 2$ this is [[grp.linear.euclidean-group-decomposition]], proved there for the plane; the group $E(2)$ is described in [[grp.zoo.euclidean-plane]].
 
-<!-- unit: kind=theorem id=grp.products.point-stabiliser-normal-complement check=none -->
+<!-- unit: kind=theorem id=grp.products.point-stabiliser-normal-complement check=attacked -->
 **Theorem (when the stabiliser of a point in $S_n$ has a normal complement).** Let $n \ge 1$ and let $P_n = \lbrace \sigma \in S_n : \sigma(n) = n \rbrace$, the stabiliser of the point $n$, a copy of $S_{n-1}$. There is a normal subgroup $K$ of $S_n$ with $S_n = K \rtimes P_n$ if and only if $n \le 4$. For $n \le 4$ the subgroup $K$ is unique:
 
 | $n$ | $1$ | $2$ | $3$ | $4$ |
@@ -333,7 +333,7 @@ The word "normal" carries the statement. For every $n$ the cyclic subgroup $C$ g
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection of=grp.products.dihedral-as-semidirect check=none -->
+<!-- unit: kind=proof id=grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection of=grp.products.dihedral-as-semidirect check=attacked -->
 **Proof A of the theorem on dihedral groups: the rotations and one reflection.**
 
 *Idea.* Work inside $D_n$. The rotations are a subgroup of index $2$, so they are normal; one reflection generates a subgroup of order $2$ that misses them; and the orders multiply to $2n$.
@@ -355,7 +355,7 @@ $$(r^i s^j)(r^k s^l) = r^i \,(s^j r^k s^{-j})\, s^{j} s^{l} = r^{\,i + (-1)^j k}
 *Uses.* [[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]], [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]], [[grp.foundations.order-of-power]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product of=grp.products.dihedral-as-semidirect check=none -->
+<!-- unit: kind=proof id=grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product of=grp.products.dihedral-as-semidirect check=attacked -->
 **Proof B of the theorem on dihedral groups: a map out of the external product.**
 
 *Idea.* Start from $C_n \rtimes_{-1} C_2$ and send $(i, j)$ to $r^i s^j$. The one condition for this to be a homomorphism is $s r s^{-1} = r^{-1}$. It is injective by looking at where the corner $0$ goes, and then a bijection because both groups have $2n$ elements.
@@ -377,7 +377,7 @@ So $\theta$ is an isomorphism, which is part 3. It carries the subgroups $\wideh
 
 **Comparing the two proofs.** Proof A works inside $D_n$: it needs a normal subgroup, and it gets normality from the index, so it uses $|D_n| = 2n$ at the start. Proof B works from outside: it needs only the three relations $r^n = e$, $s^2 = e$, $s r s^{-1} = r^{-1}$ to get a homomorphism, and uses $|D_n| = 2n$ only at the end, for surjectivity. Proof B shows something Proof A hides: any group containing elements $x, y$ with $x^n = e$, $y^2 = e$ and $y x y^{-1} = x^{-1}$ receives a homomorphism from $C_n \rtimes_{-1} C_2$, so such a group has a subgroup $\langle x, y \rangle$ that is a quotient of a dihedral group (Exercise 17 uses this). Proof A shows what Proof B hides: where the decomposition sits geometrically, as rotations and one reflection, and that any reflection would serve as well as $s$. Proof A is the pattern for recognising a product inside a given group; Proof B is the pattern for groups given by generators and relations ([[grp.free.von-dyck]]).
 
-<!-- unit: kind=proof id=grp.products.generalised-dihedral.proof-multiply-out-the-pairs of=grp.products.generalised-dihedral check=none -->
+<!-- unit: kind=proof id=grp.products.generalised-dihedral.proof-multiply-out-the-pairs of=grp.products.generalised-dihedral check=attacked -->
 **Proof of the theorem on generalised dihedral groups.**
 
 *Idea.* Parts 1 and 4 are computations with the product rule for pairs. Parts 2 and 3 are the general criteria for a semidirect product to be abelian and for an element to be central, read for the inversion action.
@@ -405,7 +405,7 @@ Both results are $(ac, s)$ with $c \in A^2$, and the first formula reaches every
 *Uses.* [[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]], [[grp.products.semidirect-centre]].
 *Packaging.* Direct. One proof is given: each part is a computation, and no second idea was found that is more than the same computation rearranged.
 
-<!-- unit: kind=proof id=grp.products.affine-group-classes.proof-solve-for-the-fixed-point of=grp.products.affine-group-classes check=none -->
+<!-- unit: kind=proof id=grp.products.affine-group-classes.proof-solve-for-the-fixed-point of=grp.products.affine-group-classes check=attacked -->
 **Proof A of the theorem on affine groups: solve for the fixed point, then move it.**
 
 *Idea.* The equation $ax + b = x$ is linear in $x$, with one solution when $a \ne 1$. Conjugating by a translation slides the fixed point anywhere without changing the multiplier, and the multiplier cannot change under conjugation because it is a homomorphism to an abelian group.
@@ -427,7 +427,7 @@ $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} .$$
 *Uses.* [[grp.products.affine-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.affine-group-classes.proof-centraliser-is-a-point-stabiliser of=grp.products.affine-group-classes check=none -->
+<!-- unit: kind=proof id=grp.products.affine-group-classes.proof-centraliser-is-a-point-stabiliser of=grp.products.affine-group-classes check=attacked -->
 **Proof B of part 3: count each class through a centraliser.**
 
 *Idea.* For a finite group, the size of a class is the index of a centraliser. An element with a single fixed point can commute only with elements fixing that point, and the stabiliser of a point is abelian; so the centraliser is the stabiliser, of order $q - 1$, and the class has $q$ elements.
@@ -445,7 +445,7 @@ Let $F = \mathbb{F}_q$ and $G = \operatorname{Aff}(F)$, of order $q(q-1)$. This 
 
 **Comparing the two proofs.** Proof A exhibits the conjugating element (a translation, or a multiplication) and works over every field, finite or not. Proof B finds no conjugating element; it counts, so it needs $F$ finite, but it gives more information on the way: the centraliser of an element with multiplier $a \ne 1$ is the stabiliser of its fixed point, and the centraliser of a translation is $T$. Both rest on the same fact, that a map with $a \ne 1$ has exactly one fixed point. Proof A's idea carries over to $AGL_n(F)$ only for those maps whose matrix $A$ has $I - A$ invertible; Proof B's idea, that an element commuting with $f$ must preserve the set of fixed points of $f$, holds for every action.
 
-<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-sign-and-centre of=grp.products.sn-as-semidirect check=none -->
+<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-sign-and-centre of=grp.products.sn-as-semidirect check=attacked -->
 **Proof of parts 1 and 2 of the theorem on symmetric groups.**
 
 *Idea.* An odd permutation of order $2$ generates a subgroup of order $2$ outside $A_n$. A normal subgroup of order $2$ would be central, and $S_n$ has trivial centre for $n \ge 3$.
@@ -457,7 +457,7 @@ Let $F = \mathbb{F}_q$ and $G = \operatorname{Aff}(F)$, of order $q(q-1)$. This 
 *Uses.* [[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]], [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].
 *Packaging.* Part 1 direct; part 2 by contradiction.
 
-<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-point-stabiliser-misses-v4 of=grp.products.sn-as-semidirect check=none -->
+<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-point-stabiliser-misses-v4 of=grp.products.sn-as-semidirect check=attacked -->
 **Proof A of part 3: the stabiliser of a point misses $V$.**
 
 *Idea.* Each element of $V$ other than $e$ moves every point, so none fixes $4$; and $4 \times 6 = 24$.
@@ -469,7 +469,7 @@ For $A_4$: $V$ is normal in $A_4$ because it is normal in $S_4$. The subgroup $\
 *Uses.* [[grp.permutations.klein-four-in-s4]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.products.semidirect-finite-criterion]], [[grp.products.semidirect-unique-factorisation]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-act-on-the-three-pairings of=grp.products.sn-as-semidirect check=none -->
+<!-- unit: kind=proof id=grp.products.sn-as-semidirect.proof-act-on-the-three-pairings of=grp.products.sn-as-semidirect check=attacked -->
 **Proof B of part 3: let $S_4$ act on the three pairings.**
 
 *Idea.* There are three ways to split four points into two pairs, and $S_4$ permutes them. The kernel of this action is $V$, and the permutations fixing the point $4$ act on the three pairings exactly as they act on $1, 2, 3$.
@@ -491,9 +491,9 @@ A permutation $\sigma$ carries the pairing $ab \mid cd$ to the pairing $\sigma(a
 *Uses.* [[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]].
 *Packaging.* Direct.
 
-**Comparing the two proofs of part 3.** Proof A needs to know beforehand that $V$ is a normal subgroup, and then only counts. Proof B does not: $V$ appears as a kernel, so it is a normal subgroup for free, and the quotient $S_3$ is explained, as the permutations of the three pairings. Proof A obtains the quotient from the complement; Proof B obtains the complement from the quotient, as a subgroup on which $\theta$ is a bijection, which is the same as a homomorphic section of $\theta$ ([[grp.products.split-iff-section]]). Proof A's method applies whenever a normal subgroup and a subgroup of complementary order are in hand. Proof B's method needs a set to act on, and gives nothing for $n \ge 5$: there $S_n$ has no normal subgroup to play the part of $V$ ([[grp.products.point-stabiliser-normal-complement]]).
+**Comparing the two proofs of part 3.** Proof A needs to know beforehand that $V$ is a normal subgroup, and then only counts. Proof B does not: $V$ appears as a kernel, so it is a normal subgroup for free, and the quotient $S_3$ is explained, as the permutations of the three pairings. Proof A obtains the quotient from the complement; Proof B obtains the complement from the quotient, as a subgroup on which $\theta$ is a bijection, which is the same as a homomorphic section of $\theta$ ([[grp.products.split-iff-section]]). Proof A's method applies when a normal subgroup and a subgroup with trivial intersection have orders whose product is the order of the group. Proof B's method needs a set to act on, and gives nothing for $n \ge 5$: there $S_n$ has no normal subgroup to play the part of $V$ ([[grp.products.point-stabiliser-normal-complement]]).
 
-<!-- unit: kind=proof id=grp.products.euclidean-group.proof-subtract-the-image-of-the-origin of=grp.products.euclidean-group check=none -->
+<!-- unit: kind=proof id=grp.products.euclidean-group.proof-subtract-the-image-of-the-origin of=grp.products.euclidean-group check=attacked -->
 **Proof of the theorem on isometries.**
 
 *Idea.* Follow $f$ by the translation that brings $f(0)$ back to $0$. The result is an isometry fixing the origin; it preserves lengths, hence inner products, and a map that preserves inner products is linear.
@@ -525,7 +525,7 @@ and the recognition theorem with a relabelling of $T$ as $\mathbb{R}^n$ ([[grp.p
 *Uses.* [[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].
 *Packaging.* Direct. One proof is given. Another route to step 3 shows first that an isometry carries the point dividing a segment in a given ratio to the point dividing the image segment in the same ratio; it reaches the same linear map and the rest of the proof is unchanged, so it is not written out.
 
-<!-- unit: kind=proof id=grp.products.point-stabiliser-normal-complement.proof-normal-subgroup-of-order-n of=grp.products.point-stabiliser-normal-complement check=none -->
+<!-- unit: kind=proof id=grp.products.point-stabiliser-normal-complement.proof-normal-subgroup-of-order-n of=grp.products.point-stabiliser-normal-complement check=attacked -->
 **Proof A of the theorem on point stabilisers: a normal subgroup of order $n$.**
 
 *Idea.* A normal complement has order $n!/(n-1)! = n$. For $n \le 4$ there is one; for $n \ge 5$ the list of normal subgroups of $S_n$ has no member of order $n$.
@@ -541,7 +541,7 @@ and the recognition theorem with a relabelling of $T$ as $\mathbb{R}^n$ ([[grp.p
 *Uses.* [[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]], [[grp.permutations.normal-subgroups-of-sn]].
 *Packaging.* Direct, by cases on $n$.
 
-<!-- unit: kind=proof id=grp.products.point-stabiliser-normal-complement.proof-stabiliser-acts-on-the-complement of=grp.products.point-stabiliser-normal-complement check=none -->
+<!-- unit: kind=proof id=grp.products.point-stabiliser-normal-complement.proof-stabiliser-acts-on-the-complement of=grp.products.point-stabiliser-normal-complement check=attacked -->
 **Proof B of the case $n \ge 5$: the stabiliser would act on $K$ by too many automorphisms.**
 
 *Idea.* A normal complement $K$ can be matched with the $n$ points, so that conjugation by $P_n$ on $K$ becomes the action of $P_n$ on the points. Then every permutation of the elements of $K$ other than $e$ would be an automorphism of $K$. But an automorphism that fixes $a$ and $b$ must fix $ab$.
@@ -565,7 +565,7 @@ $$\beta(\sigma k \sigma^{-1}) = \sigma\bigl(k(\sigma^{-1}(n))\bigr) = \sigma\big
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.products.eg-dihedral-element-orders check=script -->
+<!-- unit: kind=example id=grp.products.eg-dihedral-element-orders check=attacked,script -->
 **Example (the orders of the elements of $D_4$, $D_5$ and $D_6$).** By part 4 of [[grp.products.dihedral-as-semidirect]], the $n$ elements $r^i s$ of $D_n$ have order $2$, and $r^i$ has order $n/\gcd(i, n)$. Counting the elements of each order:
 
 | group | order $1$ | order $2$ | other orders |
@@ -576,7 +576,7 @@ $$\beta(\sigma k \sigma^{-1}) = \sigma\bigl(k(\sigma^{-1}(n))\bigr) = \sigma\big
 
 In general $D_n$ has $n$ elements of order $2$ when $n$ is odd and $n + 1$ when $n$ is even, the extra one being the half turn $r^{n/2}$. The half turn is the only element of order $2$ inside $\langle r \rangle$, because a cyclic group of even order has exactly one element of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). For the square, the five elements of order $2$ are the half turn, the two reflections in the diagonals ($s$ and $r^2 s$, which fix two corners each) and the two reflections in the lines joining midpoints of opposite sides ($rs$ and $r^3 s$, which fix no corner).
 
-<!-- unit: kind=example id=grp.products.eg-generalised-dihedral-small check=script -->
+<!-- unit: kind=example id=grp.products.eg-generalised-dihedral-small check=attacked,script -->
 **Example (small generalised dihedral groups).** Apply [[grp.products.generalised-dihedral]] to five abelian groups $A$.
 
 - $A = C_2$: every element has square $e$, so $\operatorname{Dih}(C_2) = C_2 \times C_2$, a Klein four-group. This is $D_2$.
@@ -587,7 +587,7 @@ In general $D_n$ has $n$ elements of order $2$ when $n$ is odd and $n + 1$ when 
 
 The last item is an instance of a general rule: if $B$ has $b^2 = e$ for all $b$, then $\operatorname{Dih}(A \times B) \cong \operatorname{Dih}(A) \times B$, by the same map.
 
-<!-- unit: kind=example id=grp.products.eg-affine-group-of-f5 check=script -->
+<!-- unit: kind=example id=grp.products.eg-affine-group-of-f5 check=attacked,script -->
 **Example (the affine group of $\mathbb{F}_5$).** This is the group of Case 2 of the pair, of order $20$. By [[grp.products.affine-group-classes]] its classes are the identity, the $4$ other translations, and the three sets of $5$ maps with multiplier $2$, $3$ and $4$:
 
 $$20 = 1 + 4 + 5 + 5 + 5 .$$
@@ -596,19 +596,19 @@ The centre is trivial, since only the identity is alone in its class. The elemen
 
 The other small cases: $\operatorname{Aff}(\mathbb{F}_2)$ has order $2$; $\operatorname{Aff}(\mathbb{F}_3) \cong S_3$ and $\operatorname{Aff}(\mathbb{F}_4) \cong A_4$ (Exercise 10); $\operatorname{Aff}(\mathbb{F}_7)$ has order $42$ (Exercise 2).
 
-<!-- unit: kind=example id=grp.products.eg-affine-maps-of-z4 check=script -->
+<!-- unit: kind=example id=grp.products.eg-affine-maps-of-z4 check=attacked,script -->
 **Example (the maps $x \mapsto ax + b$ of $\mathbb{Z}/n$).** Replace the field by the ring $\mathbb{Z}/n$ and let $a$ run through the units. The composition rule is unchanged, so the maps $x \mapsto ax + b$ form a group, isomorphic to the group of matrices $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$ over $\mathbb{Z}/n$ with $a$ a unit. The translations are again the kernel of the multiplier map and the maps fixing $0$ are a complement, so the group is $\mathbb{Z}/n \rtimes (\mathbb{Z}/n)^\times$ with the units acting by multiplication. Every automorphism of the cyclic group $\mathbb{Z}/n$ is multiplication by a unit ([[grp.homs.aut-of-cyclic]]), so this is the holomorph of $C_n$, the subject of the next lesson ([[grp.products.holomorph-of-cyclic]]).
 
 For $n = 4$ the units are $1$ and $3 = -1$, and the eight maps $x \mapsto \pm x + b$ are the symmetries of a square acting on its corners: the group is $D_4$. For $n = 8$ the units are $1, 3, 5, 7$ and the group has $32$ elements.
 
 What does not survive is part 1 of [[grp.products.affine-group-classes]]. In $\mathbb{Z}/4$ the map $x \mapsto 3x + 1$ has no fixed point and $x \mapsto 3x$ has two, $0$ and $2$. Geometrically these are the two kinds of reflection of a square: in a line through two midpoints of sides, and in a diagonal. In $\mathbb{Z}/8$ the map $x \mapsto 3x$ fixes $0$ and $4$, and $x \mapsto 3x + 1$ fixes nothing.
 
-<!-- unit: kind=example id=grp.products.eg-isometries-of-the-line check=none -->
+<!-- unit: kind=example id=grp.products.eg-isometries-of-the-line check=attacked -->
 **Example (how the families meet).** For $n = 1$ the orthogonal group is $O(1) = \lbrace 1, -1 \rbrace$, so by [[grp.products.euclidean-group]] the isometries of the line are the maps $x \mapsto \pm x + b$ with $b \in \mathbb{R}$, and $E(1) \cong \mathbb{R} \rtimes \lbrace \pm 1 \rbrace$ with $-1$ acting on $\mathbb{R}$ by $b \mapsto -b$. That is the generalised dihedral group $\operatorname{Dih}(\mathbb{R})$ of the abelian group $(\mathbb{R}, +)$, and also the subgroup of $\operatorname{Aff}(\mathbb{R})$ of maps with multiplier $\pm 1$.
 
 The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the maps $x \mapsto \pm x + b$ with $b \in \mathbb{Z}$: such a map sends $0$ to $b$, so $b \in \mathbb{Z}$ is necessary, and it is sufficient. Restricted to $\mathbb{Z}$ they are the group $D_\infty$. In the same way $D_n$ is the group of isometries of the plane that carry a regular $n$-gon to itself, a subgroup of $E(2)$; all its elements fix the centre of the polygon, so if the centre is taken as origin it is a subgroup of the complement $O(2)$. So $D_\infty$ sits in $E(1)$ across the two factors, with its translations in $T$, while $D_n$ sits inside one factor of $E(2)$.
 
-<!-- unit: kind=false-statement id=grp.products.false-dihedral-is-direct check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-dihedral-is-direct check=attacked,script -->
 **False statement.** *For every $n \ge 1$, $D_n$ is isomorphic to $C_n \times C_2$.*
 
 *Why it is tempting.* $D_n$ has a cyclic normal subgroup $\langle r \rangle$ of order $n$ and a subgroup $\langle s \rangle$ of order $2$; they meet only in $e$ and their orders multiply to $|D_n|$. That is almost the description of an internal direct product ([[grp.products.internal-direct-product]]).
@@ -617,7 +617,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* The recognition of a direct product needs both subgroups to be normal. Here $\langle s \rangle$ is not: $r s r^{-1} = r^2 s$, which is neither $e$ nor $s$ when $n \ge 3$. Only the hypotheses for a semidirect product hold.
 
-<!-- unit: kind=false-statement id=grp.products.false-d2n-is-dn-times-c2 check=none -->
+<!-- unit: kind=false-statement id=grp.products.false-d2n-is-dn-times-c2 check=attacked -->
 **False statement.** *For every $n \ge 1$, $D_{2n}$ is isomorphic to $D_n \times C_2$.*
 
 *Why it is tempting.* It is true for the hexagon: $D_6 \cong D_3 \times C_2$. The symmetries of a regular hexagon that carry each of the two inscribed triangles to itself form a copy of $D_3$, and the half turn commutes with everything. In general $\langle r^2, s \rangle$ is a copy of $D_n$ inside $D_{2n}$ and $r^n$ is a central element of order $2$.
@@ -626,7 +626,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* For a direct product the subgroups $\langle r^2, s \rangle$ and $\langle r^n \rangle$ must meet only in $e$. When $n$ is even, $r^n = (r^2)^{n/2}$ lies in $\langle r^2, s \rangle$. When $n$ is odd the argument is sound, and the statement is true (Exercise 6(b)). It is false for every even $n$: the centre of $D_{2n}$ has order $2$ (Exercise 4), while the centre of $D_n \times C_2$ is $Z(D_n) \times C_2$ ([[grp.products.centre-of-product]]), of order $4$ for even $n \ge 4$ and of order $8$ for $n = 2$. Exercise 13 looks at the failing step once more.
 
-<!-- unit: kind=false-statement id=grp.products.false-sn-is-an-times-c2 check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-sn-is-an-times-c2 check=attacked,script -->
 **False statement.** *For every $n \ge 2$, $S_n$ is isomorphic to $A_n \times C_2$.*
 
 *Why it is tempting.* $A_n$ is normal of index $2$, a transposition generates a complement of order $2$, and the orders multiply. For $n = 2$ the statement is true.
@@ -635,7 +635,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* The complement $\langle (1\,2) \rangle$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. Equivalently, the transposition does not commute with $A_n$: $(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)$.
 
-<!-- unit: kind=false-statement id=grp.products.false-generalised-dihedral-nonabelian check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-generalised-dihedral-nonabelian check=attacked,script -->
 **False statement.** *If $A$ is an abelian group with more than one element, then $\operatorname{Dih}(A)$ is not abelian.*
 
 *Why it is tempting.* The element $s$ was put in to conjugate each $a$ to $a^{-1}$, so it seems not to commute with $a$.
@@ -644,7 +644,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* "$s a s^{-1} = a^{-1}$, which is different from $a$" fails when $a^{-1} = a$. Inversion is the identity automorphism exactly when every element of $A$ has square $e$, and then the action is trivial (part 2 of [[grp.products.generalised-dihedral]]).
 
-<!-- unit: kind=false-statement id=grp.products.false-inverting-element-gives-dihedral check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-inverting-element-gives-dihedral check=attacked,script -->
 **False statement.** *Let $n \ge 3$ and let $G$ be a group of order $2n$ with an element $a$ of order $n$ and an element $b \notin \langle a \rangle$ such that $b a b^{-1} = a^{-1}$. Then $G \cong D_n$.*
 
 *Why it is tempting.* These look like the relations of $D_n$ with $a$ for $r$ and $b$ for $s$, and Proof B of [[grp.products.dihedral-as-semidirect]] seems to apply: send $(i, j)$ to $a^i b^j$.
@@ -653,7 +653,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* In Proof B the map $\beta(j) = s^j$ from $\mathbb{Z}/2$ is well defined because $s^2 = e$. Here $b^2 = j^2 = -1 \ne 1$, so $b$ has order $4$ and there is no homomorphism $\mathbb{Z}/2 \to G$ sending the generator to $b$. From $b \notin \langle a \rangle$ and the index $2$ one gets only $b^2 \in \langle a \rangle$. If $b$ is assumed to have order $2$, the statement is true ([[grp.classification.dihedral-from-inverting-involution]]).
 
-<!-- unit: kind=false-statement id=grp.products.false-affine-fixed-point-over-rings check=script -->
+<!-- unit: kind=false-statement id=grp.products.false-affine-fixed-point-over-rings check=attacked,script -->
 **False statement.** *Let $n \ge 2$. Every map $x \mapsto ax + b$ of $\mathbb{Z}/n$ with $a$ a unit and $a \ne 1$ has exactly one fixed point.*
 
 *Why it is tempting.* It is part 1 of [[grp.products.affine-group-classes]] with $\mathbb{Z}/n$ in place of the field, and it is true when $n$ is prime.
@@ -662,7 +662,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 *The step that fails.* "Divide $(1 - a)x = b$ by $1 - a$". In $\mathbb{Z}/4$, $1 - 3 = 2$ is not zero but has no inverse. The equation $2x = b$ has no solution for $b = 1$ and two solutions for $b = 0$.
 
-<!-- unit: kind=false-statement id=grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point check=none -->
+<!-- unit: kind=false-statement id=grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point check=attacked -->
 **False statement.** *An isometry of $\mathbb{R}^n$ whose linear part is not the identity has a fixed point.*
 
 *Why it is tempting.* It is true on the line: $x \mapsto -x + b$ fixes $b/2$. It is true for every rotation of the plane (Exercise 16). And it is the analogue of part 1 of [[grp.products.affine-group-classes]].
@@ -673,7 +673,7 @@ The isometries of the line that carry the subset $\mathbb{Z}$ to itself are the 
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $D_8$, with $r$ and $s$ as in the conventions, write each of the following as $r^i s^j$ with $0 \le i < 8$ and $j \in \lbrace 0, 1 \rbrace$.
 
 (a) $(r^3 s)(r^5 s)$ (b) $(r^5 s)(r^3 s)$ (c) $(r^3 s)^{-1}$ (d) $(r s)\, r^2$ (e) $s\, r^3 s^{-1}$ (f) $(r^2 s)\, r^3\, (r^2 s)^{-1}$ (g) $r^2\, (r s)\, r^{-2}$
@@ -711,7 +711,7 @@ $$r^k\, (r^i s)\, r^{-k} = r^{i + 2k} s, \qquad (r^k s)(r^i s)(r^k s)^{-1} = r^{
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** In $\operatorname{Aff}(\mathbb{F}_7)$:
 
 (a) Compute $f_{3,2} \circ f_{5,1}$, $f_{5,1} \circ f_{3,2}$ and $f_{3,2}^{-1}$.
@@ -740,7 +740,7 @@ $$r^k\, (r^i s)\, r^{-k} = r^{i + 2k} s, \qquad (r^k s)(r^i s)(r^k s)^{-1} = r^{
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.03 form=compute marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.03 form=compute marking=rule level=1 check=attacked -->
 **Exercise 3.** For each figure, find the order of its group of symmetries and name the group, up to isomorphism, in terms of the groups of this lesson. A symmetry of a subset of the plane is an isometry of the plane that carries the subset onto itself.
 
 (a) The four corners $(\pm p, \pm q)$ of a rectangle, with $p > q > 0$.
@@ -773,7 +773,7 @@ and every such map is a symmetry. The first coordinate gives an element $x \maps
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.04 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.04 form=compute marking=rule level=2 check=attacked -->
 **Exercise 4.** Let $n \ge 3$. Find the centre of $D_n$ and all its conjugacy classes, with their sizes. The answer depends on whether $n$ is odd or even. Then write the class equation of $D_5$ and of $D_6$.
 
 <details>
@@ -799,7 +799,7 @@ For a regular polygon with an even number of sides the two classes of reflection
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.05 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.05 form=explore marking=judged level=3 check=attacked -->
 **Exercise 5.** (a) List all the subgroups of $D_4$, of $D_5$ and of $D_6$, and say which are normal.
 (b) Guess a formula for the number of subgroups of $D_n$ in terms of the divisors of $n$, and one for the number of normal subgroups.
 (c) Prove your formulas for all $n \ge 3$.
@@ -839,7 +839,7 @@ Total: $\tau(n) + \sigma(n)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.06 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** True or false? Give a proof or a witness for each.
 
 (a) $D_{15} \cong D_5 \times C_3$.
@@ -873,7 +873,7 @@ Two normal subgroups meeting only in $e$ whose product is the whole group make i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.07 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.07 form=prove marking=judged level=2 check=attacked -->
 **Exercise 7.** (a) Let $G$ be a group and $A$ an abelian subgroup of index $2$ such that every element of $G$ outside $A$ has order $2$. Prove that $G \cong \operatorname{Dih}(A)$.
 
 (b) Show that the conclusion can fail if only one element of $G$ outside $A$ is assumed to have order $2$.
@@ -895,7 +895,7 @@ By the recognition theorem ([[grp.products.internal-semidirect-product]]), $G \c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** Let $G = \operatorname{Dih}(C_3 \times C_3)$.
 
 (a) Find $|G|$, the number of elements of each order, the centre, and the sizes of the conjugacy classes.
@@ -919,7 +919,7 @@ By the recognition theorem ([[grp.products.internal-semidirect-product]]), $G \c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.09 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.09 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 9.** Produce each of the following, or show that none exists.
 
 (a) For each odd prime $p$: a non-abelian group $H$ of order $2p$ and a non-abelian group $G$ of order $p(p-1)$ with $H \le G$.
@@ -948,7 +948,7 @@ By the recognition theorem ([[grp.products.internal-semidirect-product]]), $G \c
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** Prove:
 
 (a) $\operatorname{Aff}(\mathbb{F}_3) \cong S_3$.
@@ -974,7 +974,7 @@ Under the isomorphism in (c), the decomposition $AGL_2(\mathbb{F}_2) = \mathbb{F
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $F$ be a field, and let $x \ne y$ and $u \ne v$ be elements of $F$.
 
 (a) Prove that exactly one element $f$ of $\operatorname{Aff}(F)$ has $f(x) = u$ and $f(y) = v$.
@@ -999,7 +999,7 @@ An action in which exactly one group element carries any ordered pair of differe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.12 form=order-lines marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.12 form=order-lines marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Write $\Pi_1 = 14 \mid 23$, $\Pi_2 = 24 \mid 13$, $\Pi_3 = 34 \mid 12$ for the three ways to split $1, 2, 3, 4$ into two pairs, and $V$ for the set consisting of $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. The lines below, put in the right order, prove that $V$ is a normal subgroup of $S_4$ and that $S_4 / V \cong S_3$. Two lines do not belong. Give the order.
 
 - A. Hence, by the first isomorphism theorem, the kernel of $\theta$ has $24/6 = 4$ elements.
@@ -1029,7 +1029,7 @@ Line B is false: $S_4/V \cong S_3$ is not abelian. A quotient by an abelian subg
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.13 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.13 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 13.** For $m = 3$ the following argument is a correct proof that $D_6 \cong D_3 \times C_2$. Here it is with $m = 2$, as a "proof" that $D_4 \cong D_2 \times C_2$. The conclusion is false, since $D_4$ is not abelian and $D_2 \times C_2$ is. Exactly one step is wrong. Which one, and why?
 
 1. In $D_4 = D_{2m}$ let $N = \lbrace e, r^2, s, r^2 s \rbrace$, the set of elements $r^{2k} s^j$. By the product rule it is closed under products, so it is a subgroup. It has $2m = 4$ elements, so its index is $2$ and it is normal.
@@ -1053,7 +1053,7 @@ The other steps are correct for $m = 2$. Step 1: the four elements are closed un
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $n \ge 2$. Prove that $S_n$ is not the internal direct product of two normal subgroups $N$ and $K$ that are both different from $\lbrace e \rbrace$ and from $S_n$.
 
 <details>
@@ -1072,11 +1072,11 @@ Consequently $S_n$ is not isomorphic to a direct product $G_1 \times G_2$ of two
 
 **Techniques.** None from the registry. The list of normal subgroups is consulted and found to be a chain.
 
-**Where else.** This is [[grp.products.sn-indecomposable]], which the mixed sheet of this cluster returns to. A group whose normal subgroups form a chain can never be a direct product of two non-trivial groups; other examples are the cyclic groups of prime power order ([[grp.foundations.subgroups-of-cyclic]]) and $Q_8$, whose normal subgroups do not form a chain but all contain the centre once they are non-trivial ([[grp.products.q8-is-no-product]]).
+**Where else.** This is [[grp.products.sn-indecomposable]], which the mixed sheet of this cluster returns to. Cyclic groups of prime power order also have their normal subgroups in a chain ([[grp.foundations.subgroups-of-cyclic]]). In $Q_8$, all non-trivial normal subgroups contain the centre, which is enough to rule out a direct product ([[grp.products.q8-is-no-product]]).
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.15 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.15 form=compute marking=rule level=2 check=attacked -->
 **Exercise 15.** By [[grp.products.eg-isometries-of-the-line]], the isometries of the line $\mathbb{R}$ are the translations $t_b : x \mapsto x + b$ and the maps $\rho_b : x \mapsto -x + b$, for $b \in \mathbb{R}$.
 
 (a) For each isometry, find its fixed points and its order.
@@ -1108,7 +1108,7 @@ So $X$ has the same symmetry group, up to isomorphism, as the set $\mathbb{Z}$, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** For a real number $\theta$ let $R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$, the rotation of the plane about the origin through the angle $\theta$; recall that $R_\theta R_\varphi = R_{\theta + \varphi}$.
 
 (a) Let $f(x) = R_\theta\, x + b$ with $\theta$ not a multiple of $2\pi$. Prove that $f$ has exactly one fixed point $c$.
@@ -1140,7 +1140,7 @@ If $\theta + \varphi$ is a multiple of $2\pi$, the linear part of $f \circ g$ is
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ be a group generated by two elements $a$ and $b$, each of order $2$ (they may be equal). Put $c = ab$. Prove that $G \cong D_n$ if $c$ has finite order $n$ (with the conventions for $D_1$ and $D_2$), and $G \cong D_\infty$ if $c$ has infinite order.
 
 <details>
@@ -1166,7 +1166,7 @@ The small cases: $n = 1$ means $a = b$ and $G$ has order $2$; $n = 2$ means $a \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.18 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.18 form=compute marking=rule level=2 check=attacked -->
 **Exercise 18.** The *derived subgroup* $G'$ of a group $G$ is the subgroup generated by all the commutators $x y x^{-1} y^{-1}$ with $x, y \in G$. Find $G'$ and the order of $G/G'$ for:
 
 (a) $G = D_n$, $n \ge 3$; (b) $G = \operatorname{Aff}(\mathbb{F}_q)$; (c) $G = S_n$, $n \ge 2$.
@@ -1200,7 +1200,7 @@ In all three families the derived subgroup lies in the normal factor of the semi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.19 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.19 form=prove marking=judged level=3 check=attacked -->
 **Exercise 19.** Let $p$ be a prime. Label the $p$ points that $S_p$ permutes by the elements of $\mathbb{F}_p$, and let $C$ be the subgroup generated by the $p$-cycle $\tau : x \mapsto x + 1$. Prove that the normaliser $N_{S_p}(C)$ is the group $\operatorname{Aff}(\mathbb{F}_p)$ of the maps $x \mapsto ax + b$, of order $p(p - 1)$.
 
 <details>
@@ -1228,7 +1228,7 @@ With the inclusion proved first, the two groups are equal.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.20 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.20 form=explore marking=judged level=3 check=attacked -->
 **Exercise 20.** Let $G$ be a group of permutations of a finite set $X$ that carries any point to any other, and fix a point $x_0$ with stabiliser $G_{x_0}$. Call a normal subgroup $K$ of $G$ a *normal complement of the point stabiliser* if $G = K \rtimes G_{x_0}$.
 
 (a) Describe such subgroups $K$ in terms of how $K$ itself acts on $X$.
@@ -1262,7 +1262,7 @@ Apart from the last row, every $K$ is abelian, its order is a power of a prime $
 
 *Conjecture.* If the stabiliser of a point carries any other point to any other, then a normal complement of the point stabiliser has prime power order, is abelian, and has all its elements other than $e$ of the same prime order. Exercise 21 proves this.
 
-*What else a reader might find.* For $n = 3$ the group $D_3 = S_3$ does fit the pattern. The complement need not be unique in general, though it is in all the examples here. And (a) does not need $K$ to be normal: a subgroup $K$ with the two properties always satisfies $K \cap G_{x_0} = \lbrace e \rbrace$ and $G = K G_{x_0}$.
+*What else a reader might find.* For $n = 3$ the group $D_3 = S_3$ does fit the pattern. In $D_n$ with $n$ even, there is a second normal regular subgroup, $\langle r^2,rs\rangle$. It has index $2$ and does not contain $s$, so it too is a normal complement of the stabiliser $\langle s\rangle$ of $0$. And (a) does not need $K$ to be normal: a subgroup $K$ with the two properties always satisfies $K \cap G_{x_0} = \lbrace e \rbrace$ and $G = K G_{x_0}$.
 
 **Techniques.** [[tech.frattini-argument]] in (a): an element of $G$ is corrected by an element of the transitive subgroup $K$ so that it fixes $x_0$. [[tech.tabulate-and-guess]] in (d). Part (c) uses the simplicity of $A_n$ directly.
 
@@ -1270,7 +1270,7 @@ Apart from the last row, every $K$ is abelian, its order is a power of a prime $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.products.semidirect-families.21 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.products.semidirect-families.21 form=prove marking=judged level=4 check=attacked -->
 **Exercise 21.** Let $G$ be a group of permutations of a finite set $X$ with at least two points, carrying any point to any other. Let $x_0 \in X$, and suppose that the stabiliser $G_{x_0}$ carries any point other than $x_0$ to any other point other than $x_0$. Let $K$ be a normal subgroup of $G$ with $G = K \rtimes G_{x_0}$. Prove that there is a prime $p$ such that every element of $K$ other than $e$ has order $p$, that $K$ is abelian, and that $|X|$ is a power of $p$.
 
 <details>
@@ -1350,7 +1350,7 @@ So $K$ is an abelian group in which every element other than $e$ has order $p$: 
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, and no person has. Every unit is marked `check=none` or `check=script`; none is marked `attacked`. An earlier run left a check script whose lesson was lost; this lesson was written afresh to that script's plan of units, and the script was then revised against the text.
+**Attack, 10 December 2026.** The mathematical review re-derived the product decompositions, Euclidean linearity argument, and normal-complement proofs. [SageMath checks](../../audit/cas/sage/products-10.py) independently enumerate dihedral and affine examples, point-stabiliser complements, and the distance-preserving permutations in the finite geometric examples.
 
 **Script.** `checks/semidirect_families.py` (plain Python, standard library only) builds each group by brute force and asserts the following.
 
@@ -1369,7 +1369,7 @@ Four of these units also contain a general sentence that the script does not ass
 Instances only, which do not earn the mark `script` because the unit's claim is general:
 
 - [[grp.products.dihedral-as-semidirect]] for $n = 3, \dots, 12$ and $n = 1, 2$; [[grp.products.generalised-dihedral]] for eleven groups $A$; [[grp.products.affine-group]]: composition against the matrix product for $q = 5, 7$ only, and the formula $(\dagger)$, the inverse and $f_{a,b} = t_b \circ f_{a,0}$ for $q = 2, 3, 4, 5, 7, 8, 9, 11$; [[grp.products.affine-group-classes]] with both proofs (fixed points, classes, centralisers, orders) for the same eight values of $q$; nothing is checked for $AGL_n$ beyond the order and the faithful action of $AGL_2(\mathbb{F}_2)$ in Exercise 10;
-- [[grp.products.sn-as-semidirect]]: part 1 for $n = 2, \dots, 6$, part 3 in full, with both proofs (so part 3 is fully asserted, though the unit is marked `none` because parts 1 and 2 are general);
+- [[grp.products.sn-as-semidirect]]: part 1 for $n = 2, \dots, 6$, part 3 in full, with both proofs (so part 3 is fully asserted, though the unit has no `script` mark because parts 1 and 2 are general);
 - [[grp.products.point-stabiliser-normal-complement]] for $n = 1, \dots, 6$, and the steps of Proof B (the matching $\beta$ and the automorphisms) for $n = 3, 4$;
 - [[grp.products.false-d2n-is-dn-times-c2]] for $n = 1, \dots, 8$;
 - Exercise 3(c) and, for (a) and (b), a model of the rectangle and the rhombus inside $D_4$; Exercise 4 and Exercise 5 for $n = 3, \dots, 12$; Exercise 6; the witness of Exercise 7(b); Exercise 9 for $p = 3, 5, 7, 11$; Exercise 11 for the eight fields; Exercise 14 for $n = 3, 4, 5$; the formulas of Exercise 15 at sample values and the set $X$ on a finite window; the determinant in Exercise 16 at sample angles, in floating point; Exercise 17 for pairs of involutions in $S_4$, $S_5$, $S_6$; Exercise 18 for $n \le 10$, the eight fields and $S_2, \dots, S_5$; Exercise 19 for $p = 5, 7$; Exercise 20 for $S_n$ and $A_n$ with $3 \le n \le 6$; Exercise 21 for the affine groups of the eight fields.

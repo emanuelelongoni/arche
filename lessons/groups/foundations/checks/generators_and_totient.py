@@ -334,6 +334,8 @@ assert oc3[3] == 2 == phi(3) and 3 % 2 != 0
 for n in (1, 2):
     assert all(c == 1 for c in order_counts(cyclic_add_group(n)).values())
 assert sum(1 for x in range(3) if (3 * x) % 3 == 0) == 3
+square_roots = sum(count for order, count in order_counts(S3).items() if 2 % order == 0)
+assert square_roots == 4 and len(S3[0]) % square_roots != 0
 done("grp.foundations.false-elements-of-order-d-count-divides-order")
 
 # ---------------------------------------------------------------------------

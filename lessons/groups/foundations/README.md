@@ -35,6 +35,7 @@ The table is regenerated from the lesson files.
 | `08-generated-subgroup.md` | 56 | 20 | 15 | 0 | none |
 | `09-subgroup-lattice.md` | 57 | 19 | 18 | 0 | none |
 | `10-cyclic-groups.md` | 51 | 19 | 19 | 0 | none |
+| `12-generators-and-totient.md` | 42 | 17 | 11 | 0 | none |
 
 ## Departures from the blueprint
 

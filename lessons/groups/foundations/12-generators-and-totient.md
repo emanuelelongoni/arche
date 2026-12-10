@@ -5,7 +5,7 @@ cluster: grp.foundations
 state: draft
 assumes:
   - id: grp.foundations.units-mod-n-form-a-group
-    reason: The definition of Euler's function repeats statement 3 of that theorem (the order of the unit group of the residues mod n), and Exercises 3 and 6 use the unit groups mod 23 and mod n.
+    reason: The definition of Euler's function repeats statement 3 of that theorem (the order of the unit group of the residues mod n), and Exercises 3 and 6 use the unit groups mod n and mod 23.
   - id: grp.foundations.cyclic-group
     reason: Every statement here is about cyclic groups and their generators, in the sense of that definition.
   - id: grp.foundations.generating-set
@@ -21,7 +21,7 @@ assumes:
   - id: grp.foundations.powers-of-a-power
     reason: Proof A of the theorem on generators uses part 4, that x and its inverse generate the same subgroup, for the generator g^{-1} of an infinite cyclic group.
   - id: grp.foundations.subgroups-of-cyclic
-    reason: Proof A of the count of elements of order d in a cyclic group uses that a cyclic group of order n has exactly one subgroup of order d for each divisor d of n; Proof B of that count does not use it.
+    reason: Proof A of the count of elements of order d in a cyclic group uses that a cyclic group of order n has exactly one subgroup of order d for each divisor d of n; Proof B does not use it for the count, but cites it for uniqueness.
   - id: grp.foundations.eg-residues-under-addition
     reason: Proof A of the totient identity applies the count of elements by order to the residues mod n under addition, a cyclic group of order n.
 techniques: [tech.count-elements-by-order, tech.count-two-ways, tech.partition-and-compare-sizes, tech.pair-off-with-an-involution, tech.bezout-on-exponents, tech.compare-sizes-to-force-equality, tech.tabulate-and-guess, tech.drop-a-hypothesis]
@@ -45,14 +45,14 @@ connections:
   - from: grp.homs.aut-of-cyclic
     rel: uses
     to: grp.foundations.generators-of-cyclic
-    reason: An automorphism of a cyclic group is fixed by the image of one generator, and that image must again be a generator, so a cyclic group of order n has phi(n) automorphisms.
+    reason: An automorphism of a cyclic group is fixed by the image of one generator, and that image must again be a generator. Every generator g^k defines an automorphism g^i ↦ g^(ki), with inverse given by an inverse of k modulo n, so there are phi(n) automorphisms.
   - from: grp.foundations.elements-of-order-d-in-cyclic
     rel: contrasts-with
     to: grp.foundations.false-phi-d-elements-in-any-group
     reason: The count phi(d) holds in cyclic groups and fails in the Klein four-group, where three subgroups of order 2 each contribute phi(2) = 1 element of order 2.
 checks:
   scripts: [checks/generators_and_totient.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 11, open: 0, note: "first round read all 42 units and recomputed concrete claims in SageMath; corrections rechecked"}
 ---
 
 # Generators of cyclic groups and the totient identity
@@ -61,7 +61,7 @@ Throughout, $G$ is a group with identity $e$. For a positive integer $n$, $\math
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.foundations.pair-residues-by-order-and-fractions-by-denominator check=script -->
+<!-- unit: kind=pair id=grp.foundations.pair-residues-by-order-and-fractions-by-denominator check=attacked,script -->
 **Twelve residues and twelve fractions.**
 
 *Case 1: the residues mod $12$, sorted by their order under addition.* The residue $k$ has order $12 / \gcd(12, k)$ ([[grp.foundations.eg-orders-of-residues-mod-12]]). Sorting the twelve residues $0, 1, \dots, 11$ by order:
@@ -101,7 +101,7 @@ The rows match because both labels are the same number. The residue $k$ has orde
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.foundations.totient check=script -->
+<!-- unit: kind=definition id=grp.foundations.totient check=attacked,script -->
 **Definition (Euler's function).** For an integer $n \ge 1$, $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$. The first values are
 
 | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
@@ -116,7 +116,7 @@ In particular $\varphi(1) = 1$, because $a = 1$ satisfies $1 \le a \le 1$ and $\
 
 A fourth reading, as the number of generators of a cyclic group of order $n$, is the theorem that follows.
 
-<!-- unit: kind=theorem id=grp.foundations.generators-of-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.foundations.generators-of-cyclic check=attacked -->
 **Theorem (the generators of a cyclic group).** Let $G = \langle g \rangle$ be a cyclic group with generator $g$.
 
 1. *Finite order.* Suppose $g$ has finite order $n$, so that $G$ has $n$ elements. For every integer $k$, the element $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$. The generators of $G$ are the elements $g^k$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$; these are pairwise different, so $G$ has exactly $\varphi(n)$ generators. In the language of generating sets: the one-element subsets of $G$ that generate $G$ are exactly the sets $\lbrace g^k \rbrace$ with $0 \le k \le n - 1$ and $\gcd(k, n) = 1$, and there are $\varphi(n)$ of them.
@@ -124,7 +124,7 @@ A fourth reading, as the number of generators of a cyclic group of order $n$, is
 
 Every element of $G$ is a power of $g$, so the lists in parts 1 and 2 are lists of all the generators, not only of those among some powers. For $n = 1$, part 1 says that $C_1 = \lbrace e \rbrace$ has the one generator $e = g^0$, and indeed $\gcd(0, 1) = 1$ and $\varphi(1) = 1$. For $n = 2$ the one generator is $g$, since $g^{-1} = g$. Part 2 is [[x.grp.foundations.cyclic-groups.04]] and part 3 of [[grp.foundations.order-of-power-infinite]], restated so that one theorem covers both cases; Proof B below proves both parts by one argument.
 
-<!-- unit: kind=theorem id=grp.foundations.elements-of-order-d-in-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.foundations.elements-of-order-d-in-cyclic check=attacked -->
 **Theorem (the elements of each order in a cyclic group).** Let $G = \langle g \rangle$ be cyclic of finite order $n$.
 
 1. The order of every element of $G$ divides $n$.
@@ -133,14 +133,14 @@ Every element of $G$ is a power of $g$, so the lists in parts 1 and 2 are lists 
 
 Part 2 was set as [[x.grp.foundations.order-of-power.09]]; here it gets two proofs, one through the subgroups of $G$ and one by arithmetic alone. The hypothesis that $G$ is cyclic cannot be dropped ([[grp.foundations.false-phi-d-elements-in-any-group]]).
 
-<!-- unit: kind=theorem id=grp.foundations.totient-sum check=none -->
+<!-- unit: kind=theorem id=grp.foundations.totient-sum check=attacked -->
 **Theorem (the totient identity).** For every integer $n \ge 1$,
 
 $$\sum_{d \mid n} \varphi(d) = n .$$
 
 For $n = 12$ this is $1 + 1 + 2 + 2 + 2 + 4 = 12$, the two tables of the pair.
 
-<!-- unit: kind=theorem id=grp.foundations.totient-multiplicative check=none -->
+<!-- unit: kind=theorem id=grp.foundations.totient-multiplicative check=attacked -->
 **Theorem (computing $\varphi$).**
 
 1. *Multiplicativity.* If $m, n \ge 1$ and $\gcd(m, n) = 1$, then $\varphi(mn) = \varphi(m)\varphi(n)$.
@@ -151,15 +151,15 @@ $$\varphi(n) = \prod_{i=1}^{r} p_i^{k_i - 1}(p_i - 1) = n \prod_{i=1}^{r} \left(
 
 So the value $\varphi(1) = 1$ and parts 1 and 2 determine $\varphi$: any function on the positive integers with these three properties is $\varphi$, because the proof of part 3 below uses nothing else. For example, $\varphi(2250) = \varphi(2)\varphi(3^2)\varphi(5^3) = 1 \cdot 6 \cdot 100 = 600$. Read through the definition, part 1 says that $(\mathbb{Z}/mn)^\times$ has as many elements as there are pairs of a unit mod $m$ and a unit mod $n$. The hypothesis $\gcd(m, n) = 1$ cannot be dropped ([[grp.foundations.false-totient-multiplicative-always]]), nor can the hypothesis that $p$ is prime ([[grp.foundations.false-prime-power-formula-for-any-base]]).
 
-<!-- unit: kind=theorem id=grp.foundations.elements-of-order-d-multiple-of-phi check=none -->
+<!-- unit: kind=theorem id=grp.foundations.elements-of-order-d-multiple-of-phi check=attacked -->
 **Theorem (elements of order $d$ come in blocks of $\varphi(d)$).** Let $G$ be a finite group and $d \ge 1$. The number of elements of $G$ of order $d$ equals $\varphi(d)$ times the number of cyclic subgroups of $G$ of order $d$. In particular it is a multiple of $\varphi(d)$.
 
 A cyclic subgroup of order $d$ means a subgroup $\langle x \rangle$, for some $x \in G$, with $d$ elements. The count may be $0$. Finiteness is used only so that the two numbers are finite; in an infinite group the same argument matches the elements of order $d$ with the cyclic subgroups of order $d$, each subgroup taking $\varphi(d)$ of them. Since $\varphi(d)$ is even for $d \ge 3$ (Exercise 8), a finite group has an even number of elements of each order $d \ge 3$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.foundations.generators-of-cyclic.proof-order-of-power of=grp.foundations.generators-of-cyclic check=none -->
-**Proof A of the theorem on generators: generators are the elements of largest order.**
+<!-- unit: kind=proof id=grp.foundations.generators-of-cyclic.proof-order-of-power of=grp.foundations.generators-of-cyclic check=attacked -->
+**Proof A of the theorem on generators: in the finite case, generators are the elements of largest order.**
 
 *Idea.* In a cyclic group of order $n$ the generators are exactly the elements of order $n$, and the order of $g^k$ is $n / \gcd(n, k)$.
 
@@ -172,7 +172,7 @@ Taking for each element its exponent $k$ in the range $0, \dots, n - 1$ lists ev
 *Uses.* [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].
 *Packaging.* Direct; a chain of equivalences, then a count. The two parts are proved separately.
 
-<!-- unit: kind=proof id=grp.foundations.generators-of-cyclic.proof-bezout-recovers-g of=grp.foundations.generators-of-cyclic check=none -->
+<!-- unit: kind=proof id=grp.foundations.generators-of-cyclic.proof-bezout-recovers-g of=grp.foundations.generators-of-cyclic check=attacked -->
 **Proof B of the theorem on generators: recover $g$ from $g^k$.**
 
 *Idea.* The element $g^k$ generates $G$ exactly when $g$ itself is a power of $g^k$, that is, when $g = g^{ku}$ for some integer $u$. That is a congruence $ku \equiv 1 \pmod n$ when $|g| = n$, and the equation $ku = 1$ when $g$ has infinite order.
@@ -190,7 +190,7 @@ $$g^k \text{ generates } G \iff g^1 = g^{ku} \text{ for some integer } u . \qqua
 
 **Comparing the two proofs.** Proof A rests on the formula for the order of a power and on the fact that in a finite cyclic group the generators are the elements of largest order; it needs finiteness, and the infinite case has to be taken from another theorem. Proof B rests on Bézout's identity: it never computes an order, it treats the finite and the infinite case with the same criterion $(\ast)$, and it produces the exponent $u$ with $(g^k)^u = g$, so it says how to get back from the new generator to the old one ([[tech.bezout-on-exponents]]). At the bottom the two are close, since one of the proofs of [[grp.foundations.order-of-power]] is itself a Bézout argument ([[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]); as written they use different facts. Proof A's form, "generators are the elements of order $n$", is the one the counting criterion [[grp.foundations.cyclic-by-counting]] needs. Proof B's form, "$g^k$ generates when $g$ is a power of it", is the one that counts the automorphisms of a cyclic group ([[grp.homs.aut-of-cyclic]]).
 
-<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-in-cyclic.proof-generators-of-the-unique-subgroup of=grp.foundations.elements-of-order-d-in-cyclic check=none -->
+<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-in-cyclic.proof-generators-of-the-unique-subgroup of=grp.foundations.elements-of-order-d-in-cyclic check=attacked -->
 **Proof A of the count of elements of order $d$: they generate the one subgroup of order $d$.**
 
 *Idea.* An element of order $d$ generates a subgroup of order $d$; a cyclic group has only one subgroup of each order; so the elements of order $d$ are the generators of that one subgroup, and the theorem on generators counts them.
@@ -204,7 +204,7 @@ $$g^k \text{ generates } G \iff g^1 = g^{ku} \text{ for some integer } u . \qqua
 *Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].
 *Packaging.* Direct: identify a set, then count it with an earlier theorem.
 
-<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent of=grp.foundations.elements-of-order-d-in-cyclic check=none -->
+<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent of=grp.foundations.elements-of-order-d-in-cyclic check=attacked -->
 **Proof B of the count of elements of order $d$: solve $n / \gcd(n, k) = d$ for $k$.**
 
 *Idea.* The order of $g^k$ depends only on $\gcd(n, k)$, so the exponents giving order $d$ are those with $\gcd(n, k) = n/d$; writing $k = r(n/d)$ turns this into $\gcd(r, d) = 1$.
@@ -221,12 +221,12 @@ because multiplying two integers by the positive integer $m$ multiplies their gr
 
 For part 3, part 2 gives a bijection $r \mapsto rm$ from the integers $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$ onto the exponents $k$ in $0, \dots, n - 1$ with $|g^k| = d$. The first set has $\varphi(d)$ elements by count 1 of [[grp.foundations.totient]], and the exponents in $0, \dots, n - 1$ name the elements of $G$ once each ([[grp.foundations.distinct-powers]], part 1). So $G$ has exactly $\varphi(d)$ elements of order $d$. Each of them is $g^{rm} = (g^{m})^r$, a power of $g^{n/d}$, so all of them lie in $\langle g^{n/d} \rangle$. That this is the only subgroup of order $d$ is quoted from [[grp.foundations.subgroups-of-cyclic]] and is not needed for the count. $\blacksquare$
 
-*Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]], and the arithmetic of greatest common divisors.
+*Uses.* [[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]], [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest common divisors.
 *Packaging.* Direct; an equation in the exponent, solved.
 
-**Comparing the two proofs.** Proof A is structural: it finds the elements of order $d$ inside one subgroup and counts them with the theorem on generators. It needs the uniqueness of the subgroup of order $d$, from the previous lesson, [[lesson.grp.foundations.subgroups-of-cyclic]]. Proof B is arithmetic: it solves for the exponent from the order formula alone, needs nothing about subgroups, and gives the exponents explicitly. The two ideas differ. Proof A generalises: in a group that is not cyclic there may be several cyclic subgroups of order $d$, and counting the generators of each gives [[grp.foundations.elements-of-order-d-multiple-of-phi]]. Proof B does not, since it writes every element as a power of one $g$.
+**Comparing the two proofs.** Proof A is structural: it finds the elements of order $d$ inside one subgroup and counts them with the theorem on generators. It needs the uniqueness of the subgroup of order $d$, from the previous lesson, [[lesson.grp.foundations.subgroups-of-cyclic]]. Proof B is arithmetic: it solves for the exponent from the order formula alone, needs nothing about subgroups for the count, and gives the exponents explicitly. The two ideas differ. Proof A generalises: in a group that is not cyclic there may be several cyclic subgroups of order $d$, and counting the generators of each gives [[grp.foundations.elements-of-order-d-multiple-of-phi]]. Proof B does not, since it writes every element as a power of one $g$.
 
-<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-sort-elements-by-order of=grp.foundations.totient-sum check=none -->
+<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-sort-elements-by-order of=grp.foundations.totient-sum check=attacked -->
 **Proof A of the totient identity: sort a cyclic group of order $n$ by order.**
 
 *Idea.* Count the $n$ elements of a cyclic group of order $n$ once, and again sorted by their orders; the class of order $d$ has $\varphi(d)$ elements.
@@ -238,7 +238,7 @@ $$n = |G| = \sum_{d \mid n} |E_d| = \sum_{d \mid n} \varphi(d) . \qquad \blacksq
 *Uses.* [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.elements-of-order-d-in-cyclic]].
 *Packaging.* Direct: one finite set counted in two ways ([[tech.count-two-ways]], [[tech.count-elements-by-order]]).
 
-<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-fractions-in-lowest-terms of=grp.foundations.totient-sum check=none -->
+<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-fractions-in-lowest-terms of=grp.foundations.totient-sum check=attacked -->
 **Proof B of the totient identity: reduce the fractions $k/n$.**
 
 *Idea.* Each of the $n$ fractions $1/n, 2/n, \dots, n/n$ has a lowest-terms form $a/d$ with $d$ dividing $n$, and each such form with $1 \le a \le d$ occurs exactly once.
@@ -256,7 +256,7 @@ So $f$ is a bijection and $n = |P| = \sum_{d \mid n} \varphi(d)$. $\blacksquare$
 *Uses.* The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors; no group theory.
 *Packaging.* Direct: an explicit bijection, then a count of the target by its first coordinate ([[tech.count-two-ways]]).
 
-<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-multiplicative-functions of=grp.foundations.totient-sum check=none -->
+<!-- unit: kind=proof id=grp.foundations.totient-sum.proof-multiplicative-functions of=grp.foundations.totient-sum check=attacked -->
 **Proof C of the totient identity: both sides are multiplicative.**
 
 *Idea.* Reduce to prime powers with the multiplicativity of $\varphi$; for a prime power the sum telescopes.
@@ -280,7 +280,7 @@ So $\sum_{d \mid n} \varphi(d) = p_1^{k_1} \cdots p_r^{k_r} = n$. $\blacksquare$
 
 **Comparing the three proofs.** Proofs A and B are one idea in two forms: split $n$ objects into classes labelled by the divisors $d$ of $n$, with $\varphi(d)$ objects in the class of $d$. The pair shows that they are the same partition: the residue $k$ has order $n/\gcd(n, k)$ and the fraction $k/n$ has denominator $n/\gcd(n, k)$ in lowest terms, so $k \mapsto k/n$ (with $0 \mapsto n/n$) carries one partition to the other. Proof A sees the classes through group theory and uses the theorem on elements of each order; Proof B sees them through arithmetic and uses nothing from this cluster. Proof C is a different idea: it partitions nothing, but checks that both sides are multiplicative and agree on prime powers. Proof A generalises to every finite group, where the classes by order have sizes that are multiples of $\varphi(d)$ ([[grp.foundations.elements-of-order-d-multiple-of-phi]]); that is how the identity is used in [[grp.foundations.cyclic-by-counting]]. Proof C generalises to identities between functions of the divisors of $n$ (Exercise 16). Proof B gives the identity with no groups at all.
 
-<!-- unit: kind=proof id=grp.foundations.totient-multiplicative.proof-residue-pairs of=grp.foundations.totient-multiplicative check=none -->
+<!-- unit: kind=proof id=grp.foundations.totient-multiplicative.proof-residue-pairs of=grp.foundations.totient-multiplicative check=attacked -->
 **Proof A of the rules for $\varphi$: pairs of residues.**
 
 *Idea.* For coprime $m$ and $n$, a residue mod $mn$ is fixed by its residues mod $m$ and mod $n$, every pair occurs, and the residue is coprime to $mn$ exactly when both members of the pair are coprime to their moduli.
@@ -306,7 +306,7 @@ Finally $p^{k-1}(p - 1) = p^k (1 - 1/p)$, so the product equals $n \prod_i (1 - 
 *Uses.* [[grp.foundations.totient]], Euclid's lemma, unique factorisation; not the totient identity.
 *Packaging.* Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of prime divisors.
 
-<!-- unit: kind=proof id=grp.foundations.totient-multiplicative.proof-inclusion-exclusion of=grp.foundations.totient-multiplicative check=none -->
+<!-- unit: kind=proof id=grp.foundations.totient-multiplicative.proof-inclusion-exclusion of=grp.foundations.totient-multiplicative check=attacked -->
 **Proof B of the rules for $\varphi$: strike out the multiples of each prime.**
 
 *Idea.* An integer is coprime to $n$ when none of the primes dividing $n$ divides it. Count those integers in $1, \dots, n$ by inclusion and exclusion; this gives the product formula, and parts 1 and 2 are read off from it.
@@ -330,7 +330,7 @@ each product being over primes. $\blacksquare$
 
 **Comparing the two proofs.** Proof A gives a bijection: it is the Chinese remainder theorem in the form of a count, and read with multiplication it says more than a count, namely that $(\mathbb{Z}/mn)^\times$ and the pairs of units mod $m$ and mod $n$ correspond by a map respecting products ([[grp.products.crt-units]], from the isomorphism of [[grp.products.crt]]). It reaches the product formula only afterwards, by induction. Proof B reaches the product formula at once, and shows exactly where coprimality enters part 1: in the disjointness of the two sets of primes. It counts integers avoiding a finite set of primes, which is the start of sieve methods in number theory, but it says nothing about the multiplication of residues. The ideas differ: a bijection of residues against a signed count of multiples.
 
-<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup of=grp.foundations.elements-of-order-d-multiple-of-phi check=none -->
+<!-- unit: kind=proof id=grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup of=grp.foundations.elements-of-order-d-multiple-of-phi check=attacked -->
 **Proof of the count of elements of order $d$ in any finite group: sort them by the subgroup they generate.**
 
 *Idea.* Each element of order $d$ generates exactly one cyclic subgroup of order $d$, and each such subgroup is generated by exactly $\varphi(d)$ of its elements.
@@ -348,7 +348,7 @@ No second proof by a different idea is known to the writer of this lesson. Writi
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.foundations.eg-units-mod-19-by-order check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-units-mod-19-by-order check=attacked,script -->
 **Example (the units mod $19$, sorted by order).** The powers of $2$ mod $19$, for $k = 1, 2, \dots, 18$, are
 
 $$2,\ 4,\ 8,\ 16,\ 13,\ 7,\ 14,\ 9,\ 18,\ 17,\ 15,\ 11,\ 3,\ 6,\ 12,\ 5,\ 10,\ 1 .$$
@@ -369,7 +369,7 @@ These are the eighteen non-zero residues, each once, so the unit group $(\mathbb
 
 The last column adds up to $18$, the totient identity for $n = 18$. The element of order $2$ is $18 \equiv -1$. The elements of order $9$ are the $4^r = 2^{2r}$ with $r = 1, 2, 4, 5, 7, 8$, the generators of $\langle 4 \rangle$, which is the subgroup of order $9$.
 
-<!-- unit: kind=example id=grp.foundations.eg-q8-and-a4-by-cyclic-subgroups check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-q8-and-a4-by-cyclic-subgroups check=attacked,script -->
 **Example (elements of each order in $Q_8$ and $A_4$, by cyclic subgroups).** Neither group is cyclic, so [[grp.foundations.elements-of-order-d-in-cyclic]] does not apply, but [[grp.foundations.elements-of-order-d-multiple-of-phi]] does.
 
 *$Q_8$* ([[grp.zoo.q8]]) has elements $\pm 1, \pm i, \pm j, \pm k$ with $i^2 = j^2 = k^2 = -1$, and $-1$ commuting with everything and squaring to $1$. The element $1$ has order $1$ and $-1$ has order $2$. Each of the other six squares to $-1 \ne 1$ and has fourth power $1$, so it has order $4$. The cyclic subgroups of order $4$ are $\langle i \rangle = \lbrace 1, i, -1, -i \rbrace$, $\langle j \rangle$ and $\langle k \rangle$, three of them, each with $\varphi(4) = 2$ generators ($i$ and $-i = i^3$, and so on): $6 = 2 \cdot 3$. There is one cyclic subgroup of order $2$, $\lbrace 1, -1 \rbrace$: $1 = \varphi(2) \cdot 1$.
@@ -378,7 +378,7 @@ The last column adds up to $18$, the totient identity for $n = 18$. The element 
 
 In both groups the number of elements of order $d$ is a multiple of $\varphi(d)$, and in neither is it $\varphi(d)$ for every $d$ dividing the order.
 
-<!-- unit: kind=example id=grp.foundations.eg-totient-values check=script -->
+<!-- unit: kind=example id=grp.foundations.eg-totient-values check=attacked,script -->
 **Example (values of $\varphi$, and the identity checked).** From the product formula ([[grp.foundations.totient-multiplicative]]):
 
 | $n$ | $13$ | $14$ | $15$ | $16$ | $17$ | $18$ | $19$ | $20$ | $21$ | $22$ | $23$ | $24$ |
@@ -389,7 +389,7 @@ For instance $\varphi(24) = \varphi(8)\varphi(3) = 4 \cdot 2 = 8$ and $\varphi(2
 
 For $2250 = 2 \cdot 3^2 \cdot 5^3$ the formula gives $\varphi(2250) = \varphi(2)\varphi(9)\varphi(125) = 1 \cdot 6 \cdot 100 = 600$, equally $2250 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 600$. [[x.grp.foundations.group-axioms.11]] found the same number by inclusion and exclusion over the primes $2, 3, 5$, which is Proof B of [[grp.foundations.totient-multiplicative]] in one case.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-totient-multiplicative-always check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-totient-multiplicative-always check=attacked,script -->
 **False: "$\varphi(mn) = \varphi(m)\varphi(n)$ for all $m, n \ge 1$"** (the hypothesis $\gcd(m, n) = 1$ dropped).
 
 *Why it is tempting.* Parts 2 and 3 of [[grp.foundations.totient-multiplicative]] make $\varphi$ look like a product of contributions, and the formula $n \prod (1 - 1/p)$ seems to split along any factorisation.
@@ -398,7 +398,7 @@ For $2250 = 2 \cdot 3^2 \cdot 5^3$ the formula gives $\varphi(2250) = \varphi(2)
 
 *Where the argument fails.* In Proof A, the map $x \mapsto (x \bmod 2,\ x \bmod 2)$ from $\lbrace 0, 1, 2, 3 \rbrace$ is not injective ($0$ and $2$ both go to $(0, 0)$): from "$m$ and $n$ divide $x - y$" only $\operatorname{lcm}(m, n) \mid x - y$ follows, and $\operatorname{lcm}(m, n) = mn$ needs $\gcd(m, n) = 1$. In Proof B, the prime $2$ divides both $m$ and $n$, so the factor $1 - \frac{1}{2}$ occurs once in $\varphi(mn)$ and twice in $\varphi(m)\varphi(n)$. In fact the equation never holds when $\gcd(m, n) > 1$ (Exercise 15).
 
-<!-- unit: kind=false-statement id=grp.foundations.false-phi-d-elements-in-any-group check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-phi-d-elements-in-any-group check=attacked,script -->
 **False: "a group of order $n$ has exactly $\varphi(d)$ elements of order $d$ for each divisor $d$ of $n$"** (the hypothesis "cyclic" dropped from [[grp.foundations.elements-of-order-d-in-cyclic]]).
 
 *Why it is tempting.* It holds for every cyclic group, and the totient identity makes the counts add up to $n$, as if every group of order $n$ had to share them out the same way.
@@ -407,7 +407,7 @@ For $2250 = 2 \cdot 3^2 \cdot 5^3$ the formula gives $\varphi(2250) = \varphi(2)
 
 *Where the argument fails.* Proof A of the theorem uses that there is only one subgroup of order $d$; $V_4$ has three subgroups of order $2$. Proof B writes every element as $g^k$ for one fixed $g$, which needs an element of order $n$. What survives is [[grp.foundations.elements-of-order-d-multiple-of-phi]]: $3 = \varphi(2) \cdot 3$.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-totient-injective check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-totient-injective check=attacked,script -->
 **False: "if $\varphi(m) = \varphi(n)$ then $m = n$."**
 
 *Why it is tempting.* On the primes $\varphi(p) = p - 1$, which takes each value at most once, and $\varphi(n)$ grows with $n$ on the whole.
@@ -416,7 +416,7 @@ For $2250 = 2 \cdot 3^2 \cdot 5^3$ the formula gives $\varphi(2250) = \varphi(2)
 
 *Where the argument fails.* For every odd $n$, $\gcd(2, n) = 1$ and $\varphi(2) = 1$, so part 1 of [[grp.foundations.totient-multiplicative]] gives $\varphi(2n) = \varphi(2)\varphi(n) = \varphi(n)$: every odd number shares its value with its double. Growth "on the whole" does not exclude such coincidences.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-prime-power-formula-for-any-base check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-prime-power-formula-for-any-base check=attacked,script -->
 **False: "$\varphi(n^k) = n^k - n^{k-1}$ for every $n \ge 1$ and $k \ge 1$"** (the hypothesis that $p$ is prime dropped from part 2 of [[grp.foundations.totient-multiplicative]]).
 
 *Why it is tempting.* The proof of part 2 looks like it only counts the multiples of the base.
@@ -425,18 +425,18 @@ For $2250 = 2 \cdot 3^2 \cdot 5^3$ the formula gives $\varphi(2250) = \varphi(2)
 
 *Where the argument fails.* The proof of part 2 used that the integers not coprime to $p^k$ are exactly the multiples of $p$, because $p$ is the only prime dividing $p^k$. For $n = 4$ the integers in $1, \dots, 4$ not coprime to $4$ are $2$ and $4$, the multiples of $2$, not those of $4$. What is true for every $n \ge 1$ and $k \ge 1$ is $\varphi(n^k) = n^{k-1}\varphi(n)$: $n^k$ and $n$ have the same prime divisors, so by part 3 $\varphi(n^k) = n^k \prod_{p \mid n} (1 - 1/p) = n^{k-1}\varphi(n)$. For a prime $n$ this is part 2.
 
-<!-- unit: kind=false-statement id=grp.foundations.false-elements-of-order-d-count-divides-order check=script -->
+<!-- unit: kind=false-statement id=grp.foundations.false-elements-of-order-d-count-divides-order check=attacked,script -->
 **False: "in a finite group $G$, for every $d$ such that $G$ has an element of order $d$, the number of elements of order $d$ divides $|G|$."**
 
-*Why it is tempting.* Orders of elements divide $|G|$ ([[grp.foundations.order-divides-group-order]]), and so, by a theorem of Frobenius quoted in [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]], does the number of solutions of $x^d = e$ whenever $d$ divides $|G|$. The number of elements of order exactly $d$ looks like the same kind of count.
+*Why it is tempting.* Orders of elements divide $|G|$ ([[grp.foundations.order-divides-group-order]]). It is tempting to suppose that the size of a class of elements with the same order also divides $|G|$. Frobenius’s theorem, quoted in [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]], gives a different divisibility: if $d$ divides $|G|$, then $d$ divides the number of solutions of $x^d=e$. The count of solutions need not divide $|G|$: in $S_3$ there are four solutions of $x^2=e$, and $4$ does not divide $6$.
 
-*Witness.* $C_3$: it has $\varphi(3) = 2$ elements of order $3$, and $2$ does not divide $3$. This is the smallest witness, since in the groups of order $1$ and $2$ each order that occurs is the order of exactly one element. (The condition that some element has order $d$ is there because a count of $0$ divides nothing.)
+*Witness.* $C_3$: it has $\varphi(3) = 2$ elements of order $3$, and $2$ does not divide $3$. This is the smallest witness, since in the groups of order $1$ and $2$ each order that occurs is the order of exactly one element. (The condition that some element has order $d$ is there because a count of $0$ divides no positive group order.)
 
 *Where the argument fails.* The elements of order $d$ are the solutions of $x^d = e$ minus those of smaller order: in $C_3$ there are $3$ solutions of $x^3 = e$, which does divide $3$, and removing $e$ leaves $2$. What is true is [[grp.foundations.elements-of-order-d-multiple-of-phi]]: the count is a multiple of $\varphi(d)$, and $\varphi(d)$ need not divide $|G|$.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Compute $\varphi(n)$ for $n = 36$, $97$, $100$, $210$, $1001$ and $1024$.
 
 <details>
@@ -459,7 +459,7 @@ Factorise each number and apply part 3 of [[grp.foundations.totient-multiplicati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $G = \langle g \rangle$ with $|g| = 30$.
 
 (a) List the exponents $k$ with $0 \le k \le 29$ for which $g^k$ generates $G$.
@@ -483,7 +483,7 @@ Factorise each number and apply part 3 of [[grp.foundations.totient-multiplicati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.03 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.03 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 3.** For each statement, decide whether it holds for every integer $n \ge 1$. If it fails, give every $n \ge 1$ at which it fails.
 
 (a) $\varphi(n)$ is the number of integers $a$ with $1 \le a < n$ and $\gcd(a, n) = 1$.
@@ -510,7 +510,7 @@ Factorise each number and apply part 3 of [[grp.foundations.totient-multiplicati
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.04 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.04 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 4.** Here is a proof of the totient identity with step (2) missing. Supply step (2) with its reason. Then say which of steps (2) and (3) remains true for every finite group $G$ of order $n$, and which fails for the Klein four-group.
 
 (1) Let $n \ge 1$ and let $G$ be a cyclic group of order $n$. For each divisor $d$ of $n$ let $E_d$ be the set of elements of $G$ of order $d$.
@@ -521,7 +521,7 @@ Factorise each number and apply part 3 of [[grp.foundations.totient-multiplicati
 <details>
 <summary>Solution</summary>
 
-**Answer.** (2) *The sets $E_d$, for $d$ dividing $n$, partition $G$: every element of $G$ has exactly one order, and that order divides $n$.* The reason for the divisibility: if $G = \langle g \rangle$, every element is some $g^k$, and $|g^k| = n / \gcd(n, k)$ divides $n$ ([[grp.foundations.order-of-power]]; part 1 of [[grp.foundations.elements-of-order-d-in-cyclic]]).
+**Answer.** (2) *The sets $E_d$, for $d$ dividing $n$, have disjoint union $G$: every element of $G$ has exactly one order, and that order divides $n$.* The reason for the divisibility: if $G = \langle g \rangle$, every element is some $g^k$, and $|g^k| = n / \gcd(n, k)$ divides $n$ ([[grp.foundations.order-of-power]]; part 1 of [[grp.foundations.elements-of-order-d-in-cyclic]]).
 
 Without (2), step (4) does not follow: the sum over $d \mid n$ counts every element of $G$ once only if every element lies in exactly one of the $E_d$.
 
@@ -529,11 +529,11 @@ Step (2) remains true in every finite group $G$ of order $n$: the order of an el
 
 **Techniques.** [[tech.count-elements-by-order]]: the proof sorts the group by order; the missing step is what makes the sorting a partition.
 
-**Where else.** Proof A of [[grp.foundations.totient-sum]]; [[grp.foundations.cyclic-by-counting]], where the same partition is used for a group not known to be cyclic and step (2) comes from [[grp.foundations.order-divides-group-order]].
+**Where else.** Proof A of [[grp.foundations.totient-sum]]; [[grp.foundations.cyclic-by-counting]], where the same disjoint union is used for a group not known to be cyclic (empty sets are omitted from the partition) and step (2) comes from [[grp.foundations.order-divides-group-order]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.05 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.05 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 5.** For each part, find a finite group with the stated property, or show that none exists.
 
 (a) Exactly $9$ elements of order $4$.
@@ -559,7 +559,7 @@ By [[grp.foundations.elements-of-order-d-multiple-of-phi]], in a finite group th
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** In the unit group $(\mathbb{Z}/23)^\times$:
 
 (a) Show that the residue $5$ has order $22$.
@@ -571,7 +571,7 @@ By [[grp.foundations.elements-of-order-d-multiple-of-phi]], in a finite group th
 
 **Answer.** (b) $5, 7, 10, 11, 14, 15, 17, 19, 20, 21$. (c) Order $11$: $2, 3, 4, 6, 8, 9, 12, 13, 16, 18$; order $2$: $22$.
 
-(a) Since $23$ is prime, the group has $\varphi(23) = 22$ elements ([[grp.foundations.units-mod-n-form-a-group]]). The order of $5$ divides $22$, so it is $1$, $2$, $11$ or $22$. Now $5 \ne 1$, $5^2 = 25 \equiv 2 \ne 1$, and $5^{11} = 5 \cdot (5^2)^5 \equiv 5 \cdot 2^5 = 160 = 6 \cdot 23 + 22 \equiv 22 \ne 1$. So $|5| = 22$, and the group is cyclic with generator $5$.
+(a) Since $23$ is prime, the group has $\varphi(23) = 22$ elements ([[grp.foundations.units-mod-n-form-a-group]]). The order of $5$ divides $22$ by [[grp.foundations.order-divides-group-order]], so it is $1$, $2$, $11$ or $22$. Now $5 \ne 1$, $5^2 = 25 \equiv 2 \ne 1$, and $5^{11} = 5 \cdot (5^2)^5 \equiv 5 \cdot 2^5 = 160 = 6 \cdot 23 + 22 \equiv 22 \ne 1$. So $|5| = 22$, and the group is cyclic with generator $5$.
 
 Since $5^2 \equiv 2$, each power $5^{k+2}$ is twice $5^k$ mod $23$. The odd powers $5^1, 5^3, \dots, 5^{21}$ are therefore $5, 10, 20, 17, 11, 22, 21, 19, 15, 7, 14$, and the even powers $5^2, 5^4, \dots, 5^{20}$ are $2, 4, 8, 16, 9, 18, 13, 3, 6, 12$.
 
@@ -587,7 +587,7 @@ The counts $1 + 1 + 10 + 10 = 22$ are the totient identity for $22$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.07 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.07 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 7.** True or false? Give a proof or the smallest witness.
 
 (a) $\varphi(n)$ divides $n$ for every $n \ge 1$.
@@ -614,7 +614,7 @@ The counts $1 + 1 + 10 + 10 = 22$ are the totient identity for $22$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** (a) Prove that $\varphi(n)$ is even for every $n \ge 3$.
 (b) Prove that for every $n \ge 2$ the integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$ add up to $n\varphi(n)/2$.
 (c) Does (b) hold for $n = 1$? Which step of your proof needs $n \ge 2$?
@@ -636,7 +636,7 @@ Let $U$ be the set of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove the totient identity $\sum_{d \mid n} \varphi(d) = n$. Two lines do not belong. Give the order, and name the two lines.
 
 - **A.** Since $f$ is injective, it remains to show that it is onto: for $(d, a) \in P$ the integer $k = a \cdot (n/d)$ satisfies $1 \le k \le n$ and $\gcd(k, n) = (n/d)\gcd(a, d) = n/d$, so $f(k) = (d, a)$.
@@ -662,7 +662,7 @@ B is false: the denominator is $n / \gcd(k, n)$, not $\gcd(k, n)$; for $n = 12$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.10 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.10 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 10.** The following argument claims that $\varphi(mn) = \varphi(m)\varphi(n)$ for all $m, n \ge 1$. Exactly one step is wrong. Which, and why? Is the claim true?
 
 (1) For $N \ge 1$ let $R_N = \lbrace 0, \dots, N - 1 \rbrace$ and $U_N = \lbrace x \in R_N : \gcd(x, N) = 1 \rbrace$, so that $|U_N| = \varphi(N)$.
@@ -688,7 +688,7 @@ B is false: the denominator is $n / \gcd(k, n)$, not $\gcd(k, n)$; for $n = 12$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.11 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.11 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 11.** (a) In $A_5$, find the number of elements of order $2$, of order $3$ and of order $5$, and the number of cyclic subgroups of each of these orders.
 (b) Do the same for $S_4$ and the orders $2$, $3$ and $4$.
 (c) Check in each group that these elements and the identity account for all of its elements.
@@ -718,7 +718,7 @@ By [[grp.foundations.elements-of-order-d-multiple-of-phi]], the number of cyclic
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.12 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.12 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 12.** Let $p$ be a prime and let $G$ be the group of pairs $(a, b)$ of residues mod $p$ under componentwise addition.
 
 (a) How many elements of $G$ have order $p$?
@@ -738,11 +738,11 @@ By [[grp.foundations.elements-of-order-d-multiple-of-phi]], the number of cyclic
 
 **Techniques.** [[tech.count-elements-by-order]]: count the elements of order $p$, then divide by $\varphi(p)$.
 
-**Where else.** [[grp.zoo.elementary-abelian]]; [[grp.pgroups.counting-subgroups]], by which in any group of order $p^n$ the number of subgroups of order $p$ is congruent to $1$ mod $p$, as $p + 1$ is here; the subgroups of order $p$ here are the lines through the origin of a plane over the field with $p$ elements, the move of [[tech.do-linear-algebra-over-fp]].
+**Where else.** [[grp.zoo.elementary-abelian]]; [[grp.pgroups.counting-subgroups]], by which in any group of order $p^n$ with $n \ge 1$ the number of subgroups of order $p$ is congruent to $1$ mod $p$, as $p + 1$ is here; the subgroups of order $p$ here are the lines through the origin of a plane over the field with $p$ elements, the move of [[tech.do-linear-algebra-over-fp]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.13 form=example-hunt marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.13 form=example-hunt marking=rule level=3 check=attacked,script -->
 **Exercise 13.** For each $m = 1, 2, 4, 6, 8, 14$, find every $n \ge 1$ with $\varphi(n) = m$, or show that there is none. Prove that your lists are complete.
 
 <details>
@@ -767,7 +767,7 @@ The case $m = 14$ shows that not every even number is a value of $\varphi$. The 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.14 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.14 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 14.** Prove that for every $n \ge 1$,
 
 $$\sum_{k=1}^{n} \gcd(k, n) = \sum_{d \mid n} d \, \varphi(n/d) .$$
@@ -795,7 +795,7 @@ $$\sum_{k=1}^{n} \gcd(k, n) = \sum_{d \mid n} \sum_{k \in A_d} d = \sum_{d \mid 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.15 form=true-false marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.15 form=true-false marking=rule level=3 check=attacked,script -->
 **Exercise 15.** True or false? Give a proof or the smallest witness.
 
 (a) If $m, n \ge 1$ and $\varphi(mn) = \varphi(m)\varphi(n)$, then $\gcd(m, n) = 1$.
@@ -828,7 +828,7 @@ If $\varphi(mn) = \varphi(m)\varphi(n)$, then, since $\varphi(mn) \ge 1$, $\varp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** The identity $\sum_{d \mid n} \varphi(d) = n$ can be read backwards, as a way to compute $\varphi$.
 
 (a) Using only this identity for every $n$, compute $\varphi(n)$ for $n = 1, \dots, 12$, without counting coprime integers. Explain why the identity determines $\varphi$.
@@ -865,7 +865,7 @@ $$\varphi(n) = \sum_{e \mid n} \mu(e) \, \frac{n}{e} .$$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.17 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.foundations.generators-and-totient.17 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 17.** For $n \ge 1$, the complex numbers $z$ with $z^n = 1$ form a group $\mu_n$ under multiplication, cyclic of order $n$ and generated by $\zeta_n = e^{2\pi i/n}$; you may use this. An element of order $n$ in $\mu_n$ is called a *primitive $n$-th root of unity*. Let $S(n)$ be the sum of the primitive $n$-th roots of unity.
 
 (a) Compute $S(n)$ for $n = 1, \dots, 12$.
@@ -893,11 +893,11 @@ They follow from two facts proved in (c): the sum $T(n)$ of all the $n$-th roots
 
 *Step 4: conclusion.* $S$ and $\mu$ both take the value $1$ at $1$, and for $n \ge 2$ both satisfy "the sum over the divisors of $n$ is $0$", which fixes the value at $n$ from the values at smaller divisors. By strong induction on $n$, $S(n) = \mu(n)$ for every $n \ge 1$.
 
-*What else a reader might find.* The number of primitive $n$-th roots is $\varphi(n)$ ([[grp.foundations.generators-of-cyclic]]), and the identity $\sum_{d \mid n} \varphi(d) = n$ is Step 2 with every root replaced by $1$. In particular $S(n)$ is always an integer, although it is a sum of $\varphi(n)$ complex numbers that are not real for $n \ge 3$. A reader might go on to sum the $k$-th powers of the primitive $n$-th roots; the result depends only on $\gcd(k, n)$.
+*What else a reader might find.* The number of primitive $n$-th roots is $\varphi(n)$ ([[grp.foundations.generators-of-cyclic]]), and the identity $\sum_{d \mid n} \varphi(d) = n$ is Step 2 with every root replaced by $1$. In particular $S(n)$ is always an integer, although it is a sum of $\varphi(n)$ complex numbers that are not real for $n \ge 3$. A reader might go on to sum the $k$-th powers of the primitive $n$-th roots; for fixed $n$, the result depends only on $\gcd(k, n)$.
 
 **Techniques.** [[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the group $\mu_n$ is sorted by order and each class is identified.
 
-**Where else.** Proof A of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise 16; [[grp.zoo.circle]], the group of all roots of unity.
+**Where else.** Proof A of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise 16; [[grp.zoo.circle]], whose finite-order elements are the roots of unity.
 
 </details>
 
@@ -926,13 +926,28 @@ Exercises 1, 3, 6, 7, 10 and 13 use none of these techniques. Each says so in it
 - **What this lesson uses.** The order of a power ([[grp.foundations.order-of-power]]) and the structure of a cyclic group as the distinct powers of one element ([[grp.foundations.order-of-cyclic-group]], [[grp.foundations.distinct-powers]]); for Proof A of the count of elements of order $d$, the uniqueness of the subgroup of each order from [[grp.foundations.subgroups-of-cyclic]]. The function $\varphi$ itself was met in [[grp.foundations.units-mod-n-form-a-group]] as the order of the unit group, and its value $\varphi(2250) = 600$ in [[x.grp.foundations.group-axioms.11]]. The theorem on generators gathers the facts of [[grp.foundations.powers-of-a-power]], part 3, [[grp.foundations.order-of-power-infinite]] and [[x.grp.foundations.cyclic-groups.04]] into one statement and counts.
 - **What uses it.** The counting criterion for cyclic groups ([[grp.foundations.cyclic-by-counting]], in [[lesson.grp.foundations.cyclic-by-counting]]) uses the totient identity and the count by cyclic subgroups: it bounds the number of elements of each order by $\varphi(d)$ and lets the identity force equality. The automorphisms of a cyclic group of order $n$ correspond to its generators, so there are $\varphi(n)$ of them ([[grp.homs.aut-of-cyclic]]). The structure of the unit groups mod $n$ ([[grp.zoo.units-mod-n]]) rests on multiplicativity.
 - **What it specialises and generalises.** The count in a cyclic group, [[grp.foundations.elements-of-order-d-in-cyclic]], is the case of [[grp.foundations.elements-of-order-d-multiple-of-phi]] in which there is one cyclic subgroup of each order dividing $n$. Proof A of multiplicativity is the Chinese remainder theorem ([[grp.products.crt]], [[grp.products.crt-units]]) read as a count of units.
-- **What it is easily confused with.** "$\varphi(d)$ elements of order $d$" holds in cyclic groups only ([[grp.foundations.false-phi-d-elements-in-any-group]]); in general the count is a multiple of $\varphi(d)$, and it need not divide the order of the group ([[grp.foundations.false-elements-of-order-d-count-divides-order]]). Multiplicativity needs coprime arguments ([[grp.foundations.false-totient-multiplicative-always]]), and then it is exact: Exercise 15 shows that it fails for every pair that is not coprime. The formula for prime powers needs a prime base ([[grp.foundations.false-prime-power-formula-for-any-base]]). And the count of integers coprime to $n$ must be taken over $1 \le a \le n$, not $1 \le a < n$, or it is wrong at $n = 1$ ([[grp.foundations.false-coprime-residues-below-n-for-every-n]], Exercise 3).
+- **What it is easily confused with.** "$\varphi(d)$ elements of order $d$" holds simultaneously for every divisor $d$ of the order of a finite group exactly when the group is cyclic (take $d=|G|$ for necessity) ([[grp.foundations.false-phi-d-elements-in-any-group]]); in general the count is a multiple of $\varphi(d)$, and it need not divide the order of the group ([[grp.foundations.false-elements-of-order-d-count-divides-order]]). Multiplicativity needs coprime arguments ([[grp.foundations.false-totient-multiplicative-always]]), and then it is exact: Exercise 15 shows that it fails for every pair that is not coprime. The formula for prime powers needs a prime base ([[grp.foundations.false-prime-power-formula-for-any-base]]). And the count of integers coprime to $n$ must be taken over $1 \le a \le n$, not $1 \le a < n$, or it is wrong at $n = 1$ ([[grp.foundations.false-coprime-residues-below-n-for-every-n]], Exercise 3).
 - **Outside group theory.** The identity $\sum_{d \mid n} \varphi(d) = n$ and its inversion by the Möbius function (Exercises 16 and 17) are the first examples of the arithmetic of functions on the divisors of $n$. No further connection was looked for there.
 
 ## Check record
 
-**Written** on 5 December 2026. **Not yet attacked**: no second agent has re-derived any proof or solution, so no unit is marked `attacked`, and the front matter records no objections.
+**Written** on 5 December 2026. **Attack, 10 December 2026.** A fresh checker read all 42 units, re-derived proofs and solutions, and independently recomputed the concrete claims with SageMath 10.10 and GAP 4.15.1, without consulting the writer's script. The embedded original check record was visible. The eleven objections and their resolutions follow.
+
+1. `grp.foundations.false-elements-of-order-d-count-divides-order` (error, CAS and reading): reversed Frobenius divisibility. Corrected the direction and supplied the four square roots in $S_3$.
+2. Same unit (nit): zero divides no positive group order, rather than nothing. Qualified.
+3. Exercise 4 (unclear): an order class can be empty in a general finite group; replaced the partition claim with disjoint union.
+4. Connections (error, CAS and reading): for a particular divisor a noncyclic group can have the stated count, for example $Q_8$ at order 2; qualified the assertion as simultaneous for all divisors.
+5. Exercise 17 (unclear): the dependence on the gcd is for fixed $n$; qualified.
+6. Exercise 17 (error): the circle group is not the group of roots of unity; referred instead to its finite-order elements.
+7. Front matter and Exercise 6 (nit): corrected swapped exercise references and cited order divisibility.
+8. Exercise 12 (unclear): the subgroup-count congruence requires $n\ge1$; qualified.
+9. Proof B of the count of elements of order $d$ (nit): distinguished the count from the cited uniqueness clause in assumptions, comparison and Uses.
+10. Proof A on generators (unclear): restricted its heading about largest order to the finite case.
+11. Connection to automorphisms (gap): supplied the converse construction and inverse.
+
+**Independent computations.** All 42 units were examined. The independent check recomputed arithmetic and group instances including totients through 512, additive orders through 80, exact primitive-root sums through 72, and cyclic subgroup counts in all SmallGroups of orders 1–16 and named examples. Every numerical exercise answer agreed. Finite tests of general statements do not prove them. The proofs and infinite cases were checked by reasoning. The independent script is `lessons/audit/cas/sage/foundations-12.py`.
 
 **Script.** `checks/generators_and_totient.py` asserts every concrete claim of the units marked `script`: the two tables of the pair and the formula behind them; the table of $\varphi(n)$ for $n \le 12$ in the definition, $\varphi(1) = 1$, and the three other counts at $n = 1$; the powers of $2$ mod $19$ and every entry of the table sorting them by order; the orders of the elements of $Q_8$ (built as quaternions) and of $A_4$, with the numbers of cyclic subgroups of each order; the table of $\varphi(n)$ for $13 \le n \le 24$, the identity for $n = 24$ and $\varphi(2250) = 600$; the witnesses of the five false statements, including the smallest-witness claims, which are checked by searching all smaller cases (for groups, the groups of order at most $3$ are taken as known to be cyclic, and the script checks the cyclic groups of those orders); and the answers to Exercises 1, 2, 3, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16 and 17. For Exercise 13 it computes, for each $m$, the finite list of candidates allowed by the bound in the solution and finds the solutions among them, and it also searches all $n \le 10000$. For the general claims in Exercises 7, 14, 15 and 16 it tests every $n \le 300$ (and in Exercise 15 every pair $m, n \le 100$), and for Exercise 17 it computes the sums of primitive roots numerically, to within $10^{-9}$, for $n \le 60$ and compares them with the Möbius function; these are tests of the general claims on instances, while the concrete values in those units are asserted exactly.
 
 The script also tests the five theorems on instances: the generators and the elements of each order in $\mathbb{Z}/n$ for $n \le 60$, the totient identity and the product formula for $n \le 500$, multiplicativity for coprime pairs up to $60$, and the count by cyclic subgroups in $S_3$, $S_4$, $A_4$, $A_5$, $D_4$, $Q_8$, $V_4$ and $\mathbb{Z}/n$ for $n \le 24$. It computes $\varphi$ with sympy after checking it against the definition for every $n \le 1000$. These are instances only, so the theorems and proofs are marked `none`. Exercises 4, 8 and 9 are marked `none`: their content is a proof, and the script asserts only the numerical remarks in them (the counts in $V_4$, the value at $n = 1$, the false line B).
+

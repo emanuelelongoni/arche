@@ -108,7 +108,7 @@ connections:
     reason: The witnesses there have different orders (C_3, C_4, C_6; V_4 and S_3); here the two groups have the same order 8 and the same automorphism group D_4.
 checks:
   scripts: [checks/automorphisms.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Automorphisms of p-groups
@@ -117,7 +117,7 @@ Throughout, $p$ is a prime and $G$ is a finite $p$-group of order $p^n$. Its Fra
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-aut-d4-and-aut-q8 check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-aut-d4-and-aut-q8 check=attacked,script -->
 **Two groups of order $8$ and what their automorphisms do to three cosets.**
 
 *Case 1: $D_4$.* Write $D_4 = \lbrace r^a s^\varepsilon \rbrace$ with $r^4 = s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]). Its Frattini subgroup is $\Phi = \lbrace e, r^2 \rbrace$ ([[grp.pgroups.eg-frattini-of-small-p-groups]]), and the cosets of $\Phi$ other than $\Phi$ itself are
@@ -154,7 +154,7 @@ The general statements: the kernel is always a $p$-group, of order dividing $p^{
 
 ## Statements
 
-<!-- unit: kind=theorem id=grp.pgroups.aut-acts-on-frattini-quotient check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.aut-acts-on-frattini-quotient check=attacked -->
 **Theorem ($\operatorname{Aut}(G)$ acts on the Frattini quotient).** Let $G$ be a finite $p$-group of order $p^n$, with $\Phi = \Phi(G)$, $d = d(G)$ and $V = G/\Phi$.
 
 1. Every automorphism $\alpha$ of $G$ maps $\Phi$ onto itself, the rule $\bar\alpha(x\Phi) = \alpha(x)\Phi$ is a well-defined automorphism of $V$, and
@@ -171,7 +171,7 @@ The extreme cases: if $G$ is elementary abelian then $\Phi$ is trivial, $K$ is t
 
 This theorem, with the next two, is the theorem [[grp.nilpotent.action-on-frattini-quotient]] of the cluster on nilpotent groups, stated there in three parts. It is restated here because this cluster's plan gives it these ids, and because Proof B below is not in that lesson.
 
-<!-- unit: kind=theorem id=grp.pgroups.order-of-aut-divides check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.order-of-aut-divides check=attacked -->
 **Theorem (a multiple of the order of $\operatorname{Aut}(G)$).** Let $G$ be a finite $p$-group of order $p^n$ with $d = d(G) \ge 1$. An ordered $d$-tuple $(y_1, \dots, y_d)$ of elements of $G$ is a *generating $d$-tuple* if $G = \langle y_1, \dots, y_d \rangle$.
 
 1. $G$ has exactly $p^{d(n-d)} \cdot \lvert GL_d(\mathbb{F}_p) \rvert$ generating $d$-tuples.
@@ -182,14 +182,14 @@ This theorem, with the next two, is the theorem [[grp.nilpotent.action-on-fratti
 
 A prime $q \ne p$ that divides $\lvert \operatorname{Aut}(G) \rvert$ therefore divides $p^i - 1$ for some $i$ with $1 \le i \le d$. For the trivial group, $d = 0$, the only generating $0$-tuple is the empty one and the statement reads $1$ divides $1$.
 
-<!-- unit: kind=theorem id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=attacked -->
 **Theorem (automorphisms of order prime to $p$ are seen on the Frattini quotient).** Let $G$ be a finite $p$-group and let $\alpha$ be an automorphism of $G$ whose order is prime to $p$. If $\alpha(x) \in x\Phi(G)$ for every $x \in G$, then $\alpha$ is the identity.
 
 Equivalently: if $A$ is a subgroup of $\operatorname{Aut}(G)$ of order prime to $p$, then $\rho$ is injective on $A$, so $A$ is isomorphic to a subgroup of $GL_d(\mathbb{F}_p)$.
 
 The condition on the order cannot be dropped ([[grp.pgroups.false-trivial-on-frattini-quotient-is-trivial]]), and the quotient $G/\Phi(G)$ cannot be replaced by the subgroup $\Phi(G)$ ([[grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup]]).
 
-<!-- unit: kind=theorem id=grp.pgroups.central-shear-automorphisms check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.central-shear-automorphisms check=attacked -->
 **Theorem (shears by a central element).** Let $G$ be a finite $p$-group, let $z \in Z(G)$ with $z^p = e$, and let $\lambda \colon G \to \mathbb{Z}/p$ be a homomorphism to the additive group $\mathbb{Z}/p$ with $\lambda(z) = 0$. Define
 
 $$\sigma_\lambda \colon G \to G, \qquad \sigma_\lambda(g) = g\, z^{\lambda(g)} .$$
@@ -203,7 +203,7 @@ $$\sigma_\lambda \colon G \to G, \qquad \sigma_\lambda(g) = g\, z^{\lambda(g)} .
 
 Both bounds in part 4 are attained by $D_4$ and by $Q_8$, where $d = 2$ and $n - d = 1$. The plan of this cluster does not list this theorem; it is added because Proof B of the next theorem and Exercise 10 rest on it.
 
-<!-- unit: kind=theorem id=grp.pgroups.automorphism-of-order-p check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.automorphism-of-order-p check=attacked -->
 **Theorem (an automorphism of order $p$).** Let $G$ be a finite $p$-group of order at least $p^2$.
 
 1. $G$ has an automorphism of order $p$. So $p$ divides $\lvert \operatorname{Aut}(G) \rvert$.
@@ -211,7 +211,7 @@ Both bounds in part 4 are attained by $D_4$ and by $Q_8$, where $d = 2$ and $n -
 
 The bound on the order of $G$ is needed: $\operatorname{Aut}(C_p)$ has order $p - 1$ ([[grp.homs.aut-of-cyclic]]) and the trivial group has only the identity automorphism. In part 2, "not abelian" is needed for the conclusion about $\operatorname{Inn}(G)$, which is trivial when $G$ is abelian; that $p^2$ divides $\lvert \operatorname{Aut}(G) \rvert$ holds for every $p$-group of order at least $p^3$, abelian or not, and fails for both groups of order $p^2$ (Exercise 10).
 
-<!-- unit: kind=theorem id=grp.pgroups.aut-of-small-p-groups check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.aut-of-small-p-groups check=attacked -->
 **Theorem (the automorphism groups of some small $p$-groups).**
 
 1. $\operatorname{Aut}(C_{p^n}) \cong U(p^n)$, the group of units of $\mathbb{Z}/p^n$, of order $p^{n-1}(p-1)$ for $n \ge 1$. It is cyclic when $p$ is odd. For $p = 2$ it is trivial when $n = 1$, of order $2$ when $n = 2$, and isomorphic to $C_2 \times C_{2^{n-2}}$ when $n \ge 3$.
@@ -222,16 +222,16 @@ The bound on the order of $G$ is needed: $\operatorname{Aut}(C_p)$ has order $p 
 
 So the five groups of order $8$ have $4$, $8$, $168$, $8$ and $24$ automorphisms: $C_8$, $C_4 \times C_2$, $C_2^3$ ([[grp.pgroups.eg-aut-of-c2-cubed]]), $D_4$, $Q_8$.
 
-<!-- unit: kind=theorem id=grp.pgroups.outer-automorphism-of-p-power-order check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.outer-automorphism-of-p-power-order check=attacked -->
 **Theorem (Gaschütz; stated, and proved here only for abelian groups).** Every finite $p$-group $G$ of order at least $p^2$ has an automorphism of $p$-power order that is not inner. Equivalently, $p$ divides the order of $\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$.
 
-For abelian $G$ this is part 1 of [[grp.pgroups.automorphism-of-order-p]], since the only inner automorphism of an abelian group is the identity. For non-abelian $G$ it is a theorem of Gaschütz (1966), whose proof uses cohomology of groups and is outside this library; it is **not proved here**, and no later unit of this lesson depends on it. The two forms are equivalent: if $\alpha$ is not inner and has order $p^a$, its coset in $\operatorname{Out}(G)$ is not the identity and has order dividing $p^a$, so $p$ divides $\lvert \operatorname{Out}(G) \rvert$; conversely, if $p$ divides $\lvert \operatorname{Out}(G) \rvert$, take by [[grp.actions.cauchy]] a coset $\alpha \operatorname{Inn}(G)$ of order $p$, write the order of $\alpha$ as $p^a m$ with $m$ prime to $p$, and note that $\alpha^m$ has order $p^a$ and is not inner, because $(\alpha\operatorname{Inn}(G))^m$ is not the identity when $p$ does not divide $m$.
+For abelian $G$ this is part 1 of [[grp.pgroups.automorphism-of-order-p]], since the only inner automorphism of an abelian group is the identity. For non-abelian $G$ it is a theorem of Gaschütz (1966), whose original proof uses cohomology of groups ([paper](https://doi.org/10.1016/0021-8693(66)90045-7)); it is **not proved here**, and no later unit of this lesson depends on it. The two forms are equivalent: if $\alpha$ is not inner and has order $p^a$, its coset in $\operatorname{Out}(G)$ is not the identity and has order dividing $p^a$, so $p$ divides $\lvert \operatorname{Out}(G) \rvert$; conversely, if $p$ divides $\lvert \operatorname{Out}(G) \rvert$, take by [[grp.actions.cauchy]] a coset $\alpha \operatorname{Inn}(G)$ of order $p$, write the order of $\alpha$ as $p^a m$ with $m$ prime to $p$, and note that $\alpha^m$ has order $p^a$ and is not inner, because $(\alpha\operatorname{Inn}(G))^m$ is not the identity when $p$ does not divide $m$.
 
 The small cases agree with it: $\operatorname{Out}(D_4)$ has order $2$ and $\operatorname{Out}(Q_8) \cong S_3$ has order $6$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples of=grp.pgroups.aut-acts-on-frattini-quotient check=none -->
+<!-- unit: kind=proof id=grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples of=grp.pgroups.aut-acts-on-frattini-quotient check=attacked -->
 **Proof A of the theorem on the Frattini quotient: the kernel moves lifted bases freely.**
 
 *Idea.* An automorphism is known once the images of $d$ generators are known. One in the kernel $K$ moves each generator inside its coset of $\Phi$, and every way of moving $d$ generators inside their cosets gives a generating tuple again. So $K$ permutes a set of $\lvert \Phi \rvert^d$ generating tuples and no element of $K$ but the identity fixes any of them.
@@ -257,10 +257,10 @@ By [[grp.actions.orbit-stabiliser]] every orbit of $K$ on $T$ has exactly $\lver
 *Uses.* [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]], [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct; the divisibility is a count of a set that $K$ permutes with trivial stabilisers.
 
-<!-- unit: kind=proof id=grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain of=grp.pgroups.aut-acts-on-frattini-quotient check=none -->
+<!-- unit: kind=proof id=grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain of=grp.pgroups.aut-acts-on-frattini-quotient check=attacked -->
 **Proof B of the bound in part 2: peel a central layer off $\Phi$ and induct.**
 
-*Idea.* Divide $G$ by a characteristic subgroup $N$ that is central, of exponent $p$ and inside $\Phi$. An automorphism in $K$ induces one of $G/N$ of the same kind. Those that induce the identity on $G/N$ multiply each $g$ by an element of $N$ that depends on $g$ through a homomorphism $G \to N$; there are at most $\lvert N \rvert^d$ of those. Repeating this down to the trivial group builds a chain of $G$, one layer at a time, and bounds $K$ by the product of the layers' contributions.
+*Idea.* Divide $G$ by a characteristic subgroup $N$ that is central, of exponent $p$ and inside $\Phi$. An automorphism in $K$ induces one of $G/N$ of the same kind. Those that induce the identity on $G/N$ multiply each $g$ by an element of $N$ that depends on $g$ through a homomorphism $G \to N$; there are at most $\lvert N \rvert^d$ of those. Repeating this until the quotient has trivial Frattini subgroup gives a chain of subgroups of $G$, one layer at a time, and bounds $K$ by the product of the layers' contributions.
 
 Parts 1 and 3, and the first sentence of part 2, are proved as in Proof A; they do not involve the bound. Write $K(G)$ for the kernel $K$ of the group $G$. We prove, by induction on $n$, that $\lvert K(G) \rvert$ divides $p^{d(n-d)}$ for every $p$-group $G$ of order $p^n$ with $d = d(G)$.
 
@@ -298,13 +298,13 @@ So $\beta \mapsto f_\beta$ is a homomorphism from $L$ to the group $H$ of all ho
 *Uses.* [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].
 *Packaging.* Induction on the order of $G$ ([[tech.induct-on-the-order]]), through the quotient by a characteristic subgroup.
 
-*What the induction leaves behind.* Every element $\beta$ of $L$ fixes $N$ elementwise and moves each $g$ within $gN$: it stabilises the chain $G \ge N \ge 1$ in the sense of [[grp.nilpotent.stability-group]], and the isomorphism of $L$ into $\operatorname{Hom}(G/\Phi, N)$ is part 3 of [[grp.nilpotent.stability-group-of-two-steps]] for this chain. In fact $L$ is all of $H$: each $f \in H$ gives the automorphism $g \mapsto g f(g)$, by the argument of [[grp.pgroups.central-shear-automorphisms]]. The proof above needs only the inclusion.
+*What the induction leaves behind.* Every element $\beta$ of $L$ fixes $N$ elementwise and moves each $g$ within $gN$: it stabilises the chain $G \ge N \ge 1$ in the sense of [[grp.nilpotent.stability-group]], and the isomorphism of $L$ into $\operatorname{Hom}(G/\Phi, N)$ is part 3 of [[grp.nilpotent.stability-group-of-two-steps]] for this chain. In fact $L$ is all of $H$: each $f \in H$ gives the homomorphism $g \mapsto g f(g)$ by centrality of $N$. It is inverse to $g \mapsto g f(g)^{-1}$, since $f$ is trivial on $N \le \Phi$, and it induces the identity on $G/N$. The proof above needs only the inclusion.
 
 **Comparing the two proofs.** Proof A counts: it needs nothing about the inside of $\Phi$, only that lifts of a basis generate, and it gives the bound in one step. Proof B looks inside $\Phi$: it shows where the automorphisms in $K$ come from, layer by layer, as homomorphisms into central elementary abelian sections, and it shows why $K$ is a $p$-group without counting orbits (each layer contributes a subgroup of an elementary abelian $p$-group). Proof B is the one that generalises to statements about the structure of $K$, and Proof A the one that generalises to counting automorphisms of other groups from a generating set. A third proof that $K$ is a $p$-group, by finding fixed points of an element of prime order $q \ne p$ in every coset of $\Phi$, is Proof B of [[grp.nilpotent.action-on-frattini-quotient]]; it is given below as a proof of the theorem on automorphisms of order prime to $p$, and it does not give the bound.
 
 *A warning about the plan of this proof.* One might hope to prove that $K$ is a $p$-group by refining $G \ge \Phi \ge 1$ to a chain with factors of order $p$ and saying that $K$ stabilises it. That presupposes what is to be proved: an automorphism in $K$ maps a characteristic term of such a chain to itself, but on a factor of order $p$ it could act as any of the $p - 1$ automorphisms of $C_p$, and ruling that out is the theorem. Proof B avoids this by choosing each layer central, of exponent $p$ and inside $\Phi$, so that the homomorphism $f_\beta$ itself forces $\beta$ to fix the layer.
 
-<!-- unit: kind=proof id=grp.pgroups.order-of-aut-divides.proof-kernel-times-image of=grp.pgroups.order-of-aut-divides check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-of-aut-divides.proof-kernel-times-image of=grp.pgroups.order-of-aut-divides check=attacked -->
 **Proof A of the divisibility in part 2: the kernel times the image.**
 
 *Idea.* The homomorphism $\rho$ splits the order of $\operatorname{Aut}(G)$ into the order of its kernel, which divides $p^{d(n-d)}$, and the order of its image, which divides $\lvert GL_d(\mathbb{F}_p) \rvert$.
@@ -314,7 +314,7 @@ By part 3 of [[grp.pgroups.aut-acts-on-frattini-quotient]] and [[grp.cosets.lagr
 *Uses.* [[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].
 *Packaging.* Direct. It proves the divisibility only, not parts 1 and 3.
 
-<!-- unit: kind=proof id=grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples of=grp.pgroups.order-of-aut-divides check=none -->
+<!-- unit: kind=proof id=grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples of=grp.pgroups.order-of-aut-divides check=attacked -->
 **Proof B, of all three parts: $\operatorname{Aut}(G)$ moves all generating $d$-tuples freely.**
 
 *Idea.* Do for the whole of $\operatorname{Aut}(G)$ and all generating $d$-tuples what Proof A of the previous theorem did for $K$ and the lifts of one basis.
@@ -330,7 +330,7 @@ By part 3 of [[grp.pgroups.aut-acts-on-frattini-quotient]] and [[grp.cosets.lagr
 
 **Comparing the two proofs.** Proof A needs the homomorphism $\rho$ and the bound on $K$, by whichever proof. Proof B needs neither: it never mentions $K$ or $GL_d(\mathbb{F}_p)$ as a group, only the number of bases. It also says what the missing factor is, the number of orbits on generating tuples, which is how the automorphism groups of $D_4$, $Q_8$ and the Heisenberg groups are found below. Proof B has the same idea as Proof A of the theorem on the Frattini quotient; the two differ only in which group acts on which tuples. Restricting the action of Proof B to $K$ and to the tuples in $T$ gives that proof back.
 
-<!-- unit: kind=proof id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-kernel-is-a-p-group of=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=none -->
+<!-- unit: kind=proof id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-kernel-is-a-p-group of=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=attacked -->
 **Proof A of the theorem on automorphisms of order prime to $p$: the kernel is a $p$-group.**
 
 *Idea.* The hypothesis says $\alpha \in K$, and the order of an element of $K$ is a power of $p$.
@@ -342,7 +342,7 @@ For the second form: the kernel of the restriction of $\rho$ to $A$ is $A \cap K
 *Uses.* [[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-fixed-point-in-each-coset of=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=none -->
+<!-- unit: kind=proof id=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-fixed-point-in-each-coset of=grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient check=attacked -->
 **Proof B: an automorphism of prime order $q \ne p$ fixes a point in each coset of $\Phi$.**
 
 *Idea.* Each coset of $\Phi$ has $p$-power size and is mapped to itself, so an automorphism of prime order $q \ne p$ fixes one of its points. The fixed points form a subgroup that reaches every coset of $\Phi$, and such a subgroup is $G$.
@@ -358,7 +358,7 @@ The set $F = \lbrace g \in G : \beta(g) = g \rbrace$ is a subgroup of $G$, since
 
 **Comparing the two proofs.** Proof A is one line once the bound on $K$ is known. Proof B does not use the bound or the homomorphism $\rho$; it uses only that cosets of $\Phi$ have $p$-power size and that a subgroup meeting every coset of $\Phi$ is everything. It is the argument of Proof B of [[grp.nilpotent.action-on-frattini-quotient]], written here for this statement. Read backwards it gives a third proof that $K$ is a $p$-group: $K$ has no element of prime order other than $p$, so by [[grp.actions.cauchy]] its order is a power of $p$. Proof B generalises to a group $A$ of automorphisms of order prime to $p$ acting on a $p$-group with any $A$-invariant normal subgroup in place of $\Phi$: the fixed points always reach every coset. That statement belongs to the study of coprime action and is not developed here.
 
-<!-- unit: kind=proof id=grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement of=grp.pgroups.central-shear-automorphisms check=none -->
+<!-- unit: kind=proof id=grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement of=grp.pgroups.central-shear-automorphisms check=attacked -->
 **Proof of the theorem on shears.**
 
 *Idea.* Because $z$ is central, multiplying by $z^{\lambda(g)}$ respects products; because $\lambda(z) = 0$, applying the shear again adds the same displacement again.
@@ -384,7 +384,7 @@ So $\lambda \mapsto \sigma_\lambda$ is a homomorphism, and by part 1 its kernel 
 *Uses.* [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).
 *Packaging.* Direct computation ([[tech.shear-by-a-central-homomorphism]]).
 
-<!-- unit: kind=proof id=grp.pgroups.automorphism-of-order-p.proof-abelian-and-non-abelian-cases of=grp.pgroups.automorphism-of-order-p check=none -->
+<!-- unit: kind=proof id=grp.pgroups.automorphism-of-order-p.proof-abelian-and-non-abelian-cases of=grp.pgroups.automorphism-of-order-p check=attacked -->
 **Proof A of the theorem on an automorphism of order $p$: three cases.**
 
 *Idea.* A non-abelian group has inner automorphisms of order $p$. A cyclic group has the power map $x \mapsto x^{1 + p^{n-1}}$. An abelian group that is not cyclic has a shear: move one cyclic factor by an element of order $p$ of another.
@@ -398,7 +398,7 @@ So $\lambda \mapsto \sigma_\lambda$ is a homomorphism, and by part 1 its kernel 
 *Uses.* [[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].
 *Packaging.* Three cases.
 
-<!-- unit: kind=proof id=grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup of=grp.pgroups.automorphism-of-order-p check=none -->
+<!-- unit: kind=proof id=grp.pgroups.automorphism-of-order-p.proof-shear-along-a-maximal-subgroup of=grp.pgroups.automorphism-of-order-p check=attacked -->
 **Proof B of part 1: one shear for every $p$-group of order at least $p^2$.**
 
 *Idea.* Take a maximal subgroup $M$ and an element $z$ of order $p$ in $Z(G) \cap M$. Multiplying the elements of the $k$-th coset of $M$ by $z^k$ is an automorphism of order $p$. The hypothesis $\lvert G \rvert \ge p^2$ is used once, to make $M$ non-trivial.
@@ -410,7 +410,7 @@ Since $G$ is not trivial it has a maximal subgroup $M$, and $M$ is normal of ind
 
 **Comparing the two proofs.** Proof A uses whatever is nearest in each case, and for abelian groups it needs the structure theorem. Proof B is one construction with no cases and no structure theorem. The two abelian cases of Proof A are instances of Proof B: for $G = \langle x \rangle$ cyclic, $M = \langle x^p \rangle$ and $z = x^{p^{n-1}}$ give $\sigma_\lambda(x) = x^{1 + p^{n-1}}$; for $G = \langle x_1 \rangle \times B$, the subgroup $M = \langle x_1^p \rangle B$ and $z = w$ give the map $\alpha$ of Proof A. The non-abelian case of Proof A has a different idea, conjugation, and it alone gives part 2. The automorphism of Proof B may or may not be inner: in $D_4$ every shear with $z = r^2$ is inner (the four shears are the four elements of $K = \operatorname{Inn}(D_4)$), while in an abelian group no automorphism but the identity is inner.
 
-<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-cyclic-and-rank-two-by-citation of=grp.pgroups.aut-of-small-p-groups check=none -->
+<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-cyclic-and-rank-two-by-citation of=grp.pgroups.aut-of-small-p-groups check=attacked -->
 **Proof of parts 1 and 2 of the table: two citations.**
 
 *Idea.* Both groups have been computed in earlier lessons.
@@ -422,7 +422,7 @@ Since $G$ is not trivial it has a maximal subgroup $M$, and $M$ is normal of ind
 *Uses.* [[grp.homs.aut-of-cyclic]], [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.aut-of-v4]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square of=grp.pgroups.aut-of-small-p-groups check=script -->
+<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square of=grp.pgroups.aut-of-small-p-groups check=attacked,script -->
 **Proof of part 3: $\operatorname{Aut}(C_4 \times C_2)$ acts on a square made of the four elements of order $4$.**
 
 *Idea.* Count the automorphisms by the images of two generators: there are eight. They permute the four elements of order $4$ and respect the pairing of each with its negative, and a permutation of four points that respects a pairing into two pairs is a symmetry of the square with those pairs as diagonals.
@@ -438,7 +438,7 @@ Write $G = C_4 \times C_2$ additively with $x = (1, 0)$ and $y = (0, 1)$. The el
 *Uses.* [[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].
 *Packaging.* Direct: bound, construct, then identify by a faithful action ([[tech.identify-by-a-faithful-action-and-order]]).
 
-<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-d4-images-of-generators of=grp.pgroups.aut-of-small-p-groups check=script -->
+<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-d4-images-of-generators of=grp.pgroups.aut-of-small-p-groups check=attacked,script -->
 **Proof A of part 4: the eight automorphisms of $D_4$ are the conjugations by $D_8$.**
 
 *Idea.* An automorphism of $D_4$ sends $r$ to $r^{\pm 1}$ and $s$ to one of four reflections. Put $D_4$ inside $D_8$ as a subgroup of index $2$: conjugation by the sixteen elements of $D_8$ produces all eight candidates, and two elements of $D_8$ give the same automorphism exactly when they differ by the centre of $D_8$.
@@ -453,14 +453,14 @@ $$\gamma_\varrho \colon\ r \mapsto r,\ \ s \mapsto rs ; \qquad \gamma_t \colon\ 
 
 So $\gamma_\varrho = f_{1,1}$ and $\gamma_t = f_{3,0}$ are automorphisms of $D_4$, and $\gamma_{\varrho^a t^\varepsilon} = \gamma_\varrho^a \gamma_t^\varepsilon$ sends $r \mapsto r^{(-1)^\varepsilon}$ and $s \mapsto r^a s$: it is $f_{i,j}$ with $i = (-1)^\varepsilon$ and $j \equiv a \pmod 4$. As $a$ runs over the integers modulo $8$ and $\varepsilon$ over $\lbrace 0, 1 \rbrace$, every $f_{i,j}$ occurs. So all eight candidates are automorphisms, $\lvert \operatorname{Aut}(D_4) \rvert = 8$, and $g \mapsto \gamma_g$ maps $D_8$ onto $\operatorname{Aut}(D_4)$.
 
-*The group.* The kernel has order $16/8 = 2$, and it contains $\varrho^4$, since $\gamma_{\varrho^4} = f_{1,4} = f_{1,0}$ is the identity. So $\operatorname{Aut}(D_4) \cong D_8/\langle \varrho^4 \rangle$ by [[grp.homs.first-isomorphism]]. Put $\tau = \gamma_\varrho$ and $\sigma = \gamma_t$. Then $\tau^k = f_{1,k}$ has order $4$, $\sigma$ has order $2$ and is not a power of $\tau$, and $\sigma\tau\sigma^{-1} = \gamma_{t\varrho t^{-1}} = \tau^{-1}$. So the eight automorphisms are $\tau^a\sigma^\varepsilon$, multiplied by the same rule as the elements $r^a s^\varepsilon$ of $D_4$, and $r^a s^\varepsilon \mapsto \tau^a \sigma^\varepsilon$ is an isomorphism $D_4 \to \operatorname{Aut}(D_4)$.
+*The group.* The kernel has order $16/8 = 2$, and it contains $\varrho^4$, since $\gamma_{\varrho^4} = f_{1,4} = f_{1,0}$ is the identity. So $\operatorname{Aut}(D_4) \cong D_8/\langle \varrho^4 \rangle$ by [[grp.homs.first-isomorphism]]. Put $\tau = \gamma_\varrho$ and $\sigma = \gamma_t$. Then $\tau^k = f_{1,k}$, and $\tau$ has order $4$, $\sigma$ has order $2$ and is not a power of $\tau$, and $\sigma\tau\sigma^{-1} = \gamma_{t\varrho t^{-1}} = \tau^{-1}$. So the eight automorphisms are $\tau^a\sigma^\varepsilon$, multiplied by the same rule as the elements $r^a s^\varepsilon$ of $D_4$, and $r^a s^\varepsilon \mapsto \tau^a \sigma^\varepsilon$ is an isomorphism $D_4 \to \operatorname{Aut}(D_4)$.
 
 *The inner automorphisms.* $\operatorname{Inn}(D_4) \cong D_4/Z(D_4)$ has order $8/2 = 4$ ([[grp.homs.inner-automorphisms]]), so it has index $2$, and $\operatorname{Out}(D_4)$ has order $2$. Since $c_g^2 = c_{g^2}$ and every square in $D_4$ lies in $\lbrace e, r^2 \rbrace = Z(D_4)$, every inner automorphism has order at most $2$; a group of order $4$ with that property is $V_4$. Explicitly $c_r = f_{1,2} = \tau^2$ and $c_s = f_{3,0} = \sigma$, so $\operatorname{Inn}(D_4) = \lbrace \mathrm{id}, \tau^2, \sigma, \tau^2\sigma \rbrace$, the automorphisms $f_{i,j}$ with $j$ even. $\blacksquare$
 
 *Uses.* [[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].
 *Packaging.* Direct: an upper bound from generator images, then a realisation of every candidate inside a larger group ([[tech.realise-inside-a-concrete-group]]).
 
-<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-d4-acts-on-the-square-of-reflections of=grp.pgroups.aut-of-small-p-groups check=script -->
+<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-d4-acts-on-the-square-of-reflections of=grp.pgroups.aut-of-small-p-groups check=attacked,script -->
 **Proof B of part 4: $\operatorname{Aut}(D_4)$ acts on a square made of the four reflections.**
 
 *Idea.* The automorphisms of $D_4$ permute its four elements outside $\langle r \rangle$ and respect the pairing $x \leftrightarrow r^2 x$. As for $C_4 \times C_2$, that makes them symmetries of a square, and there are eight of each.
@@ -472,7 +472,7 @@ That $D_4$ has exactly $8$ automorphisms is taken from [[grp.homs.eg-aut-of-d4]]
 
 **Comparing the two proofs for $D_4$.** Proof A constructs the automorphisms, as conjugations in $D_8$, and reads off the group as $D_8/Z(D_8)$; it shows the outer automorphisms of $D_4$ becoming inner in a larger group. Proof B takes the count as known and recognises the group from a faithful action; the same proof handles $C_4 \times C_2$. In the coordinates of the square, $f_{i,j}$ sends the corner $r^a s$ to $r^{ia + j}s$: the automorphisms act on the corners, numbered by $a \in \mathbb{Z}/4$, as the maps $a \mapsto ia + j$ (Exercise 9).
 
-<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-q8-action-on-three-cyclic-subgroups of=grp.pgroups.aut-of-small-p-groups check=script -->
+<!-- unit: kind=proof id=grp.pgroups.aut-of-small-p-groups.proof-q8-action-on-three-cyclic-subgroups of=grp.pgroups.aut-of-small-p-groups check=attacked,script -->
 **Proof of part 5: $\operatorname{Aut}(Q_8)$ on three subgroups, and on four pairs of frames.**
 
 *Idea.* Any two elements of order $4$ that are not in one cyclic subgroup satisfy the same relations as $i$ and $j$, so there are $6 \times 4$ automorphisms. Their action on the three subgroups of order $4$ has kernel $\operatorname{Inn}(Q_8)$ and image $S_3$. To name the group of order $24$, a faithful action on four objects is needed: the objects are the four pairs $\lbrace T, -T \rbrace$, where $T$ picks one generator from each of the three subgroups.
@@ -500,7 +500,7 @@ The element $u_1$ lies in the sets for $m = 2$ and $m = 3$, so $f(u_1) \in \lbra
 
 *Why Step 2 is not enough.* A group of order $24$ with a normal subgroup $V_4$ and quotient $S_3$ need not be $S_4$: $C_2 \times C_2 \times S_3$ is another. Steps 3 to 5 are what name the group. A second proof with a different idea, through the group $GL_2(\mathbb{F}_3)$ of order $48$, is Exercise 15.
 
-<!-- unit: kind=proof id=grp.pgroups.outer-automorphism-of-p-power-order.proof-abelian-case-only of=grp.pgroups.outer-automorphism-of-p-power-order check=none -->
+<!-- unit: kind=proof id=grp.pgroups.outer-automorphism-of-p-power-order.proof-abelian-case-only of=grp.pgroups.outer-automorphism-of-p-power-order check=attacked -->
 **Proof of the theorem of Gaschütz for abelian groups only.**
 
 *Idea.* In an abelian group every automorphism but the identity is not inner, and an automorphism of order $p$ exists.
@@ -514,7 +514,7 @@ Let $G$ be an abelian $p$-group of order at least $p^2$. Then $c_g(x) = g x g^{-
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-aut-of-d4-inside-d8 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-aut-of-d4-inside-d8 check=attacked,script -->
 **Example (the outer automorphisms of $D_4$ are conjugations in $D_8$).** Draw the square with corners at the points $1, i, -1, -i$ of the complex plane; $D_4$ is its symmetry group, with $r$ the quarter turn. The same four points are every second corner of a regular octagon, whose symmetry group is $D_8$, generated by the eighth of a turn $\varrho$ (so $\varrho^2 = r$) and a reflection $t = s$. The eighth turn is not a symmetry of the square: it carries the square to the square on the other four corners of the octagon. But conjugation by it carries symmetries of the first square to symmetries of the first square, because $\langle r, s \rangle$ is normal in $D_8$. By Proof A of part 4 of [[grp.pgroups.aut-of-small-p-groups]], conjugation by $\varrho^a t^\varepsilon$ is the automorphism $f_{i,j}$ of $D_4$ with $i = (-1)^\varepsilon$ and $j \equiv a \pmod 4$:
 
 | Element of $D_8$ | $e,\ \varrho^4$ | $\varrho,\ \varrho^5$ | $\varrho^2,\ \varrho^6$ | $\varrho^3,\ \varrho^7$ | $t,\ \varrho^4 t$ | $\varrho t,\ \varrho^5 t$ | $\varrho^2 t,\ \varrho^6 t$ | $\varrho^3 t,\ \varrho^7 t$ |
@@ -523,7 +523,7 @@ Let $G$ be an abelian $p$-group of order at least $p^2$. Then $c_g(x) = g x g^{-
 
 The eight elements of $D_4 = \langle \varrho^2, t \rangle$ fill the columns with $j$ even: those are the inner automorphisms. The eight elements of $D_8$ outside $D_4$ give the four automorphisms with $j$ odd, which are not inner. Every automorphism of $D_4$ is induced by conjugation in $D_8$, and the two elements in a column differ by $\varrho^4$, the non-identity element of $Z(D_8)$.
 
-<!-- unit: kind=example id=grp.pgroups.eg-aut-of-q8-on-elements-of-order-4 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-aut-of-q8-on-elements-of-order-4 check=attacked,script -->
 **Example ($\operatorname{Aut}(Q_8)$ on the six elements of order $4$).** By Step 1 of the proof of part 5 of [[grp.pgroups.aut-of-small-p-groups]], for every element $a$ of order $4$ there is an automorphism with $i \mapsto a$. So $\operatorname{Aut}(Q_8)$ acts transitively on the six elements $\pm i, \pm j, \pm k$, and by [[grp.actions.orbit-stabiliser]] the stabiliser of $i$ has $24/6 = 4$ elements. They are the automorphisms with $i \mapsto i$ and $j \mapsto j, k, -j, -k$. The one with $j \mapsto k$ sends $k = ij$ to $ik = -j$; call it $\psi$. Then $\psi \colon j \mapsto k \mapsto -j \mapsto -k \mapsto j$ has order $4$, and the stabiliser of $i$ is $\langle \psi \rangle$, cyclic of order $4$. Its square $\psi^2 \colon i \mapsto i,\ j \mapsto -j,\ k \mapsto -k$ is the inner automorphism $c_i$.
 
 Write an automorphism as $f(u_m) = \varepsilon_m u_{\pi(m)}$, where $(u_1, u_2, u_3) = (i, j, k)$, $\pi$ is a permutation of $\lbrace 1, 2, 3 \rbrace$ and each $\varepsilon_m$ is $\pm 1$. The products $ij = k$, $jk = i$, $ki = j$ and $ji = -k$, $kj = -i$, $ik = -j$ say that $u_{\pi(1)} u_{\pi(2)} = \operatorname{sgn}(\pi)\, u_{\pi(3)}$, so the condition $f(k) = f(i)f(j)$ reads
@@ -532,14 +532,14 @@ $$\varepsilon_1 \varepsilon_2 \varepsilon_3 = \operatorname{sgn}(\pi) .$$
 
 There are $6$ permutations and, for each, $4$ sign patterns with the required product: $24$ in all, as it must be. With $\pm i, \pm j, \pm k$ drawn as the face centres of a cube, these $24$ signed permutations are the $24$ rotations of the cube ([[grp.actions.eg-cube-rotations]]): $\psi$ is a quarter turn about the axis through $\pm i$, $\kappa \colon i \mapsto j \mapsto k \mapsto i$ is a third of a turn about a long diagonal, and the four pairs of frames of Step 3 are the four long diagonals. The identification of $\operatorname{Aut}(Q_8)$ with $S_4$ is the identification of the rotation group of the cube with $S_4$ by its action on the diagonals.
 
-<!-- unit: kind=example id=grp.pgroups.eg-aut-of-c2-cubed check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-aut-of-c2-cubed check=attacked,script -->
 **Example ($\operatorname{Aut}(C_2^3)$ has order $168$).** For $G = C_2^3$ the Frattini subgroup is trivial, so $n = d = 3$, the kernel $K$ is trivial, and $\operatorname{Aut}(G) = GL_3(\mathbb{F}_2)$ has order $(8 - 1)(8 - 2)(8 - 4) = 168 = 2^3 \cdot 3 \cdot 7$ ([[grp.pgroups.elementary-abelian-automorphisms]], [[grp.pgroups.eg-gl-over-f2]]). The primes $3$ and $7$ divide $2^2 - 1$ and $2^3 - 1$, as the remark after [[grp.pgroups.order-of-aut-divides]] requires. An automorphism of order $7$: the linear map with $e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2$. It permutes the seven non-zero vectors in a single cycle,
 
 $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
 
 No group of order $8$ other than $C_2^3$ has an automorphism of order $7$: for the other four, $d \le 2$ and $\lvert GL_d(\mathbb{F}_2) \rvert$ is $1$ or $6$.
 
-<!-- unit: kind=example id=grp.pgroups.eg-aut-of-heisenberg check=none -->
+<!-- unit: kind=example id=grp.pgroups.eg-aut-of-heisenberg check=attacked -->
 **Example (the Heisenberg group $H_p$ for odd $p$: every generating pair is as good as any other).** Let $p$ be odd and $G = H_p$, with $X, Y$ and $Z = [X, Y]$ as in [[grp.pgroups.order-p-cubed-models]]. Here $n = 3$; $G$ has exponent $p$ ([[grp.pgroups.order-p-cubed]]); and $Z(G) = G' = \Phi(G) = \langle Z \rangle$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so $d = 2$.
 
 Let $(x, y)$ be any generating pair of $G$, and $z = [x, y]$. Then $z \ne e$, since otherwise $x$ and $y$ would commute and generate an abelian group; $z \in G' = Z(G)$ commutes with $x$ and $y$; and $x^p = y^p = z^p = e$ because the exponent is $p$. By [[grp.pgroups.heisenberg-recognition]], applied to the group $G$ itself with these $x, y$, there is an isomorphism $G \to H_p$ with $x \mapsto X$ and $y \mapsto Y$. Its inverse is an automorphism of $G$ with $X \mapsto x$ and $Y \mapsto y$.
@@ -554,10 +554,10 @@ $$K = \operatorname{Inn}(H_p) \cong C_p \times C_p, \qquad \operatorname{Aut}(H_
 
 For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432$; the script confirms this by listing the automorphisms. For $p = 2$ the argument breaks at "the exponent is $p$": $H_2 \cong D_4$ ([[grp.pgroups.eg-recipes-coincide-at-p-equals-2]]) has elements of order $4$, the pair $(r, s)$ cannot be carried to the pair $(s, r)$, the image of $\rho$ has order $2$ and not $6$, and $\lvert \operatorname{Aut}(D_4) \rvert = 8$, a third of the bound $24$. For the other non-abelian group of order $p^3$ with $p$ odd the image of $\rho$ is also small (Exercise 16).
 
-<!-- unit: kind=example id=grp.pgroups.eg-order-3-automorphism-of-q8 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-order-3-automorphism-of-q8 check=attacked,script -->
 **Example and non-example (two automorphisms of $Q_8$ against the Frattini quotient).** The automorphism $\kappa \colon i \mapsto j \mapsto k \mapsto i$ of $Q_8$ has order $3$, prime to $2$. It permutes the cosets $\lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$ of $\Phi = \lbrace \pm 1 \rbrace$ in a $3$-cycle: it does not induce the identity on $Q_8/\Phi$, as [[grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient]] says it cannot, being of order prime to $2$ and not the identity. The inner automorphism $c_i \colon i \mapsto i,\ j \mapsto -j,\ k \mapsto -k$ maps every coset of $\Phi$ to itself and is not the identity. That is no contradiction: its order is $2$. The theorem is about automorphisms of order prime to $p$ only.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-aut-of-p-group-is-p-group check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-aut-of-p-group-is-p-group check=attacked,script -->
 **False: "the automorphism group of a $p$-group is a $p$-group."**
 
 *Why it is tempting.* Everything built so far from a $p$-group has been a $p$-group: its subgroups, its quotients, $\operatorname{Inn}(G)$, and the kernel $K$.
@@ -566,16 +566,16 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 *Where the argument fails.* $K$ is a $p$-group, but $\operatorname{Aut}(G)/K$ is a subgroup of $GL_d(\mathbb{F}_p)$, whose order $p^{d(d-1)/2}\prod_{i=1}^d (p^i - 1)$ has a prime factor other than $p$ unless $d = 0$, or $d = 1$ and $p = 2$. What is true: $\operatorname{Aut}(G)$ is a $p$-group exactly when the image of $\rho$ is a $p$-group. This happens for $C_4$, $C_8$, $C_4 \times C_2$ and $D_4$. For odd $p$ it never happens for an abelian group other than the trivial one, because $x \mapsto x^{-1}$ is then an automorphism of order $2$. This lesson makes no claim about non-abelian $p$-groups with $p$ odd.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-aut-of-abelian-is-abelian check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-aut-of-abelian-is-abelian check=attacked,script -->
 **False: "the automorphism group of an abelian $p$-group is abelian."**
 
 *Why it is tempting.* It holds for every cyclic group, where the automorphisms are power maps and commute ([[grp.homs.aut-of-cyclic]]).
 
 *Witness.* $\operatorname{Aut}(V_4) \cong S_3$; this is the witness of [[grp.homs.false-aut-of-abelian-is-abelian]], where the statement is refuted for abelian groups in general. A second witness among $2$-groups: $\operatorname{Aut}(C_4 \times C_2) \cong D_4$. For every $p$: $\operatorname{Aut}(C_p \times C_p) \cong GL_2(\mathbb{F}_p)$, in which $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ do not commute: their products in the two orders are $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, which differ since $2 \ne 1$ in $\mathbb{F}_p$.
 
-*Where the argument fails.* An automorphism of a non-cyclic group is not a power map: it can mix the cyclic factors, and two mixings in opposite directions do not commute. What is true is as strong as it could be: for an abelian $p$-group $G$, $\operatorname{Aut}(G)$ is abelian if and only if $G$ is cyclic (Exercise 13).
+*Where the argument fails.* In a non-cyclic abelian $p$-group there can be automorphisms that mix the cyclic factors. Exercise 13 constructs two that do not commute. What is true is as strong as it could be: for an abelian $p$-group $G$, $\operatorname{Aut}(G)$ is abelian if and only if $G$ is cyclic (Exercise 13).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-aut-determines-group check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-aut-determines-group check=attacked,script -->
 **False: "two groups of the same order with isomorphic automorphism groups are isomorphic."**
 
 *Why it is tempting.* The witnesses to the cruder statement without "of the same order" ([[grp.homs.false-same-aut-same-group]]) all have different orders, and it seems that fixing the order should leave too little room.
@@ -584,7 +584,7 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 *Where the argument fails.* The abstract group $\operatorname{Aut}(G)$ does not remember how it acts on $G$. In both cases it acts as the symmetries of a square on four elements of $G$ (the reflections; the elements of order $4$), but those four elements generate different groups. Nor does it remember $\operatorname{Inn}(G)$: inside $\operatorname{Aut}(D_4)$ it is a subgroup $V_4$, inside $\operatorname{Aut}(C_4 \times C_2)$ it is trivial.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-all-automorphisms-of-d4-inner check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-all-automorphisms-of-d4-inner check=attacked,script -->
 **False: "every automorphism of $D_4$ is inner."**
 
 *Why it is tempting.* $\operatorname{Aut}(D_4) \cong D_4$, which reads as if $g \mapsto c_g$ were an isomorphism from $D_4$ to $\operatorname{Aut}(D_4)$, as it is for $S_3$ ([[grp.homs.aut-of-s3]]).
@@ -593,7 +593,7 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 *Where the argument fails.* The map $g \mapsto c_g$ from $D_4$ to $\operatorname{Aut}(D_4)$ is not injective: its kernel is $Z(D_4) = \lbrace e, r^2 \rbrace$. That the two groups are isomorphic is true, but no isomorphism is given by conjugation. The four automorphisms that are not inner become conjugations in $D_8$ ([[grp.pgroups.eg-aut-of-d4-inside-d8]]).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-trivial-on-frattini-quotient-is-trivial check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-trivial-on-frattini-quotient-is-trivial check=attacked,script -->
 **False: "an automorphism of a $p$-group that induces the identity on $G/\Phi(G)$ is the identity" (the condition on the order dropped).**
 
 *Why it is tempting.* It is true for automorphisms of order prime to $p$. And the images of a basis of $G/\Phi(G)$ generate $G$, so an automorphism that "fixes generators" should fix everything.
@@ -602,7 +602,7 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 *Where the argument fails.* Inducing the identity on $G/\Phi$ fixes the coset $x\Phi$ of a generator, not the generator: $c_r$ moves $s$ to another element of $s\Phi$. Proof A of the theorem counts how much freedom is left, at most $\lvert \Phi \rvert^d$. What is true: the statement holds for a given $p$-group $G$ exactly when $G$ is elementary abelian, by part 4 of [[grp.pgroups.central-shear-automorphisms]]; in every other $p$-group there are at least $p^d$ automorphisms that induce the identity on $G/\Phi(G)$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-aut-maps-onto-gl check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-aut-maps-onto-gl check=attacked,script -->
 **False: "every invertible linear map of $G/\Phi(G)$ is induced by an automorphism of $G$", that is, "$\rho$ is onto $GL_d(\mathbb{F}_p)$".**
 
 *Why it is tempting.* A linear map carries a basis to a basis, a basis lifts to a generating tuple of $G$ by Burnside's basis theorem, and a homomorphism can be defined by saying where generators go. It is true for elementary abelian groups, for cyclic groups, for $Q_8$ and for the Heisenberg groups $H_p$ with $p$ odd.
@@ -611,7 +611,7 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 *Where the argument fails.* At "a homomorphism can be defined by saying where generators go". That is so only if the proposed images satisfy every relation that the generators satisfy. The pair $(s, r)$ generates $D_4$, but $s^2 = e$ while $r^2 \ne e$, so no homomorphism sends $r \mapsto s$ and $s \mapsto r$. The number of orbits of $\operatorname{Aut}(G)$ on generating $d$-tuples measures the failure ([[grp.pgroups.order-of-aut-divides]]): for $D_4$ there are $24/8 = 3$ orbits, the pairs (rotation, reflection), (reflection, rotation) and (reflection, reflection).
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup check=attacked,script -->
 **False: "an automorphism of a $p$-group, of order prime to $p$, that fixes every element of $\Phi(G)$ is the identity" (the quotient replaced by the subgroup).**
 
 *Why it is tempting.* The theorem has the words "order prime to $p$", "Frattini" and "identity" in it, and it is easy to remember it with the subgroup in place of the quotient. For a cyclic group of order at least $p^2$ this version is true as well: $x \mapsto x^k$ fixes $x^p$ exactly when $k \equiv 1 \pmod{p^{n-1}}$, and by the computation in Proof A of [[grp.pgroups.automorphism-of-order-p]] such an automorphism has order $1$ or $p$.
@@ -622,7 +622,7 @@ For $p = 3$ this gives $\lvert \operatorname{Aut}(H_3) \rvert = 9 \cdot 48 = 432
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of $G = C_8$, $C_9$ and $C_{16}$ give: the order of $\operatorname{Aut}(G)$; a product of cyclic groups isomorphic to $\operatorname{Aut}(G)$; the order of the subgroup $K$ of automorphisms that map every coset of $\Phi(G)$ to itself; and the order of the image of $\operatorname{Aut}(G)$ in $\operatorname{Aut}(G/\Phi(G))$.
 
 <details>
@@ -652,7 +652,7 @@ In all three cases $\lvert K \rvert = p^{n-1}$, the bound $p^{d(n-d)}$ of [[grp.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** For each of the five groups of order $8$ ($C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$) give $d(G)$; the number of generating $d(G)$-tuples; the number of automorphisms; the order of the image of $\operatorname{Aut}(G)$ in $GL_{d}(\mathbb{F}_2)$; and the number of orbits of $\operatorname{Aut}(G)$ on generating $d(G)$-tuples. For the groups with more than one orbit, describe the orbits.
 
 <details>
@@ -680,7 +680,7 @@ The ranks are in [[grp.pgroups.eg-frattini-of-small-p-groups]] for the first fou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** True or false? Give a proof or a witness for each.
 
 (a) If $G$ is a non-abelian $p$-group, then $\operatorname{Aut}(G)$ is a $p$-group.
@@ -707,7 +707,7 @@ The ranks are in [[grp.pgroups.eg-frattini-of-small-p-groups]] for the first fou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.04 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.04 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 4.** A subgroup of $G$ is *characteristic* if every automorphism of $G$ maps it onto itself.
 
 (a) Show that $D_4$ has exactly four characteristic subgroups: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$ and $D_4$.
@@ -733,7 +733,7 @@ The ranks are in [[grp.pgroups.eg-frattini-of-small-p-groups]] for the first fou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.05 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.05 form=prove marking=judged level=3 check=attacked -->
 **Exercise 5.** Let $G$ be a $2$-group with $d(G) = 2$.
 
 (a) Show that $G$ has exactly three maximal subgroups, that $\lvert \operatorname{Aut}(G) \rvert$ is $2^a$ or $3 \cdot 2^a$ for some $a$, and that the second happens if and only if some automorphism of $G$ permutes the three maximal subgroups in a cycle.
@@ -758,11 +758,11 @@ The converse of (b) is false: Exercise 17 has a group whose three maximal subgro
 
 **Techniques.** [[tech.do-linear-algebra-over-fp]], [[tech.let-the-group-act]] (on the three maximal subgroups).
 
-**Where else.** [[grp.pgroups.maximal-subgroup-count]] sets up the correspondence between maximal subgroups and hyperplanes. For a $2$-group of any rank the same argument shows that an odd prime $q$ divides $\lvert \operatorname{Aut}(G) \rvert$ only if an automorphism of order $q$ moves some maximal subgroup, because a linear map over $\mathbb{F}_2$ that maps every hyperplane to itself is the identity; this is [[grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient]] read on hyperplanes. For odd $p$ it fails: inversion on $C_p \times C_p$ has order $2$ and maps every subgroup to itself.
+**Where else.** [[grp.pgroups.maximal-subgroup-count]] sets up the correspondence between maximal subgroups and hyperplanes. For a $2$-group of any rank the same argument shows that an odd prime $q$ divides $\lvert \operatorname{Aut}(G) \rvert$ only if an automorphism of order $q$ moves some maximal subgroup, because every line is the intersection of the hyperplanes containing it, and over $\mathbb{F}_2$ fixing a line setwise fixes its unique non-zero vector; this is [[grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient]] read on hyperplanes. For odd $p$ it fails: inversion on $C_p \times C_p$ has order $2$ and maps every subgroup to itself.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.06 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.06 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 6.** Find, with reasons:
 
 (a) a non-trivial $2$-group whose automorphism group is a $2$-group;
@@ -789,7 +789,7 @@ The converse of (b) is false: Exercise 17 has a group whose three maximal subgro
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims that $C_4 \times C_2$ has $24$ automorphisms. Exactly one step is wrong. Which, and why? What is the correct number?
 
 1. Let $G = C_4 \times C_2$, with $x = (1, 0)$ and $y = (0, 1)$. Then $\Phi(G) = \lbrace 0, 2x \rbrace$, so $G/\Phi(G)$ is a vector space of dimension $2$ over $\mathbb{F}_2$ and $d(G) = 2$.
@@ -815,7 +815,7 @@ The correct count is in the proof of part 3 of [[grp.pgroups.aut-of-small-p-grou
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.08 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.08 form=prove marking=judged level=2 check=attacked -->
 **Exercise 8.** Let $G = \langle x \rangle$ be cyclic of order $p^n$ with $n \ge 1$, and let $K$ be the group of automorphisms of $G$ that map every coset of $\Phi(G)$ to itself.
 
 (a) Show that $K$ consists of the maps $g \mapsto g^k$ with $k \equiv 1 \pmod p$, and that $\lvert K \rvert = p^{n-1}$.
@@ -836,7 +836,7 @@ Under the isomorphism $k \mapsto \alpha_k$ from the units $U(p^n)$, $K$ correspo
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.09 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.09 form=compute marking=rule level=2 check=attacked -->
 **Exercise 9.** For $m \ge 3$ let $A_m$ be the set of maps $\mathbb{Z}/m \to \mathbb{Z}/m$ of the form $a \mapsto ua + b$, with $u$ a unit modulo $m$ and $b \in \mathbb{Z}/m$. Write $(u, b)$ for this map.
 
 (a) Show that $A_m$ is a group under composition, give the rule for composing $(u, b)$ and $(u', b')$, and give its order.
@@ -869,7 +869,7 @@ For $m = 2$ the statement fails: $D_2 = V_4$ has $6$ automorphisms and there are
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.10 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.10 form=prove marking=judged level=3 check=attacked -->
 **Exercise 10.** Prove that $p^2$ divides $\lvert \operatorname{Aut}(G) \rvert$ for every $p$-group $G$ of order at least $p^3$. Show that this fails for both groups of order $p^2$.
 
 <details>
@@ -891,7 +891,7 @@ Let $\lvert G \rvert = p^n$ with $n \ge 3$ and $d = d(G)$; $d \ge 1$ since $G$ i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.11 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.11 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 11.** Let $G$ be a finite $p$-group with $d = d(G) \ge 1$, and let $\mathcal{T}$ be the set of ordered $d$-tuples of elements of $G$ that generate $G$. The lines below, in the right order, prove that $\lvert \operatorname{Aut}(G) \rvert$ divides $\lvert \mathcal{T} \rvert$. Two of the lines do not belong to the proof. Give the order of the others.
 
 - (A) Hence the stabiliser of every tuple in $\mathcal{T}$ is trivial.
@@ -917,7 +917,7 @@ Line B is false in general: in $D_4$ no automorphism sends the generating pair $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.12 form=fill-step marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.12 form=fill-step marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $G$ be a group, $z$ an element of the centre of $G$ with $z^p = e$, and $\lambda \colon G \to \mathbb{Z}/p$ a homomorphism with $\lambda(z) = 0$. Put $\sigma(g) = g z^{\lambda(g)}$. Here is a proof that $\sigma^p$ is the identity map, with one step left out.
 
 1. $\sigma$ is a homomorphism: $\sigma(gh) = gh z^{\lambda(g) + \lambda(h)} = g z^{\lambda(g)} h z^{\lambda(h)}$, because $z$ is central.
@@ -947,7 +947,7 @@ Without step 2 the exponent added at the $(k+1)$-th application would be $\lambd
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $G$ be a finite abelian $p$-group. Prove that $\operatorname{Aut}(G)$ is abelian if and only if $G$ is cyclic.
 
 <details>
@@ -971,7 +971,7 @@ $$\alpha(x_1^m x_2^l c) = x_1^m w^m x_2^l c, \qquad \beta(x_1^m x_2^l c) = x_1^{
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Sort the $24$ automorphisms of $Q_8$ by their order: how many have order $1$, $2$, $3$, $4$, $6$? How many of each order are inner? Give one automorphism of each order that occurs, by its values on $i$ and $j$.
 
 <details>
@@ -993,7 +993,7 @@ $\operatorname{Aut}(Q_8) \cong S_4$ by part 5 of [[grp.pgroups.aut-of-small-p-gr
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** (a) Let $X$ be a finite group with a normal subgroup $N \cong Q_8$ such that every element of $X$ that commutes with all of $N$ lies in $Z(N)$. Show that $\lvert X \rvert$ divides $48$, and that $X/Z(N)$ is isomorphic to a subgroup of $S_4$.
 
 (b) In $GL_2(\mathbb{F}_3)$, a group of order $48$, let
@@ -1015,7 +1015,7 @@ Show that $N$ is a normal subgroup isomorphic to $Q_8$, and that only $\pm I$ co
 
 *The centraliser.* Suppose $xI + ya + zb + w\,ab = 0$ with $x, y, z, w \in \mathbb{F}_3$. The four entries give $x + z - w = 0$, $-y + z + w = 0$, $y + z + w = 0$, $x - z + w = 0$. The first and last add to $2x = 0$, so $x = 0$ and $z = w$; the middle two subtract to $2y = 0$, so $y = 0$ and $z + w = 0$; hence $2z = 0$ and $z = w = 0$. So $I, a, b, ab$ are linearly independent, and they span the $4$-dimensional space of all $2 \times 2$ matrices. A matrix that commutes with $a$ and $b$ commutes with $ab$ and with every linear combination, hence with every matrix; commuting with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ forces it to be a scalar matrix. The invertible scalar matrices over $\mathbb{F}_3$ are $\pm I$, which are $Z(N)$.
 
-*Conclusion.* $\lvert GL_2(\mathbb{F}_3) \rvert = (9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]). As in (a), conjugation gives an injective homomorphism from $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$, of order $24$, into $\operatorname{Aut}(N)$. This alone shows that $N \cong Q_8$ has at least $24$ automorphisms. With the upper bound $24 = 2^{2 \cdot 1} \lvert GL_2(\mathbb{F}_2) \rvert$ of [[grp.pgroups.order-of-aut-divides]], the homomorphism is an isomorphism onto $\operatorname{Aut}(Q_8)$, and by part 5 of [[grp.pgroups.aut-of-small-p-groups]] the group is $S_4$.
+*Conclusion.* $\lvert GL_2(\mathbb{F}_3) \rvert = (9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]). As in (a), conjugation gives an injective homomorphism from $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$, of order $24$, into $\operatorname{Aut}(N)$. This alone shows that $N \cong Q_8$ has at least $24$ automorphisms. With the upper bound $24 = 2^{2 \cdot 1} \lvert GL_2(\mathbb{F}_2) \rvert$ of [[grp.pgroups.order-of-aut-divides]], the homomorphism is an isomorphism onto $\operatorname{Aut}(Q_8)$. The quotient is $S_4$ independently of the automorphism count: let $GL_2(\mathbb{F}_3)$ act on the four lines of $\mathbb{F}_3^2$. A matrix fixing every line is diagonal in the standard basis, and preserving the line spanned by the sum of the two basis vectors forces the two diagonal entries to agree. The kernel is therefore $\lbrace \pm I \rbrace$, and the induced faithful action of the order-$24$ quotient identifies it with $S_4$.
 
 This gives a second proof that $\lvert \operatorname{Aut}(Q_8) \rvert = 24$, in the manner of Proof A for $D_4$: the automorphisms are realised as conjugations in a larger group, here of order $48$, and the larger group modulo the centraliser is the automorphism group.
 
@@ -1025,7 +1025,7 @@ This gives a second proof that $\lvert \operatorname{Aut}(Q_8) \rvert = 24$, in 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** Let $p$ be an odd prime and let $G$ be the non-abelian group of order $p^3$ and exponent $p^2$: it is generated by $a$ of order $p^2$ and $b$ of order $p$ with $b a b^{-1} = a^{1+p}$, and every element is $a^m b^l$ for unique $m$ modulo $p^2$ and $l$ modulo $p$. Let $V = G/\Phi(G)$.
 
 (a) Show that $B = \lbrace w \in G : [w, g] = g^p \text{ for all } g \in G \rbrace$ is the coset $b\,Z(G)$, and that every automorphism of $G$ maps $B$ to itself.
@@ -1059,7 +1059,7 @@ For $p = 3$ this is $54$; the script confirms it by listing the automorphisms, a
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.17 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.automorphisms.17 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Here are four groups of order $16$, each with $d(G) = 2$:
 
 - $C_4 \times C_4$;
@@ -1099,11 +1099,11 @@ $$a\Phi = \lbrace a^m b^l : m \text{ odd}, l \text{ even} \rbrace, \qquad b\Phi 
 
 Every element outside $\Phi$ has order $4$. The maximal subgroups are $\langle a, b^2 \rangle$, $\langle b, a^2 \rangle$ and $\langle ab, a^2 \rangle$; each is generated by an element of order $4$ and a central element of order $2$ outside its cyclic group, so each is abelian and isomorphic to $C_4 \times C_2$. All three are isomorphic. But the cosets are not alike: the elements of $a\Phi$ have square $a^2$, and the elements of $b\Phi$ and $ab\Phi$ have square $b^2$. So $a^2$ is the square of exactly $4$ elements and $b^2$ of exactly $8$. An automorphism $\alpha$ commutes with squaring, so $\alpha(a^2) = a^2$, and then $\alpha(a\Phi) = a\Phi$. The image has order at most $2$. It has order $2$: put $b' = ab$. Then $b'^2 = b^2$, so $b'^4 = e$, and $b' a b'^{-1} = a (b a b^{-1}) a^{-1} = a^{-1}$. Products of the elements $a^m b^l$ are computed from $a^4 = b^4 = e$ and $b a b^{-1} = a^{-1}$ alone, as $(a^m b^l)(a^{m'} b^{l'}) = a^{m + (-1)^l m'} b^{l + l'}$, and $a, b'$ satisfy the same relations; so $a^m b^l \mapsto a^m b'^l$ is a well-defined homomorphism from $E$ to $E$. Its image contains $a$ and $ab$, hence $b$, so it is onto and therefore an automorphism. It exchanges $b\Phi$ and $ab\Phi$.
 
-That $\lvert \operatorname{Aut}(E) \rvert = 32$ is not derived here; it is computed by the script, which lists the automorphisms.
+For the count, the images $a',b'$ of the two generators must lie in $a\Phi$ and $b\Phi \cup ab\Phi$, respectively. Every such pair generates $E$ by Burnside's basis theorem. Also $\Phi$ is central, and conjugation by either $b$ or $ab$ inverts $a$. Hence $b'a'b'^{-1}=a'^{-1}$ for every such pair, because the factor of $a'$ in $\Phi$ has order dividing $2$. Both images have fourth power $e$. The displayed product rule then gives an automorphism for every pair, so $\lvert \operatorname{Aut}(E) \rvert=4\cdot8=32$.
 
 *(c).* For $C_4 \times C_4$ the three maximal subgroups are isomorphic and there is an automorphism of order $3$. For $C_8 \times C_2$ and $D_8$ they are not all isomorphic. For $E$ they are all isomorphic and yet $\operatorname{Aut}(E)$ is a $2$-group: the converse fails. What holds $a\Phi$ in place in $E$ is not the isomorphism type of a maximal subgroup but the way squaring maps the cosets into $\Phi$: the coset whose squares are $a^2$ is unlike the two whose squares are $b^2$. A corrected conjecture, which these four groups support and which is not proved here: for a $2$-group with $d = 2$, an automorphism of order $3$ exists only if nothing that automorphisms preserve (orders of elements, the squaring map, isomorphism types of maximal subgroups, ...) tells the three cosets apart. That is a restatement of the problem more than a criterion, and deciding it for a given group means working with the relations, as was done for $Q_8$.
 
-*What else a reader might find.* The script computes, for all fourteen groups of order $16$ (in the notation of [[grp.pgroups.order-16-list]]), the order of $\operatorname{Aut}(G)$ and of its image in $GL_d(\mathbb{F}_2)$. These numbers are computed, not derived in this lesson:
+*What else a reader might find.* The script computes, for all fourteen groups of order $16$ (in the notation of [[grp.pgroups.order-16-list]]), the order of $\operatorname{Aut}(G)$ and of its image in $GL_d(\mathbb{F}_2)$. The table extends the computations above by enumerating automorphisms of the remaining groups:
 
 | $G$ | $d$ | $\lvert \operatorname{Aut}(G) \rvert$ | image | | $G$ | $d$ | $\lvert \operatorname{Aut}(G) \rvert$ | image |
 |---|---|---|---|---|---|---|---|---|
@@ -1164,12 +1164,12 @@ Exercises 1, 3, 8 and 13 use no technique from the registry; each says in its so
 
 ## Check record
 
-**Written** 9 December 2026. **Not yet attacked:** no second agent has read this lesson, no unit is marked `attacked`, and nothing here has been read by a mathematician.
+**Attack, 10 December 2026.** The mathematical review re-derived both kernel bounds, checked the automorphism constructions, and supplied proofs of the projective action in Exercise 15 and the count for $E$ in Exercise 17. [SageMath checks](../../audit/cas/sage/pgroups-14.py) independently enumerate small automorphism groups and their actions on the Frattini quotient. The non-abelian theorem of Gaschütz was checked against the original statement.
 
 **Script.** `checks/automorphisms.py` lists the automorphisms of small groups by trying every assignment of images to generators, and asserts:
 
 - for the pair: the eight automorphisms $f_{i,j}$ of $D_4$ and the table of what they do to the cosets $A, B, C$; the $24$ automorphisms of $Q_8$, the six rows of four, and that the four in the kernel are the inner ones;
-- for parts 3, 4 and 5 of [[grp.pgroups.aut-of-small-p-groups]] and the four proofs marked `script`: the orders $4, 8, 168, 8, 24$ for the five groups of order $8$; that $\operatorname{Aut}(C_4 \times C_2)$ and $\operatorname{Aut}(D_4)$ are isomorphic to $D_4$ and $\operatorname{Aut}(Q_8)$ to $S_4$ (by a search for an isomorphism); $\operatorname{Inn}(D_4)$, $\operatorname{Inn}(Q_8)$ and $\operatorname{Out}(Q_8)$; the square of elements of order $4$, the square of reflections, the conjugations by $D_8$ with the kernel $\lbrace e, \varrho^4 \rbrace$, the rule $(\ast)$, the eight frames, and that only the identity fixes all four pairs of frames. The theorem itself is marked `none`, because parts 1 and 2 are statements for every $p$ and $n$, proved by citation; the script asserts them only for the units modulo $8$, $9$ and $16$ and for $V_4$;
+- for parts 3, 4 and 5 of [[grp.pgroups.aut-of-small-p-groups]] and the four proofs marked `script`: the orders $4, 8, 168, 8, 24$ for the five groups of order $8$; that $\operatorname{Aut}(C_4 \times C_2)$ and $\operatorname{Aut}(D_4)$ are isomorphic to $D_4$ and $\operatorname{Aut}(Q_8)$ to $S_4$ (by a search for an isomorphism); $\operatorname{Inn}(D_4)$, $\operatorname{Inn}(Q_8)$ and $\operatorname{Out}(Q_8)$; the square of elements of order $4$, the square of reflections, the conjugations by $D_8$ with the kernel $\lbrace e, \varrho^4 \rbrace$, the rule $(\ast)$, the eight frames, and that only the identity fixes all four pairs of frames. The theorem itself has no `script` mark, because parts 1 and 2 are statements for every $p$ and $n$, proved by citation; the script asserts them only for the units modulo $8$, $9$ and $16$ and for $V_4$;
 - for the examples on $D_4$ inside $D_8$, on the six elements of order $4$ of $Q_8$ (the stabiliser of $i$, the sign rule $\varepsilon_1\varepsilon_2\varepsilon_3 = \operatorname{sgn}\pi$), on $C_2^3$ (the order $168$ and the $7$-cycle) and on the two automorphisms of $Q_8$;
 - for the false statements: each witness, and the three orbits on generating pairs of $D_4$;
 - for Exercises 1, 2, 4, 6, 7, 14, 15 and 17: every number in the answers, including the table of the fourteen groups of order $16$ in Exercise 17. The fourteen groups are built from explicit multiplication rules; the script asserts that they are pairwise non-isomorphic, by the order statistics, the order of the centre and the rank, and that the nine non-abelian ones have the invariants listed in this cluster's blueprint.
@@ -1180,7 +1180,7 @@ It also asserts **instances only**, which do not earn the mark `script`:
 - the order of $\operatorname{Aut}(H_p)$ for $p = 3$, by listing, and for $p = 5$ by checking that every generating pair satisfies the hypotheses of the recognition theorem;
 - Exercise 5 for the twelve groups of order $4$, $8$ or $16$ with $d = 2$; Exercise 8 for fourteen cyclic groups of order at most $81$; Exercise 9 for $m = 3, 4, 5, 6, 8$, with every number in its answers to (b) and (c); Exercise 10 for the groups of order $4$, $8$, $9$, $16$, $27$; the two examples of Exercise 12(b); Exercise 13 for the abelian groups of those orders; Exercise 16 for $p = 3$ ($54$ automorphisms, by listing) and $p = 5$ ($500$); the remark on cyclic groups in [[grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup]] for seven cyclic groups.
 
-**Not checked by the script at all:** the general proofs; the theorem of Gaschütz for non-abelian groups, which is stated from memory of the literature and not proved; the remark that the proof of Gaschütz uses cohomology.
+**Not checked by the script at all:** the general proofs; the theorem of Gaschütz for non-abelian groups, which is quoted from the paper and not proved here.
 
 **Departures from the plan.**
 

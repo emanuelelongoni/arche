@@ -685,7 +685,7 @@ Let $\langle a \rangle \ne \langle b \rangle$ be cyclic subgroups of order $d$. 
 
 *Comparison.* Among $1, \dots, d$ the $d/p$ multiples of $p$ are not coprime to $d$, so $\varphi(d) \le d - d/p$ and $d + \varphi(d) \le 2d - d/p$. $\blacksquare$
 
-For $d$ prime both bounds are $2d - 1$. Part (a) is the contrapositive form of part 2 of the dichotomy: at most $d$ solutions leaves room for only one cyclic subgroup of order $d$.
+For $d$ prime both bounds are $2d - 1$. Part (a) strengthens the contrapositive of part 2 of the dichotomy, which gives more than $d$ solutions when there are two cyclic subgroups of order $d$.
 
 **Techniques.** [[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the order of their intersection and uses no technique from the registry.
 
@@ -1046,7 +1046,7 @@ Induction on $m$. For $m = 0$ this is step 1. If it holds for $m$, apply step 2 
 
 So one integer $g$ is a primitive root mod $p^k$ for every $k$ at once.
 
-(b) For $p = 2$ step 1 holds with $g = 3 = 1 + 2$, where $a = 1$ is odd, and step 4 would be valid. The proof fails in step 2, at the last term $b^p p^{pj}$: for $p = 2$ and $j = 1$ it is $b^2 \cdot 4$, which is divisible by $p^{j+1}$ only, not by $p^{j+2} = 8$. Indeed $3 = 1 + 2$ and $3^2 = 9 \equiv 1 \pmod 8$, where the lemma would give $1 + 4$. The inequality $pj \ge j + 2$ needs $p \ge 3$ or $j \ge 2$. For $p = 2$ and $j \ge 2$ the lemma is true with the same proof, and it shows that $5 = 1 + 4$ has order $2^{k-2}$ mod $2^k$ for $k \ge 3$: half of the order $2^{k-1}$ of the group, the most that the four solutions of $x^2 = 1$ allow (Exercise 18).
+(b) For $p = 2$ step 1 holds with $g = 3 = 1 + 2$, where $a = 1$ is odd, and step 4 would be valid. The proof fails in step 2, at the last term $b^p p^{pj}$: for $p = 2$ and $j = 1$ it is $b^2 \cdot 4$, which is divisible by $4$ and need not be divisible by $p^{j+2} = 8$: it fails when $b$ is odd. Indeed $3 = 1 + 2$ and $3^2 = 9 \equiv 1 \pmod 8$, where the lemma would give $1 + 4$. The inequality $pj \ge j + 2$ needs $p \ge 3$ or $j \ge 2$. For $p = 2$ and $j \ge 2$ the lemma is true with the same proof, and it shows that $5 = 1 + 4$ has order $2^{k-2}$ mod $2^k$ for $k \ge 3$: half of the order $2^{k-1}$ of the group, the most that the four solutions of $x^2 = 1$ allow (Exercise 18).
 
 **Techniques.** [[tech.strengthen-the-statement-to-induct]]: step 3 proves, for every $m$, a congruence one power of $p$ sharper than "the power is $1$ mod $p^{m+1}$", and it is the sharper statement that passes from $m$ to $m + 1$. The reduction mod $p$ in step 4 is the move of Exercise 20.
 
@@ -1126,3 +1126,5 @@ The script also tests the general statements on instances: the dichotomy, the sq
 - Techniques: the blueprint's `tech.squeeze-a-sum` and `tech.polynomial-root-bound` are not in the registry and are proposed, with `tech.exponent-map`; the blueprint's `tech.partition-and-compare-sizes` is not tagged, for the reason given in the section on techniques.
 - The `assumes` list uses the ids under which the units were written (`grp.foundations.units-mod-n-form-a-group`, `grp.foundations.eg-residues-under-addition`), not the blueprint's `units-mod-n` and `integers-mod-n`.
 - One exercise at level 4 (Exercise 21) goes beyond the plan's themes, from $p^2$ to $p^k$. It and Exercise 20 overlap with [[grp.homs.units-mod-odd-prime-power]] and [[grp.homs.false-primitive-root-lifts]], which are cited; the term "primitive root" is not given a unit here because [[grp.homs.primitive-root]] defines it.
+
+**Independent mathematics recheck, 10 December 2026.** Re-derived the arguments for the counting criteria, the polynomial root bound, and primitive roots. SageMath reproduced the finite-group counts and exact residue computations. The lesson's computation script also passed.

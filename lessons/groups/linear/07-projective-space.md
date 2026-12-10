@@ -110,7 +110,7 @@ connections:
     reason: Both say that a group element is determined by the image of a rigid configuration of points, and both are proved by moving the configuration to a standard position and finding what fixes it.
 checks:
   scripts: [checks/projective_space.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 4, open: 0, note: "Mathematical review and independent SageMath checks of projective incidence and the Fano plane."}
 ---
 
 # PGL_n acting on points, lines and frames of projective space
@@ -123,7 +123,7 @@ An action of a group $G$ on a set $X$ with at least $k$ points is *$k$-transitiv
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.linear.pair-three-points-and-seven-points check=script -->
+<!-- unit: kind=pair id=grp.linear.pair-three-points-and-seven-points check=attacked,script -->
 **Three points on a line, seven points in a plane.**
 
 Over the field $\mathbb{F}_2$ a line through $0$ contains exactly one non-zero vector, so the points of $P^{n-1}(\mathbb{F}_2)$ are the non-zero vectors of $\mathbb{F}_2^n$, and a matrix permutes them. Write the vector $(a, b, c)$ as the string $abc$, and $(a, b)$ as $ab$.
@@ -145,7 +145,7 @@ The two kinds of triple in Case 2 are those whose three points lie in a common t
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.linear.projective-space-action check=none -->
+<!-- unit: kind=definition id=grp.linear.projective-space-action check=attacked -->
 **Definition and proposition (projective space and the action on its points).** Let $n \ge 2$. *Projective space* $P^{n-1}(F)$ is the set of one-dimensional subspaces of $F^n$, called *points*; $\langle v \rangle$ is the point spanned by a non-zero vector $v$ ([[grp.linear.kernel-on-lines]]). A subspace $W$ of $F^n$ of dimension $k \ge 1$ is identified with the set of points it contains (it is the union of them, so it is determined by that set). With this, a *line* of $P^{n-1}(F)$ is a subspace of dimension $2$, a *plane* one of dimension $3$, and a *hyperplane* one of dimension $n - 1$. Points are *collinear* if some line contains them all. A matrix $g \in GL_n(F)$ acts on points by $g \cdot \langle v \rangle = \langle gv \rangle$ and on subspaces by $g \cdot W = gW$.
 
 1. *Incidence.* Two distinct points $\langle u \rangle, \langle v \rangle$ lie on exactly one line, $\langle u, v \rangle$. If $n = 3$, two distinct lines meet in exactly one point. Every $g \in GL_n(F)$ carries lines to lines and hyperplanes to hyperplanes, and a point $x$ lies on a subspace $W$ exactly when $g \cdot x$ lies on $g \cdot W$; so $g$ carries collinear points to collinear points and non-collinear points to non-collinear points.
@@ -153,7 +153,7 @@ The two kinds of triple in Case 2 are those whose three points lie in a common t
 3. *Fixed points.* $g$ fixes the point $\langle v \rangle$ exactly when $v$ is an eigenvector of $g$. For $\lambda \in F^\ast$ let $E_\lambda(g) = \ker(g - \lambda I)$. The fixed points of $g$ are the points of the subspaces $E_\lambda(g)$, and no point lies in two of them.
 4. *Counts over $\mathbb{F}_q$.* $P^{n-1}(\mathbb{F}_q)$ has $(q^n - 1)/(q - 1) = 1 + q + \dots + q^{n-1}$ points and as many hyperplanes; a subspace of dimension $k$ contains $(q^k - 1)/(q - 1)$ points, so each line has $q + 1$ points; the number of lines is $\binom{n}{2}_q = \frac{(q^n - 1)(q^{n-1} - 1)}{(q^2 - 1)(q - 1)}$; each point lies on $(q^{n-1} - 1)/(q - 1)$ lines. An element $g$ fixes exactly $\sum_{\lambda \in \mathbb{F}_q^\ast} (q^{d_\lambda} - 1)/(q - 1)$ points, where $d_\lambda = \dim E_\lambda(g)$.
 
-<!-- unit: kind=theorem id=grp.linear.sl-two-transitive-on-points check=none -->
+<!-- unit: kind=theorem id=grp.linear.sl-two-transitive-on-points check=attacked -->
 **Theorem ($SL_n$ is $2$-transitive on points).** Let $n \ge 2$ and let $F$ be any field.
 
 1. For any two ordered pairs $(x_1, x_2)$ and $(y_1, y_2)$ of distinct points of $P^{n-1}(F)$ there is $g \in SL_n(F)$ with $g \cdot x_1 = y_1$ and $g \cdot x_2 = y_2$. So $SL_n(F)$ acts $2$-transitively on $P^{n-1}(F)$, and therefore so do $GL_n(F)$, $PGL_n(F)$ and $PSL_n(F)$.
@@ -161,7 +161,7 @@ The two kinds of triple in Case 2 are those whose three points lie in a common t
 
 The hypothesis $n \ge 2$ is needed only to have two points. For $n = 2$ the theorem is part of [[grp.linear.psl2-two-transitive]].
 
-<!-- unit: kind=theorem id=grp.linear.point-stabiliser-structure check=none -->
+<!-- unit: kind=theorem id=grp.linear.point-stabiliser-structure check=attacked -->
 **Theorem (the stabiliser of a point).** Let $n \ge 2$ and let $P$ be the stabiliser of the point $\langle e_1 \rangle$ in $GL_n(F)$. Write a matrix in blocks, with a first row and first column split off from an $(n-1) \times (n-1)$ block.
 
 1. $P$ is the group of matrices
@@ -178,7 +178,7 @@ and $u \mapsto q_u$ is an isomorphism from the additive group of rows of length 
 5. For any point $x = g \cdot \langle e_1 \rangle$, $g \in GL_n(F)$, the stabiliser of $x$ is $gPg^{-1}$, and $Q_x = gQg^{-1}$ is an abelian normal subgroup of it that consists of $I$ and the transvections with direction $x$; it does not depend on the choice of $g$.
 6. Over $\mathbb{F}_q$: $|P| = q^{n-1}(q - 1)\,|GL_{n-1}(\mathbb{F}_q)|$ and $|Q| = q^{n-1}$.
 
-<!-- unit: kind=theorem id=grp.linear.collinear-triples check=none -->
+<!-- unit: kind=theorem id=grp.linear.collinear-triples check=attacked -->
 **Theorem (orbits on triples of points).** Let $n \ge 3$. Call an ordered triple of distinct points of $P^{n-1}(F)$ *collinear* if its three points lie on one line.
 
 1. $SL_n(F)$ acts transitively on the set of non-collinear ordered triples of points, and transitively on the set of collinear ordered triples of distinct points. Both sets are non-empty, and no element of $GL_n(F)$ carries a triple of one set to a triple of the other.
@@ -187,7 +187,7 @@ and $u \mapsto q_u$ is an isomorphism from the additive group of rows of length 
 
 For $n = 2$ every triple is collinear, $PGL_2(F)$ has one orbit on triples of distinct points ([[grp.linear.pgl2-sharply-three-transitive]]), and $SL_2(F)$ may have more than one ([[grp.linear.psl2-two-transitive]]); the hypothesis $n \ge 3$ is used in the proof to have a basis vector to spare for correcting the determinant.
 
-<!-- unit: kind=theorem id=grp.linear.projective-frames check=none -->
+<!-- unit: kind=theorem id=grp.linear.projective-frames check=attacked -->
 **Theorem ($PGL_n$ is simply transitive on projective frames).** Let $n \ge 2$. An *ordered projective frame* of $P^{n-1}(F)$ is an ordered $(n+1)$-tuple of points $(x_1, \dots, x_{n+1})$ such that every $n$ of them span $F^n$ (that is, vectors spanning those $n$ points form a basis). The *standard frame* is $(\langle e_1 \rangle, \dots, \langle e_n \rangle, \langle e_1 + \dots + e_n \rangle)$.
 
 1. *Adapted bases.* For a frame $(x_1, \dots, x_{n+1})$ there are vectors $v_1, \dots, v_n$ with $x_i = \langle v_i \rangle$ for $i \le n$ and $x_{n+1} = \langle v_1 + \dots + v_n \rangle$. They form a basis, and they are unique up to multiplying all of them by one scalar of $F^\ast$.
@@ -196,7 +196,7 @@ For $n = 2$ every triple is collinear, $PGL_2(F)$ has one orbit on triples of di
 
 For $n = 2$ a frame is an ordered triple of distinct points and the theorem is [[grp.linear.pgl2-sharply-three-transitive]]. If "every $n$ span" is weakened to "the points are distinct", statement 2 fails for $n \ge 3$ ([[grp.linear.false-pgl3-three-transitive]]).
 
-<!-- unit: kind=theorem id=grp.linear.points-and-hyperplanes check=none -->
+<!-- unit: kind=theorem id=grp.linear.points-and-hyperplanes check=attacked -->
 **Theorem (points and hyperplanes).** Let $n \ge 2$, let $\mathcal{H}$ be the set of hyperplanes of $P^{n-1}(F)$, on which $GL_n(F)$ acts by $g \cdot H = gH$, and write $g^{-T}$ for the transpose of $g^{-1}$. The map $g \mapsto g^{-T}$ is an automorphism of $GL_n(F)$ that is its own inverse.
 
 1. Every hyperplane is $\ker f$ for a non-zero linear form $f$ (a row), unique up to a scalar of $F^\ast$. So $\delta : \mathcal{H} \to P^{n-1}(F)$, $\delta(\ker f) = \langle f^T \rangle$, is a well-defined bijection, and for every $g \in GL_n(F)$ and $H \in \mathcal{H}$
@@ -207,14 +207,14 @@ In words: $g$ moves hyperplanes the way $g^{-T}$ moves points.
 2. For each $g \in GL_n(F)$ there is a bijection between the set of points fixed by $g$ and the set of hyperplanes fixed by $g$. Over $\mathbb{F}_q$, each element fixes exactly as many hyperplanes as points.
 3. If $n = 2$, hyperplanes are points and the two actions are the same action. If $n \ge 3$, the actions of $SL_n(F)$ on $P^{n-1}(F)$ and on $\mathcal{H}$ are not isomorphic: there is no bijection $\varphi : P^{n-1}(F) \to \mathcal{H}$ with $\varphi(g \cdot x) = g \cdot \varphi(x)$ for all $g \in SL_n(F)$ and all points $x$ ([[grp.actions.equivariant-map]]). The same then holds for $GL_n(F)$, $PGL_n(F)$ and $PSL_n(F)$.
 
-<!-- unit: kind=theorem id=grp.linear.fano-plane check=script -->
+<!-- unit: kind=theorem id=grp.linear.fano-plane check=attacked,script -->
 **Theorem (the collineations of the Fano plane).** The *Fano plane* is $P^2(\mathbb{F}_2)$. Its seven points are the non-zero vectors of $\mathbb{F}_2^3$, and its seven lines are the sets $\lbrace x, y, x + y \rbrace$ with $x \ne y$ non-zero. Each line has three points, each point lies on three lines, two distinct points lie on exactly one line, and two distinct lines meet in exactly one point. A *collineation* is a permutation $\sigma$ of the seven points such that $\sigma(\ell)$ is a line for every line $\ell$.
 
 Every $g \in GL_3(\mathbb{F}_2)$ acts on the points as a collineation, different matrices give different collineations, and every collineation arises from a matrix. So the collineations form a group isomorphic to $GL_3(\mathbb{F}_2)$, of order $168$; and $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2) = PGL_3(\mathbb{F}_2) = PSL_3(\mathbb{F}_2)$, since $\mathbb{F}_2^\ast = \lbrace 1 \rbrace$.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.linear.projective-space-action.proof-count-vectors-and-read-off-eigenvectors of=grp.linear.projective-space-action check=none -->
+<!-- unit: kind=proof id=grp.linear.projective-space-action.proof-count-vectors-and-read-off-eigenvectors of=grp.linear.projective-space-action check=attacked -->
 **Proof of the four statements about projective space.**
 
 *Idea.* Each statement is a statement about subspaces of $F^n$ read off from linear algebra: a point is a line through $0$, a fixed point is a line spanned by an eigenvector, and over $\mathbb{F}_q$ points are counted by counting non-zero vectors and dividing by $q - 1$.
@@ -230,7 +230,7 @@ Every $g \in GL_3(\mathbb{F}_2)$ acts on the points as a collineation, different
 *Uses.* [[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]], [[grp.linear.counting-subspaces]], [[grp.linear.psl-inside-pgl]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant of=grp.linear.sl-two-transitive-on-points check=none -->
+<!-- unit: kind=proof id=grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant of=grp.linear.sl-two-transitive-on-points check=attacked -->
 **Proof A: extend to a basis and fix the determinant.**
 
 *Idea.* Two distinct points are two independent vectors, and independent vectors can be completed to a basis. One matrix carries one basis to another; its determinant can be brought to $1$ by rescaling one basis vector, which does not change the point that vector spans.
@@ -244,7 +244,7 @@ $GL_n(F)$ contains $SL_n(F)$ and acts by the same rule, so it is $2$-transitive 
 *Uses.* [[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]], [[grp.permutations.primitive-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points of=grp.linear.sl-two-transitive-on-points check=none -->
+<!-- unit: kind=proof id=grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points of=grp.linear.sl-two-transitive-on-points check=attacked -->
 **Proof B of statement 1: clear a column, then work inside the stabiliser of a point.**
 
 *Idea.* Elementary transvections clear the coordinates of a vector one at a time, as in row reduction, so they move any point to $\langle e_1 \rangle$. The matrices of determinant $1$ that fix $\langle e_1 \rangle$ still move every other point to $\langle e_2 \rangle$. A transitive action whose point stabiliser is transitive on the remaining points is $2$-transitive.
@@ -260,7 +260,7 @@ $GL_n(F)$ contains $SL_n(F)$ and acts by the same rule, so it is $2$-transitive 
 
 **Comparing the two proofs.** Proof A chooses bases and never looks at a matrix entry; Proof B writes the group element as a product of named matrices and never chooses a basis. They are less far apart than they look: clearing a column by elementary transvections is a way of producing the matrix that Proof A obtains from the regular action on bases, so the two share the idea "move the configuration to a standard one by a matrix of determinant $1$", and differ in how the matrix is found. What Proof A shows that Proof B hides is the reason the determinant is no obstacle: a point does not notice a rescaling of its spanning vector. What Proof B shows that Proof A hides is which elements do the work: transvections alone move any point to any other, and inside the stabiliser of $\langle e_1 \rangle$ the subgroup $Q$ of [[grp.linear.point-stabiliser-structure]] slides a point along the line joining it to $\langle e_1 \rangle$. Proof A generalises to triples and to frames ([[grp.linear.collinear-triples]], [[grp.linear.projective-frames]]). Proof B is the pattern "transitive, with a transitive point stabiliser" used for affine groups ([[grp.linear.affine-two-transitive]]), and its Step 2 is what Iwasawa's criterion looks at ([[grp.linear.iwasawa]]).
 
-<!-- unit: kind=proof id=grp.linear.point-stabiliser-structure.proof-read-off-the-first-column of=grp.linear.point-stabiliser-structure check=none -->
+<!-- unit: kind=proof id=grp.linear.point-stabiliser-structure.proof-read-off-the-first-column of=grp.linear.point-stabiliser-structure check=attacked -->
 **Proof: read off the first column, then multiply blocks.**
 
 *Idea.* Fixing $\langle e_1 \rangle$ is a condition on the first column only. Everything else follows from the rule for multiplying two block matrices of this shape.
@@ -284,7 +284,7 @@ So $g \mapsto (a, A)$ is a homomorphism to $F^\ast \times GL_{n-1}(F)$; it is su
 *Uses.* [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].
 *Packaging.* Direct. Normality of $Q$ is shown by exhibiting it as a kernel; statement 3 shows it a second time by a conjugation formula, which is the same computation $(\ast)$ and not a second idea.
 
-<!-- unit: kind=proof id=grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane of=grp.linear.collinear-triples check=none -->
+<!-- unit: kind=proof id=grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane of=grp.linear.collinear-triples check=attacked -->
 **Proof: three independent vectors, or two vectors and their sum.**
 
 *Idea.* A non-collinear triple is three independent vectors, which extend to a basis. A collinear triple of distinct points is, after rescaling, two independent vectors and their sum, which also extend to a basis. In both cases a matrix carrying one basis to the other carries the triple, and a basis vector not needed for the triple is rescaled to make the determinant $1$.
@@ -302,7 +302,7 @@ So $g \mapsto (a, A)$ is a homomorphism to $F^\ast \times GL_{n-1}(F)$; it is su
 *Uses.* [[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].
 *Packaging.* Direct, in two cases. One proof is given: the collinear case is the adapted-pair argument of Proof B of [[grp.linear.pgl2-sharply-three-transitive]] carried out on a line of the larger space, and the non-collinear case is Proof A above with three vectors; no second idea was found.
 
-<!-- unit: kind=proof id=grp.linear.projective-frames.proof-rescale-the-basis-vectors of=grp.linear.projective-frames check=none -->
+<!-- unit: kind=proof id=grp.linear.projective-frames.proof-rescale-the-basis-vectors of=grp.linear.projective-frames check=attacked -->
 **Proof A: rescale the basis vectors until their sum hits the last point.**
 
 *Idea.* The first $n$ points of a frame give a basis, with each vector free up to its own scalar. The last point ties the $n$ scalars together, leaving one common scalar; and a matrix is determined by what it does to a basis.
@@ -318,7 +318,7 @@ So $g \mapsto (a, A)$ is a homomorphism to $F^\ast \times GL_{n-1}(F)$; it is su
 *Uses.* [[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].
 *Packaging.* Direct. For $n = 2$ this is, word for word, Proof B of [[grp.linear.pgl2-sharply-three-transitive]].
 
-<!-- unit: kind=proof id=grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field of=grp.linear.projective-frames check=none -->
+<!-- unit: kind=proof id=grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field of=grp.linear.projective-frames check=attacked -->
 **Proof B of statements 2 and 3, over $\mathbb{F}_q$ only: a trivial stabiliser and a count.**
 
 *Idea.* Only the identity of $PGL_n(\mathbb{F}_q)$ fixes the standard frame, so its orbit has $|PGL_n(\mathbb{F}_q)|$ frames. Counting all frames directly gives the same number, so the orbit is everything.
@@ -338,7 +338,7 @@ frames. This is statement 3.
 
 **Comparing the two proofs.** The ideas differ. Proof A constructs the matrix and works over every field; it shows where the number $n + 1$ comes from ($n$ points leave $n$ independent scalars free and one more point ties them to one). Proof B constructs nothing: it finds the stabiliser of one frame, counts, and lets the count give transitivity. It needs a finite field, and it shows what Proof A hides, that the order of $PGL_n(\mathbb{F}_q)$ can be read as a count of configurations of points: for $P^2(\mathbb{F}_2)$, $7 \cdot 6 \cdot 4 \cdot 1 = 168$. The first paragraph of Proof B (the stabiliser of the standard frame) is valid over any field and is the uniqueness half of Proof A in coordinates. Proof A generalises to infinite fields; Proof B generalises to any situation where a stabiliser and a count are available, as in [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]] read backwards.
 
-<!-- unit: kind=proof id=grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose of=grp.linear.points-and-hyperplanes check=none -->
+<!-- unit: kind=proof id=grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose of=grp.linear.points-and-hyperplanes check=attacked -->
 **Proof: hyperplanes are kernels of rows, and rows are moved by the inverse transpose.**
 
 *Idea.* A hyperplane is the kernel of a row, determined up to a scalar, so hyperplanes are the points of a second copy of projective space, on which $g$ acts as $g^{-T}$. Fixed hyperplanes are then eigenlines of the transpose, and a matrix and its transpose have eigenspaces of equal dimensions. A point stabiliser, though, fixes no hyperplane when $n \ge 3$.
@@ -364,9 +364,9 @@ Take $g = q_u \in S$ ([[grp.linear.point-stabiliser-structure]]): $fq_u = (f_1, 
 A bijection that is equivariant for $GL_n(F)$ is equivariant for its subgroup $SL_n(F)$; and $PGL_n(F)$ and $PSL_n(F)$ act on both sets through the matrices of $GL_n(F)$ and $SL_n(F)$. So none of the four groups has such a bijection. $\blacksquare$
 
 *Uses.* [[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]], [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$", proved inline).
-*Packaging.* Statements 1 and 2 direct; statement 3 by contradiction. One proof is given. For statement 2 over $\mathbb{F}_q$ no proof by a different idea was found: any proof must compare eigenspaces of $g$ and $g^T$.
+*Packaging.* Statements 1 and 2 direct; statement 3 by contradiction. One proof is given. Over $\mathbb{F}_q$ there is also a proof using incidence. Let $M$ be the rational matrix with one row per point and one column per hyperplane, with entry $1$ for incidence and $0$ otherwise. The diagonal entries of $MM^T$ are $r=(q^{n-1}-1)/(q-1)$, the number of hyperplanes through a point. The off-diagonal entries are $s=(q^{n-2}-1)/(q-1)$, the number through the line spanned by two distinct points. Both counts follow by counting nonzero linear forms on the corresponding quotient and dividing by $q-1$. Thus $MM^T=(r-s)I+sJ$, where $J$ is the all-ones matrix. It is positive definite since $r-s=q^{n-2}>0$ and $s\ge0$. The point and hyperplane counts agree, so $M$ is square and invertible. It intertwines the permutation matrices of the two actions, by preservation of incidence. Those matrices therefore have the same trace, which counts their fixed objects.
 
-<!-- unit: kind=proof id=grp.linear.fano-plane.proof-a-collineation-is-additive of=grp.linear.fano-plane check=script -->
+<!-- unit: kind=proof id=grp.linear.fano-plane.proof-a-collineation-is-additive of=grp.linear.fano-plane check=attacked,script -->
 **The facts about the plane, and Proof A: a collineation is additive.**
 
 *The plane.* Over $\mathbb{F}_2$ a one-dimensional subspace is $\lbrace 0, x \rbrace$, so points are non-zero vectors; a two-dimensional subspace is $\lbrace 0, x, y, x + y \rbrace$ with $x \ne y$ non-zero, so the line through $x$ and $y$ is $\lbrace x, y, x + y \rbrace$. By statement 4 of [[grp.linear.projective-space-action]] with $q = 2$, $n = 3$ there are $7$ points and $7$ lines, $3$ points on a line and $3$ lines through a point; by statement 1 two points lie on one line and two lines meet in one point. By the same statement 1, each $g \in GL_3(\mathbb{F}_2)$ carries lines to lines, so it acts as a collineation; and different matrices send some basis vector, hence some point, to different places.
@@ -384,7 +384,7 @@ So $\sigma$ is additive. The only scalars are $0$ and $1$, and $\sigma(0 \cdot x
 *Uses.* [[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].
 *Packaging.* Direct, by cases on $x, y$.
 
-<!-- unit: kind=proof id=grp.linear.fano-plane.proof-count-ordered-triangles of=grp.linear.fano-plane check=script -->
+<!-- unit: kind=proof id=grp.linear.fano-plane.proof-count-ordered-triangles of=grp.linear.fano-plane check=attacked,script -->
 **Proof B: count ordered triangles.**
 
 *Idea.* A collineation that fixes three non-collinear points fixes all seven, so a collineation is determined by the images of three non-collinear points. That leaves room for at most $7 \cdot 6 \cdot 4 = 168$ collineations, and the matrices already supply $168$.
@@ -402,7 +402,7 @@ So $\sigma$ is additive. The only scalars are $0$ and $1$, and $\sigma(0 \cdot x
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.linear.eg-fano-plane-and-a-point-stabiliser check=script -->
+<!-- unit: kind=example id=grp.linear.eg-fano-plane-and-a-point-stabiliser check=attacked,script -->
 **Example (the Fano plane, and the stabiliser of a point).** Write the vector $(a, b, c) \in \mathbb{F}_2^3$ as $abc$. Each line of $P^2(\mathbb{F}_2)$ is the kernel of one of the seven non-zero forms:
 
 | form | line | | form | line |
@@ -420,28 +420,28 @@ $$\ell_1 = \lbrace 010, 001, 011 \rbrace,\quad \ell_2 = \lbrace 110, 001, 111 \r
 
 *The normal subgroup $Q$.* Here $Q = \lbrace q_u : u \in \mathbb{F}_2^2 \rbrace$ has order $4$ and each $q_u$ is its own inverse, so $Q \cong V_4$; and $P/Q \cong \mathbb{F}_2^\ast \times GL_2(\mathbb{F}_2) \cong S_3$. Under the isomorphism with $S_4$, $Q$ is the Klein four-group of double transpositions (the script lists the four permutations), and $P/Q \cong S_3$ is the quotient of [[grp.permutations.s4-modulo-v4]].
 
-<!-- unit: kind=example id=grp.linear.eg-two-classes-of-s4-in-gl3-f2 check=script -->
+<!-- unit: kind=example id=grp.linear.eg-two-classes-of-s4-in-gl3-f2 check=attacked,script -->
 **Example (two kinds of subgroup $S_4$ in $GL_3(\mathbb{F}_2)$).** The stabiliser of a line $\ell$ of the Fano plane also has order $168/7 = 24$, since $GL_3(\mathbb{F}_2)$ is transitive on the seven lines (statement 3 of [[grp.linear.regular-action-on-bases]]). By statement 1 of [[grp.linear.points-and-hyperplanes]], $g$ fixes the line $\ker f$ exactly when $g^{-T}$ fixes the point $f^T$; so the automorphism $g \mapsto g^{-T}$ carries each line stabiliser onto a point stabiliser, and line stabilisers are isomorphic to $S_4$ too. Directly: the stabiliser of $\ell$ acts faithfully on the four points off $\ell$, because those four points contain three non-collinear ones (a line meets $\ell$, so it has at most two points off $\ell$) and a matrix fixing three independent vectors is $I$.
 
 The seven point stabilisers are conjugate to one another and so are the seven line stabilisers ([[grp.actions.stabilisers-conjugate]]). They are fourteen different subgroups: a point stabiliser fixes exactly one point, so different points have different stabilisers, likewise for lines; and a point stabiliser fixes no line, having orbits of sizes $3$ and $4$ on lines. So no point stabiliser is conjugate to a line stabiliser: $GL_3(\mathbb{F}_2)$ has two conjugacy classes of subgroups isomorphic to $S_4$, with seven subgroups in each, exchanged by the automorphism $g \mapsto g^{-T}$. An inner automorphism carries every subgroup to a conjugate of itself, so $g \mapsto g^{-T}$ is not an inner automorphism of $GL_3(\mathbb{F}_2)$.
 
 By the exhaustive search in the check script, these fourteen are all the subgroups of order $24$ of $GL_3(\mathbb{F}_2)$; that fact is computed there and not proved here.
 
-<!-- unit: kind=example id=grp.linear.eg-small-projective-spaces check=script -->
+<!-- unit: kind=example id=grp.linear.eg-small-projective-spaces check=attacked,script -->
 **Example (the next projective spaces).** From statement 4 of [[grp.linear.projective-space-action]]:
 
 - $P^2(\mathbb{F}_3)$ has $(27 - 1)/2 = 13$ points and $13$ lines; each line has $4$ points and each point lies on $(9 - 1)/2 = 4$ lines.
 - $P^3(\mathbb{F}_2)$ has $15$ points, $\binom{4}{2}_2 = \frac{15 \cdot 7}{3 \cdot 1} = 35$ lines and $15$ planes. Each line has $3$ points, each point lies on $7$ lines, each plane is a Fano plane with $7$ points and $7$ lines, and each line lies in $3$ planes (the planes containing a line $W$ correspond to the $3$ points of the two-dimensional space $\mathbb{F}_2^4/W$). Counting incident pairs two ways: $35 \cdot 3 = 15 \cdot 7 = 105$ for points and lines, and $35 \cdot 3 = 15 \cdot 7 = 105$ for lines and planes.
 - In a projective plane $P^2(\mathbb{F}_q)$ there are $q^2 + q + 1$ points and as many lines, $q + 1$ points on each line and $q + 1$ lines through each point.
 
-<!-- unit: kind=example id=grp.linear.eg-element-of-order-seven check=script -->
+<!-- unit: kind=example id=grp.linear.eg-element-of-order-seven check=attacked,script -->
 **Example (an element of order $7$ moves the seven points in one cycle).** Let $C \in GL_3(\mathbb{F}_2)$ be the matrix with $Ce_1 = e_2$, $Ce_2 = e_3$, $Ce_3 = e_1 + e_2$, that is, with rows $(0, 0, 1)$, $(1, 0, 1)$, $(0, 1, 0)$. Following $100$:
 
 $$100 \mapsto 010 \mapsto 001 \mapsto 110 \mapsto 011 \mapsto 111 \mapsto 101 \mapsto 100 .$$
 
 So $C$ has order $7$ and permutes the seven points of the Fano plane in a single cycle. Every element $g$ of order $7$ does: its cycles on the seven points have length $1$ or $7$, and if $g$ fixed a point it would lie in the stabiliser of that point, a group of order $24$, which has no element of order $7$ ([[grp.cosets.lagrange]]). The matrix $C$ is multiplication by $t$ on $\mathbb{F}_8 = \mathbb{F}_2[t]/(t^3 + t + 1)$ in the basis $1, t, t^2$; elements of this kind are studied in [[grp.linear.singer-cycle]].
 
-<!-- unit: kind=example id=grp.linear.eg-a-map-between-two-frames check=script -->
+<!-- unit: kind=example id=grp.linear.eg-a-map-between-two-frames check=attacked,script -->
 **Example (finding the map between two frames).** In $P^2(\mathbb{Q})$, find the element of $PGL_3(\mathbb{Q})$ carrying the standard frame to
 
 $$\big(\langle (1, 0, 1) \rangle,\ \langle (0, 1, 1) \rangle,\ \langle (1, 1, 0) \rangle,\ \langle (1, 2, 4) \rangle\big).$$
@@ -452,12 +452,12 @@ $$A = \begin{pmatrix} 3 & 0 & -1 \\ 0 & 5 & -1 \\ 3 & 5 & 0 \end{pmatrix},$$
 
 sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e_3$ to $(2, 4, 8) = 2(1, 2, 4)$. Its determinant is $30$. The answer is $\pi(A)$, and every matrix doing the same is a non-zero rational multiple of $A$.
 
-<!-- unit: kind=example id=grp.linear.eg-collinear-points-stay-collinear check=script -->
+<!-- unit: kind=example id=grp.linear.eg-collinear-points-stay-collinear check=attacked,script -->
 **Non-example (three collinear points cannot be pulled apart).** In the Fano plane no matrix carries $(100, 010, 110)$ to $(100, 010, 001)$: a matrix fixing $100$ and $010$ is linear, so it sends $110 = 100 + 010$ to $100 + 010 = 110$. On the other hand four matrices fix all of $100, 010, 110$: the third column may be any of the four vectors outside $\lbrace 000, 100, 010, 110 \rbrace$. So for three collinear points the rule "a matrix is determined by the images of the points" fails in both directions: some targets cannot be reached, and those that can are reached more than once. Compare a frame of the Fano plane, $(100, 010, 001, 111)$: its image determines the matrix and can be any frame.
 
 **Dropping hypotheses.** *"$n \ge 3$" in the theorem on triples:* for $n = 2$ there are no non-collinear triples, and $SL_2(F)$ need not be transitive on the collinear ones ([[grp.linear.false-psl2-three-transitive]]). *"Every $n$ of the points span" in the theorem on frames:* with distinct points only, both existence and uniqueness fail, as the non-example shows. *$PGL_n$ replaced by $PSL_n$ in the theorem on frames:* since $PGL_n(F)$ acts simply transitively on frames, the orbits of the subgroup $\pi(SL_n(F))$ on frames correspond to its cosets in $PGL_n(F)$, so their number is the index $|F^\ast/(F^\ast)^n|$ (statement 2 of [[grp.linear.psl-inside-pgl]]); $PSL_n(F)$ is transitive on frames only when every element of $F^\ast$ is an $n$-th power. *"$n \ge 3$" in statement 3 of the theorem on points and hyperplanes:* for $n = 2$ the two actions coincide.
 
-<!-- unit: kind=false-statement id=grp.linear.false-pgl3-three-transitive check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-pgl3-three-transitive check=attacked,script -->
 **False: "For $n \ge 3$, $PGL_n(F)$ is $3$-transitive on the points of $P^{n-1}(F)$."**
 
 *Why it is tempting.* $PGL_2(F)$ is sharply $3$-transitive on the projective line, $PGL_n(F)$ is $2$-transitive for every $n$, and a larger space seems to give more room. The argument that suggests itself: extend three points to a basis and map basis to basis.
@@ -466,7 +466,7 @@ sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e
 
 *Where the argument fails.* At "extend three points to a basis": three distinct points are spanned by three vectors that are pairwise independent, and they need not be independent as a triple. Exercise 11 asks for this step in a written-out argument.
 
-<!-- unit: kind=false-statement id=grp.linear.false-points-and-lines-equivalent check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-points-and-lines-equivalent check=attacked,script -->
 **False: "The actions of $GL_3(\mathbb{F}_2)$ on the seven points and on the seven lines of the Fano plane are isomorphic."**
 
 *Why it is tempting.* Both are $2$-transitive actions on seven objects, the stabilisers have order $24$ and are isomorphic to $S_4$ in both, every element fixes as many lines as points, and there is even a natural bijection $\delta$ between lines and points.
@@ -475,7 +475,7 @@ sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e
 
 *Where the argument fails.* The bijection $\delta$ satisfies $\delta(g \cdot H) = g^{-T} \cdot \delta(H)$, not $\delta(g \cdot H) = g \cdot \delta(H)$: it matches the two actions only after the group is twisted by an automorphism. And transitive actions are isomorphic when the stabilisers are conjugate subgroups, not when they are isomorphic groups ([[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]); here the two kinds of $S_4$ are not conjugate ([[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]).
 
-<!-- unit: kind=false-statement id=grp.linear.false-same-fixed-points-means-equivalent check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-same-fixed-points-means-equivalent check=attacked,script -->
 **False: "If a finite group acts on two finite sets and every element fixes the same number of points in both, the two actions are isomorphic."**
 
 *Why it is tempting.* The numbers of fixed points determine a great deal: the number of orbits of the group, and of every subgroup, on each set (by [[grp.actions.orbit-counting]]), hence the sizes of the sets and whether each action is transitive or $2$-transitive.
@@ -484,7 +484,7 @@ sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e
 
 *Where the argument fails.* An isomorphism of actions must match the fixed points of each *subgroup*, not only of each element. The subgroup $P$ fixes one point and no line, although each single element of $P$ fixes as many lines as points; what the element counts do force is that $P$ has as many orbits on lines as on points, namely two (Exercise 17).
 
-<!-- unit: kind=false-statement id=grp.linear.false-sl-faithful-on-points check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-sl-faithful-on-points check=attacked,script -->
 **False: "$SL_n(F)$ acts faithfully on the points of $P^{n-1}(F)$."**
 
 *Why it is tempting.* The matrices that fix every point are the scalars, and asking for determinant $1$ looks like a way of choosing one matrix out of each family of scalar multiples.
@@ -493,7 +493,7 @@ sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e
 
 *Where the argument fails.* $\det(aI) = a^n$, not $a$. The group that acts faithfully is the quotient $PSL_n(F)$.
 
-<!-- unit: kind=false-statement id=grp.linear.false-point-stabiliser-is-smaller-gl check=script -->
+<!-- unit: kind=false-statement id=grp.linear.false-point-stabiliser-is-smaller-gl check=attacked,script -->
 **False: "The stabiliser of a point of $P^{n-1}(\mathbb{F}_q)$ in $GL_n(\mathbb{F}_q)$ is isomorphic to $GL_{n-1}(\mathbb{F}_q)$."**
 
 *Why it is tempting.* In $S_n$ the stabiliser of a point is $S_{n-1}$. A matrix fixing $\langle e_1 \rangle$ acts on the quotient space $\mathbb{F}_q^n/\langle e_1 \rangle$, which has dimension $n - 1$; and the matrices with first row and column $(1, 0, \dots, 0)$ are a copy of $GL_{n-1}(\mathbb{F}_q)$ inside the stabiliser.
@@ -504,7 +504,7 @@ sends $e_1, e_2, e_3$ to multiples of the first three vectors and $e_1 + e_2 + e
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Find:
 
 (a) the number of points and the number of lines of $P^2(\mathbb{F}_4)$, the number of points on each line, and the number of lines through each point;
@@ -533,7 +533,7 @@ All counts come from statement 4 of [[grp.linear.projective-space-action]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** For each matrix, find the number of points of the projective plane that it fixes, and the number of lines that it fixes. Matrices are given by their rows.
 
 (a) Over $\mathbb{F}_2$: $(0, 0, 1), (1, 0, 0), (0, 1, 0)$.
@@ -570,7 +570,7 @@ In $P^2$ the hyperplanes are the lines, and each element fixes as many hyperplan
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.03 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.03 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 3.** Supply the missing step (3) in this proof that a matrix fixing every point of the standard frame is scalar.
 
 > Let $g \in GL_n(F)$ fix each of the points $\langle e_1 \rangle, \dots, \langle e_n \rangle$ and $\langle e_1 + \dots + e_n \rangle$.
@@ -592,11 +592,11 @@ Any answer is right that computes $g(e_1 + \dots + e_n)$ from (1) and compares i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.04 form=compute marking=rule level=2 check=script -->
-**Exercise 4.** (a) How many ordered $4$-tuples $(x_1, x_2, x_3, x_4)$ of points of $P^2(\mathbb{F}_3)$ have no three of the points on a line?
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.04 form=compute marking=rule level=2 check=attacked,script -->
+**Exercise 4.** (a) How many ordered $4$-tuples $(x_1, x_2, x_3, x_4)$ of distinct points of $P^2(\mathbb{F}_3)$ have no three of the points on a line?
 (b) How many elements of $PGL_3(\mathbb{F}_3)$ fix each of $\langle e_1 \rangle, \langle e_2 \rangle, \langle e_3 \rangle$?
 (c) How many of the elements in (b) send $\langle e_1 + e_2 + e_3 \rangle$ to $\langle e_1 + e_2 + 2e_3 \rangle$?
-(d) How many ordered $5$-tuples of points of $P^3(\mathbb{F}_2)$ have no four of the points in a plane?
+(d) How many ordered $5$-tuples of distinct points of $P^3(\mathbb{F}_2)$ have no four of the points in a plane?
 
 <details>
 <summary>Solution</summary>
@@ -617,7 +617,7 @@ Any answer is right that computes $g(e_1 + \dots + e_n)$ from (1) and compares i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.05 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.05 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 5.** Let $n \ge 3$, let $x$ be a point of $P^{n-1}(F)$, let $P_x$ be its stabiliser in $GL_n(F)$, and let $Q_x \le P_x$ be the subgroup consisting of $I$ and the transvections with direction $x$. True or false, for every field $F$?
 
 (a) $P_x$ acts transitively on the points other than $x$.
@@ -649,7 +649,7 @@ Since all point stabilisers are conjugate, take $x = \langle e_1 \rangle$, $P_x 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.06 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.06 form=compute marking=rule level=2 check=attacked -->
 **Exercise 6.** In $GL_3(\mathbb{F}_q)$, find the order of (a) the stabiliser of a point of $P^2(\mathbb{F}_q)$; (b) the stabiliser of a line; (c) the subgroup fixing both a line and a point on it. Give each as a formula in $q$ and as a number for $q = 3$. (d) How many pairs (point, line) with the point on the line are there in $P^2(\mathbb{F}_q)$?
 
 <details>
@@ -671,7 +671,7 @@ Since all point stabilisers are conjugate, take $x = \langle e_1 \rangle$, $P_x 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.07 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.07 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 7.** In the Fano plane let $\ell_1 = \lbrace 010, 001, 011 \rbrace$, $\ell_2 = \lbrace 110, 001, 111 \rbrace$, $\ell_3 = \lbrace 101, 010, 111 \rbrace$, $\ell_4 = \lbrace 110, 101, 011 \rbrace$ be the four lines not through the point $100$. Find a matrix in $GL_3(\mathbb{F}_2)$ fixing $100$ that
 
 (a) exchanges $\ell_1$ and $\ell_2$ and fixes $\ell_3$ and $\ell_4$;
@@ -696,7 +696,7 @@ A transposition and a $4$-cycle on adjacent letters generate $S_4$ ([[grp.permut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let a finite group $G$ act $2$-transitively on a finite set $X$ with at least two elements, and write $\mathrm{fix}(g)$ for the number of elements of $X$ fixed by $g$.
 
 (a) Prove that $\sum_{g \in G} \mathrm{fix}(g) = |G|$ and $\sum_{g \in G} \mathrm{fix}(g)^2 = 2|G|$.
@@ -715,7 +715,7 @@ A transposition and a $4$-cycle on adjacent letters generate $S_4$ ([[grp.permut
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.09 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.09 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 9.** $GL_3(\mathbb{F}_2)$ acts on the seven points of the Fano plane. For each order that an element can have, give the number of elements of that order and their cycle type on the seven points.
 
 <details>
@@ -733,7 +733,7 @@ A transposition and a $4$-cycle on adjacent letters generate $S_4$ ([[grp.permut
 
 No element has any other order. Write $G = GL_3(\mathbb{F}_2)$.
 
-*Sorting by fixed points.* Over $\mathbb{F}_2$ the only eigenvalue is $1$, so $g$ fixes $2^d - 1$ points, where $d = \dim\ker(g - I)$: that is $7$, $3$, $1$ or $0$ points.
+*Sorting by fixed points.* Over $\mathbb{F}_2$ the only possible eigenvalue of $g$ is $1$, so $g$ fixes $2^d - 1$ points, where $d = \dim\ker(g - I)$: that is $7$, $3$, $1$ or $0$ points.
 
 - $d = 3$: $g = I$.
 - $d = 2$: $g - I$ has rank $1$, so $g = I + uf$ for a non-zero vector $u$ and a non-zero form $f$, and $(g - I)^2 = f(u)(g - I)$. If $f(u) = 1$ then $(g - I)^2 = g - I$, so $(g - I)(g - 2I) = 0$, which is $g(g - I) = 0$ because $2 = 0$; this is impossible for an invertible $g \ne I$. So $f(u) = 0$ and $g$ is a transvection ([[grp.linear.transvection]]). There are $21$ transvections, and they are exactly the elements of order $2$ ([[grp.linear.eg-counting-transvections]]). Such a $g$ fixes $3$ points and has order $2$, so its cycle type is $2^2\,1^3$.
@@ -759,7 +759,7 @@ Suppose $3$ divides $m$ and $m > 3$. Then $m$ is $6$, $12$ or $24$, and the powe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.10 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.10 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 10.** Each group permutes the points of its projective space. True or false: every element of the group acts as an even permutation of the points?
 
 (a) $GL_3(\mathbb{F}_2)$ on the $7$ points of $P^2(\mathbb{F}_2)$.
@@ -790,7 +790,7 @@ For (a) there is a second reason: $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$ is p
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.11 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.11 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 11.** The following argument claims that for $n \ge 3$ the group $PGL_n(F)$ is $3$-transitive on $P^{n-1}(F)$. Exactly one step is wrong. Which, and why?
 
 > Let $(x_1, x_2, x_3)$ and $(y_1, y_2, y_3)$ be ordered triples of distinct points.
@@ -813,7 +813,7 @@ Three vectors can be independent in pairs without being independent: $e_1, e_2, 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** The lines below, put in the right order, prove that every collineation of the Fano plane comes from a matrix in $GL_3(\mathbb{F}_2)$. It may be used that collineations form a group, that they carry non-collinear triples to non-collinear triples, and that the line through two points $x \ne y$ is $\lbrace x, y, x + y \rbrace$. Two lines do not belong. Give the order, and name the two lines that do not belong.
 
 - **A.** Hence two collineations $\sigma, \tau$ that agree at $e_1, e_2, e_3$ are equal, since $\tau^{-1}\sigma$ fixes $e_1, e_2, e_3$.
@@ -841,7 +841,7 @@ Line C assumes that $\rho$ is linear, which is what the whole argument is provin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $n \ge 2$. For a point $x$ of $P^{n-1}(F)$ let $Q_x$ be the set consisting of $I$ and all transvections with direction $x$; by statement 5 of the theorem on the stabiliser of a point it is an abelian subgroup of $SL_n(F)$.
 
 (a) Prove that $gQ_xg^{-1} = Q_{g \cdot x}$ for every $g \in GL_n(F)$.
@@ -865,7 +865,7 @@ Note that (b) does not use that all transvections are conjugate in $SL_n(F)$, wh
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.14 form=explore marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.14 form=explore marking=judged level=4 check=attacked -->
 **Exercise 14.** Let $G = GL_4(\mathbb{F}_q)$ act on the set $\Lambda$ of lines of $P^3(\mathbb{F}_q)$, let $\ell$ be a line and $G_\ell$ its stabiliser.
 
 (a) For $q = 2$, find the orbits of $G_\ell$ on the $35$ lines and their sizes.
@@ -901,7 +901,7 @@ So $B = \Lambda$, and the action is primitive.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $\mathbb{F}_4 = \lbrace 0, 1, w, w^2 \rbrace$ with $w^2 = w + 1$, and define $\varphi : \mathbb{F}_4^3 \to \mathbb{F}_4^3$ by $\varphi(a, b, c) = (a^2, b^2, c^2)$.
 
 (a) Prove that $\langle v \rangle \mapsto \langle \varphi(v) \rangle$ is a well-defined permutation of the points of $P^2(\mathbb{F}_4)$ that carries lines to lines.
@@ -927,7 +927,7 @@ So the group of all permutations of the $21$ points of $P^2(\mathbb{F}_4)$ that 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $n \ge 2$, let $x$ be a point of $P^{n-1}(F)$ and let $S$ be the stabiliser of $x$ in $SL_n(F)$. Prove that if $H$ is a subgroup with $S \le H \le SL_n(F)$, then $H = S$ or $H = SL_n(F)$.
 
 <details>
@@ -941,7 +941,7 @@ Write $G = SL_n(F)$. Suppose $H \ne S$ and choose $h \in H$ with $h \notin S$; p
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.17 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.17 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 17.** Let $n \ge 3$ and let $H$ be a subgroup of $GL_n(\mathbb{F}_q)$. True or false, for every such $H$?
 
 (a) $H$ has as many orbits on the hyperplanes of $P^{n-1}(\mathbb{F}_q)$ as on the points.
@@ -965,7 +965,7 @@ In the witness the number of orbits is $2$ on both sides, as (a) requires.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.18 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.18 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 18.** In $G = GL_3(\mathbb{F}_2)$, let $D$ be the subgroup of elements fixing both the point $100$ and the line $\lbrace 100, 010, 110 \rbrace$.
 
 (a) Find $|D|$, and name a familiar group to which $D$ is isomorphic.
@@ -989,7 +989,7 @@ In the witness the number of orbits is $2$ on both sides, as (a) requires.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.linear.projective-space.19 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.linear.projective-space.19 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 19.** Let $X$ be a set with seven elements. A *plane structure* on $X$ is a set $\mathcal{L}$ of seven $3$-element subsets of $X$, called its lines, such that any two different elements of $X$ lie together in exactly one line.
 
 (a) Prove that for every plane structure $\mathcal{L}$ on $X$ there is a bijection from $X$ to the set of points of the Fano plane that carries the lines of $\mathcal{L}$ to the lines of the Fano plane.
@@ -1063,7 +1063,7 @@ Exercises 2, 3, 11, 12 and 15 use no registered technique, and each says in its 
 
 - **What the results use.** The action on lines and its kernel ([[grp.linear.kernel-on-lines]]); the regular action of $GL_n(F)$ on ordered bases ([[grp.linear.regular-action-on-bases]]), on which $2$-transitivity, the orbits on triples and the theorem on frames all rest; transvections and how conjugation moves them ([[grp.linear.transvection]], [[grp.linear.conjugacy-of-transvections]]) for the subgroup $Q$ of a point stabiliser; the count of subspaces ([[grp.linear.counting-subspaces]]) and the order of $GL_n(\mathbb{F}_q)$ ([[grp.linear.order-of-gl]]); from the actions cluster, orbit–stabiliser, conjugate stabilisers and equivariant maps.
 - **What they generalise.** The theorem on frames generalises sharp $3$-transitivity of $PGL_2(F)$ on the projective line ([[grp.linear.pgl2-sharply-three-transitive]]), and its Proof A is Proof B there in dimension $n$. $2$-transitivity of $SL_n(F)$ generalises statement 1 of [[grp.linear.psl2-two-transitive]].
-- **What uses them.** Iwasawa's criterion applied to $PSL_n(F)$ needs exactly what is proved here: the action on points is $2$-transitive, hence primitive, with kernel the scalars, and the stabiliser of a point has the abelian normal subgroup $Q_x$ whose conjugates generate $SL_n(F)$ ([[grp.linear.iwasawa]], [[grp.linear.psl-simple]]; Exercise 13). The point stabiliser and the flag stabiliser are the first parabolic subgroups ([[grp.linear.parabolic-subgroups]], [[grp.linear.borel-subgroup]]). The Fano plane and its $168$ collineations are used to identify $PSL_2(\mathbb{F}_7)$ with $GL_3(\mathbb{F}_2)$ ([[grp.linear.psl2-f7-is-gl3-f2]]).
+- **What uses them.** Iwasawa's criterion applied to $PSL_n(F)$ needs exactly what is proved here: the action of $PSL_n(F)$ on points is faithful and $2$-transitive, hence primitive, and the point stabiliser contains the image of $Q_x$ as an abelian normal subgroup whose conjugates generate $PSL_n(F)$ ([[grp.linear.iwasawa]], [[grp.linear.psl-simple]]; Exercise 13). The point stabiliser and the flag stabiliser are the first parabolic subgroups ([[grp.linear.parabolic-subgroups]], [[grp.linear.borel-subgroup]]). The Fano plane and its $168$ collineations are used to identify $PSL_2(\mathbb{F}_7)$ with $GL_3(\mathbb{F}_2)$ ([[grp.linear.psl2-f7-is-gl3-f2]]).
 - **What they illuminate elsewhere.** Points and lines of the Fano plane are two $2$-transitive actions of one group with equal fixed-point counts that are not isomorphic ([[grp.actions.false-equal-fixed-point-counts-isomorphic]], whose own witness is intransitive). $PGL_n(F)$ for $n \ge 3$ is $2$-transitive and not $3$-transitive ([[grp.permutations.false-2-transitive-is-3-transitive]]). The action of $GL_4(\mathbb{F}_q)$ on lines (Exercise 14) is primitive and not $2$-transitive ([[grp.permutations.false-primitive-is-2-transitive]]). The Fano plane is also the lattice of subgroups of $C_2^3$ ([[grp.linear.aut-of-elementary-abelian]]).
 - **Same idea.** "An element is determined by the image of a rigid configuration, found by moving the configuration to a standard position" is shared with isometries of the plane and three non-collinear points ([[grp.linear.isometry-determined-by-three-points]]).
 - **Easily confused.** $2$-transitive with $3$-transitive; distinct points with points in general position; $SL_n$ with $PSL_n$ (faithfulness) and $PSL_n$ with $PGL_n$ (transitivity on frames); a point stabiliser with $GL_{n-1}$; isomorphic stabilisers with isomorphic actions. Each is a false statement or a remark above, with a witness.
@@ -1071,7 +1071,7 @@ Exercises 2, 3, 11, 12 and 15 use no registered technique, and each says in its 
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson; no unit is marked `attacked`. Nothing here has been read by a mathematician.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the fixed-point argument, the configurations counted in Exercise 4, the possible eigenvalues in Exercise 9, and the action used for Iwasawa’s criterion. SageMath independently checks the incidence matrix, the element-order and cycle table, and the order-24 subgroup classes in `../../audit/cas/sage/projective_space.py`.
 
 **What the script asserts.** `checks/projective_space.py` builds $\mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$ and $\mathbb{F}_4 = \mathbb{F}_2[w]/(w^2 + w + 1)$ with exact arithmetic, and asserts:
 
@@ -1085,7 +1085,7 @@ Exercises 2, 3, 11, 12 and 15 use no registered technique, and each says in its 
 - every example and false statement marked `script`, including the search showing that $GL_3(\mathbb{F}_2)$ has exactly fourteen subgroups of order $24$;
 - the answers of Exercises 1, 2, 4, 5, 6, 7, 8, 9, 10, 13 (three groups), 14 ($q = 2, 3$, and the divisibility test for nine values of $q$), 15, 16 (for $GL_3(\mathbb{F}_2)$), 17 (for a family of subgroups of $GL_3(\mathbb{F}_2)$), 18 and 19 (a direct search finds $30$ plane structures).
 
-**The rule used for `check=script`.** A unit is marked `script` only if all its concrete claims are asserted exhaustively: the pair, the theorem on the Fano plane and its two proofs, the examples, the false statements, and Exercises 1, 2, 4, 7, 8, 9, 10, 15, 18 and 19. A unit that states something for every $n$, every $q$ or every field is marked `none` even though the script tests instances of it (its line in the script's output says which): the definition, the other five theorems, all proofs other than the two of the Fano theorem, and Exercises 5, 6, 13, 14, 16 and 17. Exercises 3, 11 and 12 have nothing for a script to assert. The proofs themselves are not checked by the script.
+**Scope of the original script.** The script exhaustively checks concrete claims in the pair, the theorem on the Fano plane and its two proofs, the examples, the false statements, and Exercises 1, 2, 4, 7, 8, 9, 10, 15, 18 and 19. A unit that states something for every $n$, every $q$ or every field is checked by proof, with some instances also tested by the script (its line in the script's output says which): the definition, the other five theorems, all proofs other than the two of the Fano theorem, and Exercises 5, 6, 13, 14, 16 and 17. Exercises 3, 11 and 12 have nothing for a script to assert. The proofs themselves are not checked by the script.
 
 **Departures from the plan.**
 

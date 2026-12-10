@@ -100,7 +100,7 @@ connections:
     reason: The elements b^n a b^-n are the Schreier basis of the normal closure of a for the transversal of powers of b.
 checks:
   scripts: [checks/nielsen_schreier.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: "2026-12-10", objections: 5, open: 0, note: "Mathematical review and independent SageMath checks of index-three actions and Schreier bases."}
 ---
 
 # Subgroups of free groups are free: trees and Schreier transversals
@@ -111,7 +111,7 @@ The lesson has two routes to one theorem. The first route lets a group act on a 
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-even-words-and-even-sums check=script -->
+<!-- unit: kind=pair id=grp.free.pair-even-words-and-even-sums check=attacked,script -->
 **Two subgroups of index 2.**
 
 *Case 1: the words of even length in $F(a, b)$.* Let $E$ be the set of reduced words of even length. It is the kernel of the homomorphism $F(a, b) \to C_2$ that sends $a$ and $b$ to the generator, so it is a subgroup with two right cosets, $E$ and $Ea$ ([[grp.free.eg-index-two-subgroups-of-f2]]). Put
@@ -150,7 +150,7 @@ The lesson proves that this always happens in a free group: the round trips thro
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.free.free-action-on-a-tree check=none -->
+<!-- unit: kind=definition id=grp.free.free-action-on-a-tree check=attacked -->
 **Definition (graphs, trees, free actions on trees).** A *graph* $\Gamma$ is a non-empty set $V$ of *vertices* together with a set of *edges*, each edge being a set $\lbrace u, v \rbrace$ of two different vertices; $u$ and $v$ are then *adjacent*. (So there are no loops and no repeated edges.) A *walk* of length $n \ge 0$ is a sequence of vertices $v_0, v_1, \dots, v_n$ in which $v_{i-1}$ and $v_i$ are adjacent for $1 \le i \le n$. It *backtracks* at $v_i$, where $0 < i < n$, if $v_{i+1} = v_{i-1}$; it is *closed* if $v_n = v_0$. The graph is *connected* if any two vertices are joined by a walk. A *cycle* is a closed walk $v_0, \dots, v_k = v_0$ with $k \ge 3$ and $v_0, \dots, v_{k-1}$ different. A *tree* is a connected graph with no cycle; this is the definition used for the tree of reduced words in [[grp.free.tree-of-reduced-words]]. A *subtree* of a tree is a non-empty set $D$ of vertices any two of which are joined by a walk all of whose vertices lie in $D$.
 
 An *automorphism* of $\Gamma$ is a bijection $\varphi \colon V \to V$ such that $\lbrace u, v \rbrace$ is an edge exactly when $\lbrace \varphi(u), \varphi(v) \rbrace$ is. A group $G$ *acts on $\Gamma$* if it acts on $V$ ([[grp.actions.action]]) and each $v \mapsto g \cdot v$ is an automorphism; then $g$ carries the edge $\lbrace u, v \rbrace$ to the edge $\lbrace g \cdot u, g \cdot v \rbrace$, walks to walks, and subtrees to subtrees. The action is *free* if for every $g \ne e$ in $G$:
@@ -160,7 +160,7 @@ An *automorphism* of $\Gamma$ is a bijection $\varphi \colon V \to V$ such that 
 
 Condition 1 says that every vertex has trivial stabiliser ([[grp.actions.stabiliser]]). Given condition 1, an edge can be mapped to itself only by exchanging its ends, which is why condition 2 is written in that way. Condition 2 does not follow from condition 1 ([[grp.free.false-no-fixed-vertex-implies-free]]).
 
-<!-- unit: kind=theorem id=grp.free.walks-in-a-tree check=none -->
+<!-- unit: kind=theorem id=grp.free.walks-in-a-tree check=attacked -->
 **Lemma (walks in a tree).** Let $\Gamma$ be a tree.
 
 1. A walk $v_0, v_1, \dots, v_n$ of length $n \ge 1$ that does not backtrack is not closed: $v_n \ne v_0$.
@@ -170,19 +170,19 @@ Condition 1 says that every vertex has trivial stabiliser ([[grp.actions.stabili
 
 For the tree of reduced words statements 1 and 2 are in [[grp.free.paths-in-the-tree]]; here all four are proved for every tree, from the definition alone.
 
-<!-- unit: kind=theorem id=grp.free.orbit-subtree check=none -->
+<!-- unit: kind=theorem id=grp.free.orbit-subtree check=attacked -->
 **Lemma (a subtree that meets every orbit once).** Let a group $G$ act on a tree $\Gamma$, and let $v_0$ be a vertex. There is a subtree $D$ containing $v_0$ that contains exactly one vertex of each orbit of $G$ on the vertices ([[grp.actions.orbit]]).
 
 The action need not be free. The proof uses Zorn's lemma ([[grp.order.zorn]]); when $\Gamma$ has countably many vertices the subtree can be built one vertex at a time and no form of the axiom of choice is needed.
 
-<!-- unit: kind=theorem id=grp.free.free-group-acts-freely-on-its-tree check=none -->
+<!-- unit: kind=theorem id=grp.free.free-group-acts-freely-on-its-tree check=attacked -->
 **Theorem (a free group acts freely on its tree).** Let $\mathcal{T}$ be the tree of reduced words of [[grp.free.tree-of-reduced-words]] (written $T$ there; in this lesson $T$ is kept for transversals): its vertices are the elements of $F = F(X)$, and $r$ is adjacent to $ry$ for every reduced word $r$ and letter $y \in X^{\pm}$ with $ry$ reduced.
 
 1. The neighbours of a vertex $r$ are the products $ry$ in $F$, one for each letter $y \in X^{\pm}$, and they are different for different letters. So $\mathcal{T}$ is the Cayley graph of $F$ for the generating set $X$ ([[grp.free.cayley-graph]]), with the labels and directions of the edges forgotten: its edges are the sets $\lbrace g, gx \rbrace$ with $g \in F$ and $x \in X$, and different pairs $(g, x)$ give different edges.
 2. $F$ acts on $\mathcal{T}$ by left multiplication, $g \cdot r = gr$, and this action is free.
 3. Consequently every subgroup $H \le F$ acts freely on $\mathcal{T}$ by left multiplication. The orbit of a vertex $r$ under $H$ is the right coset $Hr$.
 
-<!-- unit: kind=theorem id=grp.free.free-action-implies-free check=none -->
+<!-- unit: kind=theorem id=grp.free.free-action-implies-free check=attacked -->
 **Theorem (a group that acts freely on a tree is free).** Let a group $G$ act freely on a tree $\Gamma$, and let $D$ be a subtree that contains exactly one vertex of each orbit of $G$ on the vertices; one exists by [[grp.free.orbit-subtree]].
 
 1. *(The translates tile the tree.)* The sets $g \cdot D = \lbrace g \cdot v : v \in D \rbrace$, $g \in G$, are subtrees; every vertex lies in exactly one of them; and $g \cdot D \ne h \cdot D$ for $g \ne h$.
@@ -191,12 +191,12 @@ The action need not be free. The proof uses Zorn's lemma ([[grp.order.zorn]]); w
 
 Where the hypotheses are used: that no element other than $e$ fixes a vertex gives statement 1; that $\Gamma$ has no cycle gives "exactly one edge" and the absence of relations; that no element other than $e$ maps an edge to itself gives $g^{-1} \ne g$. If $\Gamma$ is a single vertex, then $G$ is trivial, $S$ is empty and the basis is empty.
 
-<!-- unit: kind=theorem id=grp.free.nielsen-schreier check=none -->
+<!-- unit: kind=theorem id=grp.free.nielsen-schreier check=attacked -->
 **Theorem (Nielsen–Schreier).** Every subgroup of a free group is free.
 
 In full: if a group $G$ is free on a subset $B$ and $H \le G$, there is a subset $A \subseteq H$ such that $H$ is free on $A$. Nothing is assumed about the size of $B$ or about the index of $H$. Nothing is claimed about the size of $A$, which can be larger than that of $B$; for $H$ of finite index it is computed in [[grp.free.schreier-index-formula]].
 
-<!-- unit: kind=theorem id=grp.free.schreier-transversal check=none -->
+<!-- unit: kind=theorem id=grp.free.schreier-transversal check=attacked -->
 **Definition and theorem (Schreier transversals).** Let $H \le F = F(X)$. A *right transversal* of $H$ is a set $T$ of elements of $F$ that contains exactly one element of each right coset $Hg$; for $g \in F$ write $\overline{g}$ for the element of $T$ in $Hg$, the *representative* of $g$. A *Schreier transversal* of $H$ is a right transversal $T$ that is *closed under prefixes*: every prefix of a reduced word in $T$ is in $T$. In particular $\epsilon \in T$, and $\overline{h} = \epsilon$ for $h \in H$.
 
 1. Every subgroup $H$ of $F(X)$ has a Schreier transversal.
@@ -205,7 +205,7 @@ In full: if a group $G$ is free on a subset $B$ and $H \le G$, there is a subset
 
 Not every Schreier transversal has the property in 3 ([[grp.free.false-schreier-transversal-has-shortest-representatives]]).
 
-<!-- unit: kind=theorem id=grp.free.schreier-basis check=none -->
+<!-- unit: kind=theorem id=grp.free.schreier-basis check=attacked -->
 **Theorem (the Schreier basis).** Let $T$ be a Schreier transversal of $H \le F = F(X)$. For $t \in T$ and a letter $y \in X^{\pm}$ put
 
 $$\gamma(t, y) = t\, y\, \overline{ty}^{\,-1} \in H ,$$
@@ -219,7 +219,7 @@ as in Schreier's lemma [[grp.free.schreier-lemma]]. Let $P$ be the set of pairs 
 
 In words: the elements $t\,x\,\overline{tx}^{\,-1}$ with $t \in T$ and $x \in X$, other than the identity, are a free basis of $H$, and no two of them are equal. The hypothesis that $T$ is closed under prefixes cannot be dropped ([[grp.free.false-any-transversal-gives-a-basis]]).
 
-<!-- unit: kind=theorem id=grp.free.abelian-subgroups-cyclic check=none -->
+<!-- unit: kind=theorem id=grp.free.abelian-subgroups-cyclic check=attacked -->
 **Theorem (abelian subgroups; two elements that do not commute).** Let $G$ be a free group.
 
 1. Every abelian subgroup of $G$ is cyclic: it is trivial or infinite cyclic.
@@ -229,7 +229,7 @@ In statement 2 the elements $u, v$ are in fact a free basis of $\langle u, v \ra
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.walks-in-a-tree.proof-shortest-closed-walk-is-a-cycle of=grp.free.walks-in-a-tree check=none -->
+<!-- unit: kind=proof id=grp.free.walks-in-a-tree.proof-shortest-closed-walk-is-a-cycle of=grp.free.walks-in-a-tree check=attacked -->
 **Proof of the lemma on walks in a tree.**
 
 *Idea.* A shortest closed walk without backtracking would have no repeated vertex, so it would be a cycle. Everything else is obtained by joining two walks end to end and cutting away what they have in common.
@@ -252,7 +252,7 @@ which goes from $u$ to $u$ and has length $(m - k) + (n - k)$. It does not backt
 
 *Packaging.* Statement 1 by a shortest counterexample; the rest by contradiction with statement 1.
 
-<!-- unit: kind=proof id=grp.free.orbit-subtree.proof-maximal-subtree-with-distinct-orbits of=grp.free.orbit-subtree check=none -->
+<!-- unit: kind=proof id=grp.free.orbit-subtree.proof-maximal-subtree-with-distinct-orbits of=grp.free.orbit-subtree check=attacked -->
 **Proof of the lemma on a subtree that meets every orbit once.**
 
 *Idea.* Take a subtree that is as large as possible subject to its vertices lying in different orbits. If it missed an orbit, a translate of some vertex of a missed orbit would be adjacent to it and could be added.
@@ -267,7 +267,7 @@ Let $W$ be the set of vertices whose orbit meets $D$, that is, $W = \lbrace g \c
 
 *Packaging.* A maximal object by Zorn's lemma, then a contradiction with maximality.
 
-<!-- unit: kind=proof id=grp.free.free-group-acts-freely-on-its-tree.proof-left-multiplication-moves-every-word of=grp.free.free-group-acts-freely-on-its-tree check=none -->
+<!-- unit: kind=proof id=grp.free.free-group-acts-freely-on-its-tree.proof-left-multiplication-moves-every-word of=grp.free.free-group-acts-freely-on-its-tree check=attacked -->
 **Proof that a free group acts freely on its tree.**
 
 *Idea.* If $gr = r$ then $g = e$ by cancellation. If $g$ exchanged the ends $r$ and $ry$ of an edge, then $g$ would equal both $r y r^{-1}$ and $r y^{-1} r^{-1}$, so $y^2 = e$, which is false for a letter.
@@ -282,7 +282,7 @@ Let $W$ be the set of vertices whose orbit meets $D$, that is, $W = \lbrace g \c
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.free-action-implies-free.proof-tile-the-tree-by-translates of=grp.free.free-action-implies-free check=none -->
+<!-- unit: kind=proof id=grp.free.free-action-implies-free.proof-tile-the-tree-by-translates of=grp.free.free-action-implies-free check=attacked -->
 **Proof A that a group acting freely on a tree is free: the translates of $D$ tile the tree.**
 
 *Idea.* The translates $g \cdot D$ are disjoint subtrees that cover $\Gamma$, one for each element of $G$, and two of them are joined by at most one edge. A reduced word $s_1 s_2 \cdots s_n$ in the neighbour elements describes a route through the tiles $D$, $s_1 D$, $s_1 s_2 D, \dots$ that never returns at once to the tile it has just left. Such a route can be drawn as a walk in $\Gamma$ that does not backtrack, and in a tree such a walk does not come back to its start; so the word is not the identity.
@@ -315,7 +315,7 @@ A closed walk of length at least $1$ that does not backtrack contradicts stateme
 
 *Packaging.* Direct for statements 1 and 2 and for generation; contradiction for the absence of relations.
 
-<!-- unit: kind=proof id=grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph of=grp.free.free-action-implies-free check=none -->
+<!-- unit: kind=proof id=grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph of=grp.free.free-action-implies-free check=attacked -->
 **Proof B, in outline only: the fundamental group of the quotient graph.**
 
 > **Stated, not proved.** This unit is an outline that quotes three facts from topology. None of them is proved in this library, and nothing else in the lesson depends on this unit.
@@ -336,7 +336,7 @@ Granting these, $G \cong \pi_1(\Gamma/G)$ is free. The link with Proof A: the im
 
 **Comparing the two proofs.** Proof A is complete and uses only walks in a tree. It produces the basis explicitly, and it shows where each hypothesis enters. Proof B explains why trees appear at all: the tree is the universal cover of a graph, and the theorem is the statement that fundamental groups of graphs are free. Proof B generalises to actions on other simply connected spaces; Proof A generalises, with stabilisers allowed, to the description of groups acting on trees as built from the stabilisers, which is outside this library. They are different ideas, but the combinatorial core is shared: a spanning tree of the quotient in B is the subtree $D$ in A.
 
-<!-- unit: kind=proof id=grp.free.schreier-transversal.proof-least-word-in-each-coset of=grp.free.schreier-transversal check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-transversal.proof-least-word-in-each-coset of=grp.free.schreier-transversal check=attacked -->
 **Proof A of the theorem on Schreier transversals (statements 1 and 3): the least word of each coset.**
 
 *Idea.* Order all reduced words, shorter words first and words of equal length as in a dictionary. Take the least word of each coset. If a prefix of a chosen word were not the least word of its own coset, replacing the prefix by the least word would give a smaller word in the original coset.
@@ -353,7 +353,7 @@ Granting these, $G \cong \pi_1(\Gamma/G)$ is free. The link with Proof A: the im
 
 *Packaging.* Direct construction; closure under prefixes by contradiction with leastness.
 
-<!-- unit: kind=proof id=grp.free.schreier-transversal.proof-spanning-tree-of-the-coset-graph of=grp.free.schreier-transversal check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-transversal.proof-spanning-tree-of-the-coset-graph of=grp.free.schreier-transversal check=attacked -->
 **Proof B of the theorem on Schreier transversals (statements 2 and 1): a subtree that meets every coset once.**
 
 *Idea.* Closed under prefixes means: together with a word, the whole road to it from the empty word. That is what a subtree through $\epsilon$ is. So a Schreier transversal is a subtree of the tree of reduced words meeting every orbit of $H$ once, and the lemma on orbit subtrees provides one.
@@ -370,9 +370,9 @@ Let $T$ be a set of reduced words containing $\epsilon$. If $T$ is closed under 
 
 *Packaging.* Direct, from the lemma.
 
-**Comparing the two proofs.** Proof A chooses, and its choice is canonical once the letters are ordered: it gives the transversal of least words, whose members are shortest in their cosets (statement 3), and it can be computed by listing words in order. It needs a well-order of the alphabet. Proof B chooses nothing in particular: it shows that there are in general many Schreier transversals (Exercise 6 counts twelve for one subgroup of index $3$), of which Proof A finds only those that go out from $\epsilon$ by shortest routes. Proof B needs Zorn's lemma in general, and no choice at all when the alphabet is finite or countable, since the tree then has countably many vertices. The ideas differ: an extremal choice in an order compatible with multiplication on the right, against a maximal subtree.
+**Comparing the two proofs.** Proof A chooses, and its choice is canonical once the letters are ordered: it gives the transversal of least words, whose members are shortest in their cosets (statement 3), For a finite alphabet and decidable membership in $H$, its representatives can be computed by listing words in order and testing equality of right cosets. It needs a well-order of the alphabet. Proof B chooses nothing in particular: it shows that there are in general many Schreier transversals (Exercise 6 counts twelve for one subgroup of index $3$), of which Proof A finds only those that go out from $\epsilon$ by shortest routes. Proof B needs Zorn's lemma in general, and no choice at all when the alphabet is finite or countable, since the tree then has countably many vertices. The ideas differ: least words under the length-then-lexicographic order and a maximal subtree.
 
-<!-- unit: kind=proof id=grp.free.schreier-basis.proof-the-middle-letter-survives of=grp.free.schreier-basis check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-basis.proof-the-middle-letter-survives of=grp.free.schreier-basis check=attacked -->
 **Proof A of the theorem on the Schreier basis: the middle letter survives.**
 
 *Idea.* Each generator is a reduced word $t\,y\,s^{-1}$ with a distinguished letter $y$ in the middle. When two generators are multiplied, cancellation happens between $s^{-1}$ and the next $t'$, which are both made of members of $T$; because $T$ is closed under prefixes, the cancellation stops before it reaches either middle letter, unless the second generator is the inverse of the first. So in a product of $n$ generators all $n$ middle letters survive.
@@ -418,7 +418,7 @@ Its value in $F$ is $\gamma(p_1)\gamma(p_2)\cdots\gamma(p_n)$, because $m_i = s_
 
 *Packaging.* Direct; the product of $n$ generators is handled by looking at each pair of neighbouring factors, which is an induction on $n$ written out all at once.
 
-<!-- unit: kind=proof id=grp.free.schreier-basis.proof-translates-of-the-transversal-tile-the-tree of=grp.free.schreier-basis check=none -->
+<!-- unit: kind=proof id=grp.free.schreier-basis.proof-translates-of-the-transversal-tile-the-tree of=grp.free.schreier-basis check=attacked -->
 **Proof B of the theorem on the Schreier basis (statements 1, 3 and 4): the translates of the transversal tile the tree.**
 
 *Idea.* $H$ acts freely on the tree of reduced words, and a Schreier transversal is a subtree meeting each orbit once. The theorem on free actions gives a basis; one only has to see that it is the set of Schreier generators.
@@ -439,7 +439,7 @@ Let $g = \gamma(t, y)$ with $(t, y) \in P$, and $s = \overline{ty}$, so that $g 
 
 **Comparing the two proofs.** They are different ideas. Proof A is a computation with words: it never mentions a tree, it proves in addition that each generator is reduced as written (statement 2) and gives the exact reduced form of every product of generators, and it shows at which two places closure under prefixes is needed (steps (i), (ii) and the two middle cases of the junction). Proof B hides the cancellation inside the lemma on walks in a tree, and shows what the generators are: $\gamma(t, y)$ is the element of $H$ that moves the tile $T$ to the tile on the other side of the edge $\lbrace t, ty \rbrace$. Proof B is the one that generalises, to any group acting freely on any tree; Proof A is the one that computes. In Proof A generation is quoted from Schreier's lemma; in Proof B it comes from the connectedness of the tree.
 
-<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-restrict-the-free-action of=grp.free.nielsen-schreier check=none -->
+<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-restrict-the-free-action of=grp.free.nielsen-schreier check=attacked -->
 **Proof A of the Nielsen–Schreier theorem: restrict the free action.**
 
 *Idea.* A free group acts freely on a tree, so each of its subgroups does, and a group that acts freely on a tree is free.
@@ -450,7 +450,7 @@ Let $G$ be free on $B$ and $H \le G$. By the basis criterion ([[grp.free.basis-c
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-schreier-rewriting of=grp.free.nielsen-schreier check=none -->
+<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-schreier-rewriting of=grp.free.nielsen-schreier check=attacked -->
 **Proof B of the Nielsen–Schreier theorem: a Schreier transversal and its generators.**
 
 *Idea.* Choose coset representatives closed under prefixes; the Schreier generators for them are a free basis.
@@ -461,7 +461,7 @@ As in Proof A it is enough to treat $H \le F(X)$. By statement 1 of [[grp.free.s
 
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-nielsen-reduction of=grp.free.nielsen-schreier check=none -->
+<!-- unit: kind=proof id=grp.free.nielsen-schreier.proof-nielsen-reduction of=grp.free.nielsen-schreier check=attacked -->
 **Proof C, in outline only, for finitely generated subgroups: Nielsen's method.**
 
 > **Stated, not proved.** Two steps of this unit, marked (Q1) and (Q2), are quoted. They are theorems of Nielsen that are not proved in this library. The other steps are proved. Nothing else in the lesson depends on this unit.
@@ -474,7 +474,7 @@ Let $U = (u_1, \dots, u_m)$ be a finite list of elements of $F$. The *Nielsen mo
 
 *Proved: a move of the first two kinds carries a free basis to a free basis.* Let $U$ be a list of $m$ different elements forming a free basis of $\langle U \rangle$, and let $\varphi \colon F(x_1, \dots, x_m) \to \langle U \rangle$ be the isomorphism with $x_i \mapsto u_i$. The endomorphism $\alpha$ of $F(x_1, \dots, x_m)$ that sends $x_i$ to $x_i x_j$ and fixes the other symbols has the inverse sending $x_i$ to $x_i x_j^{-1}$ (both composites fix every symbol, so they are the identity). So $\varphi \circ \alpha$ is an isomorphism, and it sends the symbols to the members of the new list; by [[grp.free.basis-criterion]] the new list is a free basis. The other moves are handled in the same way.
 
-Call a list $V$ *Nielsen reduced* if, writing $V^{\pm}$ for the set of its members and their inverses: no member is $e$; $\ell(vw) \ge \ell(v)$ and $\ell(vw) \ge \ell(w)$ for all $v, w \in V^{\pm}$ with $vw \ne e$; and $\ell(uvw) > \ell(u) - \ell(v) + \ell(w)$ for all $u, v, w \in V^{\pm}$ with $uv \ne e$ and $vw \ne e$.
+Call a list $V$ *Nielsen reduced* if, writing $V^{\pm}$ for the set of its members and their inverses: the entries are distinct, none is the inverse of another, and none is $e$; $\ell(vw) \ge \ell(v)$ and $\ell(vw) \ge \ell(w)$ for all $v, w \in V^{\pm}$ with $vw \ne e$; and $\ell(uvw) > \ell(u) - \ell(v) + \ell(w)$ for all $u, v, w \in V^{\pm}$ with $uv \ne e$ and $vw \ne e$.
 
 *(Q1), quoted.* Every finite list can be carried by finitely many Nielsen moves to a Nielsen reduced list.
 
@@ -482,7 +482,7 @@ Call a list $V$ *Nielsen reduced* if, writing $V^{\pm}$ for the set of its membe
 
 Granting (Q1) and (Q2): a finitely generated subgroup $\langle U \rangle$ equals $\langle V \rangle$ for a Nielsen reduced $V$, and is free on $V$.
 
-*What exactly is missing.* Moves that shorten the total length $\ell(u_1) + \dots + \ell(u_m)$ can be made only finitely often, and when none is possible the second condition holds. The third condition does not follow: it can fail when exactly half of $v$ cancels into $u$ and the other half into $w$, and to remove such cases one must also make moves that keep the total length the same, chosen by means of an order on words, and prove that this process stops. That argument, and the proof of (Q2), are what is quoted. In particular the short version of the method, "shorten as long as possible; a list that cannot be shortened is a basis", is false: [[grp.free.false-unshortenable-set-is-a-basis]] gives a witness. A complete method for finitely generated subgroups, by folding a labelled graph, belongs with [[grp.free.coset-graph]] in the next lesson.
+*What exactly is missing.* Moves that shorten the total length $\ell(u_1) + \dots + \ell(u_m)$ can be made only finitely often, after allowing inversions before a multiplication. Repeated entries, up to inversion, may be removed by turning one into $e$ and deleting it. If no shortening multiplication is possible after that, products of different entries satisfy the length inequalities. Products of an entry with itself satisfy them as well: writing its reduced word as $tct^{-1}$ with $c$ cyclically reduced gives $\ell((tct^{-1})^2)=2\ell(t)+2\ell(c)$. The third condition does not follow: it can fail when exactly half of $v$ cancels into $u$ and the other half into $w$, and to remove such cases one must also make moves that keep the total length the same, chosen by means of an order on words, and prove that this process stops. That argument, and the proof of (Q2), are what is quoted. In particular the short version of the method, "shorten as long as possible; a list that cannot be shortened is a basis", is false: [[grp.free.false-unshortenable-set-is-a-basis]] gives a witness. A complete method for finitely generated subgroups, by folding a labelled graph, belongs with [[grp.free.coset-graph]] in the next lesson.
 
 *Uses.* [[grp.free.basis-criterion]]; [[grp.free.maps-between-free-groups]]; two quoted theorems.
 
@@ -490,7 +490,7 @@ Granting (Q1) and (Q2): a finitely generated subgroup $\langle U \rangle$ equals
 
 **Comparing the three proofs.** Proofs A and B are complete, and they are the two routes of this lesson. A uses the action on the tree and the theorem on free actions; it gives no formula for the basis until the subtree is identified with a transversal, which is Proof B of [[grp.free.schreier-basis]]. B uses only words, and it gives the basis explicitly. Both work for every subgroup, of any index, in a free group of any rank; both need a form of the axiom of choice when the index is uncountable. Proof C is of another kind: it starts from generators of the subgroup, not from its cosets, it only covers finitely generated subgroups, and here it is only outlined. What it gives that the others do not is an algorithm that turns a finite generating list into a free basis, and the fact that any generating list of $m$ elements can be so changed; it is the origin of the study of the automorphisms of a free group.
 
-<!-- unit: kind=proof id=grp.free.abelian-subgroups-cyclic.proof-free-and-abelian-means-rank-at-most-one of=grp.free.abelian-subgroups-cyclic check=none -->
+<!-- unit: kind=proof id=grp.free.abelian-subgroups-cyclic.proof-free-and-abelian-means-rank-at-most-one of=grp.free.abelian-subgroups-cyclic check=attacked -->
 **Proof A of the theorem on abelian subgroups: free and abelian means rank at most one.**
 
 *Idea.* The subgroup is free; a free group of rank at least $2$ is not abelian; and two elements cannot generate a free group of rank more than $2$.
@@ -503,7 +503,7 @@ Granting (Q1) and (Q2): a finitely generated subgroup $\langle U \rangle$ equals
 
 *Packaging.* Direct, with a contradiction for the upper bound on the rank.
 
-<!-- unit: kind=proof id=grp.free.abelian-subgroups-cyclic.proof-inside-a-centraliser of=grp.free.abelian-subgroups-cyclic check=none -->
+<!-- unit: kind=proof id=grp.free.abelian-subgroups-cyclic.proof-inside-a-centraliser of=grp.free.abelian-subgroups-cyclic check=attacked -->
 **Proof B of statement 1: an abelian subgroup lies in a centraliser.**
 
 *Idea.* Everything in an abelian subgroup commutes with any one of its elements, and the elements commuting with a given non-identity element of a free group form an infinite cyclic group.
@@ -520,7 +520,7 @@ It is enough to treat $G = F(X)$, since an isomorphism carries abelian subgroups
 
 In the examples a subgroup $H$ of $F(a, b)$ is the kernel of a homomorphism $\varphi$ onto a group $Q$. Then $Hg = Hg'$ exactly when $\varphi(g) = \varphi(g')$, so a right transversal is a set of words with one word for each element of $Q$, and $\overline{g}$ is the word of the transversal with the same image as $g$.
 
-<!-- unit: kind=example id=grp.free.eg-even-length-subgroup check=script -->
+<!-- unit: kind=example id=grp.free.eg-even-length-subgroup check=attacked,script -->
 **Example (the subgroup of words of even length, in full).** Let $E$ be the kernel of $F(a, b) \to C_2$, $a, b \mapsto 1$, as in the pair. Take $T = \lbrace \epsilon, a \rbrace$: the images are $0$ and $1$, and the only proper prefix of $a$ is $\epsilon$, so $T$ is a Schreier transversal. Then $\overline{g}$ is $\epsilon$ if $g$ has even length and $a$ if it has odd length.
 
 | $t$ | $x$ | $tx$ | $\overline{tx}$ | $\gamma(t, x) = t\,x\,\overline{tx}^{\,-1}$ |
@@ -540,7 +540,7 @@ $$g = \gamma(\epsilon, b)\,\gamma(a, a)\,\gamma(\epsilon, b^{-1})\,\gamma(a, b^{
 
 Check: $ba^{-1} \cdot aa \cdot b^{-1}a^{-1} \cdot ab^{-1} \cdot ab = b\,a\,b^{-1}\,b^{-1}\,a\,b$. Since $u, v, w$ are a free basis, this is the only reduced word in $u, v, w$ with value $g$.
 
-<!-- unit: kind=example id=grp.free.eg-kernel-onto-c3 check=script -->
+<!-- unit: kind=example id=grp.free.eg-kernel-onto-c3 check=attacked,script -->
 **Example (the kernel of $F(a, b) \to C_3$ with $a, b \mapsto 1$).** Let $K$ be this kernel: the words whose exponent sum (the sum of the exponents of all letters) is divisible by $3$. Take $T = \lbrace \epsilon, a, a^2 \rbrace$, with images $0, 1, 2$; it is closed under prefixes.
 
 | $t$ | $\gamma(t, a)$ | $\gamma(t, b)$ |
@@ -551,7 +551,7 @@ Check: $ba^{-1} \cdot aa \cdot b^{-1}a^{-1} \cdot ab^{-1} \cdot ab = b\,a\,b^{-1
 
 So $K$ is free of rank $4$, with free basis $ba^{-1}$, $aba^{-2}$, $a^3$, $a^2b$.
 
-<!-- unit: kind=example id=grp.free.eg-kernel-onto-s3 check=script -->
+<!-- unit: kind=example id=grp.free.eg-kernel-onto-s3 check=attacked,script -->
 **Example (the kernel of a homomorphism $F(a, b) \to S_3$).** Let $\varphi(a) = r = (1\,2\,3)$ and $\varphi(b) = s = (1\,2)$, and let $K = \ker \varphi$. With permutations composed from right to left, $rs = (1\,3)$, $r^2 s = (2\,3)$ and $sr = r^2 s$. Take
 
 $$T = \lbrace \epsilon,\ a,\ a^2,\ b,\ ab,\ a^2 b \rbrace, \qquad \text{with images } e,\ r,\ r^2,\ s,\ rs,\ r^2 s .$$
@@ -573,21 +573,21 @@ $$a^3,\quad b\,a\,b^{-1}a^{-2},\quad b^2,\quad ab\,a\,b^{-1},\quad ab^2a^{-1},\q
 
 So the kernel of a homomorphism from $F_2$ onto a group of order $6$ is free of rank $7$. Three of the seven, $a^3$, $b^2$ and $b\,a\,b^{-1}a^{-2}$, record the relations $r^3 = e$, $s^2 = e$ and $srs^{-1} = r^2$ of $S_3$; the other four are further elements of the kernel that are needed to generate it.
 
-<!-- unit: kind=example id=grp.free.eg-normal-closure-of-a-by-a-transversal check=script -->
+<!-- unit: kind=example id=grp.free.eg-normal-closure-of-a-by-a-transversal check=attacked,script -->
 **Example (infinite index: the normal closure of $a$).** Let $N$ be the kernel of $F(a, b) \to \mathbb{Z}$ with $a \mapsto 0$, $b \mapsto 1$; it is the normal closure of $a$ ([[grp.free.eg-normal-closure-of-a-in-f2]]). The cosets correspond to the integers, and $T = \lbrace b^n : n \in \mathbb{Z} \rbrace$ is a Schreier transversal: $b^n$ has image $n$, and the prefixes of $b^n$ are the $b^i$ with $i$ between $0$ and $n$. For every $n$,
 
 $$\gamma(b^n, b) = b^{n+1} \cdot b^{-(n+1)} = e, \qquad \gamma(b^n, a) = b^n a \cdot b^{-n} = b^n a\, b^{-n} .$$
 
 So the elements $b^n a b^{-n}$, $n \in \mathbb{Z}$, are a free basis of $N$. This is statement 1 of [[grp.free.conjugates-free-of-infinite-rank]], proved there by ping-pong and by a direct study of cancellation; the direct study is Proof A of [[grp.free.schreier-basis]] in this one case. The tile is the line $\lbrace b^n \rbrace$ in the tree, and the edges leaving it are the edges $\lbrace b^n, b^n a^{\pm 1} \rbrace$.
 
-<!-- unit: kind=example id=grp.free.eg-grid-and-line check=script -->
+<!-- unit: kind=example id=grp.free.eg-grid-and-line check=attacked,script -->
 **Non-examples (each hypothesis of the theorem on free actions is needed).**
 
 *A free action on a graph that is not a tree.* Let $\Gamma$ be the square grid: vertices the pairs of integers, $(x, y)$ adjacent to $(x \pm 1, y)$ and $(x, y \pm 1)$. The group $\mathbb{Z} \times \mathbb{Z}$ acts by translations, $(m, n) \cdot (x, y) = (x + m, y + n)$. A translation other than the identity fixes no vertex and maps no edge to itself. But $\mathbb{Z} \times \mathbb{Z}$ is not free ([[grp.free.false-z-squared-is-free]]). The grid is connected and is not a tree: $(0,0), (1,0), (1,1), (0,1), (0,0)$ is a cycle. In Proof A the single vertex $(0, 0)$ is a subtree meeting the one orbit once, the neighbour elements are $(\pm 1, 0)$ and $(0, \pm 1)$, and the walk built from the reduced word $(1,0), (0,1), (-1,0), (0,-1)$ is that cycle: it does not backtrack and it is closed. The step that fails is the appeal to statement 1 of [[grp.free.walks-in-a-tree]].
 
 *An action on a tree that is not free.* Let $\Gamma$ be the line: vertices the integers, $n$ adjacent to $n \pm 1$; it is a tree. The maps $\sigma(n) = -n$ and $\tau(n) = 1 - n$ are automorphisms of order $2$, and they generate an infinite dihedral group (compare [[grp.free.infinite-dihedral-presentation]]). The action is not free: $\sigma$ fixes the vertex $0$, and $\tau$ exchanges the ends of the edge $\lbrace 0, 1 \rbrace$. The group is not free, since it has elements of order $2$ ([[grp.free.free-groups-torsion-free]]). The subgroup generated by $\tau\sigma$, which is the translation $n \mapsto n + 1$, does act freely, and it is free of rank $1$.
 
-<!-- unit: kind=example id=grp.free.eg-nielsen-moves-on-three-words check=script -->
+<!-- unit: kind=example id=grp.free.eg-nielsen-moves-on-three-words check=attacked,script -->
 **Example (Nielsen moves on the list $ab$, $aba$, $b^{-1}$).** Let $H = \langle ab,\ aba,\ b^{-1} \rangle \le F(a, b)$. Apply the moves of [[grp.free.nielsen-schreier.proof-nielsen-reduction]], each of which keeps the subgroup generated:
 
 | list | total length | move made next |
@@ -599,16 +599,16 @@ So the elements $b^n a b^{-n}$, $n \in \mathbb{Z}$, are a free basis of $N$. Thi
 
 (The first two moves are "invert, multiply, invert": for instance $u_2 \mapsto u_2^{-1} \mapsto u_2^{-1}u_1 \mapsto (u_2^{-1}u_1)^{-1} = u_1^{-1}u_2$.) So $H = \langle a, b \rangle = F(a, b)$, and $\lbrace a, b \rbrace$ is a free basis of $H$. The three given words generate $F(a, b)$ and are not a free basis of it. Write $u_1 = ab$, $u_2 = aba$, $u_3 = b^{-1}$. Then $u_1^{-1}u_2 = a$ and $u_3^{-1} = b$, so $u_1 = (u_1^{-1}u_2)\,u_3^{-1}$, that is, $u_1^{-1}u_2u_3^{-1}u_1^{-1} = e$: a non-empty reduced word in the three symbols with value $e$. In this example the shortening moves alone reach a basis; that this is not always so is [[grp.free.false-unshortenable-set-is-a-basis]].
 
-<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-finitely-generated-free-groups-are-finitely-generated check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-finitely-generated-free-groups-are-finitely-generated check=attacked,script -->
 **False statement.** "Every subgroup of $F(a, b)$ is finitely generated."
 
 *Why it is tempting.* $F(a, b)$ is generated by two elements; a subspace of a finite-dimensional space is finite-dimensional; a subgroup of $\mathbb{Z} \times \mathbb{Z}$ is generated by at most two elements; and every subgroup of finite index is finitely generated ([[grp.free.schreier-lemma]], statement 3).
 
 *Witness.* The normal closure $N$ of $a$, which is free on the infinitely many elements $c_n = b^n a b^{-n}$ ([[grp.free.eg-normal-closure-of-a-by-a-transversal]], or [[grp.free.conjugates-free-of-infinite-rank]]). Suppose $N$ were generated by finitely many elements. Each is a product of finitely many $c_n^{\pm 1}$, so all of them lie in $N_0 = \langle c_n : n \in I \rangle$ for some finite set $I$ of integers, and $N = N_0$. Take $k \notin I$. Because the $c_n$ are a free basis, there is a homomorphism $N \to C_2$ sending $c_k$ to the generator and every other $c_n$ to the identity ([[grp.free.universal-property]]). It is trivial on $N_0$ and not on $c_k \in N$. So $N \ne N_0$, a contradiction.
 
-*Where the tempting argument fails.* Schreier's lemma gives one generator for each pair of a coset and a letter. For a subgroup of infinite index that is infinitely many generators, and in a free group, with a Schreier transversal, none of them is redundant ([[grp.free.schreier-basis]]). Other witnesses in the library: [[grp.free.false-subgroups-of-fg-are-fg]], in a group that is not free, and [[grp.free.false-normal-closure-finitely-generated]], for the same subgroup $N$.
+*Where the tempting argument fails.* Schreier's lemma gives one candidate for each pair of a coset and a letter. There can be infinitely many candidates, some equal to the identity. With a Schreier transversal the non-identity candidates form a free basis ([[grp.free.schreier-basis]]). Other witnesses in the library: [[grp.free.false-subgroups-of-fg-are-fg]], in a group that is not free, and [[grp.free.false-normal-closure-finitely-generated]], for the same subgroup $N$.
 
-<!-- unit: kind=false-statement id=grp.free.false-any-transversal-gives-a-basis check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-any-transversal-gives-a-basis check=attacked,script -->
 **False statement.** "For every right transversal $T$ of $H$ in $F(X)$ that contains $e$, the Schreier generators $t\,x\,\overline{tx}^{\,-1}$ other than $e$ are a free basis of $H$."
 
 *Why it is tempting.* By Schreier's lemma they generate $H$ for every such transversal, and the statement of the theorem differs only in the words "closed under prefixes".
@@ -621,7 +621,7 @@ They generate $H$, and they are not a free basis of it: $a^4 \cdot a^{-2} \cdot 
 
 *The exact step that fails.* Step (i) of Proof A of [[grp.free.schreier-basis]] survives here, but the generator $\gamma(\epsilon, a)$ is the word $\epsilon \cdot a \cdot (a^3)^{-1}$, which is not reduced as written: step (ii), that $s = \overline{ty}$ does not end with the letter $y$, concluded from "$s = s_0y$ with $s_0 \in T$", and here $s = a^3 = a^2 \cdot a$ with $a^2 \notin T$. The middle letter of the first generator is cancelled inside the generator itself.
 
-<!-- unit: kind=false-statement id=grp.free.false-schreier-transversal-has-shortest-representatives check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-schreier-transversal-has-shortest-representatives check=attacked,script -->
 **False statement.** "The members of a Schreier transversal are shortest words of their cosets."
 
 *Why it is tempting.* The transversal of least words (Proof A of [[grp.free.schreier-transversal]]) has this property, and "closed under prefixes" sounds like "built up by shortest routes".
@@ -630,7 +630,7 @@ They generate $H$, and they are not a free basis of it: $a^4 \cdot a^{-2} \cdot 
 
 *The exact step that fails.* Closure under prefixes says that the route from $\epsilon$ to each member stays inside $T$; it does not say that the route is a shortest route to that coset. In the coset graph this is the difference between a spanning tree and a spanning tree found by breadth-first search. The least-word transversal for the order $a < a^{-1} < b < b^{-1}$ is $\lbrace \epsilon, a, a^{-1} \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.free.false-no-fixed-vertex-implies-free check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-no-fixed-vertex-implies-free check=attacked,script -->
 **False statement.** "A group that acts on a tree by automorphisms, in such a way that no element other than $e$ fixes a vertex, is free."
 
 *Why it is tempting.* It is the theorem with condition 2 of freeness left out, and condition 2 looks like a technicality.
@@ -639,7 +639,7 @@ They generate $H$, and they are not a free basis of it: $a^4 \cdot a^{-2} \cdot 
 
 *The exact step that fails.* Take $D = \lbrace p \rbrace$. The translates $D$ and $gD = \lbrace q \rbrace$ tile the tree, and $S = \lbrace g \rbrace$: statements 1 and the first part of 2 of [[grp.free.free-action-implies-free]] hold. What fails is $g^{-1} \ne g$: the proof derives it from condition 2, and here $g$ does map the edge to itself. With $A = \lbrace g \rbrace$ the reduced word $g\,g$ in the one symbol has value $e$. Exercise 18 shows how little is lost: such a group always has a free subgroup of index at most $2$.
 
-<!-- unit: kind=false-statement id=grp.free.false-unshortenable-set-is-a-basis check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-unshortenable-set-is-a-basis check=attacked,script -->
 **False statement.** "Let $U$ be a finite set of non-identity elements of $F$ such that no product of two members of $U^{\pm}$, other than a member times its inverse, is shorter than either factor. Then $U$ is a free basis of $\langle U \rangle$."
 
 *Why it is tempting.* It is what one gets by applying length-reducing Nielsen moves until none is left, and for many lists that process does end at a basis ([[grp.free.eg-nielsen-moves-on-three-words]]). If no factor is shortened by its neighbour, it seems that something of every factor must survive in a long product.
@@ -656,7 +656,7 @@ so $(ba^{-1})(ab)(b^2)^{-1} = e$ is a relation, and $U$ is not a free basis of t
 
 In the exercises $E$ is the subgroup of words of even length in $F(a, b)$ and $K$ is the kernel of the homomorphism $F(a, b) \to C_3$ with $a, b \mapsto 1$, as in the examples; $\gamma(t, y) = t\,y\,\overline{ty}^{\,-1}$.
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Let $H$ be the kernel of the homomorphism $F(a, b) \to C_2$ with $a \mapsto 1$, $b \mapsto 0$. Find a free basis of $H$.
 
 <details>
@@ -674,7 +674,7 @@ By [[grp.free.schreier-basis]] the elements $b$, $a^2$, $aba^{-1}$ are a free ba
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.02 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.02 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 2.** True or false: the set $T = \lbrace \epsilon, b, ab \rbrace$ is a right transversal of $K$ in $F(a, b)$, and the elements $\gamma(t, x)$ with $t \in T$, $x \in \lbrace a, b \rbrace$ that are not the identity form a free basis of $K$.
 
 <details>
@@ -694,7 +694,7 @@ There are five elements other than $e$, and two of them are inverse to each othe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $H$ be the kernel of the homomorphism $F(a, b) \to C_2 \times C_2$ with $a \mapsto (1, 0)$ and $b \mapsto (0, 1)$. Find a free basis of $H$.
 
 <details>
@@ -717,7 +717,7 @@ So $H$ is free on the five elements $a^2$, $bab^{-1}a^{-1}$, $b^2$, $abab^{-1}$,
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $H$ be the set of words in $F(a, b)$ whose exponent sum is $0$, that is, the kernel of $F(a, b) \to \mathbb{Z}$ with $a, b \mapsto 1$. Find a free basis of $H$. Is $H$ finitely generated?
 
 <details>
@@ -737,7 +737,7 @@ $H$ is not finitely generated. Finitely many elements of $H$ are products of fin
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The group $K$ has the free basis $u = ba^{-1}$, $v = aba^{-2}$, $w = a^3$, $z = a^2b$ ([[grp.free.eg-kernel-onto-c3]]). Decide which of the following lie in $K$, and write those that do as reduced words in $u, v, w, z$:
 
 $$b^3, \qquad aba^{-1}b^{-1}, \qquad bab, \qquad ab^{-1}ab^{-1}, \qquad abab .$$
@@ -762,7 +762,7 @@ Because $u, v, w, z$ are a free basis, each of these expressions is the only red
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.06 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.06 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 6.** How many Schreier transversals does $K$ have? How many elements does the free basis given by each of them have?
 
 <details>
@@ -784,7 +784,7 @@ For the size of the basis, count the pairs $(t, x)$ with $t \in T$ and $x \in \l
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.07 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.07 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 7.** Let $\varphi \colon F(a, b) \to S_3$ send $a$ to $\sigma = (1\,2)$ and $b$ to $\tau = (2\,3)$. Find a free basis of $\ker \varphi$.
 
 <details>
@@ -815,7 +815,7 @@ $$a^2,\quad b^2,\quad ab^2a^{-1},\quad ba^2b^{-1},\quad bab\,a^{-1}b^{-1}a^{-1},
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false: $a^2$, $ab$, $b^2$ are a free basis of the subgroup $E$ of words of even length in $F(a, b)$.
 
 <details>
@@ -829,7 +829,7 @@ True. By [[grp.free.eg-even-length-subgroup]], $u = ba^{-1}$, $v = a^2$, $w = ab
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.09 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.09 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 9.** True or false: if $F$ is a free group of infinite rank and $H$ is a subgroup of finite index in $F$, then $H$ is a free group of infinite rank.
 
 <details>
@@ -845,7 +845,7 @@ But a free group of infinite rank is not finitely generated. Take $F = F(X)$ wit
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.10 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.10 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 10.** Let $T$ be a Schreier transversal of $H \le F(X)$. Let $(t, y)$ and $(t', y')$ be pairs with $t, t' \in T$, letters $y, y'$, and $ty \notin T$, $t'y' \notin T$; put $s = \overline{ty}$ and $s' = \overline{t'y'}$. Suppose that the word $s$ is a proper prefix of the word $t'$, say $t' = s\,z\,t_2$ with $z$ a letter. The following argument shows that the product $\gamma(t, y)\,\gamma(t', y')$ is the reduced word $t\,y\,z\,t_2\,y'\,s'^{-1}$. Supply the missing step.
 
 1. $\gamma(t, y)\gamma(t', y') = t\,y\,s^{-1} \cdot s\,z\,t_2\,y'\,s'^{-1} = t\,y\,z\,t_2\,y'\,s'^{-1}$ in $F$.
@@ -866,7 +866,7 @@ This is the second of the four cases of the junction in Proof A of [[grp.free.sc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.11 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.11 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 11.** The following argument claims to find a free basis of the subgroup $E$ of words of even length in $F(a, b)$. Exactly one step is wrong. Which, and why? Is the conclusion true?
 
 1. The set $T = \lbrace \epsilon, a^3 \rbrace$ is a right transversal of $E$ containing $\epsilon$, because $a^3$ has odd length.
@@ -888,7 +888,7 @@ The conclusion is false: $a^4 \cdot a^{-2} \cdot a^{-2} = e$, so the first and t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Fix a well-order of the letters, and order the reduced words by length and then letter by letter, as in the lesson. Let $H \le F(X)$ and let $T$ consist of the least word of each right coset of $H$. The lines below, in the right order, prove: *if $t = uy \in T$, where $y$ is the last letter of $t$, then $u \in T$.* Two of the lines do not belong to the proof. Put the others in order.
 
 - (P) Its reduced form $\rho(u'y)$ is less than $uy$: either it is shorter, or it has the same length and has the smaller letter at the first place where $u'$ and $u$ differ.
@@ -915,7 +915,7 @@ Q, V, U, P, Y, S. The lines R and W do not belong.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.13 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.13 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 13.** Find a group that is not free although every finitely generated subgroup of it is free, or show that there is none.
 
 <details>
@@ -933,7 +933,7 @@ So the theorem of this lesson has no converse of the form "a group whose small s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.14 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.14 form=prove marking=judged level=2 check=attacked -->
 **Exercise 14.** Let $F$ be a free group with a free basis containing two different elements $x, y$. Prove:
 
 (a) $F$ has no subgroup isomorphic to $\mathbb{Z} \times \mathbb{Z}$.
@@ -959,7 +959,7 @@ We may take $F = F(X)$ with $x, y \in X$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.15 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.15 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 15.** In $F = F(a, b)$ let $c = aba^{-1}b^{-1}$. Prove that $c$ is not a proper power, that the elements of $F$ commuting with $c$ are exactly the powers of $c$, and that for every $g \in F$ that is not a power of $c$ the subgroup $\langle c, g \rangle$ is free of rank $2$.
 
 <details>
@@ -977,7 +977,7 @@ Let $g$ not be a power of $c$. Then $g \notin C_F(c)$, so $gc \ne cg$, and by st
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G$ be a group and $A$ a subset of $G$ that generates $G$, with $e \notin A$. Suppose that the sets $\lbrace g, ga \rbrace$, for $g \in G$ and $a \in A$, are different for different pairs $(g, a)$, and that the graph with vertex set $G$ and these sets as edges is a tree. Prove that $A$ is a free basis of $G$. Prove conversely that if $A$ is a free basis of $G$, then both suppositions hold.
 
 <details>
@@ -997,7 +997,7 @@ All vertices form one orbit, since $g = g \cdot e$. So $D = \lbrace e \rbrace$ i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let a group $G$ act freely on a tree. Without using that $G$ is a free group, prove that no element of $G$ other than $e$ has finite order.
 
 <details>
@@ -1013,7 +1013,7 @@ $$p_0, p_1, \dots, p_m = gp_0,\ gp_1, \dots, gp_m = g^2p_0,\ g^2p_1, \dots$$
 
 For $k \ge 1$ the first $km$ steps form a walk from $v$ to $g^kv$ of length $km \ge 1$ that does not backtrack. By statement 1 of [[grp.free.walks-in-a-tree]], $g^kv \ne v$. So $g^k \ne e$ for every $k \ge 1$: $g$ has infinite order.
 
-(The argument shows more: $d(v, g^kv) = km$, so $g$ moves $v$ along a line in the tree by $m$ steps at a time.)
+(The junction calculation also works for negative $k$. Taking the translates for all $k \in \mathbb Z$ gives a bi-infinite geodesic, and $d(v,g^kv)=|k|m$.)
 
 **Techniques.** [[tech.choose-an-extremal-object]]: a vertex moved the least distance. [[tech.walk-in-a-tree]] (proposed in the cluster's `proposals.yaml`): a walk without backtracking does not return.
 
@@ -1021,7 +1021,7 @@ For $k \ge 1$ the first $km$ steps form a walk from $v$ to $g^kv$ of length $km 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.18 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.18 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 18.** Let a group $G$ act on a tree $\Gamma$ by automorphisms, and suppose that no element other than $e$ fixes a vertex. (Elements may map an edge to itself.)
 
 (a) Show that an element that maps an edge to itself and is not $e$ has order $2$.
@@ -1053,7 +1053,7 @@ If $g$ exchanges the ends $p, q$ of an edge, then $c(g)$ is the parity of $d(v_0
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.19 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.19 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 19.** Investigate the subgroups of index $3$ in $F(a, b)$. For a subgroup $H$ of index $3$, record how right multiplication by $a$ and by $b$ moves the three right cosets of $H$. Which pairs of permutations of three cosets arise? How many subgroups of index $3$ are there? Which are normal, and which are conjugate to which? For one subgroup of each kind find a Schreier transversal and the free basis it gives. What do the bases have in common?
 
 <details>
@@ -1086,7 +1086,7 @@ So there are $7$ conjugacy classes: $4$ normal subgroups and $3$ classes of thre
 
 For instance, in the fifth row $a$ fixes the coset $H$, so $a \in H$; $b$ leads from coset $1$ to coset $2$ and $a$ from $2$ to $3$, which gives the transversal $\epsilon, b, ba$; and $\gamma(b, b) = b^2$ because $b$ leads from $2$ back to $1$.
 
-*What the bases have in common.* Every one has four elements. For one subgroup this is forced once one basis has four elements ([[grp.free.rank]]), but the thirteen subgroups are different groups, and that they all have rank $4$ needs a reason. It is a count: there are $3 \cdot 2 = 6$ pairs $(t, x)$, and exactly $2$ of them give $e$, one for each non-empty member of the transversal, as in Exercise 6. The conjecture this suggests, that a subgroup of index $k$ in $F(a, b)$ is free of rank $2k - (k - 1) = k + 1$, is true and is a case of [[grp.free.schreier-index-formula]].
+*What the bases have in common.* Every one has four elements. For one subgroup this is forced once one basis has four elements ([[grp.free.rank]]), but the thirteen subgroups are distinct, so equality of their ranks needs a separate reason. It is a count: there are $3 \cdot 2 = 6$ pairs $(t, x)$, and exactly $2$ of them give $e$, one for each non-empty member of the transversal, as in Exercise 6. The conjecture this suggests, that a subgroup of index $k$ in $F(a, b)$ is free of rank $2k - (k - 1) = k + 1$, is true and is a case of [[grp.free.schreier-index-formula]].
 
 *What else a reader might find.* The three subgroups of index $2$ ([[grp.free.eg-index-two-subgroups-of-f2]]) fit the same scheme, with pairs of permutations of two cosets. The same subgroup has many Schreier transversals and many bases. The drawing with three points and six arrows, on which this solution was silently computed, is the coset graph of [[grp.free.coset-graph]], and the count of all subgroups of a given index is [[grp.free.counting-finite-index-subgroups]].
 
@@ -1096,7 +1096,7 @@ For instance, in the fifth row $a$ fixes the coset $H$, so $a \in H$; $b$ leads 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.20 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.nielsen-schreier.20 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 20.** Let $A$ and $B$ be non-trivial groups and $G = A \ast B$ their free product; regard $A$ and $B$ as subgroups of $G$, so that every element of $G$ other than $e$ is in exactly one way a product $c_1c_2 \cdots c_k$ with each $c_i$ a non-identity element of $A$ or of $B$ and no two neighbours from the same subgroup. Let $\Gamma$ be the graph whose vertices are the left cosets $gA$ and the left cosets $gB$, a coset of $A$ and a coset of $B$ counting as different vertices even if they should be equal as sets, and in which, for every $g \in G$, the vertex $gA$ is adjacent to the vertex $gB$.
 
 (a) Prove that $\Gamma$ is a tree.
@@ -1116,7 +1116,7 @@ Call the vertices $gA$ the $A$-vertices and the $gB$ the $B$-vertices. Every edg
 
 $$v_{2n} = g\,a_0\,b_1\,a_1\,b_2 \cdots a_{n-1}\,b_n\,A, \qquad b_1, \dots, b_n \in B \setminus \lbrace e \rbrace, \quad a_1, \dots, a_{n-1} \in A \setminus \lbrace e \rbrace .$$
 
-Since $v_{2n} = v_0 = gA$, the element $a_0b_1a_1 \cdots b_n$ lies in $A$, and so does $a' = b_1a_1 \cdots a_{n-1}b_n$. The right-hand side is an alternating product of $2n - 1 \ge 1$ non-identity elements that begins and ends in $B$. If $a' = e$, a non-empty alternating product has value $e$. If $a' \ne e$, then $b_1a_1 \cdots b_n\,a'^{-1}$ is an alternating product of $2n$ non-identity elements with value $e$. Both contradict the uniqueness of the expression of $e$ as the empty product ([[grp.free.free-product-normal-form]], statement 1). If $v_0$ is a $B$-vertex, exchange the roles of $A$ and $B$. So $\Gamma$ has no cycle, and it is a tree.
+Since $v_{2n} = v_0 = gA$, the element $a_0b_1a_1 \cdots b_n$ lies in $A$, and so does $a' = b_1a_1 \cdots a_{n-1}b_n$. The right-hand side is an alternating product of $2n - 1 \ge 1$ non-identity elements that begins and ends in $B$. If $a' = e$, a non-empty alternating product has value $e$. If $a' \ne e$, then $b_1a_1 \cdots b_n\,a'^{-1}$ is an alternating product of $2n$ non-identity elements with value $e$. Both contradict the uniqueness of the expression of $e$ as the empty product ([[grp.free.free-product-normal-form]], statement 4). If $v_0$ is a $B$-vertex, exchange the roles of $A$ and $B$. So $\Gamma$ has no cycle, and it is a tree.
 
 (b) $G$ acts on $\Gamma$ by left multiplication: $h \cdot gA = hgA$ and $h \cdot gB = hgB$. This is an action on the vertices that keeps each kind, and it carries the edge between $gA$ and $gB$ to the edge between $hgA$ and $hgB$; so each $h$ acts as an automorphism, with inverse the action of $h^{-1}$. The stabiliser of the vertex $gA$ is $\lbrace h : hgA = gA \rbrace = gAg^{-1}$, and that of $gB$ is $gBg^{-1}$. An element cannot exchange the ends of an edge, because the ends are of different kinds.
 
@@ -1165,7 +1165,7 @@ Exercises 10, 11 and 13 use none of these; each says so in its solution. The pla
 
 ## Check record
 
-Written on 9 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`. The writer's doubts are in `notes/13-nielsen-schreier.writer.md`.
+Written on 9 December 2026. Mathematically verified on 10 December 2026. The review corrected the scope of word enumeration, the Nielsen reduction conditions, the count of candidate generators, and two proof details. All five objections are resolved. SageMath independently recomputes the seven representative Schreier bases and the index-three action counts in `../../audit/cas/sage/nielsen_schreier.py`. The writer’s doubts are in `notes/13-nielsen-schreier.writer.md`.
 
 **What the script checks.** `checks/nielsen_schreier.py` runs in a few seconds, in plain Python, and recomputes concrete claims; it proves no general statement. It implements reduced words in $a, b$, subgroups of $F(a, b)$ given by a right action of the letters on a set of points with a base point (kernels of homomorphisms to $C_2$, $C_3$, $C_2 \times C_2$, $S_3$, $\mathbb{Z}$ and subgroups of index at most $7$ given by pairs of permutations), transversals, the elements $\gamma(t, y)$ and the rewriting of a word. For a given subgroup and transversal one routine asserts: closure under prefixes; that each $t\,y\,\overline{ty}^{\,-1}$ with $ty \notin T$ is reduced as written; that $(t, y) \mapsto (\overline{ty}, y^{-1})$ is an involution on these pairs that inverts $\gamma$; that $\gamma$ is injective on them; the predicted reduced form of every product of two generators not inverse to each other; and the predicted reduced form of all products of up to a stated number of generators. It asserts:
 
@@ -1175,7 +1175,7 @@ Written on 9 December 2026. **Not yet attacked**: no second agent has read this 
 - The five false statements: the generators $a^{-2}$, $a^4$ and their relation; that $b^{-1}$ lies in the coset of $a^2$; the swap of an edge; that the conjugates $b^nab^{-n}$ with $|n| \le 2$ satisfy no relation of length at most $4$; for [[grp.free.false-unshortenable-set-is-a-basis]], all products of two of the eight words, and the relation.
 - Exercises 1 to 8, 11, 15, 18, 19 and 20: every stated transversal, generator, rewriting and count. For Exercise 6 all twelve transversals are found by search and each gives four generators; for Exercise 15 the elements of length at most $6$ commuting with the commutator are its powers; for Exercise 18 the example of part (c) on a window of integers; for Exercise 19 the counts $26$, $13$, $7$ and $4$, the class sizes and the seven rows of the table; for Exercise 20 that the part of the graph for $PSL_2(\mathbb{Z})$ with $154$ edges is connected and has one more vertex than edges.
 
-**Units marked `check=none`.** All nine statements of the Statements section and all fourteen proof units: these are general arguments, and the script tests some of them on instances only, which is not a check of the statements. Exercises 9, 10, 12, 13, 14, 16 and 17 contain no concrete claim that the script asserts. Units marked `script` contain concrete claims that the script asserts; their general arguments (for instance the conjugacy count in Exercise 19 and parts (a) and (b) of Exercise 20) are not checked by it.
+**Scope of the original script.** All nine statements of the Statements section and all fourteen proof units: these are general arguments, and the script tests some of them on instances only, which is not a check of the statements. Exercises 9, 10, 12, 13, 14, 16 and 17 contain no concrete claim that the script asserts. Units marked `attacked,script` contain concrete claims that the script asserts; their general arguments (for instance the conjugacy count in Exercise 19 and parts (a) and (b) of Exercise 20) are not checked by it.
 
 **Stated, not proved.** Two proof units are outlines and say so under their headings: [[grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph]] quotes three facts of topology, and [[grp.free.nielsen-schreier.proof-nielsen-reduction]] quotes two theorems of Nielsen, (Q1) and (Q2). Proof A of [[grp.free.schreier-transversal]] takes the well-ordering theorem as known. The remark after [[grp.free.abelian-subgroups-cyclic]] cites [[grp.free.hopfian]], a later lesson.
 

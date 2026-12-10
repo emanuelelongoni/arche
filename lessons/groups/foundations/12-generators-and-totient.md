@@ -951,3 +951,5 @@ Exercises 1, 3, 6, 7, 10 and 13 use none of these techniques. Each says so in it
 
 The script also tests the five theorems on instances: the generators and the elements of each order in $\mathbb{Z}/n$ for $n \le 60$, the totient identity and the product formula for $n \le 500$, multiplicativity for coprime pairs up to $60$, and the count by cyclic subgroups in $S_3$, $S_4$, $A_4$, $A_5$, $D_4$, $Q_8$, $V_4$ and $\mathbb{Z}/n$ for $n \le 24$. It computes $\varphi$ with sympy after checking it against the definition for every $n \le 1000$. These are instances only, so the theorems and proofs are marked `none`. Exercises 4, 8 and 9 are marked `none`: their content is a proof, and the script asserts only the numerical remarks in them (the counts in $V_4$, the value at $n = 1$, the false line B).
 
+
+**Independent mathematics recheck, 10 December 2026.** Re-derived the generator criteria, the three arguments for the divisor sum, and the two totient product calculations. SageMath reproduced the order tables, the inverse-totient lists, the finite-group counts and the primitive-root sums in exact cyclotomic fields. The lesson's computation script also passed.

@@ -14,7 +14,7 @@ near:
   - tech.separate-conjugates-by-an-invariant
 checks:
   scripts: [checks/distinguish-by-an-invariant.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 6, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Tell two groups apart by an invariant
@@ -65,7 +65,7 @@ No two are isomorphic. Count the involutions in each.
 
 The numbers $3$, $7$ and $1$ are different, and the number of involutions is an invariant ([[grp.classification.standard-invariants]]), so the three groups are pairwise non-isomorphic.
 
-The list of the twelve matrices in $M$ was never written down. All that was used is that the group has $12$ elements, which the problem granted.
+The list of the twelve matrices in $M$ was never written down. The matrix count uses determinant one and the fact that $-I$ belongs to $M$.
 
 </details>
 
@@ -135,7 +135,7 @@ Reach for the move when:
 
 What looks like the cue and is not:
 
-- **You suspect the groups are isomorphic.** No invariant can prove it. Run a few invariants as a test; if they agree, stop computing them and look for a map, as in Exercise 10.
+- **You suspect the groups are isomorphic.** Agreement proves it only for an invariant known to be complete on a family containing both groups. If the available tests agree and completeness is unknown, look for a map, as in Exercise 10.
 - **The question is about two elements or two subgroups of one group.** "Are $x$ and $y$ conjugate?" or "are $H$ and $K$ conjugate?" asks for a quantity preserved by conjugation inside the group, which is a weaker requirement than being preserved by every isomorphism. The cycle type of a permutation is such a quantity, and it is not an isomorphism invariant of the cyclic subgroup it generates: [[tech.separate-conjugates-by-an-invariant]], and the first false statement below.
 - **The difference you see is in extra structure.** The real line $\mathbb{R}$ and the plane $\mathbb{R}^2$ are vector spaces of dimensions $1$ and $2$ over $\mathbb{R}$, so they are not isomorphic as real vector spaces. As additive groups they are isomorphic. Both are vector spaces over $\mathbb{Q}$, and a basis of either over $\mathbb{Q}$ has as many elements as $\mathbb{R}$ itself; a bijection between two such bases extends to a $\mathbb{Q}$-linear bijection, which is an isomorphism of groups. (Choosing a basis of $\mathbb{R}$ over $\mathbb{Q}$ uses Zorn's lemma, [[grp.order.zorn]], and no basis can be written down.) Real dimension is defined with the scalar multiplication, and a group isomorphism need not respect it.
 - **A group has to be shown non-trivial, infinite or large.** That needs a lower bound, which an invariant gives only when its value in the group is known to be large: [[tech.detect-in-a-concrete-model]].
@@ -143,9 +143,9 @@ What looks like the cue and is not:
 
 ## Worked instances
 
-The five instances are in order of increasing disguise. In the first, one count does the work once someone thinks to make it. In the last, every counting invariant agrees and a new one has to be invented.
+The five instances are in order of increasing disguise. In the first, one count does the work once someone thinks to make it. In the last, the standard finite-order counts agree.
 
-<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-unit-groups-of-order-8 check=script -->
+<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-unit-groups-of-order-8 check=attacked,script -->
 **Five unit groups of order $8$.** *Serves* [[grp.zoo.units-mod-n]] and [[grp.abelian.finite-structure]].
 
 For $n = 15, 16, 20, 24, 30$ the units modulo $n$, the residues coprime to $n$ under multiplication, form an abelian group $(\mathbb{Z}/n)^\times$ of order $8$. *Exactly one of the five is not isomorphic to the others: $(\mathbb{Z}/24)^\times$. The other four are isomorphic to $C_4 \times C_2$.*
@@ -164,7 +164,7 @@ For $n = 24$ every unit is a solution: $5^2 = 25$, $7^2 = 49$, $11^2 = 121$, $13
 
 For the other four the move proves nothing: their counts agree. To go further, use a complete invariant. By [[grp.abelian.finite-structure]] an abelian group of order $8$ is isomorphic to exactly one of $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$, and these have $2$, $4$ and $8$ solutions of $x^2 = e$. So on abelian groups of order $8$ the number of solutions of $x^2 = e$ is complete, and the four groups with $4$ solutions are all isomorphic to $C_4 \times C_2$. The second half is not the move of this lesson; it is identification from a complete list, [[tech.eliminate-from-a-complete-list]].
 
-<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations check=none -->
+<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations check=attacked -->
 **The real numbers under addition and under multiplication.** *Serves* [[grp.classification.standard-invariants]].
 
 Let $\mathbb{R}$ be the real numbers under addition, $\mathbb{R}^\times$ the non-zero reals under multiplication, $\mathbb{R}_{>0}$ the positive reals under multiplication, and $\mathbb{C}^\times$ the non-zero complex numbers under multiplication.
@@ -173,18 +173,18 @@ Let $\mathbb{R}$ be the real numbers under addition, $\mathbb{R}^\times$ the non
 
 *$\mathbb{R}^\times \not\cong \mathbb{R}$.* The isomorphism just found makes it tempting to think that the sign of a real number is a detail. It is not: $-1$ has order $2$ in $\mathbb{R}^\times$, while in $\mathbb{R}$ the equation $x + x = 0$ has only the solution $x = 0$. So $\mathbb{R}^\times$ has an involution and $\mathbb{R}$ has none. In fact $x \mapsto (|x|, x/|x|)$ is an isomorphism $\mathbb{R}^\times \cong \mathbb{R}_{>0} \times \lbrace 1, -1 \rbrace$, which shows where the involution comes from.
 
-*$\mathbb{C}^\times \not\cong \mathbb{R}^\times$.* In $\mathbb{C}^\times$ the number $i$ has order $4$. In $\mathbb{R}^\times$, $x^4 = 1$ forces $x^2 = 1$, since $x^2 > 0$ and $x^2 = -1$ is impossible; so every element of finite order has order $1$ or $2$.
+*$\mathbb{C}^\times \not\cong \mathbb{R}^\times$.* In $\mathbb{C}^\times$ the number $i$ has order $4$. In $\mathbb{R}^\times$, if $x^n = 1$ for some $n \ge 1$, then $|x|^n = 1$. A positive real number above $1$ has every positive power above $1$, and one below $1$ has every positive power below $1$. Thus $|x| = 1$, so $x$ has order $1$ or $2$.
 
 All four groups have the cardinality of $\mathbb{R}$ and all are abelian, so the order and commutativity do not separate them. What does is the finite part of the order statistics: which finite orders occur.
 
-<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-three-groups-of-order-24 check=script -->
+<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-three-groups-of-order-24 check=attacked,script -->
 **Three groups of order $24$ whose pieces agree.** *Serves* [[grp.zoo.sl2-f3]].
 
 Compare $S_4$, $SL_2(\mathbb{F}_3)$ and $A_4 \times C_2$. *No two are isomorphic.*
 
-*First invariant: the centre.* The centre of $S_4$ is trivial (Exercise 3). The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$: the scalar matrices of determinant $1$ ([[grp.linear.centre-of-gl]]), and $\lambda^2 = 1$ in $\mathbb{F}_3$ only for $\lambda = \pm 1$. The centre of $A_4 \times C_2$ is $Z(A_4) \times C_2$ ([[grp.products.centre-of-product]]), of order $2$, since $Z(A_4)$ is trivial ([[grp.zoo.a4]]). So $S_4$ is isomorphic to neither of the others.
+*First invariant: the centre.* The centre of $S_4$ is trivial (Exercise 3). The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$: the scalar matrices of determinant $1$ (part 2 of [[grp.linear.centre-of-gl]]), and $\lambda^2 = 1$ in $\mathbb{F}_3$ only for $\lambda = \pm 1$. The centre of $A_4 \times C_2$ is $Z(A_4) \times C_2$ ([[grp.products.centre-of-product]]), of order $2$, since $Z(A_4)$ is trivial ([[grp.zoo.a4]]). So $S_4$ is isomorphic to neither of the others.
 
-*Second invariant: the quotient by the centre.* It is a natural next step, and it fails: $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]) and $(A_4 \times C_2)/(\lbrace e \rbrace \times C_2) \cong A_4$. The centres agree and the quotients by them agree. The two groups are built from the same pieces, and a finer invariant is needed.
+*Second invariant: the quotient by the centre.* It is a natural next step, and it fails: $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]) and $(A_4 \times C_2)/(\lbrace e \rbrace \times C_2) \cong A_4$. The centres agree and the quotients by them agree. The two groups are built from the same pieces, and the involution count distinguishes them.
 
 *Third invariant: the number of involutions.* In $A_4 \times C_2$, a pair $(g, c)$ has $(g, c)^2 = e$ exactly when $g^2 = e$ and $c^2 = e$. In $A_4$ there are $4$ such $g$ (the identity and the three products of two disjoint transpositions), and in $C_2$ there are $2$ such $c$; that makes $8$ pairs, and $7$ involutions. In $SL_2(\mathbb{F}_3)$, let $g^2 = I$. The polynomial $t^2 - 1 = (t - 1)(t + 1)$ has distinct roots in $\mathbb{F}_3$, because $1 \ne -1$ there, so $g$ is diagonalisable with eigenvalues $\pm 1$, whose product is $\det g = 1$; hence $g = \pm I$. So $SL_2(\mathbb{F}_3)$ has exactly $1$ involution.
 
@@ -192,7 +192,7 @@ Since $1 \ne 7$, the last two groups are not isomorphic. The abelianisations wou
 
 The full order statistics, for reference: $S_4$ has $1$, $9$, $8$, $6$ elements of orders $1$, $2$, $3$, $4$; $SL_2(\mathbb{F}_3)$ has $1$, $1$, $8$, $6$, $8$ of orders $1$, $2$, $3$, $4$, $6$; $A_4 \times C_2$ has $1$, $7$, $8$, $8$ of orders $1$, $2$, $3$, $6$.
 
-<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-two-presentations check=script -->
+<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-two-presentations check=attacked,script -->
 **Two groups known only by presentations.** *Serves* [[grp.free.invariants-from-presentations]] and [[grp.solvable.abelianisation]].
 
 Let
@@ -207,12 +207,12 @@ For $H$: $2a = 0$, $3b = 0$, $3a + 3b = 0$. The third gives $3a = 0$, and with $
 
 Since $C_2 \not\cong C_3$, the groups are not isomorphic. The argument did not need to know that $G \cong S_3$ and $H \cong A_4$ ([[grp.free.polyhedral-presentations]]), nor even that the groups are finite.
 
-<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions check=none -->
-**Groups of fractions that every count fails to separate.** *Serves* [[grp.zoo.q-and-q-mod-z]].
+<!-- unit: kind=example id=tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions check=attacked -->
+**Groups of fractions with the same finite-order counts.** *Serves* [[grp.zoo.q-and-q-mod-z]].
 
 Inside the rationals under addition consider $\mathbb{Z}$, the dyadic rationals $\mathbb{Z}[1/2] = \lbrace a/2^k : a \in \mathbb{Z},\ k \ge 0 \rbrace$, and $\mathbb{Q}$ itself. *No two are isomorphic.*
 
-Every count agrees. All three are countably infinite and abelian. In each, $n x = 0$ with $n \ge 1$ forces $x = 0$, so each has exactly one element of finite order, the identity, and exactly one finite subgroup, $\lbrace 0 \rbrace$. The centre is the whole group in each. The standard invariants of [[grp.classification.standard-invariants]] do not see any difference.
+The standard counts agree. All three are countably infinite and abelian. In each, $n x = 0$ with $n \ge 1$ forces $x = 0$, so each has exactly one element of finite order, the identity, and exactly one finite subgroup, $\lbrace 0 \rbrace$. The centre is the whole group in each. The standard invariants of [[grp.classification.standard-invariants]] do not see any difference.
 
 So a property has to be made. Say that $G$ (written additively) is *$n$-divisible* if every element is an $n$-fold multiple: for every $g$ there is $h$ with $nh = g$, that is, $nG = G$. This is defined from the addition alone, and it is an invariant: if $\varphi \colon G \to H$ is an isomorphism and $nG = G$, then each $y \in H$ is $\varphi(g)$ for some $g = nh$, and $y = \varphi(nh) = n\varphi(h)$.
 
@@ -220,11 +220,11 @@ So a property has to be made. Say that $G$ (written additively) is *$n$-divisibl
 - $\mathbb{Z}[1/2]$ is $2$-divisible, since $a/2^k = 2 \cdot a/2^{k+1}$, but not $3$-divisible: $1 = 3h$ forces $h = 1/3$, and $1/3 = a/2^k$ would give $2^k = 3a$, which is impossible because $3$ does not divide $2^k$.
 - $\mathbb{Q}$ is $n$-divisible for every $n \ge 1$: $x = n \cdot (x/n)$.
 
-So $\mathbb{Z}$ differs from the other two in $2$-divisibility, and $\mathbb{Z}[1/2]$ differs from $\mathbb{Q}$ in $3$-divisibility. The disguise is complete here: the three groups agree on everything that can be counted, and the invariant that separates them is a property that had to be invented for the purpose. Exercise 16 pursues it.
+So $\mathbb{Z}$ differs from the other two in $2$-divisibility, and $\mathbb{Z}[1/2]$ differs from $\mathbb{Q}$ in $3$-divisibility. The disguise is complete here: the three groups agree on the standard counts. Divisibility can also be expressed as a count by testing whether the index $[G:nG]$ is $1$. Exercise 16 pursues it.
 
 ## Where it fails
 
-<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-a-property-of-the-description check=script -->
+<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-a-property-of-the-description check=attacked,script -->
 **False: "two permutation groups that act differently are different groups."**
 
 *The claim.* Let $H$ and $K$ be subgroups of $S_n$. If the elements of $H$ and of $K$ move different numbers of points, or one of them acts transitively on $\lbrace 1, \dots, n \rbrace$ and the other does not, then $H \not\cong K$.
@@ -235,9 +235,9 @@ So $\mathbb{Z}$ differs from the other two in $2$-divisibility, and $\mathbb{Z}[
 
 The same mistake with a chosen subgroup: in $C_4 \times C_2$ the subgroups $N_1 = \langle (2, 0) \rangle$ and $N_2 = \langle (0, 1) \rangle$ are both of order $2$, yet $(C_4 \times C_2)/N_1 \cong C_2 \times C_2$ and $(C_4 \times C_2)/N_2 \cong C_4$. "The quotient by a subgroup of order $2$" is not an invariant of the group. No group of order less than $8$ has two normal subgroups of the same order with non-isomorphic quotients; this is checked over the list of [[grp.classification.order-up-to-7]].
 
-*The step that breaks.* An invariant must be defined from the multiplication of the group alone. "The number of points moved" is defined from the action on $\lbrace 1, \dots, n \rbrace$, which is extra structure: an abstract isomorphism $H \to K$ need not come from a relabelling of the points, so it need not respect it. Conjugation in $S_n$ does respect it, which is why the same quantity correctly separates *conjugacy classes* ([[tech.separate-conjugates-by-an-invariant]]). In the second witness, "the quotient by $N$" depends on which $N$ is chosen; it becomes an invariant only when $N$ is singled out by the multiplication, as the centre or the derived subgroup is.
+*The step that breaks.* An invariant must be defined from the multiplication of the group alone. "The number of points moved" is defined from the action on $\lbrace 1, \dots, n \rbrace$, which is extra structure: an abstract isomorphism $H \to K$ need not come from a relabelling of the points, so it need not respect it. Conjugation in $S_n$ does respect it, which is why the same quantity correctly separates *conjugacy classes* ([[tech.separate-conjugates-by-an-invariant]]). In the second witness, "the quotient by $N$" depends on which $N$ is chosen; one way to obtain an invariant is to choose a subgroup that every isomorphism carries to the corresponding subgroup, such as the centre or the derived subgroup.
 
-<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-many-agreeing-invariants check=script -->
+<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-many-agreeing-invariants check=attacked,script -->
 **False: "if many invariants agree, the groups are isomorphic."**
 
 *The claim.* If two finite groups have the same order, isomorphic centres, isomorphic quotients by the centre, isomorphic abelianisations, the same number of conjugacy classes with the same sizes, and the same number of normal subgroups of each order, then they are isomorphic.
@@ -248,9 +248,9 @@ The same mistake with a chosen subgroup: in $C_4 \times C_2$ the subgroups $N_1 
 
 *This is the smallest witness.* Two non-isomorphic groups with isomorphic abelianisations cannot both be abelian, since then each is its own abelianisation. And they cannot be one abelian and one not, because a non-abelian group $H$ has $|H^{\mathrm{ab}}| < |H|$ while an abelian $G$ of the same order has $|G^{\mathrm{ab}}| = |G|$. So both are non-abelian. Below order $8$ the only non-abelian group is $S_3$ ([[grp.classification.order-up-to-7]]), so there is no pair below order $8$.
 
-*The step that breaks.* An invariant proves only "different". However long the list of agreeing invariants, the conclusion "isomorphic" needs either an isomorphism or an invariant known to be complete on a family containing both groups. No finite list of the counts used here is complete on all finite groups: for the order statistics alone the smallest failure is at order $16$ ([[grp.classification.false-order-statistics-complete]]).
+*The step that breaks.* An invariant proves only "different". However long the list of agreeing invariants, the conclusion "isomorphic" needs either an isomorphism or an invariant known to be complete on a family containing both groups. Even the full order statistics are incomplete on finite groups. Their smallest failure is at order $16$ ([[grp.classification.false-order-statistics-complete]]).
 
-<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup check=none -->
+<!-- unit: kind=false-statement id=tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup check=attacked -->
 **False: "a group is never isomorphic to a proper subgroup of itself."**
 
 *The claim.* If $H$ is a subgroup of $G$ and $H \ne G$, then $H \not\cong G$.
@@ -283,7 +283,7 @@ The same mistake with a chosen subgroup: in $C_4 \times C_2$ the subgroups $N_1 
 
 Sixteen exercises. Some are solved by the move of this lesson and some are not; deciding which is part of each exercise.
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** Sort the following additive groups into isomorphism classes:
 
 $$\mathbb{Z}/2 \times \mathbb{Z}/12, \qquad \mathbb{Z}/4 \times \mathbb{Z}/6, \qquad \mathbb{Z}/24, \qquad \mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/6 .$$
@@ -307,7 +307,7 @@ $$\mathbb{Z}/2 \times \mathbb{Z}/12 \cong \mathbb{Z}/2 \times \mathbb{Z}/4 \time
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.02 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.02 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 2.** True or false: the additive group $\mathbb{Z}$ of integers is isomorphic to the additive group $3\mathbb{Z}$ of multiples of $3$.
 
 <details>
@@ -325,7 +325,7 @@ Let $f \colon \mathbb{Z} \to 3\mathbb{Z}$, $f(n) = 3n$. Then $f(m + n) = 3m + 3n
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.03 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.03 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 3.** The following proof that $S_4$ and $A_4 \times C_2$ are not isomorphic has one step missing. Supply it.
 
 1. Suppose that $\varphi \colon S_4 \to A_4 \times C_2$ is an isomorphism.
@@ -353,7 +353,7 @@ The argument works in $S_n$ for every $n \ge 3$, which is what is needed to choo
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** A group $G$ of order $12$ has exactly seven elements of order $2$. Which group is it, up to isomorphism?
 
 <details>
@@ -379,7 +379,7 @@ Only $D_6$ has seven, so $G \cong D_6$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.05 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.05 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 5.** The groups
 
 $$G = \langle a, x \mid a^6,\ x^2,\ x a x^{-1} a \rangle, \qquad H = \langle a, x \mid a^6,\ x^2 a^{-3},\ x a x^{-1} a \rangle$$
@@ -407,7 +407,7 @@ $C_2 \times C_2$ has three involutions and $C_4$ has one, so $G^{\mathrm{ab}} \n
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.06 form=example-hunt marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.06 form=example-hunt marking=rule level=1 check=attacked -->
 **Exercise 6.** Find a finite group with exactly two elements of order $2$, or show that none exists.
 
 <details>
@@ -427,7 +427,7 @@ If $|G|$ is odd, $G$ has no element of order $2$ at all, because the order of an
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.07 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.07 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 7.** The following argument claims to show that $S_4$ and $SL_2(\mathbb{F}_3)$ are not isomorphic. Exactly one step is wrong. Which one, and why? Is the conclusion true?
 
 1. An isomorphism preserves the order of each element, so isomorphic groups have equally many elements of order $3$.
@@ -443,7 +443,7 @@ If $|G|$ is odd, $G$ has no element of order $2$ at all, because the order of an
 
 **Answer.** Step 4 is wrong. The conclusion is true.
 
-A matrix $g$ with $g - I$ nilpotent is *conjugate* to an upper unitriangular matrix, not necessarily equal to one. For instance $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ is lower triangular, has determinant $1$, and has order $3$. In fact $SL_2(\mathbb{F}_3)$ has $8$ elements of order $3$: they are the matrices other than $I$ with characteristic polynomial $(t - 1)^2$, that is, with trace $2$ and determinant $1$. So the two counts agree and the argument, repaired, proves nothing.
+A matrix $g$ with $g - I$ nilpotent is *conjugate* to an upper unitriangular matrix, not necessarily equal to one. For instance $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ is lower triangular, has determinant $1$, and has order $3$. In fact $SL_2(\mathbb{F}_3)$ has $8$ elements of order $3$: they are the matrices other than $I$ with characteristic polynomial $(t - 1)^2$, that is, with trace $2$ and determinant $1$. To count them, put $u = g-I$. A nonzero such $u$ has rank one and $\operatorname{im}(u)=\ker(u)$, a line in $\mathbb{F}_3^2$. For any of the four lines $L$, there are exactly two nonzero maps $\mathbb{F}_3^2/L \to L$. Each gives one $u$, and $I+u$ has determinant $1$ and order $3$. So the two counts agree and the argument, repaired, proves nothing.
 
 The conclusion is still true, by a different invariant. The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$, while the centre of $S_4$ is trivial (Exercise 3). Or: $S_4$ has $9$ involutions and $SL_2(\mathbb{F}_3)$ has $1$.
 
@@ -453,7 +453,7 @@ The conclusion is still true, by a different invariant. The centre of $SL_2(\mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.08 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.08 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 8.** True or false: the group $G = \langle a, b \mid a^2,\ b^3,\ (ab)^5 \rangle$ is trivial.
 
 <details>
@@ -463,7 +463,7 @@ The conclusion is still true, by a different invariant. The centre of $SL_2(\mat
 
 **Answer.** False.
 
-*The abelianisation agrees.* Additively: $2a = 0$, $3b = 0$, $5a + 5b = 0$. From the first two, $5a = a$ and $5b = 2b$, so the third reads $a + 2b = 0$, that is, $a = -2b = b$ (as $3b = 0$). Then $2b = 2a = 0$ and $3b = 0$ give $b = 0$, and so $a = 0$. So $G^{\mathrm{ab}}$ is trivial, and no abelian group tells $G$ from the trivial group.
+*The abelianisation agrees.* Additively: $2a = 0$, $3b = 0$, $5a + 5b = 0$. From the first two, $5a = a$ and $5b = 2b$, so the third reads $a + 2b = 0$, that is, $a = -2b = b$ (as $3b = 0$). Then $2b = 2a = 0$ and $3b = 0$ give $b = 0$, and so $a = 0$. So $G^{\mathrm{ab}}$ is trivial, and every homomorphism from $G$ to an abelian group factors through this trivial quotient.
 
 *A non-abelian model.* In $A_5$ take $\alpha = (1\,2)(3\,4)$ and $\beta = (1\,3\,5)$. Then $\alpha^2 = e$ and $\beta^3 = e$. Composing right to left, $\alpha\beta$ sends $1 \mapsto 3 \mapsto 4$, $4 \mapsto 4 \mapsto 3$, $3 \mapsto 5 \mapsto 5$, $5 \mapsto 1 \mapsto 2$ and $2 \mapsto 2 \mapsto 1$, so $\alpha\beta = (1\,4\,3\,5\,2)$, a $5$-cycle, and $(\alpha\beta)^5 = e$. All three relators hold, so by [[grp.free.von-dyck]] there is a homomorphism $G \to A_5$ with $a \mapsto \alpha$ and $b \mapsto \beta$. Its image contains $\alpha \ne e$, so $G$ is not trivial. (In fact $\alpha$ and $\beta$ generate $A_5$ and $G \cong A_5$, [[grp.free.polyhedral-presentations]].)
 
@@ -473,7 +473,7 @@ The conclusion is still true, by a different invariant. The centre of $SL_2(\mat
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** The lines below, put in the right order, prove that the additive groups $\mathbb{Z}^2$ and $\mathbb{Z}^3$ are not isomorphic. Two lines do not belong. Give the order and name the two lines.
 
 - A. Suppose that $\varphi \colon \mathbb{Z}^2 \to \mathbb{Z}^3$ is an isomorphism.
@@ -501,7 +501,7 @@ Line F does not belong: a proper subgroup isomorphic to $\mathbb{Z}^2$ says noth
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.10 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.10 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 10.** The group $R$ of rotations of a cube has $24$ elements. Is it isomorphic to $S_4$?
 
 <details>
@@ -529,7 +529,7 @@ So $\pi$ is an isomorphism $R \cong S_4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.11 form=true-false marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.11 form=true-false marking=rule level=1 check=attacked,script -->
 **Exercise 11.** In $S_6$, let $H = \langle (1\,2) \rangle$ and $K = \langle (1\,2)(3\,4)(5\,6) \rangle$. True or false: (a) $H \cong K$; (b) $H$ and $K$ are conjugate in $S_6$.
 
 <details>
@@ -549,7 +549,7 @@ So $\pi$ is an isomorphism $R \cong S_4$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.12 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.12 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 12.** Is $Q_8$ isomorphic to a semidirect product $C_4 \rtimes C_2$?
 
 <details>
@@ -571,7 +571,7 @@ Route 1 needed the list of semidirect products and a count in each. Route 2 need
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.13 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.13 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Show that $GL_2(\mathbb{F}_3)$ and $S_4 \times C_2$ are not isomorphic.
 
 <details>
@@ -599,7 +599,7 @@ Since $13 \ne 19$, the groups are not isomorphic.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.14 form=true-false marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.14 form=true-false marking=rule level=3 check=attacked -->
 **Exercise 14.** Let $F$ be the free group on $a$ and $b$. True or false: $F$ has a subgroup of index $2$ that is isomorphic to $F$.
 
 <details>
@@ -619,7 +619,7 @@ The finite index matters. The subgroup $L = \langle a^2, b \rangle$ is proper (t
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.15 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.15 form=explore marking=judged level=3 check=attacked -->
 **Exercise 15.** For a finite group $G$ let $c(G)$ be the number of ordered pairs $(x, y)$ of elements of $G$ with $xy = yx$.
 
 (a) Is $c$ an isomorphism invariant?
@@ -641,7 +641,7 @@ The finite index matters. The subgroup $L = \langle a^2, b \rangle$ is proper (t
 
 The class counts used: $D_4$ and $Q_8$ each have $5$ classes, of sizes $1, 1, 2, 2, 2$; $A_4$ has $4$, of sizes $1, 3, 4, 4$; $D_6$ has $6$, of sizes $1, 1, 2, 2, 3, 3$; $\mathrm{Dic}_3$ has $6$, of sizes $1, 1, 2, 2, 3, 3$.
 
-**(c)** $c(G) = |G| \cdot k(G)$. Count the commuting pairs by their first entry: for fixed $x$ the $y$ with $xy = yx$ form the centraliser $C_G(x)$, so $c(G) = \sum_{x \in G} |C_G(x)|$. By [[grp.actions.orbit-stabiliser]] applied to conjugation, $|C_G(x)| = |G| / |\mathrm{cl}(x)|$, where $\mathrm{cl}(x)$ is the conjugacy class of $x$. Grouping the sum by classes, each class $\mathrm{cl}$ contributes $|\mathrm{cl}| \cdot |G| / |\mathrm{cl}| = |G|$, so the sum is $|G| \cdot k(G)$. This explains (b): $c$ carries exactly the information of the order and the number of classes, and the pairs it fails to separate have equally many classes.
+**(c)** $c(G) = |G| \cdot k(G)$. Count the commuting pairs by their first entry: for fixed $x$ the $y$ with $xy = yx$ form the centraliser $C_G(x)$, so $c(G) = \sum_{x \in G} |C_G(x)|$. By [[grp.actions.orbit-stabiliser]] applied to conjugation, $|C_G(x)| = |G| / |\mathrm{cl}(x)|$, where $\mathrm{cl}(x)$ is the conjugacy class of $x$. Grouping the sum by classes, each class $\mathrm{cl}$ contributes $|\mathrm{cl}| \cdot |G| / |\mathrm{cl}| = |G|$, so the sum is $|G| \cdot k(G)$. This explains (b): at a fixed order, $c$ carries exactly the information of the class count, and the pairs it fails to separate have equally many classes.
 
 **(d)** At most $5/8$. Let $G$ be non-abelian, with centre $Z$. Then $G/Z$ is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]), so $[G : Z] \ge 4$, since a group of order $2$ or $3$ is cyclic. For $x \in Z$, $|C_G(x)| = |G|$. For $x \notin Z$, $C_G(x)$ is a proper subgroup, so $|C_G(x)| \le |G|/2$ ([[grp.cosets.lagrange]]). Hence
 
@@ -657,13 +657,13 @@ The bound is attained by $D_4$ and $Q_8$: $40/64 = 5/8$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.16 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.tech.distinguish-by-an-invariant.16 form=prove marking=judged level=4 check=attacked -->
 **Exercise 16.** For a positive integer $m$ let $\mathbb{Z}[1/m] = \lbrace a/m^k : a \in \mathbb{Z},\ k \ge 0 \rbrace$, a subgroup of the rationals under addition. Prove that $\mathbb{Z}[1/m] \cong \mathbb{Z}[1/n]$ if and only if $m$ and $n$ have the same prime divisors.
 
 <details>
 <summary>Solution</summary>
 
-*How the choice could be made.* An "if and only if" about isomorphism has two halves of opposite kinds. "If" needs an isomorphism, and here the groups may turn out to be equal as sets. "Only if" needs an invariant, and every count fails for these groups (as in the last worked instance), so an invariant has to be made: which primes $p$ divide every element.
+*How the choice could be made.* An "if and only if" about isomorphism has two halves of opposite kinds. "If" needs an isomorphism, and here the groups may turn out to be equal as sets. "Only if" needs an invariant, and the standard counts agree for these groups (as in the last worked instance), so an invariant has to be made: which primes $p$ divide every element.
 
 For a group $G$ written additively, let $P(G)$ be the set of primes $p$ with $pG = G$, that is, such that every element of $G$ is $p$ times some element. As in the last worked instance, an isomorphism $\varphi \colon G \to H$ carries $pG$ onto $pH$, so $P$ is an invariant.
 
@@ -704,12 +704,19 @@ The move is [[tech.distinguish-by-an-invariant]] in the registry. Places where i
 
 ## Check record
 
-**State.** This lesson has been written and scripted. It has not been attacked: no second agent has re-derived its arguments, and the front matter records no objections for that reason. No unit is marked `attacked`. Nothing here has been read by a mathematician.
+**Attack, 10 December 2026.** The mathematical review re-derived the group comparisons, the cube action and the commuting-pair bound. [SageMath checks](../audit/cas/sage/technique-distinguish-invariant.py) recompute matrix-group orders and counts, Smith forms of abelianisation relation matrices, and the commuting-pair census.
+
+- The matrix count in Problem 2 uses determinant one and the presence of the negative identity. The real-number example now handles all finite orders.
+- The claims about agreement of invariants now specify completeness and the particular counts under comparison. In the fraction groups, divisibility can itself be detected by an index.
+- In the quotient counterexample, choosing a subgroup respected by isomorphisms is a sufficient way to obtain an invariant.
+- Exercise 7 now derives the eight elements of order three by counting nonzero square-zero maps with a given image and kernel line.
+- Exercise 8 states exactly what the trivial abelianisation implies about maps to abelian groups.
+- Exercise 15 gives the equivalence between commuting-pair counts and class counts at a fixed group order.
 
 **Script.** `checks/distinguish-by-an-invariant.py` runs in about a second and prints one line for each unit it checks. It builds each finite group concretely (permutations, matrices over $\mathbb{F}_2$, $\mathbb{F}_3$ and over the ring $\mathbb{Z}[\zeta]$ with $\zeta^2 = \zeta - 1$, residues, pairs) and computes every invariant by brute force from the multiplication: order statistics, centres, derived subgroups, quotients, conjugacy classes, subgroups of a given order. Where the lesson says two groups are isomorphic, the script finds an explicit isomorphism and checks it on every pair of elements; where it says they are not, it confirms that the search finds none as well as checking the invariant used. Orders of presented groups are checked by coset enumeration in `sympy`; abelianisations of presentations on two generators are computed from the invariant factors of the relation matrix.
 
 **Units marked `script`.** Every concrete claim in the unit is asserted: [[tech.distinguish-by-an-invariant.eg-unit-groups-of-order-8]], [[tech.distinguish-by-an-invariant.eg-three-groups-of-order-24]], [[tech.distinguish-by-an-invariant.eg-two-presentations]], [[tech.distinguish-by-an-invariant.false-a-property-of-the-description]] (including the minimality claims over $S_3$ and over the groups of order at most $7$, taken from the list in [[grp.classification.order-up-to-7]]), [[tech.distinguish-by-an-invariant.false-many-agreeing-invariants]] (including the check that below order $8$ isomorphic abelianisations force isomorphism, over the same list), and Exercises 1, 3, 4, 5, 7, 8, 10, 11, 12 and 13. The three opening problems and the computations under "Near techniques" are not units; their concrete claims are asserted too (for Problem 2, that the matrix group $M$ has $12$ elements, one involution, and is isomorphic to $\mathrm{Dic}_3$).
 
-**Units marked `none`.** [[tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations]], [[tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions]], [[tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup]], and Exercises 2, 9, 14 and 16 are about infinite groups and are not checked by the script. Exercise 6 is a claim about all finite groups; the script checks it only on the ten groups of orders $8$ and $12$, through their involution counts. Exercise 15 makes general claims; the script checks the values of $c(G)$ and $k(G)$ for the ten groups of orders $8$ and $12$ and for $S_3$ and $S_4$, and the identity $c(G) = |G| \cdot k(G)$ on each, but not the general proof or the bound in (d).
+**Limits of the original script.** [[tech.distinguish-by-an-invariant.eg-real-numbers-under-two-operations]], [[tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions]], [[tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup]], and Exercises 2, 9, 14 and 16 are about infinite groups and are not checked by the script. Exercise 6 is a claim about all finite groups; the script checks it only on the ten groups of orders $8$ and $12$, through their involution counts. Exercise 15 makes general claims; the script checks the values of $c(G)$ and $k(G)$ for the ten groups of orders $8$ and $12$ and for $S_3$ and $S_4$, and the identity $c(G) = |G| \cdot k(G)$ on each, but not the general proof or the bound in (d).
 
 **Not checked.** The geometric descriptions (the rotations of the tetrahedron in Problem 2, of the cube in Exercise 10) are checked only through models: $A_4$ for the tetrahedron, and for the cube the $24$ signed permutation matrices of determinant $1$, whose action on the four diagonals the script confirms to be an isomorphism onto $S_4$. The remarks on $\mathbb{R}$ and $\mathbb{R}^2$ under "The cue" use a basis of $\mathbb{R}$ over $\mathbb{Q}$ and are not checked.

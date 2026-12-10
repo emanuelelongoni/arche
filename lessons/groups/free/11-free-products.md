@@ -82,7 +82,7 @@ connections:
     reason: The ping-pong lemma verifies the hypothesis of statement 5 (no non-empty reduced sequence has value e) by following a point through the terms of the sequence.
 checks:
   scripts: [checks/free_products.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 5, open: 0, note: "Mathematical audit and SageMath checks of finite quotient census and dihedral kernels."}
 ---
 
 # The free product, its normal form and its universal property
@@ -91,7 +91,7 @@ Throughout, $(G_i)_{i \in I}$ is a family of groups indexed by a set $I$; the id
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.free.pair-commuting-pairs-and-all-pairs check=script -->
+<!-- unit: kind=pair id=grp.free.pair-commuting-pairs-and-all-pairs check=attacked,script -->
 **Two groups built from two elements of order two, and the pairs each one receives.**
 
 Let $K$ be a group. A homomorphism from $C_2 = \lbrace e, s \rbrace$ to $K$ is the choice of an element $x \in K$ with $x^2 = e$, the image of $s$. So a pair of homomorphisms, one from $C_2 = \lbrace e, s \rbrace$ and one from a second copy $C_2 = \lbrace e, t \rbrace$, is a pair $(x, y)$ of elements of $K$ with $x^2 = y^2 = e$. Call it a *pair of square roots of $e$ in $K$*.
@@ -113,7 +113,7 @@ A group that receives every pair of homomorphisms out of two given groups, each 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.free.free-product check=none -->
+<!-- unit: kind=definition id=grp.free.free-product check=attacked -->
 **Definition (free product; sequences, reduced sequences, the group $\ast_{i} G_i$).** Let $(G_i)_{i \in I}$ be a family of groups.
 
 *The universal property.* A *free product* of the family is a group $P$ together with homomorphisms $j_i \colon G_i \to P$, one for each $i \in I$, such that: for every group $K$ and every family of homomorphisms $f_i \colon G_i \to K$, $i \in I$, there is exactly one homomorphism $f \colon P \to K$ with $f \circ j_i = f_i$ for every $i \in I$. The homomorphisms $j_i$ are the *canonical maps*, and $f$ is the homomorphism *induced by* the $f_i$. For two groups: a free product of $G$ and $H$ is a group $P$ with homomorphisms $j_G \colon G \to P$ and $j_H \colon H \to P$ through which every pair of homomorphisms $f_G \colon G \to K$, $f_H \colon H \to K$ factors, by exactly one $f \colon P \to K$.
@@ -133,7 +133,7 @@ $$u \cdot v = \rho(uv),$$
 
 together with the maps $\iota_i \colon G_i \to \ast_{i}\, G_i$ given by $\iota_i(g) = [(i, g)]$ for $g \ne e$ and $\iota_i(e) = [\,]$. For two groups it is written $G \ast H$, with $\iota_G$ and $\iota_H$. That it is a group and a free product of the family is [[grp.free.free-product-normal-form]]. Since every free product of the family is isomorphic to it in exactly one way that respects the canonical maps ([[grp.free.free-product-unique]]), "the free product" is used for any of them.
 
-<!-- unit: kind=theorem id=grp.free.free-product-unique check=none -->
+<!-- unit: kind=theorem id=grp.free.free-product-unique check=attacked -->
 **Theorem (a free product is determined by its universal property).** Let $(P, (j_i))$ and $(P', (j'_i))$ be free products of the same family $(G_i)_{i \in I}$.
 
 1. There is exactly one homomorphism $\theta \colon P \to P'$ with $\theta \circ j_i = j'_i$ for every $i$, and it is an isomorphism.
@@ -141,7 +141,7 @@ together with the maps $\iota_i \colon G_i \to \ast_{i}\, G_i$ given by $\iota_i
 
 Both statements use both halves of the universal property, existence and uniqueness. Neither uses reduced sequences.
 
-<!-- unit: kind=theorem id=grp.free.free-product-normal-form check=none -->
+<!-- unit: kind=theorem id=grp.free.free-product-normal-form check=attacked -->
 **Theorem (the normal form theorem for free products).** Let $(G_i)_{i \in I}$ be a family of groups.
 
 1. *(Unique reduced form.)* Every sequence $w$ rewrites to exactly one reduced sequence: there is a reduced $r$ with $w \to^\ast r$, and if $w \to^\ast r_1$ and $w \to^\ast r_2$ with $r_1, r_2$ reduced then $r_1 = r_2$. This $r$ is the *reduced form* $\rho(w)$. It does not depend on the order in which steps are made.
@@ -160,7 +160,7 @@ in exactly one way. For two groups, identifying $G$ and $H$ with their images: e
 
 Condition (b) for sequences of length $1$ says that each $f_i$ is injective. Conditions (a) and (b) for length $1$ are not enough: [[grp.free.false-trivial-intersection-and-generation-suffice]].
 
-<!-- unit: kind=theorem id=grp.free.free-product-presentation check=none -->
+<!-- unit: kind=theorem id=grp.free.free-product-presentation check=attacked -->
 **Theorem (a presentation of a free product).** Let $(X_i)_{i \in I}$ be pairwise disjoint sets, let $R_i$ be a set of words in $X_i$ for each $i$, and put $G_i = \langle X_i \mid R_i \rangle$. Let
 
 $$P = \Big\langle \bigcup_{i} X_i \ \Big|\ \bigcup_{i} R_i \Big\rangle .$$
@@ -173,7 +173,7 @@ Consequences:
 - (b) $C_m \ast C_n \cong \langle a, b \mid a^m, b^n \rangle$ for $m, n \ge 1$, and $C_m \ast \mathbb{Z} \cong \langle a, b \mid a^m \rangle$.
 - (c) Every family of groups has a free product, by a proof that uses no normal form: each group has a presentation ([[grp.free.every-group-a-quotient]]), and the sets of generators can be chosen pairwise disjoint.
 
-<!-- unit: kind=theorem id=grp.free.free-product-factors-embed check=none -->
+<!-- unit: kind=theorem id=grp.free.free-product-factors-embed check=attacked -->
 **Theorem (the factors inside a free product).** Let $(P, j_G, j_H)$ be a free product of two groups $G$ and $H$.
 
 1. *(Retraction.)* There is exactly one homomorphism $r_G \colon P \to G$ with $r_G \circ j_G = \mathrm{id}_G$ and $r_G(j_H(h)) = e$ for all $h \in H$. So $j_G$ is injective and $r_G$ is onto. In $G \ast H$, $r_G$ sends a reduced sequence to the product, in order, of its terms from $G$.
@@ -181,25 +181,25 @@ Consequences:
 3. *(Kernel.)* The kernel of $r_G$ is the normal closure of $j_H(H)$ in $P$ ([[grp.cosets.normal-closure]]). So the quotient of $P$ by the normal closure of $j_H(H)$ is isomorphic to $G$.
 4. *(The direct product.)* There is exactly one homomorphism $\pi \colon P \to G \times H$ with $\pi(j_G(g)) = (g, e)$ and $\pi(j_H(h)) = (e, h)$. It is $\pi(z) = (r_G(z), r_H(z))$, and it is onto. If $g \ne e$ and $h \ne e$, the commutator $j_G(g)\, j_H(h)\, j_G(g)^{-1} j_H(h)^{-1}$ lies in the kernel of $\pi$ and is not $e$; so $\pi$ is injective only if $G$ or $H$ is trivial.
 
-Statements 1 to 3, and all of 4 except "is not $e$", use only the universal property. The same holds, with the same proofs, for each factor of a free product of any family: the retraction onto $G_i$ is induced by the identity of $G_i$ and the trivial homomorphisms on the other factors.
+Statements 1 to 3, and all of 4 except "is not $e$", use only the universal property. The retraction and normal-closure statements hold for each factor of a free product of any family, where the kernel is the normal closure of the images of all the other factors: the retraction onto $G_i$ is induced by the identity of $G_i$ and the trivial homomorphisms on the other factors.
 
-<!-- unit: kind=definition id=grp.free.cyclically-reduced-sequence check=none -->
+<!-- unit: kind=definition id=grp.free.cyclically-reduced-sequence check=attacked -->
 **Definition (cyclically reduced sequence).** A reduced sequence $[a_1, \dots, a_k]$ is *cyclically reduced* if $k \le 1$, or $k \ge 2$ and its first letter $a_1$ and last letter $a_k$ belong to different factors.
 
 With two factors, the letters of a reduced sequence alternate between $G$ and $H$, so a reduced sequence is cyclically reduced exactly when its length is $0$, $1$ or even. Compare cyclically reduced words, [[grp.free.cyclically-reduced-word]]: there the last letter must not cancel the first; here it must not even combine with it.
 
-<!-- unit: kind=theorem id=grp.free.torsion-in-free-products check=none -->
+<!-- unit: kind=theorem id=grp.free.torsion-in-free-products check=attacked -->
 **Theorem (elements of finite order in a free product).** Let $P = \ast_{i \in I}\, G_i$.
 
 1. Every element $w$ of $P$ is conjugate to a cyclically reduced sequence: $w = u \cdot c \cdot u^{-1}$ with $c$ cyclically reduced and no longer than $w$.
 2. If $c$ is cyclically reduced of length $k \ge 2$ then, for every $n \ge 1$, the power $c^n$ is the concatenation of $n$ copies of $c$, a reduced sequence of length $nk$. So $c$ has infinite order.
-3. An element of $P$ has finite order if and only if it is conjugate to $\iota_i(g)$ for some $i \in I$ and some $g \in G_i$ of finite order; its order is then the order of $g$.
+3. A non-identity element of $P$ has finite order if and only if it is conjugate to $\iota_i(g)$ for some $i \in I$ and some non-identity $g \in G_i$ of finite order; its order is then the order of $g$. The identity has order $1$, including for the empty family.
 4. If $i \ne j$, $g \in G_i$, $h \in G_j$ and $g \ne e \ne h$, then $\iota_i(g)\, \iota_j(h)$ has infinite order. So if at least two of the groups $G_i$ are not trivial, $P$ is infinite.
 5. If at least two of the groups $G_i$ are not trivial, the centre of $P$ is trivial.
 
 For two groups: an element of finite order in $G \ast H$ is conjugate to an element of $G$ or of $H$; if $G$ and $H$ are not trivial then $gh$ has infinite order whenever $g \ne e \ne h$, and $G \ast H$ is infinite with trivial centre.
 
-<!-- unit: kind=theorem id=grp.free.infinite-dihedral-as-free-product check=none -->
+<!-- unit: kind=theorem id=grp.free.infinite-dihedral-as-free-product check=attacked -->
 **Theorem ($C_2 \ast C_2$ is the infinite dihedral group).** Let $C_2 = \lbrace e, s \rbrace$ and a second copy $C_2 = \lbrace e, t \rbrace$, and let $P = C_2 \ast C_2$; write $s$ and $t$ also for the one-term sequences $[s]$ and $[t]$. Let $D_\infty$ be the group of the maps $\tau_n(x) = x + n$ and $\rho_n(x) = n - x$ of $\mathbb{Z}$, $n \in \mathbb{Z}$, as in [[grp.free.infinite-dihedral-presentation]].
 
 1. The homomorphism $P \to D_\infty$ induced by $s \mapsto \rho_0$ and $t \mapsto \rho_1$ is an isomorphism.
@@ -207,7 +207,7 @@ For two groups: an element of finite order in $G \ast H$ is conjugate to an elem
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity of=grp.free.free-product-unique check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-unique.proof-two-induced-maps-compose-to-the-identity of=grp.free.free-product-unique check=attacked -->
 **Proof that a free product is determined by its universal property.**
 
 *Idea.* Each free product receives the canonical maps of the other. The two induced homomorphisms compose to a map that fixes the canonical maps, and only the identity does that.
@@ -221,7 +221,7 @@ For two groups: an element of finite order in $G \ast H$ is conjugate to an elem
 *Uses.* [[grp.free.free-product]], [[grp.homs.homomorphism]].
 *Packaging.* Direct. It is the argument of [[grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity]] with a family of homomorphisms in place of a map of sets; no second idea is offered, because the statement is about the universal property alone and that is all there is to use.
 
-<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-van-der-waerden-action of=grp.free.free-product-normal-form check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-van-der-waerden-action of=grp.free.free-product-normal-form check=attacked -->
 **Proof A of statements 1 and 2 of the normal form theorem: let each factor act on the reduced sequences.**
 
 *Idea.* Make every group $G_i$ act on the set of reduced sequences: an element multiplies into the first term if that term is from $G_i$, and is put in front otherwise. Then a sequence $w$ gives a permutation $\sigma_w$, the composite of the permutations of its letters. Steps do not change $\sigma_w$, and a reduced sequence $r$ can be read off from its permutation, as $\sigma_r([\,]) = r$. So the reduced sequence below $w$ is $\sigma_w([\,])$, whatever steps were taken.
@@ -248,7 +248,7 @@ by the associative law and the identity law of $G_i$. So $\sigma_i(g) \circ \sig
 
 *Steps do not change $\sigma_w$.* A step (D) deletes a letter $(i, e)$, and $\sigma_{(i, e)} = \sigma_i(e) = \mathrm{id}$. A step (M) replaces $(i, g), (i, h)$ by $(i, gh)$, and $\sigma_i(g) \circ \sigma_i(h) = \sigma_i(gh)$. So if $w = p\,\alpha\,q$ and the step replaces $\alpha$ by $\alpha'$, then $\sigma_w = \sigma_p \sigma_\alpha \sigma_q = \sigma_p \sigma_{\alpha'} \sigma_q = \sigma_{p \alpha' q}$. By induction on the number of steps, $w \to^\ast v$ implies $\sigma_w = \sigma_v$.
 
-*A reduced sequence carries $[\,]$ to itself.* We show $\sigma_r([\,]) = r$ for $r \in \mathcal{R}$ by induction on the length of $r$. For $r = [\,]$ it holds. Let $r = [a_1]\, r''$ with $a_1 = (i, g)$. Then $r''$ is reduced, being a subword of $r$, and shorter, so $\sigma_{r''}([\,]) = r''$ and $\sigma_r([\,]) = \sigma_i(g)(r'')$. Since $r$ is reduced, $g \ne e$ and $r''$ does not begin with a letter of $G_i$; so $r'' = \langle e; r'' \rangle$ and $\sigma_i(g)(r'') = \langle g; r'' \rangle = [(i, g)]\, r'' = r$.
+*Evaluating a reduced sequence at $[\,]$ recovers the sequence.* We show $\sigma_r([\,]) = r$ for $r \in \mathcal{R}$ by induction on the length of $r$. For $r = [\,]$ it holds. Let $r = [a_1]\, r''$ with $a_1 = (i, g)$. Then $r''$ is reduced, being a subword of $r$, and shorter, so $\sigma_{r''}([\,]) = r''$ and $\sigma_r([\,]) = \sigma_i(g)(r'')$. Since $r$ is reduced, $g \ne e$ and $r''$ does not begin with a letter of $G_i$; so $r'' = \langle e; r'' \rangle$ and $\sigma_i(g)(r'') = \langle g; r'' \rangle = [(i, g)]\, r'' = r$.
 
 *Statement 1.* Every step shortens a sequence by one letter, so from $w$ at most $\ell(w)$ steps can be made in a row, and when no step applies the sequence is reduced: a reduced $r$ with $w \to^\ast r$ exists. If $w \to^\ast r_1$ and $w \to^\ast r_2$ with $r_1, r_2$ reduced, then $\sigma_{r_1} = \sigma_w = \sigma_{r_2}$, so
 
@@ -271,7 +271,7 @@ so $r$ is the product of its terms. Finally, if $u$ and $v$ are reduced and the 
 *Uses.* [[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]]; the group axioms of each $G_i$.
 *Packaging.* Direct: an invariant of steps (the permutation $\sigma_w$) that can be read off a reduced sequence; the step $\sigma_r([\,]) = r$ is an induction on length. The group structure is carried over from a group of permutations ([[tech.act-on-normal-forms]]).
 
-<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-diamond-lemma of=grp.free.free-product-normal-form check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-diamond-lemma of=grp.free.free-product-normal-form check=attacked -->
 **Proof B of statements 1 and 2 of the normal form theorem: two steps can always be rejoined.**
 
 *Idea.* The steps (D) and (M) form a rewriting system in which every chain of steps stops. If two different steps are possible on one sequence, the two results can be brought together again: at once when the steps touch different letters, and by the laws of one factor when they overlap. The confluence lemma then gives one reduced form, and associativity of the product follows because both bracketings of $u \cdot v \cdot w$ are the reduced form of the one sequence $uvw$.
@@ -302,9 +302,9 @@ For $g, h \in G_i$: $\iota_i(g) = \rho([(i, g)])$ whether or not $g = e$, so by 
 
 **Comparing Proofs A and B.** They have different ideas. Proof A finds an invariant: a permutation $\sigma_w$ that steps do not change and from which the reduced sequence can be read. It needs no earlier result, and it gives more than uniqueness: the group of reduced sequences appears as a group of permutations, so its associative law costs nothing. Proof B looks only at the steps. It uses the confluence lemma, and then has to prove the group laws by hand, though each is short. What Proof B shows that A hides is exactly where the group laws of the factors enter: the identity law rejoins a deletion with a merge, and the associative law rejoins two merges. The same two laws are what make $\sigma_i$ an action in Proof A.
 
-Both are the proofs of [[grp.free.reduced-words]] carried from letters to factors. In [[grp.free.reduced-words.proof-van-der-waerden-action]] a letter is put in front or cancels the first letter; here an element of $G_i$ is put in front, combines with the first term, or cancels it, and writing a reduced sequence as $\langle h; r \rangle$ turns the three cases into one multiplication. In [[grp.free.reduced-words.proof-diamond-lemma]] two overlapping deletions give equal words outright; here two overlapping merges give different sequences that need one more step each. Proof B generalises further: the same check of overlaps decides whether any set of rewriting rules has unique irreducible forms. Proof A generalises to free products with a subgroup amalgamated, where a set to act on is still easy to write down; that is outside this lesson.
+Both are the proofs of [[grp.free.reduced-words]] carried from letters to factors. In [[grp.free.reduced-words.proof-van-der-waerden-action]] a letter is put in front or cancels the first letter; here an element of $G_i$ is put in front, combines with the first term, or cancels it, and writing a reduced sequence as $\langle h; r \rangle$ turns the three cases into one multiplication. In [[grp.free.reduced-words.proof-diamond-lemma]] two overlapping deletions give equal words outright; here two overlapping merges give different sequences that need one more step each. Proof B generalises further: for a terminating rewriting system, checking that every overlap can be rejoined proves uniqueness of irreducible forms. Proof A generalises to free products with a subgroup amalgamated, where a set to act on is still easy to write down; that is outside this lesson.
 
-<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-evaluate-sequences of=grp.free.free-product-normal-form check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-normal-form.proof-evaluate-sequences of=grp.free.free-product-normal-form check=attacked -->
 **Proof of statements 3, 4 and 5 of the normal form theorem: evaluate the sequences.**
 
 *Idea.* Send a sequence to the product of the images of its letters. Neither kind of step changes that product, because each $f_i$ is a homomorphism; so evaluating respects the product of reduced sequences. Statements 4 and 5 then follow from the uniqueness of free products.
@@ -326,7 +326,7 @@ It remains to say when $f$ is bijective. Its image is a subgroup of $K$ containi
 *Uses.* Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]], [[grp.homs.injective-iff-trivial-kernel]].
 *Packaging.* Direct: an explicit formula, uniqueness on generators, then transport along the isomorphism of [[grp.free.free-product-unique]]. It follows [[grp.free.universal-property.proof-evaluate-words]] step for step.
 
-<!-- unit: kind=proof id=grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union of=grp.free.free-product-presentation check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union of=grp.free.free-product-presentation check=attacked -->
 **Proof of the presentation theorem: check the universal property of the union.**
 
 *Idea.* By von Dyck's theorem, a homomorphism out of $P$ is a choice of images for all the generators such that all the relators hold; because each relator involves the generators of one $G_i$ only, that is the same as one homomorphism out of each $G_i$.
@@ -348,7 +348,7 @@ For a word $w$ in $X_i$ write $\tilde w$ for its value in $G_i$ and $\bar w$ for
 *Uses.* [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]], [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].
 *Packaging.* Direct: the universal property is verified, and uniqueness of free products does the identification ([[tech.universal-property-uniqueness]]). Only one proof is given. A second would define mutually inverse homomorphisms between $P$ and the group of reduced sequences on generators; it rests on the same two facts (von Dyck's theorem one way, the universal property of the free product the other way), so it is the same idea in other packaging.
 
-<!-- unit: kind=proof id=grp.free.free-product-factors-embed.proof-retract-onto-a-factor of=grp.free.free-product-factors-embed check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-factors-embed.proof-retract-onto-a-factor of=grp.free.free-product-factors-embed check=attacked -->
 **Proof A of the theorem on the factors: map back onto a factor.**
 
 *Idea.* The identity of $G$ and the trivial homomorphism of $H$ are a pair of homomorphisms into $G$, so they combine to a homomorphism $P \to G$ that undoes $j_G$. A map with a left inverse is injective, and everything else is read off from this one homomorphism.
@@ -364,7 +364,7 @@ For a word $w$ in $X_i$ write $\tilde w$ for its value in $G_i$ and $\bar w$ for
 *Uses.* [[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]], [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement 4, [[grp.free.free-product-normal-form]].
 *Packaging.* Direct; each statement is a consequence of the existence and uniqueness of one induced homomorphism ([[tech.retract-onto-a-factor]]).
 
-<!-- unit: kind=proof id=grp.free.free-product-factors-embed.proof-read-off-the-normal-form of=grp.free.free-product-factors-embed check=none -->
+<!-- unit: kind=proof id=grp.free.free-product-factors-embed.proof-read-off-the-normal-form of=grp.free.free-product-factors-embed check=attacked -->
 **Proof B of statements 1 to 3 of the theorem on the factors, in $G \ast H$: read them off the reduced sequences.**
 
 *Idea.* In the group of reduced sequences the factors are the sequences of length at most $1$, and a sequence determines its terms. So injectivity and trivial intersection are visible, and the kernel of $r_G$ can be found by moving the terms from $G$ to the front.
@@ -382,7 +382,7 @@ the bracket is a conjugate of an element of $\iota_H(H)$, so it lies in $N$, and
 
 **Comparing Proofs A and B.** Proof A uses only the universal property, so it applies to a free product however it was obtained, for instance to $\langle X \cup Y \mid R \cup S \rangle$, where it shows that $\langle X \mid R \rangle$ embeds without any normal form for the larger group. It also carries over word for word to other constructions with a universal property of the same shape. Proof B needs the normal form and gives a picture in return: every element is an element of $G$ times a product of conjugates of elements of $H$. Only the normal form can show that an element is *not* the identity, which is why the last claim of statement 4 is beyond Proof A.
 
-<!-- unit: kind=proof id=grp.free.torsion-in-free-products.proof-cyclically-reduce-the-sequence of=grp.free.torsion-in-free-products check=none -->
+<!-- unit: kind=proof id=grp.free.torsion-in-free-products.proof-cyclically-reduce-the-sequence of=grp.free.torsion-in-free-products check=attacked -->
 **Proof of the theorem on elements of finite order: cyclically reduce the sequence.**
 
 *Idea.* If the two ends of a reduced sequence belong to one factor, conjugating by the first term brings them together and shortens the sequence. When that is no longer possible, either the sequence has length at most $1$ and lies in a factor, or its ends belong to different factors, and then its powers are reduced as written and grow in length.
@@ -399,7 +399,7 @@ The second case has no counterpart in a free group: the ends combine without can
 
 *Statement 2.* Let $c = [a_1, \dots, a_k]$ be cyclically reduced with $k \ge 2$. The concatenation of $n$ copies of $c$ has no identity letter; two neighbours inside one copy belong to different factors because $c$ is reduced; and the neighbours at a junction are $a_k, a_1$, which belong to different factors because $c$ is cyclically reduced. So the concatenation is reduced. By statement 2 of [[grp.free.free-product-normal-form]] and induction on $n$, $c^n = c^{n-1} \cdot c$ is this concatenation, of length $nk \ge 2$. It is not the empty sequence, so $c^n \ne e$ for all $n \ge 1$.
 
-*Statement 3.* Let $w = u \cdot c \cdot u^{-1}$ as in statement 1. Then $w^n = u \cdot c^n \cdot u^{-1}$, so $w^n = e$ exactly when $c^n = e$, and $w$ and $c$ have the same order. If $c$ has length at least $2$, the order is infinite by statement 2. If $c = [(i, g)]$ has length $1$, then $c = \iota_i(g)$ has the order of $g$, because $\iota_i$ is an injective homomorphism. If $c = [\,]$ then $w = e = \iota_i(e)$. So $w$ has finite order exactly when it is conjugate to some $\iota_i(g)$ with $g$ of finite order, and the orders agree.
+*Statement 3.* Let $w = u \cdot c \cdot u^{-1}$ as in statement 1. Then $w^n = u \cdot c^n \cdot u^{-1}$, so $w^n = e$ exactly when $c^n = e$, and $w$ and $c$ have the same order. If $c$ has length at least $2$, the order is infinite by statement 2. If $c = [(i, g)]$ has length $1$, then $c = \iota_i(g)$ has the order of $g$, because $\iota_i$ is an injective homomorphism. If $c = [\,]$ then $w=e$ and has order $1$. Thus a non-identity element has finite order exactly when it is conjugate to a non-identity $\iota_i(g)$ with $g$ of finite order, and the orders agree.
 
 *Statement 4.* $\iota_i(g) \cdot \iota_j(h) = [(i, g), (j, h)]$ is reduced, of length $2$, with ends in different factors. By statement 2 it has infinite order, and a group with an element of infinite order is infinite.
 
@@ -408,7 +408,7 @@ The second case has no counterpart in a free group: the ends combine without can
 *Uses.* [[grp.free.free-product-normal-form]], [[grp.free.cyclically-reduced-sequence]].
 *Packaging.* Statement 1 by induction on length; the rest direct ([[tech.cyclically-reduce-first]]). It is the proof [[grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word]] with one new case and one new outcome: a cyclically reduced element of length $1$ can have finite order. Only one proof is given. A second, by letting $P$ act on a tree and showing that a finite subgroup fixes a vertex, needs the tree of a free product, which this lesson does not build; the free-group version of that idea is [[grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree]].
 
-<!-- unit: kind=proof id=grp.free.infinite-dihedral-as-free-product.proof-compare-presentations of=grp.free.infinite-dihedral-as-free-product check=none -->
+<!-- unit: kind=proof id=grp.free.infinite-dihedral-as-free-product.proof-compare-presentations of=grp.free.infinite-dihedral-as-free-product check=attacked -->
 **Proof A of the theorem on $C_2 \ast C_2$: compare presentations.**
 
 *Idea.* $C_2$ is $\langle s \mid s^2 \rangle$. Putting two presentations side by side presents the free product, and $\langle s, t \mid s^2, t^2 \rangle$ is already known to be $D_\infty$.
@@ -420,7 +420,7 @@ The second case has no counterpart in a free group: the ends combine without can
 *Uses.* [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]], [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct: three known isomorphisms composed.
 
-<!-- unit: kind=proof id=grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong of=grp.free.infinite-dihedral-as-free-product check=script -->
+<!-- unit: kind=proof id=grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong of=grp.free.infinite-dihedral-as-free-product check=attacked,script -->
 **Proof B of statement 1: two reflections throw a point back and forth.**
 
 *Idea.* Let $s$ act on the line as $x \mapsto -x$ and $t$ as $x \mapsto 1 - x$. The first sends everything to the right of $\tfrac12$ to the left of $0$; the second sends everything to the left of $0$ to the right of $\tfrac12$. A point between, such as $\tfrac13$, is thrown out by the first letter applied and can never come back while the letters alternate. So no non-empty alternating word acts as the identity.
@@ -445,7 +445,7 @@ So the kernel of $f$ is trivial, $f$ is injective ([[grp.homs.injective-iff-triv
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.free.eg-multiplying-reduced-sequences check=script -->
+<!-- unit: kind=example id=grp.free.eg-multiplying-reduced-sequences check=attacked,script -->
 **Example (multiplying reduced sequences in $C_2 \ast C_3$ and in $\mathbb{Z} \ast C_2$).**
 
 *$C_2 \ast C_3$.* Let $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. A reduced sequence alternates between the letter $a$ and a letter from $\lbrace b, b^2 \rbrace$. There are $1, 3, 4, 6, 8, 12, 16$ reduced sequences of lengths $0, 1, \dots, 6$: after the first term, a term $a$ can be followed in two ways and a term $b$ or $b^2$ in one. Take $u = [a, b, a, b^2]$ and $v = [b, a, b]$. To find $u \cdot v$, concatenate and make steps, here always at the junction:
@@ -460,7 +460,7 @@ $$u \cdot v:\ [x^2, c, x^{-3}, x^3, c, x] \to^\ast [x^2, c, c, x] \to^\ast [x^2,
 
 In $v \cdot u$ one merge, $x \cdot x^2 = x^3$, is made and nothing cancels. The lengths of $u \cdot v$ and $v \cdot u$ are $1$ and $5$: the length of a product is not determined by the lengths of the factors, and $u \cdot v \ne v \cdot u$.
 
-<!-- unit: kind=example id=grp.free.eg-alternating-words-and-symmetries-of-the-integers check=script -->
+<!-- unit: kind=example id=grp.free.eg-alternating-words-and-symmetries-of-the-integers check=attacked,script -->
 **Example ($C_2 \ast C_2$ as alternating words and as symmetries of $\mathbb{Z}$).** With $C_2 = \lbrace e, s \rbrace$ and $C_2 = \lbrace e, t \rbrace$, the only non-identity letters are $s$ and $t$, so there are exactly two reduced sequences of each length $k \ge 1$: the alternating word of length $k$ beginning with $s$ and the one beginning with $t$. Under the isomorphism $s \mapsto \rho_0$, $t \mapsto \rho_1$ of [[grp.free.infinite-dihedral-as-free-product]], where $\rho_n(x) = n - x$ is the reflection of the line in the point $n/2$ and $\tau_n(x) = x + n$:
 
 | Alternating word | Length | Its image |
@@ -470,23 +470,23 @@ In $v \cdot u$ one merge, $x \cdot x^2 = x^3$, is made and nothing cancels. The 
 | $(st)^k s$ | $2k+1$ | $\rho_{-k}$ |
 | $(ts)^k t$ | $2k+1$ | $\rho_{k+1}$ |
 
-So words of even length are translations and words of odd length are reflections; each translation and each reflection of $D_\infty$ appears exactly once. The word $sts$ is the reflection $\rho_{-1}$ in the point $-\tfrac12$: it is the conjugate of $t$, the reflection in $\tfrac12$, by $s$, the reflection in $0$, and $s$ carries $\tfrac12$ to $-\tfrac12$.
+In the first two rows take $k\ge 1$ and include the empty word separately for $\tau_0$. In the last two rows take $k\ge 0$. Thus each translation and each reflection appears exactly once. The word $sts$ is the reflection $\rho_{-1}$ in the point $-\tfrac12$: it is the conjugate of $t$, the reflection in $\tfrac12$, by $s$, the reflection in $0$, and $s$ carries $\tfrac12$ to $-\tfrac12$.
 
 Following the point $\tfrac13$ through the word $ststs$, as in Proof B of that theorem (letters are applied from the right): $\tfrac13 \mapsto -\tfrac13 \mapsto \tfrac43 \mapsto -\tfrac43 \mapsto \tfrac73 \mapsto -\tfrac73$. After each $s$ the point is negative; after each $t$ it is greater than $\tfrac12$.
 
-<!-- unit: kind=example id=grp.free.eg-free-groups-as-free-products check=script -->
+<!-- unit: kind=example id=grp.free.eg-free-groups-as-free-products check=attacked,script -->
 **Example ($\mathbb{Z} \ast \mathbb{Z} = F_2$, and $F_m \ast F_n = F_{m+n}$).** Let the two copies of $\mathbb{Z}$ be $\lbrace x^n \rbrace$ and $\lbrace y^n \rbrace$. A reduced sequence in $\mathbb{Z} \ast \mathbb{Z}$ alternates between non-zero powers of $x$ and non-zero powers of $y$, such as $[x^2, y^{-1}, x]$. Writing each power out as a run of equal letters turns it into the reduced word $x\,x\,y^{-1}x$ of $F(x, y)$, and collecting the runs of a reduced word turns it back. Under this matching the product of reduced sequences is the product of reduced words: a merge $x^m, x^n \mapsto x^{m+n}$ is $\min(|m|, |n|)$ cancellations of inverse pairs when $m$ and $n$ have opposite signs and none when they have the same sign. This is consequence (a) of [[grp.free.free-product-presentation]] seen on normal forms.
 
 In the same way $F(x_1, \dots, x_m) \ast F(y_1, \dots, y_n)$ is free on the $m + n$ symbols together, so $F_m \ast F_n \cong F_{m+n}$. The free product keeps what the direct product loses: $\mathbb{Z} \times \mathbb{Z}$ is abelian and is not a free group ([[grp.free.false-z-squared-is-free]]).
 
-<!-- unit: kind=example id=grp.free.eg-homomorphisms-out-of-c2-c3 check=script -->
+<!-- unit: kind=example id=grp.free.eg-homomorphisms-out-of-c2-c3 check=attacked,script -->
 **Example (homomorphisms from $C_2 \ast C_3$ to $S_3$ and to $C_6$).** Keep $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. A homomorphism out of $C_2 \ast C_3$ into a group $K$ is a pair: an element $x$ with $x^2 = e$ (the image of $a$) and an element $y$ with $y^3 = e$ (the image of $b$). No condition links $x$ and $y$.
 
 *Into $S_3$.* The inclusion $a \mapsto (1\,2)$ and $b \mapsto (1\,2\,3)$ induce $f \colon C_2 \ast C_3 \to S_3$, which is onto because a transposition and a $3$-cycle generate $S_3$. It evaluates sequences: $f([a, b]) = (1\,2)(1\,2\,3) = (2\,3)$ and $f([a, b, a, b^2]) = (1\,2)(1\,2\,3)(1\,2)(1\,3\,2) = (1\,2\,3)$. Since $(2\,3)$ has order $2$, the element $[a, b, a, b] = [a, b]^2$ lies in the kernel of $f$. It is not the identity, and it has infinite order. So $f$ is far from injective: $S_3$ satisfies the extra relation $(ab)^2 = e$, and indeed $S_3 \cong D_3 \cong \langle a, b \mid a^2, b^3, (ab)^2 \rangle$ ([[grp.homs.d3-is-s3]]; [[grp.free.dihedral-presentation]], statement 1, with $n = 3$, $s = a$, $r = b$).
 
 *Into $C_6 = \langle z \rangle$.* The pair $a \mapsto z^3$, $b \mapsto z^2$ induces $f' \colon C_2 \ast C_3 \to C_6$. It is onto, since $f'([a, b]) = z^5$ generates $C_6$. Here $f'([a, b, a, b^2]) = z^{3 + 2 + 3 + 4} = z^{12} = e$: the commutator of $a$ and $b$ is in the kernel, as it must be for an abelian target. The map $f'$ is the map $\pi$ onto $C_2 \times C_3 \cong C_6$ of [[grp.free.free-product-factors-embed]].
 
-<!-- unit: kind=example id=grp.free.eg-finite-order-in-c2-c3 check=script -->
+<!-- unit: kind=example id=grp.free.eg-finite-order-in-c2-c3 check=attacked,script -->
 **Example (the elements of finite order in $C_2 \ast C_3$).** By [[grp.free.torsion-in-free-products]], an element of finite order other than $e$ is a conjugate of $a$ (order $2$) or of $b$ or $b^2$ (order $3$), and every other element except $e$ has infinite order. With two factors, a reduced sequence of even length $\ge 2$ is cyclically reduced, so it has infinite order. A reduced sequence of odd length $\ge 3$ has both ends in the same factor and is not cyclically reduced. In length $3$:
 
 | Sequence | Conjugate by the first term | Order |
@@ -506,7 +506,7 @@ For instance $b^{-1} \cdot [b, a, b] \cdot b = [a, b \cdot b] = [a, b^2]$, cycli
 
 There are infinitely many elements of order $2$ and of order $3$, none of any other finite order except $e$, and no element of order $6$, although $C_2 \times C_3$ has one.
 
-<!-- unit: kind=example id=grp.free.eg-direct-product-is-not-a-free-product check=script -->
+<!-- unit: kind=example id=grp.free.eg-direct-product-is-not-a-free-product check=attacked,script -->
 **Non-example (the direct product with its two inclusions is not a free product).** Let $G$ and $H$ be groups, and consider $G \times H$ with $j_G(g) = (g, e)$ and $j_H(h) = (e, h)$. If a homomorphism $f \colon G \times H \to K$ has $f \circ j_G = f_G$ and $f \circ j_H = f_H$, then for all $g, h$
 
 $$f_G(g)\, f_H(h) = f\big((g, e)(e, h)\big) = f\big((e, h)(g, e)\big) = f_H(h)\, f_G(g) .$$
@@ -515,7 +515,7 @@ So only pairs with commuting images factor through $G \times H$. For $G = \lbrac
 
 If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f = f_G \circ p_G$ is the only homomorphism with $f(g, e) = f_G(g)$. So $G \ast \lbrace e \rbrace \cong G \cong G \times \lbrace e \rbrace$.
 
-<!-- unit: kind=false-statement id=grp.free.false-free-product-of-finite-groups-is-finite check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-free-product-of-finite-groups-is-finite check=attacked,script -->
 **False: "the free product of two finite groups is finite."**
 
 *Why it is tempting.* Direct products, semidirect products and quotients of finite groups are finite, and a free product of $G$ and $H$ is generated by a copy of $G$ and a copy of $H$. For a product of groups of orders $m$ and $n$ one expects order $mn$.
@@ -524,7 +524,7 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 *Where the argument fails.* A group generated by finite subgroups $A$ and $B$ consists of products $a_1 b_1 a_2 b_2 \cdots$ of any length. It is finite of order at most $|A| \cdot |B|$ when every such product can be rewritten as a single $ab$, which needs a rule for moving elements of $B$ past elements of $A$. In a free product there is no such rule. By [[grp.free.torsion-in-free-products]], statement 4, the free product of two non-trivial groups is never finite.
 
-<!-- unit: kind=false-statement id=grp.free.false-finite-order-elements-lie-in-the-factors check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-finite-order-elements-lie-in-the-factors check=attacked,script -->
 **False: "every element of finite order in $G \ast H$ lies in $G$ or in $H$."**
 
 *Why it is tempting.* The elements of $G$ and $H$ of finite order are the visible ones, and a reduced sequence of length at least $2$ looks as if its powers must keep growing.
@@ -533,7 +533,7 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 *Where the argument fails.* Powers of $w$ are reduced as written only when the last and first letters of $w$ belong to different factors. For $[s, t, s]$ they belong to the same factor, and here they cancel. The true statement is [[grp.free.torsion-in-free-products]], statement 3: an element of finite order is *conjugate* to an element of a factor.
 
-<!-- unit: kind=false-statement id=grp.free.false-free-product-is-direct-product check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-free-product-is-direct-product check=attacked,script -->
 **False: "$G \ast H$ is isomorphic to $G \times H$."**
 
 *Why it is tempting.* Both contain a copy of $G$ and a copy of $H$ meeting only in $e$, and both are generated by the two copies. The notations are alike, and for sets the "sum" and the "product" of two finite sets differ only in size.
@@ -542,18 +542,18 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 *Where the argument fails.* In $G \times H$ the two copies commute: $(g, e)(e, h) = (e, h)(g, e)$. In $G \ast H$ they do not: $[g, h] \ne [h, g]$ for $g \ne e \ne h$. The canonical map $\pi \colon G \ast H \to G \times H$ is onto, and its kernel contains every commutator $[g, h, g^{-1}, h^{-1}]$ ([[grp.free.free-product-factors-embed]], statement 4).
 
-*What is true.* If $H$ is trivial then $G \ast H \cong G \cong G \times H$ ([[grp.free.eg-direct-product-is-not-a-free-product]]). If $G$ and $H$ are both non-trivial, then $\pi$ is not injective, and no isomorphism of any kind exists in the following cases, which are proved in this lesson: when $G$ and $H$ are finite (then $G \times H$ is finite and $G \ast H$ is infinite), and when $G$ or $H$ has a non-trivial centre, for instance is abelian (then $G \times H$ has a non-trivial centre, as $Z(G \times H) = Z(G) \times Z(H)$, and $G \ast H$ has trivial centre by [[grp.free.torsion-in-free-products]], statement 5). That $G \ast H \not\cong G \times H$ for *all* non-trivial $G$ and $H$ is also true: a theorem of Baer and Levi says that no group is both a free product of two non-trivial groups and a direct product of two non-trivial groups. It is stated here without proof and is not used.
+*What is true.* If $H$ is trivial then $G \ast H \cong G \cong G \times H$ ([[grp.free.eg-direct-product-is-not-a-free-product]]). If $G$ and $H$ are both non-trivial, then $\pi$ is not injective, and no isomorphism of any kind exists in the following cases, which are proved in this lesson: when $G$ and $H$ are finite (then $G \times H$ is finite and $G \ast H$ is infinite), and when $G$ or $H$ has a non-trivial centre, for instance is abelian (then $G \times H$ has a non-trivial centre, as $Z(G \times H) = Z(G) \times Z(H)$, and $G \ast H$ has trivial centre by [[grp.free.torsion-in-free-products]], statement 5). That $G \ast H \not\cong G \times H$ for *all* non-trivial $G$ and $H$ is also true: [a theorem of Baer and Levi](https://discovery.ucl.ac.uk/id/eprint/1445592/1/U592916.pdf#page=84) says that no group is both a free product of two non-trivial groups and a direct product of two non-trivial groups. It is stated here without proof and is not used.
 
-<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-free-products-are-free-products-of-subgroups check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-subgroups-of-free-products-are-free-products-of-subgroups check=attacked,script -->
 **False: "every subgroup of $G \ast H$ is the free product of a subgroup of $G$ and a subgroup of $H$."**
 
 *Why it is tempting.* Subgroups of free groups are free ([[grp.free.nielsen-schreier]]), so one expects a subgroup of a free product to have the shape of the whole; and the subgroup generated by $A \le G$ and $B \le H$ inside $G \ast H$ really is a free product of $A$ and $B$, by statement 5 of [[grp.free.free-product-normal-form]], since a non-empty reduced sequence with terms in $A$ and $B$ is a non-empty reduced sequence of $G \ast H$.
 
 *Witness.* In $C_2 \ast C_2$ the subgroup $\langle st \rangle$ is infinite cyclic. The subgroups of $C_2$ are $\lbrace e \rbrace$ and $C_2$, so the free products of a subgroup of the first factor and a subgroup of the second are, up to isomorphism, the trivial group, $C_2$ and $C_2 \ast C_2$. The first two are finite, and the third has an element of order $2$; an infinite cyclic group is none of these.
 
-*Where the argument fails.* An element of a subgroup $S$ is a product of terms from $G$ and $H$, but the terms need not lie in $S$: $st \in \langle st \rangle$ while $s, t \notin \langle st \rangle$. So $S$ need not be generated by $S \cap G$ and $S \cap H$. The correct statement is the subgroup theorem of Kurosh: every subgroup of a free product is a free product of a free group and of groups each conjugate to a subgroup of a factor. It is stated here without proof and is not used. In the witness, $\langle st \rangle$ is the free part and no conjugate of a factor contributes.
+*Where the argument fails.* An element of a subgroup $S$ is a product of terms from $G$ and $H$, but the terms need not lie in $S$: $st \in \langle st \rangle$ while $s, t \notin \langle st \rangle$. So $S$ need not be generated by $S \cap G$ and $S \cap H$. The [Kurosh subgroup theorem](https://math.uchicago.edu/~kach/mathematics/theory.pdf#page=19) states: every subgroup of a free product is a free product of a free group and of groups each conjugate to a subgroup of a factor. It is stated here without proof and is not used. In the witness, $\langle st \rangle$ is the free part and no conjugate of a factor contributes.
 
-<!-- unit: kind=false-statement id=grp.free.false-free-product-of-cyclic-groups-is-free check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-free-product-of-cyclic-groups-is-free check=attacked,script -->
 **False: "a free product of cyclic groups is a free group."**
 
 *Why it is tempting.* A free group of rank $n$ is a free product of $n$ cyclic groups ([[grp.free.free-product-presentation]], consequence (a)), and the word "free" appears on both sides.
@@ -562,7 +562,7 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 *Where the argument fails.* Consequence (a) is about *infinite* cyclic groups. A free product of cyclic groups is free exactly when every non-trivial factor is infinite: if some factor is finite and non-trivial, the product has an element of finite order; if not, deleting the trivial factors (which changes nothing, by the universal property) leaves a free product of infinite cyclic groups.
 
-<!-- unit: kind=false-statement id=grp.free.false-trivial-intersection-and-generation-suffice check=script -->
+<!-- unit: kind=false-statement id=grp.free.false-trivial-intersection-and-generation-suffice check=attacked,script -->
 **False: "if a group $K$ is generated by subgroups $A$ and $B$ with $A \cap B = \lbrace e \rbrace$, then $K$, with the two inclusions, is a free product of $A$ and $B$."**
 
 *Why it is tempting.* These are the properties of the factors proved in [[grp.free.free-product-factors-embed]] together with generation, and for direct products a short list of this kind is enough: if $A$ and $B$ generate $K$, meet only in $e$ and are both normal, then $K$ is their internal direct product and is isomorphic to $A \times B$ ([[grp.products.internal-direct-product]]).
@@ -571,7 +571,7 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 *Where the argument fails.* Statement 5 of [[grp.free.free-product-normal-form]] asks that *every* non-empty reduced sequence have a value other than $e$. Trivial intersection and injectivity are that condition for sequences of length $1$ and for the sequences $[x, y]$ of length $2$ (since $xy = e$ would put $x = y^{-1}$ in both subgroups). The sequence $[a, b, a, b]$ of length $4$ has value $\big((1\,2)(1\,2\,3)\big)^2 = (2\,3)^2 = e$.
 
-<!-- unit: kind=false-statement id=grp.free.false-existence-without-uniqueness-defines-the-free-product check=none -->
+<!-- unit: kind=false-statement id=grp.free.false-existence-without-uniqueness-defines-the-free-product check=attacked -->
 **False: "a group $P$ with homomorphisms $j_G$, $j_H$ through which every pair of homomorphisms out of $G$ and $H$ factors in at least one way is a free product of $G$ and $H$."**
 
 *Why it is tempting.* The existence half of the universal property is the half that gets used when a homomorphism is to be built; the uniqueness half looks like a formality.
@@ -584,7 +584,7 @@ If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f 
 
 In the exercises $C_2 \ast C_3$ is written with $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$; $C_2 \ast C_2$ with $\lbrace e, s \rbrace$ and $\lbrace e, t \rbrace$; and $\mathbb{Z} \ast C_2$ with $\mathbb{Z} = \lbrace x^n : n \in \mathbb{Z} \rbrace$ and $C_2 = \lbrace e, c \rbrace$. In $G \ast H$ the elements of $G$ and $H$ are identified with their images, so $g$ also stands for $\iota_G(g)$.
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $C_2 \ast C_3$ let $u = [b, a, b^2, a]$, $v = [a, b^2, a, b]$ and $w = [b, a, b, a, b]$. Find, as reduced sequences: (a) $u \cdot v$; (b) $v \cdot u$; (c) $u^{-1}$; (d) a cyclically reduced sequence $c$ and an element $y$ with $w = y \cdot c \cdot y^{-1}$.
 
 <details>
@@ -606,7 +606,7 @@ In the exercises $C_2 \ast C_3$ is written with $C_2 = \lbrace e, a \rbrace$ and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Find the order of each element.
 
 (a) $[a, b, a]$, (b) $[b, a, b, a, b^2]$, (c) $[b, a, b^2, a, b]$, (d) $[b^2, a, b, a, b^2, a, b]$ in $C_2 \ast C_3$;
@@ -634,11 +634,11 @@ In each case conjugate by the first term until the sequence is cyclically reduce
 
 **Techniques.** [[tech.cyclically-reduce-first]].
 
-**Where else.** Orders of elements of a free group are settled the same way in [[grp.free.free-groups-torsion-free]], where the answer is always "infinite"; deciding conjugacy by cyclic reduction is [[grp.free.conjugacy-in-free-groups]].
+**Where else.** Orders of elements of a free group are settled the same way in [[grp.free.free-groups-torsion-free]], where every non-identity element has infinite order; deciding conjugacy by cyclic reduction is [[grp.free.conjugacy-in-free-groups]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.03 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.03 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 3.** (a) Give a group of order $10$ that is the image of a homomorphism from $C_2 \ast C_2$, with the homomorphism. (b) Give a group of order $9$ that is the image of a homomorphism from $C_2 \ast C_2$, or show that there is none.
 
 <details>
@@ -656,7 +656,7 @@ In each case conjugate by the first term until the sequence is cyclically reduce
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $G$, $H$, $K$ be groups. Prove that $G \ast H \cong H \ast G$ and that $(G \ast H) \ast K \cong G \ast (H \ast K)$, in each case by an isomorphism that is the identity on (the images of) the factors.
 
 <details>
@@ -678,7 +678,7 @@ So $(Q, j_G, j_H, j_K)$ is a free product of the three groups. The same argument
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.05 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.05 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 5.** For each of $K = S_3$, $S_4$, $A_4$: how many homomorphisms are there from $C_2 \ast C_3$ to $K$, and how many of them are onto?
 
 <details>
@@ -702,7 +702,7 @@ A homomorphism $C_2 \ast C_3 \to K$ is a pair $(x, y)$ with $x^2 = e$ and $y^3 =
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.06 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.06 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 6.** Let $G$ and $H$ be groups. Prove: (a) $G \ast H$ is abelian if and only if one of the two groups is trivial and the other is abelian; (b) $G \ast H$ is finite if and only if one of the two groups is trivial and the other is finite.
 
 <details>
@@ -720,7 +720,7 @@ Together: $G \ast H$ is abelian (finite) exactly when one group is trivial and t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.07 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.07 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 7.** Let $G$ and $H$ be groups and let $g \in G$, $g \ne e$. (a) Prove that the centraliser of $g$ in $G \ast H$ is $C_G(g)$: an element of $G \ast H$ commutes with $g$ only if it lies in $G$. (b) Suppose $G$ is non-trivial. Which elements of $G \ast H$ commute with every element of $G$?
 
 <details>
@@ -738,11 +738,11 @@ Both cases contradict $g \cdot w = w \cdot g$. So $w \in G$, and then $w \in C_G
 
 **Techniques.** [[tech.rewrite-to-a-normal-form]]: the two products are compared through their reduced sequences, by first letters and lengths.
 
-**Where else.** Statement 5 of [[grp.free.torsion-in-free-products]] is proved by the same comparison. In a free group the centraliser of a non-identity element is infinite cyclic ([[grp.free.centralisers-cyclic]]); here a centraliser can be any group, since $C_G(g)$ can be. Part (b) shows again that the centre of $G \ast H$ is trivial when both factors are non-trivial: a central element lies in $Z(G)$ and, by symmetry, in $Z(H)$, and $G \cap H = \lbrace e \rbrace$.
+**Where else.** Statement 5 of [[grp.free.torsion-in-free-products]] is proved by the same comparison. In a free group the centraliser of a non-identity element is infinite cyclic ([[grp.free.centralisers-cyclic]]); here the centraliser can be any group with non-trivial centre: take it as $G$ and choose $g$ in $Z(G)\setminus \lbrace e \rbrace$. Every $C_G(g)$ with $g\ne e$ has non-trivial centre, since it contains $g$ in its centre. Part (b) shows again that the centre of $G \ast H$ is trivial when both factors are non-trivial: a central element lies in $Z(G)$ and, by symmetry, in $Z(H)$, and $G \cap H = \lbrace e \rbrace$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.08 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.08 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 8.** In $P = C_2 \ast C_2$: (a) how many conjugacy classes of elements of order $2$ are there? Give a rule that reads the class of such an element from its reduced sequence. (b) How many subgroups of index $2$ are there? Give generators for each.
 
 <details>
@@ -766,7 +766,7 @@ The second and third are themselves isomorphic to $C_2 \ast C_2$. For $\langle t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.09 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.09 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 9.** (a) Give two non-trivial finite groups $G$ and $H$ such that $G \ast H$ has an element of order $6$. (b) Give two groups $G$ and $H$, neither of which has an element of order $6$, such that $G \ast H$ has an element of order $6$, or show that there are none.
 
 <details>
@@ -784,7 +784,7 @@ The second and third are themselves isomorphic to $C_2 \ast C_2$. For $\langle t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** For a finitely generated group $G$ let $d(G)$ be the least number of elements in a generating set ([[grp.free.finitely-generated-group]]). Let $G$ and $H$ be groups. Prove:
 
 (a) if $G$ and $H$ are finitely generated, so is $G \ast H$, and $d(G \ast H) \le d(G) + d(H)$;
@@ -803,7 +803,7 @@ The second and third are themselves isomorphic to $C_2 \ast C_2$. For $\langle t
 
 (d) By (a), applied twice (or by the same argument for three factors), $d \le 3$. For the lower bound, the three homomorphisms $C_2 \to C_2 \times C_2 \times C_2$ onto the three coordinates induce a homomorphism from $C_2 \ast C_2 \ast C_2$ onto $E = C_2 \times C_2 \times C_2$; so $d(E) \le d(C_2 \ast C_2 \ast C_2)$, as in (b). Now $E$ is a vector space of dimension $3$ over the field with two elements, and the subgroup generated by a set of elements of $E$ is its linear span, because the only scalars are $0$ and $1$. A space of dimension $3$ is not spanned by fewer than $3$ vectors. So $d(E) = 3$ and $d(C_2 \ast C_2 \ast C_2) \ge 3$.
 
-*Remark.* In (a) equality always holds: $d(G \ast H) = d(G) + d(H)$. This is a theorem of Grushko; it is stated here without proof and is not used. Part (d) proves one instance by hand. The method of (d) works whenever $G \times H$ needs $d(G) + d(H)$ generators, for instance for elementary abelian $p$-groups for one prime $p$; it gives nothing for $C_2 \ast C_3$, where $C_2 \times C_3$ is cyclic, although $d(C_2 \ast C_3) = 2$ because $C_2 \ast C_3$ is not abelian.
+*Remark.* In (a) equality always holds: $d(G \ast H) = d(G) + d(H)$. This is [Grushko’s theorem](https://www.math.uni-bielefeld.de/~bux/texts/ggt_notes.pdf#page=54); it is stated here without proof and is not used. Part (d) proves one instance by hand. The method of (d) works whenever $G \times H$ needs $d(G) + d(H)$ generators, for instance for elementary abelian $p$-groups for one prime $p$; it gives nothing for $C_2 \ast C_3$, where $C_2 \times C_3$ is cyclic, although $d(C_2 \ast C_3) = 2$ because $C_2 \ast C_3$ is not abelian.
 
 **Techniques.** [[tech.retract-onto-a-factor]] in (b); [[tech.do-linear-algebra-over-fp]] in (d); (c) applies the presentation theorem directly.
 
@@ -811,7 +811,7 @@ The second and third are themselves isomorphic to $C_2 \ast C_2$. For $\langle t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.11 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.11 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 11.** The following paragraph treats one case in a proof that any two steps on a sequence can be rejoined. One sentence is missing. Supply it, with its reason.
 
 > Suppose the sequence has three neighbouring letters $(i, g), (i, h), (i, k)$ of one factor $G_i$, and that one step merges the first two of them and the other step merges the last two. The two results have $(i, gh), (i, k)$ and $(i, g), (i, hk)$ in place of the three letters and agree everywhere else. $\underline{\qquad\qquad\qquad}$ So the two results can be rewritten to a common sequence.
@@ -829,7 +829,7 @@ In the first result $(i, gh)$ and $(i, k)$ are neighbours of the same factor, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.12 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.12 form=prove marking=judged level=2 check=attacked -->
 **Exercise 12.** Let $P = \mathbb{Z} \ast \mathbb{Z}$, and let $x$ and $y$ be the images in $P$ of the generator $1$ of the first and of the second copy of $\mathbb{Z}$. Prove that for every group $K$ and every pair of elements $k_1, k_2 \in K$ there is exactly one homomorphism $f \colon P \to K$ with $f(x) = k_1$ and $f(y) = k_2$. What does this say about $P$?
 
 <details>
@@ -849,7 +849,7 @@ In the first result $(i, gh)$ and $(i, k)$ are neighbours of the same factor, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.13 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.13 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 13.** This exercise studies the groups $Q$ for which there is a homomorphism from $C_2 \ast C_3$ onto $Q$.
 
 (a) Describe these groups without mentioning $C_2 \ast C_3$.
@@ -887,11 +887,11 @@ So the groups of order at most $12$ that occur are $C_1$, $C_2$, $C_3$, $C_6$, $
 
 **Techniques.** [[tech.pin-down-a-map-by-generator-images]] in (a) to (c); [[tech.narrow-the-sylow-count]] and [[tech.let-the-group-act]] (on the Sylow $3$-subgroups) in (d) and (e); [[tech.define-on-generators-and-check-relations]] for order $6$.
 
-**Where else.** Groups generated by an element of order $2$ and one of order $3$ whose product has a given order are the triangle groups of [[grp.free.triangle-presentation]] and [[grp.free.polyhedral-presentations]]: $S_3$, $A_4$, $S_4$, $A_5$ are the cases where the product has order $2, 3, 4, 5$. Acting on the Sylow subgroups to embed a group in a symmetric group is used the same way in [[grp.sylow.simple-embeds-in-alternating]].
+**Where else.** Groups generated by an element of order $2$ and one of order $3$ whose product has a given order are quotients of the corresponding triangle groups of [[grp.free.triangle-presentation]] and [[grp.free.polyhedral-presentations]]: $S_3$, $A_4$, $S_4$, $A_5$ are the cases where the product has order $2, 3, 4, 5$. Acting on the Sylow subgroups to embed a group in a symmetric group is used the same way in [[grp.sylow.simple-embeds-in-alternating]].
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.14 form=find-flaw marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.14 form=find-flaw marking=rule level=2 check=attacked,script -->
 **Exercise 14.** The following argument claims to show that the element $w = [s, t, s]$ of $C_2 \ast C_2$ has infinite order. Exactly one step is wrong. Which, and why?
 
 > (1) The sequence $[s, t, s]$ is reduced, of length $3$.
@@ -915,7 +915,7 @@ The argument is the proof of statement 2 of [[grp.free.torsion-in-free-products]
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.15 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.15 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 15.** Let $(P, j_G, j_H)$ and $(P', j'_G, j'_H)$ both be free products of the groups $G$ and $H$. The lines below, put in the right order, prove that $P \cong P'$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
 
 - **A.** By the same reasoning with the two free products exchanged, there is a homomorphism $\theta' \colon P' \to P$ with $\theta' \circ j'_G = j_G$ and $\theta' \circ j'_H = j_H$.
@@ -943,7 +943,7 @@ Line C is not valid: a homomorphism that is injective on a generating set need n
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.16 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.16 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $\pi \colon G \ast H \to G \times H$ be the homomorphism with $\pi(g) = (g, e)$ for $g \in G$ and $\pi(h) = (e, h)$ for $h \in H$. (a) Prove that the only element of finite order in the kernel of $\pi$ is $e$. (b) Find the kernel of $\pi$ when $G = \lbrace e, s \rbrace$ and $H = \lbrace e, t \rbrace$ have order $2$.
 
 <details>
@@ -961,7 +961,7 @@ For an alternating word $w$ let $m$ and $n$ be its numbers of letters $s$ and $t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let $P = C_2 \ast C_2$ and $r = st$. (a) For every $n \ge 1$, find a subgroup of index $n$ in $P$ that is isomorphic to $P$. (b) Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $P$. Prove that $P/N$ is finite, and that it is a quotient of the dihedral group $D_m$ of order $2m$ for some $m \ge 1$.
 
 <details>
@@ -987,7 +987,7 @@ For an alternating word $w$ let $m$ and $n$ be its numbers of letters $s$ and $t
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.free.free-products.18 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.free.free-products.18 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 18.** True or false? Give a proof or a witness for each.
 
 (a) If $G$ and $H$ are finite groups, then $G \ast H$ is finite.
@@ -1060,7 +1060,7 @@ Exercises 1 and 14 use none of these; each says so in its solution.
 
 ## Check record
 
-Written on 9 December 2026. **Not yet attacked**: no second agent has read this lesson, and no unit is marked `attacked`. The writer's doubts are in `notes/11-free-products.writer.md`.
+**Mathematical audit, 10 December 2026.** Re-derived the normal form and torsion arguments and the exercise solutions. Ran the existing Python check and an independent SageMath census of the small quotients and dihedral kernels. The writer's doubts are in `notes/11-free-products.writer.md`.
 
 **What the script checks.** `checks/free_products.py` runs in a few seconds and recomputes concrete claims; it proves no general statement. It implements sequences over a family of small groups, the two kinds of step, an exhaustive search for all irreducible forms of a sequence, the action $\sigma$ of Proof A, the product, inverse, powers and cyclic reduction of reduced sequences, permutation groups, and an enumeration of the regular permutation actions of $C_2 \ast C_3$ of a given degree. It asserts:
 
@@ -1071,7 +1071,9 @@ Written on 9 December 2026. **Not yet attacked**: no second agent has read this 
 - Exercises 1, 2, 3, 5, 9, 14: every stated answer. Exercise 13: the regular actions of degrees $6, 12, 18, 24$ are enumerated and each is matched with one of $C_6, S_3, A_4, C_3 \times S_3, S_4, C_2 \times A_4$ by an explicit isomorphism on generators; the numbers of generating pairs in these six groups; that $D_6$ has no generating pair; that the pair given generates $A_5$. Exercise 18: the four counts of homomorphisms.
 - Instances only, for general statements: the normal form theorem (every sequence of length at most $6$, $7$, $5$, $4$ over the letters of $C_2 \ast C_3$, $C_2 \ast C_2$, $C_3 \ast C_3$ and a window of $\mathbb{Z} \ast C_2$ has exactly one irreducible form, equal to $\sigma_w([\,])$; $\sigma_i$ is a homomorphism on all reduced sequences of length at most $4$; associativity on all triples of reduced sequences of length at most $3$); the retraction and the map to the direct product (on balls of radius $4$); the theorem on finite order (ball of radius $8$ in $C_2 \ast C_3$); the centre and the centralisers of Exercises 6 and 7 (balls of radius $4$ to $7$ in $C_2 \ast C_3$, $C_2 \ast C_2$, $C_3 \ast C_3$, $S_3 \ast C_2$); Exercises 8, 16 and 17 (words of bounded length: the three kernels of Exercise 8 against the subgroups generated by the stated elements, the kernel of Exercise 16(b), and for Exercise 17 the subgroup generated by $s$ and $r^n s$ for $n \le 5$, its cosets, and the injectivity of the map from alternating words). Exercises 6, 7, 8, 16 and 17 carry `check=script` for these instances; their general arguments are not checked by the script.
 
-**Units marked `check=none`.** The two definitions, the six theorems and all their proofs except one (Proof B of the theorem on $C_2 \ast C_2$, the ping-pong proof, whose concrete claims the script asserts on words up to length $14$), the false statement [[grp.free.false-existence-without-uniqueness-defines-the-free-product]], and Exercises 4, 10, 11, 12 and 15: these are general arguments. The theorems are tested on instances as listed, which is not a check of the statements.
+**Units without a `script` mark.** The two definitions, the six theorems and all their proofs except one (Proof B of the theorem on $C_2 \ast C_2$, the ping-pong proof, whose concrete claims the script asserts on words up to length $14$), the false statement [[grp.free.false-existence-without-uniqueness-defines-the-free-product]], and Exercises 4, 10, 11, 12 and 15: these are general arguments. The theorems are tested on instances as listed, which is not a check of the statements.
+
+**Objections resolved.** Included the empty family in the torsion statement, corrected the centraliser claim and the dihedral normal-form ranges, and distinguished the triangle groups from their quotients. Made the termination hypothesis explicit in the rewriting remark.
 
 **Departures from the plan.**
 

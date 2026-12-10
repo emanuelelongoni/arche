@@ -148,7 +148,7 @@ connections:
     reason: Both refute the extension of Burnside's theorem to three primes with the witness A_5, of order 60.
 checks:
   scripts: [checks/characters.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 4, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Characters, their orthogonality, and what Burnside's $p^aq^b$ theorem needs
@@ -161,7 +161,7 @@ Throughout, $G$ is a **finite** group with identity $e$, every vector space is o
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.extensions.pair-tables-of-c3-and-s3 check=script -->
+<!-- unit: kind=pair id=grp.extensions.pair-tables-of-c3-and-s3 check=attacked,script -->
 **Two small tables of traces.**
 
 *Case 1: the cyclic group $C_3$.* Let $C_3 = \lbrace e, c, c^2 \rbrace$ and let $\omega = e^{2\pi i/3}$, so that $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$. A representation of $C_3$ on the one-dimensional space $\mathbb{C}$ sends $c$ to multiplication by a number $z$ with $z^3 = 1$, and there are three such numbers: $1, \omega, \omega^2$. A $1 \times 1$ matrix is its own trace. Listing the trace of each element in each of the three representations gives a table with one row for each representation and one column for each element:
@@ -202,7 +202,7 @@ The first of these observations is the theorem of this lesson ([[grp.extensions.
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.extensions.character check=none -->
+<!-- unit: kind=definition id=grp.extensions.character check=attacked -->
 **Definition and proposition (character, class function, inner product).** Let $(V, \rho)$ be a representation of $G$. The *character* of $V$ is the function
 
 $$\chi_V : G \to \mathbb{C}, \qquad \chi_V(g) = \operatorname{tr} \rho(g) .$$
@@ -231,7 +231,7 @@ Characters have these properties.
 
 *The character table.* Choose one irreducible representation from each isomorphism class; there are finitely many classes, at most as many as $G$ has conjugacy classes ([[grp.extensions.character-determines-representation]], part 4). Their characters $\chi_1, \dots, \chi_r$ are *the irreducible characters* of $G$. The *character table* of $G$ is the array with one row for each $\chi_i$, one column for each conjugacy class $C_j$, and entry $\chi_i(g_j)$. The tables in the pair are the character tables of $C_3$ and $S_3$; that no row is missing from them follows from part 4 of [[grp.extensions.permutation-character]], since the squares of the degrees already add up to the order of the group.
 
-<!-- unit: kind=theorem id=grp.extensions.character-values check=none -->
+<!-- unit: kind=theorem id=grp.extensions.character-values check=attacked -->
 **Proposition (the values of a character).** Let $(V, \rho)$ be a representation of $G$ with character $\chi$ and degree $d = \chi(e)$, and let $g \in G$ have order $n$.
 
 1. $V$ has a basis of eigenvectors of $\rho(g)$, and every eigenvalue $\lambda$ of $\rho(g)$ satisfies $\lambda^n = 1$. So $\chi(g)$ is a sum of $d$ complex numbers, each an $n$-th root of unity.
@@ -241,14 +241,14 @@ Characters have these properties.
 
 Part 1 uses that $G$ is finite (only that $g$ has finite order) and that the field is $\mathbb{C}$. In part 3 the conclusion is that $g$ acts as a scalar, not that $g = e$ ([[grp.extensions.false-full-value-only-at-identity]]).
 
-<!-- unit: kind=theorem id=grp.extensions.fixed-space-dimension check=none -->
+<!-- unit: kind=theorem id=grp.extensions.fixed-space-dimension check=attacked -->
 **Proposition (the dimension of the fixed space is the average of the character).** Let $(V, \rho)$ be a representation of $G$ with character $\chi$, and let $V^G$ be its space of fixed vectors. Then
 
 $$\dim V^G = \frac{1}{|G|} \sum_{g \in G} \chi(g) = \langle \chi, 1_G \rangle .$$
 
 In particular the average of a character over the group is a non-negative integer.
 
-<!-- unit: kind=theorem id=grp.extensions.hom-representation check=none -->
+<!-- unit: kind=theorem id=grp.extensions.hom-representation check=attacked -->
 **Lemma (the representation on linear maps).** Let $(V, \rho)$ and $(W, \sigma)$ be representations of $G$, and let $\operatorname{Hom}(V, W)$ be the vector space of all linear maps $V \to W$; its dimension is $\dim V \cdot \dim W$. For $g \in G$ and $T \in \operatorname{Hom}(V, W)$ put
 
 $$g \cdot T = \sigma(g)\, T\, \rho(g)^{-1} .$$
@@ -263,7 +263,7 @@ $$\dim \operatorname{Hom}_G(V, W) = \frac{1}{|G|}\sum_{g \in G} \chi_W(g)\,\over
 
 for any two representations $V$ and $W$, irreducible or not.
 
-<!-- unit: kind=theorem id=grp.extensions.character-orthogonality check=none -->
+<!-- unit: kind=theorem id=grp.extensions.character-orthogonality check=attacked -->
 **Theorem (orthogonality of irreducible characters).** Let $V$ and $W$ be irreducible representations of the finite group $G$ over $\mathbb{C}$. Then
 
 $$\langle \chi_W, \chi_V \rangle = \begin{cases} 1 & \text{if } V \cong W, \\ 0 & \text{if } V \not\cong W. \end{cases}$$
@@ -272,7 +272,7 @@ So the irreducible characters $\chi_1, \dots, \chi_r$ of $G$ satisfy $\langle \c
 
 Each hypothesis is used. Irreducibility: for the permutation character $\pi$ of $S_3$ on three points $\langle \pi, \pi \rangle = 2$ ([[grp.extensions.eg-decomposing-by-inner-products]]). The field $\mathbb{C}$: Schur's lemma is used in the form that needs an algebraically closed field, and over $\mathbb{R}$ the theorem fails ([[grp.extensions.false-norm-one-test-over-the-reals]]). Finiteness of $G$ is needed for the inner product to be defined.
 
-<!-- unit: kind=theorem id=grp.extensions.character-determines-representation check=none -->
+<!-- unit: kind=theorem id=grp.extensions.character-determines-representation check=attacked -->
 **Theorem (the character determines the representation).** Let $V$ be a representation of $G$ and let $V = U_1 \oplus \dots \oplus U_k$ be a decomposition into irreducible invariant subspaces ([[grp.extensions.complete-reducibility]]). For an irreducible representation $X$ let $m_X$ be the number of indices $i$ with $U_i \cong X$.
 
 1. *Multiplicities are inner products.* $m_X = \langle \chi_V, \chi_X \rangle$. So $m_X$ does not depend on the decomposition chosen; it is called the *multiplicity* of $X$ in $V$. With $X_1, \dots, X_r$ one irreducible representation from each isomorphism class, with characters $\chi_1, \dots, \chi_r$ and $m_i = m_{X_i}$:
@@ -285,7 +285,7 @@ $$\chi_V = m_1 \chi_1 + \dots + m_r \chi_r, \qquad \langle \chi_V, \chi_V \rangl
 
 Part 3 is a test for characters only: a class function $a$ with $\langle a, a \rangle = 1$ need not be a character ([[grp.extensions.false-norm-one-class-function-is-a-character]]). The equality in part 4, that the number of isomorphism classes equals the number of conjugacy classes, is true and is not proved in the Proofs section ([[grp.extensions.character-table-facts]], fact 1; Exercise 14).
 
-<!-- unit: kind=theorem id=grp.extensions.linear-characters check=none -->
+<!-- unit: kind=theorem id=grp.extensions.linear-characters check=attacked -->
 **Theorem (the characters of degree 1).** Let $G'$ be the derived subgroup of $G$ ([[grp.solvable.derived-subgroup]]).
 
 1. The characters of $G$ of degree $1$ are exactly the homomorphisms $G \to \mathbb{C}^\times$. Each is irreducible, and two one-dimensional representations are isomorphic exactly when they are given by the same homomorphism.
@@ -293,13 +293,13 @@ Part 3 is a test for characters only: a class function $a$ with $\langle a, a \r
 
 So the number of rows of degree $1$ in the character table is $[G : G']$, which divides $|G|$, and $G$ is abelian if and only if every irreducible character has degree $1$ (the last by [[grp.extensions.irreducibles-of-abelian-groups]]).
 
-<!-- unit: kind=theorem id=grp.extensions.new-characters-from-old check=none -->
+<!-- unit: kind=theorem id=grp.extensions.new-characters-from-old check=attacked -->
 **Proposition (two ways to get new characters from old ones).**
 
 1. *Lifting from a quotient.* Let $N \trianglelefteq G$, let $q : G \to G/N$ be the quotient map, and let $(V, \bar\rho)$ be a representation of $G/N$ with character $\bar\chi$. Then $\rho = \bar\rho \circ q$ is a representation of $G$ on $V$ with character $\chi(g) = \bar\chi(gN)$, and $N \le \ker \rho$. A subspace of $V$ is invariant under $G$ exactly when it is invariant under $G/N$; so $\rho$ is irreducible exactly when $\bar\rho$ is.
 2. *Multiplying by a linear character.* Let $(V, \rho)$ be a representation of $G$ with character $\chi$ and let $\lambda : G \to \mathbb{C}^\times$ be a homomorphism. Then $g \mapsto \lambda(g)\rho(g)$ is a representation of $G$ on $V$ with character $\lambda\chi : g \mapsto \lambda(g)\chi(g)$. It has the same invariant subspaces as $\rho$; so it is irreducible exactly when $\rho$ is.
 
-<!-- unit: kind=theorem id=grp.extensions.permutation-character check=none -->
+<!-- unit: kind=theorem id=grp.extensions.permutation-character check=attacked -->
 **Theorem (permutation characters and the regular character).** Let $G$ act on a finite set $X$, let $\mathbb{C}^X$ be the permutation representation, with basis $(e_x)_{x \in X}$ and $\rho(g)e_x = e_{g \cdot x}$, and let $\pi$ be its character, the *permutation character* of the action.
 
 1. $\pi(g)$ is the number of points of $X$ fixed by $g$.
@@ -314,7 +314,7 @@ $$\sum_{i=1}^r d_i^2 = |G| \qquad \text{and} \qquad \sum_{i=1}^r d_i\, \chi_i(g)
 
 The formula in part 2 is the count of orbits by averaging fixed points, [[grp.actions.orbit-counting]]; the proof below does not use that unit, so this is a second proof of it.
 
-<!-- unit: kind=theorem id=grp.extensions.character-table-facts check=none -->
+<!-- unit: kind=theorem id=grp.extensions.character-table-facts check=attacked -->
 **Theorem (four facts about the character table). Stated; what is and is not proved here is said fact by fact.** Let $\chi_1, \dots, \chi_r$ be the irreducible characters of the finite group $G$, with degrees $d_i = \chi_i(e)$, and let $k$ be the number of conjugacy classes of $G$.
 
 1. *As many rows as columns.* $r = k$. Equivalently, the irreducible characters are a basis of the space of class functions.
@@ -329,7 +329,7 @@ $$\sum_{i=1}^{r} \chi_i(g)\, \overline{\chi_i(h)} = \begin{cases} |C_G(g)| & \te
 
 *How the facts are used here.* No proof in the Proofs section uses fact 1, 3 or 4. Where an example or a solution uses one of them, it says which. The script checks all four on every table that appears in this lesson.
 
-<!-- unit: kind=theorem id=grp.extensions.prime-power-class check=script -->
+<!-- unit: kind=theorem id=grp.extensions.prime-power-class check=attacked,script -->
 **Theorem (Burnside: a class of prime-power size). Stated, not proved.** Let $G$ be a finite group that has a conjugacy class $C$ with $|C| = p^k$ for a prime $p$ and an integer $k \ge 1$. Then $G$ is not simple ([[grp.homs.simple-group]]).
 
 The exponent $k \ge 1$ is needed: every group has the class $\lbrace e \rbrace$ of size $1 = p^0$. A group of prime order is simple and all its classes have size $1$.
@@ -363,7 +363,7 @@ which is an algebraic integer by (Q1), and a rational number that is not an inte
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.extensions.character.proof-trace-is-unchanged-by-conjugation of=grp.extensions.character check=none -->
+<!-- unit: kind=proof id=grp.extensions.character.proof-trace-is-unchanged-by-conjugation of=grp.extensions.character check=attacked -->
 **Proof of the five properties of characters.**
 
 *Idea.* Each property is a fact about traces: the trace of an identity matrix, the invariance of the trace under conjugation (T2), and the trace of a matrix made of diagonal blocks.
@@ -381,7 +381,7 @@ which is an algebraic integer by (Q1), and a rational number that is not an inte
 *Uses.* [[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal matrix, from linear algebra.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.character-values.proof-restrict-to-a-cyclic-subgroup of=grp.extensions.character-values check=none -->
+<!-- unit: kind=proof id=grp.extensions.character-values.proof-restrict-to-a-cyclic-subgroup of=grp.extensions.character-values check=attacked -->
 **Proof of the proposition on character values.**
 
 *Idea.* Let only the cyclic group generated by $g$ act. It is abelian, so the space splits into lines that it carries to themselves, and on a line $g$ acts by a root of unity. Everything else is arithmetic with complex numbers of absolute value $1$.
@@ -401,7 +401,7 @@ The left side is real, so it equals the sum of the real parts of the $d^2$ terms
 *Uses.* [[grp.extensions.complete-reducibility]], [[grp.extensions.irreducibles-of-abelian-groups]] (part 1), [[grp.extensions.character]]; fact (T3). Technique: [[tech.restrict-the-action-to-a-subgroup]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection of=grp.extensions.fixed-space-dimension check=none -->
+<!-- unit: kind=proof id=grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection of=grp.extensions.fixed-space-dimension check=attacked -->
 **Proof of the formula for the dimension of the fixed space.**
 
 *Idea.* The average of the operators $\rho(g)$ is a projection onto the fixed vectors, and the trace of a projection is the dimension of its image. Taking the trace of the average gives the average of the traces.
@@ -419,7 +419,7 @@ Put $P = \tfrac{1}{|G|}\sum_{g \in G} \rho(g)$, a linear map $V \to V$.
 *Uses.* [[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.hom-representation.proof-a-basis-of-eigenvectors of=grp.extensions.hom-representation check=none -->
+<!-- unit: kind=proof id=grp.extensions.hom-representation.proof-a-basis-of-eigenvectors of=grp.extensions.hom-representation check=attacked -->
 **Proof of the lemma on the representation on linear maps.**
 
 *Idea.* Parts 1 and 2 are read off the formula. For the character, use bases of eigenvectors of $g$ on $V$ and on $W$: the maps sending one basis vector of $V$ to one basis vector of $W$ are then eigenvectors of $g$ on $\operatorname{Hom}(V, W)$.
@@ -447,7 +447,7 @@ where $\alpha_i^{-1} = \overline{\alpha_i}$ because $|\alpha_i| = 1$.
 *Uses.* [[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact (T3). Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group is a homomorphism of representations.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur of=grp.extensions.character-orthogonality check=none -->
+<!-- unit: kind=proof id=grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur of=grp.extensions.character-orthogonality check=attacked -->
 **Proof A of orthogonality: average a linear map and apply Schur's lemma.**
 
 *Idea.* Any linear map $T : V \to W$ becomes a homomorphism of representations once it is averaged over the group. Schur's lemma says what the average is: zero if $V \not\cong W$, a known scalar if $W = V$. Writing this out for the maps $T$ with a single non-zero matrix entry gives relations between the matrix entries of the two representations, and the relation between the characters is the sum of some of them.
@@ -479,7 +479,7 @@ $$\frac{1}{|G|}\sum_{g \in G} b_{ij}(g)\,a_{kl}(g^{-1}) = 0 \quad \text{if } V \
 *Uses.* [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]], [[tech.take-the-trace]].
 *Packaging.* Direct, in two cases.
 
-<!-- unit: kind=proof id=grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space of=grp.extensions.character-orthogonality check=none -->
+<!-- unit: kind=proof id=grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space of=grp.extensions.character-orthogonality check=attacked -->
 **Proof B of orthogonality: the inner product is the dimension of a space of homomorphisms.**
 
 *Idea.* The inner product $\langle \chi_W, \chi_V \rangle$ is the average of the character of $\operatorname{Hom}(V, W)$, hence the dimension of its fixed space, which is the space of homomorphisms of representations $V \to W$. Schur's lemma says that this space has dimension $0$ or $1$.
@@ -502,9 +502,9 @@ Now let $V$ and $W$ be irreducible.
 - *What A shows that B hides.* The relations of Step 3 between the matrix entries of irreducible representations. They say more than the orthogonality of characters, which is the sum of the relations with $j = i$ and $l = k$. They hold for the entries in any bases.
 - *What B shows that A hides.* The formula $\langle \chi_W, \chi_V \rangle = \dim\operatorname{Hom}_G(V, W)$ for all representations, irreducible or not. It explains why an inner product of two characters is always a non-negative integer, and it is the reason the count of orbits by averaging ([[grp.actions.orbit-counting]]) and the orthogonality of characters look alike: both compute the dimension of a fixed space as the average of a trace.
 - *What each uses.* A needs matrix entries and the value $\chi_V(g^{-1}) = \overline{\chi_V(g)}$. B needs bases of eigenvectors for a single element (to find the character of $\operatorname{Hom}(V, W)$) and no matrix entries of the whole group.
-- *Which generalises.* B's formula is the one that is used later: the multiplicity formula of [[grp.extensions.character-determines-representation]] is its case $W$ irreducible. A's relations are what one needs in order to work with the matrix entries themselves as functions on the group; that is not done in this library.
+- *Which generalises.* B's formula is the one that is used later: the multiplicity formula of [[grp.extensions.character-determines-representation]] is its case where the domain representation $V$ is irreducible. A's relations are what one needs in order to work with the matrix entries themselves as functions on the group; that is not done in this library.
 
-<!-- unit: kind=proof id=grp.extensions.character-determines-representation.proof-multiplicities-are-inner-products of=grp.extensions.character-determines-representation check=none -->
+<!-- unit: kind=proof id=grp.extensions.character-determines-representation.proof-multiplicities-are-inner-products of=grp.extensions.character-determines-representation check=attacked -->
 **Proof that the character determines the representation.**
 
 *Idea.* Take the inner product of $\chi_V$ with an irreducible character: by orthogonality it counts the summands of that type. The count does not mention the decomposition, so the decomposition did not matter, and two representations with the same character have the same number of summands of each type.
@@ -526,7 +526,7 @@ and by [[grp.extensions.character-orthogonality]] the $i$-th term is $1$ if $U_i
 *Uses.* [[grp.extensions.complete-reducibility]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.linear-characters.proof-factor-through-the-abelianisation of=grp.extensions.linear-characters check=none -->
+<!-- unit: kind=proof id=grp.extensions.linear-characters.proof-factor-through-the-abelianisation of=grp.extensions.linear-characters check=attacked -->
 **Proof of the theorem on characters of degree 1.**
 
 *Idea.* A one-dimensional representation is a homomorphism to the abelian group $\mathbb{C}^\times$, so it does not see the derived subgroup; the count is then the count of characters of the finite abelian group $G/G'$.
@@ -538,7 +538,7 @@ and by [[grp.extensions.character-orthogonality]] the $i$-th term is $1$ if $U_i
 *Uses.* [[grp.extensions.character]] (property 5), [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.dual-group]]. Techniques: [[tech.abelianise]], [[tech.pass-to-the-character-group]]. The argument of part 2 is that of [[x.grp.extensions.representations-and-maschke.09]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.new-characters-from-old.proof-the-operators-are-the-same-up-to-scalars of=grp.extensions.new-characters-from-old check=none -->
+<!-- unit: kind=proof id=grp.extensions.new-characters-from-old.proof-the-operators-are-the-same-up-to-scalars of=grp.extensions.new-characters-from-old check=attacked -->
 **Proof of the proposition on new characters from old ones.**
 
 *Idea.* In both constructions the set of operators acting on $V$ changes at most by non-zero scalar factors, so the invariant subspaces do not change.
@@ -550,7 +550,7 @@ and by [[grp.extensions.character-orthogonality]] the $i$-th term is $1$ if $U_i
 *Uses.* [[grp.extensions.linear-representation]] (invariant subspace, irreducible); fact (T1).
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.extensions.permutation-character.proof-read-the-diagonal-of-a-permutation-matrix of=grp.extensions.permutation-character check=none -->
+<!-- unit: kind=proof id=grp.extensions.permutation-character.proof-read-the-diagonal-of-a-permutation-matrix of=grp.extensions.permutation-character check=attacked -->
 **Proof of the theorem on permutation characters.**
 
 *Idea.* The matrix of $g$ in the basis $(e_x)$ has a $1$ on the diagonal exactly at the fixed points of $g$. For the regular representation only the identity has fixed points, so the inner product of the regular character with any character is that character's degree.
@@ -570,7 +570,7 @@ only the term $g = e$ of the sum being non-zero. So $\chi_{\mathrm{reg}} = \sum_
 *Uses.* [[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]], [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique: [[tech.take-inner-products-with-the-irreducible-characters]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.solvable.burnside-paqb.proof-prime-power-class of=grp.solvable.burnside-paqb check=none -->
+<!-- unit: kind=proof id=grp.solvable.burnside-paqb.proof-prime-power-class of=grp.solvable.burnside-paqb check=attacked -->
 **Conditional proof of Burnside's $p^aq^b$ theorem. It assumes [[grp.extensions.prime-power-class]], which this library states and does not prove.**
 
 The statement, from [[grp.solvable.burnside-paqb]]: if $p$ and $q$ are primes and $a, b \ge 0$, every group of order $p^aq^b$ is solvable.
@@ -602,14 +602,14 @@ by Lagrange's theorem applied to $P \le C_G(z) \le G$ ([[grp.cosets.lagrange]]).
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.extensions.eg-characters-of-an-abelian-group check=none -->
+<!-- unit: kind=example id=grp.extensions.eg-characters-of-an-abelian-group check=attacked -->
 **Example (an abelian group: nothing new).** Let $A$ be a finite abelian group. Every irreducible representation of $A$ has dimension $1$ ([[grp.extensions.irreducibles-of-abelian-groups]]), so by [[grp.extensions.linear-characters]] the irreducible characters of $A$ are exactly the homomorphisms $A \to \mathbb{C}^\times$: the elements of the dual group $\widehat{A}$ of [[grp.abelian.character]]. There are $|A|$ of them ([[grp.abelian.dual-group]]), every conjugacy class is a single element, and the character table is the square table of that lesson; the first table of the pair is the case $A = C_3$. For $\chi, \psi \in \widehat{A}$ the theorem [[grp.extensions.character-orthogonality]] reads
 
 $$\sum_{x \in A} \chi(x)\overline{\psi(x)} = \begin{cases} |A| & \chi = \psi, \\ 0 & \chi \ne \psi, \end{cases}$$
 
 which is the first formula of relation 3 in [[grp.abelian.orthogonality-relations]]. There it is proved by translating the sum by one element of the group; here it comes from Schur's lemma. The first proof does not extend to a non-abelian group, where characters of degree greater than $1$ are not homomorphisms; the second does not need the group to be abelian.
 
-<!-- unit: kind=example id=grp.extensions.eg-table-of-s4 check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-table-of-s4 check=attacked,script -->
 **Example (the character table of $S_4$, built from two actions).** The classes of $S_4$ are the cycle types, with $1, 6, 3, 8, 6$ elements ([[grp.zoo.s4-cycle-types]]); take the representatives $e$, $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$.
 
 *Two rows of degree 1.* The trivial character and the sign.
@@ -643,7 +643,7 @@ is an irreducible character.
 
 Two things can be read off. The elements at which $\chi_2$ takes its value at $e$ are the identity and the three double transpositions: by part 4 of [[grp.extensions.character-values]] they form the kernel of that representation, the Klein four-group $V_4$, and the representation is lifted from the quotient $S_4/V_4$ of order $6$ in the sense of part 1 of [[grp.extensions.new-characters-from-old]]. And the table has five rows for five classes, as fact 1 of [[grp.extensions.character-table-facts]] says it must; that fact was not used.
 
-<!-- unit: kind=example id=grp.extensions.eg-decomposing-by-inner-products check=script -->
+<!-- unit: kind=example id=grp.extensions.eg-decomposing-by-inner-products check=attacked,script -->
 **Example (finding the irreducible summands without finding any subspace).** Use the table of $S_3$ from the pair, with classes of sizes $1, 3, 2$ and rows $1_G = (1, 1, 1)$, $\operatorname{sgn} = (1, -1, 1)$, $\chi_S = (2, 0, -1)$. It is the full character table, since $1 + 1 + 4 = 6$ ([[grp.extensions.permutation-character]], part 4).
 
 *Three points.* The permutation character of $S_3$ on three points is $\pi = (3, 1, 0)$. Its multiplicities, by part 1 of [[grp.extensions.character-determines-representation]]:
@@ -660,10 +660,10 @@ $$\langle \pi^2, 1_G \rangle = \tfrac16(9 + 3) = 2, \qquad \langle \pi^2, \opera
 
 So the nine-dimensional representation is two trivial lines, one sign line and three planes: $2 + 1 + 3 \cdot 2 = 9$. As a check, $\langle \pi^2, \pi^2 \rangle = \tfrac16(81 + 3) = 14 = 2^2 + 1^2 + 3^2$. The multiplicity $2$ of the trivial character is the number of orbits on pairs: the pairs with equal entries and the pairs with different entries.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-character-table-determines-group check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-character-table-determines-group check=attacked,script -->
 **False statement (the character table determines the group).** *"Two finite groups with the same character table are isomorphic."* Here two groups *have the same character table* if there are a bijection between their conjugacy classes and a bijection between their irreducible characters under which the two tables have the same entries.
 
-*Why it is tempting.* A character determines its representation ([[grp.extensions.character-determines-representation]]), and the table holds every irreducible character. Much of the group can be read from it: the order, as the sum of the squares of the first column; the index of the derived subgroup, as the number of rows of degree $1$; whether the group is abelian; all the normal subgroups (Exercise 9).
+*Why it is tempting.* A character determines its representation ([[grp.extensions.character-determines-representation]]), and the table holds every irreducible character. Much of the group can be read from it: the order, as the sum of the squares of the identity column; the index of the derived subgroup, as the number of rows of degree $1$; whether the group is abelian; all the normal subgroups (Exercise 9).
 
 *Witness.* The dihedral group $D_4$ and the quaternion group $Q_8$, both of order $8$. With the classes in the order shown, both have the table
 
@@ -678,11 +678,11 @@ So the nine-dimensional representation is two trivial lines, one sign line and t
 
 (Exercise 2 derives both). The groups are not isomorphic: $D_4$ has five elements of order $2$ and $Q_8$ has one ([[grp.zoo.q8-versus-d4]]).
 
-*Where the tempting argument fails.* The table records the value of each character on each class, and nothing about how elements multiply. In particular it does not say which class contains the square of an element. In $D_4$ the elements of the fourth class, $s$ and $r^2s$, have square $e$; in $Q_8$ the elements of the fourth class, $\pm j$, have square $-1$. An isomorphism would have to respect this.
+*Where the tempting argument fails.* The table does not determine the class containing the square of an element. In $D_4$ the elements of the fourth class, $s$ and $r^2s$, have square $e$; in $Q_8$ the elements of the fourth class, $\pm j$, have square $-1$. An isomorphism would have to respect this.
 
-*Order $8$ is least.* Suppose $G$ and $H$ have the same table. They have the same order, because the order is the sum of the squares of the degrees ([[grp.extensions.permutation-character]], part 4). If $G$ is abelian, all degrees are $1$, so $H$ is abelian too ([[grp.extensions.linear-characters]]). For an abelian group the rows of the table are the elements of the dual group, and the product of two rows, entry by entry, is again a row; the bijections between the two tables respect these products, so $\widehat{G} \cong \widehat{H}$, and then $G \cong \widehat{G} \cong \widehat{H} \cong H$ by [[grp.abelian.dual-group]]. So a witness consists of two non-abelian groups of the same order. Groups of order $1, 2, 3, 5, 7$ are cyclic ([[grp.cosets.prime-order-cyclic]]), groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]), and the only non-abelian group of order $6$ is $S_3$ ([[grp.classification.order-6]]). So no witness has order less than $8$.
+*Order $8$ is least.* Suppose $G$ and $H$ have the same table. The identity column is the unique column whose entries are all positive real numbers. At the identity its entries are the positive degrees $d_i$, and at every other element $g$ the regular character gives $\sum_i d_i\chi_i(g)=0$ ([[grp.extensions.permutation-character]], part 4). Thus the table bijections preserve the identity column and hence the order $\sum_i d_i^2$. If $G$ is abelian, all degrees are $1$, so $H$ is abelian too ([[grp.extensions.linear-characters]]). For an abelian group the rows of the table are the elements of the dual group, and the product of two rows, entry by entry, is again a row; the bijections between the two tables respect these products, so $\widehat{G} \cong \widehat{H}$, and then $G \cong \widehat{G} \cong \widehat{H} \cong H$ by [[grp.abelian.dual-group]]. So a witness consists of two non-abelian groups of the same order. The trivial group is cyclic, groups of order $2, 3, 5, 7$ are cyclic ([[grp.cosets.prime-order-cyclic]]), groups of order $4$ are abelian ([[grp.pgroups.order-p-squared]]), and the only non-abelian group of order $6$ is $S_3$ ([[grp.classification.order-6]]). So no witness has order less than $8$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-three-primes-solvable check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-three-primes-solvable check=attacked,script -->
 **False statement (three primes).** *"A finite group whose order is divisible by at most three primes is solvable."*
 
 *Why it is tempting.* Burnside's theorem ([[grp.solvable.burnside-paqb]]) says exactly this for two primes, and nothing in its statement suggests that two is special.
@@ -691,7 +691,7 @@ So the nine-dimensional representation is two trivial lines, one sign line and t
 
 *Where the tempting argument fails.* Run the conditional proof of Burnside's theorem on $A_5$. Step 4 takes a non-identity element $z$ in the centre of a Sylow subgroup $P$ and finds that the size of its class divides $[G : P]$. With two primes $[G : P]$ is a power of the other prime. With three it is not a prime power, and neither is the size of the class: the classes of $A_5$ have $1, 12, 12, 15, 20$ elements, where $12 = 2^2 \cdot 3$ for an element of order $5$, $15 = 3 \cdot 5$ for an element of order $2$ and $20 = 2^2 \cdot 5$ for an element of order $3$. No class has prime-power size greater than $1$, so [[grp.extensions.prime-power-class]] has nothing to apply to; and it must not, since $A_5$ is simple.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-full-value-only-at-identity check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-full-value-only-at-identity check=attacked,script -->
 **False statement (full absolute value only at the identity).** *"If $\chi$ is the character of a faithful representation and $|\chi(g)| = \chi(e)$, then $g = e$."*
 
 *Why it is tempting.* It is true without the absolute value: $\chi(g) = \chi(e)$ exactly when $g$ acts as the identity ([[grp.extensions.character-values]], part 4), which for a faithful representation means $g = e$. And $|\chi(g)| = \chi(e)$ forces the $\chi(e)$ eigenvalues of $g$, all of absolute value $1$, to add up without any cancellation.
@@ -704,7 +704,7 @@ It is faithful, the element $-1 = i^2$ acts as minus the identity matrix, and $\
 
 *Where the tempting argument fails.* At the step "the eigenvalues add up without cancellation, so they are all $1$". No cancellation means that they are all *equal*; their common value is a root of unity, which need not be $1$. What is true is part 3 of [[grp.extensions.character-values]]: $|\chi(g)| = \chi(e)$ exactly when $g$ acts as a scalar. This is the form that the outline for [[grp.extensions.prime-power-class]] uses, together with the remark that in a faithful representation an element acting as a scalar is central.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-norm-one-test-over-the-reals check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-norm-one-test-over-the-reals check=attacked,script -->
 **False statement (the test for irreducibility over the real numbers).** *"A representation of a finite group on a real vector space is irreducible if and only if its character $\chi$ has $\langle \chi, \chi \rangle = 1$."*
 
 *Why it is tempting.* The character of a real representation is defined in the same way, the inner product makes sense, and Maschke's theorem holds over $\mathbb{R}$ ([[grp.extensions.maschke]]).
@@ -717,7 +717,7 @@ the representation of [[grp.extensions.false-schur-scalar-over-any-field]]. Its 
 
 *Where the tempting argument fails.* Both proofs of orthogonality use part 2 of Schur's lemma: a homomorphism from an irreducible representation to itself is a scalar. That needs an algebraically closed field. Here the real matrices commuting with $M$ are the matrices $aI + bM$ with $a, b \in \mathbb{R}$, a space of dimension $2$, not $1$. Over $\mathbb{C}$ the same matrices give a reducible representation, and $\chi = \chi_1 + \chi_2$ in the notation of the pair, because $\omega + \omega^2 = -1$; this agrees with $\langle \chi, \chi \rangle = 2$.
 
-<!-- unit: kind=false-statement id=grp.extensions.false-norm-one-class-function-is-a-character check=script -->
+<!-- unit: kind=false-statement id=grp.extensions.false-norm-one-class-function-is-a-character check=attacked,script -->
 **False statement (length 1 means irreducible character).** *"A class function $a$ on $G$ with $\langle a, a \rangle = 1$ is an irreducible character."*
 
 *Why it is tempting.* Part 3 of [[grp.extensions.character-determines-representation]] says that a character with $\langle \chi, \chi \rangle = 1$ is irreducible, and the hypothesis that $\chi$ is a character is easy to drop when a table is being filled in by orthogonality.
@@ -730,7 +730,7 @@ the representation of [[grp.extensions.false-schur-scalar-over-any-field]]. Its 
 
 In the exercises, "the irreducible characters of $G$" means one character for each isomorphism class of irreducible representations of $G$ over $\mathbb{C}$, and a class function on $S_3$ is given by its values at $e$, $(1\,2)$, $(1\,2\,3)$, in that order.
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** The irreducible characters of $S_3$ are $1_G = (1, 1, 1)$, $\operatorname{sgn} = (1, -1, 1)$ and $\chi_S = (2, 0, -1)$. For each of the class functions
 
 $$a = (4, 0, 1), \qquad b = (5, -1, -1), \qquad c = (3, 1, 1)$$
@@ -758,7 +758,7 @@ For $c$: $\langle c, 1_G \rangle = \tfrac16(3 + 3 + 2) = \tfrac43$. If $c$ were 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** Find the character table of the dihedral group $D_4 = \langle r, s \rangle$ of order $8$, with $r^4 = s^2 = e$ and $srs = r^{-1}$, and the character table of the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$.
 
 <details>
@@ -793,7 +793,7 @@ The column sums of the table above are $4$ at $r^2$ and $0$ at $r$, $s$ and $rs$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Find the character table of the alternating group $A_4$.
 
 <details>
@@ -827,7 +827,7 @@ and likewise $\chi((1\,3\,2)) = 0$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.04 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.04 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 4.** Let $\pi$ be the permutation character of $S_4$ acting on the four points $1, 2, 3, 4$.
 
 (a) Find the values of $\pi$ on the five classes of $S_4$.
@@ -855,7 +855,7 @@ In terms of characters: $\langle \pi, \pi \rangle = 2$ says that $\pi$ is the su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.05 form=compute marking=rule level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.05 form=compute marking=rule level=3 check=attacked -->
 **Exercise 5.** Let $p$ be a prime and $G$ a non-abelian group of order $p^3$. How many irreducible characters has $G$ of each degree?
 
 <details>
@@ -883,7 +883,7 @@ so $d^2 = p^2$ and $d = p$.
 
 *Step 6: the count.* The squares of the degrees add up to $p^3$ ([[grp.extensions.permutation-character]], part 4). If there are $m$ irreducible characters of degree greater than $1$, each of degree $p$, then $p^2 + mp^2 = p^3$, so $m = p - 1$.
 
-*Checks.* For $p = 2$ this is the table of $D_4$ and $Q_8$ in Exercise 2: four linear characters and one of degree $2$. The total $p^2 + p - 1$ is the number of conjugacy classes of $G$ (the $p$ central elements, and $(p^3 - p)/p$ classes of size $p$), as fact 1 of [[grp.extensions.character-table-facts]] says; the solution did not use that fact, nor fact 4.
+*Checks.* For $p = 2$ this is the table of $D_4$ and $Q_8$ in Exercise 2: four linear characters and one of degree $2$. For $g \notin Z$, the centraliser $C_G(g)$ contains $Z$ and $g$, so its order exceeds $p$. It is proper, hence has order $p^2$. The total $p^2 + p - 1$ is the number of conjugacy classes of $G$ (the $p$ central elements, and $(p^3 - p)/p$ classes of size $p$), as fact 1 of [[grp.extensions.character-table-facts]] says; the solution did not use that fact, nor fact 4.
 
 **Techniques.** [[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].
 
@@ -891,7 +891,7 @@ so $d^2 = p^2$ and $d = p$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.06 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.06 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 6.** True or false? A finite group that has exactly two irreducible characters has order $2$.
 
 <details>
@@ -911,7 +911,7 @@ Conversely the group of order $2$ has two irreducible characters, the trivial on
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.07 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.07 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 7.** True or false? If $\chi$ is a character of a finite group $G$ with $\chi(g) = 0$ for every $g \ne e$, then $|G|$ divides $\chi(e)$.
 
 <details>
@@ -933,7 +933,7 @@ More is true. With $m = \chi(e)/|G|$ we have $\chi = m\chi_{\mathrm{reg}}$, sinc
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.08 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.08 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 8.** Let $\chi$ be an irreducible character of a finite group $G$ and let $Z = Z(G)$ be the centre of $G$.
 
 (a) Show that $\chi(e)^2 \le [G : Z]$, with equality if and only if $\chi(g) = 0$ for every $g \notin Z$.
@@ -960,7 +960,7 @@ So $d^2 \le |G|/|Z| = [G : Z]$. The terms of the second sum are non-negative, so
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.09 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.09 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 9.** For a character $\chi$ of a finite group $G$ put $K_\chi = \lbrace g \in G : \chi(g) = \chi(e) \rbrace$.
 
 (a) Show that $K_\chi$ is a normal subgroup of $G$.
@@ -989,7 +989,7 @@ In particular $N \subseteq K_{\psi_i}$ for each $i$. Now let $I$ be the intersec
 - $K_{\chi_2}$ is the union of the classes of $e$ and $(1\,2)(3\,4)$, with $4$ elements: the Klein four-group $V_4$;
 - $K_{\chi_3} = K_{\chi_3'} = \lbrace e \rbrace$.
 
-By (b) every normal subgroup is an intersection of some of these (the intersection of none of them, which arises for $N = S_4$, being $S_4$). Since $\lbrace e \rbrace \subset V_4 \subset A_4 \subset S_4$, the intersections are these four subgroups and no others, and each is normal by (a). So the normal subgroups of $S_4$ are $1$, $V_4$, $A_4$ and $S_4$, in agreement with [[grp.zoo.s4-normal-series]].
+By (b) every normal subgroup is an intersection of some of these (the empty intersection also gives $S_4$). Since $\lbrace e \rbrace \subset V_4 \subset A_4 \subset S_4$, the intersections are these four subgroups and no others, and each is normal by (a). So the normal subgroups of $S_4$ are $1$, $V_4$, $A_4$ and $S_4$, in agreement with [[grp.zoo.s4-normal-series]].
 
 *A second way to (c), as a check.* A normal subgroup is a union of conjugacy classes containing $\lbrace e \rbrace$, and its order divides $24$. The class sizes are $1, 6, 3, 8, 6$. The sums that include the $1$ are $1, 4, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24$, and those dividing $24$ are $1$, $4 = 1 + 3$, $12 = 1 + 3 + 8$ and $24$. This gives the same four candidates; that the two middle ones are subgroups is what (a) adds.
 
@@ -999,7 +999,7 @@ By (b) every normal subgroup is an intersection of some of these (the intersecti
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.10 form=find-flaw marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.10 form=find-flaw marking=rule level=1 check=attacked,script -->
 **Exercise 10.** The following argument claims to show that the plane $S$ of vectors of coordinate sum $0$ in $\mathbb{C}^3$, on which $S_3$ permutes the coordinates, contains a line that $S_3$ carries to itself. Exactly one step is wrong. Which, and why?
 
 > (1) The character $\chi$ of $S$ has the values $2$, $0$, $-1$ on the classes of $e$, $(1\,2)$, $(1\,2\,3)$.
@@ -1024,7 +1024,7 @@ A sign that something is wrong before finding the step: $\langle \chi, \chi \ran
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.11 form=fill-step marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.11 form=fill-step marking=rule level=2 check=attacked,script -->
 **Exercise 11.** Let $p \ne q$ be primes, let $G$ be a group of order $p^aq^b$ with $a \ge 1$, let $P$ be a Sylow $p$-subgroup of $G$, and let $z$ be an element of the centre of $P$.
 
 (a) Supply the missing statement, with its reason, and the reason for the word "divides", in this argument.
@@ -1048,7 +1048,7 @@ A sign that something is wrong before finding the step: $\langle \chi, \chi \ran
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.12 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.12 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $(V, \rho)$ be a representation of a finite group $G$ over $\mathbb{C}$ with character $\chi$, and put $P = \tfrac{1}{|G|}\sum_{g \in G}\rho(g)$. The lines below, put in the right order, prove that $\dim V^G = \tfrac{1}{|G|}\sum_{g \in G}\chi(g)$. Two lines do not belong to the proof. Give the order and name the two lines.
 
 - **A.** In a basis of $V$ made of a basis of $V^G$ followed by a basis of $\ker P$, the matrix of $P$ is therefore diagonal, with ones in the places belonging to $V^G$ and zeros in the others; so $\operatorname{tr}P = \dim V^G$.
@@ -1074,7 +1074,7 @@ Line C is not available: $V$ is any representation, not an irreducible one. (For
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.13 form=example-hunt marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.13 form=example-hunt marking=rule level=2 check=attacked,script -->
 **Exercise 13.** For each list, find a finite group whose irreducible characters have exactly these degrees, or show that there is none.
 
 (a) $1, 1, 2, 2$ $\qquad$ (b) $1, 1, 1, 2$ $\qquad$ (c) $1, 1, 1, 3$ $\qquad$ (d) $1, 1, 1, 1, 1, 1, 2$ $\qquad$ (e) $1, 2, 3$
@@ -1102,7 +1102,7 @@ Two facts are used throughout: the squares of the degrees add up to $|G|$ ([[grp
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.14 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.14 form=prove marking=judged level=4 check=attacked -->
 **Exercise 14.** Let $G$ be a finite group.
 
 (a) Let $f$ be a class function on $G$ such that $\langle \chi, f \rangle = 0$ for every irreducible character $\chi$ of $G$. Show that $f = 0$.
@@ -1147,7 +1147,7 @@ This is a class function, and by orthogonality $\langle f, \chi_j \rangle = \lan
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.15 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.15 form=prove marking=judged level=2 check=attacked -->
 **Exercise 15.** Let $\chi_1, \dots, \chi_r$ be the irreducible characters of a finite group $G$. Take as known that $r$ is the number of conjugacy classes of $G$ (Exercise 14). Show that for $g, h \in G$
 
 $$\sum_{i=1}^{r}\chi_i(g)\,\overline{\chi_i(h)} = \begin{cases} |C_G(g)| & \text{if } g \text{ and } h \text{ are conjugate}, \\ 0 & \text{otherwise}. \end{cases}$$
@@ -1179,7 +1179,7 @@ For arbitrary $g$ and $h$: let $g$ lie in $C_m$ and $h$ in $C_j$. Characters are
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.16 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.16 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 16.** Let $D_n = \langle r, s \rangle$ be the dihedral group of order $2n$, $n \ge 3$, with $r^n = s^2 = e$ and $srs = r^{-1}$.
 
 (a) Find the degrees of the irreducible characters of $D_n$ for $n = 3, 4, 5, 6$.
@@ -1234,7 +1234,7 @@ If $n$ does not divide $2k$, then $\eta \ne 1$ and $\eta^n = 1$, so $\sum_{j=0}^
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.17 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.17 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 17.** Let a finite group $G$ act on a finite set $X$ with at least two points, and let $\pi$ be the permutation character. Let $G$ act on the set $X \times X$ of ordered pairs by $g \cdot (x, y) = (g \cdot x, g \cdot y)$.
 
 (a) Show that $\langle \pi, \pi \rangle$ is the number of orbits of $G$ on $X \times X$.
@@ -1274,7 +1274,7 @@ So $\pi = \lambda_1 + \lambda_3 + \chi$, where $\lambda_3$ is the linear charact
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.extensions.characters.18 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.extensions.characters.18 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 18.** A finite group $G$ has exactly five irreducible characters, and there are exactly $40$ ordered pairs $(g, h)$ of elements of $G$ with $gh = hg$. Find $|G|$, and find all groups with these two properties.
 
 <details>
@@ -1342,7 +1342,7 @@ Exercises 10, 11 and 15 use no registered technique; each says so in its solutio
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, no objection has been raised, and no unit is marked `attacked`. Nothing here has been read by a mathematician.
+**Attack, 10 December 2026.** The mathematical review re-derived character orthogonality and the multiplicity formula, checked the deduction from the quoted results in the prime-power class argument, and checked the exercise solutions. [SageMath checks](../../audit/cas/sage/extensions-11.py) recompute row and column orthogonality and permutation-character multiplicities, and check the dihedral and order-$p^3$ degree formulas on finite instances.
 
 **What the script asserts.** `checks/characters.py` uses exact arithmetic in fields generated by roots of unity; floating point enters only in comparisons of absolute values. It builds each representation it uses from explicit matrices and checks that it is a homomorphism on all pairs of group elements. It asserts:
 
@@ -1351,14 +1351,12 @@ Exercises 10, 11 and 15 use no registered technique; each says so in its solutio
 - [[grp.extensions.prime-power-class]]: only the concrete claims of the unit. $A_5$ has class sizes $1, 12, 12, 15, 20$, none a prime power greater than $1$; eight small non-simple groups do have such a class; and, on every table built, a value $\chi(g)$ with class size prime to $\chi(e)$ is $0$ or of absolute value $\chi(e)$. **The theorem itself is not checked and not proved.**
 - Exercises 1, 2, 3, 4, 8, 9, 10, 11, 13, 16, 17 and 18, marked `script`: the stated answers and the numbers in the solutions. For Exercise 16 this means the cases $3 \le n \le 9$ only; parts (b) and (c) for general $n$ are not checked.
 
-**What the script tests on instances only.** These units are marked `none`, because their claims are general and a script cannot assert them; the script still runs each on examples and prints a line for it.
+**What the script tests on instances only.** These units have no `script` mark, because their claims are general; the script still runs each on examples and prints a line for it.
 
 - The definition and the nine statements [[grp.extensions.character]], [[grp.extensions.character-values]], [[grp.extensions.fixed-space-dimension]], [[grp.extensions.hom-representation]], [[grp.extensions.character-orthogonality]], [[grp.extensions.character-determines-representation]], [[grp.extensions.linear-characters]], [[grp.extensions.new-characters-from-old]], [[grp.extensions.permutation-character]]: on representations of $C_3$, $S_3$, $S_4$, $A_4$, $D_4$, $Q_8$ and, for some, $D_n$ with $3 \le n \le 9$ and the two non-abelian groups of order $27$. For orthogonality the script checks the relations between matrix entries of Step 3 of Proof A as well as the relations between characters. For linear characters it counts the homomorphisms to roots of unity by brute force and compares with $[G : G']$.
 - [[grp.extensions.character-table-facts]]: all four facts, on every table that the script builds.
 - The conditional proof [[grp.solvable.burnside-paqb.proof-prime-power-class]]: Step 4 on Sylow subgroups of $S_4$ and $A_4$.
 - Exercise 5 for $p = 2$ and $p = 3$ (four groups, with an explicit representation of degree $3$ for one of them); Exercise 6 on ten small groups; Exercise 7 on $S_3$ and $S_4$; Exercises 14 and 15 only in that the rows of the tables built are independent and the columns orthogonal. Exercise 12 has nothing for a script.
-
-The proofs in the Proofs section are marked `none`: a script cannot check them.
 
 **Departures from the plan.**
 

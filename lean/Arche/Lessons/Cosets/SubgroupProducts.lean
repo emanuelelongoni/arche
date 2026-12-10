@@ -351,7 +351,8 @@ section PermutingFamilies
 
 variable {ι : Type*}
 
-private def familySetProduct (H : ι → Subgroup G) : List ι → Set G
+/-- Ordered product of the subgroup carriers selected by a list of indices. -/
+def familySetProduct (H : ι → Subgroup G) : List ι → Set G
   | [] => 1
   | i :: l => (H i : Set G) * familySetProduct H l
 
@@ -453,7 +454,8 @@ theorem finiteFamilyJoinByBuildingPairs (H : ι → Subgroup G)
       exact familyProductInside H l _ (fun i hi => le_iSup (fun j : {i // i ∈ l} => H j.val) ⟨i, hi⟩) mem
   rw [e, hX]
 
-private def distinctFamilyProducts (H : ι → Subgroup G) : Set G :=
+/-- Elements expressible using a nonempty list of distinct subgroup indices. -/
+def distinctFamilyProducts (H : ι → Subgroup G) : Set G :=
   {x | ∃ l : List ι, l ≠ [] ∧ l.Nodup ∧ x ∈ familySetProduct H l}
 
 theorem familyJoinByDirectedUnion [Nonempty ι] (H : ι → Subgroup G)

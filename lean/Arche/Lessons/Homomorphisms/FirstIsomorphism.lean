@@ -4257,4 +4257,73 @@ theorem firstIsoExercise17CircleAndComplexUnits :
 
 end
 
+section
+
+open Subgroup
+open Arche.Lessons.Homomorphisms.KernelsAndProjections
+
+theorem firstIsoExercise11SquaresCharacteristic (α : FirstIso11G ≃* FirstIso11G) :
+    firstIso11N.map α.toMonoidHom = firstIso11N := by
+  have sq : ∀ x : FirstIso11G, x ∈ ({1,firstIso11n} : Finset _) ↔ ∃ y : FirstIso11G, y^2=x := by decide
+  ext x
+  constructor
+  · rintro ⟨y,hy,rfl⟩
+    obtain ⟨z,rfl⟩ := (sq y).mp hy
+    exact (sq _).mpr ⟨α z,(map_pow α z 2).symm⟩
+  · intro hx
+    obtain ⟨z,rfl⟩ := (sq x).mp hx
+    refine ⟨(α.symm z)^2,(sq _).mpr ⟨α.symm z,rfl⟩,?_⟩
+    rw [MulEquiv.coe_toMonoidHom,map_pow,α.apply_symm_apply]
+
+theorem firstIsoExercise13BothCoordinateProjectionsSurject {G : Type*} [Group G]
+    (M N : Subgroup G) [M.Normal] [N.Normal] :
+    Function.Surjective (fun z : (firstIsoExercise13Diagonal M N).range => z.val.1) ∧
+    Function.Surjective (fun z : (firstIsoExercise13Diagonal M N).range => z.val.2) := by
+  constructor
+  · intro x
+    obtain ⟨a,rfl⟩ := canonicalProjection_surjective M x
+    exact ⟨⟨firstIsoExercise13Diagonal M N a,a,rfl⟩,rfl⟩
+  · intro x
+    obtain ⟨a,rfl⟩ := canonicalProjection_surjective N x
+    exact ⟨⟨firstIsoExercise13Diagonal M N a,a,rfl⟩,rfl⟩
+
+theorem firstIsoExercise13CRTFormula (m n : ℕ) (coprime : m.Coprime n) (x : ℤ) :
+    firstIsoExercise13CoprimeCRT m n coprime (x : ZMod (m*n)) = ((x : ZMod m),(x : ZMod n)) := by
+  unfold firstIsoExercise13CoprimeCRT
+  have hx : (Int.quotientZMultiplesNatEquivZMod (m*n)).symm (x : ZMod (m*n)) =
+    QuotientAddGroup.mk x := by
+    apply (Int.quotientZMultiplesNatEquivZMod (m*n)).injective
+    rw [AddEquiv.apply_symm_apply]
+    rfl
+  change _ = _
+  rw [AddEquiv.trans_apply,hx]
+  rfl
+
+theorem firstIsoExercise15ExactProductFactors :
+    Nonempty ((firstIso15Retraction.ker × firstIso15Retraction.range) ≃*
+      (Multiplicative (ZMod 3) × Multiplicative (ZMod 2))) := by
+  let k := firstIso15Retraction.ker
+  let s := firstIso15Retraction.range
+  let K := (Finset.univ : Finset FirstIso15S3).filter fun x => firstIso15Retraction x=1
+  let S := (Finset.univ : Finset FirstIso15S3).image firstIso15Retraction
+  have sizeK : Nat.card k=3 :=
+    (Nat.subtype_card K (fun x => by change x ∈ K ↔ firstIso15Retraction x=1; simp [K])).trans (by decide)
+  have sizeS : Nat.card s=2 :=
+    (Nat.subtype_card S (fun x => by change x ∈ S ↔ ∃ y, firstIso15Retraction y=x; simp [S])).trans (by decide)
+  let a : k := ⟨firstIso15t*firstIso15u,by change firstIso15Retraction (firstIso15t*firstIso15u)=1; decide⟩
+  let b : s := ⟨firstIso15t,firstIso15t,by decide⟩
+  have ordA : orderOf a=3 := by
+    rw [← orderOf_injective k.subtype k.subtype_injective]
+    exact orderOf_eq_prime (by decide) (by decide)
+  have ordB : orderOf b=2 := by
+    rw [← orderOf_injective s.subtype s.subtype_injective]
+    exact orderOf_eq_prime (by decide) (by decide)
+  let e1 : Multiplicative (ZMod 3) ≃* k := ((ZMod.ringEquivCongr sizeK.symm).toAddEquiv.toMultiplicative).trans
+    (zmodCyclicMulEquiv (isCyclic_of_orderOf_eq_card a (ordA.trans sizeK.symm)))
+  let e2 : Multiplicative (ZMod 2) ≃* s := ((ZMod.ringEquivCongr sizeS.symm).toAddEquiv.toMultiplicative).trans
+    (zmodCyclicMulEquiv (isCyclic_of_orderOf_eq_card b (ordB.trans sizeS.symm)))
+  exact ⟨e1.symm.prodCongr e2.symm⟩
+
+end
+
 end Arche.Lessons.Homomorphisms.FirstIsomorphism

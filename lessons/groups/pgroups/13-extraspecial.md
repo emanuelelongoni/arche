@@ -94,7 +94,7 @@ connections:
     reason: In both, the class of a non-central element x is the coset x G', because g -> [x, g] is a homomorphism onto G'; there the central quotient has order p^2, here it has order p^(2n).
 checks:
   scripts: [checks/extraspecial.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 6, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Extraspecial groups
@@ -110,7 +110,7 @@ The groups used:
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.pgroups.pair-gluing-two-groups-of-order-8 check=script -->
+<!-- unit: kind=pair id=grp.pgroups.pair-gluing-two-groups-of-order-8 check=attacked,script -->
 **Two groups of order $8$, and three ways of gluing two of them.**
 
 *Case 1: $D_4$ and $Q_8$.* Each has a centre of order $2$; write $z$ for its non-identity element ($z = r^2$ in $D_4$, $z = -1$ in $Q_8$). In each, the square of every element lies in $\lbrace e, z \rbrace$, and so does every commutator. Sort the eight elements by their square:
@@ -145,7 +145,7 @@ The two groups with $19$ involutions are isomorphic ([[grp.pgroups.false-central
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.pgroups.extraspecial-group check=script -->
+<!-- unit: kind=definition id=grp.pgroups.extraspecial-group check=attacked,script -->
 **Definition (extraspecial group).** A finite $p$-group $G$ is *extraspecial* if
 
 $$Z(G) = G' = \Phi(G) \quad\text{and this subgroup has order } p .$$
@@ -158,7 +158,7 @@ Three consequences are used all the time. Let $G$ be extraspecial and $Z = Z(G)$
 
 The three subgroups need not be compared separately: a $p$-group with $Z(G) = G'$ of order $p$ is extraspecial, and so is one with $Z(G) = \Phi(G)$ of order $p$ (Exercises 4 and 6). But neither $|Z(G)| = p$ alone, nor $|G'| = p$ alone, nor $G' = \Phi(G)$ of order $p$ is enough ([[grp.pgroups.false-centre-of-order-p-extraspecial]], [[grp.pgroups.false-derived-of-order-p-extraspecial]]).
 
-<!-- unit: kind=definition id=grp.pgroups.central-product check=script -->
+<!-- unit: kind=definition id=grp.pgroups.central-product check=attacked,script -->
 **Definition and proposition (central product).**
 
 *External.* Let $G$ and $H$ be groups, $A \le Z(G)$ and $B \le Z(H)$ central subgroups, and $\theta : A \to B$ an isomorphism. The set
@@ -180,7 +180,7 @@ The case of this lesson is $A = Z(G)$ and $B = Z(H)$, both of order $p$: the cen
 
 The cluster on products treats central products in general ([[grp.products.central-product]], [[grp.products.central-product-recognition]]); only the two facts above are needed here, and they are proved below.
 
-<!-- unit: kind=theorem id=grp.pgroups.central-product-of-extraspecial-groups check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.central-product-of-extraspecial-groups check=attacked -->
 **Theorem (a central product of extraspecial groups is extraspecial).** Let $P$ be a group that is the internal central product of two subgroups $H$ and $K$, both extraspecial $p$-groups for the same prime $p$, with
 
 $$H \cap K = Z(H) = Z(K) .$$
@@ -189,7 +189,7 @@ Then $P$ is extraspecial, $Z(P) = H \cap K$, and $|P| = |H|\,|K|/p$. In particul
 
 The hypothesis $H \cap K = Z(H) = Z(K)$ is needed: the direct product $D_4 \times D_4$ is the internal central product of its two factors, which meet in $\lbrace e \rbrace$, and its centre has order $4$.
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-symplectic-form check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-symplectic-form check=attacked -->
 **Theorem (the commutator form; the order is $p^{1+2n}$).** Let $G$ be an extraspecial $p$-group, $Z = Z(G)$, $z$ a generator of $Z$, and $V = G/Z$. Write $\bar x = xZ$, and write $V$ additively, so that $\overline{xy} = \bar x + \bar y$ and $\overline{x^k} = k \bar x$.
 
 1. $V$ is a vector space over $\mathbb{F}_p$, and there is a well-defined map $f : V \times V \to \mathbb{F}_p$ with
@@ -202,7 +202,7 @@ Replacing $z$ by another generator $z^k$ of $Z$ replaces $f$ by $k^{-1} f$. Two 
 
 Where the three parts of the definition enter: $G' \le Z(G)$ makes the commutator multiplicative in each variable; $\Phi(G) \le Z(G)$ makes $V$ a vector space; $|G'| = p$ makes the values of the form lie in $\mathbb{F}_p$; and non-degeneracy says that only the elements of $Z(G)$ commute with everything. The evenness of the dimension uses that $f$ is alternating, not just that $f(u, v) = -f(v, u)$: for $p = 2$ the two are different (Exercise 16).
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-central-product-decomposition check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-central-product-decomposition check=attacked -->
 **Theorem (decomposition into groups of order $p^3$).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $Z = Z(G)$ and $z$ a generator of $Z$. Call elements $x_1, y_1, \dots, x_n, y_n$ of $G$ a *symplectic family for $z$* if
 
 $$[x_i, y_i] = z \ \text{ for every } i, \qquad\text{and}\qquad [x_i, x_j] = [y_i, y_j] = e \ \text{ for all } i, j, \qquad [x_i, y_j] = e \ \text{ for } i \ne j .$$
@@ -218,7 +218,7 @@ So $G$ is the internal central product of $n$ non-abelian subgroups of order $p^
 
 For $n = 1$ the theorem says that $G = \langle x, y \rangle$ for any two elements with $[x, y] = z$.
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-normal-form check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-normal-form check=attacked -->
 **Theorem (normal form; the data of a symplectic family determine the group).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $z$ a generator of $Z = Z(G)$, and $x_1, y_1, \dots, x_n, y_n$ a symplectic family for $z$. Since $x^p \in Z$ for every $x$, there are numbers $\varepsilon_i, \delta_i \in \lbrace 0, 1, \dots, p - 1 \rbrace$ with
 
 $$x_i^p = z^{\varepsilon_i}, \qquad y_i^p = z^{\delta_i} .$$
@@ -233,7 +233,7 @@ $$w(a, b, c) = x_1^{a_1} y_1^{b_1}\, x_2^{a_2} y_2^{b_2} \cdots x_n^{a_n} y_n^{b
    and $w(a, b, c)$ is unchanged if some $a_i$ is replaced by $a_i + p$ and $c$ by $c - \varepsilon_i$, or some $b_i$ by $b_i + p$ and $c$ by $c - \delta_i$, or $c$ by $c + p$.
 3. If $G^\ast$ is an extraspecial group of the same order with a symplectic family $x_1^\ast, y_1^\ast, \dots$ for a generator $z^\ast$ of its centre, and the two families have the same data, then there is an isomorphism $G \to G^\ast$ with $x_i \mapsto x_i^\ast$, $y_i \mapsto y_i^\ast$ and $z \mapsto z^\ast$.
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-power-form check=none -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-power-form check=attacked -->
 **Theorem (the $p$-th power map on $G/Z$).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $z$ a generator of $Z = Z(G)$, $V = G/Z$ and $f$ the commutator form for $z$. There is a well-defined map $q : V \to \mathbb{F}_p$ with
 
 $$x^p = z^{q(\bar x)} \qquad\text{for all } x \in G .$$
@@ -245,9 +245,9 @@ $$x^p = z^{q(\bar x)} \qquad\text{for all } x \in G .$$
    - If $p$ is odd: when every $\varepsilon_i$ and $\delta_i$ is $0$, $q = 0$, $G$ has exponent $p$ and all $p^{1+2n}$ elements satisfy $x^p = e$. Otherwise $q \ne 0$, $G$ has exponent $p^2$, and exactly $p^{2n}$ elements satisfy $x^p = e$; they form a subgroup of index $p$.
    - If $p = 2$: put $s = \sum_i \varepsilon_i \delta_i$. The number of $v \in V$ with $q(v) = 0$ is $\tfrac12 \bigl(4^n + (-1)^s\, 2^n\bigr)$, the number of $x \in G$ with $x^2 = e$ is $4^n + (-1)^s\, 2^n$, and the number of elements of order $2$ is $4^n + (-1)^s\, 2^n - 1$.
 
-For $p = 2$ the map $q$ is not linear, and the elements with $x^2 = e$ do not form a subgroup: in $D_4$ there are six of them.
+For $p = 2$ the map $q$ is not linear, and the elements with $x^2 = e$ need not form a subgroup: in $D_4$ there are six of them, whereas in $Q_8$ they form the centre.
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-classification check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-classification check=attacked,script -->
 **Theorem (classification of extraspecial groups).** Let $p$ be a prime and $n \ge 1$. Up to isomorphism there are exactly two extraspecial groups of order $p^{1+2n}$, and by [[grp.pgroups.extraspecial-symplectic-form]] every extraspecial $p$-group has such an order.
 
 - *$p = 2$.* The two groups are the central product of $n$ copies of $D_4$, and the central product of $n - 1$ copies of $D_4$ and one copy of $Q_8$ (for $n = 1$: $D_4$ and $Q_8$). The first has $2^{2n} + 2^n - 1$ elements of order $2$ and the second has $2^{2n} - 2^n - 1$. Moreover $D_4 \circ D_4 \cong Q_8 \circ Q_8$, and a central product of copies of $D_4$ and $Q_8$, with centres identified, is isomorphic to the first group if the number of copies of $Q_8$ is even and to the second if it is odd.
@@ -257,7 +257,7 @@ Here "the central product of $n$ groups of order $p^3$" means the iterated exter
 
 For $n = 1$ the theorem is the non-abelian part of [[grp.pgroups.order-p-cubed]].
 
-<!-- unit: kind=theorem id=grp.pgroups.extraspecial-classes check=script -->
+<!-- unit: kind=theorem id=grp.pgroups.extraspecial-classes check=attacked,script -->
 **Theorem (classes, centralisers and abelian subgroups).** Let $G$ be an extraspecial group of order $p^{1+2n}$ and $Z = Z(G)$.
 
 1. For $x \notin Z$ the centraliser $C_G(x)$ has index $p$, and the conjugacy class of $x$ is the coset $xZ$. So the classes of $G$ are the $p$ one-element classes in $Z$ and the $p^{2n} - 1$ cosets of $Z$ other than $Z$, and $G$ has $p^{2n} + p - 1$ conjugacy classes.
@@ -268,7 +268,7 @@ So the maximal abelian subgroups of $G$ all have the same order, $p^{n+1}$; they
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.pgroups.central-product.proof-multiplication-map-and-its-kernel of=grp.pgroups.central-product check=none -->
+<!-- unit: kind=proof id=grp.pgroups.central-product.proof-multiplication-map-and-its-kernel of=grp.pgroups.central-product check=attacked -->
 **Proof of the two statements about central products.**
 
 *Idea.* Inside the quotient, compute with pairs; for the converse, multiplication $H \times K \to P$ is a homomorphism because the two subgroups commute, and its kernel is read off directly.
@@ -284,7 +284,7 @@ where the middle step moves $h'$ past $k$, which commute. So $\mu$ is a homomorp
 *Uses.* [[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor of=grp.pgroups.central-product-of-extraspecial-groups check=none -->
+<!-- unit: kind=proof id=grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor of=grp.pgroups.central-product-of-extraspecial-groups check=attacked -->
 **Proof that a central product of extraspecial groups is extraspecial.**
 
 *Idea.* Because $H$ and $K$ commute, a commutator or a $p$-th power of a product $hk$ splits into its $H$-part and its $K$-part; so the centre, the commutators and the $p$-th powers of $P$ are found one factor at a time.
@@ -306,7 +306,7 @@ So $Z(P) = P' = \Phi(P) = Z$ has order $p$, and $P$ is extraspecial. For the las
 *Uses.* [[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre of=grp.pgroups.extraspecial-symplectic-form check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre of=grp.pgroups.extraspecial-symplectic-form check=attacked -->
 **Proof A of the theorem on the commutator form: the pairing, then linear algebra.**
 
 *Idea.* The commutator pairing of a group with central commutators is multiplicative in each variable and alternating, and the only elements whose pairing with every element is the identity are those of the centre. Written with exponents of $z$ this is a non-degenerate alternating form, and such a form splits off planes one at a time, so the dimension is even.
@@ -328,7 +328,7 @@ So $w' \in P^\perp$ and $w \in P + P^\perp$. If $au + bv \in P^\perp$ then $0 = 
 *Uses.* [[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].
 *Packaging.* Direct for part 1; induction on the dimension for parts 2 and 3.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup of=grp.pgroups.extraspecial-symplectic-form check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup of=grp.pgroups.extraspecial-symplectic-form check=attacked -->
 **Proof B of part 2 (the order is $p^{1+2n}$): a maximal abelian subgroup sits exactly half way.**
 
 *Idea.* Take an abelian subgroup $A$ that is as large as possible. Commutation pairs $G/A$ with $A/Z$, and each of the two embeds in the group of homomorphisms from the other to $Z$. A vector space and its space of functionals have the same size, so $|G/A| = |A/Z|$.
@@ -354,7 +354,7 @@ The proof also shows that every maximal abelian subgroup of $G$ has order $p \cd
 
 **Comparing the two proofs.** Proof A turns the group into linear algebra and then never looks at the group again: the evenness is a fact about alternating forms, proved by splitting off a plane, and it produces a symplectic basis, which the decomposition and the classification need. Proof B stays in the group and counts: it uses the pairing only between $A/Z$ and $G/A$, never a basis, and it proves less (the order, and the order of a maximal abelian subgroup) with less. Proof A generalises to any group with $G' \le Z(G)$ and $|G'| = p$, where it gives $[G : Z(G)] = p^{2k}$ ([[x.grp.pgroups.class-two-and-order-p-cubed.16]]). Proof B generalises in another direction: a maximal abelian subgroup that is normal is its own centraliser in any $p$-group, and $G/A$ then embeds in $\operatorname{Aut}(A)$ ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). The proof of the decomposition theorem below proves the order formula a third time, but its idea is that of Proof A, carried out in the group.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-central-product-decomposition.proof-split-off-a-hyperbolic-pair of=grp.pgroups.extraspecial-central-product-decomposition check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-central-product-decomposition.proof-split-off-a-hyperbolic-pair of=grp.pgroups.extraspecial-central-product-decomposition check=attacked -->
 **Proof of the decomposition theorem.**
 
 *Idea.* Two elements that do not commute generate a non-abelian subgroup $H$ of order $p^3$. Its centraliser $C$ has index $p^2$ and meets $H$ in $Z$, so $G = HC$; and $C$ is again extraspecial, or is $Z$. Induct.
@@ -389,7 +389,7 @@ The last sentence of the theorem follows by induction on $n$: $G$ is the interna
 
 Only one idea is offered for this theorem. Steps 1 to 4 are the group form of the step "$W = P \oplus P^\perp$" in Proof A of the theorem on the form: $H/Z$ is the plane $P$, and $C/Z$ is $P^\perp$. Proving part 1 from Proof A instead (lift a symplectic basis of $V$ to elements of $G$) is the same idea in the other packaging.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-normal-form.proof-collect-and-compare-products of=grp.pgroups.extraspecial-normal-form check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-normal-form.proof-collect-and-compare-products of=grp.pgroups.extraspecial-normal-form check=attacked -->
 **Proof of the normal form theorem.**
 
 *Idea.* The relations of a symplectic family, with its data, are enough to rewrite any product of two words $w(a, b, c)$ as a word of the same shape. Two groups in which the same rewriting rules hold, and in which the words with reduced exponents are distinct, have the same multiplication table.
@@ -413,7 +413,7 @@ So $\varphi$ is a bijective homomorphism, and it sends $x_i$, $y_i$, $z$ to $x_i
 
 For $n = 1$ this is the argument of [[grp.pgroups.heisenberg-recognition]], with the extra exponents $\varepsilon, \delta$.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-power-form.proof-expand-the-power-of-a-product of=grp.pgroups.extraspecial-power-form check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-power-form.proof-expand-the-power-of-a-product of=grp.pgroups.extraspecial-power-form check=attacked -->
 **Proof of the theorem on the $p$-th power map.**
 
 *Idea.* In a group with central commutators $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$. For odd $p$ the last factor is trivial; for $p = 2$ it is $[y, x]$. For $p = 2$ the zeros of $q$ are counted by the sum of $(-1)^{q(v)}$, which is a product over the planes of a symplectic basis.
@@ -439,7 +439,7 @@ and $N_0 + N_1 = |V| = 4^n$. So $N_0 = \tfrac12 (4^n + (-1)^s 2^n)$. By part 3 t
 *Uses.* [[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-symplectic-form]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products of=grp.pgroups.extraspecial-classification check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products of=grp.pgroups.extraspecial-classification check=attacked -->
 **Proof of the classification, first half: both groups exist, and there are at most two.**
 
 *Idea.* Every extraspecial group has a symplectic family, and by the normal form theorem the data of the family determine the group. A good choice of the pair inside each factor of order $p^3$ leaves two kinds of data for a factor; then a change of generators inside the product of two factors turns two "special" factors into two plain ones (for $p = 2$) or into one special and one plain (for odd $p$). So the data can be brought to one of two lists.
@@ -492,7 +492,7 @@ where plain means $(1, 0)$ for $p = 2$ and $(0, 0)$ for odd $p$. By part 3 of [[
 *Uses.* [[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]], [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].
 *Packaging.* Direct: existence by induction on $n$; completeness by reducing the data of a symplectic family.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p of=grp.pgroups.extraspecial-classification check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p of=grp.pgroups.extraspecial-classification check=attacked -->
 **Proof of the classification, second half: the two groups are different.**
 
 *Idea.* The number of solutions of $x^p = e$ is the same in isomorphic groups, and the theorem on the $p$-th power map computes it from the data of a symplectic family.
@@ -512,7 +512,7 @@ The same count gives the criterion in terms of an arbitrary symplectic family. L
 
 **Comparing the proofs of the classification.** The two units above are the two halves of one proof (existence and completeness; distinctness), not two proofs. But one of its claims does get two proofs with different ideas. That $D_4 \circ D_4 \cong Q_8 \circ Q_8$ is shown in Step 2 by writing down new generators: the isomorphism is explicit. It also follows from the second half without any new generators: $Q_8 \circ Q_8$ has a symplectic family with data $(1,1), (1,1)$, so $s = 2$ is even and the group has $19$ involutions, and of the two groups of its order only $G_+ = D_4 \circ D_4$ has that many. The second argument needs "at most two" first, and gives no map; the first needs nothing but the commutator rules. For odd $p$ the same holds with the exponent in place of the number of involutions: $M_{p^3} \circ M_{p^3}$ has exponent $p^2$, so it is $G_-$. Exercise 14 gives yet another route for odd $p$, through the subgroup of elements with $x^p = e$.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre of=grp.pgroups.extraspecial-classes check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre of=grp.pgroups.extraspecial-classes check=attacked -->
 **Proof A of the theorem on classes, centralisers and abelian subgroups.**
 
 *Idea.* For fixed $x$, the map $g \mapsto [x, g]$ is a homomorphism into $Z$; if $x$ is not central it is onto, so its kernel $C_G(x)$ has index $p$ and the conjugates $[g, x]\,x$ of $x$ fill the coset $Zx$. For subgroups, commuting is the vanishing of $f$, and the dimension of $W^\perp$ is found from non-degeneracy.
@@ -530,7 +530,7 @@ It is linear, and its kernel is $W^\perp$. It is onto: the map $V \to V^\ast$, $
 *Uses.* [[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]].
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders of=grp.pgroups.extraspecial-classes check=none -->
+<!-- unit: kind=proof id=grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders of=grp.pgroups.extraspecial-classes check=attacked -->
 **Proof B of the number of classes: the average order of a centraliser.**
 
 *Idea.* The number of conjugacy classes of a finite group is the average of $|C_G(x)|$ over $x \in G$. Here a centraliser is the preimage of the subspace $\bar x^\perp$, which is a hyperplane when $\bar x \ne 0$.
@@ -548,11 +548,11 @@ $$k = \frac{p \cdot p^{2n+1} + (p^{2n+1} - p)\, p^{2n}}{p^{2n+1}} = p + p^{2n} -
 *Uses.* [[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].
 *Packaging.* Direct; a count of the commuting pairs.
 
-**Comparing the two proofs.** Proof A finds the classes themselves: each one is a coset of $Z$. It uses only the homomorphism $g \mapsto [x, g]$ and the order of $Z$, and it works word for word in any group with $[G : Z(G)] = p^2$ ([[grp.pgroups.central-quotient-of-order-p-squared]]) or with $G' = Z(G)$ of order $p$. Proof B counts the classes without finding them, and uses the form $f$ only to see that a non-central centraliser is a hyperplane. It is the method that still works when the classes are not cosets of one subgroup: the same average was used for the groups of order $p^3$ in [[grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs]]. The two computations of $|C_G(x)|$ (a kernel of a map onto $Z$; a hyperplane of $V$) are one fact in two languages.
+**Comparing the two proofs.** Proof A finds the non-central classes as cosets of $Z$. Its argument also gives that the non-central classes are cosets of $G'$ whenever $|G'|=p$ and $G'\le Z(G)$: the non-trivial image of $g\mapsto [x,g]$ is then all of $G'$ even if the centre is larger. Proof B counts the classes without finding them, and uses the form $f$ only to see that a non-central centraliser is a hyperplane. It is the method that still works when the classes are not cosets of one subgroup: the same average was used for the groups of order $p^3$ in [[grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs]]. The two computations of $|C_G(x)|$ (a kernel of a map onto $Z$; a hyperplane of $V$) are one fact in two languages.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-p-cubed check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-p-cubed check=attacked,script -->
 **Example (order $p^3$: every non-abelian group is extraspecial).** By part 1 of [[grp.pgroups.non-abelian-order-p-cubed-shape]], a non-abelian group of order $p^3$ has $Z(G) = G' = \Phi(G)$ of order $p$. So the extraspecial groups of order $p^3$ are exactly the non-abelian groups of that order: $D_4$ and $Q_8$ for $p = 2$, and $H_p$ and $M_{p^3} = C_{p^2} \rtimes C_p$ for odd $p$ ([[grp.pgroups.order-p-cubed]]). Here $n = 1$, and the theorems of this lesson give back what is known:
 
 | group | data of a standard pair | elements with $x^p = e$ | classes $p^2 + p - 1$ | maximal abelian subgroups |
@@ -564,7 +564,7 @@ $$k = \frac{p \cdot p^{2n+1} + (p^{2n+1} - p)\, p^{2n}}{p^{2n+1}} = p + p^{2n} -
 
 In $D_4$ the commutator form on $V = D_4/Z = \lbrace 0, \bar r, \bar s, \bar r + \bar s \rbrace$ has $f(\bar r, \bar s) = 1$, and $q(\bar r) = 1$, $q(\bar s) = 0$, $q(\bar r + \bar s) = 1 + 0 + 1 = 0$: indeed $(rs)^2 = e$. In $Q_8$, $q$ is $1$ on all three non-zero vectors. The maximal abelian subgroups are the preimages of the lines of $V$, of which there are $p + 1$ (every line is isotropic, because $f$ is alternating). The orders of the elements are $(1, 5, 2)$ of orders $(1, 2, 4)$ in $D_4$, $(1, 1, 6)$ in $Q_8$, $(1, 26)$ of orders $(1, 3)$ in $H_3$, and $(1, 8, 18)$ of orders $(1, 3, 9)$ in $C_9 \rtimes C_3$.
 
-<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-32 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-32 check=attacked,script -->
 **Example (order $32$: $D_4 \circ D_4$ and $D_4 \circ Q_8$).** Take two copies of $D_4$, with generators $r_1, s_1$ and $r_2, s_2$, and glue the centres: $z = r_1^2 = r_2^2$. In $G_+ = D_4 \circ D_4$ the elements $r_1, s_1, r_2, s_2$ form a symplectic family with data $(1, 0), (1, 0)$. In $G_- = D_4 \circ Q_8$, with $Q_8$ generated by $i, j$ and $z = r_1^2 = i^2 = j^2$, the family $r_1, s_1, i, j$ has data $(1, 0), (1, 1)$. From the theorems, with $n = 2$:
 
 | | $D_4 \circ D_4$ | $D_4 \circ Q_8$ |
@@ -577,15 +577,15 @@ In $D_4$ the commutator form on $V = D_4/Z = \lbrace 0, \bar r, \bar s, \bar r +
 
 Every element has order dividing $4$ because $x^2 \in Z$. Each group has $15$ maximal abelian subgroups (Exercise 10). They are not all alike: an abelian subgroup $A \ge Z$ of order $8$ is elementary abelian exactly when $q$ vanishes on $A/Z$, and otherwise it is $C_4 \times C_2$ (it has exponent $4$ and is not cyclic, since $A/Z$ is not cyclic). A count by the script shows that $D_4 \circ D_4$ has six maximal abelian subgroups isomorphic to $C_2^3$ and nine isomorphic to $C_4 \times C_2$, and that all fifteen of $D_4 \circ Q_8$ are $C_4 \times C_2$. One elementary abelian subgroup of $D_4 \circ D_4$ is $\langle z, s_1, s_2 \rangle$: its image in $V$ is spanned by $\bar s_1, \bar s_2$, on which $f$ and $q$ vanish. In $D_4 \circ Q_8$ there is none, for the following reason. Such a subgroup would give two different non-zero vectors $u, v$ of $V$ with $q(u) = q(v) = 0$ and $f(u, v) = 0$. The non-zero zeros of $q$ are the images of the ten non-central involutions, five vectors: $\bar s_1$, $\bar r_1 + \bar s_1$, and $\bar r_1 + w$ for the three non-zero $w$ in the span of $\bar\imath, \bar\jmath$ (a vector $u_1 + u_2$, with $u_1$ in the first plane and $u_2$ in the second, has $q = q(u_1) + q(u_2)$, and $q$ is $1$ at $\bar r_1$ and at all three $w$). Any two different ones among these five have $f = 1$: $f(\bar s_1, \bar r_1 + \bar s_1) = f(\bar s_1, \bar r_1 + w) = f(\bar r_1 + \bar s_1, \bar r_1 + w) = f(\bar s_1, \bar r_1) = 1$, and $f(\bar r_1 + w, \bar r_1 + w') = f(w, w') = 1$ for $w \ne w'$. So no two non-central involutions of $D_4 \circ Q_8$ in different cosets of $Z$ commute.
 
-<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-243 check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-extraspecial-groups-of-order-243 check=attacked,script -->
 **Example (order $3^5$).** For $p = 3$ and $n = 2$ the two groups are $H_3 \circ H_3$, of exponent $3$, with $242$ elements of order $3$, and $H_3 \circ M_{27}$, of exponent $9$, in which $3^4 = 81$ elements satisfy $x^3 = e$: so $80$ elements of order $3$ and $162$ of order $9$. The central product $M_{27} \circ M_{27}$ has the same counts as $H_3 \circ M_{27}$, as it must, being isomorphic to it. Both groups have $3^4 + 3 - 1 = 83$ conjugacy classes, and their maximal abelian subgroups have order $27$; there are $40$ of them in each (Exercise 10). For $p = 3$ the centres of two groups can be identified in two ways ($z \mapsto z'$ or $z \mapsto z'^2$); the script builds both and finds the same group each time, as the classification says.
 
-<!-- unit: kind=example id=grp.pgroups.eg-pauli-group-not-extraspecial check=script -->
+<!-- unit: kind=example id=grp.pgroups.eg-pauli-group-not-extraspecial check=attacked,script -->
 **Non-example (the group $C_4 \circ D_4$ of order $16$).** Let $C_4 = \langle c \rangle$ and glue it to $D_4 = \langle r, s \rangle$ along the subgroups of order $2$: $A = \langle c^2 \rangle$, $B = \langle r^2 \rangle = Z(D_4)$, $\theta(c^2) = r^2$. Here $A$ is not the whole centre of $C_4$, so this is a central product in the general sense of [[grp.pgroups.central-product]], not one "with centres identified". The group $P = C_4 \circ_\theta D_4$ has order $4 \cdot 8 / 2 = 16$; in it $c$, $r$, $s$ satisfy $c^2 = r^2 = z$, and $c$ commutes with everything. So $Z(P)$ contains $\langle c \rangle$, of order $4$, and $P$ is not abelian; hence $|Z(P)| = 4$ exactly ([[grp.pgroups.centre-index-at-least-p-squared]]) and $P$ is not extraspecial, although $P' = \Phi(P) = \langle z \rangle$ has order $2$ (commutators and squares are computed as in the proof of [[grp.pgroups.central-product-of-extraspecial-groups]]: $[c^k g, c^l h] = [g, h]$ and $(c^k g)^2 = c^{2k} g^2$ for $g, h \in D_4$).
 
 This is the group generated by the Pauli matrices $X$, $Z$ and the scalar $i$ in $GL_2(\mathbb{C})$, with $c \mapsto i$, $s \mapsto X$, $r \mapsto ZX$. It is also $C_4 \circ Q_8$, and it has $7$ elements of order $2$ and $8$ of order $4$: this is Exercise 11.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-central-products-of-different-factors-differ check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-central-products-of-different-factors-differ check=attacked,script -->
 **False statement.** "$D_4 \circ D_4$ and $Q_8 \circ Q_8$ are different groups."
 
 *Why it is tempting.* $D_4$ and $Q_8$ are not isomorphic, and for a direct product the factors can be recovered up to isomorphism from the product when they are indecomposable; one expects the same of a central product. The tempting argument: "an isomorphism $D_4 \circ D_4 \to Q_8 \circ Q_8$ would carry the factors $D_4$ to the factors $Q_8$."
@@ -598,7 +598,7 @@ Since $s_1$ commutes with $r_2$, $v_1^2 = s_1^2 r_2^2 = z$; likewise $v_2^2 = z$
 
 *The step that fails.* The factors of a central product are not determined by the group: an isomorphism need not carry factors to factors, and $D_4 \circ D_4$ has several decompositions as a central product of two subgroups of order $8$, some into two copies of $D_4$ and one into two copies of $Q_8$ (Exercise 13). What is determined is the parity of the number of quaternion factors. $D_4 \circ Q_8$, with $11$ involutions, is a different group.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-centre-of-order-p-extraspecial check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-centre-of-order-p-extraspecial check=attacked,script -->
 **False statement.** "A $p$-group whose centre has order $p$ is extraspecial."
 
 *Why it is tempting.* For order $p^3$ it is true: a non-abelian group of order $p^3$ has centre of order $p$ and is extraspecial. And in an extraspecial group the centre is the smallest it can be.
@@ -607,16 +607,16 @@ Since $s_1$ commutes with $r_2$, $v_1^2 = s_1^2 r_2^2 = z$; likewise $v_2^2 = z$
 
 *The step that fails.* From $|Z(G)| = p$ nothing follows about $G/Z(G)$ being abelian: $D_8/Z(D_8) \cong D_4$. In an extraspecial group $G' \le Z(G)$, so the central quotient is abelian; a small centre in a larger group tends to mean the opposite, that the group is far from abelian.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-derived-of-order-p-extraspecial check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-derived-of-order-p-extraspecial check=attacked,script -->
 **False statement.** "A $p$-group whose derived subgroup has order $p$ is extraspecial." Also false with the stronger hypothesis $G' = \Phi(G)$ of order $p$.
 
 *Why it is tempting.* If $|G'| = p$ then $G'$ is a normal subgroup of order $p$, so it is central ([[grp.pgroups.normal-of-order-p-central]]); so $G' \le Z(G)$, the commutator pairing is defined, and it looks as if everything in the proof of the theorem on the form goes through.
 
 *Witness.* $G = C_2 \times D_4$. Then $G' = \lbrace 0 \rbrace \times \langle r^2 \rangle$ has order $2$, every square $(a, g)^2 = (0, g^2)$ lies in it, so $\Phi(G) = G'$; but $Z(G) = C_2 \times \langle r^2 \rangle$ has order $4$.
 
-*The step that fails.* The pairing lives on $G/Z(G)$, not on $G/G'$. On $G/G'$ the commutator still gives an alternating form, but it is degenerate: its radical is $Z(G)/G'$. The definition asks for $Z(G) \le G'$ precisely to exclude this. What survives is that $[G : Z(G)]$ is $p^{2k}$ ([[x.grp.pgroups.class-two-and-order-p-cubed.16]]): here $16/4 = 2^2$.
+*The step that fails.* The pairing lives on $G/Z(G)$, not on $G/G'$. The commutator pairing on the abelian group $G/G'$ also exists, with radical $Z(G)/G'$. The quotient $G/G'$ need not itself be a vector space over $\mathbb{F}_p$. The definition asks for $Z(G) \le G'$ precisely to exclude this. What survives is that $[G : Z(G)]$ is $p^{2k}$ ([[x.grp.pgroups.class-two-and-order-p-cubed.16]]): here $16/4 = 2^2$.
 
-<!-- unit: kind=false-statement id=grp.pgroups.false-extraspecial-of-order-p-fourth check=script -->
+<!-- unit: kind=false-statement id=grp.pgroups.false-extraspecial-of-order-p-fourth check=attacked,script -->
 **False statement.** "There is an extraspecial group of order $p^4$."
 
 *Why it is tempting.* There are groups of order $p^4$ with centre of order $p$ ($D_8$ for $p = 2$), and groups of order $p^4$ with derived subgroup of order $p$ ($C_2 \times D_4$); one expects some group to have both. Extraspecial groups of order $p^3$ and $p^5$ exist.
@@ -627,7 +627,7 @@ Since $s_1$ commutes with $r_2$, $v_1^2 = s_1^2 r_2^2 = z$; likewise $v_2^2 = z$
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each of the groups $D_4$, $Q_8$, $C_2 \times D_4$, $D_8$ (dihedral of order $16$), $C_4 \circ D_4$ (the group of order $16$ of the non-example above) and $H_5$, give the orders of $Z(G)$, $G'$ and $\Phi(G)$, and say whether the group is extraspecial. Then say why none of $C_8$, $C_4 \times C_2$, $C_2^3$ is extraspecial.
 
 <details>
@@ -642,7 +642,7 @@ Since $s_1$ commutes with $r_2$, $v_1^2 = s_1^2 r_2^2 = z$; likewise $v_2^2 = z$
 | $C_4 \circ D_4$ | $4$ | $2$ | $2$ | no |
 | $H_5$ | $5$ | $5$ | $5$ | yes |
 
-$D_4$, $Q_8$ and $H_5$ are non-abelian of order $p^3$, so $Z = G' = \Phi$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]], part 1). For $C_2 \times D_4$: the centre is $C_2 \times Z(D_4)$, commutators are $(0, [g, h])$ and squares are $(0, g^2)$, so $G' = \Phi(G) = \lbrace 0 \rbrace \times \langle r^2 \rangle$. For $D_8 = \langle r, s \rangle$ with $|r| = 8$: the centre is $\lbrace e, r^4 \rbrace$; $[r, s] = r^2$ and every commutator is a power of $r^2$ (the quotient by $\langle r^2 \rangle$ has order $4$, so it is abelian), so $G' = \langle r^2 \rangle$; the squares are the $r^{2k}$ and $(r^k s)^2 = e$, so $\Phi(G) = G^2 G' = \langle r^2 \rangle$. For $C_4 \circ D_4$: see the non-example, $Z = \langle c \rangle$ and $G' = \Phi(G) = \langle z \rangle$. The three failures are of three kinds: the centre is too big while $G' = \Phi(G)$ has order $p$ (twice), or the centre has order $p$ and $G'$ is too big.
+$D_4$, $Q_8$ and $H_5$ are non-abelian of order $p^3$, so $Z = G' = \Phi$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]], part 1). For $C_2 \times D_4$: the centre is $C_2 \times Z(D_4)$, commutators are $(0, [g, h])$ and squares are $(0, g^2)$, so $G' = \Phi(G) = \lbrace 0 \rbrace \times \langle r^2 \rangle$. For $D_8 = \langle r, s \rangle$ with $|r| = 8$: the centre is $\lbrace e, r^4 \rbrace$; $[r, s] = r^2$ and every commutator is a power of $r^2$ (the quotient by $\langle r^2 \rangle$ has order $4$, so it is abelian), so $G' = \langle r^2 \rangle$; the squares are the $r^{2k}$ and $(r^k s)^2 = e$, so $\Phi(G) = G^2 G' = \langle r^2 \rangle$. For $C_4 \circ D_4$: see the non-example, $Z = \langle c \rangle$ and $G' = \Phi(G) = \langle z \rangle$. The three failures are of two kinds: the centre is too big while $G' = \Phi(G)$ has order $p$ (twice), or the centre has order $p$ and $G'$ is too big.
 
 An abelian group has $G' = \lbrace e \rbrace$, which does not have order $p$.
 
@@ -652,7 +652,7 @@ An abelian group has $G' = \lbrace e \rbrace$, which does not have order $p$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.02 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.02 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 2.** In $G = D_4 \circ D_4$, generated by $r_1, s_1, r_2, s_2$ with $z = r_1^2 = r_2^2$, the cosets of $r_1, s_1, r_2, s_2$ form a basis of $V = G/Z$.
 
 (a) Write the $4 \times 4$ matrix with entries $f(u, v)$ for $u, v$ running over this basis (the *Gram matrix* of $f$), and its determinant in $\mathbb{F}_2$.
@@ -680,7 +680,7 @@ Expanding along the first row, the determinant is $-\det\begin{pmatrix} 1 & 1 & 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.03 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.03 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 3.** Let $G$ be $D_4 \circ D_4$ with the family $r_1, s_1, r_2, s_2$, or $D_4 \circ Q_8$ with the family $r_1, s_1, i, j$. Write a vector of $V = G/Z$ as $(a_1, b_1, a_2, b_2) \in \mathbb{F}_2^4$, the coset of $x_1^{a_1} y_1^{b_1} x_2^{a_2} y_2^{b_2}$. In each case write $q(a_1, b_1, a_2, b_2)$ as a polynomial, count its zeros by hand, and deduce the number of elements of order $2$ of $G$.
 
 <details>
@@ -703,7 +703,7 @@ Each zero of $q$ is the coset of two elements with $x^2 = e$, so there are $20$ 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.04 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.04 form=prove marking=judged level=2 check=attacked -->
 **Exercise 4.** Let $G$ be a finite $p$-group with $G' = Z(G)$ of order $p$. Prove that $G/Z(G)$ is elementary abelian, and deduce that $G$ is extraspecial.
 
 <details>
@@ -719,7 +719,7 @@ By part 3 of [[grp.pgroups.frattini-of-p-group]], a normal subgroup with element
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.05 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.05 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 5.** Let $G$ be an extraspecial group of order $p^{1+2n}$ with centre $Z$.
 
 (a) Prove that every normal subgroup $N \ne \lbrace e \rbrace$ of $G$ contains $Z$.
@@ -745,7 +745,7 @@ For order $32$ this gives $1 + 67 = 68$ normal subgroups (Exercise 13 counts the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.06 form=true-false marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.06 form=true-false marking=rule level=2 check=attacked,script -->
 **Exercise 6.** True or false? Give a proof or a witness.
 
 (a) Every non-abelian group of order $p^3$ is extraspecial.
@@ -781,7 +781,7 @@ For order $32$ this gives $1 + 67 = 68$ normal subgroups (Exercise 13 counts the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.07 form=example-hunt marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.07 form=example-hunt marking=rule level=1 check=attacked,script -->
 **Exercise 7.** (a) Find a group of order $32$ whose centre has order $2$ and which is not extraspecial.
 
 (b) Find a group of order $32$ with $|Z(G)| = 2 = |G'|$ that is not extraspecial, or show that there is none.
@@ -799,7 +799,7 @@ For order $32$ this gives $1 + 67 = 68$ normal subgroups (Exercise 13 counts the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.08 form=find-flaw marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.08 form=find-flaw marking=rule level=3 check=attacked,script -->
 **Exercise 8.** Here is a claim with a proof.
 
 *Claim.* Let $G$ and $H$ be finite groups and let $\theta, \theta' : Z(G) \to Z(H)$ be two isomorphisms. Then $G \circ_\theta H \cong G \circ_{\theta'} H$.
@@ -836,7 +836,7 @@ Both groups have order $16 \cdot 16/4 = 64$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $G$ be extraspecial with centre $Z$, let $x, y \in G$ with $[x, y] \ne e$, and put $H = \langle x, y \rangle$ and $C = C_G(H)$. The lines below, in the right order, prove that $G = HC$; the proof first deals with $H$, then with $C$. Two of the lines do not belong to the proof. Give the order of the seven lines that do, and say what is wrong with the other two.
 
 - **A.** Its kernel is the set of elements commuting with $x$ and with $y$, which is $C$; so $[G : C] \le p^2$.
@@ -866,7 +866,7 @@ F shows $Z \le H$, which I needs to pass from $|H/Z|$ to $|H|$. B needs the orde
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.10 form=compute marking=rule level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.10 form=compute marking=rule level=3 check=attacked,script -->
 **Exercise 10.** How many maximal abelian subgroups has an extraspecial group of order $p^3$? Of order $p^5$? (The answers are polynomials in $p$ and do not depend on which of the two groups is taken.)
 
 <details>
@@ -892,7 +892,7 @@ isotropic planes, and that many maximal abelian subgroups: $15$ for $p = 2$ and 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.11 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.11 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 11.** Let $P = C_4 \circ D_4$ be the group of order $16$ of the non-example: it is generated by a central element $c$ of order $4$ and by $r, s$ with $|r| = 4$, $|s| = 2$, $s r s^{-1} = r^{-1}$ and $c^2 = r^2$; every element is $c^k g$ with $g \in \langle r, s \rangle \cong D_4$, and $c^k g = c^l h$ exactly when $(c^l, h) = (c^k, g)$ or $(c^l, h) = (c^{k+2}, r^2 g)$.
 
 (a) Find the number of elements of each order in $P$.
@@ -920,7 +920,7 @@ The subgroup $\langle c \rangle Q$ contains $c$, $r$ and $s = c^{-1} t$, so it i
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.12 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.12 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 12.** Let $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $S = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, real matrices, and let $I$ be the $2 \times 2$ identity matrix. For $2 \times 2$ matrices $A = (a_{ij})$ and $B$, let $A \otimes B$ be the $4 \times 4$ matrix made of the four blocks $a_{ij} B$; it satisfies $(A \otimes B)(A' \otimes B') = AA' \otimes BB'$. Prove that the four matrices
 
 $$R \otimes I, \quad S \otimes I, \quad I \otimes R, \quad I \otimes S$$
@@ -944,7 +944,7 @@ generate a group of order $32$. Find its centre and the number of its elements o
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.13 form=explore marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.13 form=explore marking=judged level=3 check=attacked,script -->
 **Exercise 13.** Let $G$ be an extraspecial group of order $32$, with centre $Z$ and $V = G/Z \cong \mathbb{F}_2^4$.
 
 (a) How many subgroups of $G$ contain $Z$, of each order? Which of them are normal? Which are abelian?
@@ -968,9 +968,11 @@ A subgroup containing $Z$ is abelian exactly when its image is isotropic. The ze
 
 *Order $16$.* A hyperplane is $v^\perp$ for exactly one non-zero $v$ (by non-degeneracy, $v \mapsto f(v, \cdot)$ is a bijection from $V$ to its linear maps). Its preimage is $C_G(x)$ for $\bar x = v$. Its centre is the preimage of the vectors of $v^\perp$ orthogonal to all of $v^\perp$, which is $(v^\perp)^\perp = \langle v \rangle$ (it contains $v$ and has dimension $4 - 3 = 1$): so $Z(C_G(x)) = \langle x \rangle Z$, of order $4$. It is cyclic if $x$ has order $4$ and a Klein four-group if $x$ is an involution. So the $15$ subgroups of order $16$ are the centralisers of the non-central elements, they are not abelian, and each has centre of order $4$.
 
+Choose $w$ with $f(v,w)=1$, and put $L=\langle v,w\rangle$ in $V$. Then $v^\perp=\langle v\rangle\oplus L^\perp$, where $L^\perp$ is a non-degenerate plane. Its preimage $T$ in $G$ is $D_4$ or $Q_8$, and $C_G(x)=\langle x\rangle Z\,T$. If $q(v)=1$, this is a central product of $C_4$ with $T$, isomorphic to $C_4\circ D_4$ by Exercise 11. If $q(v)=0$, it is the direct product $\langle x\rangle\times T$, since $x$ is an involution outside $T$ and commutes with it. In this case the preimage of $L$ is $D_4$: it is non-abelian of order $8$ and has the non-central involution $x$. The preimages of $L$ and $L^\perp$ give a decomposition $G\cong D_4\circ T$, so the type of $T$ is determined by the classification.
+
 (c) Let $S$ be a subgroup not containing $Z$. Then $S \cap Z = \lbrace e \rbrace$, so $S$ is not normal unless $S = \lbrace e \rbrace$ (Exercise 5), and $S$ maps injectively to $V$; so $S$ is elementary abelian, $SZ = S \times Z$ is elementary abelian, and the image $W$ of $S$ is a subspace on which both $f$ and $q$ vanish. In particular $|S| \le 4$. The subgroups of order $2$ of this kind are generated by the non-central involutions.
 
-(d) The answers in (a), and the structure in (b) and (c), use only $f$ and are the same for both groups. What depends on the group is $q$, that is, which elements are involutions.
+(d) The counts in (a) and the pairing of the order-$8$ subgroups in (b) use only $f$. The subgroup types in (b) and the existence and counts of subgroups in (c) also depend on $q$.
 
 - $D_4 \circ D_4$: $q$ has $10$ zeros, so $9$ non-zero ones: $18$ non-central involutions, and $6$ cyclic subgroups of order $4$ (from the $6$ vectors with $q = 1$). Of the $10$ pairs in (b), nine consist of two copies of $D_4$ and one of two copies of $Q_8$: $18$ subgroups $D_4$ and $2$ subgroups $Q_8$. Here is why there are exactly two $Q_8$: a quaternion subgroup corresponds to a plane whose three non-zero vectors have $q = 1$; one pair $\lbrace P, P^\perp \rbrace$ of such planes exists because $D_4 \circ D_4 \cong Q_8 \circ Q_8$, and it uses up all six vectors with $q = 1$; a third such plane would have to contain vectors from both $P$ and $P^\perp$, but two vectors with $q = 1$ in one plane of this kind have $f = 1$ (from $q(u + v) = q(u) + q(v) + f(u, v)$ with all three values $1$), while $f$ vanishes between $P$ and $P^\perp$. Of the subgroups of order $16$, nine have centre $C_2 \times C_2$ (they are $C_2 \times D_4$) and six have centre $C_4$ (they are $C_4 \circ D_4$). There are $6$ elementary abelian subgroups of order $8$; each contains $4$ Klein four-groups that avoid $z$, so there are $24$ subgroups of order $4$ not containing $Z$, and $1 + 18 + 24 = 43$ subgroups not containing $Z$: $110$ subgroups in all.
 - $D_4 \circ Q_8$: $q$ has $6$ zeros: $10$ non-central involutions and $10$ cyclic subgroups of order $4$. Every one of the $10$ pairs in (b) consists of one $D_4$ and one $Q_8$. Of the subgroups of order $16$, five have centre $C_2 \times C_2$ (they are $C_2 \times Q_8$) and ten have centre $C_4$ (they are $C_4 \circ D_4$). No two non-central involutions in different cosets of $Z$ commute ([[grp.pgroups.eg-extraspecial-groups-of-order-32]]), so the only subgroups not containing $Z$ are $\lbrace e \rbrace$ and the $10$ of order $2$: $78$ subgroups in all.
@@ -983,7 +985,7 @@ A subgroup containing $Z$ is abelian exactly when its image is isotropic. The ze
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.14 form=prove marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.14 form=prove marking=judged level=4 check=attacked,script -->
 **Exercise 14.** Let $p$ be odd and let $G$ be an extraspecial group of order $p^{1+2n}$ and exponent $p^2$. Put $K = \lbrace x \in G : x^p = e \rbrace$.
 
 (a) Show that $K$ is a subgroup of index $p$ containing $Z = Z(G)$, and that $Z(K)$ is elementary abelian of order $p^2$.
@@ -1019,7 +1021,7 @@ For $n \ge 2$: let $x_2, y_2, \dots, x_n, y_n$ be a symplectic family of $E$ for
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ be an extraspecial group with centre $Z$, and let $\sigma$ be an automorphism of $G$ such that $\sigma(g) \in gZ$ for every $g \in G$. Prove that $\sigma$ is an inner automorphism.
 
 <details>
@@ -1043,7 +1045,7 @@ The $p^{2n}$ inner automorphisms lie in $\mathcal{A}$, which has at most $p^{2n}
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.16 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.16 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 16.** Let $W$ be a vector space of dimension $m$ over $\mathbb{F}_p$ with a non-degenerate bilinear form $f$ satisfying $f(u, v) = -f(v, u)$ for all $u, v$. Here is a proof that $m$ is even when $p$ is odd, with one step left out.
 
 1. Choose a basis $w_1, \dots, w_m$ and let $A$ be the matrix with entries $f(w_i, w_j)$. Then $A^{T} = -A$.
@@ -1070,7 +1072,7 @@ Non-degeneracy gives $\det A \ne 0$: if $A c = 0$ for a non-zero column $c$, the
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.17 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.pgroups.extraspecial.17 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 17.** An extraspecial group has exactly $131$ conjugacy classes. What is its order, and what is the order of its largest abelian subgroups?
 
 <details>
@@ -1133,7 +1135,7 @@ One move of this lesson is not in the registry and is proposed in `proposals.yam
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, no unit is marked `attacked`, and nothing here has been read by a mathematician. No unit is disputed. The writer's doubts are in `notes/13-extraspecial.writer.md`.
+**Attack, 10 December 2026.** The mathematical review re-derived the product law, orthogonal decomposition, basis substitutions, and subgroup counts, and supplied a proof of the order-$16$ subgroup types in Exercise 13. [SageMath checks](../../audit/cas/sage/pgroups-13.py) independently enumerate extraspecial groups and subgroups, and verify counts from their quadratic and alternating forms.
 
 **Script.** `checks/extraspecial.py` is plain Python and runs in about ten to fifteen seconds. It builds:
 
@@ -1152,7 +1154,7 @@ Units marked `script`, and what is asserted:
 - the four examples and the four false statements: every count and order in them, the isomorphisms $Q_8 \circ Q_8 \to D_4 \circ D_4$ and $C_4 \circ Q_8 \to C_4 \circ D_4$ by the stated generators, the six and nine (and fifteen) maximal abelian subgroups of each type at order $32$, the $40$ at order $243$, and the nine groups of order $16$. That those nine are all the non-abelian groups of order $16$ is quoted, not checked;
 - Exercises 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 17: the stated answers and witnesses. Exercise 5 is checked on six groups by listing all subgroups; Exercise 14 at order $243$; Exercise 15 on six groups. These three contain general proofs, which the script does not check.
 
-Units marked `none`: the theorems on the central product of extraspecial groups, on the form, on the decomposition, on the normal form and on the power form, and all eleven proofs. They are general statements and arguments. The script tests them as instances: $51$ random runs of the splitting of the decomposition proof on $17$ groups (each step asserted), the Gram matrix of each family found, bilinearity of the commutator, the uniqueness of the normal form and the product formula, and the formulas for $q$. Exercises 4, 9 and 16 are `none`.
+Units without a `script` mark: the theorems on the central product of extraspecial groups, on the form, on the decomposition, on the normal form and on the power form, and all eleven proofs. They are general statements and arguments. The script tests them as instances: $51$ random runs of the splitting of the decomposition proof on $17$ groups (each step asserted), the Gram matrix of each family found, bilinearity of the commutator, the uniqueness of the normal form and the product formula, and the formulas for $q$. The script does not check Exercises 4, 9 and 16.
 
 **Departures from the plan**
 

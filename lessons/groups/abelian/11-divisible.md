@@ -88,7 +88,7 @@ connections:
     reason: Proof B of lesson 12 shows that no non-zero element of a direct sum of cyclic groups is divisible by every n, while every element of Q is.
 checks:
   scripts: [checks/divisible.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 6, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # Divisible groups: $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, the Prüfer groups and their structure
@@ -113,7 +113,7 @@ For a family of abelian groups $(A_i)_{i \in I}$, the *direct product* $\prod_{i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.abelian.pair-dividing-in-q-and-among-two-power-roots check=script -->
+<!-- unit: kind=pair id=grp.abelian.pair-dividing-in-q-and-among-two-power-roots check=attacked,script -->
 **Two groups in which every element can be divided by every positive integer.**
 
 *Case 1: the rationals under addition.* Take $x \in \mathbb{Q}$ and an integer $n \ge 1$. The equation $ny = x$ has the solution $y = x/n$ in $\mathbb{Q}$, and no other: if $ny = ny'$ then $n(y - y') = 0$, and a product of non-zero rationals is not zero. For instance $6y = \tfrac14$ only for $y = \tfrac1{24}$.
@@ -141,7 +141,7 @@ The two groups are the two kinds of building block of the lesson: $\mathbb{Q}$, 
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.abelian.divisible-group check=none -->
+<!-- unit: kind=definition id=grp.abelian.divisible-group check=attacked -->
 **Definition (divisible group).** Let $A$ be an abelian group. An element $x \in A$ is *divisible by $n$ in $A$*, for an integer $n \ge 1$, if $x = ny$ for some $y \in A$, that is, if $x \in nA$. The group $A$ is *divisible* if every element is divisible by every $n \ge 1$. Each of the following is equivalent to it.
 
 - (i) $nA = A$ for every integer $n \ge 1$: multiplication by $n$ is a surjective map from $A$ to $A$.
@@ -151,7 +151,7 @@ Nothing is said about how many $y$ there are with $ny = x$. A subgroup $D$ of $A
 
 A divisible subgroup of any abelian group is a direct summand of it; that is [[grp.abelian.divisible-subgroup-is-summand]].
 
-<!-- unit: kind=theorem id=grp.abelian.divisible-closure check=none -->
+<!-- unit: kind=theorem id=grp.abelian.divisible-closure check=attacked -->
 **Proposition (where divisible groups come from, and where they cannot).**
 
 1. If $f : A \to B$ is a surjective homomorphism of abelian groups and $A$ is divisible, then $B$ is divisible. In particular every quotient of a divisible group is divisible.
@@ -162,7 +162,7 @@ A divisible subgroup of any abelian group is a direct summand of it; that is [[g
 
 By part 1, $\mathbb{Q}/\mathbb{Z}$ and every other quotient of $\mathbb{Q}$ is divisible, $\mathbb{Q}$ itself being divisible by Case 1 above.
 
-<!-- unit: kind=definition id=grp.abelian.prufer-group check=none -->
+<!-- unit: kind=definition id=grp.abelian.prufer-group check=attacked -->
 **Definition and proposition (the Prüfer group, in three forms).** Let $p$ be a prime. The *Prüfer $p$-group* is
 
 $$\mathbb{Z}(p^\infty) = \mathbb{Z}[1/p] / \mathbb{Z} = \lbrace \overline{a/p^n} : a \in \mathbb{Z},\ n \ge 0 \rbrace ,$$
@@ -174,7 +174,7 @@ a subgroup of $\mathbb{Q}/\mathbb{Z}$. Its *layers* are the subgroups $L_n = \la
 
 So the three forms are one subgroup of $\mathbb{Q}/\mathbb{Z}$ described twice, and one multiplicative copy of it. This is the group, and these are the layers, of the data sheet [[grp.zoo.q-and-q-mod-z]], with the model by roots of unity of [[grp.zoo.circle]]. Case 2 above is $\mu_{2^\infty}$.
 
-<!-- unit: kind=theorem id=grp.abelian.subgroups-of-prufer check=none -->
+<!-- unit: kind=theorem id=grp.abelian.subgroups-of-prufer check=attacked -->
 **Theorem (the Prüfer group: layers, division and subgroups).** Let $p$ be a prime, $P = \mathbb{Z}(p^\infty)$, and $L_n = \langle \overline{1/p^n} \rangle$ for $n \ge 0$.
 
 1. $L_n$ is cyclic of order $p^n$ and $L_n = P[p^n]$. So $L_0 < L_1 < L_2 < \cdots$, the union of the layers is $P$, every element of $P$ has order a power of $p$, and $P$ is infinite. In particular $P[p] = L_1$ has exactly $p$ elements.
@@ -184,7 +184,7 @@ So the three forms are one subgroup of $\mathbb{Q}/\mathbb{Z}$ described twice, 
 
 Part 3 is also part 2 of [[grp.zoo.pruefer-group-subgroups]], where it is proved twice.
 
-<!-- unit: kind=theorem id=grp.abelian.prufer-group-from-a-chain-of-roots check=none -->
+<!-- unit: kind=theorem id=grp.abelian.prufer-group-from-a-chain-of-roots check=attacked -->
 **Theorem (recognising a Prüfer group).** Let $A$ be an abelian group and $p$ a prime. Suppose $c_1, c_2, c_3, \dots$ are elements of $A$ with
 
 $$c_1 \ne 0, \qquad p c_1 = 0, \qquad p c_{n+1} = c_n \ \text{ for every } n \ge 1 .$$
@@ -193,7 +193,7 @@ Then there is an isomorphism from $\mathbb{Z}(p^\infty)$ onto the subgroup $C = 
 
 Such a sequence is a *chain of $p$-th roots above $c_1$*. In a divisible group there is one above every element of order $p$: choose $c_2$ with $pc_2 = c_1$, then $c_3$ with $pc_3 = c_2$, and so on.
 
-<!-- unit: kind=theorem id=grp.abelian.extend-by-one-element check=none -->
+<!-- unit: kind=theorem id=grp.abelian.extend-by-one-element check=attacked -->
 **Lemma (extending a homomorphism by one element).** Let $G$ and $B$ be abelian groups, $K$ a subgroup of $G$, $g : K \to B$ a homomorphism and $x \in G$. The set $\lbrace m \in \mathbb{Z} : mx \in K \rbrace$ is a subgroup of $\mathbb{Z}$, so it is $n\mathbb{Z}$ for exactly one integer $n \ge 0$. Let $d \in B$. Then there is a homomorphism $g' : K + \langle x \rangle \to B$ with $g'|_K = g$ and $g'(x) = d$ if and only if
 
 $$nd = g(nx) ,$$
@@ -202,7 +202,7 @@ and then there is exactly one, given by $g'(k + mx) = g(k) + md$ for $k \in K$ a
 
 So the extensions of $g$ to $K + \langle x \rangle$ correspond to the solutions $d$ of one equation in $B$. No hypothesis on $B$ is made here; divisibility of $B$ is what guarantees a solution.
 
-<!-- unit: kind=theorem id=grp.abelian.homomorphisms-into-divisible-extend check=none -->
+<!-- unit: kind=theorem id=grp.abelian.homomorphisms-into-divisible-extend check=attacked -->
 **Theorem (homomorphisms into a divisible group extend).**
 
 1. Let $D$ be a divisible abelian group, $G$ an abelian group, $H$ a subgroup of $G$ and $f : H \to D$ a homomorphism. Then there is a homomorphism $g : G \to D$ with $g|_H = f$.
@@ -210,7 +210,7 @@ So the extensions of $g$ to $K + \langle x \rangle$ correspond to the solutions 
 
 The extension in part 1 is usually far from unique (Exercises 13 and 14 count extensions). Divisibility of the target cannot be dropped ([[grp.abelian.false-extension-without-divisible-target]]). Nor can commutativity of $G$ ([[grp.abelian.false-extension-from-subgroup-of-nonabelian-group]]). Nothing is assumed about $G$ or $H$: neither need be divisible, finitely generated or countable.
 
-<!-- unit: kind=theorem id=grp.abelian.divisible-subgroup-is-summand check=none -->
+<!-- unit: kind=theorem id=grp.abelian.divisible-subgroup-is-summand check=attacked -->
 **Theorem (a divisible subgroup is a direct summand).** Let $G$ be an abelian group and $D$ a divisible subgroup of $G$.
 
 1. There is a subgroup $C$ of $G$ with $G = D \oplus C$, that is, $D + C = G$ and $D \cap C = 0$.
@@ -219,10 +219,10 @@ The extension in part 1 is usually far from unique (Exercises 13 and 14 count ex
 
 A subgroup $C$ as in part 1 is a *complement* of $D$. It need not be unique ([[grp.abelian.false-complement-of-divisible-part-unique]]). Divisibility of $D$ cannot be dropped ([[grp.abelian.false-every-subgroup-is-a-summand]]).
 
-<!-- unit: kind=theorem id=grp.abelian.embeds-in-divisible check=none -->
+<!-- unit: kind=theorem id=grp.abelian.embeds-in-divisible check=attacked -->
 **Theorem (every abelian group lies in a divisible group).** Every abelian group is isomorphic to a subgroup of a divisible abelian group.
 
-<!-- unit: kind=theorem id=grp.abelian.torsion-primary-decomposition check=none -->
+<!-- unit: kind=theorem id=grp.abelian.torsion-primary-decomposition check=attacked -->
 **Theorem (a torsion group is the direct sum of its primary components).** Let $A$ be an abelian torsion group.
 
 1. $A$ is the internal direct sum of its primary components $A_p$, $p$ running over all primes.
@@ -232,7 +232,7 @@ A subgroup $C$ as in part 1 is a *complement* of $D$. It need not be unique ([[g
 
 Part 1 is part 4 of [[grp.abelian.primary-decomposition]], which lesson 04 states multiplicatively.
 
-<!-- unit: kind=theorem id=grp.abelian.torsion-free-divisible-is-rational-vector-space check=none -->
+<!-- unit: kind=theorem id=grp.abelian.torsion-free-divisible-is-rational-vector-space check=attacked -->
 **Theorem (torsion-free divisible groups are rational vector spaces).** Let $E$ be an abelian group that is torsion-free and divisible.
 
 1. For every $x \in E$ and every integer $n \ge 1$ there is exactly one $y \in E$ with $ny = x$.
@@ -242,12 +242,12 @@ Part 1 is part 4 of [[grp.abelian.primary-decomposition]], which lesson 04 state
 
 Conversely, the additive group of any vector space over $\mathbb{Q}$ is torsion-free and divisible: $n \cdot (\tfrac1n x) = x$, and $nx = 0$ with $n \ge 1$ gives $x = \tfrac1n (nx) = 0$.
 
-<!-- unit: kind=theorem id=grp.abelian.divisible-p-group-is-sum-of-prufer-groups check=none -->
+<!-- unit: kind=theorem id=grp.abelian.divisible-p-group-is-sum-of-prufer-groups check=attacked -->
 **Theorem (divisible $p$-primary groups).** Let $p$ be a prime and $A$ a divisible $p$-primary abelian group. The subgroup $A[p]$ is a vector space over $\mathbb{F}_p$, with $(k \bmod p) \cdot x = kx$. Let $B$ be a basis of it. For each $b \in B$ choose a chain of $p$-th roots above $b$ and let $P_b$ be the subgroup it generates, so that $P_b \cong \mathbb{Z}(p^\infty)$ and $P_b[p] = \langle b \rangle$ by [[grp.abelian.prufer-group-from-a-chain-of-roots]]. Then
 
 $$A = \bigoplus_{b \in B} P_b , \qquad \text{so} \qquad A \cong \mathbb{Z}(p^\infty)^{(B)} .$$
 
-<!-- unit: kind=theorem id=grp.abelian.divisible-and-reduced-parts check=none -->
+<!-- unit: kind=theorem id=grp.abelian.divisible-and-reduced-parts check=attacked -->
 **Definition and theorem (the divisible part and a reduced part).** An abelian group is *reduced* if its only divisible subgroup is $0$. Let $G$ be an abelian group and let $dG$ be the subgroup generated by all divisible subgroups of $G$.
 
 1. $dG$ is divisible, and it contains every divisible subgroup of $G$. It is the *divisible part* of $G$.
@@ -257,7 +257,7 @@ $$A = \bigoplus_{b \in B} P_b , \qquad \text{so} \qquad A \cong \mathbb{Z}(p^\in
 
 So the divisible part is determined as a subgroup, and the reduced part up to isomorphism; as a subgroup it is not determined ([[grp.abelian.false-complement-of-divisible-part-unique]]). The subgroup $dG$ can be smaller than the set of elements divisible by every $n$ (Exercise 19).
 
-<!-- unit: kind=theorem id=grp.abelian.divisible-structure check=none -->
+<!-- unit: kind=theorem id=grp.abelian.divisible-structure check=attacked -->
 **Theorem (the structure of divisible groups).** Let $D$ be a divisible abelian group and $T = T(D)$ its torsion subgroup.
 
 1. $T$ is divisible, $D = T \oplus E$ for a subgroup $E \cong D/T$ that is torsion-free and divisible, and $T$ is the internal direct sum of its primary components $D_p$, each of which is divisible.
@@ -265,14 +265,14 @@ So the divisible part is determined as a subgroup, and the reduced part up to is
 
 $$D \cong \mathbb{Q}^{(I_0)} \oplus \bigoplus_{p} \mathbb{Z}(p^\infty)^{(I_p)} .$$
 
-3. In any such decomposition, the summands isomorphic to $\mathbb{Q}$ correspond to a basis of the $\mathbb{Q}$-vector space $D/T$, and the summands isomorphic to $\mathbb{Z}(p^\infty)$ to a basis of the $\mathbb{F}_p$-vector space $D[p]$. So if the number of summands of one kind is finite in one decomposition, it is the same finite number $r_0(D) = \dim_{\mathbb{Q}} D/T$, or $r_p(D) = \dim_{\mathbb{F}_p} D[p]$, in every decomposition; and $|D[p]| = p^{r_p(D)}$.
+3. In any such decomposition, the summands isomorphic to $\mathbb{Q}$ correspond to a basis of the $\mathbb{Q}$-vector space $D/T$, and the summands isomorphic to $\mathbb{Z}(p^\infty)$ to a basis of the $\mathbb{F}_p$-vector space $D[p]$. So if the number of summands of one kind is finite in one decomposition, it is the same finite number $r_0(D) = \dim_{\mathbb{Q}} D/T$, or $r_p(D) = \dim_{\mathbb{F}_p} D[p]$, in every decomposition. If $r_p(D)$ is finite, then $|D[p]| = p^{r_p(D)}$. If $r_p(D)$ is infinite, then $|D[p]| = r_p(D)$ because each vector has finite support in its basis.
 4. Conversely, every group of the form in part 2 is divisible.
 
 *Stated, not proved: infinite numbers of summands.* Any two bases of a vector space have the same cardinality, also when they are infinite. With that fact, which this library does not prove, part 3 holds for infinite numbers of summands too: the cardinals $r_0(D)$ and $r_p(D)$ are determined by $D$, and two divisible groups are isomorphic if and only if they have the same $r_0$ and the same $r_p$ for every prime $p$. For finite invariants the "if and only if" is proved below; no unit of this lesson rests on the infinite case, except the last claim of [[grp.abelian.eg-circle-and-nonzero-complex-numbers]], which says so.
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.abelian.divisible-group.proof-factor-into-primes of=grp.abelian.divisible-group check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-group.proof-factor-into-primes of=grp.abelian.divisible-group check=attacked -->
 **Proof that the forms of the definition agree.**
 
 *Idea.* Dividing by $n$ can be done one prime factor at a time.
@@ -286,7 +286,7 @@ using $p_j A = A$ once for each factor, from the inside outwards. $\blacksquare$
 *Uses.* Factorisation of an integer into primes. Not Zorn's lemma, nor any form of choice.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.abelian.divisible-closure.proof-divide-where-you-can of=grp.abelian.divisible-closure check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-closure.proof-divide-where-you-can of=grp.abelian.divisible-closure check=attacked -->
 **Proof of the proposition on where divisible groups come from.**
 
 *Idea.* In parts 1 to 3 an element is divided by dividing something it comes from. Part 4 is Bezout's identity. Part 5 reads a finitely generated group as a product of cyclic groups.
@@ -308,7 +308,7 @@ So $x \in qA$, and $x \mapsto qx$ is surjective. It is injective too: if $qx = 0
 *Uses.* [[grp.abelian.divisible-group]]; for part 5, [[grp.abelian.finitely-generated-structure]] and [[grp.cosets.lagrange]]. Part 2 makes one choice for each non-zero coordinate; for an element of a direct product with infinitely many non-zero coordinates that is an appeal to the axiom of choice. Not Zorn's lemma.
 *Packaging.* Direct; part 5 by cases on the rank.
 
-<!-- unit: kind=proof id=grp.abelian.prufer-group.proof-orders-in-q-mod-z-and-the-exponential of=grp.abelian.prufer-group check=none -->
+<!-- unit: kind=proof id=grp.abelian.prufer-group.proof-orders-in-q-mod-z-and-the-exponential of=grp.abelian.prufer-group check=attacked -->
 **Proof that the three forms of the Prüfer group agree.**
 
 *Idea.* The order of $\overline{a/b}$ is the reduced denominator $b$, so "order a power of $p$" means "denominator a power of $p$". The exponential map turns addition modulo $1$ into multiplication of roots of unity.
@@ -320,7 +320,7 @@ So $x \in qA$, and $x \mapsto qx$ is surjective. It is injective too: if $qx = 0
 *Uses.* [[grp.homs.first-isomorphism]]; the facts about $e^{2\pi i x}$ just quoted, which are also on the data sheet [[grp.zoo.circle]]. Not Zorn's lemma, nor any form of choice.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.abelian.subgroups-of-prufer.proof-largest-order-present of=grp.abelian.subgroups-of-prufer check=none -->
+<!-- unit: kind=proof id=grp.abelian.subgroups-of-prufer.proof-largest-order-present of=grp.abelian.subgroups-of-prufer check=attacked -->
 **Proof of the theorem on the Prüfer group.**
 
 *Idea.* Everything follows from one computation, $P[p^n] = L_n$: an element is determined, up to the layer it generates, by its order. A subgroup is then known from the orders of its elements.
@@ -340,7 +340,7 @@ The consequences. A proper subgroup is some $L_n$, finite and cyclic. For $n \ge
 
 A proof of part 3 by a different idea, pulling a subgroup of $P$ back to a subgroup of $\mathbb{Q}$ that contains $\mathbb{Z}$, is [[grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals]]. The proof above has the idea of [[grp.zoo.pruefer-group-subgroups.proof-largest-order-present]]; it is repeated so that this cluster does not rest on a cluster it does not depend on.
 
-<!-- unit: kind=proof id=grp.abelian.prufer-group-from-a-chain-of-roots.proof-map-fractions-to-the-chain of=grp.abelian.prufer-group-from-a-chain-of-roots check=none -->
+<!-- unit: kind=proof id=grp.abelian.prufer-group-from-a-chain-of-roots.proof-map-fractions-to-the-chain of=grp.abelian.prufer-group-from-a-chain-of-roots check=attacked -->
 **Proof of the recognition theorem.**
 
 *Idea.* Send the fraction $a/p^n$ to $a c_n$. The relations $pc_{n+1} = c_n$ are exactly what makes this independent of how the fraction is written, and $c_1 \ne 0$, $pc_1 = 0$ make the kernel exactly $\mathbb{Z}$.
@@ -354,7 +354,7 @@ By the first isomorphism theorem, $\overline{x} \mapsto \varphi(x)$ is an isomor
 *Uses.* [[grp.homs.first-isomorphism]], [[grp.foundations.order-of-element]], part 1 of [[grp.abelian.subgroups-of-prufer]]. Not Zorn's lemma. The proof makes no choice; choosing a chain in a divisible group, as in the remark after the statement, makes countably many choices, each depending on the one before.
 *Packaging.* Direct: a surjection with known kernel.
 
-<!-- unit: kind=proof id=grp.abelian.extend-by-one-element.proof-check-the-formula of=grp.abelian.extend-by-one-element check=none -->
+<!-- unit: kind=proof id=grp.abelian.extend-by-one-element.proof-check-the-formula of=grp.abelian.extend-by-one-element check=attacked -->
 **Proof of the lemma on extending by one element.**
 
 *Idea.* An element of $K + \langle x \rangle$ can be written $k + mx$ in several ways, and two ways differ by a multiple of $nx$. The formula $g(k) + md$ gives the same value for all of them exactly when it does so for $nx$ written as $nx + 0x$ and as $0 + nx$.
@@ -372,7 +372,7 @@ which rearranges to $g(k) + md = g(k') + m'd$. *A homomorphism:* $(k + mx) + (l 
 *Uses.* [[grp.foundations.subgroups-of-cyclic]]. Not Zorn's lemma, nor any form of choice.
 *Packaging.* Direct; the technique is [[tech.check-well-definedness]], and the lemma is the single step of [[tech.extend-a-homomorphism-one-element-at-a-time]].
 
-<!-- unit: kind=proof id=grp.abelian.homomorphisms-into-divisible-extend.proof-maximal-partial-extension of=grp.abelian.homomorphisms-into-divisible-extend check=none -->
+<!-- unit: kind=proof id=grp.abelian.homomorphisms-into-divisible-extend.proof-maximal-partial-extension of=grp.abelian.homomorphisms-into-divisible-extend check=attacked -->
 **Proof of the extension theorem.**
 
 *Idea.* Among all extensions of $f$ to subgroups between $H$ and $G$ take a maximal one. If its domain were not all of $G$, the lemma would extend it by one more element, because the one equation that has to be solved can be solved in a divisible group.
@@ -392,8 +392,8 @@ which rearranges to $g(k) + md = g(k') + m'd$. *A homomorphism:* $(k + mx) + (l 
 
 **Only one idea.** No proof of part 1 by a different idea is known to the writer of this lesson. When $G$ is generated by $H$ and finitely many elements, finitely many applications of the lemma replace Zorn's lemma; when $G$ is countable, an enumeration of $G$ does (Exercise 16). Both are the same idea with a different way of reaching all of $G$. Some form of choice is needed in general, but that is not proved here.
 
-<!-- unit: kind=proof id=grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d of=grp.abelian.divisible-subgroup-is-summand check=none -->
-**Proof A of the summand theorem: a largest subgroup that meets $D$ in $0$.**
+<!-- unit: kind=proof id=grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d of=grp.abelian.divisible-subgroup-is-summand check=attacked -->
+**Proof A of the summand theorem: a maximal subgroup that meets $D$ in $0$.**
 
 *Idea.* Take $M$ as large as possible with $M \cap D = 0$. Maximality says that adding any element to $M$ creates an element of $D$; divisibility of $D$ turns that into $D + M = G$.
 
@@ -416,7 +416,7 @@ contradicting Step 3. So $D + M = G$.
 *Uses.* [[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn's lemma ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.
 *Packaging.* A maximal object, then contradiction. The techniques are [[tech.take-a-maximal-object-by-zorn]] and, in Step 4, [[tech.bezout-on-exponents]].
 
-<!-- unit: kind=proof id=grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity of=grp.abelian.divisible-subgroup-is-summand check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity of=grp.abelian.divisible-subgroup-is-summand check=attacked -->
 **Proof B of parts 1 and 2: extend the identity map of $D$.**
 
 *Idea.* A complement of $D$ is the kernel of a homomorphism $r : G \to D$ that is the identity on $D$. Such an $r$ is an extension to $G$ of a homomorphism into the divisible group $D$, and those exist.
@@ -434,7 +434,7 @@ Put $C = \ker r$; then $K \subseteq C$. *$D + C = G$:* for $g \in G$ write $g = 
 - Proof B maximises a homomorphism, inside the extension theorem. It delivers a map $r$, and with it a description of all complements: the kernels of the homomorphisms $G \to D$ that are the identity on $D$ (Exercise 15 counts them). It shows the summand theorem to be the special case "extend the identity" of the extension theorem; Exercise 12 shows that the property characterises divisible groups.
 - They are the same idea to this extent: a subgroup $C$ with $D \cap C = 0$ is the same thing as a homomorphism $D + C \to D$ that is the identity on $D$ and has kernel $C$, so enlarging $M$ and extending $r$ are two descriptions of one process. By the standard of this library they are two forms of one idea, the second resting on a stronger and separately useful theorem.
 
-<!-- unit: kind=proof id=grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space of=grp.abelian.embeds-in-divisible check=none -->
+<!-- unit: kind=proof id=grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space of=grp.abelian.embeds-in-divisible check=attacked -->
 **Proof A of the embedding theorem: generators and relations inside a rational vector space.**
 
 *Idea.* Write $G$ as a quotient $F/R$ of a group $F$ of integer coordinate vectors. Enlarge $F$ to the group $V$ of rational coordinate vectors, which is divisible, and keep $R$: then $F/R$ sits inside $V/R$, and a quotient of a divisible group is divisible.
@@ -450,7 +450,7 @@ Now $R \le F \le V$. The cosets $c + R$ with $c \in F$ form a subgroup of $V/R$,
 *Uses.* [[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn's lemma, nor any form of choice: every object is given by a formula.
 *Packaging.* Direct: a construction.
 
-<!-- unit: kind=proof id=grp.abelian.embeds-in-divisible.proof-separate-points-by-maps-to-q-mod-z of=grp.abelian.embeds-in-divisible check=none -->
+<!-- unit: kind=proof id=grp.abelian.embeds-in-divisible.proof-separate-points-by-maps-to-q-mod-z of=grp.abelian.embeds-in-divisible check=attacked -->
 **Proof B of the embedding theorem: enough homomorphisms to $\mathbb{Q}/\mathbb{Z}$.**
 
 *Idea.* For each non-zero $x$ there is a homomorphism $G \to \mathbb{Q}/\mathbb{Z}$ that does not kill $x$: build it on $\langle x \rangle$ and extend. All these homomorphisms together form one injective homomorphism into a product of copies of $\mathbb{Q}/\mathbb{Z}$.
@@ -468,7 +468,7 @@ Now $R \le F \le V$. The cosets $c + R$ with $c \in F$ form a subgroup of $V/R$,
 - Proof B uses the extension theorem, and so Zorn's lemma. It proves more: the homomorphisms from $G$ to the single group $\mathbb{Q}/\mathbb{Z}$ separate the elements of $G$. For a finite group this is the statement that characters separate elements ([[grp.abelian.character-extension]], with the roots of unity in place of $\mathbb{Q}/\mathbb{Z}$), and Proof B is how duality is begun for infinite groups.
 - Neither proof is needed for the structure theorem below; the embedding theorem is used in Exercise 12.
 
-<!-- unit: kind=proof id=grp.abelian.torsion-primary-decomposition.proof-bezout-on-the-order of=grp.abelian.torsion-primary-decomposition check=none -->
+<!-- unit: kind=proof id=grp.abelian.torsion-primary-decomposition.proof-bezout-on-the-order of=grp.abelian.torsion-primary-decomposition check=attacked -->
 **Proof of the theorem on torsion groups.**
 
 *Idea.* If $x$ has order $n$ and $q_i$ is $n$ with the $i$-th prime power removed, the integers $q_i$ have no common factor, so $1$ is an integer combination of them; multiplying $x$ by that combination splits it. This is the proof of lesson 04, written additively.
@@ -492,7 +492,7 @@ so $c_i q_i x \in A_{p_i}$, and $x$ is a sum of elements of primary components f
 
 Lesson 04 gives two further proofs of the finite case, by counting and by splitting off one prime at a time. The first needs finiteness; the second adapts to torsion groups but is the same use of Bezout's identity for two coprime factors. So one proof is given here.
 
-<!-- unit: kind=proof id=grp.abelian.torsion-free-divisible-is-rational-vector-space.proof-unique-division of=grp.abelian.torsion-free-divisible-is-rational-vector-space check=none -->
+<!-- unit: kind=proof id=grp.abelian.torsion-free-divisible-is-rational-vector-space.proof-unique-division of=grp.abelian.torsion-free-divisible-is-rational-vector-space check=attacked -->
 **Proof that a torsion-free divisible group is a rational vector space.**
 
 *Idea.* Divisibility says that division by $n$ is possible, and torsion-freeness that it has one answer. A unique answer lets $\tfrac{a}{b} x$ be defined, and every vector space axiom is checked by multiplying through by the denominators and cancelling them.
@@ -517,10 +517,10 @@ Lesson 04 gives two further proofs of the finite case, by counting and by splitt
 *Uses.* The definitions; [[grp.abelian.torsion-subgroup]] for "torsion-free". Parts 1 to 3 use neither Zorn's lemma nor any choice. Part 4 assumes a basis is given; that one exists is [[grp.order.basis-exists]], which is proved by Zorn's lemma.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.abelian.divisible-p-group-is-sum-of-prufer-groups.proof-basis-of-the-socle of=grp.abelian.divisible-p-group-is-sum-of-prufer-groups check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-p-group-is-sum-of-prufer-groups.proof-basis-of-the-socle of=grp.abelian.divisible-p-group-is-sum-of-prufer-groups check=attacked -->
 **Proof of the theorem on divisible $p$-primary groups.**
 
-*Idea.* The elements of order $p$ form a vector space over $\mathbb{F}_p$ that controls the whole group: a relation among the $P_b$ can be multiplied by a power of $p$ until it becomes a linear relation among basis vectors, and an element of order $p^m$ is corrected, by an element of the sum, to an element of smaller order.
+*Idea.* The elements killed by $p$ form a vector space over $\mathbb{F}_p$ that controls the whole group: a relation among the $P_b$ can be multiplied by a power of $p$ until it becomes a linear relation among basis vectors, and an element of order $p^m$ is corrected, by an element of the sum, to an element of smaller order.
 
 *$A[p]$ is a vector space over $\mathbb{F}_p$.* For $x \in A[p]$ and integers $k \equiv k' \pmod p$, $kx - k'x = (k - k')x = 0$ because $px = 0$. So $(k \bmod p) \cdot x = kx$ is well defined, and the vector space axioms are the rules $k(x + y) = kx + ky$, $(k + l)x = kx + lx$, $(kl)x = k(lx)$ and $1x = x$ for multiples in an abelian group. A basis $B$ exists by [[grp.order.basis-exists]]. Each $b \in B$ is non-zero with $pb = 0$, and $A$ is divisible, so a chain of $p$-th roots above $b$ exists, and $P_b$ is as stated, by [[grp.abelian.prufer-group-from-a-chain-of-roots]]. Let $W$ be the subgroup generated by all the $P_b$.
 
@@ -533,7 +533,7 @@ Lesson 04 gives two further proofs of the finite case, by counting and by splitt
 
 *A second way to see that the sum is everything.* $W$ is a divisible subgroup, so $A = W \oplus C$ for some $C$, by [[grp.abelian.divisible-subgroup-is-summand]]. Then $C[p] \subseteq A[p] \subseteq W$, so $C[p] \subseteq W \cap C = 0$. A non-zero element of $C$ of order $p^m$ would have the multiple by $p^{m-1}$ of order $p$ in $C$; so $C = 0$. This uses the summand theorem where the induction above uses only the definition; the idea, that a $p$-primary group with no element of order $p$ is $0$, is the same.
 
-<!-- unit: kind=proof id=grp.abelian.divisible-and-reduced-parts.proof-sum-of-all-divisible-subgroups of=grp.abelian.divisible-and-reduced-parts check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-and-reduced-parts.proof-sum-of-all-divisible-subgroups of=grp.abelian.divisible-and-reduced-parts check=attacked -->
 **Proof of the theorem on the divisible part.**
 
 *Idea.* Divisible subgroups add up to a divisible subgroup, so there is a largest one; it splits off, and what is left can contain no divisible subgroup, or the largest would be larger.
@@ -549,7 +549,7 @@ Lesson 04 gives two further proofs of the finite case, by counting and by splitt
 *Uses.* [[grp.abelian.divisible-closure]]; for part 2, [[grp.abelian.divisible-subgroup-is-summand]], which rests on Zorn's lemma ([[grp.order.zorn]]). Parts 1, 3 and 4 use no choice.
 *Packaging.* Direct.
 
-<!-- unit: kind=proof id=grp.abelian.divisible-structure.proof-split-off-torsion-then-take-bases of=grp.abelian.divisible-structure check=none -->
+<!-- unit: kind=proof id=grp.abelian.divisible-structure.proof-split-off-torsion-then-take-bases of=grp.abelian.divisible-structure check=attacked -->
 **Proof of the structure theorem.**
 
 *Idea.* Split the group three times, each time along a divisible subgroup: torsion from torsion-free, then prime from prime, then along a basis. The torsion-free part is a vector space over $\mathbb{Q}$ and the $p$-part is governed by a vector space over $\mathbb{F}_p$; the dimensions of those two spaces are what the group remembers.
@@ -576,7 +576,7 @@ If $I_0$ is finite, $D/T$ has a finite basis with $|I_0|$ elements, and every ba
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.abelian.eg-q-mod-z-into-prufer-groups check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-q-mod-z-into-prufer-groups check=attacked,script -->
 **Example ($\mathbb{Q}/\mathbb{Z}$ is the direct sum of the Prüfer groups).** $\mathbb{Q}/\mathbb{Z}$ is a torsion group, and its $p$-primary component is $\mathbb{Z}(p^\infty)$ by form (b) of [[grp.abelian.prufer-group]]. So by [[grp.abelian.torsion-primary-decomposition]]
 
 $$\mathbb{Q}/\mathbb{Z} = \bigoplus_{p} \mathbb{Z}(p^\infty) ,$$
@@ -589,31 +589,31 @@ $$45x = \overline{315/60} = \overline{1/4} , \qquad 40x = \overline{280/60} = \o
 
 and indeed $\tfrac14 + \tfrac23 + \tfrac15 = \tfrac{67}{60} = 1 + \tfrac{7}{60}$. This is the splitting of a fraction into partial fractions with prime power denominators, read modulo $1$; uniqueness of the components says that the partial fractions are unique modulo integers.
 
-<!-- unit: kind=example id=grp.abelian.eg-three-multiplicative-groups check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-three-multiplicative-groups check=attacked -->
 **Example (the non-zero complex, real and rational numbers under multiplication).** These three groups are written multiplicatively, so "divisible" means that every element has an $n$-th root in the group for every $n \ge 1$.
 
 - $\mathbb{C}^\times$ is divisible: every non-zero complex number $re^{i\theta}$ has the $n$-th root $r^{1/n} e^{i\theta/n}$. Its torsion subgroup is the group of all roots of unity, which is isomorphic to $\mathbb{Q}/\mathbb{Z}$ by $\overline{x} \mapsto e^{2\pi i x}$ (as in form (c) of [[grp.abelian.prufer-group]], for all denominators at once).
 - $\mathbb{R}^\times$ is not divisible: $-1$ has no real square root. The subgroup $\mathbb{R}_{>0}$ of positive reals is divisible, since a positive real has a positive $n$-th root, and torsion-free. Every non-zero real is $\pm 1$ times a positive real in exactly one way, so $\mathbb{R}^\times = \mathbb{R}_{>0} \times \lbrace 1, -1 \rbrace$ internally. The group $\lbrace 1, -1 \rbrace$ is finite and not trivial, so it is reduced (part 5 of [[grp.abelian.divisible-closure]], applied to its two subgroups). By part 3 of [[grp.abelian.divisible-and-reduced-parts]], the divisible part of $\mathbb{R}^\times$ is $\mathbb{R}_{>0}$.
 - $\mathbb{Q}^\times$ is reduced. Let $U$ be a divisible subgroup and $u \in U$. By unique factorisation $u = \pm \prod_p p^{k_p}$ with integers $k_p$, almost all $0$, determined by $u$. For each $n \ge 1$ there is $v \in U$ with $v^n = u$, so every $k_p$ is $n$ times an exponent of $v$. An integer divisible by every $n \ge 1$ is $0$, so $u = \pm 1$. And $u = -1$ is impossible, since $-1$ would be a square of a rational. So $U = \lbrace 1 \rbrace$.
 
-<!-- unit: kind=example id=grp.abelian.eg-circle-and-nonzero-complex-numbers check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-circle-and-nonzero-complex-numbers check=attacked -->
 **Example (the circle group, and a surprising isomorphism).** The circle group $S = \lbrace z \in \mathbb{C} : |z| = 1 \rbrace$ is isomorphic to $\mathbb{R}/\mathbb{Z}$ by $\overline{t} \mapsto e^{2\pi i t}$ ([[grp.zoo.circle]]). It is divisible, as a quotient of $\mathbb{R}$, which is a vector space over $\mathbb{Q}$.
 
 *Its invariants.* The torsion subgroup of $\mathbb{R}/\mathbb{Z}$ is $\mathbb{Q}/\mathbb{Z}$: $n\overline{t} = 0$ exactly when $nt$ is an integer. So by the previous example and part 3 of [[grp.abelian.divisible-structure]], $r_p(S) = 1$ for every prime $p$: there are exactly $p$ complex numbers with $z^p = 1$. The quotient of $\mathbb{R}/\mathbb{Z}$ by its torsion subgroup is isomorphic to $\mathbb{R}/\mathbb{Q}$ ([[grp.homs.third-isomorphism]]). This vector space over $\mathbb{Q}$ is not finite-dimensional: a finite-dimensional vector space over $\mathbb{Q}$ is countable, while $\mathbb{R}/\mathbb{Q}$ is uncountable, because $\mathbb{R}$ is uncountable and each coset of $\mathbb{Q}$ is countable. So $S$ is the direct sum of one copy of $\mathbb{Z}(p^\infty)$ for each prime $p$ and infinitely many copies of $\mathbb{Q}$.
 
 *The same for $\mathbb{C}^\times$.* Every non-zero complex number is $z = (z/|z|) \cdot |z|$, the product of an element of $S$ and a positive real in exactly one way, so $\mathbb{C}^\times = S \times \mathbb{R}_{>0}$ internally. The group $\mathbb{R}_{>0}$ is torsion-free and divisible, and it is not $1$. So $\mathbb{C}^\times$ has the same torsion subgroup as $S$, hence $r_p(\mathbb{C}^\times) = 1$ for every $p$, and infinitely many summands isomorphic to $\mathbb{Q}$.
 
-*What rests on the unproved remark.* The quotients $S/T(S)$ and $\mathbb{C}^\times / T(\mathbb{C}^\times)$ are vector spaces over $\mathbb{Q}$ of the cardinality of $\mathbb{R}$. An infinite-dimensional vector space over $\mathbb{Q}$ has a basis of the same cardinality as the space; granting this fact of cardinal arithmetic, and the stated remark under [[grp.abelian.divisible-structure]], both groups have $r_0$ equal to the cardinality of $\mathbb{R}$, and therefore $S \cong \mathbb{C}^\times$ as groups. No such isomorphism is continuous or can be written down: it depends on bases obtained from Zorn's lemma. This last paragraph is stated, not proved.
+*What rests on the unproved remark.* The quotients $S/T(S)$ and $\mathbb{C}^\times / T(\mathbb{C}^\times)$ are vector spaces over $\mathbb{Q}$ of the cardinality of $\mathbb{R}$. An infinite-dimensional vector space over $\mathbb{Q}$ has a basis of the same cardinality as the space; granting this fact of cardinal arithmetic, and the stated remark under [[grp.abelian.divisible-structure]], both groups have $r_0$ equal to the cardinality of $\mathbb{R}$, and therefore $S \cong \mathbb{C}^\times$ as groups. The abstract isomorphism argument uses choices of bases. A continuous isomorphism from $S$ onto $\mathbb{C}^\times$ is impossible: the continuous image of the compact group $S$ is compact, and $\mathbb{C}^\times$ is unbounded.
 
-<!-- unit: kind=example id=grp.abelian.eg-divisible-and-reduced-parts-of-a-product check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-divisible-and-reduced-parts-of-a-product check=attacked -->
 **Example (reading off the two parts).** Let $G = \mathbb{Q} \times \mathbb{Z} \times \mathbb{Z}(2^\infty) \times C_4$, with $C_4$ written additively as $\mathbb{Z}/4$. Put $D' = \mathbb{Q} \times 0 \times \mathbb{Z}(2^\infty) \times 0$ and $R' = 0 \times \mathbb{Z} \times 0 \times C_4$. Then $G = D' \oplus R'$, and $D'$ is divisible (part 2 of [[grp.abelian.divisible-closure]]). $R' \cong \mathbb{Z} \times C_4$ is finitely generated, so each of its subgroups is finitely generated ([[grp.abelian.subgroups-of-n-generated]]), and a divisible one is $0$ by part 5 of [[grp.abelian.divisible-closure]]. So $R'$ is reduced, and by part 3 of [[grp.abelian.divisible-and-reduced-parts]] $dG = D'$. The invariants of $dG$ are $r_0 = 1$, $r_2 = 1$ and $r_p = 0$ for odd $p$: its torsion subgroup is $0 \times 0 \times \mathbb{Z}(2^\infty) \times 0$, and $dG[2]$ has $2$ elements.
 
-<!-- unit: kind=example id=grp.abelian.eg-embedding-cyclic-groups check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-embedding-cyclic-groups check=attacked,script -->
 **Example (divisible groups around cyclic groups).** $\mathbb{Z}$ is a subgroup of the divisible group $\mathbb{Q}$. The cyclic group $\mathbb{Z}/n$ is isomorphic to the subgroup $\langle \overline{1/n} \rangle$ of $\mathbb{Q}/\mathbb{Z}$, by $k \bmod n \mapsto \overline{k/n}$: the element $\overline{1/n}$ has order $n$. This is Proof A of [[grp.abelian.embeds-in-divisible]] run with one generator in place of all elements: $\mathbb{Z}/n = \mathbb{Z}/n\mathbb{Z}$ sits in $\mathbb{Q}/n\mathbb{Z}$, and $x \mapsto x/n$ induces an isomorphism $\mathbb{Q}/n\mathbb{Z} \cong \mathbb{Q}/\mathbb{Z}$. For $n = 12$ the image $\langle \overline{1/12} \rangle$ is the set of all $12$ elements of $\mathbb{Q}/\mathbb{Z}$ killed by $12$, and it is the internal direct sum of $\langle \overline{1/4} \rangle \le \mathbb{Z}(2^\infty)$ and $\langle \overline{1/3} \rangle \le \mathbb{Z}(3^\infty)$.
 
 A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exactly one element of order $2$, namely $\overline{1/2}$, so $C_2 \times C_2$, with three, is not isomorphic to a subgroup of $\mathbb{Q}/\mathbb{Z}$. It is isomorphic to a subgroup of $(\mathbb{Q}/\mathbb{Z})^2$.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-of-divisible-is-divisible check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-subgroup-of-divisible-is-divisible check=attacked -->
 **False: "a subgroup of a divisible group is divisible."**
 
 *Why it is tempting.* Quotients, direct sums, direct products and sums of divisible subgroups are divisible ([[grp.abelian.divisible-closure]]), and most properties of abelian groups met so far (being cyclic, finitely generated, torsion, torsion-free) pass to subgroups.
@@ -622,7 +622,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* For $x$ in a subgroup $H$ of a divisible group $A$ there is $y \in A$ with $ny = x$, and nothing puts $y$ in $H$. In $\mathbb{Q}$ the only solution of $2y = 1$ is $\tfrac12$, outside $\mathbb{Z}$. For torsion-free $A$ the subgroups that are divisible are exactly the $\mathbb{Q}$-subspaces (part 3 of [[grp.abelian.torsion-free-divisible-is-rational-vector-space]]); in $\mathbb{Q}$ these are $0$ and $\mathbb{Q}$ only.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-finitely-generated-divisible check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-finitely-generated-divisible check=attacked -->
 **False: "some divisible group other than $0$ is finitely generated."**
 
 *Why it is tempting.* $\mathbb{Q}$ looks as if it were generated by $1$: every rational is obtained from $1$ by adding, negating and dividing. And $\mathbb{Z}(p^\infty)$ is the union of cyclic groups each generated by a single $\overline{1/p^n}$.
@@ -631,7 +631,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the tempting argument fails.* Division is not one of the group operations: the subgroup of $\mathbb{Q}$ generated by $1$ is $\mathbb{Z}$. A finite set of rationals with common denominator $b$ generates a subgroup of $\langle 1/b \rangle$, which is cyclic. And a union of an increasing chain of cyclic groups need not be finitely generated: finitely many elements of $\mathbb{Z}(p^\infty)$ lie in one layer $L_n$, so they generate a subgroup of $L_n \ne \mathbb{Z}(p^\infty)$. So the structure theorem for finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]) says nothing about divisible groups, and [[grp.abelian.divisible-structure]] is its counterpart at the opposite extreme.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-division-is-unique check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-division-is-unique check=attacked,script -->
 **False: "in a divisible group, the element $y$ with $ny = x$ is unique, so one may write $y = x/n$."**
 
 *Why it is tempting.* It is true in $\mathbb{Q}$, in $\mathbb{R}$ and in every vector space over $\mathbb{Q}$, and the word "divisible" suggests a quotient.
@@ -640,7 +640,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* Two solutions of $ny = x$ differ by an element of $A[n]$. Uniqueness for all $n$ and $x$ holds exactly when every $A[n]$ is $0$, that is, when $A$ is torsion-free (part 1 of [[grp.abelian.torsion-free-divisible-is-rational-vector-space]]). In $\mathbb{Z}(p^\infty)$ the equation has $p^v$ solutions, where $p^v$ is the power of $p$ in $n$ (part 2 of [[grp.abelian.subgroups-of-prufer]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-extension-without-divisible-target check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-extension-without-divisible-target check=attacked,script -->
 **False: "a homomorphism from a subgroup $H$ of an abelian group $G$ to an abelian group $B$ extends to $G$" (the hypothesis that the target is divisible, dropped).**
 
 *Why it is tempting.* A linear map defined on a subspace of a vector space extends to the whole space, and the proof of [[grp.abelian.homomorphisms-into-divisible-extend]] looks formal.
@@ -649,7 +649,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* At the one-element step. By [[grp.abelian.extend-by-one-element]], extending $g$ from $M$ to $M + \langle x \rangle$ requires an element $d$ with $nd = g(nx)$. In the first witness $M = 2\mathbb{Z}$, $x = 1$, $n = 2$, and the equation is $2d = 1$ in $\mathbb{Z}$. The use of Zorn's lemma is unaffected: a maximal partial extension exists for every target $B$; it just need not be defined on all of $G$. Part 2 of the theorem says that the hypothesis is exactly what is needed: if all extensions exist for the pairs $n\mathbb{Z} \le \mathbb{Z}$, the target is divisible.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-extension-from-subgroup-of-nonabelian-group check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-extension-from-subgroup-of-nonabelian-group check=attacked,script -->
 **False: "a homomorphism from a subgroup $H$ of any group $G$ to a divisible abelian group extends to $G$" (the hypothesis that $G$ is abelian, dropped).**
 
 *Why it is tempting.* The extension theorem asks nothing of $H$ and $G$ beyond being abelian, and all the work seems to be done by the target.
@@ -658,7 +658,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* In [[grp.abelian.extend-by-one-element]], the check that $k + mx \mapsto g(k) + md$ is a homomorphism uses $(k + mx) + (l + rx) = (k + l) + (m + r)x$, which is commutativity in $G$. In $S_3$ the elements of the subgroup generated by $H$ and $t$ are the products $c^k t^m$, but $(c^k t^m)(c^l t^r)$ is not $c^{k+l} t^{m+r}$ in general. Every homomorphism from a group to an abelian group is trivial on commutators, and $c = t c t^{-1} c^{-1}$ is one (the right-hand side is $c^{-1} c^{-1} = c^{-2} = c$) ([[tech.abelianise]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-every-subgroup-is-a-summand check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-every-subgroup-is-a-summand check=attacked,script -->
 **False: "every subgroup of an abelian group is a direct summand" (divisibility of the subgroup, dropped).**
 
 *Why it is tempting.* Every subspace of a vector space has a complementary subspace, and every subgroup of an elementary abelian $p$-group is a summand for that reason.
@@ -667,7 +667,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* In Proof A, the maximal subgroup $M$ with $M \cap D = 0$ still exists; Step 3 divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In Proof B, the identity map of $D$ need not extend to $G$, by the previous false statement.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-complement-of-divisible-part-unique check=script -->
+<!-- unit: kind=false-statement id=grp.abelian.false-complement-of-divisible-part-unique check=attacked,script -->
 **False: "the reduced part of an abelian group is a uniquely determined subgroup, as the divisible part is."**
 
 *Why it is tempting.* The divisible part $dG$ is unique as a subgroup (part 3 of [[grp.abelian.divisible-and-reduced-parts]]), the torsion subgroup is unique, and the decomposition $G = dG \oplus R$ looks symmetric.
@@ -676,7 +676,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 *Where the argument fails.* The proof that $dG$ is unique uses that a homomorphism from a divisible group to a reduced group is $0$. The other way round there are non-zero homomorphisms, here $n \mapsto n$ from $\mathbb{Z}$ to $\mathbb{Q}$, and each homomorphism $h : R \to dG$ tilts $R$ into another complement $\lbrace r + h(r) : r \in R \rbrace$ (Exercise 15). Any two complements are isomorphic, to $G/dG$. The same happens for the torsion subgroup of a finitely generated group ([[grp.abelian.false-complement-of-torsion-unique]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-quotient-of-reduced-is-reduced check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-quotient-of-reduced-is-reduced check=attacked -->
 **False: "a quotient of a reduced group is reduced."**
 
 *Why it is tempting.* A subgroup of a reduced group is reduced, since its divisible subgroups are divisible subgroups of the whole group; and quotients of divisible groups are divisible.
@@ -687,7 +687,7 @@ A group that is not cyclic may need more room: $\mathbb{Q}/\mathbb{Z}$ has exact
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** In $\mathbb{Z}(3^\infty) = \mathbb{Z}[1/3]/\mathbb{Z}$, find every $y$ with $6y = \overline{1/9}$.
 
 <details>
@@ -705,7 +705,7 @@ If $6y = \overline{1/9}$ then $54y = 9 \cdot \overline{1/9} = 0$, and $P[54] = P
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Write $\overline{17/90} \in \mathbb{Q}/\mathbb{Z}$ as a sum of elements of $\mathbb{Z}(2^\infty)$, $\mathbb{Z}(3^\infty)$ and $\mathbb{Z}(5^\infty)$, each given by a fraction between $0$ and $1$.
 
 <details>
@@ -727,7 +727,7 @@ since $765 = 8 \cdot 90 + 45$, $-1360 = -16 \cdot 90 + 80$ and $612 = 6 \cdot 90
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** True or false? Give a reason for each.
 
 (a) $\mathbb{Q} \times C_2$ is divisible.
@@ -757,7 +757,7 @@ since $765 = 8 \cdot 90 + 45$, $-1360 = -16 \cdot 90 + 80$ and $612 = 6 \cdot 90
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.04 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.04 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 4.** True or false? Give a proof or a witness for each.
 
 (a) Every finite cyclic group is isomorphic to a subgroup of $\mathbb{Q}/\mathbb{Z}$.
@@ -784,7 +784,7 @@ since $765 = 8 \cdot 90 + 45$, $-1360 = -16 \cdot 90 + 80$ and $612 = 6 \cdot 90
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.05 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.05 form=compute marking=rule level=2 check=attacked -->
 **Exercise 5.** Each of the following groups is divisible. For each, find $r_0$ and $r_p$ for every prime $p$, and so write the group as a direct sum of copies of $\mathbb{Q}$ and of Prüfer groups.
 
 (a) $\mathbb{Q}^2 / \langle (1, 1) \rangle$.
@@ -796,7 +796,7 @@ since $765 = 8 \cdot 90 + 45$, $-1360 = -16 \cdot 90 + 80$ and $612 = 6 \cdot 90
 
 **Answer.** (a) $r_0 = 1$ and $r_p = 1$ for every $p$: the group is isomorphic to $\mathbb{Q} \oplus \mathbb{Q}/\mathbb{Z}$. (b) $r_2 = 2$ and all other invariants are $0$: the group is isomorphic to $\mathbb{Z}(2^\infty)^2$. (c) $r_0 = 0$, $r_3 = 0$ and $r_p = 1$ for $p \ne 3$: the group is isomorphic to $\bigoplus_{p \ne 3} \mathbb{Z}(p^\infty)$.
 
-Each group is a quotient of a divisible group, so it is divisible, and by part 3 of [[grp.abelian.divisible-structure]] it is enough to find the torsion subgroup $T$, the dimension of the quotient by it over $\mathbb{Q}$, and the number of elements killed by each prime $p$, which is $p^{r_p}$.
+Each group is a quotient of a divisible group, so it is divisible, and by part 3 of [[grp.abelian.divisible-structure]] it is enough to find the torsion subgroup $T$, the dimension of the quotient by it over $\mathbb{Q}$, and the number of elements killed by each prime $p$. In these examples the number killed by $p$ is finite and equals $p^{r_p}$.
 
 (a) Let $N = \langle (1,1) \rangle$ and $G = \mathbb{Q}^2/N$. The class of $(x, y)$ is a torsion element exactly when $n(x, y) = k(1, 1)$ for some integers $n \ge 1$ and $k$, that is, when $x = y$. So $T = \Delta / N$, where $\Delta = \lbrace (t, t) : t \in \mathbb{Q} \rbrace$, and $t \mapsto (t,t)$ induces an isomorphism $\mathbb{Q}/\mathbb{Z} \cong T$. Hence $|G[p]| = |T[p]| = p$ and $r_p = 1$ for every prime $p$. The homomorphism $(x, y) \mapsto x - y$ from $\mathbb{Q}^2$ onto $\mathbb{Q}$ has kernel $\Delta$, so $G/T \cong \mathbb{Q}^2/\Delta \cong \mathbb{Q}$ and $r_0 = 1$.
 
@@ -815,7 +815,7 @@ The quotient map $\mathbb{Q}/\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}[1/3]$ has kern
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.06 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.06 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 6.** For each of the following, give an example or show that none exists.
 
 (a) An abelian group $A$ with $2A = A$ and $3A = A$ that is not divisible.
@@ -842,7 +842,7 @@ The quotient map $\mathbb{Q}/\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}[1/3]$ has kern
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.07 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.07 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 7.** The following argument claims to prove that for every abelian group $G$, every subgroup $H$ and every abelian group $W$, each homomorphism $f : H \to W$ extends to a homomorphism $G \to W$. Exactly one step is wrong. Which, and why?
 
 > (1) Consider the pairs $(K, g)$ with $H \le K \le G$ and $g : K \to W$ a homomorphism extending $f$, ordered by $(K, g) \le (K', g')$ when $K \le K'$ and $g'|_K = g$. The pair $(H, f)$ is one of them, and every non-empty chain of pairs has an upper bound: the union of the domains, with the map that agrees with each member of the chain.
@@ -868,7 +868,7 @@ The repair is to allow $g'(m + kx) = g(m) + kd$ and to look for $d \in W$ with $
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.08 form=fill-step marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.08 form=fill-step marking=rule level=2 check=attacked -->
 **Exercise 8.** Let $A$ be a torsion-free abelian group and $U = \bigcap_{n \ge 1} nA$, the set of elements divisible in $A$ by every $n \ge 1$. The following proof that $U$ is a divisible subgroup has one step missing. Supply it.
 
 > (1) Each $nA$ is a subgroup of $A$, so their intersection $U$ is a subgroup.
@@ -891,7 +891,7 @@ Without torsion-freeness the step fails, and so does the statement: Exercise 19 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.09 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.09 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 9.** Let $K$ be a subgroup of an abelian group $G$, $x \in G$, and $g : K \to W$ a homomorphism to an abelian group $W$. Let $n \ge 1$ be such that the integers $t$ with $tx \in K$ are exactly the multiples of $n$, and let $d \in W$ satisfy $nd = g(nx)$. The lines below, put in the right order, prove that the rule $k + mx \mapsto g(k) + md$ (for $k \in K$, $m \in \mathbb{Z}$) gives the same value for any two ways of writing one element of $K + \langle x \rangle$. Two lines do not belong to the proof. Give the order and name the two lines.
 
 - **A.** Then $(m - m')x = k' - k$, and the right-hand side lies in $K$.
@@ -901,14 +901,14 @@ Without torsion-freeness the step fails, and so does the statement: Exercise 19 
 - **E.** By the choice of $d$, $t\,g(nx) = tnd = (m - m')d$.
 - **F.** So $m - m'$ is a multiple of $n$; write $m - m' = tn$.
 - **G.** Since $x \notin K$, this forces $m = m'$ and $k = k'$.
-- **H.** Hence $k' - k = t(nx)$, and applying the homomorphism $g$ gives $g(k') - g(k) = t\,g(nx)$.
+- **H.** Since $m-m' = tn$, we have $k' - k = t(nx)$, and applying the homomorphism $g$ gives $g(k') - g(k) = t\,g(nx)$.
 
 <details>
 <summary>Solution</summary>
 
-**Answer.** D, A, F, H, E, B. Lines C and G do not belong.
+**Answer.** D, A, F, H, E, B or D, A, F, E, H, B. Lines C and G do not belong.
 
-D sets up two expressions of one element. A moves the multiples of $x$ to one side. F applies the hypothesis on $n$ to the integer $m - m'$. H rewrites $k' - k$ as a multiple of $nx$, an element of $K$ to which $g$ can be applied. E uses $nd = g(nx)$. B combines H and E: $g(k') - g(k) = (m - m')d$.
+D sets up two expressions of one element. A moves the multiples of $x$ to one side. F applies the hypothesis on $n$ to the integer $m - m'$. H rewrites $k' - k$ as a multiple of $nx$, an element of $K$ to which $g$ can be applied. E uses $nd = g(nx)$. H and E each use F and can appear in either order. B combines H and E: $g(k') - g(k) = (m - m')d$.
 
 Line C is not available: $W$ was not assumed divisible, and an element $d'$ depending on $m$ and $m'$ would be of no use, since the rule uses the fixed $d$. Line G is false whenever $n \ge 2$: then $x \notin K$ but $0 + nx = nx + 0x$ are two different expressions of one element.
 
@@ -918,7 +918,7 @@ Line C is not available: $W$ was not assumed divisible, and an element $d'$ depe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $G$ be an abelian group. A *maximal subgroup* of $G$ is a subgroup $M \ne G$ such that no subgroup lies strictly between $M$ and $G$.
 
 (a) Prove that $G$ is divisible if and only if $G$ has no maximal subgroup.
@@ -939,7 +939,7 @@ Line C is not available: $W$ was not assumed divisible, and an element $d'$ depe
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.** Let $D$ be a divisible abelian group and $G$ a finitely generated abelian group. Prove that every homomorphism $D \to G$ is zero. Deduce that $\mathbb{Z}^n$ has no subgroup isomorphic to $\mathbb{Q}$, for any $n$.
 
 <details>
@@ -957,7 +957,7 @@ The argument shows more: a finitely generated abelian group is reduced, and ever
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.12 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.12 form=prove marking=judged level=3 check=attacked -->
 **Exercise 12.** Let $G$ be an abelian group. Prove that the following are equivalent.
 
 (i) $G$ is divisible.
@@ -978,7 +978,7 @@ Proof A of the embedding theorem uses no choice, so (ii) implies (i) without Zor
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.13 form=prove marking=judged level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.13 form=prove marking=judged level=2 check=attacked,script -->
 **Exercise 13.** Let $G$ be a finite abelian group, written additively, and $H$ a subgroup. Write $\operatorname{Hom}(G, \mathbb{Q}/\mathbb{Z})$ for the set of homomorphisms from $G$ to $\mathbb{Q}/\mathbb{Z}$, a group under pointwise addition, and $\widehat{G}$ for the group of characters of $G$, the homomorphisms from $G$ to $\mathbb{C}^\times$ under pointwise multiplication.
 
 (a) Prove that $f \mapsto \chi_f$, where $\chi_f(g) = e^{2\pi i t}$ if $f(g) = \overline{t}$, is an isomorphism from $\operatorname{Hom}(G, \mathbb{Q}/\mathbb{Z})$ to $\widehat{G}$.
@@ -999,7 +999,7 @@ For $G = \mathbb{Z}/8$ and $H = \lbrace 0, 2, 4, 6 \rbrace$, each of the $4$ hom
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.14 form=compute marking=rule level=2 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.14 form=compute marking=rule level=2 check=attacked,script -->
 **Exercise 14.** Find the number of homomorphisms
 
 (a) from $\mathbb{Z}/12$ to $\mathbb{Q}/\mathbb{Z}$;
@@ -1031,7 +1031,7 @@ A homomorphism $g$ from $\mathbb{Z}/n$ to an abelian group $W$ is determined by 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.15 form=prove marking=judged level=3 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.15 form=prove marking=judged level=3 check=attacked,script -->
 **Exercise 15.** Let $G$ be an abelian group that is the internal direct sum $G = D \oplus R$ of two subgroups. A *complement* of $D$ is a subgroup $C$ with $D + C = G$ and $D \cap C = 0$.
 
 (a) For a homomorphism $h : R \to D$ let $R_h = \lbrace r + h(r) : r \in R \rbrace$. Prove that $h \mapsto R_h$ is a bijection from the set of homomorphisms $R \to D$ to the set of complements of $D$.
@@ -1059,7 +1059,7 @@ Part (a) used nothing about $D$: it holds for any direct summand.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.16 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.16 form=prove marking=judged level=3 check=attacked -->
 **Exercise 16.** Let $G$ be a countable abelian group, given with a list $g_0, g_1, g_2, \dots$ in which every element of $G$ occurs, and let $D$ be a divisible subgroup of $G$. Prove that $D$ is a direct summand of $G$ without Zorn's lemma and without making infinitely many arbitrary choices.
 
 <details>
@@ -1079,7 +1079,7 @@ We build a homomorphism $r : G \to D$ that is the identity on $D$; then $G = D \
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.17 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.17 form=prove marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $G$ be an infinite abelian group in which every proper subgroup is finite. Prove that $G \cong \mathbb{Z}(p^\infty)$ for some prime $p$.
 
 <details>
@@ -1101,7 +1101,7 @@ Conversely $\mathbb{Z}(p^\infty)$ has the property, by part 3 of [[grp.abelian.s
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.18 form=explore marking=judged level=4 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.18 form=explore marking=judged level=4 check=attacked,script -->
 **Exercise 18.** Let $p$ be a prime and $P = \mathbb{Z}(p^\infty)$, with layers $L_n = \langle \overline{1/p^n} \rangle$. Investigate the homomorphisms from $P$ to itself.
 
 (a) What does a homomorphism $f : P \to P$ do to each layer? Describe $f$ by a sequence of integers.
@@ -1138,7 +1138,7 @@ $$a_{n+1} \equiv a_n \pmod{p^n} \quad \text{for every } n \ge 1 . \qquad (\ast)$
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.divisible.19 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.divisible.19 form=prove marking=judged level=4 check=attacked -->
 **Exercise 19.** Let $p$ be a prime. Let $H = \bigoplus_{n \ge 1} \mathbb{Z}/p^{n+1}$, and let $e_n$ be the element of $H$ whose $n$-th coordinate is $1$ and whose other coordinates are $0$; it has order $p^{n+1}$. Let $N$ be the subgroup of $H$ generated by the elements $p^n e_n - p e_1$ for $n \ge 2$, let $G = H/N$, and let $a \in G$ be the class of $p e_1$. Prove:
 
 (a) $a \ne 0$ and $pa = 0$;
@@ -1164,7 +1164,7 @@ for some integers $c_2, \dots, c_k$. Compare coordinates in the direct sum $H$. 
 
 *$G$ is reduced.* Let $V \le G$ be divisible. Its image in $G/A$ is divisible (part 1 of [[grp.abelian.divisible-closure]]), and $G/A \cong S$ is reduced, so the image is $0$: $V \subseteq A$. Then $V$ is finite and divisible, so $V = 0$ by part 5 of the same proposition. $\blacksquare$
 
-The set $U = \bigcap_m mG$ of elements divisible by every $m$ is a subgroup containing $a \ne 0$, and it is not divisible: a divisible subgroup of $G$ is $0$. The elements $y$ with $p^n y = a$ exist for every $n$, but they cannot be chosen inside $U$. For torsion-free groups this cannot happen (Exercise 8).
+Let $U = \bigcap_{m\ge 1} mG$. Its image in $S=G/A$ lies in every $p^k S$, so each coordinate of the image is zero by taking $k$ at least the index of that coordinate. Thus $U \subseteq A$, and $a \in U$ by (b), so $U=A$. Since $pA=0$, a solution of $p^n y=a$ for $n\ge1$ cannot lie in $U$. For torsion-free groups this cannot happen (Exercise 8).
 
 **Techniques.** [[tech.work-in-a-quotient]] in (c): modulo $A$ the group becomes a direct sum of cyclic groups, where divisibility can be read coordinate by coordinate; [[tech.drop-a-hypothesis]], since the exercise removes "torsion-free" from Exercise 8.
 
@@ -1174,7 +1174,7 @@ The set $U = \bigcap_m mG$ of elements divisible by every $m$ is a subgroup cont
 
 ## Techniques in this lesson
 
-**[[tech.take-a-maximal-object-by-zorn]]: obtain a maximal object by checking that unions of chains stay in the family.** Used in the proof of [[grp.abelian.homomorphisms-into-divisible-extend]] (a maximal partial extension; the chain condition is checked in full there) and in Proof A of [[grp.abelian.divisible-subgroup-is-summand]] (a largest subgroup meeting $D$ in $0$); the two bases in [[grp.abelian.divisible-structure]] come from it through [[grp.order.basis-exists]]. Where else: [[grp.order.maximal-subgroup-exists]]; [[grp.order.inductive-properties-of-subgroups]].
+**[[tech.take-a-maximal-object-by-zorn]]: obtain a maximal object by checking that unions of chains stay in the family.** Used in the proof of [[grp.abelian.homomorphisms-into-divisible-extend]] (a maximal partial extension; the chain condition is checked in full there) and in Proof A of [[grp.abelian.divisible-subgroup-is-summand]] (a maximal subgroup meeting $D$ in $0$); the two bases in [[grp.abelian.divisible-structure]] come from it through [[grp.order.basis-exists]]. Where else: [[grp.order.maximal-subgroup-exists]]; [[grp.order.inductive-properties-of-subgroups]].
 
 **[[tech.extend-a-homomorphism-one-element-at-a-time]]: extend from $K$ to $K + \langle x \rangle$ by choosing the image of $x$ compatibly with the least multiple of $x$ in $K$.** The lemma [[grp.abelian.extend-by-one-element]] is the single step; it is used in the extension theorem and in Exercises 13, 14(e) and 16. Where else: [[grp.abelian.character-extension]], where the target is the group of roots of unity.
 
@@ -1212,7 +1212,14 @@ Exercises 3, 8, 11 and 12 use none of these techniques; each says so in its solu
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, and no unit is marked `attacked`. Units marked `check=script` have every concrete claim asserted by `checks/divisible.py`; all other units are `check=none`: written and not checked by anyone but the writer.
+**Attack, 10 December 2026.** An independent mathematical review examined all 63 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the finite claims, including exact root and quotient computations, $5$-adic lifts, and Smith forms of finite truncations of Exercise 19 for $p=2,3,5,7$. The independent checks are in `lessons/audit/cas/sage/abelian-11.py`.
+
+1. The cardinality formula $p^{r_p}$ now specifies the finite-rank case and gives the infinite-rank count.
+2. The summand proof uses a maximal subgroup disjoint from $D$.
+3. The socle includes every element killed by $p$, including zero.
+4. The circle example uses compactness to exclude a continuous isomorphism onto $\mathbb{C}^\times$.
+5. Exercise 9 accepts both valid line orders.
+6. Exercise 19 identifies the subgroup of elements divisible in $G$ by every positive integer as $\langle a\rangle$. This proves that the roots in the exercise cannot lie in that subgroup.
 
 **What the script asserts** (exact arithmetic with fractions modulo $1$; finite groups by brute force):
 

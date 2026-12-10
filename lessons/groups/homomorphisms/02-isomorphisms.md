@@ -394,7 +394,7 @@ since $0 \le x + y < 2$ and the representative of $x + y + \mathbb{Z}$ in $[0, 1
 <!-- unit: kind=false-statement id=grp.homs.false-same-order-profile-isomorphic check=attacked,script -->
 **False: "two finite groups with the same number of elements of each order are isomorphic."**
 
-*Why it is tempting.* The number of elements of each order told apart every pair of groups in the example above, and it is the first invariant one computes.
+*Why it is tempting.* The number of elements of each order distinguishes the finite pairs in the example above. For $\mathbb{Z}$ and $\mathbb{Q}$ the counts agree, and the example instead uses cyclicity.
 
 *Witness.* Let $G = C_3 \times C_3 \times C_3$, the triples of integers modulo $3$ under componentwise addition, and let $H$ be the group of upper unitriangular $3 \times 3$ matrices over the integers modulo $3$ ([[grp.zoo.heisenberg-p]]),
 

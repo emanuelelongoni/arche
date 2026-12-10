@@ -78,7 +78,7 @@ connections:
     reason: In a divisible group every element is divisible by every n; in a direct sum of cyclic groups only 0 is. A group that is both is 0.
 checks:
   scripts: [checks/not_sums_of_cyclics.py]
-  attack: {date: null, objections: 0, open: 0, note: "not yet attacked"}
+  attack: {date: 2026-12-10, objections: 2, open: 0, note: "first mathematical attack with SageMath"}
 ---
 
 # A first look at abelian groups that are not direct sums of cyclic groups
@@ -101,7 +101,7 @@ For a family of abelian groups $(A_i)_{i \in I}$, the *direct product* $\prod_{i
 
 ## Two cases first
 
-<!-- unit: kind=pair id=grp.abelian.pair-any-two-rationals-in-one-cyclic-group check=script -->
+<!-- unit: kind=pair id=grp.abelian.pair-any-two-rationals-in-one-cyclic-group check=attacked,script -->
 **Two groups in which every finite piece is as simple as possible.**
 
 *Case 1: $\mathbb{Q}$.* Take two rationals $a/b$ and $c/d$, with integers $a, c$ and $b, d \ge 1$. Then
@@ -131,7 +131,7 @@ The structure theorem for finitely generated abelian groups ([[grp.abelian.finit
 
 ## Statements
 
-<!-- unit: kind=definition id=grp.abelian.sum-of-cyclic-groups check=none -->
+<!-- unit: kind=definition id=grp.abelian.sum-of-cyclic-groups check=attacked -->
 **Definition (direct sum of cyclic groups).** An abelian group $A$ is a *direct sum of cyclic groups* if it satisfies one, and then all, of the following.
 
 - (i) $A$ is the internal direct sum of a family of cyclic subgroups.
@@ -142,12 +142,12 @@ A set $X$ as in (iii) will be called a *cyclic basis* of $A$ (a name used in thi
 
 The family may be empty ($A = 0$), finite or infinite, and the summands may be finite or infinite cyclic groups, in any mixture. Every finitely generated abelian group is a direct sum of cyclic groups ([[grp.abelian.finitely-generated-structure]]); so is every free abelian group. The subject of this lesson is that many abelian groups are not.
 
-<!-- unit: kind=definition id=grp.abelian.indecomposable-group check=none -->
+<!-- unit: kind=definition id=grp.abelian.indecomposable-group check=attacked -->
 **Definition (indecomposable group).** An abelian group $A$ is *indecomposable* if $A \ne 0$ and $A$ is not the internal direct sum of two subgroups both different from $0$: whenever $A = H \oplus K$, either $H = 0$ or $K = 0$. Equivalently, $A \ne 0$ and the only direct summands of $A$ are $0$ and $A$.
 
 A sufficient condition, used several times below: if $A \ne 0$ and any two subgroups of $A$ other than $0$ have an element other than $0$ in common, then $A$ is indecomposable, because $H \cap K = 0$ then forces $H = 0$ or $K = 0$.
 
-<!-- unit: kind=theorem id=grp.abelian.properties-of-sums-of-cyclics check=none -->
+<!-- unit: kind=theorem id=grp.abelian.properties-of-sums-of-cyclics check=attacked -->
 **Theorem (what every direct sum of cyclic groups has).** Let $A$ be a direct sum of cyclic groups, with cyclic basis $X$. Let $X_{\mathrm{fin}}$ be the set of elements of $X$ of finite order and $X_\infty$ the set of those of infinite order.
 
 1. $T(A) = \bigoplus_{x \in X_{\mathrm{fin}}} \langle x \rangle$, the subgroup $F = \bigoplus_{x \in X_\infty} \langle x \rangle$ is free abelian with basis $X_\infty$, and $A = T(A) \oplus F$. So the torsion subgroup of a direct sum of cyclic groups is a direct summand, and a torsion-free direct sum of cyclic groups is free abelian.
@@ -157,7 +157,7 @@ A sufficient condition, used several times below: if $A \ne 0$ and any two subgr
 
 Parts 2 and 3 are the tests used below to show that a group is not a direct sum of cyclic groups. Having $\bigcap_{n \ge 1} nA = 0$ and no divisible subgroup other than $0$ is not sufficient: $\mathbb{Z}[1/2]$ has both properties and is not a direct sum of cyclic groups ([[grp.abelian.q-not-sum-of-cyclics]]).
 
-<!-- unit: kind=theorem id=grp.abelian.finitely-generated-subgroups-of-q check=none -->
+<!-- unit: kind=theorem id=grp.abelian.finitely-generated-subgroups-of-q check=attacked -->
 **Theorem (subgroups of $\mathbb{Q}$: finitely generated ones are cyclic, and none splits).**
 
 1. Every finitely generated subgroup of $\mathbb{Q}$ is cyclic. If $x_i = a_i/b$ for $i = 1, \dots, k$, with integers $a_i$ and a common denominator $b \ge 1$, then $\langle x_1, \dots, x_k \rangle = \langle g/b \rangle$ with $g = \gcd(a_1, \dots, a_k)$ (and $g = 0$ if every $a_i = 0$).
@@ -167,7 +167,7 @@ Parts 2 and 3 are the tests used below to show that a group is not a direct sum 
 
 Part 1 is [[grp.zoo.q-finitely-generated-subgroups-cyclic]], proved here again. The converse of part 4 is false: the group of rationals with square-free denominator is not cyclic, although no prime divides all its elements (Exercise 17).
 
-<!-- unit: kind=theorem id=grp.abelian.q-not-sum-of-cyclics check=none -->
+<!-- unit: kind=theorem id=grp.abelian.q-not-sum-of-cyclics check=attacked -->
 **Theorem ($\mathbb{Q}$ is not a direct sum of cyclic groups).**
 
 1. $\mathbb{Q}$ is not a direct sum of cyclic groups.
@@ -176,7 +176,7 @@ Part 1 is [[grp.zoo.q-finitely-generated-subgroups-cyclic]], proved here again. 
 
 Two proofs of part 1 are given. Proof A also proves part 2 and Proof B also proves part 3. Neither proves the other's extension: $\mathbb{Z}[1/2]$ has no element other than $0$ divisible by $3^k$ for every $k$, and $\mathbb{Q}/\mathbb{Z}$ is the direct sum of two subgroups other than $0$.
 
-<!-- unit: kind=theorem id=grp.abelian.torsion-need-not-split check=none -->
+<!-- unit: kind=theorem id=grp.abelian.torsion-need-not-split check=attacked -->
 **Theorem (a torsion subgroup that is not a direct summand).** Let $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ be the direct product of the groups $\mathbb{Z}/p\mathbb{Z}$, one for each prime $p$. An element of $P$ is a family $x = (x_p)_p$ with $x_p \in \mathbb{Z}/p\mathbb{Z}$. Let $T = T(P)$.
 
 1. $T$ is the set of elements of finite support, that is, the external direct sum $\bigoplus_p \mathbb{Z}/p\mathbb{Z}$. So $T$ is a direct sum of cyclic groups.
@@ -187,7 +187,7 @@ Two proofs of part 1 are given. Proof A also proves part 2 and Proof B also prov
 
 By part 1 of [[grp.abelian.finitely-generated-structure]] the torsion subgroup of a finitely generated abelian group is a direct summand; by part 1 of [[grp.abelian.divisible-structure]] so is the torsion subgroup of a divisible group; by part 1 of [[grp.abelian.properties-of-sums-of-cyclics]] so is that of a direct sum of cyclic groups. $P$ is none of these.
 
-<!-- unit: kind=theorem id=grp.abelian.baer-specker check=none -->
+<!-- unit: kind=theorem id=grp.abelian.baer-specker check=attacked -->
 **Theorem (Baer-Specker: the group of all integer sequences is not free).** Let $\Pi = \mathbb{Z}^{\mathbb{N}}$ be the group of all sequences $x = (x_1, x_2, x_3, \dots)$ of integers, added term by term. Let $e_n$ be the sequence with $n$-th term $1$ and all other terms $0$, and $\Sigma$ the subgroup of sequences with only finitely many non-zero terms. Let $S$ be the set of $x \in \Pi$ such that for every $k \ge 0$ the power $2^k$ divides $x_n$ for all but finitely many $n$.
 
 1. $\Sigma$ is free abelian with basis $\lbrace e_n : n \ge 1 \rbrace$, and it is countable. $\Pi$ is not countable.
@@ -202,7 +202,7 @@ By part 1 of [[grp.abelian.finitely-generated-structure]] the torsion subgroup o
 
 ## Proofs
 
-<!-- unit: kind=proof id=grp.abelian.sum-of-cyclic-groups.proof-match-the-three-forms of=grp.abelian.sum-of-cyclic-groups check=none -->
+<!-- unit: kind=proof id=grp.abelian.sum-of-cyclic-groups.proof-match-the-three-forms of=grp.abelian.sum-of-cyclic-groups check=attacked -->
 **Proof that the three forms of the definition agree.**
 
 *Idea.* A cyclic basis is a choice of one generator for each summand; an external direct sum is the internal direct sum of its coordinate subgroups.
@@ -218,7 +218,7 @@ By part 1 of [[grp.abelian.finitely-generated-structure]] the torsion subgroup o
 *Uses.* The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for every summand at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]). Not Zorn's lemma.
 *Packaging.* Direct; a cycle of four implications.
 
-<!-- unit: kind=proof id=grp.abelian.properties-of-sums-of-cyclics.proof-read-off-one-component of=grp.abelian.properties-of-sums-of-cyclics check=none -->
+<!-- unit: kind=proof id=grp.abelian.properties-of-sums-of-cyclics.proof-read-off-one-component of=grp.abelian.properties-of-sums-of-cyclics check=attacked -->
 **Proof of the theorem on what every direct sum of cyclic groups has.**
 
 *Idea.* Project to one cyclic summand. Whatever is true of $a$ in $A$ (it is killed by $m$, it is $n$ times something) is true of its component in that summand, and in a cyclic group these questions are arithmetic.
@@ -254,7 +254,7 @@ Conversely, $\mathbb{Z}$ and $\mathbb{Z}/p^k$ are cyclic, so they are direct sum
 *Uses.* [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.free-abelian-group]], [[grp.abelian.divisible-closure]] (part 3 only), [[grp.foundations.cyclic-classification]], [[grp.products.crt]], [[grp.foundations.subgroups-of-cyclic]], [[grp.abelian.indecomposable-group]]. No form of choice.
 *Packaging.* Direct, part by part; part 2 by cases on the order of one basis element.
 
-<!-- unit: kind=proof id=grp.abelian.finitely-generated-subgroups-of-q.proof-common-denominator-and-common-multiple of=grp.abelian.finitely-generated-subgroups-of-q check=none -->
+<!-- unit: kind=proof id=grp.abelian.finitely-generated-subgroups-of-q.proof-common-denominator-and-common-multiple of=grp.abelian.finitely-generated-subgroups-of-q check=attacked -->
 **Proof of the theorem on subgroups of $\mathbb{Q}$.**
 
 *Idea.* Over a common denominator, finitely many rationals are integer multiples of one fraction, and the integers involved generate a cyclic group. Two non-zero rationals always have a common non-zero multiple.
@@ -278,7 +278,7 @@ so $x \in p\mathbb{Z}[1/m]$, and $p\mathbb{Z}[1/m] = \mathbb{Z}[1/m]$. $\blacksq
 *Uses.* Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]]. Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
 *Packaging.* Direct in parts 1 and 2; contradiction in parts 3 and 4.
 
-<!-- unit: kind=proof id=grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands of=grp.abelian.q-not-sum-of-cyclics check=none -->
+<!-- unit: kind=proof id=grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands of=grp.abelian.q-not-sum-of-cyclics check=attacked -->
 **Proof A ($\mathbb{Q}$ cannot be split, so a sum of cyclic groups equal to it would be cyclic).**
 
 *Idea.* Two different summands of a direct sum meet only in $0$, and two non-zero subgroups of $\mathbb{Q}$ never do. So a direct sum of cyclic subgroups inside $\mathbb{Q}$ has at most one summand.
@@ -288,7 +288,7 @@ Let $S$ be a subgroup of $\mathbb{Q}$ that is a direct sum of cyclic groups. By 
 *Uses.* [[grp.abelian.finitely-generated-subgroups-of-q]] (parts 2, 3 and 4). Nothing about divisibility by all $n$.
 *Packaging.* Contrapositive.
 
-<!-- unit: kind=proof id=grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything of=grp.abelian.q-not-sum-of-cyclics check=none -->
+<!-- unit: kind=proof id=grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything of=grp.abelian.q-not-sum-of-cyclics check=attacked -->
 **Proof B (in $\mathbb{Q}$ every element is divisible by every $n$; in a sum of cyclic groups only $0$ is).**
 
 *Idea.* Being divisible by every $n$ is a property of an element that every isomorphism preserves. Compare how many elements have it.
@@ -308,7 +308,7 @@ The groups named: $\mathbb{Q}$ is divisible and not $0$, which gives part 1. $\m
 
 Exercise 11 gives a third argument for $\mathbb{Q}$, through subgroups of prime index.
 
-<!-- unit: kind=proof id=grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible of=grp.abelian.torsion-need-not-split check=none -->
+<!-- unit: kind=proof id=grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible of=grp.abelian.torsion-need-not-split check=attacked -->
 **Proof A of the theorem on $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ (a complement of $T$ would be divisible).**
 
 *Idea.* Away from the coordinate $p$, every element of $P$ can be divided by $p$. So modulo the elements of finite support everything is divisible, while in $P$ itself nothing is divisible by every prime. A complement of $T$ would be a copy of $P/T$ inside $P$.
@@ -332,7 +332,7 @@ Exercise 11 gives a third argument for $\mathbb{Q}$, through subgroups of prime 
 *Uses.* [[grp.abelian.torsion-subgroup]] (part 2), [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime. In part 3 the element $y$ is given by a rule once $n'$ is taken to be the least positive inverse of $n$ modulo $p$, so no choice is needed.
 *Packaging.* Parts 1 to 3 direct; parts 4 and 5 by contradiction.
 
-<!-- unit: kind=proof id=grp.abelian.torsion-need-not-split.proof-follow-one-element-under-a-retraction of=grp.abelian.torsion-need-not-split check=none -->
+<!-- unit: kind=proof id=grp.abelian.torsion-need-not-split.proof-follow-one-element-under-a-retraction of=grp.abelian.torsion-need-not-split check=attacked -->
 **Proof B of part 4 (follow the element $(1, 1, 1, \dots)$ under a map back to $T$).**
 
 *Idea.* A homomorphism $r : P \to T$ that fixes $T$ must send $u = (1, 1, 1, \dots)$ to an element with only finitely many non-zero coordinates. But at each prime $q$ the coordinate of $r(u)$ can be computed, and it is $1$.
@@ -355,7 +355,7 @@ Take coordinates at $q$. The coordinate of $q\,r(y)$ at $q$ is $q \cdot r(y)_q =
 
 The writer looked for a proof with a different idea and did not find one.
 
-<!-- unit: kind=proof id=grp.abelian.baer-specker.proof-count-modulo-two of=grp.abelian.baer-specker check=none -->
+<!-- unit: kind=proof id=grp.abelian.baer-specker.proof-count-modulo-two of=grp.abelian.baer-specker check=attacked -->
 **Proof A of the Baer-Specker theorem (count $S$ modulo $2S$). Part 3 rests on a fact this library states without proof.**
 
 *Idea.* A free abelian group $F$ with basis $B$ has at least as many classes modulo $2F$ as $B$ has elements. The subgroup $S$ is too large to have a countable basis and has only countably many classes modulo $2S$.
@@ -377,7 +377,7 @@ The writer looked for a proof with a different idea and did not find one.
 *Uses.* [[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]] (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2 use no form of choice.
 *Packaging.* Contradiction, twice: once for $S$, once for $\Pi$.
 
-<!-- unit: kind=proof id=grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand of=grp.abelian.baer-specker check=none -->
+<!-- unit: kind=proof id=grp.abelian.baer-specker.proof-divisible-element-modulo-a-countable-summand of=grp.abelian.baer-specker check=attacked -->
 **Proof B of part 3 (a quotient of $\Pi$ that would be free and has an element divisible by every $n$).**
 
 *Idea.* If $\Pi$ had a basis, countably many basis elements would already account for $\Sigma$, and the quotient by what they generate would again be free. But modulo $\Sigma$ a sequence such as $(1!, 2!, 3!, \dots)$ is divisible by every $n$, and a free abelian group has no such element except $0$.
@@ -405,7 +405,7 @@ Suppose $\Pi$ has a basis $B$.
 
 ## Examples and false neighbours
 
-<!-- unit: kind=example id=grp.abelian.eg-subgroups-of-q-not-isomorphic check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-subgroups-of-q-not-isomorphic check=attacked -->
 **Example (five subgroups of $\mathbb{Q}$, no two isomorphic).** Consider $\mathbb{Z}$, $\mathbb{Z}[1/2]$, $\mathbb{Z}[1/3]$, $\mathbb{Z}[1/6]$ and $\mathbb{Q}$. All five are torsion-free, in each any two elements lie in a cyclic subgroup, and each is indecomposable (part 2 of [[grp.abelian.finitely-generated-subgroups-of-q]]). So neither element orders nor decompositions tell them apart. What does is the set of primes $p$ for which multiplication by $p$ is surjective.
 
 For an abelian group $A$ let $\pi(A)$ be the set of primes $p$ with $pA = A$. An isomorphism $\varphi : A \to B$ satisfies $\varphi(pA) = p\varphi(A) = pB$, so $\pi(A) = \pi(B)$, and also $A/pA \cong B/pB$ for every prime $p$.
@@ -429,7 +429,7 @@ The five sets $\pi(A)$ are different, so no two of the groups are isomorphic. In
 
 The invariant $\pi$ does not decide isomorphism among all subgroups of $\mathbb{Q}$: Exercise 17 gives a subgroup $R$ with $\pi(R)$ empty that is not isomorphic to $\mathbb{Z}$. *Stated, not proved:* a complete invariant exists (the type of the group, a theorem of Baer); the subgroups of $\mathbb{Q}$ as sets, not up to isomorphism, are listed in [[grp.zoo.q-subgroup-classification]].
 
-<!-- unit: kind=example id=grp.abelian.eg-dividing-modulo-finite-support check=script -->
+<!-- unit: kind=example id=grp.abelian.eg-dividing-modulo-finite-support check=attacked,script -->
 **Example (dividing $(1, 1, 1, \dots)$ by $6$ in $\prod_p \mathbb{Z}/p\mathbb{Z}$, up to finite support).** Let $P$ and $T$ be as in [[grp.abelian.torsion-need-not-split]] and $u = (1, 1, 1, \dots)$. In $P$ itself $u$ is not divisible by $2$, nor by any prime (part 2 of the theorem). Modulo $T$ it is divisible by $6$. Following the proof of part 3 with $n = 6$: put $y_2 = y_3 = 0$, and for $p \ge 5$ let $y_p$ be the inverse of $6$ modulo $p$:
 
 $$y_5 = 1 , \quad y_7 = 6 , \quad y_{11} = 2 , \quad y_{13} = 11 , \quad y_{17} = 3 , \quad \dots$$
@@ -438,7 +438,7 @@ since $6 \cdot 1 = 6 \equiv 1 \pmod 5$, $6 \cdot 6 = 36 \equiv 1 \pmod 7$, $6 \c
 
 The element $y$ is not the only choice: $y_2$ and $y_3$ may be anything, and all choices give the same class $y + T$, as they must, since $P/T$ is torsion-free and division in a torsion-free group is unique when it is possible.
 
-<!-- unit: kind=example id=grp.abelian.eg-infinite-sums-of-cyclics check=none -->
+<!-- unit: kind=example id=grp.abelian.eg-infinite-sums-of-cyclics check=attacked -->
 **Example (direct sums of cyclic groups that are not finitely generated).** The definition does not ask for finitely many summands, and these groups are direct sums of cyclic groups without being finitely generated.
 
 - $\Sigma = \bigoplus_{n \ge 1} \mathbb{Z}$, the sequences of integers of finite support: free abelian with basis $\lbrace e_n \rbrace$.
@@ -449,7 +449,7 @@ The element $y$ is not the only choice: $y_2$ and $y_3$ may be anything, and all
 
 None is finitely generated: finitely many elements involve only finitely many summands, so they generate a subgroup of the sum of those summands, which is not the whole group when infinitely many summands are not $0$.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-every-abelian-group-sum-of-cyclics check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-every-abelian-group-sum-of-cyclics check=attacked -->
 **False: "every abelian group is a direct sum of cyclic groups."**
 
 *Why it is tempting.* It is true for every finitely generated abelian group ([[grp.abelian.finitely-generated-structure]]), and every abelian group is the union of its finitely generated subgroups. One expects to decompose each finitely generated subgroup and let the decompositions grow with the subgroup.
@@ -458,7 +458,7 @@ None is finitely generated: finitely many elements involve only finitely many su
 
 *Where the tempting argument fails.* At "let the decompositions grow". If $H \le H'$ are finitely generated, a decomposition of $H$ into cyclic summands need not be part of any decomposition of $H'$, because $H$ need not be a direct summand of $H'$. In $\mathbb{Q}$ take $H = \langle 1/n! \rangle$ and $H' = \langle 1/(n+1)! \rangle$. Both are infinite cyclic, $H$ has index $n + 1$ in $H'$, and an infinite cyclic group is indecomposable, so its only direct summands are $0$ and itself. Each time the subgroup grows the old generator must be thrown away, and in the union nothing is left. Exercise 9 is this failure in the form of a proof with one wrong step.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-indecomposable-is-cyclic check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-indecomposable-is-cyclic check=attacked -->
 **False: "an indecomposable abelian group is cyclic, of infinite or prime power order."**
 
 *Why it is tempting.* For finitely generated groups it is true: such a group is a direct sum of cyclic groups, and part 4 of [[grp.abelian.properties-of-sums-of-cyclics]] applies. The indecomposable finite abelian groups are exactly the cyclic groups of prime power order, the building blocks of [[grp.abelian.finite-structure]].
@@ -467,7 +467,7 @@ None is finitely generated: finitely many elements involve only finitely many su
 
 *Where the tempting argument fails.* The argument for finitely generated groups starts from a decomposition into cyclic summands and observes that an indecomposable group can have only one summand. For a group that is not finitely generated there may be no such decomposition to start from. Indecomposable groups are the pieces that cannot be split further; they are not always cyclic, and (stated, not proved) not every abelian group is a direct sum of indecomposable groups either.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-torsion-subgroup-is-a-summand check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-torsion-subgroup-is-a-summand check=attacked -->
 **False: "the torsion subgroup of an abelian group is a direct summand."**
 
 *Why it is tempting.* It is true for finitely generated groups (part 1 of [[grp.abelian.finitely-generated-structure]]), for divisible groups ([[grp.abelian.divisible-structure]]) and for direct sums of cyclic groups (part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]). And $G/T(G)$ is always torsion-free, so the torsion and the torsion-free part of $G$ look separable.
@@ -476,7 +476,7 @@ None is finitely generated: finitely many elements involve only finitely many su
 
 *Where the tempting argument fails.* For a finitely generated group the complement of $T(G)$ is the image of a section $s : G/T(G) \to G$ of the quotient map, and the section exists because $G/T(G)$ is free: one lifts a basis ([[grp.abelian.surjection-onto-free-splits]]). That step uses "finitely generated and torsion-free implies free" (part 3 of [[grp.abelian.torsion-subgroup]]). For $P$ the quotient $P/T$ is torsion-free and as far from free as possible: it is divisible. A section $s : P/T \to P$ would be an injective homomorphism from a non-zero divisible group to $P$; its image would be a non-zero divisible subgroup of $P$, and $P$ has no element other than $0$ divisible by every prime.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics check=attacked -->
 **False: "a direct product of cyclic groups is a direct sum of cyclic groups."**
 
 *Why it is tempting.* For finitely many factors the direct product and the external direct sum are the same group. The notations $\prod$ and $\bigoplus$ differ by one condition, finite support, that looks like a technicality.
@@ -485,7 +485,7 @@ None is finitely generated: finitely many elements involve only finitely many su
 
 *Where the tempting argument fails.* The coordinate subgroups of an infinite product generate only the elements of finite support. The element $(1, 1, 1, \dots)$ is not a finite sum of elements of coordinate subgroups, so the coordinate subgroups do not give a decomposition of the product, and the two theorems say that no other family of cyclic subgroups does.
 
-<!-- unit: kind=false-statement id=grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-quotient-of-sum-of-cyclics-is-sum-of-cyclics check=attacked -->
 **False: "a quotient of a direct sum of cyclic groups is a direct sum of cyclic groups."**
 
 *Why it is tempting.* A quotient of a cyclic group is cyclic, and a quotient of a finitely generated abelian group is finitely generated, hence again a direct sum of cyclic groups.
@@ -494,18 +494,18 @@ None is finitely generated: finitely many elements involve only finitely many su
 
 *Where the tempting argument fails.* The quotient of $\bigoplus_n H_n$ by a subgroup $K$ is the direct sum of the quotients $H_n/(K \cap H_n)$ only if $K$ is the direct sum of the subgroups $K \cap H_n$. Here $K = \ker f$ contains $e_n - (n+1)e_{n+1}$ for every $n$, so $K \ne 0$; but $K \cap \langle e_n \rangle = 0$ for every $n$, because $f(ce_n) = c/n!$ is $0$ only for $c = 0$. A subgroup of a direct sum need not be the sum of its intersections with the summands ([[grp.abelian.false-subgroup-is-product-of-intersections]]).
 
-<!-- unit: kind=false-statement id=grp.abelian.false-no-divisible-element-means-sum-of-cyclics check=none -->
+<!-- unit: kind=false-statement id=grp.abelian.false-no-divisible-element-means-sum-of-cyclics check=attacked -->
 **False: "an abelian group in which no element other than $0$ is divisible by every $n \ge 1$ is a direct sum of cyclic groups."**
 
 *Why it is tempting.* It is the converse of part 2 of [[grp.abelian.properties-of-sums-of-cyclics]], and divisibility is what went wrong in $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$. By the theorem on divisible and reduced parts ([[grp.abelian.divisible-and-reduced-parts]]) every abelian group is a divisible group plus a group with no divisible subgroup other than $0$, and one might hope that the second part is always a direct sum of cyclic groups.
 
 *Witnesses.* $\mathbb{Z}[1/2]$: a non-zero element $a/2^k$ is not divisible by $3^j$ once $3^j \nmid a$, since $a/2^k = 3^j \cdot c/2^l$ gives $2^l a = 3^j 2^k c$ and so $3^j \mid a$; and $\mathbb{Z}[1/2]$ is not a direct sum of cyclic groups (part 2 of [[grp.abelian.q-not-sum-of-cyclics]]). $\prod_p \mathbb{Z}/p\mathbb{Z}$: parts 2 and 5 of [[grp.abelian.torsion-need-not-split]]. $\mathbb{Z}^{\mathbb{N}}$: a sequence with $x_n \ne 0$ is not divisible by $|x_n| + 1$, and the group is not free.
 
-*Where the tempting argument fails.* "No element divisible by every $n$" only excludes one obstruction. The three witnesses fail for three other reasons: $\mathbb{Z}[1/2]$ cannot be split at all and is not cyclic; in $\prod_p \mathbb{Z}/p\mathbb{Z}$ the torsion subgroup does not split off; $\mathbb{Z}^{\mathbb{N}}$ has a quotient with elements divisible by every $n$ where a free group would have a free quotient.
+*Where the tempting argument fails.* "No element divisible by every $n$" only excludes one obstruction. The three witnesses fail for three other reasons: $\mathbb{Z}[1/2]$ cannot be split at all and is not cyclic; in $\prod_p \mathbb{Z}/p\mathbb{Z}$ the torsion subgroup does not split off; $\mathbb{Z}^{\mathbb{N}}$ has a quotient with elements divisible by every $n$ where quotienting a free abelian group by the subgroup generated by a subset of a basis would give a free abelian quotient.
 
 ## Exercises
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.01 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.01 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 1.** For each subgroup of $\mathbb{Q}$, find a single rational that generates it.
 
 (a) $\langle \tfrac34, \tfrac56 \rangle$.
@@ -537,7 +537,7 @@ $\tfrac18 = k \cdot \tfrac1{12}$ would need $k = \tfrac{12}{8} = \tfrac32$, not 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.02 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.02 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 2.** Let $G = \mathbb{Z}/12 \times \mathbb{Z}/18 \times \mathbb{Z}/20$.
 
 (a) Write $G$ as a direct sum of indecomposable groups. How many summands are there, and could a different decomposition into indecomposable groups have a different number?
@@ -560,7 +560,7 @@ Now let $G = D_1 \oplus \cdots \oplus D_r$ be any decomposition into indecomposa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.03 form=true-false marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.03 form=true-false marking=rule level=1 check=attacked -->
 **Exercise 3.** Which of these groups are direct sums of cyclic groups? Give a reason for each.
 
 (a) $\mathbb{Z} \times \mathbb{Z}/4 \times \mathbb{Q}$.
@@ -596,7 +596,7 @@ Now let $G = D_1 \oplus \cdots \oplus D_r$ be any decomposition into indecomposa
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.04 form=compute marking=rule level=1 check=script -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.04 form=compute marking=rule level=1 check=attacked,script -->
 **Exercise 4.** In $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ let $x$ be the element with $x_p = 2$ for every odd prime $p$ and $x_2 = 1$. Let $y \in P$ be the element with $y_2 = y_5 = 0$ for which $x - 10y$ has coordinate $0$ at every prime other than $2$ and $5$. Find $y_3, y_7, y_{11}, y_{13}$. What are the support and the order of $x - 10y$?
 
 <details>
@@ -614,7 +614,7 @@ Then $x - 10y$ has coordinate $x_2 = 1$ at $2$, coordinate $x_5 = 2$ at $5$, and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.05 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.05 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 5.** True or false? Give a proof or a witness for each.
 
 (a) Every subgroup of $\mathbb{Q}$ other than $0$ is indecomposable.
@@ -650,7 +650,7 @@ Then $x - 10y$ has coordinate $x_2 = 1$ at $2$, coordinate $x_5 = 2$ at $5$, and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.06 form=example-hunt marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.06 form=example-hunt marking=rule level=2 check=attacked -->
 **Exercise 6.** For each description give an abelian group that fits it, or show that none exists.
 
 (a) Not cyclic, with every finitely generated subgroup cyclic, and with an element of order $2$.
@@ -680,7 +680,7 @@ Then $x - 10y$ has coordinate $x_2 = 1$ at $2$, coordinate $x_5 = 2$ at $5$, and
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.07 form=fill-step marking=rule level=1 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.07 form=fill-step marking=rule level=1 check=attacked -->
 **Exercise 7.** Let $A = B \oplus C$ be an abelian group written as the internal direct sum of two subgroups, let $n \ge 1$, and let $b \in B$ be divisible by $n$ in $A$. The following proof that $b$ is divisible by $n$ in $B$ has one step missing. Supply it.
 
 > (1) Choose $a \in A$ with $na = b$, and write $a = b' + c'$ with $b' \in B$ and $c' \in C$.
@@ -703,7 +703,7 @@ Equivalently: $b = b + 0$ and $b = nb' + nc'$ are two expressions of $b$ as a su
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.08 form=order-lines marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.08 form=order-lines marking=rule level=2 check=attacked -->
 **Exercise 8.** The lines below, put in the right order, prove that $\mathbb{Q}$ is not the internal direct sum of two subgroups other than $0$. Two lines do not belong to the proof. Give the order and name the two lines.
 
 - **A.** In the same way $ac = ad \cdot \tfrac{c}{d}$, an integer multiple of an element of $K$, so $ac \in K$.
@@ -729,7 +729,7 @@ Line C: its first claim is true (Exercise 7), but "so $H = \mathbb{Q}$" is not j
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.09 form=find-flaw marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.09 form=find-flaw marking=rule level=2 check=attacked -->
 **Exercise 9.** The following argument claims to prove that $\mathbb{Q}$ is a direct sum of cyclic groups. Exactly one step is wrong. Which, and why?
 
 > (1) For $n \ge 1$ let $H_n = \langle 1/n! \rangle$. Each $H_n$ is infinite cyclic, $H_n \le H_{n+1}$ because $1/n! = (n+1) \cdot 1/(n+1)!$, and the union of the $H_n$ is $\mathbb{Q}$ because $a/b = a(b-1)! \cdot 1/b!$.
@@ -755,7 +755,7 @@ The conclusion is false ([[grp.abelian.q-not-sum-of-cyclics]]). The argument is 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.10 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.10 form=prove marking=judged level=2 check=attacked -->
 **Exercise 10.** Let $m, n \ge 1$ be integers. Prove that $\mathbb{Z}[1/m]$ and $\mathbb{Z}[1/n]$ are isomorphic if and only if $m$ and $n$ have the same prime divisors.
 
 <details>
@@ -781,7 +781,7 @@ Hence $\pi(\mathbb{Z}[1/m])$ is the set of primes dividing $m$, and an isomorphi
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.11 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.11 form=prove marking=judged level=2 check=attacked -->
 **Exercise 11.**
 
 (a) Prove that a direct sum of cyclic groups other than $0$ has a subgroup of prime index.
@@ -805,7 +805,7 @@ Together: a divisible group other than $0$ is not a direct sum of cyclic groups.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.12 form=compute marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.12 form=compute marking=rule level=2 check=attacked -->
 **Exercise 12.** Let $A = \mathbb{Z}[1/6]$. Find the order of $A/nA$ for $n = 2, 3, 4, 5, 10, 35, 36$.
 
 <details>
@@ -835,7 +835,7 @@ By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $A/n'A \cong 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.13 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.13 form=prove marking=judged level=3 check=attacked -->
 **Exercise 13.** Let $A \ne 0$ be a torsion-free abelian group in which every subgroup generated by two elements is cyclic. Prove that $A$ is isomorphic to a subgroup of $\mathbb{Q}$.
 
 <details>
@@ -863,7 +863,7 @@ So $\varphi$ is an isomorphism from $A$ to the subgroup $\varphi(A)$ of $\mathbb
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.14 form=prove marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.14 form=prove marking=judged level=3 check=attacked -->
 **Exercise 14.** Let $G = \prod_{n \ge 1} \mathbb{Z}/2^n\mathbb{Z}$, the group of all sequences $x = (x_1, x_2, \dots)$ with $x_n \in \mathbb{Z}/2^n\mathbb{Z}$. Prove that the torsion subgroup $T(G)$ is not a direct summand of $G$.
 
 <details>
@@ -890,7 +890,7 @@ Write $T = T(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.15 form=true-false marking=rule level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.15 form=true-false marking=rule level=2 check=attacked -->
 **Exercise 15.** Let $P = \prod_p \mathbb{Z}/p\mathbb{Z}$, $T = T(P)$ and $u = (1, 1, 1, \dots)$. True or false? Give a reason for each.
 
 (a) $u$ has infinite order.
@@ -915,7 +915,7 @@ Write $T = T(G)$.
 
 (e) A subgroup of $P$ isomorphic to $P/T$ would be a divisible subgroup other than $0$, and by the argument of (c) $P$ has none.
 
-(f) $\langle u \rangle \cap T = 0$: an element $mu$ with $m \ne 0$ has infinite order, by (a) applied to $|m|$. So $T + \langle u \rangle = T \oplus \langle u \rangle$. The torsion subgroup can split off in a subgroup of $P$ and fail to in $P$.
+(f) $\langle u \rangle \cap T = 0$: if $m \ne 0$ and $k \ge 1$, then $k(mu) = (km)u \ne 0$ by (a), since $km$ is non-zero. Thus $mu$ has infinite order. So $T + \langle u \rangle = T \oplus \langle u \rangle$. The torsion subgroup can split off in a subgroup of $P$ and fail to in $P$.
 
 **Techniques.** [[tech.distinguish-by-an-invariant]] in (c) and (e); [[tech.work-in-a-quotient]] in (d).
 
@@ -923,7 +923,7 @@ Write $T = T(G)$.
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.16 form=prove marking=judged level=2 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.16 form=prove marking=judged level=2 check=attacked -->
 **Exercise 16.** Let $A$ be an abelian group with torsion subgroup $T = T(A)$.
 
 (a) Prove that if $A/T$ is a direct sum of cyclic groups, then $T$ is a direct summand of $A$.
@@ -952,7 +952,7 @@ For an infinite basis the proof chooses one $a_i$ for every $i$ at once, an inst
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.17 form=explore marking=judged level=3 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.17 form=explore marking=judged level=3 check=attacked -->
 **Exercise 17.** Let $R$ be the set of rationals that can be written $a/b$ with $b \ge 1$ square-free (a product of distinct primes, or $1$).
 
 (a) Show that $R$ is a subgroup of $\mathbb{Q}$, that $pR \ne R$ for every prime $p$, and that $R$ is not cyclic. Conclude that the set $\pi(A)$ of primes $p$ with $pA = A$ does not tell $R$ and $\mathbb{Z}$ apart.
@@ -1002,7 +1002,7 @@ So $h_p(a) \ge j - v$ for every such $j$, which gives $h_p(ma) \le h_p(a) + v$. 
 
 </details>
 
-<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.18 form=prove marking=judged level=4 check=none -->
+<!-- unit: kind=exercise id=x.grp.abelian.not-sums-of-cyclics.18 form=prove marking=judged level=4 check=attacked -->
 **Exercise 18.** Let $\Pi = \mathbb{Z}^{\mathbb{N}}$ be the group of all sequences of integers and $e_n$ the sequence with $n$-th term $1$ and all other terms $0$.
 
 (a) Let $f : \Pi \to \mathbb{Z}$ be a homomorphism with $f(e_n) = 0$ for every $n \ge 1$. Prove that $f = 0$.
@@ -1068,7 +1068,10 @@ Exercises 1 and 8 use none of these techniques; each says so in its solution, wi
 
 ## Check record
 
-**Written 9 December 2026. Not yet attacked.** No second agent has read this lesson, and no unit is marked `attacked`. Units marked `check=script` have every concrete claim asserted by `checks/not_sums_of_cyclics.py`; all other units are `check=none`: written and not checked by anyone but the writer.
+**Attack, 10 December 2026.** The mathematical review examined the 44 units. It re-derived the torsion non-splitting arguments and the two self-contained arguments for nonfreeness of the Baer–Specker group. The SageMath computations in [abelian-12.py](../../audit/cas/sage/abelian-12.py) check rational generators and Bézout combinations, finite invariant factors and modular calculations, and finite instances of the factorial and prime-power constructions.
+
+- The last false-neighbour explanation now specifies the quotient by the span of a subset of a basis. For a general subgroup, the quotient of a free abelian group need not be free.
+- Exercise 15(f) now rules out every positive multiple of a nonzero multiple of the all-ones sequence. Showing the multiple itself is nonzero would only rule out order one.
 
 **What the script asserts** (exact arithmetic with fractions and with integers modulo primes; infinite products are cut off at finitely many coordinates, and the comment at each place says which):
 

@@ -148,7 +148,7 @@ In both cases $P^2 = e$.
 
 $$(p - 1)! \equiv -1 \pmod p .$$
 
-*Hypotheses.* Primality is used once, to show that $x^2 \equiv 1 \pmod p$ only for $x \equiv \pm 1$. For a composite modulus the congruence fails ([[grp.foundations.false-wilson-for-composite]]), so the congruence holds exactly when $p$ is prime. The theorem was set as [[x.grp.foundations.cyclic-by-counting.10]]; here it is a unit with two proofs.
+*Hypotheses.* Primality makes $1, \dots, p-1$ all units and ensures that $x^2 \equiv 1 \pmod p$ has only the classes $\pm 1$ as solutions. Proof B also uses the existence of a primitive root modulo $p$. For a composite modulus the congruence fails ([[grp.foundations.false-wilson-for-composite]]), so the congruence holds exactly when $p$ is prime. The theorem was set as [[x.grp.foundations.cyclic-by-counting.10]]; here it is a unit with two proofs.
 
 <!-- unit: kind=theorem id=grp.foundations.exponent-two-order check=attacked -->
 **Theorem (finite groups in which every square is the identity).** Let $G$ be a finite group with $x^2 = e$ for every $x \in G$. Then:
@@ -1239,3 +1239,5 @@ Exercises 8, 17 and parts of 2, 13 and 20 use none of these; each says so in its
 - Techniques: `tech.act-on-itself-by-translation` is used in the proofs only. Outside the plan's list the lesson uses `tech.evaluate-a-product-two-ways`, `tech.squeeze-a-sum`, `tech.rewrite-to-a-normal-form`, `tech.take-an-outside-element-and-find-its-relations`, `tech.compute-order-as-lcm`, `tech.bezout-on-exponents`, `tech.count-two-ways`, `tech.track-a-parity-invariant`, `tech.realise-inside-a-concrete-group`, `tech.test-against-infinite-groups`, `tech.ask-for-the-converse` and `tech.tabulate-and-guess`. No new technique is proposed.
 - `assumes`: the plan's seven entries are kept, under the ids the written lessons use (`even-order-has-involution`, `units-mod-n-form-a-group`), and the units that the exercises cite are added.
 - Twenty-five exercises; one at level 4 (Exercise 25).
+
+**Independent mathematics recheck, 10 December 2026.** Re-derived the arguments for the two Wilson proofs, the two products-of-elements proofs, and the subgroup-doubling and infinite cyclic arguments. SageMath reproduced the Wilson and factorial values, power congruences, reachable group products, and element-order counts. The lesson's computation script also passed.

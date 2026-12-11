@@ -2,17 +2,25 @@ id: tech.average-over-the-group
 kind: technique
 cluster: techniques
 status: draft
-body: Make a choice invariant by summing (or multiplying) it over all the elements of a finite group or
-  over a transversal and dividing by the number of terms, which must be invertible; shifting the index
-  of summation by a group element shows the invariance.
+body: |-
+  In an additive module, average the orbit of a choice under a finite group action if division by the
+  group order is defined. Acting by a group element reindexes the sum, so the average is invariant. The
+  multiplicative version uses commuting factors and, when needed, inversion of the corresponding power
+  map.
+
+  A transversal need not be preserved by translation. The transfer accounts for changes of representatives
+  and uses an unnormalised product in the abelianisation. See
+  [[grp.extensions.transfer-homomorphism-and-transversal-independence]].
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.average-over-the-group
   name: Average over the group
-  move: Make a choice invariant by summing (or multiplying) it over all the elements of a finite group
-    or over a transversal and dividing by the number of terms, which must be invertible; shifting the
-    index of summation by a group element shows the invariance.
+  move: |-
+    In an additive module, average the orbit of a choice under a finite group action if division by the
+    group order is defined. Acting by a group element reindexes the sum, so the average is invariant. The
+    multiplicative version uses commuting factors and, when needed, inversion of the corresponding power
+    map.
   cue: A projection, a section or a cocycle that is not compatible with the group, where the order of
     the group is coprime to the characteristic or to the order of the module.
   instances:
@@ -30,7 +38,8 @@ requires:
 - atom: grp.actions.action
   capability: read
   reason: Explains why acting by a group element reindexes the terms of a finite group average.
-references: []
+references:
+- grp.extensions.transfer-homomorphism-and-transversal-independence
 relations:
 - relation: catalogue-instance
   target: grp.abelian.dual-group

@@ -2,17 +2,25 @@ id: tech.change-the-generator
 kind: technique
 cluster: techniques
 status: draft
-body: When a cyclic group acts through a generator x, replace x by another generator x^k (k prime to the
-  order); the automorphism attached to the generator changes to its k-th power while the group stays the
-  same, so multipliers generating the same subgroup give isomorphic semidirect products.
+body: |-
+  If the action sends a generator $x$ to an automorphism $u$, then choosing the generator $x^k$ uses $u^k$
+  instead. For finite cyclic $H$, $k$ must be coprime to $|H|$. An exponent coprime to the order of $u$
+  can be lifted to one coprime to $|H|$, so multipliers generating the same subgroup give isomorphic
+  products. For infinite cyclic $H$, the generator choices are only $x$ and $x^{-1}$.
+
+  The multipliers $4$ and $5$ in $\operatorname{Aut}(C_{11})$ generate the same order-five subgroup and
+  yield nonisomorphic products when the acting group is infinite cyclic. See
+  [[grp.products.false-conjugate-images-infinite-cyclic.witness]].
 source:
   path: lessons/groups/products/proposals.yaml
 details:
   id: tech.change-the-generator
   name: Change the generator of the acting group
-  move: When a cyclic group acts through a generator x, replace x by another generator x^k (k prime to
-    the order); the automorphism attached to the generator changes to its k-th power while the group stays
-    the same, so multipliers generating the same subgroup give isomorphic semidirect products.
+  move: |-
+    If the action sends a generator $x$ to an automorphism $u$, then choosing the generator $x^k$ uses
+    $u^k$ instead. For finite cyclic $H$, $k$ must be coprime to $|H|$. An exponent coprime to the order
+    of $u$ can be lifted to one coprime to $|H|$, so multipliers generating the same subgroup give
+    isomorphic products. For infinite cyclic $H$, the generator choices are only $x$ and $x^{-1}$.
   instances:
   - grp.products.semidirect-cyclic-acting-group.proof-change-the-generator
   - grp.products.pair-c7-by-c3-and-c8-by-c2
@@ -31,7 +39,8 @@ requires:
 - atom: grp.products.semidirect-cyclic-acting-group
   capability: read
   reason: Explains how the action is specified by the image of the cyclic generator.
-references: []
+references:
+- grp.products.false-conjugate-images-infinite-cyclic.witness
 relations:
 - relation: catalogue-instance
   target: grp.products.eg-c5-by-c4-actions

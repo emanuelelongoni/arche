@@ -2,17 +2,23 @@ id: tech.linearise-commutators-on-an-abelian-normal-subgroup
 kind: technique
 cluster: techniques
 status: draft
-body: Write an abelian normal subgroup A additively and let an element x act on it by conjugation as xi;
-  then [a, x] = (xi - 1)a, so the terms of the lower central series inside A are the images of powers
-  of xi - 1.
+body: |-
+  Write the abelian normal subgroup $A$ additively and set $\xi(a)=x^{-1}ax$. With $[a,x]=a^{-1}x^{-1}ax$,
+  iterated commutators with $x$ are computed by powers of $\xi-1$. If $G=\langle A,x\rangle$, these images
+  give $\gamma_{i+1}(G)=(\xi-1)^iA$ for $i\ge1$.
+
+  For a larger ambient group the other conjugation actions can contribute further commutators. In
+  $G=S_3\times S_3$ take $A=A_3\times A_3$ and $x=((1\,2),e)$. Then $(\xi-1)A=A_3\times 1$, while
+  $\gamma_2(G)=A$.
 source:
   path: lessons/groups/nilpotent/proposals.yaml
 details:
   id: tech.linearise-commutators-on-an-abelian-normal-subgroup
   name: Write commutators as x - 1 on an abelian normal subgroup
-  move: Write an abelian normal subgroup A additively and let an element x act on it by conjugation as
-    xi; then [a, x] = (xi - 1)a, so the terms of the lower central series inside A are the images of powers
-    of xi - 1.
+  move: |-
+    Write the abelian normal subgroup $A$ additively and set $\xi(a)=x^{-1}ax$. With
+    $[a,x]=a^{-1}x^{-1}ax$, iterated commutators with $x$ are computed by powers of $\xi-1$. If $G=\langle
+    A,x\rangle$, these images give $\gamma_{i+1}(G)=(\xi-1)^iA$ for $i\ge1$.
   instances:
   - grp.nilpotent.dihedral-nilpotent.proof-commutators-with-the-cyclic-subgroup
   - grp.nilpotent.false-infinite-p-groups-nilpotent

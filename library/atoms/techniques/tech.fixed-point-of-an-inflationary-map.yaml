@@ -2,15 +2,22 @@ id: tech.fixed-point-of-an-inflationary-map
 kind: technique
 cluster: techniques
 status: draft
-body: Make a map that improves every object that can be improved and never makes one worse, then take
-  a fixed point; a fixed point is an object that cannot be improved.
+body: |-
+  On a poset, choose a map that strictly improves every nonmaximal object and leaves maximal objects
+  unchanged. Find a fixed point by a stabilisation argument, such as iteration in a nonempty finite poset
+  or a fixed-point theorem when all chains have upper bounds. The fixed point is then maximal.
+
+  The map $n\mapsto n+1$ on the natural numbers always improves its input and has no fixed point. The
+  order needs an additional hypothesis to justify finding one.
 source:
   path: lessons/groups/order/proposals.yaml
 details:
   id: tech.fixed-point-of-an-inflationary-map
   name: Fixed point of an inflationary map
-  move: Make a map that improves every object that can be improved and never makes one worse, then take
-    a fixed point; a fixed point is an object that cannot be improved.
+  move: |-
+    On a poset, choose a map that strictly improves every nonmaximal object and leaves maximal objects
+    unchanged. Find a fixed point by a stabilisation argument, such as iteration in a nonempty finite
+    poset or a fixed-point theorem when all chains have upper bounds. The fixed point is then maximal.
   instances:
   - grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
   - x.grp.order.zorn-equivalents.17

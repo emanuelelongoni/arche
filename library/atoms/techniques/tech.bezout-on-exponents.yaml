@@ -2,17 +2,22 @@ id: tech.bezout-on-exponents
 kind: technique
 cluster: techniques
 status: draft
-body: 'When k is coprime to the order n, write 1 = ak + bn and raise an element to both sides: the element
-  is a power of its own k-th power, so k-th roots exist and are unique, and an element of order mn with
-  m and n coprime splits into commuting parts of orders m and n.'
+body: |-
+  When $g^n=e$ and $\gcd(k,n)=1$, write $1=ak+bn$. Then $(g^a)^k=g$ and $(g^k)^a=g$. In particular $g^a$
+  is the unique $k$th root of $g$ among elements killed by $n$. An element of order $mn$ with $m$ and $n$
+  coprime splits into commuting powers of orders $m$ and $n$.
+
+  In $C_6=\langle t\rangle$, $t^2$ has order $3$. Its unique square root in $\langle t^2\rangle$ is $t^4$,
+  and it also has the square root $t$ in $C_6$.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.bezout-on-exponents
   name: Bezout on exponents
-  move: 'When k is coprime to the order n, write 1 = ak + bn and raise an element to both sides: the element
-    is a power of its own k-th power, so k-th roots exist and are unique, and an element of order mn with
-    m and n coprime splits into commuting parts of orders m and n.'
+  move: |-
+    When $g^n=e$ and $\gcd(k,n)=1$, write $1=ak+bn$. Then $(g^a)^k=g$ and $(g^k)^a=g$. In particular $g^a$
+    is the unique $k$th root of $g$ among elements killed by $n$. An element of order $mn$ with $m$ and
+    $n$ coprime splits into commuting powers of orders $m$ and $n$.
   cue: Two coprime integers among the hypotheses, one of them an order and the other an exponent or another
     order.
   instances:

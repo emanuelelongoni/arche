@@ -2,15 +2,23 @@ id: tech.act-on-lines
 kind: technique
 cluster: techniques
 status: draft
-body: 'Let a linear group act on the one-dimensional subspaces: the kernel consists of the scalar matrices,
-  the action is doubly transitive, and over F_q there are (q^n - 1)/(q - 1) points to permute.'
+body: |-
+  Let a subgroup $G\le GL_n(F)$ act on the one-dimensional subspaces of $F^n$. The kernel consists of the
+  scalar matrices that belong to $G$. For the full $GL_n(F)$ with $n\ge2$, any ordered pair of distinct
+  lines can be carried to any other. Over $\mathbb F_q$ the point set has $(q^n-1)/(q-1)$ elements.
+
+  An arbitrary subgroup need not act transitively. For example, the invertible diagonal matrices in
+  $GL_2(\mathbb F_3)$ fix both coordinate lines.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.act-on-lines
   name: Act on the lines through the origin
-  move: 'Let a linear group act on the one-dimensional subspaces: the kernel consists of the scalar matrices,
-    the action is doubly transitive, and over F_q there are (q^n - 1)/(q - 1) points to permute.'
+  move: |-
+    Let a subgroup $G\le GL_n(F)$ act on the one-dimensional subspaces of $F^n$. The kernel consists of
+    the scalar matrices that belong to $G$. For the full $GL_n(F)$ with $n\ge2$, any ordered pair of
+    distinct lines can be carried to any other. Over $\mathbb F_q$ the point set has $(q^n-1)/(q-1)$
+    elements.
   cue: A projective linear group, a question about scalar matrices, or a small linear group to be compared
     with a symmetric group.
   instances:

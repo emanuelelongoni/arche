@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]].'
-legacy_target: grp.products.normal-trivial-intersection-commute
+proves: grp.products.normal-trivial-intersection-commute
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 annotations:
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep conjugates of elements of H and K inside their respective subgroups.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Rebracket the commutator to show that it belongs to each of the two subgroups.

@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that $p_1$
     and $p_2$ are homomorphisms), [[grp.foundations.subgroup]] (that the image of a homomorphism is a
     subgroup), [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.factors-in-product
+proves: grp.products.factors-in-product
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.homs.first-isomorphism
@@ -56,3 +57,16 @@ annotations:
     [[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply entries coordinatewise to verify the factor embeddings and the unique factorisation.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Use the two coordinate projections as homomorphisms.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Recognise each coordinate subgroup as the normal kernel of the opposite projection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify each quotient with the image of its projection.

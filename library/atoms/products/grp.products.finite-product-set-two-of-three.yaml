@@ -1,0 +1,20 @@
+id: grp.products.finite-product-set-two-of-three
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For subgroups $N,H$ of a finite group $G$, any two of $N\cap H=\{e\}$, $NH=G$, and $|N||H|=|G|$ imply the third. If $N$ is normal in $G$ and two hold then $G=N\rtimes H$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 218
+  last: 228
+references:
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Trivial intersection and full product identify an internal semidirect product when N is normal.
+relations:
+- relation: specialises
+  target: grp.products.semidirect-finite-criterion
+  reason: This isolates the three-condition test from the separate coprime-order consequence.

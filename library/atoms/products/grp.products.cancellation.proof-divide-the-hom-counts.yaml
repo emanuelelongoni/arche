@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
 - atom: grp.products.product-universal-property
   citation: '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
-legacy_target: grp.products.cancellation
+proves: grp.products.cancellation
+scope_review: reconciled
 references:
 - grp.products.false-cancellation-for-infinite-groups
 - grp.products.hom-counts-determine-group
@@ -38,3 +39,13 @@ annotations:
   - '[[grp.products.product-universal-property]], [[grp.products.hom-counts-determine-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Convert the number of homomorphisms into a product into the product of the two individual counts.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: Use the same factorisation of homomorphism counts for a positive finite power.
+- atom: grp.products.hom-counts-determine-group
+  capability: apply
+  reason: Conclude that finite groups with the same homomorphism counts are isomorphic.

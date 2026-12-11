@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.cosets.fermat-euler
   citation: '[[grp.cosets.fermat-euler]], (E1), (E2).'
-legacy_target: grp.products.crt-congruences
+proves: grp.products.crt-congruences
+scope_review: reconciled
 references:
 - grp.cosets.fermat-euler
 annotations:
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.cosets.fermat-euler]], (E1), (E2).'
   packaging:
   - 'Direct: an explicit solution, then uniqueness.'
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Raise each complementary product to its modulus’s totient to obtain one modulo its own modulus.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Ensure the exponent is positive so the other moduli still divide the chosen coefficient.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Check all congruences and read uniqueness of the solution class as injectivity of reduction.

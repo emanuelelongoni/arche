@@ -1,0 +1,20 @@
+id: grp.products.family-product-group-laws
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For any family of groups $(G_i)_{i\in I}$, componentwise multiplication makes $\prod_iG_i$ a group, with identity and inverses taken componentwise. Evaluation $p_j$ and the coordinate inclusion $\iota_j$ are homomorphisms with $p_j\iota_j=\mathrm{id}_{G_j}$. In particular $\iota_j$ is injective.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 132
+  last: 143
+references:
+- grp.products.infinite-direct-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The product consists of component functions and the coordinate maps are evaluation and insertion.
+relations:
+- relation: specialises
+  target: grp.products.infinite-direct-product
+  reason: The group and coordinate-map laws are consequences of the family-product construction.

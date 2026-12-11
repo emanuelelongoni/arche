@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
 - atom: grp.products.semidirect-unique-factorisation
   citation: '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
-legacy_target: grp.products.semidirect-iterated
+proves: grp.products.semidirect-iterated
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 - grp.products.semidirect-unique-factorisation
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.homs.second-isomorphism]], [[grp.products.semidirect-unique-factorisation]].'
   packaging:
   - Direct for part 1; induction on the length $k$ of the chain for part 2.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use that the product of a normal subgroup and a subgroup is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Check conjugation separately by the two factors to show NA is normal.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Recognise the two decompositions by checking normality, product and intersection.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Decompose uniquely down the chain to get the bijection with the Cartesian product of the complements.

@@ -1,0 +1,25 @@
+id: grp.products.retraction-onto-normal-subgroup-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If $N\trianglelefteq G$ and $r:G\to N$ is a retraction, then $G$ is the internal direct product of $N$ and $\ker r$. The map $g\mapsto(r(g),gN)$ is an isomorphism $G\to N\times G/N$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 212
+  last: 222
+references:
+- grp.products.direct-factor
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The result identifies the two internal direct factors.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second coordinate is the quotient by N.
+relations:
+- relation: specialises
+  target: grp.products.retraction-gives-direct-factor
+  reason: This isolates the implication from a retraction to a direct product and exhibits its coordinate
+    isomorphism.

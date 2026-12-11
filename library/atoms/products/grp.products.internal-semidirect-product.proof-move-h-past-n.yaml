@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]], [[grp.products.semidirect-product]],
     [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
-legacy_target: grp.products.internal-semidirect-product
+proves: grp.products.internal-semidirect-product
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.conjugation-automorphism
@@ -53,3 +54,24 @@ annotations:
     [[grp.products.semidirect-product-is-a-group]], and for part 3 [[grp.products.semidirect-structure]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use full product and trivial intersection to make the multiplication map surjective with trivial
+    kernel.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation to the normal factor to define the action by automorphisms.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compare the external twisted product with multiplication in G.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Transport the two standard factor embeddings, trivial intersection and conjugation action in
+    the converse.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Conclude injectivity from the trivial kernel of the multiplication map.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Carry the embedded normal factor across the proposed isomorphism.

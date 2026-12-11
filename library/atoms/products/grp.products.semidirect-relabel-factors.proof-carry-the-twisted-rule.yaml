@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
 - atom: grp.products.semidirect-product-is-a-group
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
-legacy_target: grp.products.semidirect-relabel-factors
+proves: grp.products.semidirect-relabel-factors
+scope_review: reconciled
 references:
 - grp.products.semidirect-product
 - grp.products.semidirect-product-is-a-group
@@ -36,3 +37,15 @@ annotations:
   - '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Conjugate each original action automorphism by the factor isomorphism and compose the resulting
+    automorphisms.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compare old and relabelled multiplication in twisted pair coordinates.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse of the factor isomorphism in the transported action and conclude the final bijective
+    homomorphism is an isomorphism.

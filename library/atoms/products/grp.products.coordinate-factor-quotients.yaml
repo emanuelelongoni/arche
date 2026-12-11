@@ -1,0 +1,25 @@
+id: grp.products.coordinate-factor-quotients
+kind: statement
+cluster: products
+status: draft
+body: |-
+  In $G\times H$ the coordinate subgroups $G\times\{e\}$ and $\{e\}\times H$ are normal. Quotienting by either identifies the quotient group with the other factor through the remaining coordinate.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 199
+  last: 206
+references:
+- grp.products.direct-product
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroups are embedded along the two coordinates.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients use the coset multiplication of these normal subgroups.
+relations:
+- relation: specialises
+  target: grp.products.factors-in-product
+  reason: This isolates normality and the quotient identifications from the direct-product factorisation
+    assertions.

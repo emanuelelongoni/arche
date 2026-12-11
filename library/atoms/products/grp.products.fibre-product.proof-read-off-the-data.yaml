@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.products.fibre-product
+proves: grp.products.fibre-product
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -37,3 +38,19 @@ annotations:
   - '[[grp.products.goursat]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Preserve identities and inverses when checking closure of the matching pairs.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Recognise the fibre product as a subgroup from the two coordinate equations.
+- atom: grp.products.goursat-common-quotient
+  capability: apply
+  reason: Compute the quotient isomorphism from matched pairs and use the finite projection-count formula.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify each factor’s quotient with the common group Q.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute each kernel’s order using the finite quotient order.

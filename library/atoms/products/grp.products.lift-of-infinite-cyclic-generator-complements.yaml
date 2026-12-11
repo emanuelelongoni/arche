@@ -1,0 +1,25 @@
+id: grp.products.lift-of-infinite-cyclic-generator-complements
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If $G/N$ is infinite cyclic for $N\trianglelefteq G$ and $xN$ generates it, then $\langle x\rangle$ is infinite cyclic and is a complement of $N$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 223
+  last: 225
+references:
+- grp.products.complement
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The cyclic subgroup must meet N trivially and give the whole group with N.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The generator to be lifted is an element of the quotient.
+relations:
+- relation: specialises
+  target: grp.products.infinite-cyclic-quotient-splits
+  reason: This isolates the construction of a complement for each lifted generator from the classification
+    of every complement.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.semidirect-product-is-a-group
   citation: '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.semidirect-structure
+proves: grp.products.semidirect-structure
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
@@ -37,3 +38,19 @@ annotations:
   - '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct. Exercise 9 proves that $\widehat{N}$ is normal by conjugating directly instead.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compute the inclusions, quotient map and conjugation action in twisted pair coordinates.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: read
+  reason: Treat the twisted product as a group when forming its subgroups, conjugates and quotient.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Recognise the first factor as normal because it is the kernel of projection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the surjective projection to identify the quotient with the second factor.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Pass the inverse of an element through the coordinate inclusion.

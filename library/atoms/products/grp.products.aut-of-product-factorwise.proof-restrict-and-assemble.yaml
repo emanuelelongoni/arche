@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
 - atom: grp.products.factors-in-product
   citation: '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
-legacy_target: grp.products.aut-of-product-factorwise
+proves: grp.products.aut-of-product-factorwise
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.automorphism-group
@@ -37,3 +38,24 @@ annotations:
   - '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check homomorphisms and inverses in each coordinate of the product.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Restrict the proposed automorphism to each coordinate subgroup and reconstruct it from each
+    restriction.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Use homomorphic coordinate projections to obtain the factor maps.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Give each factor’s order as an identity exponent for every element of that factor.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use the Bézout identity of the factor orders to force one coordinate of an element to be the
+    identity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport identity power equations under automorphisms so that each factor is preserved.

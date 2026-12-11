@@ -1,0 +1,20 @@
+id: grp.products.normal-standard-complement-trivial-action
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If the standard complement $\widehat H=\{(e,h):h\in H\}$ is normal in $N\rtimes_\varphi H$, then $\varphi_h=\mathrm{id}_N$ for every $h\in H$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 225
+  last: 234
+references:
+- grp.products.semidirect-structure
+requires:
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: The standard complement is the embedded copy of H in the semidirect product.
+relations:
+- relation: specialises
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: This is the implication from a normal standard complement to a trivial action.

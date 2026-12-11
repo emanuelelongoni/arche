@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
 - atom: grp.products.split-iff-section
   citation: '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
-legacy_target: grp.products.complements-and-crossed-homomorphisms
+proves: grp.products.crossed-homomorphisms-parametrise-complements
+scope_review: reconciled
 references:
 - grp.products.crossed-homomorphism
 - grp.products.split-iff-section
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.products.split-iff-section]], [[grp.products.crossed-homomorphism]].'
   packaging:
   - 'Direct: a dictionary between sections and maps into $N$, and one computation.'
+requires:
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: Identify H with the quotient and use the bijection between homomorphic sections and complements.
+- atom: grp.products.crossed-homomorphism
+  capability: apply
+  reason: Identify the vanishing multiplicative defect of a section with the crossed law.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Write sections using an element from each coset and reconstruct the coefficient in N.

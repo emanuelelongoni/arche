@@ -1,0 +1,25 @@
+id: grp.products.crossed-homomorphisms-parametrise-complements
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Suppose $G=N\rtimes H$ internally and let $\varphi_h(n)=hnh^{-1}$. For a function $d:H\to N$ put $H_d=\{d(h)h:h\in H\}$. This set is a subgroup precisely when $d(hk)=d(h)\varphi_h(d(k))$ for every $h,k\in H$. The rule $d\mapsto H_d$ gives a bijection from such crossed homomorphisms to complements of $N$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 200
+  last: 211
+references:
+- grp.products.semidirect-decomposition
+- grp.products.crossed-homomorphism
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The given internal decomposition defines the action and factors.
+- atom: grp.products.crossed-homomorphism
+  capability: read
+  reason: The functions are subject to the crossed multiplication law.
+relations:
+- relation: specialises
+  target: grp.products.complements-and-crossed-homomorphisms
+  reason: This isolates the description of individual complements from their conjugacy classification
+    and the abelian-cohomology claims.

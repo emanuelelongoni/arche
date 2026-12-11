@@ -1,0 +1,25 @@
+id: grp.products.translation-centralisers
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $L=\lambda(G)$ and $R=\rho(G)$ be the left and right regular subgroups of $\operatorname{Sym}(G)$. Then $C_{\operatorname{Sym}(G)}(L)=R$ and $C_{\operatorname{Sym}(G)}(R)=L$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 248
+  last: 260
+references:
+- grp.products.holomorph
+- grp.cosets.centraliser
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The groups L and R consist of left and right translations, respectively.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: An element of each centraliser commutes with every member of its indicated translation subgroup.
+relations:
+- relation: specialises
+  target: grp.products.centraliser-of-regular-representation
+  reason: This isolates the mutual centraliser assertions from the intersection and inner automorphism
+    formulas.

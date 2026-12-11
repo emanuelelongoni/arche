@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
 - atom: grp.products.semidirect-intermediate-subgroups
   citation: '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
-legacy_target: grp.products.complements-in-intermediate-and-quotient
+proves: grp.products.complements-in-intermediate-and-quotient
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.products.semidirect-intermediate-subgroups
@@ -32,3 +33,19 @@ annotations:
   - '[[grp.cosets.dedekind-law]], [[grp.products.semidirect-intermediate-subgroups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersect the original factorisation with each intermediate subgroup containing a factor.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Switch the order of factors when a product involves a normal subgroup.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Carry normality to the quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Check product and intersection of the quotient subgroups by computing with cosets.
+- atom: grp.products.complement
+  capability: apply
+  reason: Test for trivial intersection and full product in each of the three settings.

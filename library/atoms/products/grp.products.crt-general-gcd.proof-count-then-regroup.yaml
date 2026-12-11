@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
 - atom: grp.products.product-commutative-associative
   citation: '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
-legacy_target: grp.products.crt-general-gcd
+proves: grp.products.crt-general-gcd
+scope_review: reconciled
 references:
 - grp.products.crt
 - grp.products.order-in-product
@@ -37,3 +38,20 @@ annotations:
   - '[[grp.products.order-in-product]], [[grp.products.crt]], [[grp.products.product-commutative-associative]].'
   packaging:
   - Direct; Part 1 compares sizes, Part 2 regroups.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Compare the two residues modulo the common divisor and count the compatible pairs.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Compute the order of the generator of the image as the lcm of the two moduli.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Identify the reduction image with the compatible pairs by comparing their finite sizes.
+- atom: grp.products.crt-two-moduli-isomorphism-criterion
+  capability: apply
+  reason: Separate each modulus into coprime components and recombine coprime prime-power parts after
+    regrouping.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Regroup and swap the isomorphic product factors to get gcd and lcm in the required order.

@@ -1,0 +1,25 @@
+id: grp.products.internal-semidirect-multiplication-isomorphism
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $G=N\rtimes H$ be an internal semidirect product, and let $\varphi:H\to\operatorname{Aut}(N)$ be the conjugation action. The multiplication map $(n,h)\mapsto nh$ gives an isomorphism $N\rtimes_\varphi H\to G$ taking each standard factor to the corresponding subgroup of $G$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 184
+  last: 199
+references:
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: Conjugation on the normal factor supplies the action.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The domain is the external semidirect product for this action.
+relations:
+- relation: specialises
+  target: grp.products.internal-semidirect-product
+  reason: This isolates the multiplication isomorphism for a given internal decomposition from the converse
+    transport of an external decomposition.

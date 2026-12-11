@@ -1,0 +1,25 @@
+id: grp.products.semidirect-projection-and-quotient
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If $G=N\rtimes H$ internally, the map $\pi(nh)=h$ is a surjective homomorphism $G\to H$ with kernel $N$ and restricts to the identity on $H$. The map $h\mapsto hN$ is an isomorphism $H\to G/N$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 209
+  last: 217
+references:
+- grp.products.semidirect-decomposition
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The product has normal factor N and complement H.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The restriction of the quotient map to H is the stated isomorphism.
+relations:
+- relation: specialises
+  target: grp.products.semidirect-unique-factorisation
+  reason: This isolates the split projection and quotient isomorphism from the factorisation and transversal
+    claims.

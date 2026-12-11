@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
 - atom: grp.products.product-universal-property
   citation: '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
-legacy_target: grp.products.endomorphisms-as-matrices
+proves: grp.products.endomorphisms-as-matrices
+scope_review: reconciled
 references:
 - grp.products.homs-out-of-product
 - grp.products.product-universal-property
@@ -36,3 +37,17 @@ annotations:
   - '[[grp.products.product-universal-property]], [[grp.products.homs-out-of-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Recover a homomorphism into the target sum from its two output coordinates.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Decompose or assemble each output map using its two source-factor maps.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Add homomorphisms pointwise and rearrange terms when computing the composite.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Read invertibility of a homomorphism as the existence of an inverse array under the composition
+    rule.

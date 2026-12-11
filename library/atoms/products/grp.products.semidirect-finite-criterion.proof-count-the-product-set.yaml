@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
-legacy_target: grp.products.semidirect-finite-criterion
+proves: grp.products.semidirect-finite-criterion
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; three cases.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Relate the size of the product set and the size of the intersection to the two factor sizes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use coprimality to force the intersection subgroup to have order one.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Identify the product set with G once the finite cardinalities agree.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Combine normality, trivial intersection and full product.

@@ -1,0 +1,25 @@
+id: grp.products.finite-dihedral-semidirect-coordinates
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For $n\ge3$, let $r(x)=x+1$ and $s(x)=-x$ on the vertices of the regular $n$-gon labelled by $\mathbb Z/n$. The rule $(i,j)\mapsto r^is^j$ is an isomorphism $C_n\rtimes_{-1} C_2\to D_n$. The rotation subgroup is normal of index two and the reflection subgroup $\langle s\rangle$ is its complement. In these coordinates the multiplication is $(i,j)(k,l)=(i+(-1)^jk,j+l)$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 235
+  last: 249
+references:
+- grp.zoo.dn-vertex-labelling
+- grp.products.semidirect-product
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: read
+  reason: The transformations r and s are specified in the vertex labelling.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The action defining the external product is inversion.
+relations:
+- relation: specialises
+  target: grp.products.dihedral-as-semidirect
+  reason: This isolates the coordinates and splitting for the finite polygon case from the element orders
+    and the infinite case.

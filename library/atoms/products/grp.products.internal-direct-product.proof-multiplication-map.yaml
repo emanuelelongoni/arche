@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.normal-trivial-intersection-commute
   citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]], [[grp.products.factors-in-product]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.products.internal-direct-product
+proves: grp.products.internal-direct-product
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.products.direct-product
@@ -45,3 +46,14 @@ annotations:
     [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit map, checked to be a homomorphism, injective and surjective.'
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Commute elements across the two factors to verify the multiplication map is a homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use triviality of the computed kernel to obtain injectivity of the multiplication map.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Transport the normal coordinate factors with product the whole group and trivial intersection
+    through the given isomorphism.

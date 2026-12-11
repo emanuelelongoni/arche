@@ -17,7 +17,7 @@ body: |-
 
   where the fourth step writes $-(k-1) = -k + 1$ and uses $x^{-k+1} = x^{-k} x$. On the other side, $a (ba)^{-k-1} b = a (ba)^{-1} (ba)^{-k} b = a a^{-1} b^{-1} (ba)^{-k} b = b^{-1} (ba)^{-k} b$. The two agree.
 
-  *The consequence.* By the laws of exponents $a^n = a\,a^{n-1}$ and $b^n = b^{n-1} b$, so $(ab)^n = a^n b^n$ reads $a (ba)^{n-1} b = a \, a^{n-1} b^{n-1} \, b$. Cancelling $a$ on the left and $b$ on the right ([[grp.foundations.cancellation]]) gives $(ba)^{n-1} = a^{n-1} b^{n-1}$; multiplying that on the left by $a$ and on the right by $b$ gives the equation back. $\blacksquare$
+  *The consequence.* By the laws of exponents $a^n = a\,a^{n-1}$ and $b^n = b^{n-1} b$, so $(ab)^n = a^n b^n$ reads $a (ba)^{n-1} b = a \, a^{n-1} b^{n-1} \, b$. Cancelling $a$ on the left and $b$ on the right ([[grp.foundations.cancellation-left]] and [[grp.foundations.cancellation-right]]) gives $(ba)^{n-1} = a^{n-1} b^{n-1}$; multiplying that on the left by $a$ and on the right by $b$ gives the equation back. $\blacksquare$
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 238
@@ -35,15 +35,33 @@ cited_uses:
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.shifted-power-law
+proves: grp.foundations.shifted-power-law
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
 - grp.foundations.generalised-associativity
 - grp.foundations.inverse-of-product
 - grp.foundations.laws-of-exponents
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
 annotations:
   uses_note:
   - '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.cancellation]].'
   packaging:
   - Direct, in three cases on the sign of $n$.
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Regroup the alternating product into the first a, the pairs ba and the final b.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse inverse factors at exponent zero and at negative exponents.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Shift powers of ba by one and express each power on the right with its outer letter exposed.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel a from the left of the rewritten equality.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel b from the right of the rewritten equality.

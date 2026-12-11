@@ -11,7 +11,7 @@ body: |-
 
   $$a (ba)^{n-1} a^{-1} = (ab)^{n-1} .$$
 
-  Multiply both sides on the right by $ab$. The left side becomes $a (ba)^{n-1} a^{-1} a b = a (ba)^{n-1} b$, and the right side becomes $(ab)^{n-1} (ab) = (ab)^n$ by the laws of exponents. The consequence follows as in Proof A. $\blacksquare$
+  Multiply both sides on the right by $ab$. The left side becomes $a (ba)^{n-1} a^{-1} a b = a (ba)^{n-1} b$, and the right side becomes $(ab)^{n-1} (ab) = (ab)^n$ by the laws of exponents. For the consequence, use $a^n b^n=a\,a^{n-1}b^{n-1}b$ and cancel the two common outer factors. Multiplying by the same factors recovers the original equality. $\blacksquare$
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 258
@@ -26,13 +26,29 @@ cited_uses:
 - atom: grp.foundations.order-of-conjugate
   citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.shifted-power-law
+proves: grp.foundations.shifted-power-law
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.laws-of-exponents
 - grp.foundations.order-of-conjugate
+- grp.foundations.laws-of-exponents
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
 annotations:
   uses_note:
   - '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
   packaging:
   - Direct, with no case split.
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Carry the integer power of ba through conjugation by a.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiply the conjugated power by ab to advance its exponent and expose the outer factors of
+    aⁿbⁿ.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the common initial a in the claimed equivalence.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the common final b in the claimed equivalence.

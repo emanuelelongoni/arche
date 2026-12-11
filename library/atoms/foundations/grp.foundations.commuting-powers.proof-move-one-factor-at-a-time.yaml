@@ -27,7 +27,8 @@ source:
 cited_uses:
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.foundations.commuting-powers
+proves: grp.foundations.commuting-powers
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
@@ -36,3 +37,8 @@ annotations:
   - '[[grp.foundations.laws-of-exponents]].'
   packaging:
   - Induction on $n \ge 0$, a reflection to negative $n$, then the result applied to a second pair.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Expand the next power in the induction, cancel opposite powers for negative exponents, and apply
+    the product power law.

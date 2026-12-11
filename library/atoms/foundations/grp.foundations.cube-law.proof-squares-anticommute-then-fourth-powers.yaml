@@ -45,16 +45,34 @@ cited_uses:
 - atom: grp.foundations.shifted-power-law
   citation: '[[grp.foundations.shifted-power-law]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]],
     [[grp.foundations.order-of-element]], [[grp.cosets.centre]] (the definition only).'
-legacy_target: grp.foundations.cube-law
+proves: grp.foundations.cube-law
+scope_review: reconciled
 references:
-- grp.cosets.centre
-- grp.foundations.cancellation
-- grp.foundations.laws-of-exponents
-- grp.foundations.order-of-element
 - grp.foundations.shifted-power-law
+- grp.foundations.laws-of-exponents
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
+- grp.foundations.order-of-element
+- grp.cosets.centre
 annotations:
   uses_note:
   - '[[grp.foundations.shifted-power-law]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]],
     [[grp.foundations.order-of-element]], [[grp.cosets.centre]] (the definition only).'
   packaging:
   - Direct; statement 4 by injectivity of a map.
+requires:
+- atom: grp.foundations.shifted-power-law
+  capability: apply
+  reason: Turn the cubic product equation into a quadratic equation with reversed factors.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine iterated squares and expand fourth powers using the assumed cubic law.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the common initial cube to show that cubes are central.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the common final b to show that cubes are central.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Restrict the order of an element in the kernel of cubing to 1 or 3.

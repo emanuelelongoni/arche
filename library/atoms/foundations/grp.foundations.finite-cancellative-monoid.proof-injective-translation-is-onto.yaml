@@ -11,7 +11,7 @@ body: |-
 
   $$a(ba) = (ab)a = ea = a = ae ,$$
 
-  and left cancellation of $a$ gives $ba = e$. So $b$ is a two-sided inverse of $a$. As $a$ was arbitrary, $M$ is a group. $\blacksquare$
+  and left cancellation of $a$ gives $ba = e$. So $b$ is a two-sided inverse of $a$. As $a$ was arbitrary, $M$ is a group. If only right cancellation is available, reverse multiplication. This gives a monoid with left cancellation and the same two-sided inverses. $\blacksquare$
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 395
@@ -20,7 +20,8 @@ cited_uses:
 - atom: grp.foundations.translations-are-bijections
   citation: Left cancellation and finiteness. The step "injective, hence onto" is Proof B of [[grp.foundations.translations-are-bijections]]
     in a monoid.
-legacy_target: grp.foundations.finite-cancellative-monoid
+proves: grp.foundations.finite-cancellative-monoid
+scope_review: reconciled
 references:
 - grp.foundations.translations-are-bijections
 annotations:
@@ -29,3 +30,10 @@ annotations:
     in a monoid.
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use both identity equations and reassociate a(ba) to establish the other inverse equation.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Take a preimage of the identity under a finite injective self-map.

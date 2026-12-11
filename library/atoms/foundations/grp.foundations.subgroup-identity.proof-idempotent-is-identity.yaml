@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* The identity $f$ of $H$ satisfies $ff = f$. In $G$ the element $f$ has an inverse, and cancelling one factor $f$ leaves $f = e$.
 
-  Since $f$ is the identity of $H$ and $f \in H$, we have $ff = f$, where the product is that of $G$, because the operation of $H$ is the restriction of the operation of $G$. Also $fe = f$ in $G$. So $ff = fe$, and cancelling $f$ on the left in the group $G$ ([[grp.foundations.cancellation]]) gives $f = e$.
+  Since $f$ is the identity of $H$ and $f \in H$, we have $ff = f$, where the product is that of $G$, because the operation of $H$ is the restriction of the operation of $G$. Also $fe = f$ in $G$. So $ff = fe$, and cancelling $f$ on the left in the group $G$ ([[grp.foundations.cancellation-left]]) gives $f = e$.
 
-  Let $h \in H$ and let $h'$ be its inverse in $H$, so that $h h' = f$ and $h' h = f$. Since $f = e$, these say $h h' = e = h' h$ in $G$. So $h'$ is an inverse of $h$ in $G$. An element of a group has only one inverse ([[grp.foundations.identity-and-inverse-unique]]), so $h' = h^{-1}$. $\blacksquare$
+  Let $h \in H$ and let $h'$ be its inverse in $H$, so that $h h' = f$ and $h' h = f$. Since $f = e$, these say $h h' = e = h' h$ in $G$. So $h'$ is an inverse of $h$ in $G$. A left inverse in a group equals the group inverse ([[grp.foundations.identity-and-inverse-unique-left-inverse]]), so $h' = h^{-1}$. $\blacksquare$
 
 
   The cancellation needs $f$ to have an inverse in the surrounding structure. Inside a monoid it may have none, and then the lemma fails ([[grp.foundations.false-group-needs-ambient-identity]]). Any element of $H$ would serve in place of $f$: from $fh = h = eh$, cancelling $h$ on the right gives $f = e$ as well. That is the same idea, cancellation in $G$, applied to another equation.
@@ -22,13 +22,20 @@ cited_uses:
   citation: '[[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]].'
 - atom: grp.foundations.identity-and-inverse-unique
   citation: '[[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]].'
-legacy_target: grp.foundations.subgroup-identity
+proves: grp.foundations.subgroup-identity
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.false-group-needs-ambient-identity
-- grp.foundations.identity-and-inverse-unique
+- grp.foundations.cancellation-left
+- grp.foundations.identity-and-inverse-unique-left-inverse
 annotations:
   uses_note:
   - '[[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the common factor f in ff = fe in the ambient group.
+- atom: grp.foundations.identity-and-inverse-unique-left-inverse
+  capability: apply
+  reason: Recognise the inverse in H as an ambient left inverse once the identities agree.

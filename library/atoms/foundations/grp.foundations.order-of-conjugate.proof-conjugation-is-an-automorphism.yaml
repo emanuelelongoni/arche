@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]] for the word isomorphism, `grp.foundations.cancellation`. The general
     statement that an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson
     8.'
-legacy_target: grp.foundations.order-of-conjugate
+proves: grp.foundations.conjugation-preserves-order
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 annotations:
@@ -32,3 +33,18 @@ annotations:
     that an isomorphism keeps orders is `grp.foundations.isomorphism-preserves-orders` in lesson 8.'
   packaging:
   - Direct; a general lemma, then a special case.
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use associativity and inverses to prove that conjugation preserves products and has a two-sided
+    inverse map.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the idempotent image of the identity to prove that the isomorphism sends the identity
+    to the identity.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use the positive recursion to carry powers across a product-preserving map.
+- atom: grp.foundations.order-of-element
+  capability: recognise
+  reason: Use the common set of positive exponents to infer equal order or infinite order for both elements.

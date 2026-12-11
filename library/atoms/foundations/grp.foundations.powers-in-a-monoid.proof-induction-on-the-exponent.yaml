@@ -23,7 +23,9 @@ body: |-
 
   $$(ab)^{n+1} = (ab)(ab)^n = a\, b\, a^n b^n = a (b a^n) b^n = a (a^n b) b^n = a^{n+1} b^{n+1} .$$
 
-  The first step is law 1 for the element $ab$, with exponents $1$ and $n$, since $(ab)^1 = ab$; the second is the induction hypothesis; the third only places brackets; the fourth uses $b a^n = a^n b$; and the last uses law 1 twice, $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$. $\blacksquare$
+  The first step is law 1 for the element $ab$, with exponents $1$ and $n$, since $(ab)^1 = ab$; the second is the induction hypothesis; the third only places brackets; the fourth uses $b a^n = a^n b$; and the last uses law 1 twice, $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$.
+
+  For a semigroup, start each induction at $n=1$. The first two base cases are the defining recursion and $(a^m)^1=a^m$. For law 3 the two base cases are $ba=ab$ and $(ab)^1=a^1b^1$. The induction steps use only the positive powers and associativity. $\blacksquare$
 source:
   path: lessons/groups/foundations/01-binary-operations.md
   first: 233
@@ -35,7 +37,8 @@ cited_uses:
 - atom: grp.foundations.monoid
   citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
     in the last display).'
-legacy_target: grp.foundations.powers-in-a-monoid
+proves: grp.foundations.powers-in-a-monoid
+scope_review: reconciled
 references:
 - grp.foundations.generalised-associativity
 - grp.foundations.monoid
@@ -45,3 +48,10 @@ annotations:
     in the last display).'
   packaging:
   - Induction on the exponent, with a lemma ($b a^n = a^n b$) proved by its own induction for law 3.
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use the neutral element for the zero-exponent cases and reassociate each added factor.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Regroup the four factors in the product-power step to swap b past aⁿ.

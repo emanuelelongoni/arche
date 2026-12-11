@@ -21,7 +21,7 @@ body: |-
 
   So the law passes from $n$ to $n + 1$ and to $n - 1$; starting from $n = 0$ it holds for every integer $n$.
 
-  *Step 3: $(a^n)^{-1} = a^{-n}$.* By Step 2, $a^{-n} a^n = a^0 = e$, so $a^{-n}$ is a left inverse of $a^n$, hence its inverse by [[grp.foundations.identity-and-inverse-unique]].
+  *Step 3: $(a^n)^{-1} = a^{-n}$.* By Step 2, $a^{-n} a^n = a^0 = e$, so $a^{-n}$ is a left inverse of $a^n$, hence its inverse by [[grp.foundations.identity-and-inverse-unique-left-inverse]].
 
   *Step 4: $(a^m)^n = a^{mn}$.* Fix $m$. For $n = 0$ both sides are $e$. If it holds for some $n \ge 0$, then $(a^m)^{n+1} = (a^m)^n a^m = a^{mn} a^m = a^{mn + m}$ by Step 2. So it holds for all $n \ge 0$. For $n = -k$ with $k \ge 1$, Step 3 applied to the element $a^m$, then the case $k \ge 0$, then Step 3 again, give $(a^m)^{-k} = ((a^m)^k)^{-1} = (a^{mk})^{-1} = a^{-mk}$.
 
@@ -44,9 +44,11 @@ cited_uses:
   citation: '[[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.inverse-of-product]],
     and the recursive definition of powers in a monoid (`grp.foundations.powers-in-a-monoid`). The laws
     for non-negative exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
-legacy_target: grp.foundations.laws-of-exponents
+proves: grp.foundations.laws-of-exponents
+scope_review: reconciled
 references:
-- grp.foundations.identity-and-inverse-unique
+- grp.foundations.integer-powers
+- grp.foundations.identity-and-inverse-unique-left-inverse
 - grp.foundations.inverse-of-product
 annotations:
   uses_note:
@@ -55,3 +57,14 @@ annotations:
     exponents proved in the first lesson are not needed: Steps 2 and 4 reprove them.'
   packaging:
   - Induction on $n$ in both directions from $0$, after a lemma for one step.
+requires:
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use the recursive nonnegative powers and the definition of a negative power as a power of the
+    inverse.
+- atom: grp.foundations.identity-and-inverse-unique-left-inverse
+  capability: apply
+  reason: Identify a to the power −n as the inverse of a to the power n from their product.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the factors in the inverse of a product and show the inverse factors commute.

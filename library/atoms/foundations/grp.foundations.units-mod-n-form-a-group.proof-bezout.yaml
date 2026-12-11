@@ -21,7 +21,8 @@ cited_uses:
   citation: Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
 - atom: grp.foundations.units-of-a-monoid
   citation: Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
-legacy_target: grp.foundations.units-mod-n-form-a-group
+proves: grp.foundations.units-mod-n-form-a-group
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.units-of-a-monoid
@@ -30,3 +31,10 @@ annotations:
   - Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
   packaging:
   - Direct, one direction at a time.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Pass between residue equalities and divisibility by n and use the commutative monoid of residues.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Turn the identified invertible residues into an abelian group under multiplication.

@@ -18,7 +18,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.subgroup-tests]].'
-legacy_target: grp.foundations.union-of-chain
+proves: grp.foundations.union-of-chain
+scope_review: reconciled
 references:
 - grp.foundations.false-never-union-of-three
 - grp.foundations.subgroup-tests
@@ -28,3 +29,8 @@ annotations:
   - '[[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use the one-step criterion inside the larger of the two chosen chain members and apply it to
+    the whole union.

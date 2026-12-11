@@ -11,7 +11,7 @@ body: |-
 
   $$a b^n a^{-1} = (a b a^{-1})^n = b^n ,$$
 
-  and multiplying on the right by $a$ gives $a b^n = b^n a$. Put $c = b^n$. Then $ca = ac$, which is equivalent to $c a c^{-1} = a$, and the same statement with $x = c$ and $g = a$ gives $c a^m c^{-1} = (c a c^{-1})^m = a^m$ for every integer $m$. Multiplying on the right by $c$: $b^n a^m = a^m b^n$. Statement 2 is cited as in Proof A. $\blacksquare$
+  and multiplying on the right by $a$ gives $a b^n = b^n a$. Put $c = b^n$. Then $ca = ac$, which is equivalent to $c a c^{-1} = a$, and the same statement with $x = c$ and $g = a$ gives $c a^m c^{-1} = (c a c^{-1})^m = a^m$ for every integer $m$. Multiplying on the right by $c$: $b^n a^m = a^m b^n$. Statement 2 is the case of commuting factors in [[grp.foundations.laws-of-exponents]]. $\blacksquare$
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 222
@@ -21,12 +21,20 @@ cited_uses:
   citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.order-of-conjugate
   citation: '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.foundations.commuting-powers
+proves: grp.foundations.commuting-powers
+scope_review: reconciled
 references:
-- grp.foundations.laws-of-exponents
 - grp.foundations.order-of-conjugate
+- grp.foundations.laws-of-exponents
 annotations:
   uses_note:
   - '[[grp.foundations.order-of-conjugate]] (statement 1), [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct; the induction is inside the cited statement.
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Pass from a conjugation fixing one element to a conjugation fixing each of its powers.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Provide the product power law for the conclusion about powers of ab.

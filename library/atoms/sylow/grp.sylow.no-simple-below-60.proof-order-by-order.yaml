@@ -67,7 +67,8 @@ cited_uses:
   citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.normal-iff-unique]], [[grp.cosets.lagrange]], [[grp.pgroups.centre-nontrivial]],
     [[grp.actions.cauchy]], [[grp.sylow.forced-means-normal]], [[grp.sylow.eg-unforced-orders]], [[grp.sylow.sylow-count-factorial]],
     [[grp.sylow.order-30]], [[grp.sylow.mersenne-order]].'
-legacy_target: grp.sylow.no-simple-below-60
+proves: grp.sylow.no-simple-below-60
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -87,3 +88,35 @@ annotations:
     [[grp.sylow.order-30]], [[grp.sylow.mersenne-order]].'
   packaging:
   - Contradiction, by cases on the order.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A group of prime order is cyclic by the order of any nonidentity element.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A prime-power group has nontrivial centre, so simplicity would force it to be abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A composite prime-power abelian group contains a nontrivial proper subgroup of prime order.
+- atom: grp.sylow.eg-unforced-orders
+  capability: apply
+  reason: The finite arithmetic lists precisely the orders left over after the forced-order test.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: A prime at which the order is forced supplies a proper normal Sylow subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The Sylow counts at 12, 24, 36 and 48 are limited to the specified two values.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A Sylow count of one produces a proper normal subgroup.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: For the remaining possible counts at those orders, the permutation representation must have
+    nontrivial kernel.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: The order-thirty theorem supplies a normal subgroup of order three.
+- atom: grp.sylow.mersenne-order
+  capability: apply
+  reason: The case k=3 supplies a normal Sylow subgroup in order fifty-six.

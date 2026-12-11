@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.sylow.stabiliser-of-a-subset
   citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
     [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.sylow.binomial-congruence
+proves: grp.sylow.binomial-congruence
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -47,3 +48,17 @@ annotations:
     [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: one set counted twice, once by the binomial coefficient and once orbit by orbit.'
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each possible order, isolating the unique relevant
+    coset orbit.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: A subset stabiliser has size dividing the subset size, with equality only on a subgroup coset.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit of a subset has size equal to the group order divided by the stabiliser order.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The subset count is the sum of the orbit sizes.

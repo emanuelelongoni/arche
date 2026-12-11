@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
 - atom: grp.permutations.conjugators-of-one-parity
   citation: '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
-legacy_target: grp.permutations.at-most-two-classes
+proves: grp.permutations.at-most-two-classes
+scope_review: reconciled
 references:
 - grp.permutations.conjugate-by-even-or-odd
 - grp.permutations.conjugators-of-one-parity
@@ -26,3 +27,11 @@ annotations:
   - '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Compose two odd conjugations to get an even conjugation between two of the proposed distinct
+    classes.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Use conjugacy classes as a partition and express each point in the larger class as a conjugate.

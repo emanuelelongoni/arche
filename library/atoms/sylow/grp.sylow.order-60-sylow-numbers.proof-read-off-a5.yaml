@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* An isomorphism carries Sylow subgroups to Sylow subgroups and normalisers to normalisers, and $G \cong A_5$.
 
-  By [[grp.sylow.simple-of-order-60]] (either proof), there is an isomorphism $\theta : G \to A_5$. It carries subgroups of order $p^a$ to subgroups of order $p^a$, and $\theta(N_G(S)) = N_{A_5}(\theta(S))$, so $n_p(G) = n_p(A_5)$ and the normalisers have the same orders. In $A_5$, $n_5 = 6$, $n_3 = 10$, $n_2 = 5$, with normalisers of orders $10$, $6$ and $12$ ([[grp.sylow.eg-a5]]). For part 1, a subgroup of index $k \in \lbrace 2, 3, 4 \rbrace$ would give, by the coset action, an injective homomorphism into $S_k$, as in Step 0 of Proof A of [[grp.sylow.simple-of-order-60]]. $\blacksquare$
+  By [[grp.sylow.simple-of-order-60]] (either proof), there is an isomorphism $\theta : G \to A_5$. It carries subgroups of order $p^a$ to subgroups of order $p^a$, and $\theta(N_G(S)) = N_{A_5}(\theta(S))$, so $n_p(G) = n_p(A_5)$ and the normalisers have the same orders. In $A_5$, $n_5 = 6$, $n_3 = 10$, $n_2 = 5$, with normalisers of orders $10$, $6$ and $12$ ([[grp.sylow.eg-a5]]). For part 1, a subgroup of index $k \in \lbrace 2, 3, 4 \rbrace$ would give, by the coset action, an injective homomorphism into $S_k$, as the kernel is normal in $G$ and lies in the proper subgroup. This would give $60\mid k!$, whereas $k!\le24$. $\blacksquare$
 source:
   path: lessons/groups/sylow/10-order-60-and-168.md
   first: 292
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
 - atom: grp.sylow.simple-of-order-60
   citation: '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
-legacy_target: grp.sylow.order-60-sylow-numbers
+proves: grp.sylow.order-60-sylow-numbers
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.sylow.eg-a5
@@ -29,3 +30,17 @@ annotations:
   - '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
   packaging:
   - Direct, through an isomorphism.
+requires:
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: The simple group is isomorphic to A_5, preserving Sylow subgroups and their normalisers.
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: The explicitly computed counts and normaliser sizes in A_5 give the values for G.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A subgroup of index at most four would yield a faithful action into a symmetric group too small
+    to hold G.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An image of order sixty cannot lie in S_k for any of the excluded indices.

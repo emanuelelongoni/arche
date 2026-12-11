@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
 - atom: grp.solvable.commutator-identities
   citation: '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
-legacy_target: grp.extensions.commutator-power-shortens
+proves: grp.extensions.commutator-power-shortens
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.solvable.commutator-identities
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show the n-th power of the commutator lies in the centre by taking the order in the central quotient.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Identify both the product of a commutator with its conjugate and the conjugate itself as single commutators.

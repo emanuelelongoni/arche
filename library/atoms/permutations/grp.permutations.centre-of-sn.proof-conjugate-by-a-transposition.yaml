@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.centre
   citation: '[[grp.cosets.centre]].'
-legacy_target: grp.permutations.centre-of-sn
+proves: grp.permutations.centre-of-sn
+scope_review: reconciled
 references:
 - grp.cosets.centre
 annotations:
@@ -27,3 +28,14 @@ annotations:
   - '[[grp.cosets.centre]].'
   packaging:
   - 'Contrapositive: an element other than $e$ is shown not to be central.'
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Choose the transposition swapping the image of the moved point with a third point and fixing
+    the original point.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Use change under conjugation by a group element to rule out centrality.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Bound the symmetric group order by two for the small degrees.

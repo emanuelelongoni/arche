@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.extensions.split-iff-complement
   citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.retraction-gives-direct-product]],
     [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.split-iff-class-zero]].'
-legacy_target: grp.extensions.split-central-is-direct
+proves: grp.extensions.split-central-is-direct
+scope_review: reconciled
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.retraction-gives-direct-product
@@ -45,3 +46,22 @@ annotations:
     [[grp.extensions.split-iff-class-zero]].'
   packaging:
   - Direct; a cycle of implications.
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Read centrality of the kernel so that conjugation by it fixes each complement element.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Pass from a section to a complement when the extension splits.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognise the normal complement and central kernel as internal direct factors.
+- atom: grp.extensions.retraction-gives-direct-product
+  capability: apply
+  reason: Use normality of the complement to get equivalence to the standard direct-product extension.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Transport the standard homomorphic section along an extension isomorphism.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: Equate splitting with the vanishing cohomology class.

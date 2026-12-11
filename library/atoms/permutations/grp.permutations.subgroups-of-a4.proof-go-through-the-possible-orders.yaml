@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.permutations.order-from-cycle-type
   citation: '[[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]], [[grp.cosets.prime-order-cyclic]],
     [[grp.permutations.a4-no-subgroup-of-order-6]], [[grp.permutations.normal-subgroups-of-s4]].'
-legacy_target: grp.permutations.subgroups-of-a4
+proves: grp.permutations.subgroups-of-a4
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.prime-order-cyclic
@@ -49,3 +50,22 @@ annotations:
     [[grp.permutations.a4-no-subgroup-of-order-6]], [[grp.permutations.normal-subgroups-of-s4]].'
   packaging:
   - Cases on the order.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: List the possible subgroup and element orders in A4.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Identify the elements of each order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Recognise every subgroup of prime order as cyclic and count through its generators.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Recognise the only subset of order four with the allowable element orders.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Exclude order six from the list.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: Use the normal-subgroup classification of A4 to mark the normal groups.

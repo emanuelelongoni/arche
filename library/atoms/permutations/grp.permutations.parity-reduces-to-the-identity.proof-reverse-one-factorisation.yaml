@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
 - atom: grp.permutations.cycle-as-transpositions
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
-legacy_target: grp.permutations.parity-reduces-to-the-identity
+proves: grp.permutations.parity-reduces-to-the-identity
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.cycle-as-transpositions
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct, implication by implication.
+requires:
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Use factorisations of every permutation and the fact that each factor is its own inverse.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Reverse the factorisation of a group inverse and concatenate factorisations under multiplication.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use product preservation to evaluate a proposed sign homomorphism on any factorisation.

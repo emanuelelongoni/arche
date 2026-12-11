@@ -43,10 +43,14 @@
     ]
   },
   "grp.actions.kernel-of-action": {
-    "state": "planned",
-    "incoming_atoms": 7,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.actions.yaml",
-    "description": "the kernel of an action is the set of g with g.x = x for all x, a normal subgroup; the action is faithful if the kernel is trivial"
+    "description": "the kernel of an action is the set of g with g.x = x for all x, a normal subgroup; the action is faithful if the kernel is trivial",
+    "successors": [
+      "grp.actions.permutation-representation",
+      "grp.actions.kernel-is-intersection-of-stabilisers"
+    ]
   },
   "grp.actions.simple-group-index-bound": {
     "state": "planned",
@@ -239,10 +243,13 @@
     ]
   },
   "grp.foundations.idempotent-is-identity": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in a group the only solution of x x = x is the identity"
+    "description": "in a group the only solution of x x = x is the identity",
+    "successors": [
+      "grp.foundations.idempotent-is-identity"
+    ]
   },
   "lesson.grp.homs.kernels-and-projections": {
     "state": "source-document",
@@ -291,10 +298,13 @@
     "description": "for n >= 5 a homomorphism from A_n is injective or trivial, and a homomorphism from S_n is injective, trivial, or has image of order 2"
   },
   "grp.foundations.integers-mod-n": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "addition and multiplication of residue classes mod n are well defined; (Z/n, +) is a group of order n and (Z/n, x) is a monoid"
+    "description": "addition and multiplication of residue classes mod n are well defined; (Z/n, +) is a group of order n and (Z/n, x) is a monoid",
+    "successors": [
+      "grp.foundations.eg-residues-under-addition"
+    ]
   },
   "grp.homs.order-of-image": {
     "state": "split-source",
@@ -335,10 +345,13 @@
     "document": "migration/lessons/groups/foundations/09-subgroup-lattice.json"
   },
   "grp.foundations.idempotent-in-finite-semigroup": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "every non-empty finite semigroup contains an element x with x x = x"
+    "description": "every non-empty finite semigroup contains an element x with x x = x",
+    "successors": [
+      "grp.foundations.idempotent-in-finite-semigroup"
+    ]
   },
   "lesson.grp.order.poset": {
     "state": "source-document",
@@ -351,28 +364,40 @@
     "document": "migration/lessons/groups/order/06-chains-and-antichains.json"
   },
   "grp.foundations.order-invariants": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "|g^-1| = |g|, |h g h^-1| = |g|, and |ab| = |ba|"
+    "description": "|g^-1| = |g|, |h g h^-1| = |g|, and |ab| = |ba|",
+    "successors": [
+      "grp.foundations.order-of-conjugate"
+    ]
   },
   "grp.foundations.left-axioms-suffice": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a semigroup with a left identity e in which every a has some a' with a' a = e is a group"
+    "description": "a semigroup with a left identity e in which every a has some a' with a' a = e is a group",
+    "successors": [
+      "grp.foundations.one-sided-axioms"
+    ]
   },
   "grp.foundations.false-cancellative-semigroup-is-group": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a semigroup with both cancellation laws is a group"
+    "description": "a semigroup with both cancellation laws is a group",
+    "successors": [
+      "grp.foundations.false-cancellative-semigroup-is-group"
+    ]
   },
   "grp.foundations.finite-cancellative-semigroup": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a non-empty finite semigroup with left and right cancellation is a group"
+    "description": "a non-empty finite semigroup with left and right cancellation is a group",
+    "successors": [
+      "grp.foundations.finite-cancellative-semigroup"
+    ]
   },
   "lesson.grp.order.zorn-equivalents": {
     "state": "source-document",
@@ -380,16 +405,22 @@
     "document": "migration/lessons/groups/order/08-zorn-equivalents.json"
   },
   "grp.foundations.identity-unique": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "if an operation has a left identity e and a right identity f then e = f; so a two-sided identity is unique"
+    "description": "if an operation has a left identity e and a right identity f then e = f; so a two-sided identity is unique",
+    "successors": [
+      "grp.foundations.neutral-element-unique"
+    ]
   },
   "grp.foundations.inverse-in-monoid-unique": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique"
+    "description": "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique",
+    "successors": [
+      "grp.foundations.inverse-in-a-monoid-unique"
+    ]
   },
   "grp.foundations.finite-group-finite-orders": {
     "state": "resolved",
@@ -419,10 +450,13 @@
     "document": "migration/lessons/groups/actions/08-fixed-point-congruence.json"
   },
   "grp.products.central-product-recognition": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "if H, K commute elementwise and generate G then multiplication H x K -> G is onto with kernel the pairs (z, z^-1), z in H cap K; so H cap K is central, H and K are normal, and |G| = |H||K|/|H cap K|"
+    "description": "if H, K commute elementwise and generate G then multiplication H x K -> G is onto with kernel the pairs (z, z^-1), z in H cap K; so H cap K is central, H and K are normal, and |G| = |H||K|/|H cap K|",
+    "successors": [
+      "grp.pgroups.central-product-factor-properties"
+    ]
   },
   "grp.pgroups.order-16-list": {
     "state": "planned",
@@ -528,10 +562,13 @@
     "description": "with centres amalgamated, D_4 o D_4 is isomorphic to Q_8 o Q_8 (19 involutions) and not to D_4 o Q_8 (11 involutions); and D_4 o C_4 is isomorphic to Q_8 o C_4"
   },
   "grp.products.central-product": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "G is a central product of subgroups H and K if G = HK and H, K commute elementwise; externally, (H x K)/D where D is the set of (z, t(z)^-1) for an isomorphism t between central subgroups of H and K"
+    "description": "G is a central product of subgroups H and K if G = HK and H, K commute elementwise; externally, (H x K)/D where D is the set of (z, t(z)^-1) for an isomorphism t between central subgroups of H and K",
+    "successors": [
+      "grp.pgroups.central-product"
+    ]
   },
   "lesson.grp.pgroups.counting-subgroups": {
     "state": "source-document",
@@ -584,16 +621,22 @@
     "description": "every group of order at most 5 is abelian, and S_3 is the only non-abelian group of order 6"
   },
   "grp.linear.affine-group": {
-    "state": "planned",
-    "incoming_atoms": 9,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/linear/plan.yaml",
-    "description": "AGL_n(F): the maps x -> Ax + b of F^n with A in GL_n(F); the same group as the matrices in GL_(n+1)(F) with blocks A, b above the row (0, ..., 0, 1)"
+    "description": "AGL_n(F): the maps x -> Ax + b of F^n with A in GL_n(F); the same group as the matrices in GL_(n+1)(F) with blocks A, b above the row (0, ..., 0, 1)",
+    "successors": [
+      "grp.products.affine-group"
+    ]
   },
   "grp.zoo.units-mod-power-of-two": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/zoo/plan.yaml",
-    "description": "the units of Z/2 are trivial, of Z/4 cyclic of order 2, and of Z/2^k for k >= 3 the product of the subgroup {1, -1} and the cyclic subgroup of order 2^(k-2) generated by 5"
+    "description": "the units of Z/2 are trivial, of Z/4 cyclic of order 2, and of Z/2^k for k >= 3 the product of the subgroup {1, -1} and the cyclic subgroup of order 2^(k-2) generated by 5",
+    "successors": [
+      "grp.homs.units-mod-power-of-two"
+    ]
   },
   "grp.products.false-multiplier-order-determines-group": {
     "state": "planned",
@@ -653,10 +696,13 @@
     "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic"
   },
   "grp.homs.units-mod-p-cyclic": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/homomorphisms/plan.yaml",
-    "description": "the unit group of Z/p is cyclic of order p - 1 for every prime p"
+    "description": "the unit group of Z/p is cyclic of order p - 1 for every prime p",
+    "successors": [
+      "grp.foundations.units-mod-prime-cyclic"
+    ]
   },
   "lesson.grp.products.order-pq-and-metacyclic": {
     "state": "source-reference-only",
@@ -669,10 +715,14 @@
     "description": "O_n: the real matrices with A^T A = I, equivalently the linear maps of R^n preserving distance; SO_n those of determinant 1, a normal subgroup of index 2; for n = 2 these are the O_2 and SO_2 of lesson 2"
   },
   "grp.linear.affine-group-of-the-line": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.linear.yaml",
-    "description": "AGL_1(F) acts sharply 2-transitively on F; over F_q it has order q(q-1), and every non-identity element fixes at most one point; AGL_1(F_p) is the holomorph of C_p"
+    "description": "AGL_1(F) acts sharply 2-transitively on F; over F_q it has order q(q-1), and every non-identity element fixes at most one point; AGL_1(F_p) is the holomorph of C_p",
+    "successors": [
+      "grp.products.affine-line-sharp-two-transitivity",
+      "grp.products.holomorph-of-cyclic"
+    ]
   },
   "grp.linear.false-affine-line-is-holomorph-for-prime-powers": {
     "state": "planned",
@@ -763,16 +813,25 @@
     "description": "the word problem for a finite presentation asks for a procedure deciding whether a word has value e; likewise the conjugacy and the isomorphism problems; stated without proof: there are finite presentations for which no such procedure exists (Novikov, Boone)"
   },
   "grp.foundations.false-latin-square-is-group": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a Latin square with an identity row and column is the table of a group"
+    "description": "a Latin square with an identity row and column is the table of a group",
+    "successors": [
+      "grp.foundations.false-latin-square-is-a-group-table"
+    ]
   },
   "grp.foundations.binary-operation": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a binary operation on a set; closure; associative and commutative operations; the Cayley table"
+    "description": "a binary operation on a set; closure; associative and commutative operations; the Cayley table",
+    "successors": [
+      "grp.foundations.operation",
+      "grp.foundations.associativity",
+      "grp.foundations.commutative-operation",
+      "grp.foundations.cayley-table"
+    ]
   },
   "grp.free.residually-finite": {
     "state": "planned",
@@ -840,10 +899,13 @@
     "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)"
   },
   "grp.foundations.latin-square": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in the Cayley table of a finite group every element occurs exactly once in each row and each column"
+    "description": "in the Cayley table of a finite group every element occurs exactly once in each row and each column",
+    "successors": [
+      "grp.foundations.cayley-table-latin"
+    ]
   },
   "lesson.grp.free.coset-enumeration": {
     "state": "source-reference-only",
@@ -1096,10 +1158,13 @@
     "description": "if the terms of the lower central series intersect in 1 then the group is nilpotent"
   },
   "grp.foundations.false-power-of-product": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "(ab)^n = a^n b^n in every group"
+    "description": "(ab)^n = a^n b^n in every group",
+    "successors": [
+      "grp.foundations.false-powers-of-a-product-split"
+    ]
   },
   "grp.nilpotent.frattini-of-nilpotent": {
     "state": "planned",
@@ -1540,10 +1605,13 @@
     "description": "the centre of G/N is the image of the centre of G; witness S_3 modulo A_3"
   },
   "grp.foundations.false-inverse-of-product-same-order": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "(ab)^-1 = a^-1 b^-1 in every group"
+    "description": "(ab)^-1 = a^-1 b^-1 in every group",
+    "successors": [
+      "grp.foundations.false-inverse-of-product-keeps-the-order"
+    ]
   },
   "grp.cosets.centraliser-normal-in-normaliser": {
     "state": "planned",
@@ -1557,14 +1625,17 @@
     "document": "migration/lessons/groups/cosets/09-normal-calculus.json"
   },
   "grp.cosets.union-of-conjugates": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.cosets.yaml",
-    "description": "a finite group is not the union of the conjugates of a proper subgroup"
+    "description": "a finite group is not the union of the conjugates of a proper subgroup",
+    "successors": [
+      "grp.actions.union-of-conjugates"
+    ]
   },
   "grp.foundations.general-linear-group": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
     "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit"
   },

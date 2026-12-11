@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
     [[grp.actions.orbit-stabiliser]]. Not Cauchy''s theorem, not the class equation, not any quotient
     group.'
-legacy_target: grp.sylow.existence
+proves: grp.sylow.existence
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -51,3 +52,16 @@ relations:
   target: grp.sylow.binomial-congruence
   reason: The proof needs only that p does not divide the number of subsets of size p^n, which is the
     case k = n of the congruence, modulo p, when p does not divide m.
+requires:
+- atom: grp.sylow.binomial-full-prime-power-mod-prime
+  capability: apply
+  reason: The number of subsets of full p-power size is nonzero modulo p.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: A subset stabiliser has order dividing the subset size.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A subset in an orbit of size prime to p has stabiliser order divisible by the full p-power order.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Since the total count is nonzero modulo p, some orbit size is nonzero modulo p.

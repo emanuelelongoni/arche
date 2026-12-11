@@ -1,0 +1,27 @@
+id: grp.extensions.cyclic-extension-lift-and-norm-formulas
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Lemma (power of a cyclic lift and the norm).** Let $Q=\langle t\rangle$ have finite order $n$ and let $A$ be a $Q$-module. Write $A^Q$ for the subgroup fixed by $Q$, let $N(a)=\sum_{k=0}^{n-1}t^k\cdot a$, and write $\Phi(f)=\sum_{k=1}^{n-1}f(t^k,t)$. Then $N$ is a homomorphism with image in $A^Q$.
+
+  In an extension with the given action, a lift $u$ of $t$ satisfies $u^n=\iota(a_u)$ with $a_u\in A^Q$. Replacing $u$ by $\iota(b)u$ replaces $a_u$ by $a_u+N(b)$. The coset $a_u+N(A)$ is invariant under equivalence of extensions.
+
+  For any normalised section $s$ with factor set $f_s$, one has $a_{s(t)}=\Phi(f_s)$. The sum $\Phi$ sends normalised cocycles into $A^Q$, and $\Phi(dc)=N(c(t))$ for every normalised cochain $c$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 169
+  last: 180
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.h2-of-cyclic
+  reason: Extracts the common lift and norm calculations underlying the map from cocycles to the quotient of
+    fixed points.
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read the cocycle and coboundary terms in the two summation formulas.
+- atom: grp.extensions.factor-set
+  capability: interpret
+  reason: Read the factor set of the normalised section used in the lift formula.

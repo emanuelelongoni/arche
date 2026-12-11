@@ -66,7 +66,8 @@ cited_uses:
   citation: '[[grp.actions.coset-action]], [[grp.actions.n-factorial]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
     [[grp.sylow.sylow-count-factorial]], [[grp.permutations.order-from-cycle-type]], [[grp.actions.cauchy]],
     [[grp.foundations.commuting-coprime-orders]], [[grp.sylow.order-pq]], [[grp.cosets.product-formula]].'
-legacy_target: grp.sylow.simple-168-first-facts
+proves: grp.sylow.simple-168-first-facts
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.coset-action
@@ -86,3 +87,35 @@ annotations:
     [[grp.foundations.commuting-coprime-orders]], [[grp.sylow.order-pq]], [[grp.cosets.product-formula]].'
   packaging:
   - Direct for parts 1, 2 and 4; contradiction for part 3.
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The faithful action on the cosets of a proper subgroup rules out small indices.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The group order must divide the factorial in a faithful action.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisor and congruence conditions and normaliser indices constrain each Sylow count.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Eight groups of order seven account for forty-eight elements of order seven.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: Conjugation on the eight Sylow 7-subgroups gives a faithful action by simplicity.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle structures of a permutation of eight points exclude an element of order twenty-one.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The normaliser of order twenty-one contains elements of orders three and seven.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: If these elements commuted, their product would have order twenty-one.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The nonabelian group of order twenty-one is unique up to isomorphism.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: A subgroup of each of the orders three and seven in the normaliser would fill the normaliser
+    by their product.

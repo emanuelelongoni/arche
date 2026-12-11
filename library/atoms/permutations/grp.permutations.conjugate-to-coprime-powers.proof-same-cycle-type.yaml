@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.permutations.power-of-a-cycle
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
     [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
-legacy_target: grp.permutations.conjugate-to-coprime-powers
+proves: grp.permutations.conjugate-to-coprime-powers
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.conjugation-relabels
@@ -46,3 +47,13 @@ annotations:
     [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: See that each cycle length divides the order and is therefore coprime to the exponent.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Replace a cycle by a power with the same length and the same points.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Use equality of cycle types to recognise conjugacy.

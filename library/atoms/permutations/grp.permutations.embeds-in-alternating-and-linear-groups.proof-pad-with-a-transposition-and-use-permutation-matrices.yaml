@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
-legacy_target: grp.permutations.embeds-in-alternating-and-linear-groups
+proves: grp.permutations.embeds-in-alternating-and-linear-groups
+scope_review: reconciled
 references:
 - grp.permutations.cayley
 - grp.permutations.disjoint-permutations-commute
@@ -35,3 +36,17 @@ annotations:
   - '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - Direct, by explicit embeddings.
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Use a permutation model on the n points of the finite group.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Commute the correcting transposition with each original permutation.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use multiplicativity to make the extended permutation even and check its homomorphism property.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Recognise the invertible matrices defined by permuting the basis as elements of the general
+    linear group.

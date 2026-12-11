@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
     [[grp.foundations.order-of-element]].'
-legacy_target: grp.permutations.orders-in-a-quotient
+proves: grp.permutations.orders-in-a-quotient
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.order-in-quotient
@@ -45,3 +46,13 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct. The move is [[tech.work-in-a-quotient]] followed by [[tech.squeeze-by-coprime-divisibility]].
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the quotient with the given finite order and evaluate the power of the coset of x.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Use that the order of the image divides any exponent giving the identity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the possible order of the image and derive the divisibility statements for finite groups.

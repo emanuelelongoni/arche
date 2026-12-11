@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]], [[grp.cosets.core]].'
-legacy_target: grp.sylow.normal-core-of-a-sylow
+proves: grp.sylow.normal-core-of-a-sylow
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.cosets.core
@@ -43,3 +44,22 @@ annotations:
     [[grp.cosets.core]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The Sylow subgroup has index m, the prime-to-p factor of the group order.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on the m left cosets gives a permutation representation.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Its kernel is the core of the Sylow subgroup.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel is normal in the ambient group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the core embeds in the symmetric group on m points.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of the core divides m!, bounding the p-part that can lie outside the core.

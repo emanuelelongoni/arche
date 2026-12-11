@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.permutations.cycle-decomposition
   citation: '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
     [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.permutations.generators-of-sn
+proves: grp.permutations.standard-transpositions-generate-sn
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.permutations.conjugation-relabels
@@ -49,3 +50,13 @@ annotations:
     [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.
+requires:
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Use the factorisation of every permutation into transpositions.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Construct arbitrary transpositions from the ones involving 1, and those from adjacent transpositions.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Enlarge the available words by each demonstrated conjugation.

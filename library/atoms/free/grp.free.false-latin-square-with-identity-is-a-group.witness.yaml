@@ -9,7 +9,7 @@ body: |-
 
   Every row and every column contains each element once, and $0$ is a two-sided identity. But $(1 \cdot 1) \cdot 2 = 0 \cdot 2 = 2$ while $1 \cdot (1 \cdot 2) = 1 \cdot 3 = 4$. Even without computing a triple, the table cannot be a group table: $1 \cdot 1 = 0$, so $1$ would be an element of order $2$ in a group of order $5$, against [[grp.cosets.lagrange]].
 
-  *Where the argument fails.* The two properties give an identity and solutions of $ax = b$ and $xa = b$, but say nothing about bracketing. The rows test [[grp.free.rows-closed-test]] shows exactly where: row $1$ is the permutation $0 \mapsto 1,\ 1 \mapsto 0,\ 2 \mapsto 3,\ 3 \mapsto 4,\ 4 \mapsto 2$, and composing it with itself gives $0 \mapsto 0,\ 1 \mapsto 1,\ 2 \mapsto 4,\ 3 \mapsto 2,\ 4 \mapsto 3$, which is not any row. The same false statement, with another witness, is [[grp.foundations.false-latin-square-is-group]].
+  *Where the argument fails.* The two properties give an identity and solutions of $ax = b$ and $xa = b$, but say nothing about bracketing. The rows test [[grp.free.rows-closed-test]] shows exactly where: row $1$ is the permutation $0 \mapsto 1,\ 1 \mapsto 0,\ 2 \mapsto 3,\ 3 \mapsto 4,\ 4 \mapsto 2$, and composing it with itself gives $0 \mapsto 0,\ 1 \mapsto 1,\ 2 \mapsto 4,\ 3 \mapsto 2,\ 4 \mapsto 3$, which is not any row. The same false statement, with another witness, is [[grp.foundations.false-latin-square-is-a-group-table]].
 source:
   path: lessons/groups/free/01-words-and-relations.md
   first: 488
@@ -17,5 +17,5 @@ source:
 refutes: grp.free.false-latin-square-with-identity-is-a-group
 references:
 - grp.cosets.lagrange
-- grp.foundations.false-latin-square-is-group
+- grp.foundations.false-latin-square-is-a-group-table
 - grp.free.rows-closed-test

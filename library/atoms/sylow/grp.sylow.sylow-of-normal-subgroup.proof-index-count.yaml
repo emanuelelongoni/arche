@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.sylow.frattini-argument
   citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
     [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
-legacy_target: grp.sylow.sylow-of-normal-subgroup
+proves: grp.sylow.sylow-of-normal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.permutable-subgroups
@@ -57,3 +58,25 @@ annotations:
     [[grp.sylow.first-facts]] (a) and (c), [[grp.sylow.frattini-argument]], [[grp.sylow.counting]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Normality makes PN a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The index of the intersection in N equals the index of P in PN.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: That index divides the index of P in G, which is prime to p.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Having full p-power order in N identifies the intersection as Sylow.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A Sylow subgroup of N can be extended to a maximal p-subgroup in G.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: The index of the normaliser of the intersection in G counts the Sylow subgroups of N.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The index of the normaliser of P counts Sylow subgroups of G, giving the ratio for the two counts.

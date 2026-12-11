@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.cosets.lagrange]],
     [[grp.cosets.product-formula]], [[grp.foundations.commuting-coprime-orders]].'
-legacy_target: grp.sylow.order-pq-structure
+proves: grp.sylow.order-pq-structure
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -60,3 +61,23 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.foundations.commuting-coprime-orders]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count of Sylow q-subgroups satisfies divisibility by p and a congruence modulo q, and the
+    p-count satisfies the opposite conditions.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Subgroups of the relevant prime orders exist.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness gives normality of each Sylow subgroup when its count is one.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Subgroups of the two prime orders intersect trivially, and element orders divide pq.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The multiplication map from the two complementary subgroups is a bijection.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: If the two generators commute, their product has order pq.

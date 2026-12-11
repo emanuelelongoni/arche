@@ -43,7 +43,8 @@ cited_uses:
   citation: '[[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact
     (T3). Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group
     is a homomorphism of representations.'
-legacy_target: grp.extensions.hom-representation
+proves: grp.extensions.hom-representation
+scope_review: reconciled
 references:
 - grp.extensions.character-values
 - grp.extensions.fixed-space-dimension
@@ -55,3 +56,20 @@ annotations:
     homomorphism of representations.'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read the action rule and identify fixed maps with intertwiners.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Choose eigenbases at one group element and use inversion of roots of unity to conjugate the eigenvalues
+    on the source.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Sum the eigenvalues of the elementary linear maps to find the character of the action on Hom.
+- atom: grp.extensions.fixed-space-dimension
+  capability: apply
+  reason: Compute the dimension of intertwiners from the average of that character.
+- atom: grp.extensions.character
+  capability: interpret
+  reason: Recognise the resulting average as the inner product of the two characters.

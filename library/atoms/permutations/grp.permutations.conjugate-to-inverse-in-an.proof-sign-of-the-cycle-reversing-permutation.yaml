@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.permutations.conjugate-to-coprime-powers]], [[grp.permutations.class-splitting-in-an]],
     [[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]],
     [[grp.permutations.conjugators-of-one-parity]].'
-legacy_target: grp.permutations.conjugate-to-inverse-in-an
+proves: grp.permutations.conjugate-to-inverse-in-an
+scope_review: reconciled
 references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.conjugate-to-coprime-powers
@@ -59,3 +60,19 @@ annotations:
     [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]], [[grp.permutations.conjugators-of-one-parity]].'
   packaging:
   - Direct, by cases on the cycle type; the sign is computed cycle by cycle.
+requires:
+- atom: grp.permutations.conjugate-to-coprime-powers
+  capability: apply
+  reason: Put the inverse into the same symmetric conjugacy class as the element.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Decide whether that class remains one in the alternating group.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Reverse the entries of each cycle to construct an explicit conjugator to the inverse.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Count the parity of this simultaneous reversal from the numbers of transposed positions.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Use the all-even centraliser in the split case to make the parity independent of the conjugator.

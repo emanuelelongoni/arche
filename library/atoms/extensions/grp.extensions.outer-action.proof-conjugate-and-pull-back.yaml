@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.homs.outer-automorphism-group
   citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
     [[grp.homs.outer-automorphism-group]].'
-legacy_target: grp.extensions.outer-action
+proves: grp.extensions.outer-action
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.extensions.extension
@@ -58,3 +59,17 @@ annotations:
   - '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Identify elements with equal quotient image as differing by an element of the included kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Keep the image of the inclusion invariant under conjugation by every middle-group element.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Recognise that changing the lift acts by an inner automorphism on the kernel and check that all such
+    automorphisms form a normal subgroup.
+- atom: grp.homs.outer-automorphism-group
+  capability: interpret
+  reason: Read the orbit-independent class of the automorphism in the quotient by inner automorphisms.

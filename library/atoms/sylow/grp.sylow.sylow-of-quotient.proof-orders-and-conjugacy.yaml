@@ -69,7 +69,6 @@ cited_uses:
   citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
     [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
     [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser-index]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.sylow-of-quotient
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.index-multiplicative
@@ -88,3 +87,22 @@ annotations:
     [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser-index]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+proves: grp.sylow.sylow-of-quotient
+scope_review: reconciled
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The image of P is a quotient of P by its intersection with N.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index of the image divides the index of P in G and is prime to p.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A p-subgroup with index prime to p in the quotient is Sylow there.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow subgroups of the quotient are conjugates of the image of P, and conjugation lifts
+    to G.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The equivariant map on Sylow subgroups gives a relation between the two stabiliser indices.

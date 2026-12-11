@@ -20,7 +20,7 @@ body: |-
 
   The proofs differ in the other two parts. For sameness, Proof A changes the generator $b$ to $b^k$ and has to find $k$; Proof B needs no $k$, because the target $\mathrm{Aff}_p(q)$ is the same for every $t$. The exponent $k$ has not disappeared: it sits in the statement that $\beta_t$ generates all the maps $x \mapsto cx$ with $c \in R$, which is the lemma on the roots of one. For completeness, Proof A maps a presented group onto $G$ and compares orders, which needs only the upper bound; Proof B never mentions a presentation and makes $G$ act on cosets.
 
-  What generalises: Steps 1 to 3 of Proof A, as far as they compute the order, use nowhere that $p$ and $q$ are prime (only the cyclicity of $G_1$ needs $p \ne q$), and they give the order of the group with relations $a^m = b^n = e$, $b a b^{-1} = a^t$ for all $m, n, t$ (Exercise 14, [[grp.free.metacyclic-by-generators]]). Steps 4 and 5 do use the primes. The action on cosets in Proof B is the general way to turn a group with a subgroup of small index into a permutation group ([[grp.actions.n-factorial]]).
+  What generalises: Steps 1 to 3 of Proof A, as far as they compute the order, use nowhere that $p$ and $q$ are prime (only the cyclicity of $G_1$ needs $p \ne q$), and they give the order of the group with relations $a^m = b^n = e$, $b a b^{-1} = a^t$ for positive $m,n$ and $t$ satisfying $t^n\equiv1\pmod m$ (Exercise 14, [[grp.free.metacyclic-by-generators]]). Steps 4 and 5 do use the primes. The action on cosets in Proof B is the general way to turn a group with a subgroup of small index into a permutation group ([[grp.actions.n-factorial]]).
 source:
   path: lessons/groups/sylow/06-order-pq.md
   first: 383
@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
   citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
     [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
-legacy_target: grp.sylow.order-pq-presentation
+proves: grp.sylow.order-pq-presentation
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.free.metacyclic-by-generators
@@ -53,3 +54,16 @@ annotations:
     [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
+  capability: apply
+  reason: Rewriting gives the upper bound of pq for all exponents.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The affine generators supply a model of order pq and satisfy the nontrivial twist relations.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking the relations gives homomorphisms from the presented groups to the models.
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  capability: apply
+  reason: Every nonabelian group of this order has the same affine model in coset coordinates.

@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.aut-of-cyclic
   citation: '[[grp.free.metacyclic-by-generators]], [[grp.extensions.z-group-converse]], [[grp.homs.aut-of-cyclic]],
     [[grp.extensions.all-sylow-cyclic]].'
-legacy_target: grp.extensions.z-group-isomorphism
+proves: grp.extensions.z-group-isomorphism
+scope_review: reconciled
 references:
 - grp.extensions.all-sylow-cyclic
 - grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
@@ -44,3 +45,20 @@ annotations:
     [[grp.extensions.all-sylow-cyclic]].'
   packaging:
   - Two directions, each direct.
+requires:
+- atom: grp.extensions.z-group-converse
+  capability: apply
+  reason: Recover the two presentation orders intrinsically from the derived subgroup and the abelianisation.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Preserve the derived subgroup under an isomorphism to preserve the conjugation power action.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Read the conjugation action on the cyclic derived subgroup as a subgroup of the unit group.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: Use the power relation and uniqueness of the presentation after choosing another generator of the
+    cyclic complement.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: Identify every Z-group with one of these presentations for the final classification.

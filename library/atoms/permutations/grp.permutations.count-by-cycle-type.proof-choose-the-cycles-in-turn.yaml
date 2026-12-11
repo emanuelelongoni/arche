@@ -15,7 +15,7 @@ body: |-
 
   since the product of binomial coefficients telescopes to the multinomial coefficient.
 
-  *Forget the order.* Each list gives the permutation $C_1 C_2 \cdots C_r$, which has the required type. A permutation $\sigma$ of the type arises from exactly $\prod_i m_i!$ lists: the slots of the list for cycles of length $i$ must hold the $m_i$ cycles of $\sigma$ of length $i$ (by uniqueness of the decomposition), in any of $m_i!$ orders. Dividing, the number of permutations of the type is $n! / \prod_i i^{m_i} m_i!$. $\blacksquare$
+  *Forget the order.* Each list gives the permutation $C_1 C_2 \cdots C_r$, which has the required type. A permutation $\sigma$ of the type arises from exactly $\prod_i m_i!$ lists: the slots of the list for cycles of length $i$ must hold the $m_i$ cycles of $\sigma$ of length $i$ (by uniqueness of the decomposition), in any of $m_i!$ orders. Dividing, the number of permutations of the type is $n! / \prod_i i^{m_i} m_i!$. For one $k$-cycle and $n-k$ fixed points, this gives $\binom nk(k-1)!$, and at $k=n$ it gives $(n-1)!$. $\blacksquare$
 source:
   path: lessons/groups/permutations/02-order-and-cycle-type.md
   first: 221
@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.permutations.cycle-decomposition
   citation: '[[grp.permutations.cycle-decomposition]].'
-legacy_target: grp.permutations.count-by-cycle-type
+proves: grp.permutations.count-by-cycle-type
+scope_review: reconciled
 references:
 - grp.permutations.cycle-decomposition
 annotations:
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: successive choices, then a division.'
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Count cycles on a fixed set by fixing the first point and ordering the remaining points.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Count each permutation a factorial number of times by using the uniqueness of its disjoint cycles.

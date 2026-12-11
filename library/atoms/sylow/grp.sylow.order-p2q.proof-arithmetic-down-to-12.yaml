@@ -9,7 +9,7 @@ body: |-
 
   Part (a) is proved as in Proof A. For (b), let $p < q$; as in Proof A, $n_q \in \lbrace 1, p^2 \rbrace$. Suppose $n_q = p^2$. Then $q$ divides $p^2 - 1 = (p - 1)(p + 1)$, and since $q$ is prime it divides one of the factors. It does not divide $p - 1$, because $1 \le p - 1 < q$. So $q$ divides $p + 1$; as $q > p$, this forces $q = p + 1$. One of the two consecutive numbers $p$ and $p + 1$ is even, and an even prime is $2$; since $p \ge 2$, this gives $p = 2$, $q = 3$. So $|G| = 12$ with $n_3 = 4$.
 
-  By [[grp.sylow.order-12]], part 2, whose proofs below do not use the present theorem, $G \cong A_4$. In $A_4$ the three double transpositions and $e$ form a subgroup $V$ of order $4$, which is normal because conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]) and $V$ contains every element of $A_4$ of type $2 + 2$. So the Sylow $2$-subgroup of $A_4$ is normal, and $n_2(G) = n_2(A_4) = 1$. $\blacksquare$
+  By [[grp.sylow.order-12]], part 2, whose proofs below do not use the present theorem, $G \cong A_4$. In $A_4$ the three double transpositions and $e$ form a subgroup $V$ of order $4$, which is normal because conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]) and $V$ contains every element of $A_4$ of type $2 + 2$. So the Sylow $2$-subgroup of $A_4$ is normal, and $n_2(G) = n_2(A_4) = 1$. The eight $3$-cycles in $A_4$ generate four subgroups of order three, so $A_4$ realises the exceptional case. $\blacksquare$
 source:
   path: lessons/groups/sylow/08-counting-elements.md
   first: 263
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.order-12]], [[grp.permutations.conjugacy-is-cycle-type]].'
 - atom: grp.sylow.order-p-times-q-power
   citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.order-12]], [[grp.permutations.conjugacy-is-cycle-type]].'
-legacy_target: grp.sylow.order-p2q
+proves: grp.sylow.order-p2q
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.sylow.counting
@@ -34,3 +35,21 @@ annotations:
   - '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.order-12]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - Direct; the general case is reduced by arithmetic to one order, which is then identified.
+requires:
+- atom: grp.sylow.order-p-times-q-power
+  capability: apply
+  reason: The index argument covers the case p greater than q.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For p less than q, any nontrivial q-count is p squared and forces q to divide p squared minus
+    one.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: The resulting group of order twelve with four Sylow 3-subgroups is isomorphic to A_4.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The subgroup lattice exhibits the normal subgroup of order four and the four distinct subgroups
+    of order three.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Normality of the order-four subgroup makes it the unique Sylow 2-subgroup.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $G$ permutes its two left cosets of $H$. An element of $H$ fixes the coset $H$, and a permutation of two points that fixes one fixes both; so $H$ is exactly the set of elements that move neither coset, the kernel of an action, and kernels are normal.
 
-  Let $X = \lbrace H, G \setminus H \rbrace$ be the set of left cosets of $H$ (two sets, by the first paragraph of Proof A). $G$ acts on $X$ by $x \cdot (yH) = (xy)H$ ([[grp.actions.coset-action]]). Let $N$ be the kernel of this action, the set of $x \in G$ with $x \cdot C = C$ for both cosets $C$; it is a normal subgroup of $G$ ([[grp.actions.kernel-of-action]]).
+  Let $X = \lbrace H, G \setminus H \rbrace$ be the set of left cosets of $H$ (two sets, by the first paragraph of Proof A). $G$ acts on $X$ by $x \cdot (yH) = (xy)H$ ([[grp.actions.coset-action]]). Let $N$ be the kernel of this action, the set of $x \in G$ with $x \cdot C = C$ for both cosets $C$; it is a normal subgroup of $G$ ([[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]]).
 
   *$N \subseteq H$.* If $x \in N$ then $x \cdot H = xH = H$, so $x = xe \in H$.
 
@@ -20,17 +20,20 @@ source:
   last: 251
 cited_uses:
 - atom: grp.actions.coset-action
-  citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
-- atom: grp.actions.kernel-of-action
-  citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
+  citation: '[[grp.actions.coset-action]], [[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.coset-action]], [[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.actions.coset-action]], [[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
 proves: grp.cosets.normality-at-index-two
 scope_review: reconciled
 references:
 - grp.actions.coset-action
-- grp.actions.kernel-of-action
+- grp.actions.permutation-representation
+- grp.actions.kernel-is-intersection-of-stabilisers
 annotations:
   uses_note:
-  - '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
+  - '[[grp.actions.coset-action]], [[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
   packaging:
   - 'Direct: two inclusions.'
 requires:

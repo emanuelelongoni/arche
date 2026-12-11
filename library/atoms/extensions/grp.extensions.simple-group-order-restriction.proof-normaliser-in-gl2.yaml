@@ -59,7 +59,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
     [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
     [[grp.extensions.burnside-normal-complement]].'
-legacy_target: grp.extensions.simple-group-order-restriction
+proves: grp.extensions.simple-group-order-restriction
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -76,3 +77,28 @@ annotations:
     [[grp.extensions.burnside-normal-complement]].'
   packaging:
   - Contradiction in Step 1, then a case split on $a$; the case $a = 2$ is direct.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Exclude a nonabelian simple group with prime-power order.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: Exclude a cyclic Sylow subgroup for the least prime because it would have a normal complement.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Recognise the noncyclic Sylow subgroup of order p squared as elementary abelian.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Compute the order of its automorphism group using the degree-two general linear group.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Embed the normaliser modulo the centraliser in the automorphism group.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Make that index divide the Sylow index and hence be prime to p.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Identify possible prime divisors of the index from the orders of the group and the automorphism group.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Exclude the case where the normaliser equals the centraliser, forcing a prime divisor of the index.

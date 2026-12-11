@@ -1,0 +1,23 @@
+id: grp.extensions.elementary-trace-identities
+kind: statement
+cluster: extensions
+status: draft
+body: '**Proposition (trace identities).** The trace of a square matrix is the sum of its diagonal entries.
+  It is linear, and $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ whenever $A$ is $m\times n$ and $B$ is $n\times
+  m$. In particular $\operatorname{tr}(SAS^{-1})=\operatorname{tr}(A)$ when $S$ is invertible. Hence the trace
+  of an endomorphism is independent of basis. If the endomorphism is diagonal, its trace is the sum of the
+  eigenvalues on the diagonal, with multiplicity.'
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 156
+  last: 160
+references: []
+relations:
+- relation: illuminates
+  target: grp.extensions.character
+  reason: Linearity and basis independence are the trace facts used to regard the character of a representation
+    as a function independent of coordinates.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read invertible changes of basis and their action by conjugation on the matrix of an endomorphism.

@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.permutations.cycle
   citation: '[[grp.permutations.cycle]] (support, disjoint).'
-legacy_target: grp.permutations.disjoint-permutations-commute
+proves: grp.permutations.disjoint-permutations-commute
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 annotations:
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.permutations.cycle]] (support, disjoint).'
   packaging:
   - Direct; a case split on the point.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Separate points by which permutation moves them, using that the two moved-point sets are disjoint.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use bijectivity for the invariant-support lemma and evaluate both orders of composition.

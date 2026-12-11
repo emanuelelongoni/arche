@@ -3,7 +3,7 @@ kind: solution
 cluster: products
 status: draft
 body: |-
-  The unit group $\mathbb{F}_p^\times$ is cyclic of order $p - 1$ ([[grp.homs.units-mod-p-cyclic]]), and $q$ divides $p - 1$, so it has exactly $q$ elements $\lambda$ with $\lambda^q = 1$; they form the subgroup $\mu$ of order $q$. Fix a generator $\omega$ of $\mu$. Then $x^q - 1 = \prod_{\lambda \in \mu} (x - \lambda)$ over $\mathbb{F}_p$, since both sides are monic of degree $q$ with the same $q$ roots.
+  The unit group $\mathbb{F}_p^\times$ is cyclic of order $p - 1$ ([[grp.foundations.units-mod-prime-cyclic]]), and $q$ divides $p - 1$, so it has exactly $q$ elements $\lambda$ with $\lambda^q = 1$; they form the subgroup $\mu$ of order $q$. Fix a generator $\omega$ of $\mu$. Then $x^q - 1 = \prod_{\lambda \in \mu} (x - \lambda)$ over $\mathbb{F}_p$, since both sides are monic of degree $q$ with the same $q$ roots.
 
   (a) Let $A^q = I$, $A \ne I$. The minimal polynomial of $A$ divides $x^q - 1$, so it is a product of different factors $x - \lambda$ with $\lambda \in \mu$, and it has degree at most $2$ by the Cayley–Hamilton theorem. If it is $x - \lambda$, then $A = \lambda I$ is diagonal. If it is $(x - \lambda)(x - \lambda')$ with $\lambda \ne \lambda'$, then $(A - \lambda I)(A - \lambda' I) = 0$ with neither factor $0$, so neither factor is invertible; so $\lambda$ and $\lambda'$ are eigenvalues, and an eigenvector for each gives a basis in which $A$ is $\operatorname{diag}(\lambda, \lambda')$.
 
@@ -38,7 +38,7 @@ techniques:
     orbits of a group of order $2$ through its fixed points.'
 references:
 - grp.classification.order-p-squared-q-scheme
-- grp.homs.units-mod-p-cyclic
+- grp.foundations.units-mod-prime-cyclic
 - grp.linear.conjugacy-classes-of-gl2
 - grp.products.aut-of-elementary-abelian
 - grp.products.count-semidirect-products

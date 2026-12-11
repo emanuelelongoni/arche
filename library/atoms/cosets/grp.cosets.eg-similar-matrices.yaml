@@ -3,7 +3,7 @@ kind: example
 cluster: cosets
 status: draft
 body: |-
-  **Example (similar matrices are conjugates in $GL_n$).** Let $F$ be a field and $A$ an $n \times n$ matrix over $F$. If the columns of an invertible matrix $Q$ are a basis $v_1, \dots, v_n$ of $F^n$, then $Q^{-1} A Q$ is the matrix of the linear map $v \mapsto Av$ in that basis: its $j$-th column holds the coordinates of $A v_j$. So the matrices of one linear map in two bases are $A$ and $P A P^{-1}$ with $P = Q^{-1}$, and "similar" in linear algebra means "conjugate in $GL_n(F)$" ([[grp.foundations.general-linear-group]]), as long as $A$ itself is invertible.
+  **Example (similar matrices are conjugates in $GL_n$).** Let $F$ be a field and $A$ an $n \times n$ matrix over $F$. If the columns of an invertible matrix $Q$ are a basis $v_1, \dots, v_n$ of $F^n$, then $Q^{-1} A Q$ is the matrix of the linear map $v \mapsto Av$ in that basis: its $j$-th column holds the coordinates of $A v_j$. So the matrices of one linear map in two bases are $A$ and $P A P^{-1}$ with $P = Q^{-1}$, and "similar" in linear algebra means "conjugate in $GL_n(F)$" ([[grp.linear.general-linear-group]]), as long as $A$ itself is invertible.
 
   For instance, over $\mathbb{Q}$ let $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$. Then $A v_1 = v_1$ for $v_1 = (1, 0)$ and $A v_2 = 2 v_2$ for $v_2 = (1, 1)$. With $Q = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, whose columns are $v_1, v_2$, one gets $Q^{-1} A Q = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$; equivalently $Q \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} Q^{-1} = A$.
 
@@ -14,7 +14,7 @@ source:
   last: 390
 references:
 - grp.cosets.conjugation-preserves-structure
-- grp.foundations.general-linear-group
+- grp.linear.general-linear-group
 relations:
 - relation: specialises
   target: grp.cosets.conjugate

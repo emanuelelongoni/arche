@@ -1,0 +1,19 @@
+id: grp.foundations.idempotent-in-finite-semigroup.proof-pigeonhole-on-powers
+kind: proof
+cluster: foundations
+status: draft
+body: Choose an element a. Among its positive powers there is a repetition aⁱ = aⁱ⁺ᵈ with i,d ≥ 1, by
+  finiteness. By repeated right multiplication by a, the equality aʲ = aʲ⁺ᵈ holds for every j ≥ i. Choose
+  a multiple m of d with m ≥ i. Advancing from m in steps of d reaches 2m, so (aᵐ)² = a²ᵐ = aᵐ.
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 32
+  last: 32
+references: []
+proves: grp.foundations.idempotent-in-finite-semigroup
+requires:
+- atom: grp.foundations.semigroup
+  capability: apply
+  reason: Associativity makes positive powers unambiguous and permits multiplication of a repeated-power
+    equality.
+scope_review: reconciled

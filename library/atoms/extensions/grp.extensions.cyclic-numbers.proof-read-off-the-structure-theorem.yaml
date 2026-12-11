@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
 - atom: grp.sylow.affine-group-of-order-pq
   citation: '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
-legacy_target: grp.extensions.cyclic-numbers
+proves: grp.extensions.cyclic-numbers
+scope_review: reconciled
 references:
 - grp.extensions.all-sylow-cyclic
 - grp.foundations.subgroups-of-cyclic
@@ -33,3 +34,19 @@ annotations:
   - '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
   packaging:
   - '"If" by contradiction; "only if" by construction.'
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Read the prime-power factorisation of the totient and show coprimality forces the order to be square-free.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: Classify groups at square-free order by the cyclic Sylow presentation and rule out a nontrivial derived
+    order using the action parameter.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Show a product with a subgroup C_p times C_p cannot itself be cyclic when the order has a repeated
+    prime.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: Construct a nonabelian group of the required two-prime order if a prime divisor divides another prime
+    divisor minus one.

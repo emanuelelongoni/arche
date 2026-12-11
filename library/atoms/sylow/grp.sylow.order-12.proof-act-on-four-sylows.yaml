@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.sylow-count-factorial
   citation: '[[grp.sylow.counting]], [[grp.sylow.self-normalising-sylow]], [[grp.sylow.sylow-count-factorial]],
     [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
-legacy_target: grp.sylow.order-12
+proves: grp.sylow.order-12
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.unique-subgroup-of-index-two
@@ -47,3 +48,22 @@ annotations:
     [[grp.sylow.elements-of-order-p]], [[grp.permutations.unique-subgroup-of-index-two]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - 'Direct: a faithful action and a comparison of orders.'
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The nontrivial Sylow 3-count must be four.
+- atom: grp.sylow.self-normalising-sylow
+  capability: apply
+  reason: Since four equals the Sylow subgroup index, its normaliser is the subgroup itself.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: Conjugation on the four Sylow subgroups has kernel the intersection of their normalisers.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two distinct subgroups of order three have trivial intersection, forcing faithfulness.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: The image has order twelve and is the unique index-two subgroup A_4.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The group A_4 has a normal subgroup of order four.

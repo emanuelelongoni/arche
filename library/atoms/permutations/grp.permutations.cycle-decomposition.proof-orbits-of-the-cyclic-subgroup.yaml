@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
 - atom: grp.permutations.orbits-of-a-permutation
   citation: '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
-legacy_target: grp.permutations.cycle-decomposition
+proves: grp.permutations.cycle-decomposition
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 - grp.permutations.orbits-of-a-permutation
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle]].'
   packaging:
   - Direct, with an explicit construction; uniqueness by identifying each factor.
+requires:
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Restrict to each nontrivial orbit to get one cycle and recover that orbit from any disjoint
+    factorisation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use the action of a cycle on its listed points and on the complement to compute the product.

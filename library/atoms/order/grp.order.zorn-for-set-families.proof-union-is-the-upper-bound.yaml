@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.order.zorn
   citation: '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
     (chains are non-empty).'
-legacy_target: grp.order.zorn-for-set-families
+proves: grp.order.zorn-for-set-families
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.poset
@@ -40,3 +41,10 @@ annotations:
     (chains are non-empty).'
   packaging:
   - 'Direct: Zorn''s lemma applied to the members above $A$ ([[tech.take-a-maximal-object-by-zorn]]).'
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: Inclusion is a partial order on the subfamily containing A.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Every chain has an upper bound given by its union, so there is a maximal member of the subfamily.

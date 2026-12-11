@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-isomorphism
   citation: '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
-legacy_target: grp.order.down-set-embedding
+proves: grp.order.down-set-embedding
+scope_review: reconciled
 references:
 - grp.order.interval-and-down-set
 - grp.order.order-isomorphism
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.order.interval-and-down-set]], [[grp.order.order-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: Reflexivity puts a point in its own principal down-set, so inclusion tests comparison.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: An order embedding identifies the poset with its image under the inherited order.

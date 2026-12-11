@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.homs.second-isomorphism]], [[grp.order.correspondence-lattice-isomorphism]], [[grp.order.maps-induced-on-subgroups]],
     [[grp.order.sublattice-and-homomorphism]].'
-legacy_target: grp.order.diamond-isomorphism
+proves: grp.order.subgroup-diamond-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 - grp.order.correspondence-lattice-isomorphism
@@ -45,3 +46,16 @@ annotations:
     [[grp.order.sublattice-and-homomorphism]].'
   packaging:
   - 'Direct: a composite of three isomorphisms.'
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Quotienting H by H intersect N identifies it with HN/N.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The two quotient subgroup lattices identify with the corresponding intervals and preserve indices.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: The quotient isomorphism transports the subgroup orders between the two intervals.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The resulting order isomorphism between intervals preserves meets and joins.

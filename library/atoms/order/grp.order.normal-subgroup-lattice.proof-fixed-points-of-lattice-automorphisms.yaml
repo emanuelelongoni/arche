@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.order.maps-induced-on-subgroups
   citation: '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.order.normal-subgroup-lattice
+proves: grp.order.fixed-subgroups-complete-sublattice
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.order.isomorphism-invariants
@@ -38,3 +39,19 @@ annotations:
   - '[[grp.order.maps-induced-on-subgroups]], [[grp.order.isomorphism-invariants]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct; the property is transported along a lattice automorphism ([[tech.transport-structure-along-an-isomorphism]]).
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: The poset of subgroups is a complete lattice.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Each automorphism of the group induces an automorphism of the subgroup poset.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: An order automorphism preserves the meet and join of a family of fixed subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is exactly being fixed by all inner automorphisms.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Characteristicity is exactly being fixed by all automorphisms.

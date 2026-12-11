@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
 - atom: grp.order.generated-from-below
   citation: '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
-legacy_target: grp.order.algebraic-closure-operator
+proves: grp.order.algebraic-closure-operator
+scope_review: reconciled
 references:
 - grp.order.closure-operator
 - grp.order.generated-from-below
@@ -34,3 +35,11 @@ annotations:
   - '[[grp.order.closure-operator]], [[grp.order.generated-from-below]].'
   packaging:
   - A cycle of implications, each direct.
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: Closed sets are the fixed sets of the closure, and the closed family determines the operator.
+- atom: grp.order.generated-from-below
+  capability: apply
+  reason: Each derived element depends on finitely many original elements, giving algebraicity for finitary
+    rules.

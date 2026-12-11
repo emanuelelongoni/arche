@@ -53,7 +53,8 @@ cited_uses:
   citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
 - atom: grp.order.supremum
   citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.bourbaki-witt
+proves: grp.order.bourbaki-witt
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.extremal-elements
@@ -65,3 +66,13 @@ annotations:
   - 'Direct, built on two lemmas. Each lemma is an induction over the tower: a property that holds at
     $a$ and passes to $f(x)$ and to suprema of chains holds on all of $M$. The step "$M_c \subseteq M$,
     and $M \subseteq M_c$ by minimality" is a double inclusion.'
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: Closure under suprema of nonempty chains makes the intersections and comparison arguments work.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The least upper bound tests membership in the tower and yields the final fixed point.
+- atom: grp.order.supremum-unique
+  capability: apply
+  reason: The supremum of a chain is a unique element and requires no choice.

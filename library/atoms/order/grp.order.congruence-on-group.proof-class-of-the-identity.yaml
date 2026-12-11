@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.order.well-defined-operation
   citation: '[[grp.order.well-defined-operation]], [[grp.order.equivalence-from-subset]], [[grp.cosets.normal-subgroup]],
     [[grp.foundations.group]].'
-legacy_target: grp.order.congruence-on-group
+proves: grp.order.congruence-on-group
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
@@ -50,3 +51,18 @@ annotations:
     [[grp.foundations.group]].'
   packaging:
   - Direct, in two halves, each element by element.
+requires:
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: A congruence is compatible with multiplication on both sides, so translating to and from the
+    identity preserves it.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: A relation defined by a group difference is an equivalence precisely when the chosen subset
+    is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation invariance makes the identity class normal and its left and right cosets equal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The induced operation agrees with the product of ordinary cosets.

@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.order.equivalence-relation
   citation: '[[grp.order.equivalence-relation]].'
-legacy_target: grp.order.classes-equal-or-disjoint
+proves: grp.order.classes-equal-or-disjoint
+scope_review: reconciled
 references:
 - grp.order.equivalence-relation
 annotations:
@@ -29,3 +30,8 @@ annotations:
   - '[[grp.order.equivalence-relation]].'
   packaging:
   - Direct; a cycle of three implications.
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Reflexivity, symmetry, and transitivity respectively give the nonempty intersection, the reversed
+    comparison, and the final link.

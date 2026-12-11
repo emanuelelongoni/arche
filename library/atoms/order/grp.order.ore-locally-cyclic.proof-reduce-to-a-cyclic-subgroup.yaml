@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.maps-induced-on-subgroups]], [[grp.order.distributive-lattice]],
     [[grp.order.sublattice-and-homomorphism]], [[grp.order.lattice-inequalities]], [[grp.order.join-of-subgroups]],
     [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.order.ore-locally-cyclic
+proves: grp.order.locally-cyclic-implies-distributive
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.distributive-lattice
@@ -67,3 +68,24 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct; one element at a time.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Every subgroup of a cyclic group is cyclic.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The lattice of a cyclic group is a divisibility lattice or its dual.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: An isomorphism of groups transports the subgroup posets.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Divisibility lattices and their duals are distributive, so an individual cyclic subgroup has
+    a distributive subgroup lattice.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: For an abelian group the join of two subgroups is their product set.
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: The general distributive inequality gives one inclusion and monotonicity transfers the cyclic-subgroup
+    result back to G.

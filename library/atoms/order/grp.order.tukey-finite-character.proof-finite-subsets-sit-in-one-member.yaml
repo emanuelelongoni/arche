@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
 - atom: grp.order.zorn-for-set-families
   citation: '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
-legacy_target: grp.order.tukey-finite-character
+proves: grp.order.tukey-finite-character
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.finite-character
@@ -35,3 +36,16 @@ annotations:
   - '[[grp.order.finite-character]], [[grp.order.zorn-for-set-families]], [[grp.order.finite-choice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.finite-choice
+  capability: apply
+  reason: One can choose a chain member containing each of finitely many elements of its union.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The finitely many chosen members have a largest one because they form a finite chain.
+- atom: grp.order.finite-character
+  capability: apply
+  reason: If every finite subset of the union lies in the family, the union lies in it.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: A nonempty family closed under chain unions has a maximal member above each member.

@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.order.union-of-chain-of-subgroups
+proves: grp.order.union-of-chain-of-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.foundations.subgroup
@@ -35,3 +36,11 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The union contains the identity and is closed under the operation xy inverse since x and y lie
+    in a common subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Under normality of each member, each conjugate of a union element stays in its member.

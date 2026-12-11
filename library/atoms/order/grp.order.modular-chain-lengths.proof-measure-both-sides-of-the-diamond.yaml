@@ -23,7 +23,8 @@ cited_uses:
   citation: Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
 - atom: grp.order.isomorphism-invariants
   citation: Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
-legacy_target: grp.order.modular-chain-lengths
+proves: grp.order.modular-lattice-rank-identity
+scope_review: reconciled
 references:
 - grp.order.diamond-isomorphism
 - grp.order.isomorphism-invariants
@@ -32,3 +33,14 @@ annotations:
   - Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
   packaging:
   - Direct.
+requires:
+- atom: grp.order.modular-chain-length-bound
+  capability: apply
+  reason: A finite maximal chain from zero bounds all chain lengths in the corresponding lower interval,
+    allowing a maximum length on each subinterval.
+- atom: grp.order.diamond-isomorphism
+  capability: apply
+  reason: The two opposing intervals in the modular diamond are order isomorphic.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Order isomorphism preserves chain lengths and covers, making the two rank differences equal.

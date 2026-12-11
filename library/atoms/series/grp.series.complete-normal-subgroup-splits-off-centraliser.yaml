@@ -1,0 +1,26 @@
+id: grp.series.complete-normal-subgroup-splits-off-centraliser
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a complete normal subgroup splits off its centraliser).** If $N\trianglelefteq G$, $Z(N)=1$, and every automorphism of $N$ is inner, then $G=N\times C_G(N)$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 286
+  last: 288
+references: []
+relations:
+- relation: specialises
+  target: grp.series.complete-normal-subgroup-is-a-direct-factor
+  reason: Isolates existence of the stated direct product with the centraliser.
+requires:
+- atom: grp.cosets.centraliser
+  capability: interpret
+  reason: Identify the second factor as the elements of the ambient group commuting with the given normal subgroup.
+- atom: grp.homs.inner-automorphism
+  capability: interpret
+  reason: Read the hypothesis that every automorphism of the subgroup is realised by conjugation by one of
+    its own elements.
+- atom: grp.products.internal-direct-product
+  capability: interpret
+  reason: Read the conclusion as an internal splitting with the two specified subgroups.

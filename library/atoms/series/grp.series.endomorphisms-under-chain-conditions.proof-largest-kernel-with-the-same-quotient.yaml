@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
 - atom: grp.series.chain-conditions
   citation: '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
-legacy_target: grp.series.endomorphisms-under-chain-conditions
+proves: grp.series.max-normal-implies-hopfian
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.series.chain-conditions
@@ -33,3 +34,20 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.series.chain-conditions]] (form (b)).'
   packaging:
   - 'A maximal member and a contradiction to its maximality, here reached directly as $M = K$: [[tech.choose-an-extremal-object]].'
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Use the maximal-member form of Max-n to choose a maximal normal subgroup whose quotient is isomorphic
+    to G.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Compute the kernel of the chosen projection and use surjectivity to lift an arbitrary element.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the projection, isomorphism and endomorphism to obtain a surjective homomorphism on G.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Show the new kernel again has a quotient isomorphic to G, so maximality makes it the original one.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Conclude that the original endomorphism is injective after proving its kernel is trivial.

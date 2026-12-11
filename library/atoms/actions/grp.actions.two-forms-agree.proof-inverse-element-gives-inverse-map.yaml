@@ -13,7 +13,7 @@ body: |-
 
   and in the same way, with $g^{-1}$ in place of $g$ and $(g^{-1})^{-1} = g$, we get $\rho_{g^{-1}}(\rho_g(x)) = x$. So $\rho_{g^{-1}}$ is a two-sided inverse of $\rho_g$, and $\rho_g$ is a bijection, an element of $\mathrm{Sym}(X)$. For $g, h \in G$ and $x \in X$, (A2) gives $\rho_{gh}(x) = (gh) \cdot x = g \cdot (h \cdot x) = \rho_g(\rho_h(x))$, so $\rho_{gh} = \rho_g \rho_h$, and $g \mapsto \rho_g$ is a homomorphism.
 
-  *Part 2.* A homomorphism sends the identity to the identity ([[grp.homs.homomorphism]]), so $\rho(e) = \mathrm{id}_X$ and $e \cdot x = \rho(e)(x) = x$, which is (A1). For (A2): $(gh) \cdot x = \rho(gh)(x) = (\rho(g)\rho(h))(x) = \rho(g)(\rho(h)(x)) = g \cdot (h \cdot x)$, using that $\rho$ is a homomorphism and that the product in $\mathrm{Sym}(X)$ is composition.
+  *Part 2.* A homomorphism sends the identity to the identity ([[grp.homs.hom-preserves-structure]]), so $\rho(e) = \mathrm{id}_X$ and $e \cdot x = \rho(e)(x) = x$, which is (A1). For (A2): $(gh) \cdot x = \rho(gh)(x) = (\rho(g)\rho(h))(x) = \rho(g)(\rho(h)(x)) = g \cdot (h \cdot x)$, using that $\rho$ is a homomorphism and that the product in $\mathrm{Sym}(X)$ is composition.
 
   *Part 3.* Start from a map $(g, x) \mapsto g \cdot x$, build $g \mapsto \rho_g$ by part 1 and then a map by part 2: it sends $(g, x)$ to $\rho_g(x) = g \cdot x$, the map we started with. Start from a homomorphism $\rho$, build the map $g \cdot x = \rho(g)(x)$ by part 2 and then the homomorphism of part 1: it sends $g$ to the map $x \mapsto g \cdot x = \rho(g)(x)$, which is $\rho(g)$. $\blacksquare$
 
@@ -28,12 +28,26 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
-legacy_target: grp.actions.two-forms-agree
+proves: grp.actions.two-forms-agree
+scope_review: reconciled
 references:
-- grp.foundations.group
-- grp.homs.homomorphism
+- grp.actions.action
+- grp.permutations.symmetric-group
+- grp.homs.hom-preserves-structure
 annotations:
   uses_note:
   - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the elementwise action laws to verify multiplication of the bijections and recover the same
+    action.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use composition of bijections as the group multiplication and the identity map as the neutral
+    element.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use that the permutation-valued homomorphism sends the identity to the identity permutation.

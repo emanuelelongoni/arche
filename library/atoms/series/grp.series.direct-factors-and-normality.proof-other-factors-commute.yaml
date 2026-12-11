@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
-legacy_target: grp.series.direct-factors-and-normality
+proves: grp.series.direct-factors-and-normality
+scope_review: reconciled
 references:
 - grp.cosets.disjoint-normals-commute
 - grp.products.internal-product-of-many
@@ -32,3 +33,18 @@ annotations:
   - '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Compare two factorizations to show that distinct factors meet trivially and read each element by
+    its unique coordinates.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: Obtain elementwise commutation of disjoint normal factors and cancel all unrelated coordinates in
+    conjugation.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Express centralising a factor as commuting with all elements of just that factor.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the centre of the product by imposing the centrality condition on every coordinate.

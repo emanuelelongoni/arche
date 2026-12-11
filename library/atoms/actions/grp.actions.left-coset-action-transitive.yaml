@@ -1,0 +1,28 @@
+id: grp.actions.left-coset-action-transitive
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $H\le G$. The rule $a\cdot xH=axH$ is a well-defined transitive left action on $G/H$. The stabiliser of $xH$ is $xHx^{-1}$, and the permutation acting by $a$ has inverse the one acting by $a^{-1}$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 156
+  last: 166
+references:
+- grp.cosets.coset-space
+- grp.actions.transitive-action
+- grp.actions.stabiliser
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The underlying set is the set of left cosets of H.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The rule is asserted to have a single orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The formula identifies which elements fix a coset.
+relations:
+- relation: specialises
+  target: grp.actions.coset-action
+  reason: This records the action and stabilisers without the separate kernel calculation.

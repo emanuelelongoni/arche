@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
 - atom: grp.series.length-additive
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
-legacy_target: grp.series.composition-factors-of-products
+proves: grp.series.composition-factors-of-products
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.direct-product
@@ -35,3 +36,18 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use coordinatewise conjugation and projection to check normality and compute each product step's
+    kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the factor groups of the concatenated series with factors in each individual series.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Recover existence of series on each factor group from the normal subgroup and quotient of the product.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Read the composition factors of the constructed product series as the multiplicities of the product
+    group.

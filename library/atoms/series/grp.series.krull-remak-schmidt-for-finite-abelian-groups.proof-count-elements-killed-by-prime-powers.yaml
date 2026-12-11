@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The number of elements $x$ with $x^{p^k} = e$ is the same in isomorphic groups, and in a product of cyclic groups it can be read off from the orders of the factors. Comparing the counts for $p^k$ and $p^{k-1}$ gives the number of factors whose order is divisible by $p^k$.
 
-  Only the direction from an isomorphism to the equality of the lists needs proof. For a finite abelian group $A$ and $m \ge 1$ write $A[m]$ for the set of $x \in A$ with $x^m = e$. Let $P = C_{q_1} \times \cdots \times C_{q_a}$. An element of $P$ lies in $P[m]$ exactly when each of its entries does, and a cyclic group of order $q$ has $\gcd(m, q)$ elements $x$ with $x^m = e$; so $|P[m]| = \prod_i \gcd(m, q_i)$ ([[grp.abelian.size-of-killed-subgroup]]). Let $p$ be a prime and $k \ge 1$. For a prime power $q$,
+  If the lists agree up to rearrangement, permuting the coordinates gives an isomorphism. For the other direction, given a finite abelian group $A$ and $m \ge 1$ write $A[m]$ for the set of $x \in A$ with $x^m = e$. Let $P = C_{q_1} \times \cdots \times C_{q_a}$. An element of $P$ lies in $P[m]$ exactly when each of its entries does, and a cyclic group of order $q$ has $\gcd(m, q)$ elements $x$ with $x^m = e$; so $|P[m]| = \prod_i \gcd(m, q_i)$ ([[grp.abelian.size-of-killed-subgroup]]). Let $p$ be a prime and $k \ge 1$. For a prime power $q$,
 
   $$\frac{\gcd(p^k, q)}{\gcd(p^{k-1}, q)} = \begin{cases} p & \text{if } p^k \text{ divides } q, \\ 1 & \text{otherwise,} \end{cases}$$
 
@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.abelian.size-of-killed-subgroup
   citation: '[[grp.abelian.size-of-killed-subgroup]].'
-legacy_target: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+proves: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+scope_review: reconciled
 references:
 - grp.abelian.size-of-killed-subgroup
 annotations:
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.abelian.size-of-killed-subgroup]].'
   packaging:
   - Direct; a count of an invariant.
+requires:
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Compute the count of elements killed by each prime power in a direct product of cyclic groups.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Reorder the factors to obtain the isomorphism in the converse direction.

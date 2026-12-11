@@ -29,7 +29,8 @@ cited_uses:
 - atom: x.grp.order.chains-and-antichains.15
   citation: '[[grp.zoo.z-subgroups]], [[grp.abelian.subgroups-of-prufer]]. Parts 1 and 2 for $p = 2$ are
     in [[grp.order.pair-z-and-prufer]], and part 3 is [[x.grp.order.chains-and-antichains.15]] (a).'
-legacy_target: grp.series.max-and-min-are-independent
+proves: grp.series.max-and-min-are-independent
+scope_review: reconciled
 references:
 - grp.abelian.subgroups-of-prufer
 - grp.order.pair-z-and-prufer
@@ -42,3 +43,18 @@ annotations:
   packaging:
   - Direct for parts 1 and 2; contrapositive for part 3. Part 3 says that the subgroup $\langle g \rangle
     \cong \mathbb{Z}$ fails Min, and Min passes to subgroups.
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Turn ascending inclusion of nonzero integer subgroups into reverse divisibility of positive generators.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Use the ordered list of finite layers and the whole Prüfer group to show that descending chains stabilise
+    while the layer chain ascends indefinitely.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Use distinct integer powers of an infinite-order element to show its successive power subgroups strictly
+    descend.
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Read the ascending and descending chain conditions in the tested subgroup posets.

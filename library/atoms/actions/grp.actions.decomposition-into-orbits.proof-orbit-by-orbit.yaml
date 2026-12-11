@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.actions.transitive-is-coset-action
   citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
     [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
-legacy_target: grp.actions.decomposition-into-orbits
+proves: grp.actions.decomposition-into-orbits
+scope_review: reconciled
 references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.decomposition-into-transitive-actions
@@ -43,3 +44,17 @@ annotations:
     [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
   packaging:
   - Direct, orbit by orbit.
+requires:
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Use the disjoint transitive orbit decomposition on each acted-on set.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Replace each orbit with the coset action of a point stabiliser.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Show that an isomorphism bijects whole orbits and preserves the stabilisers of corresponding
+    points.
+- atom: grp.actions.coset-actions-isomorphic-for-conjugate-subgroups
+  capability: apply
+  reason: Choose isomorphisms between matched orbits from conjugate subgroups.

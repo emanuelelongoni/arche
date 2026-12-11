@@ -11,7 +11,7 @@ body: |-
 
   The class of $a$ always contains $a = e a e^{-1}$. It is $\lbrace a \rbrace$ exactly when $g a g^{-1} = a$ for every $g$, which is item 3 of [[grp.actions.conjugation-action]]: $a \in Z(G)$.
 
-  For the orders: the map $x \mapsto g x g^{-1}$ preserves products, since $(g x g^{-1})(g y g^{-1}) = g xy g^{-1}$, and sends $e$ to $e$. So $(g x g^{-1})^n = g x^n g^{-1}$ for every $n \ge 1$, and $g x^n g^{-1} = e$ exactly when $x^n = e$. Hence $x$ and $g x g^{-1}$ have the same order, finite or infinite. $\blacksquare$
+  Conjugation preserves the finite or infinite order of each element by [[grp.foundations.conjugation-preserves-order]]. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 231
@@ -21,12 +21,25 @@ cited_uses:
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.conjugacy-class
+proves: grp.actions.conjugacy-class-properties
+scope_review: reconciled
 references:
-- grp.actions.conjugation-action
+- grp.actions.conjugation-action-properties
 - grp.actions.orbits-partition
+- grp.foundations.conjugation-preserves-order
 annotations:
   uses_note:
   - '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify conjugate elements with points of one orbit, and fixed points of conjugation with central
+    elements.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Infer that conjugacy is an equivalence relation and its classes are the orbits.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Use that conjugation preserves the finite or infinite order of an element.

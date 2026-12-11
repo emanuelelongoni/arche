@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
 - atom: grp.cosets.coset
   citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
-legacy_target: grp.actions.maps-between-coset-spaces
+proves: grp.actions.maps-between-coset-spaces
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.coset-action
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.coset-action]].'
   packaging:
   - Direct; part 2 is "a map is determined by one value".
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Write two representatives of the same coset as differing by a subgroup element.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use that this subgroup element fixes the chosen target point to make the map independent of
+    representatives.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Use equivariance to recover all values of the map from the value at the base coset.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Identify the stabiliser of the image coset to obtain the containment condition.

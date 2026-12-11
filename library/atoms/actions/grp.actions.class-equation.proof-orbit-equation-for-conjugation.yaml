@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* The classes partition $G$. Count the one-element classes together, as the centre, and the others one by one, each as the index of a centraliser.
 
-  Let $G$ be finite. The conjugacy classes are the orbits of the conjugation action, so they partition $G$ ([[grp.actions.orbits-partition]]), and $|G|$ is the sum of their sizes. By [[grp.actions.conjugacy-class]], a class has one element exactly when it is $\lbrace z \rbrace$ with $z \in Z(G)$, and every $z \in Z(G)$ gives such a class. So the one-element classes are disjoint, their union is $Z(G)$, and together they contribute $|Z(G)|$. The other classes are $\mathrm{cl}(a_1), \dots, \mathrm{cl}(a_k)$, each listed once, and $|\mathrm{cl}(a_i)| = [G : C_G(a_i)]$ by [[grp.actions.class-size-is-centraliser-index]]. Adding up gives the equation.
+  Let $G$ be finite. The conjugacy classes are the orbits of the conjugation action, so they partition $G$ ([[grp.actions.orbits-partition]]), and $|G|$ is the sum of their sizes. By [[grp.actions.conjugacy-class]], a class has one element exactly when it is $\lbrace z \rbrace$ with $z \in Z(G)$, and every $z \in Z(G)$ gives such a class. So the one-element classes are disjoint, their union is $Z(G)$, and together they contribute $|Z(G)|$. The other classes are $\mathrm{cl}(a_1), \dots, \mathrm{cl}(a_k)$, each listed once, and $|\mathrm{cl}(a_i)| = [G : C_G(a_i)]$ by [[grp.actions.orbit-stabiliser-index]] for the conjugation action. Adding up gives the equation. There are no nonsingleton classes exactly when every element is central, which says that $G$ is abelian.
 
-  Each term is the size of a class with more than one element, so it is greater than $1$; it divides $|G|$ by the same theorem. For the last claim: $Z(G) \le C_G(a_i)$, because a central element commutes with $a_i$. So $[G : Z(G)] = [G : C_G(a_i)] \cdot [C_G(a_i) : Z(G)]$ ([[grp.cosets.index-multiplicative]]), and $[G : C_G(a_i)]$ divides $[G : Z(G)]$. $\blacksquare$
+  Each term is the size of a class with more than one element, so it is greater than $1$; it divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]]. For the last claim: $Z(G) \le C_G(a_i)$, because a central element commutes with $a_i$. So $[G : Z(G)] = [G : C_G(a_i)] \cdot [C_G(a_i) : Z(G)]$ ([[grp.cosets.index-multiplicative]]), and $[G : C_G(a_i)]$ divides $[G : Z(G)]$. $\blacksquare$
 
 
   The class equation has one idea, and this is it. Other derivations found in the literature write the same partition in other words.
@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.actions.orbits-partition]], [[grp.actions.conjugacy-class]], [[grp.actions.class-size-is-centraliser-index]],
     [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.actions.class-equation
+proves: grp.actions.class-equation
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.conjugacy-class
@@ -42,3 +43,22 @@ annotations:
     [[grp.cosets.index-multiplicative]].'
   packaging:
   - 'Direct: one finite set, counted in pieces.'
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify the conjugation orbits, their centraliser stabilisers and the fixed points.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum the cardinalities of the disjoint conjugation orbits.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Identify each singleton class with its central element.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Replace the size of each nontrivial orbit by its centraliser index.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Show the orbit sizes divide the finite group order.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Compare the centraliser index with the index of the centre lying inside it.

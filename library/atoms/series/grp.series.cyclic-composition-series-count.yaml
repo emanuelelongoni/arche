@@ -1,0 +1,22 @@
+id: grp.series.cyclic-composition-series-count
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (the number of composition series of a finite cyclic group).** Let $n=\prod_{j=1}^{k}p_j^{a_j}$ with distinct primes $p_j$ and positive integers $a_j$. The cyclic group $C_n$ has exactly $(a_1+\cdots+a_k)!/(a_1!\cdots a_k!)$ composition series. The trivial group has one, of length zero.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 195
+  last: 207
+references: []
+relations:
+- relation: specialises
+  target: grp.series.composition-series-of-cyclic-groups
+  reason: Isolates the count of distinct composition series from Part 3.
+requires:
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Identify the chains whose adjacent quotients are simple, including the chain of length zero.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Identify $C_n$ as the cyclic group of order $n$.

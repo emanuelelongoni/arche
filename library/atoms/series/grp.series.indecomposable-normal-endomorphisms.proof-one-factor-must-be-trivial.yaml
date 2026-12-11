@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.series.fitting-lemma]]; [[grp.series.indecomposable-group]].'
 - atom: grp.series.indecomposable-group
   citation: '[[grp.series.fitting-lemma]]; [[grp.series.indecomposable-group]].'
-legacy_target: grp.series.indecomposable-normal-endomorphisms
+proves: grp.series.indecomposable-normal-endomorphisms
+scope_review: reconciled
 references:
 - grp.series.fitting-lemma
 - grp.series.indecomposable-group
@@ -36,3 +37,13 @@ annotations:
   packaging:
   - 'Direct, by two cases. The mathematics offers one idea here: the statement is Fitting''s lemma read
     in a group that has no decompositions.'
+requires:
+- atom: grp.series.fitting-lemma
+  capability: apply
+  reason: Split the group into the stable image and kernel and interpret the restrictions of the map on each.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Force the stable image or kernel in the direct product to be trivial.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: Exclude simultaneous nilpotence and invertibility for a nontrivial group.

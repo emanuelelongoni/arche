@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.series.order-from-factors
   citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.homs.third-isomorphism]],
     [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
-legacy_target: grp.series.composition-factors-of-abelian-and-dihedral-groups
+proves: grp.series.composition-factors-of-abelian-and-dihedral-groups
+scope_review: reconciled
 references:
 - grp.homs.simple-abelian
 - grp.homs.third-isomorphism
@@ -47,3 +48,25 @@ annotations:
     [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  capability: apply
+  reason: Refine the given finite subnormal series to one with simple factors.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Show each new factor is a quotient of a subgroup of the old abelian factor in its interval.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Turn simplicity of each abelian factor into prime order.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Recover the group order as the product of those prime orders.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Transfer the multiplicities of the constructed series to every composition series.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use the rotation subgroup and index two to provide the required series in the dihedral case.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Use the distinguished normal cyclic factor and cyclic quotient as a two-step series.

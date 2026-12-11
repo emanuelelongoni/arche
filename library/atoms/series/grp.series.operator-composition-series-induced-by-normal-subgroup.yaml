@@ -1,0 +1,23 @@
+id: grp.series.operator-composition-series-induced-by-normal-subgroup
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a fixed operator composition series induces two composition series).** Let $G$ have a $W$-composition series $G=G_0>\cdots>G_n=1$, and let $N$ be a normal $W$-subgroup of $G$. Removing repetitions from $(N\cap G_i)_i$ and $(G_iN/N)_i$ gives $W$-composition series of $N$ and $G/N$, respectively. Every factor of the fixed series appears up to $W$-isomorphism in exactly one of the two induced series, as a factor at the step induced by its index. Their lengths sum to $n$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 192
+  last: 196
+references: []
+relations:
+- relation: specialises
+  target: grp.series.operator-normal-subgroup-and-quotient
+  reason: Isolates existence for the two induced composition series and keeps the factor matching for one fixed
+    original series.
+requires:
+- atom: grp.series.operator-composition-series
+  capability: interpret
+  reason: Read the three chains as series of operator subgroups with operator-simple quotients.
+- atom: grp.series.operator-group
+  capability: interpret
+  reason: Read normal W-subgroups as normal subgroups preserved by the given operators.

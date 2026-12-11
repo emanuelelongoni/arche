@@ -31,3 +31,17 @@ annotations:
     induction on the order removes the bookkeeping of lengths, and the price is that it proves the theorem
     only for finite groups.'
 proves: grp.series.jordan-holder-finite
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Identify the two first proper terms as maximal normal subgroups of strictly smaller order.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Choose a composition series for the finite intersection of the first proper terms.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: apply
+  reason: Use the common intersection of the first terms to match the first two factors in opposite order.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Extend the inductively obtained equivalences of the tails to equivalences of the full composition
+    series.

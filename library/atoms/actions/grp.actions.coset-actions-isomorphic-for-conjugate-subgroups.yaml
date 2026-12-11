@@ -1,0 +1,29 @@
+id: grp.actions.coset-actions-isomorphic-for-conjugate-subgroups
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $H,K\le G$. As $G$-sets, $G/H\cong G/K$ if and only if $K=a^{-1}Ha$ for some $a\in G$. For such an $a$, the rule $gH\mapsto gaK$ is an isomorphism.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 202
+  last: 208
+references:
+- grp.cosets.coset-space
+- grp.actions.equivariant-map
+- grp.cosets.conjugate-subgroup
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Both acted-on sets are spaces of left cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: An isomorphism means an equivariant bijection.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The condition identifies one subgroup as a conjugate of the other.
+relations:
+- relation: specialises
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: This isolates the criterion and explicit bijection for coset actions from the ensuing classification
+    of all transitive actions.

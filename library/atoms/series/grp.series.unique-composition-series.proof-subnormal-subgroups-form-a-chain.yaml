@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
 - atom: grp.series.subnormal-closure-properties
   citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
-legacy_target: grp.series.unique-composition-series
+proves: grp.series.unique-composition-series-subnormal-chain
+scope_review: reconciled
 references:
 - grp.series.composition-series-through-a-normal-subgroup
 - grp.series.subnormal-closure-properties
@@ -28,3 +29,14 @@ annotations:
   - '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
   packaging:
   - Direct in both directions; the lemma on simple groups is an induction on the length of a chain.
+requires:
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  capability: apply
+  reason: Place every subnormal subgroup in some composition series to prove the chain condition when that
+    series is unique.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Restrict subnormality to an intermediate term and carry it to the quotient by the next term.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Rule out a proper nontrivial subnormal subgroup of a simple factor by peeling off normal steps.

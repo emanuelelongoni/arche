@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
-legacy_target: grp.series.normal-endomorphism-properties
+proves: grp.series.normal-endomorphism-properties
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.centre
@@ -50,3 +51,22 @@ annotations:
   packaging:
   - 'Direct. Part 3 is [[tech.evaluate-a-product-two-ways]]: the one element $f(g x g^{-1})$ is evaluated
     by two different rules.'
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: interpret
+  reason: Move conjugation across the given maps to check normality of compositions and invariance of subgroup
+    images.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use that the inverse bijection is a homomorphism when moving conjugation back through it.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the image of a conjugate using the homomorphism law before comparing with the normality
+    rule.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Know images of subgroups are subgroups before testing their normality.
+- atom: grp.cosets.centraliser
+  capability: interpret
+  reason: Recognise the equality after cancellation as centralising the image and interpret the surjective
+    case as membership in the centre.

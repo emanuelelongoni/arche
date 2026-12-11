@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.normal-of-smallest-prime-order-is-central
+proves: grp.actions.normal-of-smallest-prime-order-is-central
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.aut-of-cyclic
@@ -31,3 +32,22 @@ annotations:
   - '[[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with one step by contradiction (a prime factor of $|I|$ cannot exist).
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use normality to restrict each inner automorphism to N.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Recognise the subgroup of prime order as cyclic.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Compute the automorphism group order for a cyclic group of prime order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Make the automorphism image order divide the group order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make the image order divide the order of the automorphism group as well.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Read triviality of the conjugation homomorphism as containment in the centre.

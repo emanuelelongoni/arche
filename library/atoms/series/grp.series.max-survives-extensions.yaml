@@ -1,0 +1,22 @@
+id: grp.series.max-survives-extensions
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (Max survives extensions).** Let $N\trianglelefteq G$. If every ascending chain of subgroups stabilises in $N$ and in $G/N$, then every ascending chain of subgroups of $G$ stabilises.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 206
+  last: 208
+references: []
+relations:
+- relation: specialises
+  target: grp.series.chain-conditions-closure
+  reason: Isolates the extension clause for the ascending condition on all subgroups in Part 1.
+requires:
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Recognise the condition imposed on all subgroups of each of the three groups.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Read the quotient by the normal subgroup in the two hypotheses.

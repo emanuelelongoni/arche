@@ -22,7 +22,8 @@ cited_uses:
     [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.small-primes-missing-from-h
+proves: grp.actions.small-primes-missing-from-h
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.orbit
@@ -36,3 +37,19 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, with a contradiction inside. The technique is [[tech.restrict-the-action-to-a-subgroup]].
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Restrict the action on the cosets to H, which fixes the base coset.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Confine every orbit other than the base point to the remaining n−1 cosets.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Show that every orbit size divides the order of H.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Read fixing each coset as closure of H under conjugation.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conclude normality from closure under conjugation.

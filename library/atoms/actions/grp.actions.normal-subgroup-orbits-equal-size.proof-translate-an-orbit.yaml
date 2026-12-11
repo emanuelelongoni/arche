@@ -15,7 +15,7 @@ body: |-
 
   *Statement 2.* The map $y \mapsto g \cdot y$ is a bijection of $X$, with inverse $y \mapsto g^{-1} \cdot y$, so it restricts to a bijection from $N \cdot x$ onto its image $N \cdot (g \cdot x)$. With $g$ chosen as above, any two orbits of $N$ are in bijection.
 
-  *Statement 3.* By [[grp.actions.orbit-stabiliser-index]] applied to the action of $N$, the orbit $N \cdot x$ has $[N : N_x]$ points, and $N_x$ is the set of elements of $N$ fixing $x$, which is $N \cap G_x$. If $X$ is finite, the orbits of $N$ partition $X$ ([[grp.actions.orbits-partition]]) into, say, $m$ orbits of a common size $k$, so $|X| = mk$ and $k$ divides $|X|$. If $N$ is finite, $k = |N \cdot x|$ divides $|N|$ by the same theorem. $\blacksquare$
+  *Statement 3.* By [[grp.actions.orbit-stabiliser-index]] applied to the action of $N$, the orbit $N \cdot x$ has $[N : N_x]$ points, and $N_x$ is the set of elements of $N$ fixing $x$, which is $N \cap G_x$. If $X$ is finite, the orbits of $N$ partition $X$ ([[grp.actions.orbits-partition]]) into, say, $m$ orbits of a common size $k$, so $|X| = mk$ and $k$ divides $|X|$. If $N$ is finite, $k = |N \cdot x|$ divides $|N|$ by [[grp.actions.orbit-stabiliser-finite-count]]. $\blacksquare$
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 302
@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.normal-subgroup-orbits-equal-size
+proves: grp.actions.normal-subgroup-orbits-equal-size
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.actions.orbits-partition
@@ -37,3 +38,23 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Move the normal subgroup across the translating element using the action law and invert the
+    translating map.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Replace the conjugated subgroup by N.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Choose an element of G carrying the chosen point to a point in any other orbit.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Give the size of an N-orbit as the index of its N-stabiliser.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Use the partition into equal-sized N-orbits to obtain divisibility of the finite set size.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Obtain divisibility of the order of N when N is finite.

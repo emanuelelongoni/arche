@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
 - atom: grp.series.direct-factors-and-normality
   citation: '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
-legacy_target: grp.series.normal-subgroups-of-products-of-simple-groups
+proves: grp.series.normal-subgroups-are-products-of-simple-factors
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.disjoint-normals-commute
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.series.direct-factors-and-normality]], [[grp.cosets.disjoint-normals-commute]], [[grp.cosets.centraliser]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Show the intersection with each factor is trivial or the full factor, and that each nonabelian simple
+    factor has trivial centre.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: Show the whole normal subgroup centralises each factor that it does not contain.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Deduce that centralising a missing factor forces its coordinate to be trivial.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Count the orbits of $G$ on the injective colourings by averaging: the identity fixes all of them and every other element fixes none.
 
-  The set $I$ of injective colourings is carried to itself by $G$, as in Proof A, so $G$ acts on it and [[grp.actions.orbit-counting]] applies to that action. The identity fixes all $|I|$ of them. If $g \ne e$, then since the action on $X$ is faithful, $g$ moves some point $x$, and then so does $g^{-1}$. An injective colouring fixed by $g$ would satisfy $f(g^{-1} \cdot x) = f(x)$ with $g^{-1} \cdot x \ne x$, which injectivity forbids. So $g$ fixes no colouring in $I$, and the number of orbits is $(|I| + 0 + \cdots + 0)/|G| = |I| / |G|$. $\blacksquare$
+  Precomposition by an inverse permutation preserves injectivity, so $G$ acts on the set $I$ of injective colourings and [[grp.actions.orbit-counting]] applies to that action. The identity fixes all $|I|$ of them. If $g \ne e$, then since the action on $X$ is faithful, $g$ moves some point $x$, and then so does $g^{-1}$. An injective colouring fixed by $g$ would satisfy $f(g^{-1} \cdot x) = f(x)$ with $g^{-1} \cdot x \ne x$, which injectivity forbids. So the action is free. There are $k(k-1)\cdots(k-n+1)$ injective colourings, by choosing a new colour for each point. The number of orbits is $(|I| + 0 + \cdots + 0)/|G| = |I| / |G|$. $\blacksquare$
 source:
   path: lessons/groups/actions/12-colourings.md
   first: 299
@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
 - atom: grp.actions.permutation-representation
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
-legacy_target: grp.actions.distinct-colourings
+proves: grp.actions.distinct-colourings
+scope_review: reconciled
 references:
 - grp.actions.orbit-counting
 - grp.actions.permutation-representation
@@ -26,3 +27,16 @@ annotations:
   - '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: Act by precomposition with inverse permutations to restrict the action to injective functions.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Choose a point moved by a nonidentity acting element using faithfulness.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Use the absence of a fixing nonidentity element to infer all stabilisers are trivial.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Average the fixed-colouring count, whose only nonzero contribution comes from the identity.

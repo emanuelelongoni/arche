@@ -20,7 +20,7 @@ body: |-
 
   (a) *What the given entries say.* $b = aa = a^2$ and $a^3 = ab = e$, so $b = a^{-1}$. $c^2 = e$, so $c = c^{-1}$. And $d = ca$, $f = ac$, with $d \ne f$, so $ca \ne ac$.
 
-  *The element $cac$.* Put $x = cac$. Test each of the six elements, using only cancellation ([[grp.foundations.cancellation]]) and the fact that the six names are distinct. If $x = e$ then $ca = c^{-1} = c$, so $a = e$. If $x = a$ then $cac = a$, so $ca = ac$ (multiply on the right by $c$), that is $d = f$. If $x = c$, cancelling $c$ on the left gives $ac = e$, so $a = c^{-1} = c$. If $x = d = ca$, cancelling $ca$ on the left gives $c = e$. If $x = f = ac$, cancelling $c$ on the right gives $ca = a$, so $c = e$. Each is a contradiction, so $cac = b = a^{-1}$.
+  *The element $cac$.* Put $x = cac$. Test each of the six elements, using only cancellation ([[grp.foundations.cancellation-left]], [[grp.foundations.cancellation-right]]) and the fact that the six names are distinct. If $x = e$ then $ca = c^{-1} = c$, so $a = e$. If $x = a$ then $cac = a$, so $ca = ac$ (multiply on the right by $c$), that is $d = f$. If $x = c$, cancelling $c$ on the left gives $ac = e$, so $a = c^{-1} = c$. If $x = d = ca$, cancelling $ca$ on the left gives $c = e$. If $x = f = ac$, cancelling $c$ on the right gives $ca = a$, so $c = e$. Each is a contradiction, so $cac = b = a^{-1}$.
 
   *Every element has the form $a^ic^j$.* From $cac = a^{-1}$ and $c = c^{-1}$, Exercise 5 gives $ca^ic = (cac)^i = a^{-i}$, so $ca^i = a^{-i}c$ for every integer $i$. In particular $d = ca = a^{-1}c = bc$. The six elements are therefore $e = a^0$, $a$, $b = a^2$, $c$, $f = ac$, $d = a^2c$, and any product can be moved into the form $a^ic^j$ by the rule $ca^i = a^{-i}c$ and the laws of exponents:
 
@@ -46,7 +46,8 @@ techniques:
     $a^ic^j$. [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
     from the permutations of three points.'
 references:
-- grp.foundations.cancellation
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
 - grp.free.metacyclic-by-generators
 - grp.free.presentation
 - grp.zoo.dn

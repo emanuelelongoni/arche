@@ -1,0 +1,27 @@
+id: grp.series.unique-remak-decomposition-of-centreless-group
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (uniqueness of Remak factors in a centreless group).** Suppose $Z(G)=1$. If $G=A\times B=K\times M$ are internal direct products, then
+  $$K=(K\cap A)\times(K\cap B).$$
+  If $G$ has a Remak decomposition $G=H_1\times\cdots\times H_r$, every indecomposable direct factor of $G$ equals one of the $H_i$. The Remak decomposition is unique as a set of subgroups.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 262
+  last: 266
+references: []
+relations:
+- relation: specialises
+  target: grp.series.unique-decomposition-without-central-automorphisms
+  reason: Extracts part 1, the centreless case of uniqueness without chain conditions.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Read the trivial-centre hypothesis.
+- atom: grp.products.internal-direct-product
+  capability: interpret
+  reason: Read both binary direct decompositions and the asserted splitting of their factors.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Recognise an indecomposable direct factor and a Remak decomposition.

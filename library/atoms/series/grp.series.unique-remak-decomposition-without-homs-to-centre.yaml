@@ -1,0 +1,25 @@
+id: grp.series.unique-remak-decomposition-without-homs-to-centre
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (uniqueness of Remak factors when homomorphisms to the centre vanish).** Let $G\ne 1$ satisfy Max-n and Min-n. If the trivial map is the only homomorphism $G\to Z(G)$, then $G$ has exactly one Remak decomposition as a set of subgroups, and every indecomposable direct factor of $G$ is one of its members. The homomorphism hypothesis holds if $Z(G)=1$ or if the only abelian quotient of $G$ is trivial.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 267
+  last: 267
+references: []
+relations:
+- relation: specialises
+  target: grp.series.unique-decomposition-without-central-automorphisms
+  reason: Extracts the uniqueness theorem under both chain conditions in part 2.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the target of the homomorphisms in the vanishing hypothesis.
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Read the maximal and minimal conditions on normal subgroups.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Read the Remak decomposition and indecomposable direct factor conclusions.

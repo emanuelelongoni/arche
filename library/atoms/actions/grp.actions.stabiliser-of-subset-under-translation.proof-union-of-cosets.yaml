@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
 - atom: grp.cosets.coset
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
-legacy_target: grp.actions.stabiliser-of-subset-under-translation
+proves: grp.actions.stabiliser-of-subset-under-translation
+scope_review: reconciled
 references:
 - grp.actions.action-on-subsets
 - grp.actions.stabiliser
@@ -35,3 +36,16 @@ annotations:
   - '[[grp.actions.action-on-subsets]], [[grp.actions.stabiliser]], [[grp.cosets.coset]].'
   packaging:
   - 'Direct: a partition into equal pieces.'
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Use the action on subsets by left translation so the stabiliser of S is defined.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise K as a subgroup and use its elements preserving S to force Ks into S.
+- atom: grp.cosets.cosets-characterised
+  capability: apply
+  reason: Partition S by distinct right cosets that it contains.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Count each constituent right coset as having the same size as K.

@@ -22,20 +22,39 @@ source:
   last: 255
 cited_uses:
 - atom: grp.actions.orbit-representatives
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
-- atom: grp.actions.orbit-stabiliser
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbit-representatives]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbit-representatives]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
-legacy_target: grp.actions.orbit-equation
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.orbit-representatives]].'
+proves: grp.actions.orbit-equation
+scope_review: reconciled
 references:
 - grp.actions.orbit-representatives
-- grp.actions.orbit-stabiliser
-- grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbit-stabiliser-index
+- grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
 annotations:
   uses_note:
-  - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
+  - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbit-representatives]].'
   packaging:
   - 'Direct: one finite set, counted orbit by orbit.'
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Partition the finite set into the orbits whose cardinalities are summed.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Identify the size of each orbit with the index of the representative stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Read finite-group divisibility for each orbit size.
+- atom: grp.actions.orbit-representatives
+  capability: apply
+  reason: Choose one point per orbit and recognise the singleton orbits as fixed points.

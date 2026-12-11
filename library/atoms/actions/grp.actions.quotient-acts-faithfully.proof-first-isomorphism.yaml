@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.quotient-acts-faithfully
+proves: grp.actions.quotient-acts-faithfully
+scope_review: reconciled
 references:
 - grp.actions.permutation-representation
 - grp.actions.two-forms-agree
@@ -41,3 +42,19 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Pass from the action to the homomorphism into the symmetric group having the indicated kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the image by sending a kernel coset to the action of its representative.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: Turn the injective permutation homomorphism of the quotient into a faithful elementwise action.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Count the symmetric group on an n-element set as n factorial, including the empty set.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show that the order of the embedded quotient divides the order of the finite symmetric group.

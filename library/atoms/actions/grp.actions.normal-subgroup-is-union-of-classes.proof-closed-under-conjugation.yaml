@@ -11,9 +11,9 @@ body: |-
 
   *Item 1.* When $N$ is normal, $g \cdot n = g n g^{-1}$ lies in $N$ for $n \in N$, and the two axioms hold because they hold on all of $G$ ([[grp.actions.conjugation-action]]). So $G$ acts on $N$. The orbit of $n$ is still $\mathrm{cl}(n)$, which lies in $N$, and $n$ is fixed exactly when $n \in Z(G)$, by item 3 of [[grp.actions.conjugation-action]]. So the fixed points are the elements of $N \cap Z(G)$.
 
-  *Item 2.* The orbits partition $N$ ([[grp.actions.orbits-partition]]). The one-element orbits are the sets $\lbrace z \rbrace$ with $z \in N \cap Z(G)$, and together they contribute $|N \cap Z(G)|$. Each other orbit is $\mathrm{cl}(b_j)$ for exactly one $j$, of size $[G : C_G(b_j)]$ by [[grp.actions.class-size-is-centraliser-index]].
+  *Item 2.* The orbits partition $N$ ([[grp.actions.orbits-partition]]). The one-element orbits are the sets $\lbrace z \rbrace$ with $z \in N \cap Z(G)$, and together they contribute $|N \cap Z(G)|$. Each other orbit is $\mathrm{cl}(b_j)$ for exactly one $j$, of size $[G : C_G(b_j)]$ by [[grp.actions.orbit-stabiliser-index]] for the restricted action.
 
-  *Item 3.* Each term divides $|G|$ by the same theorem and is greater than $1$. A divisor $d > 1$ of $|G|$ has a prime factor $q$, which divides $|G|$, so $q \ge p$ and $d \ge q \ge p$. $\blacksquare$
+  *Item 3.* Each term divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]] and is greater than $1$. A divisor $d > 1$ of $|G|$ has a prime factor $q$, which divides $|G|$, so $q \ge p$ and $d \ge q \ge p$. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 287
@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
     [[grp.actions.class-size-is-centraliser-index]].'
-legacy_target: grp.actions.normal-subgroup-is-union-of-classes
+proves: grp.actions.normal-subgroup-is-union-of-classes
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.conjugation-action
@@ -43,3 +44,23 @@ annotations:
     [[grp.actions.class-size-is-centraliser-index]].'
   packaging:
   - Direct; two inclusions for the "if and only if".
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use that subgroup normality is exactly closure under every conjugation.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Restrict the conjugation action to a normal subgroup and identify its orbits, stabilisers and
+    fixed points.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Use disjointness of classes and recognise their singleton classes.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Count the disjoint orbits of the restricted action.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Identify each nontrivial orbit size with the corresponding centraliser index in G.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Show that each orbit size divides the order of the acting group.

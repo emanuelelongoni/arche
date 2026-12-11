@@ -1,0 +1,24 @@
+id: grp.actions.coset-stabiliser-core-factorial-index
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $H\le G$ have finite index $n$, and put $N=\operatorname{core}_G(H)$. Then $[H:N]$ divides $(n-1)!$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 133
+  last: 144
+references:
+- grp.cosets.index
+- grp.cosets.core
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Both n and the index being bounded are subgroup indices.
+- atom: grp.cosets.core
+  capability: read
+  reason: The lower subgroup N is the core of H.
+relations:
+- relation: specialises
+  target: grp.actions.n-factorial
+  reason: This isolates the factorial divisibility for the base stabiliser.

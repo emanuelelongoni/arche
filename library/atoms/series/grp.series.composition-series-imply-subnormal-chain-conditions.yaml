@@ -1,0 +1,22 @@
+id: grp.series.composition-series-imply-subnormal-chain-conditions
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (composition series imply both subnormal chain conditions).** If $G$ has a composition series, then every ascending or descending chain of subnormal subgroups of $G$ is eventually constant.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 216
+  last: 218
+references: []
+relations:
+- relation: specialises
+  target: grp.series.composition-series-iff-chain-conditions
+  reason: Isolates the forward implication of Part 1 for the two conditions on subnormal subgroups.
+requires:
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Read existence of a finite series of simple factors as the hypothesis.
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Distinguish the ascending and descending conditions on subnormal chains.

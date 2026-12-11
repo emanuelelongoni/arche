@@ -49,7 +49,8 @@ cited_uses:
 - atom: grp.series.subnormal-closure-properties
   citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.dedekind-cancellation]], [[grp.homs.correspondence]],
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.normal-intersection-and-product]], [[grp.series.subnormal-closure-properties]].'
-legacy_target: grp.series.chain-conditions-closure
+proves: grp.series.chain-conditions-preserved-by-quotients-and-extensions
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-cancellation
 - grp.cosets.dedekind-law
@@ -67,3 +68,23 @@ annotations:
   packaging:
   - Direct. Step 0 is the move [[tech.intersection-and-image-determine-the-subgroup]], and its one line
     is [[tech.apply-dedekind-modular-law]]; the whole is [[tech.assemble-from-normal-subgroup-and-quotient]].
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Apply each chain condition to the appropriate monotone sequences in the normal subgroup and quotient.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Deduce that comparable subgroups with matching intersections and products are equal.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Form each subgroup product with N before reading its image as a quotient subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift chains in the quotient and recover equality of the subgroup products from equality of their
+    images, including normality when needed.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Keep both the products and the intersections normal for the normal subgroup version.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Move subnormal chains to subgroups, images and preimages in the subnormal version.

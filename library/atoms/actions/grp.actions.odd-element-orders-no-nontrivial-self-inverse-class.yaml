@@ -1,0 +1,25 @@
+id: grp.actions.odd-element-orders-no-nontrivial-self-inverse-class
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $G$ be a group in which every element has finite odd order. Then the only element conjugate to its inverse is the identity. Equivalently the only self-inverse conjugacy class is the identity class.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 181
+  last: 188
+references:
+- grp.foundations.order-of-element
+- grp.actions.inverse-of-class-is-class
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every element is assumed to have finite odd order.
+- atom: grp.actions.inverse-of-class-is-class
+  capability: read
+  reason: Self-inversion of a class means that the inverse of each class member belongs to the same class.
+relations:
+- relation: illuminates
+  target: grp.actions.self-inverse-classes
+  reason: This extends the odd-order half to groups that can be infinite but have only finite odd element
+    orders.

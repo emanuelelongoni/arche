@@ -1,0 +1,22 @@
+id: grp.series.composition-length-bounds-subnormal-chains
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (composition length bounds chains of subnormal subgroups).** Let $G$ be finite, and let $G=H_0>H_1>\cdots>H_m=1$ be a chain whose terms are subnormal in $G$. Then $m\le l(G)$, where $l(G)$ is the length of a composition series of $G$. Equality holds exactly when this chain is itself a composition series.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 213
+  last: 213
+references: []
+relations:
+- relation: specialises
+  target: grp.series.length-inequalities
+  reason: Extracts the bound and equality criterion for chains of subnormal subgroups from part 1.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Read why the chain hypothesis requires subnormality in the whole group.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Identify the chains that attain the composition length.

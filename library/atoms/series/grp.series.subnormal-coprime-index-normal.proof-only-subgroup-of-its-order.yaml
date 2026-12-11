@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.quotient-group]], [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]],
     [[grp.cosets.index-multiplicative]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.series.subnormal-coprime-index-normal
+proves: grp.series.subnormal-coprime-index-normal
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -49,3 +50,22 @@ annotations:
     [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Induction on the length of a chain; the step is a uniqueness argument.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Shorten the witnessing chain by one term after establishing normality in the next term up.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Deduce that the index in the penultimate subgroup divides the original index, so remains coprime
+    to the order.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Express the image of another subgroup of the same order in the penultimate quotient as a quotient
+    of that subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the order of the image by divisibility into both coprime orders.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Use uniqueness at a fixed order to make H characteristic in the penultimate subgroup, then carry
+    its normality up one step.

@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
 - atom: grp.series.maximal-normal-subgroup
   citation: '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
-legacy_target: grp.series.unique-composition-series
+proves: grp.series.unique-composition-series-forced-descent
+scope_review: reconciled
 references:
 - grp.series.counting-composition-series
 - grp.series.maximal-normal-subgroup
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.series.counting-composition-series]], [[grp.series.maximal-normal-subgroup]].'
   packaging:
   - Direct; the unwinding is an induction on the order.
+requires:
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Use the sum over first maximal normal subgroups to force a unique first term and a unique continuation.
+- atom: grp.series.maximal-normal-subgroup
+  capability: apply
+  reason: Guarantee at least one permissible first term for each nontrivial finite group.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Know that each summand in the recursion is positive.

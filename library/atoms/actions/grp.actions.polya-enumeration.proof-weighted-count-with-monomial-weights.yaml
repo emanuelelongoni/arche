@@ -17,7 +17,7 @@ body: |-
 
   $$\sum_{f \,:\, g \cdot f = f} w(f) = \prod_{t=1}^{c} \big( y_1^{|Y_t|} + \cdots + y_k^{|Y_t|} \big) = \prod_{t=1}^{c} p_{|Y_t|} = \prod_{i} p_i^{c_i(g)} ,$$
 
-  since $g$ has $c_i(g)$ cycles of length $i$. This is the monomial of $g$ in the cycle index with each $a_i$ replaced by $p_i$. Divide by $|G|$, which is allowed with rational coefficients, and add up over $g$. $\blacksquare$
+  since $g$ has $c_i(g)$ cycles of length $i$. This is the monomial of $g$ in the cycle index with each $a_i$ replaced by $p_i$. Divide by $|G|$ to obtain the substituted cycle index. A monomial contributes one for each orbit with those colour multiplicities, so its coefficient is the requested orbit count. At $y_1=\cdots=y_k=1$, each $p_i$ is $k$, recovering the unweighted count. $\blacksquare$
 
 
   A second route applies the unweighted lemma separately to each set of colourings with a fixed number of points of each colour (each such set is carried to itself by $G$) and collects the answers into one polynomial. It uses the same factorisation over cycles and the same averaging, so it is the same idea in another packaging; the weighted form only does the collecting in advance.
@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
 - atom: grp.actions.weighted-orbit-counting
   citation: '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
-legacy_target: grp.actions.polya-enumeration
+proves: grp.actions.polya-enumeration
+scope_review: reconciled
 references:
 - grp.actions.colouring-count
 - grp.actions.cycle-index
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: Use that translating a colouring relabels the points and preserves each colour multiplicity.
+- atom: grp.actions.weighted-orbit-counting
+  capability: apply
+  reason: Express the sum of monomials over orbits as the average of monomials over fixed colourings.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: Recognise a fixed colouring as independent choices of one colour per cycle.
+- atom: grp.actions.cycle-index
+  capability: apply
+  reason: Identify the product of sums of monomials as the substituted cycle index term.

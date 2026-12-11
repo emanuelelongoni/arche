@@ -24,7 +24,8 @@ cited_uses:
 - atom: x.grp.order.chains-and-antichains.09
   citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]]. The second
     half is also [[x.grp.order.chains-and-antichains.09]].'
-legacy_target: grp.series.max-iff-subgroups-finitely-generated
+proves: grp.series.max-iff-subgroups-finitely-generated
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.order.union-of-chain-of-subgroups
@@ -38,3 +39,16 @@ annotations:
   - 'Contrapositive for the first half, by a sequence built with one choice at each step (dependent choice);
     direct for the second. The move is [[tech.iterate-until-the-chain-stabilises]], read backwards in
     the first half: a construction that could be repeated without end is what Max forbids.'
+requires:
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Use eventual constancy of ascending subgroup chains as Max and violate it with a strictly ascending
+    sequence.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Enlarge a finitely generated subgroup by an element outside it and capture a finite generating set
+    in one term of an ascending sequence.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: Identify the union of an ascending sequence as a subgroup to which the finite generation assumption
+    applies.

@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 from collections import Counter, defaultdict
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 import yaml
@@ -80,6 +81,14 @@ def check(emit_lean_checks=False, report=False):
             if "technique" in step and catalog[step["technique"]]["kind"] != "technique":
                 raise ValueError(f"{key}: invalid technique occurrence")
             preceding.add(step["id"])
+
+    prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
+                     for key, atom in catalog.items() if atom.get("requires")}
+    try:
+        TopologicalSorter(prerequisites).prepare()
+    except CycleError as error:
+        cycle = " -> ".join(error.args[1])
+        raise ValueError(f"Circular prerequisites: {cycle}") from error
 
     technique_edges = set()
     relations = (dict(edge, source=key) for key, atom in catalog.items() for edge in atom.get("relations", []))

@@ -1,0 +1,24 @@
+id: grp.actions.subset-actions-preserve-size
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Left translation $a\cdot S=aS$ and conjugation $a\cdot S=aSa^{-1}$ are actions of $G$ on its power set. Each preserves the size of every subset and restricts to the subsets of any fixed finite size. Right multiplication defines a left action through the rule $a\cdot S=Sa^{-1}$, or through $a\cdot S=Sa$ exactly when $G$ is abelian.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 174
+  last: 183
+references:
+- grp.actions.action
+- grp.foundations.abelian-group
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The rules are asserted to satisfy the identity and composition axioms for actions.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The right multiplication criterion distinguishes groups with commuting multiplication.
+relations:
+- relation: specialises
+  target: grp.actions.action-on-subsets
+  reason: This records the verified laws and cardinality assertions about the subset actions in the definition.

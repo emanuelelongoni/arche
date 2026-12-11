@@ -27,3 +27,11 @@ annotations:
   packaging:
   - Strong induction on the order of the group.
 proves: grp.series.composition-series-exists
+requires:
+- atom: grp.series.maximal-normal-subgroup
+  capability: apply
+  reason: Choose a proper maximal normal subgroup so that the first factor is simple and the induction can
+    proceed inside a smaller group.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Check simplicity of the first factor and those in the inductively obtained tail.

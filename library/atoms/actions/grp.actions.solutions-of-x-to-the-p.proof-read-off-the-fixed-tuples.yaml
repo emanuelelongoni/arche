@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]], [[grp.actions.fixed-point-congruence]],
     [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.actions.solutions-of-x-to-the-p
+proves: grp.actions.solutions-of-x-to-the-p
+scope_review: reconciled
 references:
 - grp.actions.cauchy.proof-rotate-tuples-with-product-e
 - grp.actions.count-of-elements-of-order-p
@@ -45,3 +46,17 @@ annotations:
     [[grp.actions.count-of-elements-of-order-p]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  capability: apply
+  reason: Reuse the tuple action, its total size and the identification of its fixed tuples with the identity-power
+    solutions.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Count the fixed tuples modulo p.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Separate the identity from the elements of order p among the solutions.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: Convert the number of nonidentity solutions to the number of order-p subgroups.

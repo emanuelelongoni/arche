@@ -99,7 +99,8 @@ cited_uses:
     [[grp.series.normal-endomorphism-properties]], [[grp.series.indecomposable-group]], [[grp.series.direct-factors-compose]],
     [[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.independent-family]],
     [[grp.products.direct-factor-quotient]].'
-legacy_target: grp.series.exchange-property
+proves: grp.series.exchange-property
+scope_review: reconciled
 references:
 - grp.products.direct-factor-quotient
 - grp.products.independent-family
@@ -119,3 +120,30 @@ annotations:
   packaging:
   - Part 1 is direct. Part 2 is an induction on the number of factors already exchanged, with a short
     contradiction at the end to get $s = r$.
+requires:
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: Identify the projections as normal endomorphisms with known kernels and images.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Compose normal projections and show that the image of a normal subgroup under one remains normal.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Use commuting coordinates to compare the images of two round trips and rule out further factors after
+    exchange.
+- atom: grp.series.sum-of-several-normal-endomorphisms
+  capability: apply
+  reason: Define the sum of the round trips and deduce that one is an automorphism.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Use normality, trivial intersection and full product to split the selected factor and exchange it
+    with the original factor.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Pass both normal subgroup chain conditions to a direct factor.
+- atom: grp.products.independent-family
+  capability: apply
+  reason: Group the other factors into the direct complement of the factor being exchanged.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Refine the two-factor product after each exchange into the asserted many-factor decomposition.

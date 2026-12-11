@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
 - atom: grp.series.refinement
   citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
-legacy_target: grp.series.composition-iff-unrefinable
+proves: grp.series.composition-iff-unrefinable
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.homs.simple-group
@@ -37,3 +38,18 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
   packaging:
   - Both directions by contraposition.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Identify normal subgroups of a factor with the normal subgroups of the upper term containing the
+    lower one.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Identify a failure of simplicity in a nontrivial factor with a proper nontrivial normal subgroup.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Know that the lower term is normal in any intermediate subgroup when inserting a term.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Use the first new term inside an interval to give a strict intermediate normal subgroup and interpret
+    a single insertion as a proper refinement.

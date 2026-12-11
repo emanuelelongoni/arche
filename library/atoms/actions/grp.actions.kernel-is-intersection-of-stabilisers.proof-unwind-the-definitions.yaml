@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
-legacy_target: grp.actions.kernel-is-intersection-of-stabilisers
+proves: grp.actions.kernel-is-intersection-of-stabilisers
+scope_review: reconciled
 references:
 - grp.actions.permutation-representation
 - grp.homs.kernel-normal
@@ -30,3 +31,14 @@ annotations:
   - '[[grp.actions.permutation-representation]], [[grp.homs.kernel-normal]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Identify the kernel both as the elements fixing every point and as the kernel of the action
+    homomorphism.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise that fixing a given point is membership in its stabiliser.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Conclude normality by viewing the subgroup as the kernel of a group homomorphism.

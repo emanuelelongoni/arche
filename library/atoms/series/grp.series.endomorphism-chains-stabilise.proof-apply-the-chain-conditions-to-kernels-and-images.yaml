@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
 - atom: grp.series.normal-endomorphism-properties
   citation: '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
-legacy_target: grp.series.endomorphism-chains-stabilise
+proves: grp.series.endomorphism-chains-stabilise
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.series.chain-conditions
@@ -48,3 +49,17 @@ annotations:
     The statements about images are those about kernels with ascending and descending, kernel and image
     exchanged ([[tech.dualise-the-statement]]); what does not survive the exchange is normality, which
     kernels have for nothing and images must be given.
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Know that every power's kernel is normal in the original group.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Use normality of the images of all powers when applying the descending condition.
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Obtain an equality of consecutive kernels or images from monotone chains of normal subgroups.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate a quotient of two representatives to correct a given element into the kernel when the images
+    of two powers agree.

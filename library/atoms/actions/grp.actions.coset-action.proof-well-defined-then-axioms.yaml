@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
     [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.coset-action
+proves: grp.actions.coset-action
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.kernel-is-intersection-of-stabilisers
@@ -53,3 +54,22 @@ annotations:
     [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate coset equality and the condition for fixing a coset into subgroup membership.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Simplify the inverse of ay in the coset equality computation.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the two action laws and identify the inverse permutation.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Show that the orbit of the base coset is the entire coset space.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Turn the kernel into the intersection of all conjugates of H.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Identify the intersection of conjugates as the largest normal subgroup contained in H.

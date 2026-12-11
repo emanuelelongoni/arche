@@ -1,0 +1,23 @@
+id: grp.series.composition-series-of-sn-and-an-for-n-at-least-five
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (composition series of symmetric and alternating groups in degree at least five).** For $n\ge5$, the only composition series of $S_n$ is $S_n>A_n>1$, with factors $C_2$ and $A_n$. The alternating group $A_n$ is simple, with the single composition series $A_n>1$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 196
+  last: 200
+references: []
+relations:
+- relation: specialises
+  target: grp.series.composition-factors-of-symmetric-groups
+  reason: Isolates the symmetric and alternating group classifications for degrees at least five in Parts 2
+    and 3.
+requires:
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Read uniqueness as a claim about the full chain of normal inclusions and simple factors.
+- atom: grp.permutations.alternating-group
+  capability: interpret
+  reason: Identify the subgroup of even permutations inside each symmetric group.

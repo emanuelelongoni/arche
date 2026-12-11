@@ -13,9 +13,11 @@ body: |-
 
   The group $G/Z$ is not cyclic, since otherwise $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]); groups of order $1$, $2$ and $3$ are cyclic; so $[G:Z] \ge 4$ and $|Z| \le |G|/4$. Hence $k \le (|G| + |G|/4)/2 = \frac{5}{8}|G|$.
 
-  *Equality.* If $k = \frac{5}{8}|G|$, both inequalities above are equalities, and in particular $|Z| = |G|/4$. Conversely, let $[G:Z] = 4$ and let $x \notin Z$. Then $Z \le C_G(x) \le G$, with $C_G(x) \ne Z$ because $x \in C_G(x)$, and $C_G(x) \ne G$ because $x$ is not central. From $4 = [G : C_G(x)]\,[C_G(x) : Z]$ ([[grp.cosets.index-multiplicative]]) with both factors greater than $1$, both are $2$. So every class outside $Z$ has exactly $2$ elements ([[grp.actions.class-size-is-centraliser-index]]), and
+  *Equality.* If $k = \frac{5}{8}|G|$, both inequalities above are equalities, and in particular $|Z| = |G|/4$. Conversely, let $[G:Z] = 4$ and let $x \notin Z$. Then $Z \le C_G(x) \le G$, with $C_G(x) \ne Z$ because $x \in C_G(x)$, and $C_G(x) \ne G$ because $x$ is not central. From $4 = [G : C_G(x)]\,[C_G(x) : Z]$ ([[grp.cosets.index-multiplicative]]) with both factors greater than $1$, both are $2$. So every class outside $Z$ has exactly $2$ elements (by [[grp.actions.orbit-stabiliser-index]] for conjugation), and
 
-  $$k = |Z| + \frac{|G| - |Z|}{2} = \frac{|G|}{4} + \frac{3|G|}{8} = \frac{5}{8}|G| . \qquad \blacksquare$$
+  $$k = |Z| + \frac{|G| - |Z|}{2} = \frac{|G|}{4} + \frac{3|G|}{8} = \frac{5}{8}|G| . $$
+
+  Divide the bound and its equality case by $|G|$ to obtain the commuting-probability assertion by [[grp.actions.commuting-pairs]]. $\blacksquare$
 
 
   The same bound comes from the formula $k = \frac{1}{|G|}\sum_{x \in G} |C_G(x)|$ of [[grp.actions.commuting-pairs]]: the term is $|G|$ for $x \in Z$ and at most $|G|/2$ otherwise, since $C_G(x)$ is then a proper subgroup. That is the same idea read through orbit–stabiliser (a class of size at least $2$ is a centraliser of index at least $2$), not a second one.
@@ -36,7 +38,8 @@ cited_uses:
 - atom: grp.cosets.quotient-by-centre-cyclic
   citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.index-multiplicative]],
     [[grp.actions.class-size-is-centraliser-index]].'
-legacy_target: grp.actions.commuting-probability-bound
+proves: grp.actions.commuting-probability-bound
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.commuting-pairs
@@ -50,3 +53,25 @@ annotations:
     [[grp.actions.class-size-is-centraliser-index]].'
   packaging:
   - Direct; the bound $[G:Z] \ge 4$ rules out a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]).
+requires:
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Distinguish singleton classes from all other classes by centrality.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Show that a nonabelian group has a noncyclic quotient by its centre.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Exclude quotient orders two or three because a prime-order group is cyclic.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Force each proper intermediate centraliser to have index two when the centre has index four.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify the class of an element as an orbit with its centraliser as stabiliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Count every noncentral class as having size two in the equality case.
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: Convert the bound and equality case for the number of classes into the commuting probability.

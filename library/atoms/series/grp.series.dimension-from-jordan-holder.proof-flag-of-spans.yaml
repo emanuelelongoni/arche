@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.series.special-cases-of-operators
   citation: '[[grp.series.special-cases-of-operators]] (part 6), [[grp.series.operator-jordan-holder]]
     (parts 3 and 4).'
-legacy_target: grp.series.dimension-from-jordan-holder
+proves: grp.series.dimension-from-jordan-holder
+scope_review: reconciled
 references:
 - grp.series.operator-jordan-holder
 - grp.series.special-cases-of-operators
@@ -31,3 +32,12 @@ annotations:
     3 and 4).'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: Identify scalar-invariant subgroups with vector subspaces and operator simplicity with simplicity
+    under scalar action.
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: Use the bound on nontrivial steps to exclude a larger basis and uniqueness of length to compare the
+    resulting composition series.

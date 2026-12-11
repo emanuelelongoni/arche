@@ -1,0 +1,22 @@
+id: grp.series.normal-subgroups-are-products-of-simple-factors
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (normal subgroups are products of the simple factors).** If $G$ is the internal direct product of finitely many nonabelian simple subgroups $S_1,\ldots,S_k$, then every normal subgroup of $G$ is a product $\prod_{i\in I}S_i$ of a subset of those factors.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 245
+  last: 247
+references: []
+relations:
+- relation: specialises
+  target: grp.series.normal-subgroups-of-products-of-simple-groups
+  reason: Isolates the classification of the normal subgroups as products of the given factors in Part 1.
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: interpret
+  reason: Identify each simple factor as a subgroup of the whole product and read products indexed by subsets.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Identify the factors as nonabelian groups with no proper nontrivial normal subgroups.

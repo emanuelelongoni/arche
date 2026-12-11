@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.product-formula]].'
-legacy_target: grp.actions.order-pq-normal-subgroup
+proves: grp.actions.order-pq-normal-subgroup
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.smallest-prime-index
@@ -38,3 +39,16 @@ relations:
 - relation: uses
   target: grp.actions.smallest-prime-index
   reason: The subgroup of order q found by Cauchy's theorem has index p, the smallest prime dividing pq.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Obtain a subgroup of order q.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the subgroup index and bound the order of an intersection of two order-q subgroups.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Deduce normality because the index is the smallest prime divisor of the group order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: If two order-q subgroups were distinct their product set would have q squared elements.

@@ -1,0 +1,24 @@
+id: grp.actions.p-group-fixed-point-count-congruence
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  If a group $G$ of order $p^n$, with $p$ prime and $n\ge0$, acts on a finite set $X$, then $|X^G|\equiv|X|\pmod p$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 123
+  last: 130
+references:
+- grp.actions.fixed-points
+- grp.foundations.order-of-group
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The count on the left includes points fixed by every element of G.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The acting group has prime-power order.
+relations:
+- relation: specialises
+  target: grp.actions.fixed-point-congruence
+  reason: This isolates the fixed-point congruence from the separate classification of all orbit sizes.

@@ -69,14 +69,17 @@
     ]
   },
   "grp.permutations.complete-group": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "a group is complete if its centre is trivial and all its automorphisms are inner; S_n is complete for n not 2 or 6"
+    "description": "a group is complete if its centre is trivial and all its automorphisms are inner; S_n is complete for n not 2 or 6",
+    "successors": [
+      "grp.permutations.complete-group"
+    ]
   },
   "grp.products.order-pq-inside-affine-group": {
     "state": "planned",
-    "incoming_atoms": 4,
+    "incoming_atoms": 2,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "the non-abelian group of order pq is the group of maps x -> ax + b on F_q with a^p = 1; it has (q - 1)/p + p conjugacy classes, with class equation 1 + ((q - 1)/p) p + (p - 1) q"
   },
@@ -88,7 +91,7 @@
   },
   "grp.products.q8-is-no-product": {
     "state": "planned",
-    "incoming_atoms": 6,
+    "incoming_atoms": 3,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups"
   },
@@ -353,7 +356,7 @@
   },
   "grp.products.metacyclic-construction": {
     "state": "planned",
-    "incoming_atoms": 6,
+    "incoming_atoms": 1,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "for k with k^m = 1 mod n there is a group C_n x| C_m of order nm with generators a, b, relations a^n = b^m = 1, b a b^-1 = a^k, and every element a^i b^j in one way"
   },
@@ -639,7 +642,7 @@
   },
   "grp.products.metacyclic-invariants": {
     "state": "planned",
-    "incoming_atoms": 3,
+    "incoming_atoms": 2,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "in C_n x| C_m with multiplier k of order d mod n: the derived subgroup is <a^(k-1)>, of order n/gcd(n, k-1); the centre is the set of a^i b^j with n dividing i(k-1) and d dividing j; the abelianisation is C_gcd(n, k-1) x C_m"
   },
@@ -651,7 +654,7 @@
   },
   "grp.products.nonabelian-group-of-order-pq": {
     "state": "planned",
-    "incoming_atoms": 11,
+    "incoming_atoms": 4,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "for primes p < q: if p divides q - 1 there is a non-abelian C_q x| C_p, and any two are isomorphic; if p does not divide q - 1 every C_q x| C_p is cyclic"
   },
@@ -711,7 +714,7 @@
   },
   "grp.products.order-p-cubed-as-semidirect": {
     "state": "planned",
-    "incoming_atoms": 6,
+    "incoming_atoms": 3,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "for p odd, C_p^2 x| C_p with a shear and C_(p^2) x| C_p with multiplier 1 + p are non-abelian of order p^3, of exponents p and p^2; for p = 2 both constructions give D_4"
   },
@@ -1626,16 +1629,22 @@
     "description": "the subgroups of AGL_1(F_p) containing the translations are the groups C_p x| C_d, one for each divisor d of p-1; the non-abelian group of order pq with q dividing p-1 is the one with d = q; AGL_1(F_p) is the normaliser of a p-cycle in S_p"
   },
   "grp.permutations.permutation-group": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "a permutation group of degree n is a subgroup G of Sym(X) with |X| = n; it is transitive if for all x, y in X some g in G has g(x) = y; G_x denotes the stabiliser of the point x"
+    "description": "a permutation group of degree n is a subgroup G of Sym(X) with |X| = n; it is transitive if for all x, y in X some g in G has g(x) = y; G_x denotes the stabiliser of the point x",
+    "successors": [
+      "grp.permutations.permutation-group"
+    ]
   },
   "grp.permutations.involution-recurrence": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "the number t_n of solutions of x^2 = e in S_n satisfies t_n = t_(n-1) + (n-1) t_(n-2), and t_n is even for n >= 2"
+    "description": "the number t_n of solutions of x^2 = e in S_n satisfies t_n = t_(n-1) + (n-1) t_(n-2), and t_n is even for n >= 2",
+    "successors": [
+      "grp.permutations.involution-recurrence"
+    ]
   },
   "grp.permutations.primitive-with-a-transposition": {
     "state": "planned",
@@ -1675,7 +1684,7 @@
   },
   "grp.permutations.cycle-statistics": {
     "state": "planned",
-    "incoming_atoms": 1,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
     "description": "over S_n the average number of fixed points is 1, the average number of cycles is 1 + 1/2 + ... + 1/n, and the point 1 lies in a cycle of length k with probability 1/n for each k from 1 to n"
   },
@@ -1690,10 +1699,13 @@
     "description": "a transitive subgroup of S_n that contains a transposition is S_n"
   },
   "grp.permutations.commutator-shrinks-support": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "if N is normal in G, x in N and g in G then g x g^-1 x^-1 lies in N; in S_n it is the product of g and a conjugate of g^-1, so it moves at most twice as many points as g"
+    "description": "if N is normal in G, x in N and g in G then g x g^-1 x^-1 lies in N; in S_n it is the product of g and a conjugate of g^-1, so it moves at most twice as many points as g",
+    "successors": [
+      "grp.permutations.commutator-shrinks-support"
+    ]
   },
   "lesson.grp.permutations.transitive-groups": {
     "state": "source-reference-only",

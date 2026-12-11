@@ -1,0 +1,20 @@
+id: grp.permutations.permutation-group
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  A **permutation group** on $X$ is a subgroup $G\le\operatorname{Sym}(X)$, acting on $X$ by evaluation. If $|X|=n$ its degree is $n$. It is **transitive** if for all $x,y\in X$ some $g\in G$ satisfies $g(x)=y$. The stabiliser of $x$ is $G_x=\{g\in G:g(x)=x\}$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 100
+  last: 110
+references:
+- grp.actions.transitive-action
+- grp.actions.stabiliser
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The ambient group consists of all bijections of X.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: A permutation group is a subgroup of the ambient symmetric group.

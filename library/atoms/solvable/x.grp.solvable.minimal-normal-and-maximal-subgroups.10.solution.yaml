@@ -3,9 +3,9 @@ kind: solution
 cluster: solvable
 status: draft
 body: |-
-  (a) Fix $x \in X$. Since the action is transitive and $|X| \ge 2$, some element moves $x$, so the stabiliser $G_x$ is a proper subgroup. A transitive action is primitive exactly when the point stabilisers are maximal subgroups ([[grp.permutations.primitive-iff-stabiliser-maximal]]), so $G_x$ is maximal. By the orbit-stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|X| = [G : G_x]$, which is a prime power by [[grp.solvable.maximal-subgroup-prime-power-index]].
+  (a) Fix $x \in X$. Since the action is transitive and $|X| \ge 2$, some element moves $x$, so the stabiliser $G_x$ is a proper subgroup. A transitive action is primitive exactly when the point stabilisers are maximal subgroups ([[grp.linear.primitive-iff-maximal-stabiliser]]), so $G_x$ is maximal. By the orbit-stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|X| = [G : G_x]$, which is a prime power by [[grp.solvable.maximal-subgroup-prime-power-index]].
 
-  (b) $S_6$ and $A_6$ act on $\lbrace 1, \dots, 6 \rbrace$ $2$-transitively: $S_6$ can send any ordered pair of distinct points to any other, and so can $A_6$, since if $\sigma \in S_6$ does it and is odd, then $\sigma \circ (a\,b)$, with $a, b$ two points outside the first pair, does it and is even. A $2$-transitive action is primitive ([[grp.permutations.two-transitive-is-primitive]]). The degree $6 = 2 \cdot 3$ is not a prime power, so by (a) neither group is solvable. The same argument works for $S_n$ and $A_n$ whenever $n \ge 4$ is not a prime power ($n = 6, 10, 12, 14, 15, \dots$).
+  (b) $S_6$ and $A_6$ act on $\lbrace 1, \dots, 6 \rbrace$ $2$-transitively: $S_6$ can send any ordered pair of distinct points to any other, and so can $A_6$, since if $\sigma \in S_6$ does it and is odd, then $\sigma \circ (a\,b)$, with $a, b$ two points outside the first pair, does it and is even. A $2$-transitive action is primitive ([[grp.linear.two-transitive-action-is-primitive]]). The degree $6 = 2 \cdot 3$ is not a prime power, so by (a) neither group is solvable. The same argument works for $S_n$ and $A_n$ whenever $n \ge 4$ is not a prime power ($n = 6, 10, 12, 14, 15, \dots$).
 
   (c) $5$ is a prime, so (a) gives no contradiction. Indeed there is a solvable group acting primitively on $5$ points: the affine group $x \mapsto ax + b$ of $\mathbb{F}_5$, of order $20$, transitive of prime degree. The degree alone cannot decide the solvability of $S_5$; that needs the simplicity of $A_5$ or the commutator argument of [[grp.solvable.sn-not-solvable]].
 source:
@@ -16,8 +16,8 @@ solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.10
 techniques: []
 references:
 - grp.actions.orbit-stabiliser-index
-- grp.permutations.primitive-iff-stabiliser-maximal
-- grp.permutations.two-transitive-is-primitive
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.linear.two-transitive-action-is-primitive
 - grp.solvable.maximal-subgroup-prime-power-index
 - grp.solvable.sn-not-solvable
 annotations:

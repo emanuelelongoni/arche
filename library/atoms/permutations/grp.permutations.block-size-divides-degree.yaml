@@ -1,0 +1,20 @@
+id: grp.permutations.block-size-divides-degree
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $G$ act transitively on a finite set $X$ and let $B$ be a block. Then $|B|$ divides $|X|$. In particular, a transitive action of prime degree is primitive.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 722
+  last: 722
+references:
+- grp.permutations.block
+- grp.linear.primitive-actions-and-blocks
+requires:
+- atom: grp.permutations.block
+  capability: read
+  reason: A block is nonempty and its translates are equal or disjoint.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The conclusion for prime degree excludes all block sizes except one and the full degree.

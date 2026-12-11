@@ -1,0 +1,25 @@
+id: grp.permutations.false-normal-subgroup-of-primitive-is-primitive.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  The natural action of $A_4$ on four points is $2$-transitive, since the parity of a permutation carrying one ordered pair to another can be changed by swapping the two points outside the first pair. It is therefore primitive ([[grp.linear.two-transitive-action-is-primitive]]). The normal Klein four-subgroup $V_4$ consists of the identity and the three double transpositions ([[grp.zoo.a4-normal-subgroups]]). Its translates of $\{1,2\}$ are $\{1,2\}$ and $\{3,4\}$, so it has a block of size $2$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 627
+  last: 641
+references:
+- grp.linear.two-transitive-action-is-primitive
+- grp.zoo.a4-normal-subgroups
+- grp.permutations.block
+refutes: grp.permutations.false-normal-subgroup-of-primitive-is-primitive
+requires:
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: The ordered-pair argument proves primitivity of the ambient action.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Identifies the double-transposition four-group among the normal subgroups of A4.
+- atom: grp.permutations.block
+  capability: apply
+  reason: The only translates of the displayed subset are equal or disjoint.

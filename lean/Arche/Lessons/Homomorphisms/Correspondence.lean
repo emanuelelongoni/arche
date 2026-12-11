@@ -4019,4 +4019,173 @@ theorem correspondenceExercise19FirstSixCounts :
 
 end
 
+section
+
+open DihedralGroup Subgroup
+
+private abbrev corr19AddReduction {d n : ℕ} (dv : d ∣ n) : ZMod n →+ ZMod d :=
+  (ZMod.castHom dv (ZMod d)).toAddMonoidHom
+
+private theorem corr19AddReductionKernel {d n : ℕ} (dv : d ∣ n) :
+    (corr19AddReduction dv).ker = AddSubgroup.zmultiples (d : ZMod n) := by
+  ext x
+  obtain ⟨t,rfl⟩ := ZMod.intCast_surjective x
+  constructor
+  · intro hx
+    change ZMod.castHom dv (ZMod d) (t : ZMod n) = 0 at hx
+    rw [map_intCast] at hx
+    obtain ⟨k,rfl⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd t d).mp hx
+    exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k,by rw [zsmul_eq_mul,Int.cast_mul,Int.cast_natCast,mul_comm]⟩
+  · rintro hx
+    obtain ⟨k,hk⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
+    change ZMod.castHom dv (ZMod d) (t : ZMod n) = 0
+    rw [← hk]
+    change (corr19AddReduction dv) (k • (d : ZMod n)) = 0
+    rw [map_zsmul]
+    change k • (ZMod.castHom dv (ZMod d) (d : ZMod n)) = 0
+    rw [map_natCast,ZMod.natCast_self,zsmul_zero]
+
+noncomputable def correspondenceExercise19ReflectionLabelsByResidues {d n : ℕ} (dv : d ∣ n) :
+    (ZMod n ⧸ AddSubgroup.zmultiples (d : ZMod n)) ≃+ ZMod d :=
+  (QuotientAddGroup.quotientAddEquivOfEq (corr19AddReductionKernel dv).symm).trans
+    (QuotientAddGroup.quotientKerEquivOfSurjective (corr19AddReduction dv) (ZMod.castHom_surjective dv))
+
+theorem correspondenceExercise19ReflectionLabelsAreResidues {d n : ℕ} (dv : d ∣ n) (i j : ℤ) :
+    ((i : ZMod n) : ZMod n ⧸ AddSubgroup.zmultiples (d : ZMod n)) =
+      ((j : ZMod n) : ZMod n ⧸ AddSubgroup.zmultiples (d : ZMod n)) ↔ i ≡ j [ZMOD (d : ℤ)] := by
+  let e := correspondenceExercise19ReflectionLabelsByResidues dv
+  rw [← e.injective.eq_iff]
+  change ZMod.castHom dv (ZMod d) (i : ZMod n) = ZMod.castHom dv (ZMod d) (j : ZMod n) ↔ _
+  rw [map_intCast,map_intCast,ZMod.intCast_eq_intCast_iff]
+
+theorem correspondenceExercise19RotationIntersectionIndex {n : ℕ} [NeZero n] (H : Subgroup (DihedralGroup n)) :
+    let A := corr19RotationCore H
+    let d := A.index
+    d ∣ n ∧ A = AddSubgroup.zmultiples (d : ZMod n) ∧
+      ∀ k : ℕ, corr19Nk n k ≤ H ↔ d ∣ k := by
+  let A := corr19RotationCore H
+  let d := A.index
+  have dv : d ∣ n := by simpa only [Nat.card_zmod] using A.index_dvd_card
+  have cyc : IsAddCyclic (ZMod n) := isAddCyclic_iff_exists_zmultiples_eq_top.mpr
+    ⟨1,eq_top_iff.mpr (fun x _ => by
+      obtain ⟨k,rfl⟩ := ZMod.intCast_surjective x
+      exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k,zsmul_one k⟩)⟩
+  let : IsAddCyclic (ZMod n) := cyc
+  have gen : AddSubgroup.zmultiples (1 : ZMod n) = ⊤ := by
+    apply eq_top_iff.mpr
+    intro x _
+    obtain ⟨k,rfl⟩ := ZMod.intCast_surjective x
+    exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k,zsmul_one k⟩
+  have equality : A = AddSubgroup.zmultiples (d : ZMod n) := by
+    apply IsAddCyclic.addSubgroup_eq_iff_index_eq.mpr
+    change d = (AddSubgroup.zmultiples (d : ZMod n)).index
+    have cast : (d : ZMod n) = (d : ℤ) • (1 : ZMod n) := by rw [zsmul_one,Int.cast_natCast]
+    rw [cast,AddSubgroup.index_zmultiples_zsmul gen,
+      ZMod.addOrderOf_one,Int.gcd_natCast_natCast,Nat.gcd_eq_left dv]
+  refine ⟨dv,equality,fun k =>?_⟩
+  change zpowers (r (k : ZMod n)) ≤ H ↔ d ∣ k
+  rw [zpowers_le]
+  change (k : ZMod n) ∈ A ↔ _
+  have ker : (k : ZMod n) ∈ (corr19AddReduction dv).ker ↔ d ∣ k := by
+    change ZMod.castHom dv (ZMod d) (k : ZMod n) = 0 ↔ _
+    rw [map_natCast,ZMod.natCast_eq_zero_iff]
+  have hi : A = (corr19AddReduction dv).ker := equality.trans (corr19AddReductionKernel dv).symm
+  rw [hi]
+  exact ker
+
+end
+
+section
+
+open Subgroup
+
+theorem correspondenceExercise11UniqueWhenAbove {G : Type*} [Group G] [Finite G]
+    (N : Subgroup G) [N.Normal] (k : ℕ)
+    (unique : ∃! K : Subgroup (G ⧸ N), Nat.card K=k) :
+    ∃! H : Subgroup G, N ≤ H ∧ Nat.card H=k*Nat.card N := by
+  let e := QuotientGroup.comapMk'OrderIso N
+  obtain ⟨K,hK,only⟩ := unique
+  refine ⟨(e K).val,⟨(e K).property,?_⟩,?_⟩
+  · exact (corr17CardComap N K).trans (by rw [hK])
+  · intro H hh
+    let L := e.symm ⟨H,hh.1⟩
+    have eL : (e L).val=H := congrArg Subtype.val (e.apply_symm_apply _)
+    have size := corr17CardComap N L
+    change Nat.card (e L).val = Nat.card L * Nat.card N at size
+    rw [eL,hh.2] at size
+    have eq : L=K := only L (Nat.eq_of_mul_eq_mul_right Nat.card_pos size.symm)
+    exact eL.symm.trans (congrArg (fun S : Subgroup (G ⧸ N) => (e S).val) eq)
+
+theorem correspondenceExercise13C8EqualityAndV4Strict :
+    Nat.card (Subgroup (CorrC 8)) = Nat.card (Subgroup corr13C8N) + Nat.card (Subgroup (CorrC 8 ⧸ corr13C8N)) - 1 ∧
+    Nat.card (Subgroup corr13N) + Nat.card (Subgroup (CorrV ⧸ corr13N)) - 1 < Nat.card (Subgroup CorrV) := by
+  obtain ⟨g,n,q,v,vn,vq⟩ := correspondenceExercise13C8AndV4Comparisons
+  rw [g,n,q,v,vn,vq]
+  decide
+
+private theorem corr15TwoSubgroupsIffPrimeCard {Q : Type*} [Group Q] [Nontrivial Q] :
+    (∀ H : Subgroup Q, H=⊥ ∨ H=⊤) ↔ Nat.Prime (Nat.card Q) := by
+  constructor
+  · intro only
+    obtain ⟨x,nx⟩ := exists_ne (1 : Q)
+    have full : zpowers x=⊤ := by
+      rcases only (zpowers x) with h | h
+      · exact (nx (Subgroup.mem_bot.mp (h ▸ mem_zpowers x))).elim
+      · exact h
+    let : IsCyclic Q := isCyclic_iff_exists_zpowers_eq_top.mpr ⟨x,full⟩
+    have finite : Finite Q := by
+      apply Nat.finite_of_card_ne_zero
+      intro count
+      have infiniteOrder := (orderOf_eq_card_of_zpowers_eq_top full).trans count
+      have sq : x^(2 : ℤ) ≠ 1 := by
+        rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) by rfl, zpow_natCast]
+        exact (orderOf_eq_zero_iff'.mp infiniteOrder) 2 (by decide)
+      have hd : (zpowers (x^(2 : ℤ))).index = 2 := by rw [Subgroup.index_zpowers_zpow full,infiniteOrder]; decide
+      rcases only (zpowers (x^(2 : ℤ))) with h | h
+      · exact sq (Subgroup.mem_bot.mp (h ▸ mem_zpowers _))
+      · rw [h,index_top] at hd
+        omega
+    let : Finite Q := finite
+    refine Nat.prime_def_lt.mpr ⟨Finite.one_lt_card,?_⟩
+    intro m lt div
+    obtain ⟨H,h⟩ := corrCyclicIndexExists div
+    rcases only H with rfl | rfl
+    · simp [index_bot] at h
+      exact (lt.ne h.symm).elim
+    · simpa only [index_top] using h.symm
+  · intro prime H
+    let : Finite Q := Nat.finite_of_card_ne_zero prime.ne_zero
+    rcases prime.eq_one_or_self_of_dvd _ H.card_subgroup_dvd_card with h | h
+    · exact Or.inl (Subgroup.card_eq_one.mp h)
+    · exact Or.inr (H.eq_top_of_card_eq h)
+
+theorem correspondenceExercise15PrimeIndexIffNoIntermediate {G : Type*} [Group G]
+    (N : Subgroup G) [N.Normal] (proper : N ≠ ⊤) :
+    (∀ H : Subgroup G, N ≤ H → H = N ∨ H=⊤) ↔ Nat.Prime N.index := by
+  let : Nontrivial (G ⧸ N) := (QuotientGroup.nontrivial_iff).mpr proper
+  let e := QuotientGroup.comapMk'OrderIso N
+  have eb : e ⊥ = ⟨N,show N ≤ N from le_rfl⟩ := by
+    apply Subtype.ext
+    change (QuotientGroup.mk' N).ker=N
+    exact QuotientGroup.ker_mk' N
+  have et : e ⊤ = ⟨⊤,show N ≤ ⊤ from le_top⟩ := by
+    apply Subtype.ext
+    exact Subgroup.comap_top _
+  have both : (∀ H : Subgroup G, N ≤ H → H=N ∨ H=⊤) ↔
+      (∀ K : Subgroup (G ⧸ N), K=⊥ ∨ K=⊤) := by
+    constructor
+    · intro h K
+      rcases h (e K).val (e K).property with hn | ht
+      · exact Or.inl (e.injective ((Subtype.ext hn).trans eb.symm))
+      · exact Or.inr (e.injective ((Subtype.ext ht).trans et.symm))
+    · intro h H hn
+      let K := e.symm ⟨H,hn⟩
+      have ee : e K = ⟨H,hn⟩ := e.apply_symm_apply _
+      rcases h K with hb | ht
+      · exact Or.inl (congrArg Subtype.val (ee.symm.trans ((congrArg e hb).trans eb)))
+      · exact Or.inr (congrArg Subtype.val (ee.symm.trans ((congrArg e ht).trans et)))
+  exact both.trans corr15TwoSubgroupsIffPrimeCard
+
+end
+
 end Arche.Lessons.Homomorphisms.Correspondence

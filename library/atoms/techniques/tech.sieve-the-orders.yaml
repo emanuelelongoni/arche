@@ -21,6 +21,13 @@ details:
   - grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
   - grp.classification.eg-sieve-table
   - x.grp.classification.simple-groups-up-to-200.12
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Provides the arithmetic restrictions used to eliminate orders before inspecting examples.
+- atom: grp.actions.simple-group-index-bound
+  capability: read
+  reason: Provides the divisibility restriction from permutation actions used in the sieve.
 references: []
 relations:
 - relation: catalogue-instance

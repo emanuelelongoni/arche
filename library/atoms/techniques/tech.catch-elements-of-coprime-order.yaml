@@ -25,6 +25,13 @@ details:
   - tech.squeeze-by-coprime-divisibility
   - tech.count-elements-until-no-room
   - tech.index-two-contains-squares
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: Relates the order of the quotient image to the order of the original element.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Bounds the order of the quotient image by divisibility into the index.
 references: []
 relations:
 - relation: catalogue-instance

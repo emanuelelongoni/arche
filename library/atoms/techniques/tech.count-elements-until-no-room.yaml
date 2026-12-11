@@ -24,6 +24,13 @@ details:
   - tech.count-elements-by-order
   - tech.narrow-the-sylow-count
   - tech.normalise-a-sylow-intersection
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Constrains the number and order of Sylow subgroups which contribute elements.
+- atom: grp.cosets.coprime-order-intersection
+  capability: read
+  reason: Justifies disjointness away from the identity for subgroups of different prime-power orders.
 references: []
 relations:
 - relation: catalogue-instance

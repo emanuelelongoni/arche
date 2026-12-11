@@ -24,6 +24,13 @@ details:
   - tech.measure-the-failure-with-a-subgroup
   - tech.rewrite-along-a-transversal
   - tech.average-over-the-group
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Identifies the group of cosets, and the multiplication whose failure to be preserved is measured.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Distinguishes a section as a function from one that preserves products.
 references: []
 relations:
 - relation: catalogue-instance

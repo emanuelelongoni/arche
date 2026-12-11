@@ -21,6 +21,13 @@ details:
   near:
   - tech.map-into-a-product-by-components
   - tech.split-with-a-section
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Defines the coordinate projections and the subgroups obtained by using only one factor.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Connects the part killed by projection with the smaller product in which it lies.
 references: []
 relations:
 - relation: catalogue-instance

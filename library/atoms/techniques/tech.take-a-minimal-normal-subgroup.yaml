@@ -27,6 +27,13 @@ details:
   - tech.take-a-minimal-counterexample
   - tech.pass-through-a-characteristic-subgroup
   - tech.induct-along-a-series
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Identifies the choice that has no smaller nontrivial subgroup normal in the ambient group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Explains how induction can continue in the quotient by that choice.
 references: []
 relations:
 - relation: catalogue-instance

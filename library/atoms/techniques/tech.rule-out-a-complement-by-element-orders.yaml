@@ -25,6 +25,14 @@ details:
   - tech.split-with-a-section
   - tech.distinguish-by-an-invariant
   - tech.count-elements-by-order
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: Explains why a complement is a subgroup of the required quotient order and must avoid the normal subgroup
+    away from the identity.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Identifies the possible orders and constrains element orders in the complement.
 references: []
 relations:
 - relation: catalogue-instance

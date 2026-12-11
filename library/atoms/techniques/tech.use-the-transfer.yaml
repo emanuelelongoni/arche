@@ -22,6 +22,13 @@ details:
   - tech.abelianise
   - tech.rewrite-along-a-transversal
   - tech.average-over-the-group
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: Defines the homomorphism to the abelianisation of the finite-index subgroup.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Explains how cycles of the element on cosets group the terms of the transfer formula.
 references: []
 relations:
 - relation: catalogue-instance

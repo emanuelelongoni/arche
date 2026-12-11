@@ -18,6 +18,13 @@ details:
   - x.grp.cosets.conjugation.19
   near:
   - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Allows the new adjacent inverse pair to be regrouped into conjugations.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Identifies the resulting three-term expression as a conjugate.
 references: []
 relations:
 - relation: catalogue-instance

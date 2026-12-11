@@ -27,6 +27,13 @@ details:
   - tech.act-by-conjugation-on-subgroups
   - tech.act-on-subsets-of-fixed-size
   - tech.build-a-set-to-act-on
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Gives the laws a chosen operation must satisfy to be a group action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Connects the action with the permutation homomorphism and its kernel.
 references: []
 relations:
 - relation: catalogue-instance

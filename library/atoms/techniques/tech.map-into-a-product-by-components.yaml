@@ -24,6 +24,13 @@ details:
   - tech.bound-the-index-of-an-intersection
   - tech.project-onto-a-factor
   - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Provides the coordinatewise group law that makes the combined map a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Explains why the kernel of the combined map is the intersection of the coordinate kernels.
 references: []
 relations:
 - relation: catalogue-instance

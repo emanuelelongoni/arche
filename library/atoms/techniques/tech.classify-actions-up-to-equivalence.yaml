@@ -2,17 +2,26 @@ id: tech.classify-actions-up-to-equivalence
 kind: technique
 cluster: techniques
 status: draft
-body: To list the semidirect products of N by H, list the homomorphisms from H to Aut(N), and identify
-  two of them when they differ by an automorphism of H or by an automorphism of N, since these give isomorphic
-  groups.
+body: |-
+  List the homomorphisms from $H$ to $\operatorname{Aut}(N)$. Identify actions related by an automorphism
+  of $H$, by conjugating their values with an automorphism of $N$, or by both. These equivalence classes
+  classify the semidirect products with their chosen normal factor and complement, up to isomorphisms
+  preserving both. For abstract isomorphism types, check when the factors can be respected.
+
+  The inner action of $C_2$ on $S_3$ by a transposition and the trivial action give isomorphic abstract
+  products and distinct action classes. See
+  [[grp.products.false-isomorphic-forces-equivalent-actions.witness]].
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.classify-actions-up-to-equivalence
   name: List the actions, then identify the equivalent ones
-  move: To list the semidirect products of N by H, list the homomorphisms from H to Aut(N), and identify
-    two of them when they differ by an automorphism of H or by an automorphism of N, since these give
-    isomorphic groups.
+  move: |-
+    List the homomorphisms from $H$ to $\operatorname{Aut}(N)$. Identify actions related by an
+    automorphism of $H$, by conjugating their values with an automorphism of $N$, or by both. These
+    equivalence classes classify the semidirect products with their chosen normal factor and complement,
+    up to isomorphisms preserving both. For abstract isomorphism types, check when the factors can be
+    respected.
   cue: A group already known to be a semidirect product of two named groups, to be determined up to isomorphism.
   instances:
   - grp.products.semidirect-isomorphism-criterion
@@ -27,7 +36,12 @@ details:
   - tech.act-on-normal-subgroup-by-automorphisms
   - tech.separate-existence-completeness-distinctness
   - tech.take-an-outside-element-and-find-its-relations
-references: []
+requires:
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: read
+  reason: Explains how automorphisms of the two factors transport the action and produce an isomorphism.
+references:
+- grp.products.false-isomorphic-forces-equivalent-actions.witness
 relations:
 - relation: catalogue-instance
   target: grp.classification.order-12

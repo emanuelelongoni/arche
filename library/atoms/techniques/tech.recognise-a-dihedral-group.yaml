@@ -25,6 +25,13 @@ details:
   - grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model
   - x.grp.classification.order-30.08
   - x.grp.classification.orders-4p-and-p-squared-q.05
+requires:
+- atom: grp.products.dihedral-as-semidirect
+  capability: read
+  reason: Supplies the rotation and inversion structure that the chosen generators must reproduce.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Explains why the displayed generators extend the comparison to all elements.
 references: []
 relations:
 - relation: catalogue-instance

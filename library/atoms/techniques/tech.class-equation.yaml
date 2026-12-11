@@ -26,6 +26,13 @@ details:
   - tech.orbit-sizes-divide-the-order
   - tech.count-fixed-points-mod-p
   from: lesson.grp.pgroups.centre
+requires:
+- atom: grp.cosets.class-size-is-index
+  capability: read
+  reason: Converts every summand for a conjugacy class into a subgroup index.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Identifies the elements whose conjugacy classes have size one.
 references: []
 relations:
 - relation: catalogue-instance

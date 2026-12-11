@@ -2,15 +2,23 @@ id: tech.cyclic-shift-on-tuples
 kind: technique
 cluster: techniques
 status: draft
-body: Let a cyclic group of order n rotate the n-tuples of a set (those with product e, or colourings);
-  the fixed tuples are the constant ones, so counting fixed points modulo n counts solutions or colourings.
+body: |-
+  Rotate a rotation-invariant set of $n$-tuples by one place. The tuples fixed by this rotation are the
+  constant ones. For prime $n$, every other orbit has size $n$, so the total and the number of constant
+  tuples agree modulo $n$. For composite $n$, account for the shorter orbits before drawing a congruence.
+
+  Among the $16$ binary $4$-tuples, $2$ are constant and $(0,1,0,1)$ has orbit size $2$. The total and the
+  constant count differ modulo $4$. For the product-one version, see [[x.grp.actions.cauchy.23.solution]].
 source:
   path: lessons/groups/actions/proposals.yaml
 details:
   id: tech.cyclic-shift-on-tuples
   name: Rotate the tuples
-  move: Let a cyclic group of order n rotate the n-tuples of a set (those with product e, or colourings);
-    the fixed tuples are the constant ones, so counting fixed points modulo n counts solutions or colourings.
+  move: |-
+    Rotate a rotation-invariant set of $n$-tuples by one place. The tuples fixed by this rotation are the
+    constant ones. For prime $n$, every other orbit has size $n$, so the total and the number of constant
+    tuples agree modulo $n$. For composite $n$, account for the shorter orbits before drawing a
+    congruence.
   instances:
   - grp.actions.cauchy.proof-rotate-tuples-with-product-e
   - grp.actions.lucas-congruence.proof-rotate-the-columns
@@ -18,7 +26,15 @@ details:
   - x.grp.actions.cauchy.23
   near:
   - tech.build-a-set-to-act-on
-references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Explains how repeated rotation of a tuple gives a cyclic group action.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Identifies the constant tuples fixed by the generating rotation.
+references:
+- x.grp.actions.cauchy.23.solution
 relations:
 - relation: catalogue-instance
   target: grp.actions.cauchy.proof-rotate-tuples-with-product-e

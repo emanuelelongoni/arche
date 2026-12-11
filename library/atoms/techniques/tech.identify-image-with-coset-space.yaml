@@ -9,6 +9,13 @@ source:
 body: Let f be a map out of a group G. If f(g) = f(h) exactly when g and h lie in the same left coset
   of a subgroup H, then gH ↦ f(g) bijects the left coset space with the image of f. This argument also
   applies when H is not normal.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Provides the test relating equality of two outputs to the representatives lying in one coset.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Explains the representative-independence needed for the map on cosets.
 references:
 - tech.fibres-are-cosets
 - tech.turn-coset-equality-into-membership

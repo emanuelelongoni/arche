@@ -1,0 +1,19 @@
+id: grp.zoo.false-order-statistics-determine-the-group.witness
+kind: witness
+cluster: zoo
+status: draft
+body: 'C₄ × C₄ is abelian, whereas C₂ × Q₈ contains a nonabelian quaternion subgroup. Both groups have
+  order sixteen and exponent four. Exactly four elements in each group have square one: there are two
+  choices in each cyclic factor of C₄ × C₄, and in C₂ × Q₈ there are two choices in C₂ and only ±1 in
+  Q₈. Thus each group has one identity, three involutions and twelve elements of order four.'
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.products.direct-product
+  reason: Orders and squares can be computed coordinatewise.
+  capability: read
+- atom: grp.zoo.q8
+  reason: The quaternion group is nonabelian and only ±1 have square one.
+  capability: read
+refutes: grp.zoo.false-order-statistics-determine-the-group

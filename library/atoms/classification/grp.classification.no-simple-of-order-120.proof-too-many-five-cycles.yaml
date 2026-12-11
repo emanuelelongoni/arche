@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* An element of order $5$ cannot move three points, so it fixes every coset of a subgroup of index $3$ and lies in that subgroup; but $A_6$ has more elements of order $5$ than $120$.
 
-  As in Proof A, a simple group of order $120$ gives a subgroup $G'$ of $A_6$ of index $3$, and $A_6$ acts on its three left cosets through a homomorphism $\theta : A_6 \to S_3$. Let $g \in A_6$ have order $5$. Then $\theta(g)^5 = \theta(g^5)$ is the identity, so the order of $\theta(g)$ divides $5$. Every element of $S_3$ has order $1$, $2$ or $3$, so $\theta(g)$ is the identity, and in particular $g$ fixes the coset $G'$: $g G' = G'$, so $g \in G'$. Thus $G'$ contains every element of order $5$ of $A_6$.
+  Suppose $G$ is simple of order $120$. It is non-abelian because its order is composite. The Sylow congruence permits $n_5=1$ or $6$, and the simple-order filters give $n_5=6$. The normaliser of a Sylow $5$-subgroup then has index $6$, so the same filters embed $G$ in $A_6$ as a subgroup $G'$ of index $360/120=3$. The action of $A_6$ on its three left cosets gives a homomorphism $\theta:A_6\to S_3$. Let $g \in A_6$ have order $5$. Then $\theta(g)^5 = \theta(g^5)$ is the identity, so the order of $\theta(g)$ divides $5$. Every element of $S_3$ has order $1$, $2$ or $3$, so $\theta(g)$ is the identity, and in particular $g$ fixes the coset $G'$: $g G' = G'$, so $g \in G'$. Thus $G'$ contains every element of order $5$ of $A_6$.
 
   A permutation of six points has order $5$ exactly when it is a $5$-cycle, since the lengths of its cycles must have least common multiple $5$ and add up to $6$. There are $6 \cdot 4! = 144$ of them: $6$ choices of the fixed point and $4! = 24$ cyclic orders of the other five. A $5$-cycle is a product of four transpositions, so it is even ([[grp.permutations.sign]]), and all $144$ lie in $A_6$. But $|G'| = 120 < 144$. $\blacksquare$
 source:
@@ -47,3 +47,22 @@ annotations:
   packaging:
   - Contradiction.
 proves: grp.classification.no-simple-of-order-120
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Restrict the number of Sylow five-subgroups of a group of order one hundred twenty to one or six.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Force six Sylow five-subgroups and obtain the embedding into the alternating group on six letters.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Compute the index of the image in the alternating group.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Force every element of order five into the subgroup because the three-point action kills it.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Identify the permutations of order five on six letters as five-cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Place the whole count of one hundred forty-four five-cycles in the alternating group.

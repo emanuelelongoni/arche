@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
     [[grp.cosets.centre]].'
-legacy_target: grp.classification.standard-invariants
+proves: grp.classification.standard-invariants
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.foundations.order-of-element
@@ -51,3 +52,19 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
   packaging:
   - Direct, five times over.
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Transport products, identities, inverses and powers in each invariant calculation.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Apply the calculations in reverse to get the converse implications and equalities.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Identify each order from the first positive exponent giving the identity.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: Check that the image of a subgroup is a subgroup so the subgroup count is preserved.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Compare membership of the two centres by transporting commutation with every group element.

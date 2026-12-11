@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
     [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
-legacy_target: grp.classification.order-12-five-distinct
+proves: grp.classification.order-12-five-distinct
+scope_review: reconciled
 references:
 - grp.classification.dic3-two-presentations
 - grp.classification.eg-five-groups-of-order-12
@@ -54,3 +55,26 @@ annotations:
     [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
   packaging:
   - Direct; a table, then a comparison of the rows in pairs.
+requires:
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: apply
+  reason: Identify the five concrete group models and their common order.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the orders of powers in the cyclic and dihedral factors.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Count pairs of each order by taking the least common multiple of the coordinate orders.
+- atom: grp.zoo.a4
+  capability: interpret
+  reason: Read the counts of three-cycles and double transpositions in A_4.
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Separate the rotations and reflections used to count element orders in D_6.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: Use the dicyclic normal forms and inversion relation to count the elements of order four and the
+    powers of a.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Use inequality of element-order counts to distinguish the five models.

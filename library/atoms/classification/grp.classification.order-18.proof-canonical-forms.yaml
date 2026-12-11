@@ -25,7 +25,7 @@ body: |-
   - $M = \mathrm{diag}(1, -1)$: in the basis, $P = \langle u \rangle \times \langle w \rangle$ with $b$ fixing $u$ and inverting $w$. The subgroup $S = \langle w, b \rangle$ is $\langle w \rangle \langle b \rangle$, a set of $3 \cdot 2 = 6$ elements (it is a subgroup because $b$ normalises $\langle w \rangle$, and the product formula counts it), and it has an involution inverting an element of order $3$, so $S \cong D_3 = S_3$ ([[grp.classification.dihedral-from-inverting-involution]], [[grp.zoo.s3]]). The element $u$ is central (it commutes with $P$ and with $b$), $S$ is normalised by $u$, $w$ and $b$, hence normal, and $\langle u \rangle \cap S = \lbrace e \rbrace$, as the elements of order $3$ of $S$ lie in $\langle w \rangle$. So $G \cong C_3 \times S_3$ ([[grp.products.internal-direct-product]]).
   - $M = -I$: $b$ inverts every element of $P$, and $G$ has the same normal subgroup, complement and action as $\mathrm{Dih}(C_3 \times C_3)$, so $G \cong \mathrm{Dih}(C_3 \times C_3)$ ([[grp.classification.split-data-determine-group]]).
 
-  *Exactly one.* The five groups are different by the table: $C_{18}$ and $D_9$ have a cyclic Sylow $3$-subgroup and the other three do not; $C_{18}$ is abelian and $D_9$ is not; among the other three the centres have orders $18$, $3$ and $1$. These centres are read off the actions: $b$ commutes with everything when it acts as the identity, and $C_{18}$ and $C_6 \times C_3$ are abelian; $D_9$ has trivial centre, as an element $a^k b$ does not commute with $a$ and $a^k$ commutes with $b$ only when $a^{-k} = a^k$, that is $k \equiv 0 \pmod 9$; for $M = \mathrm{diag}(1, -1)$ an element $v b^j$ is central only if $j = 0$ (as $b$ moves $w$) and $Mv = v$, so the centre is $\langle u \rangle$; for $M = -I$ the only vector with $-v = v$ is $0$, so the centre is $\lbrace e \rbrace$. The counts of involutions in the table follow in the same way: an element $v b$ outside $P$ has square $v \cdot M v$ (written additively, $v + Mv$), which is $0$ for every $v$ when $M = -I$, for the $3$ vectors of $E_-$ when $M = \mathrm{diag}(1, -1)$, and only for $v = 0$ when $M = I$; for $P = C_9$, $(a^k b)^2 = a^{k(1 + t)}$, which is $e$ for all $k$ when $t \equiv -1$ and only for $k = 0$ when $t \equiv 1$. A group of odd order $9$ has no involutions, so these are all of them. $\blacksquare$
+  The five displayed models exist and have distinct invariants by [[grp.classification.order-18-model-invariants]]. This gives the table and uniqueness. $\blacksquare$
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 391
@@ -91,10 +91,12 @@ cited_uses:
     [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
     [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
     [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
-legacy_target: grp.classification.order-18
+proves: grp.classification.order-18
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-18-model-invariants
 - grp.classification.order-p-squared-q-scheme
 - grp.classification.split-data-determine-group
 - grp.cosets.index-two-normal
@@ -113,3 +115,36 @@ annotations:
     [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
   packaging:
   - Direct, by cases on $P$ and on the canonical form.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Use the congruence and the index-two divisibility bound to force a normal Sylow subgroup of order
+    nine.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Choose an involution outside the odd-order normal factor.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Distinguish the cyclic and elementary abelian possibilities for the normal factor.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Treat the automorphism of the elementary abelian normal factor as a linear map over the field of
+    three elements.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: Recognise the cyclic normal factor with inversion as the dihedral group of order eighteen.
+- atom: grp.products.crt
+  capability: apply
+  reason: Name the products from the two identity actions.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Split the mixed action into a fixed factor of order three and the dihedral group of order six.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Match that dihedral subgroup with the symmetric group on three letters.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: Identify the fully inverted elementary abelian case by its factors and action.
+- atom: grp.classification.order-18-model-invariants
+  capability: apply
+  reason: Use the model comparison to recover every table entry and uniqueness.

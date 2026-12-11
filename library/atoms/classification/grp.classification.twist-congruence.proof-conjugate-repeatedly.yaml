@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]],
     [[grp.abelian.finite-subgroup-of-field-cyclic]].'
-legacy_target: grp.classification.twist-congruence
+proves: grp.classification.twist-congruence
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.lagrange
@@ -51,3 +52,20 @@ annotations:
     [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Part 1 by induction on $k$; parts 2 to 4 direct.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Transport powers through conjugation and iterate conjugation by b.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Turn equality of powers of a into the corresponding congruence modulo its order.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Show a conjugate of the generator of the same order gives a unit exponent.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Identify a generator for the units of the prime field and count the p-th roots as powers of it.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Rule out any nonidentity solution when the two orders are coprime and show the specified solutions
+    include every subgroup of order p.

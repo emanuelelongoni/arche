@@ -1,0 +1,23 @@
+id: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Proposition (a twist is a unit with bounded order).** Let $a$ have finite order $m$. If $bab^{-1}=a^t$, then $t$ is a unit modulo $m$, and if $b^n=e$ then $t^n\equiv 1\pmod m$. If $\langle a\rangle$ is normal in the ambient group, such a twist exists for every $b$ and is unique modulo $m$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 146
+  last: 147
+references: []
+relations:
+- relation: specialises
+  target: grp.classification.twist-congruence
+  reason: Extracts the automorphism argument for the unit twist and the order relation, including existence
+    and uniqueness when the cyclic subgroup is normal.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Read the element orders used to work modulo the order of the generator.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Identify why normality makes each conjugate stay in the cyclic subgroup.

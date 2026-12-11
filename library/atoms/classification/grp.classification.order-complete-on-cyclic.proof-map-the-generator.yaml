@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.homs.homomorphism]], [[grp.classification.pair-same-and-different]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.foundations.order-of-element]], [[grp.homs.homomorphism]], [[grp.classification.pair-same-and-different]].'
-legacy_target: grp.classification.order-complete-on-cyclic
+proves: grp.classification.order-complete-on-cyclic
+scope_review: reconciled
 references:
 - grp.classification.pair-same-and-different
 - grp.foundations.order-of-element
@@ -39,3 +40,14 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.homs.homomorphism]], [[grp.classification.pair-same-and-different]].'
   packaging:
   - 'Direct: an explicit isomorphism.'
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Compare equality of powers of the two generators so the proposed isomorphism is well defined and
+    injective.
+- atom: grp.homs.isomorphic-groups
+  capability: interpret
+  reason: Read the required bijective homomorphism and use its bijectivity for invariance of order.
+- atom: grp.classification.pair-same-and-different
+  capability: apply
+  reason: Use the pair of order-four groups as a counterexample to completeness of order for arbitrary groups.

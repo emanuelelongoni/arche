@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
     [[grp.classification.twist-determines-the-group]].'
-legacy_target: grp.classification.twist-up-to-generator-change
+proves: grp.classification.twist-up-to-generator-change
+scope_review: reconciled
 references:
 - grp.classification.twist-congruence
 - grp.classification.twist-determines-the-group
@@ -41,3 +42,17 @@ annotations:
     [[grp.classification.twist-determines-the-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Verify the new generator has unchanged order because its exponent is coprime to n.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Compute the changed twist and use the unique subgroup of order p of the prime-field units in the
+    two-prime case.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Force the two subgroups of prime orders to have trivial intersection.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Identify the two isomorphism types once their chosen twists agree.

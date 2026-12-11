@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Let $G$ act on itself by conjugation; the class of $x$ is an orbit and $C_G(x)$ is the stabiliser of $x$.
 
-  The rule $g \cdot y = g y g^{-1}$ is an action of $G$ on the set $G$ ([[grp.actions.action]]): $e \cdot y = y$, and $(gh) \cdot y = g h y h^{-1} g^{-1} = g \cdot (h \cdot y)$, using $(gh)^{-1} = h^{-1} g^{-1}$. The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x)$. The stabiliser of $x$ is $\lbrace g : g x g^{-1} = x \rbrace = C_G(x)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) gives a bijection $g C_G(x) \mapsto g \cdot x = g x g^{-1}$ from the left cosets of $C_G(x)$ to $\operatorname{Cl}_G(x)$. Counting the cosets gives statement 1, since their number is the index ([[grp.cosets.index]]). If $G$ is finite, $|G| = |\operatorname{Cl}_G(x)| \cdot |C_G(x)|$ ([[grp.actions.orbit-stabiliser-finite-count]]), which is statement 2. $\blacksquare$
+  The rule $g \cdot y = g y g^{-1}$ is an action of $G$ on the set $G$ ([[grp.actions.action]]): $e \cdot y = y$, and $(gh) \cdot y = g h y h^{-1} g^{-1} = g \cdot (h \cdot y)$, using $(gh)^{-1} = h^{-1} g^{-1}$. The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x)$. The stabiliser of $x$ is $\lbrace g : g x g^{-1} = x \rbrace = C_G(x)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) gives a bijection $g C_G(x) \mapsto g \cdot x = g x g^{-1}$ from the left cosets of $C_G(x)$ to $\operatorname{Cl}_G(x)$. Counting the cosets gives statement 1, since their number is the index ([[grp.cosets.index]]). The class is finite exactly when that set of cosets is finite. If $G$ is finite, $|G| = |\operatorname{Cl}_G(x)| \cdot |C_G(x)|$ ([[grp.actions.orbit-stabiliser-finite-count]]). Thus $|\operatorname{Cl}_G(x)|=|G|/|C_G(x)|$ divides $|G|$, giving statement 2. $\blacksquare$
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 309
@@ -42,3 +42,9 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.orbit-stabiliser-bijection]].'
   packaging:
   - 'Direct: a special case of a general theorem.'
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.classSizeByOrbitStabiliser
+  scope: Formalises the orbit–stabiliser construction, its formula on representatives and the equivalences
+    for equal conjugates and equal cosets. The cardinal and finite-index equivalences hold for every group,
+    and the quotient-of-orders and divisibility formulas assume a finite group.

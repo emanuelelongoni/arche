@@ -19,7 +19,7 @@ body: |-
 
   *$\varphi$ is surjective.* Every element of $\operatorname{Cl}_G(x)$ is $g x g^{-1}$ for some $g$, which is $\varphi(gC)$.
 
-  So $\varphi$ is a bijection, and the number of left cosets is by definition $[G : C]$ ([[grp.cosets.index]]); this is statement 1. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$; this is statement 2. $\blacksquare$
+  So $\varphi$ is a bijection, and the number of left cosets is by definition $[G : C]$ ([[grp.cosets.index]]); this is statement 1. In particular the class is finite exactly when the set of cosets is finite. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$; this is statement 2. $\blacksquare$
 
 
   This is the argument of [[x.grp.cosets.conjugation.15]], stated here for every group and with the bijection named.
@@ -67,3 +67,9 @@ annotations:
     2 [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an explicit bijection.'
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.classSizeByCosetBijection
+  scope: Formalises the direct coset construction, its formula on representatives and the equivalences for
+    equal conjugates and equal cosets. The cardinal and finite-index equivalences hold for every group, and
+    the quotient-of-orders and divisibility formulas assume a finite group.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   Let $f$ be an endomorphism of $G$ and $m = \lvert H \rvert$. By part 1 of [[grp.homs.normal-hall-characteristic]], $H = \lbrace g \in G : g^m = e \rbrace$. Let $h \in H$. Then $h^m = e$, so $f(h)^m = f(h^m) = f(e) = e$ ([[grp.homs.hom-preserves-structure]]), and $f(h) \in H$ by the same description. So $f(H) \subseteq H$. $\blacksquare$
 
-  *A second solution, by the squeeze directly.* Write $n = [G : H]$. The image $f(H)$ is a subgroup of $G$, and its order divides $m$, since it is the image of $H$ under the homomorphism $f$ restricted to $H$ ([[grp.homs.order-of-image]]). The product $f(H) H$ is a subgroup because $H$ is normal, and $f(H)H/H \cong f(H)/(f(H) \cap H)$ by [[grp.homs.second-isomorphism]], so $\lvert f(H)H/H \rvert$ divides $\lvert f(H) \rvert$ and hence $m$. It is also the order of a subgroup of $G/H$, so it divides $n$. As $\gcd(m, n) = 1$, $f(H) H = H$, that is $f(H) \subseteq H$. This is Proof B of the theorem run on the subgroup $f(H)$; quoting part 2 of the theorem for $f(H)$, whose order divides $m$, says the same in one line. $\blacksquare$
+  *A second solution, by the squeeze directly.* Write $n = [G : H]$. The image $f(H)$ is a subgroup of $G$, and its order divides $m$, since it is the image of $H$ under the homomorphism $f$ restricted to $H$ ([[grp.homs.order-of-image-finite-domain]]). The product $f(H) H$ is a subgroup because $H$ is normal, and $f(H)H/H \cong f(H)/(f(H) \cap H)$ by [[grp.homs.second-isomorphism]], so $\lvert f(H)H/H \rvert$ divides $\lvert f(H) \rvert$ and hence $m$. It is also the order of a subgroup of $G/H$, so it divides $n$. As $\gcd(m, n) = 1$, $f(H) H = H$, that is $f(H) \subseteq H$. This is Proof B of the theorem run on the subgroup $f(H)$; quoting part 2 of the theorem for $f(H)$, whose order divides $m$, says the same in one line. $\blacksquare$
 
   The first solution is the remark after Proof A of [[grp.homs.centre-characteristic]]: a subgroup of the form $\lbrace x : x^m = e \rbrace$ is fully invariant, and part 1 of the theorem puts $H$ in that form.
 source:
@@ -24,7 +24,7 @@ references:
 - grp.homs.centre-characteristic
 - grp.homs.hom-preserves-structure
 - grp.homs.normal-hall-characteristic
-- grp.homs.order-of-image
+- grp.homs.order-of-image-finite-domain
 - grp.homs.second-isomorphism
 - grp.products.crt
 - grp.sylow.normal-iff-unique

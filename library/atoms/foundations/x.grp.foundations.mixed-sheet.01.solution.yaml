@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (a) The identity is $r$. Inverses: $p^{-1} = s$, $s^{-1} = p$, $u^{-1} = w$, $w^{-1} = u$, and each of $q, r, t, v$ is its own inverse. Orders: $r$ has order $1$; $q, t, v$ have order $2$; $p, s, u, w$ have order $4$. (b) Abelian, not cyclic. (c) $(\mathbb{Z}/15)^\times$.
 
-  (a) Row $r$ and column $r$ repeat the labels, so $rx = xr = x$ for all $x$, and the identity of a group is unique ([[grp.foundations.identity-and-inverse-unique]]). The inverse of $x$ is the label of the column in which row $x$ has the entry $r$. The diagonal gives the squares: $p^2 = q$, $q^2 = r$, $s^2 = q$, $t^2 = r$, $u^2 = q$, $v^2 = r$, $w^2 = q$. So $q, t, v$ have order $2$. Each of $p, s, u, w$ has square $q \ne r$ and fourth power $q^2 = r$; its order divides $4$ and is not $1$ or $2$, so it is $4$.
+  (a) Row $r$ and column $r$ repeat the labels, so $rx = xr = x$ for all $x$, and the identity of a group is unique ([[grp.foundations.identity-and-inverse-unique-left-identity]]). The inverse of $x$ is the label of the column in which row $x$ has the entry $r$. The diagonal gives the squares: $p^2 = q$, $q^2 = r$, $s^2 = q$, $t^2 = r$, $u^2 = q$, $v^2 = r$, $w^2 = q$. So $q, t, v$ have order $2$. Each of $p, s, u, w$ has square $q \ne r$ and fourth power $q^2 = r$; its order divides $4$ and is not $1$ or $2$, so it is $4$.
 
   (b) The table is unchanged when rows and columns are exchanged (it is symmetric about the diagonal), so $xy = yx$ for all $x, y$. A group of order $8$ is cyclic exactly when it has an element of order $8$ (part 2 of [[grp.foundations.order-of-cyclic-group]]), and there is none.
 
@@ -31,7 +31,7 @@ techniques:
 references:
 - grp.foundations.eg-cyclic-or-not-units-mod-5-and-15
 - grp.foundations.false-same-order-isomorphic
-- grp.foundations.identity-and-inverse-unique
+- grp.foundations.identity-and-inverse-unique-left-identity
 - grp.foundations.isomorphism-preserves-order
 - grp.foundations.order-of-cyclic-group
 - tech.distinguish-by-an-invariant

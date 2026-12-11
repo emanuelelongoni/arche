@@ -44,3 +44,26 @@ def test_archived_document_cannot_gate_an_atom(archive):
     path.write_text(yaml.safe_dump(atom))
     with pytest.raises(ValueError, match="invalid required atom"):
         validate_atoms.check()
+
+
+def test_circular_prerequisites_identify_the_atoms(archive):
+    path, atom = archive
+    ids = ["test.proposition", "test.lemma", "test.definition"]
+    for key, predecessor in zip(ids, ids[1:] + ids[:1]):
+        node = dict(atom, id=key, requires=[
+            {"atom": predecessor, "capability": "read", "reason": "Required for this argument."}
+        ])
+        path.with_name(key + ".yaml").write_text(yaml.safe_dump(node))
+    with pytest.raises(ValueError, match="Circular prerequisites") as error:
+        validate_atoms.check()
+    assert all(key in str(error.value) for key in ids)
+
+
+def test_comparison_links_may_be_reciprocal(archive):
+    path, atom = archive
+    for key, other in [("test.proposition", "test.lemma"), ("test.lemma", "test.proposition")]:
+        node = dict(atom, id=key, relations=[
+            {"relation": "same-idea-as", "target": other, "reason": "Both use the same argument."}
+        ])
+        path.with_name(key + ".yaml").write_text(yaml.safe_dump(node))
+    validate_atoms.check()

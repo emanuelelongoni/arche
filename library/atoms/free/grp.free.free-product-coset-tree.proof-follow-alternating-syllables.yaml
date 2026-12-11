@@ -1,0 +1,24 @@
+id: grp.free.free-product-coset-tree.proof-follow-alternating-syllables
+kind: proof
+cluster: free
+status: draft
+body: |-
+  The neighbours of $pG$ are the cosets $pgH$ for $g\in G$, without repetition since $G\cap H=\{e\}$. Likewise the neighbours of $pH$ are the cosets $phG$ for $h\in H$. Induct on the reduced length of $p$: if its last syllable lies in $G$, the coset $pG$ equals the coset of the shorter prefix, and $pH$ is adjacent to it. The case of a last syllable in $H$ is the same with the labels exchanged. The base cosets are adjacent, giving connectivity. In a closed walk with no backtracking, say starting at $pG$, after an initial step $pG\to pg_0H$, successive steps alternate by nonidentity factors, and the walk returns to $pG$ only if a nonempty reduced word starting and ending in $H$ lies in $G$. This contradicts the free-product normal form. A walk starting at an $H$-coset gives the symmetric contradiction. Left multiplication preserves both types and the edges. The stabiliser of $pG$ is $pGp^{-1}$ by the coset equality criterion, and that of $pH$ is $pHp^{-1}$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 1099
+  last: 1134
+references: []
+requires:
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Use alternating normal forms for the connectivity induction and to exclude a closed nonbacktracking
+    walk.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Compare cosets to identify neighbours and stabilisers.
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: Use connectivity and absence of cycles to get a tree, and recognise the action.
+proves: grp.free.free-product-coset-tree
+scope_review: reconciled

@@ -1,0 +1,18 @@
+id: grp.permutations.commutator-shrinks-support
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $G\le\operatorname{Sym}(X)$, $N\trianglelefteq G$, $x\in N$ and $g\in G$. Then $gxg^{-1}x^{-1}$ lies in $N$ and its support is contained in $\operatorname{supp}(g)\cup x(\operatorname{supp}(g))$. In particular, if $g$ moves $m$ points, this commutator moves at most $2m$ points.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 564
+  last: 593
+references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The support is the set of points a permutation moves.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality means that conjugation in G preserves N.

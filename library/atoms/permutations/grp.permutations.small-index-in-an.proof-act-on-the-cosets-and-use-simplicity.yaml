@@ -1,0 +1,26 @@
+id: grp.permutations.small-index-in-an.proof-act-on-the-cosets-and-use-simplicity
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  Let $H<A_n$ have index $m$. The coset action is transitive on $m>1$ points, so gives a nontrivial homomorphism $A_n\to S_m$. Simplicity implies that this homomorphism is injective. For $m<n$ one has $|S_m|=m!\le(n-1)!<n!/2=|A_n|$, contradicting injectivity.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 623
+  last: 623
+references: []
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Use the nontrivial action on the cosets of a proper subgroup.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: A nontrivial homomorphism from the simple alternating group is injective.
+- atom: grp.homs.homs-from-simple
+  capability: apply
+  reason: Use simplicity to distinguish injective from trivial homomorphisms.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Compare the order n!/2 with the factorial bound for the smaller symmetric group.
+proves: grp.permutations.small-index-in-an
+scope_review: reconciled

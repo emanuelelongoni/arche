@@ -1,0 +1,18 @@
+id: grp.products.metacyclic-invariants
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $G=C_n\rtimes_t C_m$ with generators $a,b$ of orders $n,m$ and relation $bab^{-1}=a^t$. Let $d$ be the least positive integer with $t^d\equiv1\pmod n$ and let $u=\gcd(n,t-1)$. Then $G^{\prime}=\langle a^{t-1}\rangle$ has order $n/u$, the abelianisation is $C_u\times C_m$, and $Z(G)$ consists of the $a^i b^j$ with $n\mid i(t-1)$ and $d\mid j$.
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 621
+  last: 621
+references: []
+requires:
+- atom: grp.free.metacyclic-model-exists
+  capability: read
+  reason: Use the cyclic factors, the multiplier convention and the unique coordinates.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The theorem describes the commutator subgroup and the quotient by it.

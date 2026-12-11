@@ -1,0 +1,20 @@
+id: grp.permutations.complete-group
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  A group $G$ is **complete** if $Z(G)=\{e\}$ and every automorphism of $G$ is conjugation by an element of $G$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 317
+  last: 324
+references:
+- grp.products.holomorph-of-complete-group
+- grp.series.complete-normal-subgroup-is-a-direct-factor
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre is required to consist of the identity alone.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The automorphisms in the second condition are the conjugations by group elements.

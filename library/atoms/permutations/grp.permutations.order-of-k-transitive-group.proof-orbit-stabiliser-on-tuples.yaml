@@ -1,0 +1,20 @@
+id: grp.permutations.order-of-k-transitive-group.proof-orbit-stabiliser-on-tuples
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  There are $n(n-1)\cdots(n-k+1)$ ordered tuples of distinct points. They form one orbit, so their number is the index of the stabiliser of any tuple. Equality with $|G|$ holds exactly when this stabiliser is trivial. In that case the element mapping any one tuple to any other is unique, and conversely uniqueness forces the stabilisers to be trivial.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 674
+  last: 674
+references: []
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Use the tuple orbit to compute the stabiliser index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The group order is the tuple stabiliser order times its index.
+proves: grp.permutations.order-of-k-transitive-group
+scope_review: reconciled

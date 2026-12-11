@@ -1,0 +1,21 @@
+id: grp.free.hopfian
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Every surjective endomorphism of a finitely generated residually finite group is an automorphism. In particular every surjective endomorphism of the finite-rank free group $F_n$ is an automorphism, and every generating list of length $n$ is a free basis of $F_n$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 872
+  last: 891
+references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The group has a finite generating set.
+- atom: grp.free.residually-finite
+  capability: read
+  reason: Every nonidentity element survives in a finite quotient.
+- atom: grp.free.basis-criterion
+  capability: read
+  reason: A list is a free basis when its evaluation map is an isomorphism.

@@ -1,0 +1,23 @@
+id: grp.free.free-group-no-nontrivial-direct-product.proof-compare-common-powers-of-two-factors
+kind: proof
+cluster: free
+status: draft
+body: |-
+  Choose nonidentity elements $a$ and $b$ of the two proposed factors. Their images $s$ and $t$ in the free group commute, so $s=w^i$ and $t=w^j$ for some $w$, with $i,j\ne0$. Thus $s^j=t^i=w^{ij}$. This common power lies in both factors, whose intersection is trivial. Torsion-freeness forces $w=e$, contradicting $s\ne e$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 825
+  last: 844
+references: []
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Elements in opposite factors commute and their common power is in the trivial intersection.
+- atom: grp.free.commuting-elements
+  capability: apply
+  reason: Express the two images as nonzero powers of one element.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: A nonzero power of a nonidentity element cannot equal the identity.
+proves: grp.free.free-group-no-nontrivial-direct-product
+scope_review: reconciled

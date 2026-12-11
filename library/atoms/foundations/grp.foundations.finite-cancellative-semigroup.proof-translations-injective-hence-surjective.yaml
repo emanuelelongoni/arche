@@ -1,0 +1,19 @@
+id: grp.foundations.finite-cancellative-semigroup.proof-translations-injective-hence-surjective
+kind: proof
+cluster: foundations
+status: draft
+body: Fix a in the semigroup. All left and right translations are injective by cancellation, hence surjective
+  by finiteness. Choose e with ae = a. Every b has the form ya, so be = y(ae) = b. Thus ee = e. For any
+  b, e(eb) = (ee)b = eb; left cancellation gives eb = b. For each b choose u,v with ub = e and bv = e.
+  Then u = u(bv) = (ub)v = v, giving a two-sided inverse.
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 178
+  last: 178
+references: []
+proves: grp.foundations.finite-cancellative-semigroup
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Each translation is an injective self-map of the same finite set.
+scope_review: reconciled

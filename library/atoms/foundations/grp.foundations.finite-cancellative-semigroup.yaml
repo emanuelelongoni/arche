@@ -1,0 +1,17 @@
+id: grp.foundations.finite-cancellative-semigroup
+kind: statement
+cluster: foundations
+status: draft
+body: A nonempty finite semigroup satisfying both left and right cancellation is a group.
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 172
+  last: 172
+references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The hypotheses refer to the associative multiplication of the semigroup.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion asserts existence of an identity and two-sided inverses.

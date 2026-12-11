@@ -11,9 +11,9 @@ body: |-
 
   $$x a x^{-1} = y a y^{-1} \iff y^{-1} x a = a y^{-1} x \iff y^{-1} x \in C_G(a) .$$
 
-  Two left cosets $xC$ and $yC$ of a subgroup $C$ are equal exactly when $y^{-1} x \in C$ ([[grp.cosets.coset]]). That completes the chain.
+  The centraliser $C = C_G(a)$ is a subgroup ([[grp.cosets.centraliser]]), and two left cosets $xC$ and $yC$ of a subgroup $C$ are equal exactly when $y^{-1} x \in C$ ([[grp.cosets.coset-equality]]). That completes the chain.
 
-  Now define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from right to left, the chain says that $xC = yC$ forces $x a x^{-1} = y a y^{-1}$, so $\psi$ does not depend on the element chosen to name the coset. Read from left to right, it says $\psi$ is injective. Every element of $\mathrm{cl}(a)$ is $x a x^{-1} = \psi(xC)$ for some $x$, so $\psi$ is surjective. The number of left cosets of $C$ is $[G : C]$ by definition ([[grp.cosets.index]]), so $|\mathrm{cl}(a)| = [G : C]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$. $\blacksquare$
+  Now define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from right to left, the chain says that $xC = yC$ forces $x a x^{-1} = y a y^{-1}$, so $\psi$ does not depend on the element chosen to name the coset. Read from left to right, it says $\psi$ is injective. Every element of $\mathrm{cl}(a)$ is $x a x^{-1} = \psi(xC)$ for some $x$, so $\psi$ is surjective. The number of left cosets of $C$ is $[G : C]$ by definition ([[grp.cosets.index]]), so $|\mathrm{cl}(a)| = [G : C]$. The class is finite exactly when the set of cosets is finite. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 255
@@ -25,11 +25,22 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.class-size-is-centraliser-index
+proves: grp.actions.class-size-is-centraliser-index
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of a is a subgroup, so it has left cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two left cosets xC and yC are equal exactly when y⁻¹x ∈ C.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of the centraliser is by definition its index.
+scope_review: reconciled
 references:
-- grp.cosets.coset
+- grp.cosets.centraliser
+- grp.cosets.coset-equality
 - grp.cosets.index
-- grp.cosets.lagrange
 annotations:
   uses_note:
   - '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
@@ -47,7 +58,13 @@ steps:
   output: The class has cardinality [G:C_G(a)].
   after:
   - bijection
-- id: finite
-  output: When G is finite, Lagrange gives the quotient of the two orders.
+- id: finite-index
+  output: The class is finite exactly when the centraliser has finite index.
   after:
-  - index
+  - bijection
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.classSizeByCosetBijection
+  scope: Formalises the direct coset construction, the formula on representatives and the equivalences
+    for equal conjugates and equal cosets. The cardinal equality and the finite-index criterion
+    hold for every group.

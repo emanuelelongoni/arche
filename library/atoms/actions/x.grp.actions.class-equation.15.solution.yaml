@@ -9,7 +9,7 @@ body: |-
 
   (c) *Centre.* By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ne 1$, and it divides $p^3$. It is not $p^3$, since $G$ is not abelian. If it were $p^2$, then $G / Z(G)$ would have order $p$ and be cyclic, so $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $|Z(G)| = p$.
 
-  *Classes.* Let $a \notin Z(G)$. Then $C_G(a)$ contains $Z(G)$ and $a$, so $|C_G(a)| > p$; and $C_G(a) \ne G$ because $a$ is not central. Its order divides $p^3$, so it is $p^2$, and $|\mathrm{cl}(a)| = p^3 / p^2 = p$ ([[grp.actions.class-size-is-centraliser-index]]).
+  *Classes.* Let $a \notin Z(G)$. Then $C_G(a)$ contains $Z(G)$ and $a$, so $|C_G(a)| > p$; and $C_G(a) \ne G$ because $a$ is not central. Its order divides $p^3$, so it is $p^2$, and $|\mathrm{cl}(a)| = p^3 / p^2 = p$ ([[grp.actions.class-size-finite-order]]).
 
   *Count.* The $p^3 - p$ non-central elements fall into classes of size $p$, so there are $(p^3 - p)/p = p^2 - 1$ of them; with the $p$ central elements, each a class, that gives $p^2 + p - 1$ classes. $\blacksquare$
 
@@ -39,7 +39,7 @@ techniques:
   citation: '[[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the
     class-size theorem directly and sets up no action.'
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.orbit-counting
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.centre-nontrivial

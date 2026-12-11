@@ -17,7 +17,7 @@ body: |-
 
   Step 3: by Part 1 these $|H|$ elements lie in $G \setminus H$, which has $|G| - |H| = |H|$ elements. So they are all of $G \setminus H$, and $G \setminus H \subseteq \mathrm{cl}_G(a) \subseteq G \setminus H$. Hence $G \setminus H = \mathrm{cl}_G(a)$ is one class.
 
-  *Part 2, (ii) implies (i), and Part 3.* Assume (ii). For every $a \in G \setminus H$ the class of $a$ is $G \setminus H$, of size $|G|/2$, so $|C_G(a)| = 2$ by [[grp.actions.class-size-is-centraliser-index]]. Since $e$ and $a$ lie in $C_G(a)$ and $a \ne e$, we get $C_G(a) = \lbrace e, a \rbrace$. Then $a^2 \in C_G(a)$, and $a^2 = a$ would give $a = e$, so $a^2 = e$: this is Part 3. Now let $h \in H$, $h \ne e$, and suppose some $g \in G \setminus H$ commutes with $h$. Then $h \in C_G(g) = \lbrace e, g \rbrace$, so $h = g \notin H$ or $h = e$; both are false. So $C_G(h) \subseteq H$, which is (i). $\blacksquare$
+  *Part 2, (ii) implies (i), and Part 3.* Assume (ii). For every $a \in G \setminus H$ the class of $a$ is $G \setminus H$, of size $|G|/2$, so $|C_G(a)| = 2$ by [[grp.actions.class-size-finite-order]]. Since $e$ and $a$ lie in $C_G(a)$ and $a \ne e$, we get $C_G(a) = \lbrace e, a \rbrace$. Then $a^2 \in C_G(a)$, and $a^2 = a$ would give $a = e$, so $a^2 = e$: this is Part 3. Now let $h \in H$, $h \ne e$, and suppose some $g \in G \setminus H$ commutes with $h$. Then $h \in C_G(g) = \lbrace e, g \rbrace$, so $h = g \notin H$ or $h = e$; both are false. So $C_G(h) \subseteq H$, which is (i). $\blacksquare$
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 278
@@ -32,7 +32,7 @@ cited_uses:
 proves: grp.actions.complement-of-index-two-is-one-class
 scope_review: reconciled
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
 - tech.act-by-conjugation-on-elements

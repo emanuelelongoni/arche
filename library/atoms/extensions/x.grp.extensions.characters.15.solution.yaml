@@ -15,7 +15,7 @@ body: |-
 
   $$\sum_{i=1}^{r}\overline{u_{ij}}\,u_{im} = \frac{\sqrt{|C_j|\,|C_m|}}{|G|}\sum_{i}\overline{\chi_i(g_j)}\,\chi_i(g_m) = \begin{cases} 1 & j = m, \\ 0 & j \ne m. \end{cases}$$
 
-  So $\sum_i \chi_i(g_m)\overline{\chi_i(g_j)}$ is $0$ for $j \ne m$ and is $|G|/|C_j|$ for $j = m$. And $|G|/|C_j| = |C_G(g_j)|$, because the class of $g_j$ has $[G : C_G(g_j)]$ elements ([[grp.actions.class-size-is-centraliser-index]]).
+  So $\sum_i \chi_i(g_m)\overline{\chi_i(g_j)}$ is $0$ for $j \ne m$ and is $|G|/|C_j|$ for $j = m$. And $|G|/|C_j| = |C_G(g_j)|$, because the class of $g_j$ has $[G : C_G(g_j)]$ elements ([[grp.actions.class-size-finite-order]]).
 
   For arbitrary $g$ and $h$: let $g$ lie in $C_m$ and $h$ in $C_j$. Characters are class functions, so $\chi_i(g) = \chi_i(g_m)$ and $\chi_i(h) = \chi_i(g_j)$, and conjugate elements have centralisers of the same order. The elements $g$ and $h$ are conjugate exactly when $j = m$. This gives the statement.
 
@@ -28,7 +28,7 @@ solves: x.grp.extensions.characters.15
 techniques: []
 references:
 - grp.abelian.orthogonality-relations.proof-invert-the-table
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.extensions.character
 - grp.extensions.character-orthogonality
 - grp.extensions.permutation-character

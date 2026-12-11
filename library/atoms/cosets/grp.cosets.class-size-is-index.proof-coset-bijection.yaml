@@ -19,7 +19,7 @@ body: |-
 
   *$\varphi$ is surjective.* Every element of $\operatorname{Cl}_G(x)$ is $g x g^{-1}$ for some $g$, which is $\varphi(gC)$.
 
-  So $\varphi$ is a bijection, and the number of left cosets is by definition $[G : C]$ ([[grp.cosets.index]]); this is statement 1. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$; this is statement 2. $\blacksquare$
+  So $\varphi$ is a bijection, and the number of left cosets is by definition $[G : C]$ ([[grp.cosets.index]]). The class is finite exactly when the set of cosets is finite. $\blacksquare$
 
 
   This is the argument of [[x.grp.cosets.conjugation.15]], stated here for every group and with the bijection named.
@@ -40,12 +40,22 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
     statement 2 [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.class-size-is-index
+proves: grp.cosets.class-size-is-index
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of x is a subgroup, and g x g⁻¹ = x says exactly that g lies in it.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two left cosets gC and hC are equal exactly when h⁻¹g ∈ C.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of the centraliser is by definition its index.
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.coset-equality
 - grp.cosets.index
-- grp.cosets.lagrange
 - x.grp.cosets.conjugation.15
 annotations:
   uses_note:
@@ -53,3 +63,9 @@ annotations:
     2 [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an explicit bijection.'
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.classSizeByCosetBijection
+  scope: Formalises the direct coset construction, the formula on representatives and the equivalences
+    for equal conjugates and equal cosets. The cardinal equality and the finite-index criterion
+    hold for every group.

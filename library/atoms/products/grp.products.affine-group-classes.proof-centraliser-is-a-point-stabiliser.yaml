@@ -11,7 +11,7 @@ body: |-
 
   *The stabiliser of a point.* $G$ acts on $F$, and the translations carry any point to any other, so the action is transitive and every stabiliser $G_x$ has order $q(q-1)/q = q - 1$ ([[grp.actions.orbit-stabiliser-finite-count]]). The stabiliser of $0$ is $M \cong F^\times$, which is abelian; the stabiliser of $x$ is the conjugate $t_x M t_x^{-1}$ ([[grp.actions.stabilisers-conjugate]]), so it is abelian too.
 
-  *Multiplier $a \ne 1$.* Let $f$ have multiplier $a \ne 1$ and fixed point $x_0$. If $g \in G$ commutes with $f$, then $f(g(x_0)) = g(f(x_0)) = g(x_0)$, so $g(x_0)$ is a fixed point of $f$; by part 1 it is $x_0$. So the centraliser $C_G(f)$ lies in $G_{x_0}$. Conversely $G_{x_0}$ is abelian and contains $f$, so it lies in $C_G(f)$. Hence $C_G(f) = G_{x_0}$ has order $q - 1$, and the class of $f$ has $|G| / |C_G(f)| = q$ elements ([[grp.actions.class-size-is-centraliser-index]]). The class lies in the set of maps with multiplier $a$, which has $q$ elements; so it is that set.
+  *Multiplier $a \ne 1$.* Let $f$ have multiplier $a \ne 1$ and fixed point $x_0$. If $g \in G$ commutes with $f$, then $f(g(x_0)) = g(f(x_0)) = g(x_0)$, so $g(x_0)$ is a fixed point of $f$; by part 1 it is $x_0$. So the centraliser $C_G(f)$ lies in $G_{x_0}$. Conversely $G_{x_0}$ is abelian and contains $f$, so it lies in $C_G(f)$. Hence $C_G(f) = G_{x_0}$ has order $q - 1$, and the class of $f$ has $|G| / |C_G(f)| = q$ elements ([[grp.actions.class-size-finite-order]]). The class lies in the set of maps with multiplier $a$, which has $q$ elements; so it is that set.
 
   *Translations.* Let $b \ne 0$. By $(\dagger)$, $f_{c,d}$ commutes with $t_b$ exactly when $t_{cb} = t_b$, that is, $c = 1$. So $C_G(t_b) = T$, of order $q$, and the class of $t_b$ has $q - 1$ elements. It lies in the set of translations other than the identity, because $T$ is normal; that set has $q - 1$ elements; so the class is that set. The identity gives the remaining singleton. There are $q-2$ multipliers other than $0$ and $1$, giving $q$ classes in all. $\blacksquare$
 source:
@@ -37,7 +37,7 @@ references:
 - grp.products.affine-group
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 annotations:
   uses_note:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
@@ -55,7 +55,7 @@ requires:
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Carry abelianness from the stabiliser of zero to every stabiliser.
-- atom: grp.actions.class-size-is-centraliser-index
+- atom: grp.actions.class-size-finite-order
   capability: apply
   reason: Calculate the two nonidentity class sizes from the orders of their centralisers.
 - atom: tech.compare-sizes-to-force-equality

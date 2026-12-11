@@ -3,7 +3,7 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  First, $\mathrm{Cl}_H(x) \subseteq \mathrm{Cl}_G(x)$, and $\mathrm{Cl}_G(x) \subseteq H$ because $H$ is normal ([[grp.cosets.index-two-normal]]). The centraliser of $x$ in $H$ is $C_H(x) = C_G(x) \cap H$. The size of a class is the index of the centraliser ([[grp.cosets.class-size-is-index]]), in $G$ and in $H$:
+  First, $\mathrm{Cl}_H(x) \subseteq \mathrm{Cl}_G(x)$, and $\mathrm{Cl}_G(x) \subseteq H$ because $H$ is normal ([[grp.cosets.index-two-normal]]). The centraliser of $x$ in $H$ is $C_H(x) = C_G(x) \cap H$. The size of a class is the index of the centraliser ([[grp.actions.class-size-finite-order]]), in $G$ and in $H$:
 
   $$|\mathrm{Cl}_G(x)| = |G| / |C_G(x)|, \qquad |\mathrm{Cl}_H(x)| = |H| / |C_G(x) \cap H| = |G| / (2\,|C_G(x) \cap H|) .$$
 
@@ -27,7 +27,7 @@ techniques:
   citation: '[[tech.compare-sizes-to-force-equality]], in (a), and again in (b) to get disjointness from
     sizes.'
 references:
-- grp.cosets.class-size-is-index
+- grp.actions.class-size-finite-order
 - grp.cosets.index-two-meets-subgroup
 - grp.cosets.index-two-normal
 - grp.permutations.class-splitting-in-an

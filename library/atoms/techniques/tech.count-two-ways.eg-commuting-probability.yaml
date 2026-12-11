@@ -7,7 +7,7 @@ body: |-
 
   *Let $G$ be a finite group with $k$ conjugacy classes. The number of ordered pairs $(x, y)$ in $G \times G$ with $xy = yx$ is $k|G|$. If $G$ is not abelian, this is at most $\tfrac{5}{8}|G|^2$.*
 
-  Let $P$ be the set of commuting pairs. Sorting by $x$, the pairs with first entry $x$ are the $(x, y)$ with $y \in C_G(x)$, so $|P| = \sum_{x \in G} |C_G(x)|$. Now sort the $x$ by conjugacy class. The class of $x$ has $[G : C_G(x)] = |G| / |C_G(x)|$ elements ([[grp.actions.class-size-is-centraliser-index]]), and conjugate elements have centralisers of the same order, so each class contributes $|G|$ to the sum. Hence $|P| = k|G|$.
+  Let $P$ be the set of commuting pairs. Sorting by $x$, the pairs with first entry $x$ are the $(x, y)$ with $y \in C_G(x)$, so $|P| = \sum_{x \in G} |C_G(x)|$. Now sort the $x$ by conjugacy class. The class of $x$ has $[G : C_G(x)] = |G| / |C_G(x)|$ elements ([[grp.actions.class-size-finite-order]]), and conjugate elements have centralisers of the same order, so each class contributes $|G|$ to the sum. Hence $|P| = k|G|$.
 
   For the bound, suppose $G$ is not abelian. Then $G / Z(G)$ is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]), so $[G : Z(G)]$ is neither $1$ nor a prime, and $[G : Z(G)] \ge 4$, that is, $|Z(G)| \le |G|/4$. The elements of $Z(G)$ are the classes of size $1$; every other class has at least $2$ elements. So
 
@@ -21,7 +21,7 @@ source:
   first: 156
   last: 170
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.commuting-pairs
 - grp.cosets.commuting-probability
 - grp.cosets.quotient-by-centre-cyclic

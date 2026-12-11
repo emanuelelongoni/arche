@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Dividing the class equation by $|G|$ gives a solution of $1 = \sum 1/m_i$ with $k$ terms in which $|G|$ itself is a denominator. There are finitely many solutions, so $|G|$ is bounded, and there are finitely many groups of each order.
 
-  Let $G$ be finite with exactly $k$ classes, with representatives $x_1 = e, \dots, x_k$ and $c_i = |C_G(x_i)|$. As in Proof A of [[grp.actions.few-classes]], the class sizes $|G|/c_i$ ([[grp.actions.class-size-is-centraliser-index]]) add up to $|G|$ ([[grp.actions.class-equation]]), so $(c_1, \dots, c_k)$ is a solution of $1 = 1/m_1 + \cdots + 1/m_k$ in positive integers. Its entry $c_1 = |C_G(e)| = |G|$. By [[grp.actions.unit-fraction-equation-finite]] the solutions are finitely many, so $|G| \le M_k$.
+  Let $G$ be finite with exactly $k$ classes, with representatives $x_1 = e, \dots, x_k$ and $c_i = |C_G(x_i)|$. As in Proof A of [[grp.actions.few-classes]], the class sizes $|G|/c_i$ ([[grp.actions.class-size-finite-order]]) add up to $|G|$ ([[grp.actions.class-equation]]), so $(c_1, \dots, c_k)$ is a solution of $1 = 1/m_1 + \cdots + 1/m_k$ in positive integers. Its entry $c_1 = |C_G(e)| = |G|$. By [[grp.actions.unit-fraction-equation-finite]] the solutions are finitely many, so $|G| \le M_k$.
 
   It remains to see that there are finitely many groups of each order $n$, up to isomorphism. Let $|G| = n$ and choose a bijection $\beta$ from $\lbrace 1, \dots, n \rbrace$ to $G$. Defining $i \ast j = \beta^{-1}(\beta(i)\beta(j))$ makes $\lbrace 1, \dots, n \rbrace$ a group, and $\beta$ is an isomorphism from it to $G$. This group is determined by its multiplication table, a function from pairs of elements of $\lbrace 1, \dots, n \rbrace$ to $\lbrace 1, \dots, n \rbrace$, and there are $n^{n^2}$ such functions. So every group of order $n$ is isomorphic to one of at most $n^{n^2}$ groups, and every finite group with $k$ classes is isomorphic to one of at most $\sum_{n \le M_k} n^{n^2}$ groups. $\blacksquare$
 
@@ -28,7 +28,7 @@ proves: grp.actions.finitely-many-groups-with-k-classes
 scope_review: reconciled
 references:
 - grp.actions.class-equation
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.eg-unit-fraction-solutions
 - grp.actions.few-classes
 - grp.actions.unit-fraction-equation-finite

@@ -1,0 +1,35 @@
+id: grp.actions.class-size-finite-order.proof-count-the-conjugation-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  For the conjugation action ([[grp.actions.conjugation-action]]), the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C_G(a)$. Thus $|\mathrm{cl}(a)|=[G:C_G(a)]$ by [[grp.actions.orbit-stabiliser-index]]. Since $G$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] gives $|G|=|\mathrm{cl}(a)|\,|C_G(a)|$. The centraliser contains the identity, so dividing by $|C_G(a)|$ gives the quotient formula. The product identity gives the divisibility. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 250
+  last: 252
+cited_uses:
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
+proves: grp.actions.class-size-finite-order
+scope_review: reconciled
+references:
+- grp.actions.conjugation-action
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbit-stabiliser-finite-count
+requires:
+- atom: grp.actions.conjugation-action
+  capability: apply
+  reason: Identifies the orbit and stabiliser of a with its class and centraliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Identifies the size of the orbit with the index of its stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Gives the finite group order as the product of the orbit size and the stabiliser order.
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByOrbitStabiliser
+  scope: Specialises orbit–stabiliser to conjugation and proves the finite group index, product, quotient and divisibility formulas.

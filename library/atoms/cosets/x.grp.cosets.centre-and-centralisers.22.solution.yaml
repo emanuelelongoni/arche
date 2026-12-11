@@ -9,7 +9,7 @@ body: |-
 
   (b) Let $x \notin Z(G)$. By [[grp.cosets.centraliser-sandwich]], $Z(G) \subsetneq C_G(x) \subsetneq G$, so $p < |C_G(x)| < p^3$, and $|C_G(x)|$ divides $p^3$. Hence $|C_G(x)| = p^2$.
 
-  (c) The $p$ central elements form $p$ classes of size $1$. Every other element has a class of size $p^3 / p^2 = p$ by [[grp.cosets.class-size-is-index]]. The remaining $p^3 - p$ elements therefore fall into $(p^3 - p)/p = p^2 - 1$ classes. In total, $p + p^2 - 1$ classes. For $p = 2$: $5$, matching [[grp.cosets.eg-classes-of-small-groups]] for $D_4$ and $Q_8$. For $p = 3$ the group of Exercise 3 over the field with three elements has $11$ classes, which the script confirms.
+  (c) The $p$ central elements form $p$ classes of size $1$. Every other element has a class of size $p^3 / p^2 = p$ by [[grp.actions.class-size-finite-order]]. The remaining $p^3 - p$ elements therefore fall into $(p^3 - p)/p = p^2 - 1$ classes. In total, $p + p^2 - 1$ classes. For $p = 2$: $5$, matching [[grp.cosets.eg-classes-of-small-groups]] for $D_4$ and $Q_8$. For $p = 3$ the group of Exercise 3 over the field with three elements has $11$ classes, which the script confirms.
 
   By Exercise 17, the probability that two elements of such a group commute is $(p^2 + p - 1)/p^3$, which is $5/8$ for $p = 2$.
 source:
@@ -22,7 +22,7 @@ techniques:
   citation: '[[tech.act-by-conjugation-on-elements]].'
 references:
 - grp.cosets.centraliser-sandwich
-- grp.cosets.class-size-is-index
+- grp.actions.class-size-finite-order
 - grp.cosets.eg-classes-of-small-groups
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.order-p-cubed

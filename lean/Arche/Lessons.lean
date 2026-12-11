@@ -1,4 +1,5 @@
 import Arche.Lessons.Cosets.CentreAndCentralisers
+import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A normal subgroup is a union of conjugacy classes, one of which is $\lbrace 1 \rbrace$, and its order divides the order of the group ([[tech.build-normal-subgroups-from-classes]]). So find the class sizes and test every sum. For $q = 5$ the classes can be found by hand from the action on the six points of the line.
 
-  *The group.* Let $G = \pi(SL_2(\mathbb{F}_5))$, the copy of $PSL_2(\mathbb{F}_5)$ in $PGL_2(\mathbb{F}_5)$; it has order $60$. Its elements are the Möbius maps $z \mapsto (az + b)/(cz + d)$ whose determinant $ad - bc$ is a non-zero square, that is, $1$ or $4$ ([[grp.linear.psl2-two-transitive]], statement 2). $G$ is $2$-transitive on the six points of $P^1(\mathbb{F}_5)$, and an element other than the identity fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]). Two general remarks: if $y$ commutes with $x$, then $y$ maps the set $\mathrm{Fix}(x)$ of fixed points of $x$ to itself (if $x \cdot p = p$ then $x \cdot (y \cdot p) = y \cdot (x \cdot p) = y \cdot p$); Under conjugation the stabiliser of $x$ consists of the elements commuting with it, so orbit–stabiliser gives class size $60/|C_G(x)|$.
+  *The group.* Let $G = \pi(SL_2(\mathbb{F}_5))$, the copy of $PSL_2(\mathbb{F}_5)$ in $PGL_2(\mathbb{F}_5)$; it has order $60$. Its elements are the Möbius maps $z \mapsto (az + b)/(cz + d)$ whose determinant $ad - bc$ is a non-zero square, that is, $1$ or $4$ ([[grp.linear.psl2-two-transitive]], statement 2). $G$ is $2$-transitive on the six points of $P^1(\mathbb{F}_5)$, and an element other than the identity fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]). Two general remarks: if $y$ commutes with $x$, then $y$ maps the set $\mathrm{Fix}(x)$ of fixed points of $x$ to itself (if $x \cdot p = p$ then $x \cdot (y \cdot p) = y \cdot (x \cdot p) = y \cdot p$); Under conjugation the stabiliser of $x$ consists of the elements commuting with it, so [[grp.actions.class-size-finite-order]] gives class size $60/|C_G(x)|$.
 
   *Elements with exactly one fixed point.* The stabiliser of $\infty$ in $G$ consists of the maps $z \mapsto az + b$ with $a \in \lbrace 1, 4 \rbrace$ and $b \in \mathbb{F}_5$ ([[grp.linear.stabilisers-on-the-line]]; the determinant is $a$). If $a = 4$ the map also fixes the solution $z = -b/3$ of $4z + b = z$. If $a = 1$ and $b \ne 0$ it fixes no $z \in \mathbb{F}_5$. So exactly four elements fix $\infty$ and nothing else: the maps $z \mapsto z + b$, $b \ne 0$, each of order $5$. By transitivity the same count holds at each of the six points, which gives $6 \cdot 4 = 24$ elements with exactly one fixed point, each conjugate to some $x_b : z \mapsto z + b$. The centraliser of $x_b$: an element $y$ commuting with $x_b$ fixes $\infty$, so $y(z) = az + a'$, and $y x_b = x_b y$ reads $a(z + b) + a' = az + a' + b$, that is $ab = b$, $a = 1$. So $C_G(x_b) = \lbrace z \mapsto z + a' \rbrace$ has order $5$ and the class of $x_b$ has $60/5 = 12$ elements. The $24$ elements are therefore a union of classes of size $12$: two classes.
 
@@ -73,7 +73,7 @@ proves: grp.linear.psl2-f5-f7-simple
 scope_review: reconciled
 references:
 - grp.actions.cauchy
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.normal-subgroup-is-union-of-classes
 - grp.cosets.lagrange
 - grp.linear.fixed-points-of-mobius-maps

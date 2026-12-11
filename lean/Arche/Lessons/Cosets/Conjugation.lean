@@ -1197,10 +1197,12 @@ theorem conjugationOrbitStabilizerByCancellation {G : Type*} [Group G] (x : G) :
 noncomputable def conjugationOrbitClassEquivCentralizerCosets {G : Type*} [Group G] (x : G) :
     Set.range (fun g : G => g * x * g⁻¹) ≃ G ⧸ centralizer ({x} : Set G) := by
   letI := orbitComparisonAction G
-  have equ : @MulAction.orbit G G (orbitComparisonAction G).toSMul x =
-      Set.range (fun g : G => g * x * g⁻¹) := rfl
-  rw [← equ, ← conjugationOrbitStabilizerByCancellation x]
-  exact MulAction.orbitEquivQuotientStabilizer G x
+  exact (MulAction.orbitEquivQuotientStabilizer G x).trans
+    (Subgroup.quotientEquivOfEq (conjugationOrbitStabilizerByCancellation x))
+
+theorem conjugationOrbitClassEquivCentralizerCosets_symm_apply {G : Type*} [Group G] (x g : G) :
+    ((conjugationOrbitClassEquivCentralizerCosets x).symm (QuotientGroup.mk g)).val =
+      g * x * g⁻¹ := rfl
 
 theorem conjugationOrbitClassCardinalityDividesGroupOrder {G : Type*} [Group G] [Finite G] (x : G) :
     Nat.card ↥(Set.range (fun g : G => g * x * g⁻¹)) = (centralizer ({x} : Set G)).index ∧

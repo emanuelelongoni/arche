@@ -7,7 +7,7 @@ body: |-
 
   *Reflections.* By the rotation case, $r^k s$ commutes with $r^j$ exactly when $n \mid 2j$. It commutes with $r^j s$ exactly when $r^k s r^j s = r^j s r^k s$, that is $r^{k-j} = r^{j-k}$, that is when $n \mid 2(k - j)$. For $n$ odd, $n \mid 2m$ forces $n \mid m$, so $C(r^k s) = \lbrace e, r^k s \rbrace$. For $n$ even, the solutions are $j = 0, n/2$ and $j = k, k + n/2$ (taken modulo $n$), so $C(r^k s) = \lbrace e, r^{n/2}, r^k s, r^{k + n/2} s \rbrace$.
 
-  (b) By [[grp.cosets.class-size-is-index]]: central elements have classes of size $1$; other rotations have $|C| = n$ and class size $2$ (the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$); reflections have class size $2n/2 = n$ for $n$ odd and $2n/4 = n/2$ for $n$ even.
+  (b) By [[grp.actions.class-size-finite-order]]: central elements have classes of size $1$; other rotations have $|C| = n$ and class size $2$ (the class of $r^k$ is $\lbrace r^k, r^{-k} \rbrace$); reflections have class size $2n/2 = n$ for $n$ odd and $2n/4 = n/2$ for $n$ even.
 
   (c) The table of small cases: $n = 3, 4, 5, 6$ give $3, 5, 4, 6$ classes. *Conjecture:* $(n + 3)/2$ classes for $n$ odd and $(n + 6)/2$ for $n$ even. *Proof.* A conjugate of a reflection is a reflection, by the formulas $r^j (r^k s) r^{-j} = r^{k+2j} s$ and $(r^j s)(r^k s)(r^j s)^{-1} = r^{2j - k} s$, and a conjugate of a rotation is a rotation, so the classes of reflections cover the $n$ reflections and the classes of rotations cover the $n$ rotations. For $n$ odd: $\lbrace e \rbrace$, then $(n - 1)/2$ classes $\lbrace r^k, r^{-k} \rbrace$, then the $n$ reflections in classes of size $n$, which is one class: $1 + (n-1)/2 + 1 = (n+3)/2$. For $n$ even: $\lbrace e \rbrace$ and $\lbrace r^{n/2} \rbrace$, then $(n - 2)/2$ classes $\lbrace r^k, r^{-k} \rbrace$, then the $n$ reflections in classes of size $n/2$, which is two classes: $2 + (n-2)/2 + 2 = (n+6)/2$.
 
@@ -23,7 +23,7 @@ techniques:
 - atom: tech.act-by-conjugation-on-elements
   citation: '[[tech.act-by-conjugation-on-elements]].'
 references:
-- grp.cosets.class-size-is-index
+- grp.actions.class-size-finite-order
 - grp.cosets.commuting-probability
 - grp.cosets.eg-classes-of-dn
 - grp.cosets.eg-classes-of-small-groups

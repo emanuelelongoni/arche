@@ -52,7 +52,7 @@ body: |-
 
   *Conclusion.* In every case $N$ contains a $3$-cycle. Since $n \ge 5$, [[grp.permutations.normal-subgroup-containing-a-3-cycle]] gives $N = A_n$. So the only normal subgroups of $A_n$ are $\lbrace e \rbrace$ and $A_n$, and $A_n$ is simple ([[grp.homs.simple-group]]).
 
-  *Degrees below five.* The alternating group order formula [[grp.permutations.alternating-group]] gives $|A_2|=1$ and $|A_3|=3$. The only permutation of one point is the identity. Thus $A_1$ and $A_2$ are trivial. By [[grp.cosets.lagrange]], the only subgroup orders of $A_3$ are $1$ and $3$, so $A_3$ is simple. The normal Klein four subgroup rules out degree four by [[grp.permutations.a4-not-simple]]. This proves the claimed range. $\blacksquare$
+  *Degrees below five.* The alternating group order formula [[grp.permutations.alternating-group]] gives $|A_2|=1$ and $|A_3|=3$. The only permutation of one point is the identity. Thus $A_1$ and $A_2$ are trivial. By [[grp.cosets.lagrange]], the only subgroup orders of $A_3$ are $1$ and $3$, so $A_3$ is simple. In degree four the subgroup $V$ of order $4$ is normal in $S_4$ and lies in $A_4$ by [[grp.permutations.klein-four-in-s4]], so it is a proper nontrivial normal subgroup of the group $A_4$ of order $12$. This proves the claimed range. $\blacksquare$
 
 
   *Where $n \ge 5$ is used.* In two places: the fifth point $a_5$ of Case 4, and the lemma on $3$-cycles in the conclusion, where two points outside a $3$-cycle are needed to conjugate it to any other $3$-cycle by an even permutation. Cases 1, 2 and 3 use only the points that $x$ itself moves. For $n = 4$ the first step of Case 4 still gives a double transposition $u$, and there the argument must stop: the double transpositions and $e$ form the normal subgroup $V$ of $A_4$ ([[grp.permutations.false-a4-is-simple]], [[grp.permutations.eg-a5-where-the-proofs-stop-for-a4]]).
@@ -94,15 +94,14 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Excludes proper nontrivial subgroups of the group of order three.
-- atom: grp.permutations.a4-not-simple
+- atom: grp.permutations.klein-four-in-s4
   capability: apply
-  reason: Supplies the proper nontrivial normal subgroup that excludes degree four.
+  reason: Supplies the normal subgroup of order four in the alternating group of degree four.
 scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
 - grp.homs.simple-group
-- grp.permutations.a4-not-simple
 - grp.permutations.a5-simple.proof-force-a-3-cycle
 - grp.permutations.alternating-group
 - grp.permutations.conjugation-relabels
@@ -110,6 +109,7 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.eg-a5-where-the-proofs-stop-for-a4
 - grp.permutations.false-a4-is-simple
+- grp.permutations.klein-four-in-s4
 - grp.permutations.normal-subgroup-containing-a-3-cycle
 - grp.permutations.sign
 - grp.permutations.sign-of-a-cycle

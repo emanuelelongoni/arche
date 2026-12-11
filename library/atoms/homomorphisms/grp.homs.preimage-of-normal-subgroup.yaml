@@ -1,0 +1,22 @@
+id: grp.homs.preimage-of-normal-subgroup
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (preimages of normal subgroups are normal).** If $f\colon G\to H$ is a homomorphism and $L\trianglelefteq H$, then $f^{-1}(L)\trianglelefteq G$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 140
+  last: 143
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.preimage-of-subgroup
+  reason: Isolates the conclusion of Part 2 under the extra assumption of normality in the codomain.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: interpret
+  reason: Read the preimage as the set of domain elements whose images belong to the specified subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read which group contains the normal subgroup before and after the pullback.

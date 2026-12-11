@@ -1,0 +1,22 @@
+id: grp.homs.triangle-corner-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (the triangle's corner action identifies $D_3$ with $S_3$).** Label the corners of an equilateral triangle $1,2,3$. Let $r$ be the rotation acting as $(1\,2\,3)$ and let $s$ be the reflection fixing corner $1$ and swapping corners $2$ and $3$. Then the map from the symmetry group $D_3$ to $S_3$ taking each symmetry to its permutation of the corners is an isomorphism. On a normal form $s^i r^k$ it has value $(2\,3)^i(1\,2\,3)^k$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 171
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.d3-is-s3
+  reason: Isolates the triangle case and its explicit formula on dihedral normal forms in Part 1.
+requires:
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Identify the polygon symmetries and the rotation and reflection in the normal form.
+- atom: grp.permutations.symmetric-group
+  capability: interpret
+  reason: Read the displayed cycles as the induced permutations of three labelled corners.

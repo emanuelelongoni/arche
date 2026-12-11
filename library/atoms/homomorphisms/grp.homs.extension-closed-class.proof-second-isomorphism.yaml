@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.homs.second-isomorphism]].'
-legacy_target: grp.homs.extension-closed-class
+proves: grp.homs.extension-closed-class
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use normality of N in the product and identify the quotient of that product by N with a quotient
+    of H to apply extension closure.

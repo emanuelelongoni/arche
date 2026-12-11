@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.homs.preimage-of-subgroup
+proves: grp.homs.preimage-of-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.foundations.subgroup
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Verify the identity, product and inverse conditions for the preimage.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Carry identities, inverses and conjugates through the map when testing membership in the preimage.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep the image of each conjugate inside the normal subgroup in the codomain and deduce normality
+    in the domain.

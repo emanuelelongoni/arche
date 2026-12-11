@@ -1,0 +1,25 @@
+id: grp.homs.central-quotient-is-inner-automorphisms
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (the central quotient is the inner automorphism group).** Let $G$ be a group and let $c_g$ denote conjugation by $g$. The rule $gZ(G)\mapsto c_g$ is a well-defined isomorphism from $G/Z(G)$ to $\operatorname{Inn}(G)$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 163
+  last: 164
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.inner-automorphisms
+  reason: Isolates the explicit central quotient isomorphism in Part 3.
+requires:
+- atom: grp.homs.inner-automorphism
+  capability: interpret
+  reason: Identify the inner automorphism group by its conjugations.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the central subgroup used to build the quotient.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Read a coset of the centre as a single element of the quotient domain.

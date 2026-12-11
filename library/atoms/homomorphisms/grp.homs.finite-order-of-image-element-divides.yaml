@@ -1,0 +1,22 @@
+id: grp.homs.finite-order-of-image-element-divides
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (a homomorphism sends an element of finite order to an element of dividing order).** Let $f\colon G\to H$ be a homomorphism and let $a\in G$ have finite order $n$. Then $f(a)$ has finite order dividing $n$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 167
+  last: 169
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.order-of-image-element
+  reason: Isolates the finite-order divisibility clause for an arbitrary homomorphism in Part 1.
+requires:
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Distinguish the domain element from its image under the group map.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Compare the two finite orders by divisibility.

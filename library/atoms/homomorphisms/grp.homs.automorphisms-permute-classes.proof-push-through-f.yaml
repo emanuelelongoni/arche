@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
 - atom: grp.homs.isomorphism-invariants
   citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.homs.automorphisms-permute-classes
+proves: grp.homs.automorphisms-permute-classes
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.isomorphism-invariants
@@ -30,3 +31,14 @@ annotations:
   - '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Use preservation of element order and of the centre for the automorphism and its inverse.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move the product and inverse through the automorphism to identify the conjugacy class of the image
+    with the image of the class.
+- atom: grp.actions.conjugacy-class
+  capability: interpret
+  reason: Recognise that a conjugate belongs to the same class and that conjugate elements have equal classes.

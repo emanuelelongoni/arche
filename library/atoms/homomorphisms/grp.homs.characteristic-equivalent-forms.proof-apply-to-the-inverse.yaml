@@ -22,7 +22,8 @@ source:
 cited_uses:
 - atom: grp.homs.automorphism-group
   citation: '[[grp.homs.automorphism-group]].'
-legacy_target: grp.homs.characteristic-equivalent-forms
+proves: grp.homs.characteristic-equivalent-forms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.false-invariant-means-fixed
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.homs.automorphism-group]].'
   packaging:
   - Direct; a cycle of three implications.
+requires:
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Apply the invariant-subgroup condition to the inverse automorphism to obtain the reverse inclusion.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Test that the restriction is a homomorphism and bijection from the subgroup to itself.

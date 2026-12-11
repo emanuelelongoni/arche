@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.kernel-image-subgroups
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.homs.inner-automorphisms
+proves: grp.homs.inner-automorphisms
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
@@ -47,3 +48,22 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Identify the inner automorphisms as the image of the conjugation homomorphism with kernel the centre.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Deduce that the inner automorphisms form a subgroup of the full automorphism group.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move the product and inverse through an automorphism when conjugating an inner automorphism by it.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conclude normality after showing that the conjugates of all inner automorphisms remain inner.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the centre with the inner automorphisms via the map induced by conjugation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Read the finite order of the quotient as the ratio of the two orders.

@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.preimage-of-subgroup
   citation: '[[grp.homs.kernel-normal]] (parts 1 and 3), [[grp.homs.image-preimage-set-rules]], [[grp.homs.image-of-normal-subgroup]],
     [[grp.homs.preimage-of-subgroup]].'
-legacy_target: grp.homs.image-preimage-formulas
+proves: grp.homs.image-preimage-formulas
+scope_review: reconciled
 references:
 - grp.homs.image-of-normal-subgroup
 - grp.homs.image-preimage-set-rules
@@ -43,3 +44,20 @@ annotations:
     [[grp.homs.preimage-of-subgroup]].'
   packaging:
   - Direct. One idea, that $f(x) = f(a)$ iff $x \in aK$; the four parts are that idea read four ways.
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Replace each fibre by its left or right kernel coset to compute the preimage of an image.
+- atom: grp.homs.image-preimage-set-rules
+  capability: apply
+  reason: Compute the image of the preimage of a subset of the codomain by intersecting with the image.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Force a subset with subgroup preimage to contain the target identity and hence to have the kernel
+    in its preimage.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Know the subgroup image used to express the saturated subgroup and its enlargement by the kernel.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Recognise the preimage of that subgroup image as a subgroup when proving minimality.

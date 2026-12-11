@@ -1,0 +1,22 @@
+id: grp.homs.isomorphism-preserves-element-orders
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (isomorphisms preserve element orders).** Let $f\colon G\to H$ be an isomorphism. For every $a\in G$, the orders of $a$ and $f(a)$ are equal, including when both are infinite. For each positive integer $n$, $f$ restricts to a bijection between the sets of elements of order $n$ in $G$ and $H$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 159
+  last: 162
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.isomorphism-invariants
+  reason: Isolates preservation of individual orders and the bijections on sets of fixed order in Part 2.
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: interpret
+  reason: Read the map as a bijective group homomorphism.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Distinguish finite and infinite orders and identify the sets at each fixed order.

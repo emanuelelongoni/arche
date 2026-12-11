@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
 - atom: grp.homs.inverse-of-isomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.homs.isomorphism-invariants
+proves: grp.homs.isomorphism-preserves-element-orders
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.homs.homomorphism
@@ -31,3 +32,14 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct, with the infinite case by contradiction.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Read the divisibility relation from a vanishing power and detect infinite order by the absence of
+    such a power.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Push a vanishing power through the isomorphism and through its inverse.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse as a homomorphism to obtain divisibility in the reverse direction.

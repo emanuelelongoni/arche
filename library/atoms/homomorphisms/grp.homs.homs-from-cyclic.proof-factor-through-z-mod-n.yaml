@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.eg-cyclic-groups-as-quotients-of-z]]
     (for the isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
-legacy_target: grp.homs.homs-from-cyclic
+proves: grp.homs.homs-from-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.foundations.laws-of-exponents
@@ -59,3 +60,26 @@ annotations:
     isomorphism $\bar\theta$), [[grp.foundations.laws-of-exponents]], [[grp.homs.hom-preserves-structure]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Make the power map on the integers multiplicative and show that it kills all multiples of the finite
+    order when it kills that order.
+- atom: grp.homs.eg-cyclic-groups-as-quotients-of-z
+  capability: apply
+  reason: Use the explicit isomorphism sending the integer exponent coset to the corresponding power of the
+    source generator.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the power map through the integer quotient because its kernel contains the defining subgroup.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse of the exponent-coset isomorphism to turn a source group element into its exponent
+    coset by a homomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Derive necessity from the vanishing power in the finite cyclic group and force the value on all generator
+    powers for uniqueness.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Identify the vanishing power condition with divisibility of the image element order.

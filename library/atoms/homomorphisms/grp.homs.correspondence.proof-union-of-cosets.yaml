@@ -63,7 +63,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]], [[grp.cosets.lagrange]] (for
     the finite form of part 4), [[grp.foundations.generated-subgroup]], [[grp.homs.third-isomorphism]]
     for the last clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
-legacy_target: grp.homs.correspondence
+proves: grp.homs.correspondence
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.lagrange
@@ -79,3 +80,25 @@ annotations:
     clause; not [[grp.homs.image-preimage-formulas]], and not [[grp.homs.order-iso-preserves-bounds]].'
   packaging:
   - Direct, clause by clause; parts 1 and 2 by exhibiting the inverse map.
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Use the partition into cosets to convert membership in a union of cosets to membership of the element's
+    coset in the original family.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Translate products, inverses and conjugates between elements and their cosets in the subgroup and
+    normality checks.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Represent an element of the join by a word so that its coset is a word in the image subgroups.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate coset equality into membership of the representative quotient when constructing the index
+    bijection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Convert the finite indices and quotient sizes to ratios.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify the relative quotient after testing normality in both directions.

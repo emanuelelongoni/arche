@@ -85,7 +85,8 @@ cited_uses:
     [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
     [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.homs.correspondence-for-surjections
+proves: grp.homs.correspondence-for-surjections
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.lagrange
@@ -105,3 +106,41 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: two maps, each composite computed; then each further clause from $(\ast)$.'
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Show that subgroup images are subgroups and that the image of a relatively normal subgroup is normal
+    under the restricted surjection.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Know that preimages contain the kernel and that preimages of normal subgroups are normal under the
+    restricted map.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Reduce the two composites to adjoining the kernel and intersecting with the image, both of which
+    leave the subgroups unchanged here.
+- atom: grp.homs.image-preimage-set-rules
+  capability: apply
+  reason: Use preservation of inclusion by both maps to establish the lattice isomorphism.
+- atom: grp.homs.order-iso-preserves-bounds
+  capability: apply
+  reason: Transport intersections and generated joins along the established lattice isomorphism.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Show that the map between left cosets identifies precisely equal cosets on both sides, using kernel
+    saturation of the subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Write the image of a representative quotient as the quotient of the images in the coset argument.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Compose with the projection onto the quotient by the image subgroup and read off its kernel.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Know that the restricted map followed by the quotient projection is a surjective homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the restricted composite's kernel with the quotient of the subgroup image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Read the finite cardinality of an image subgroup from the index of the kernel.

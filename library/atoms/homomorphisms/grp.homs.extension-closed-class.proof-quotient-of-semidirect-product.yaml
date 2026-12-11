@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
     [[grp.homs.second-isomorphism]] (part 1 only).'
-legacy_target: grp.homs.extension-closed-class
+proves: grp.homs.extension-closed-class
+scope_review: reconciled
 references:
 - grp.homs.conjugation-automorphism
 - grp.homs.first-isomorphism
@@ -47,3 +48,20 @@ annotations:
     [[grp.homs.second-isomorphism]] (part 1 only).'
   packaging:
   - 'Direct: a construction, then a surjection.'
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation by each element of H to an automorphism of the normal subgroup N.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Build the semidirect product for this action and use its multiplication formula for the map to G.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Apply normality to the kernel of the semidirect product projection onto H.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient of the semidirect product by N with H and its quotient by the multiplication
+    map's kernel with the image NH.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Interchange the factors in the product set to identify the image NH with HN.

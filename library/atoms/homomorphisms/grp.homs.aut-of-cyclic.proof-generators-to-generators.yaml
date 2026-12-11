@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.homs-from-cyclic
   citation: '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
     [[grp.foundations.generators-of-cyclic]].'
-legacy_target: grp.homs.aut-of-cyclic
+proves: grp.homs.aut-of-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.generators-of-cyclic
 - grp.homs.determined-on-generators
@@ -44,3 +45,22 @@ annotations:
   packaging:
   - 'Direct: an explicit bijection with the set of generators, then a check that it turns composition
     into multiplication.'
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Show an automorphism carries a generator to a generator and compute the generator image of a composite.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Compare two endomorphisms on the chosen generator to identify them.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Construct a map sending the generator to any specified generator in the finite and infinite cases.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: Use that the power maps are endomorphisms when identifying them by generator images.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Recognise generators in the finite case by coprimality of the exponent.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify the target of the map assigning the exponent class as the unit group.

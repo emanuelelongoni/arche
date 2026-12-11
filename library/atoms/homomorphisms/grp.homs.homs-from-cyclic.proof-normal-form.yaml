@@ -36,7 +36,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.distinct-powers]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.order-of-element]] (for necessity, that $h^n = e$ means the order of $h$ divides
     $n$).'
-legacy_target: grp.homs.homs-from-cyclic
+proves: grp.homs.homs-from-finite-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.laws-of-exponents
@@ -49,3 +50,17 @@ annotations:
     $n$).'
   packaging:
   - Direct; a case split on whether a carry occurs.
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Give each domain element its unique representative exponent in the finite range.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Check the product rule both when exponents can be added directly and when their sum must be reduced
+    by the order.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Obtain the necessary vanishing power and force all map values from the generator image.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Convert the vanishing power condition to divisibility of the order of the image.

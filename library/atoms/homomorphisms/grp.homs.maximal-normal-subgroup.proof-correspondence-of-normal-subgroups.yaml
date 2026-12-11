@@ -22,7 +22,8 @@ source:
 cited_uses:
 - atom: grp.homs.correspondence
   citation: '[[grp.homs.correspondence]] (parts 2 and 5).'
-legacy_target: grp.homs.maximal-normal-subgroup
+proves: grp.homs.maximal-normal-subgroup
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.order.maximal-normal-subgroup-exists
@@ -31,3 +32,11 @@ annotations:
   - '[[grp.homs.correspondence]] (parts 2 and 5).'
   packaging:
   - 'Part 1: a chain of equivalences. Part 2: an extremal choice, then a contradiction.'
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Transfer the interval of normal subgroups above M to the normal subgroup lattice of the quotient
+    while preserving both strict inequalities.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Identify simplicity as nontriviality with no normal subgroup strictly between the two extremal subgroups.

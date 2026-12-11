@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
-legacy_target: grp.homs.fibres-of-homomorphism
+proves: grp.homs.fibres-of-homomorphism
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.homs.hom-preserves-structure
@@ -32,3 +33,12 @@ annotations:
   - '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Replace the inverse of an image by the image of the inverse when turning equality of image values
+    into a kernel condition.
+- atom: grp.cosets.coset
+  capability: interpret
+  reason: Recognise the conditions on the left and right quotients as membership in the left and right cosets
+    respectively.

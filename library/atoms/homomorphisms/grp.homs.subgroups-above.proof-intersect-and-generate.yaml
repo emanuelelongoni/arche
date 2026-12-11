@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
 - atom: grp.order.subgroup-lattice
   citation: '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
-legacy_target: grp.homs.subgroups-above
+proves: grp.homs.subgroups-above-complete-lattice
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.order.complete-lattice
@@ -33,3 +34,18 @@ annotations:
   - '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.subgroups-above
+  capability: interpret
+  reason: Use containment of N as the membership condition for the subgroup interval and identify its top and
+    bottom.
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: Use closure of the subgroup lattice under intersections to obtain a candidate meet in the interval.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use the least subgroup containing the union to obtain the join of a nonempty family.
+- atom: grp.order.complete-lattice
+  capability: interpret
+  reason: Recognise the constructed meets and joins, including those for the empty family, as the completeness
+    condition.

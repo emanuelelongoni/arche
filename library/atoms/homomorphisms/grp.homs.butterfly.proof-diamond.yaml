@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
     [[grp.homs.isomorphism-equivalence]].'
-legacy_target: grp.homs.butterfly
+proves: grp.homs.butterfly
+scope_review: reconciled
 references:
 - grp.homs.butterfly-body-meets-wings
 - grp.homs.butterfly-normality
@@ -39,3 +40,19 @@ annotations:
     [[grp.homs.isomorphism-equivalence]].'
   packaging:
   - 'Direct: one theorem applied twice, the second time by symmetry.'
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Identify the wing quotients as quotients by normal subgroups and verify that C lies in each wing.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: apply
+  reason: Identify the product and intersection in each diamond with its wing and the common body subgroup.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Apply the diamond isomorphism to C with the bottom wing subgroup on each side.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Invert the first body-to-wing isomorphism to obtain the prescribed map from the left wing.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the left inverse with the right body-to-wing isomorphism.

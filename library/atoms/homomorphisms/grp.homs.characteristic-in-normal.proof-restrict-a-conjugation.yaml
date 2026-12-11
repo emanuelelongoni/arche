@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.homs.conjugation-automorphism
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.homs.characteristic-in-normal
+proves: grp.homs.characteristic-in-normal
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.characteristic-equivalent-forms
@@ -29,3 +30,15 @@ annotations:
   - '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use each ambient conjugation as an automorphism whose restriction preserves the product.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use invariance of the middle subgroup under ambient conjugation to make the restriction bijective,
+    then test normality of the smaller subgroup.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Use invariance of the smaller subgroup under all automorphisms of the middle subgroup to fix it under
+    the restriction.

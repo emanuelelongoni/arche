@@ -68,7 +68,8 @@ cited_uses:
     [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
     [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
     (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
-legacy_target: grp.homs.correspondence-for-surjections
+proves: grp.homs.correspondence-for-surjections
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.lagrange
@@ -89,3 +90,37 @@ annotations:
   packaging:
   - 'Direct: a composite of two order isomorphisms, then each clause carried across the isomorphism $\bar
     f$.'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Factor the surjection through the quotient as an isomorphism and apply it again to the restricted
+    map followed by a projection.
+- atom: grp.homs.correspondence.proof-union-of-cosets
+  capability: apply
+  reason: Use the correspondence for quotients established directly from the partition into cosets, including
+    its index and relative quotient conclusions.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Carry the subgroup lattice of the quotient to that of the codomain along the induced isomorphism.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Apply the inverse of the restricted isomorphism to transport normality back to the quotient.
+- atom: grp.homs.order-iso-preserves-bounds
+  capability: apply
+  reason: Use the lattice isomorphism to preserve intersections and generated joins.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Compare left coset equality across the restricted isomorphism to transfer the index.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Transport relative normality through the induced isomorphism and its inverse.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Compose the restricted isomorphism with the projection by the image subgroup to establish the quotient
+    map.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Use the restricted isomorphism followed by a quotient projection as a surjective homomorphism.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Express the finite index of the kernel in a subgroup as a ratio of orders.

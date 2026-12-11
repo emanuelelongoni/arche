@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.foundations.intersection-of-subgroups
   citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
     [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
-legacy_target: grp.homs.butterfly-normality
+proves: grp.homs.butterfly-normality
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.cosets.normal-subgroup
@@ -53,3 +54,19 @@ annotations:
     [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
   packaging:
   - Direct; part 4 by symmetry.
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: interpret
+  reason: Identify each wing or body subgroup in terms of the two normal inclusions.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Treat the two intersected factors inside C as subgroups before checking their normality.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Multiply the two normal factors of C in either order to obtain the normal body subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Use normality of A0 in A to recognise both products with subgroups of C as subgroups.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Use the subgroup of conjugators preserving the smaller wing subgroup to combine the two factor checks.

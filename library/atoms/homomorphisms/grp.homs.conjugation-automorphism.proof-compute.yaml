@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
     and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
-legacy_target: grp.homs.conjugation-automorphism
+proves: grp.homs.conjugation-automorphism
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.conjugation-preserves-structure
@@ -47,3 +48,13 @@ annotations:
     for the group in which $c$ takes its values.'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Rewrite the reversed inverse factors as the inverse of the product when composing two conjugations.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Identify the product in the codomain of the conjugation homomorphism as composition.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Recognise that an element with identity conjugation commutes with every element.

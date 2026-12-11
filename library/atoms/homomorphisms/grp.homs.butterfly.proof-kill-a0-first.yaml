@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.homs.butterfly-normality]] (part 1 only), [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
     [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.correspondence-for-surjections]],
     [[grp.homs.isomorphism-equivalence]].'
-legacy_target: grp.homs.butterfly
+proves: grp.homs.butterfly
+scope_review: reconciled
 references:
 - grp.homs.butterfly-normality
 - grp.homs.canonical-projection
@@ -67,3 +68,29 @@ annotations:
     [[grp.homs.isomorphism-equivalence]].'
   packaging:
   - 'Direct: transport to a quotient and back.'
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Use the normality of the small intersections inside C when passing to their images.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Project away A0 and B0 and compute the kernels of the restrictions to C and to each wing.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Compute the wing subgroups and the body subgroup by pulling back their images, and use surjectivity
+    to identify the image of the preimage.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Recognise the computed preimages as subgroups above the relevant kernels.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Deduce normality of the small image inside the image of C.
+- atom: grp.homs.correspondence-for-surjections
+  capability: apply
+  reason: Identify each wing quotient and body quotient with a quotient of the images and read off the maps.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse of the wing isomorphism to send an image coset back to its wing coset.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the isomorphisms through the common image quotient to obtain the indicated maps.

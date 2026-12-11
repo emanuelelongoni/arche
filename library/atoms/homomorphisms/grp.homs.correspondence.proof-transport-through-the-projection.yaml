@@ -75,7 +75,8 @@ cited_uses:
     Proof A), [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]],
     [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]], [[grp.homs.image-of-normal-subgroup]],
     [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
-legacy_target: grp.homs.correspondence
+proves: grp.homs.correspondence
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.lagrange
@@ -95,3 +96,40 @@ annotations:
     [[grp.homs.preimage-of-subgroup]], [[grp.homs.third-isomorphism]].'
   packaging:
   - Direct, clause by clause.
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the projection and its restriction to an intermediate subgroup as surjections with kernel N.
+- atom: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+  capability: apply
+  reason: Specialise the correspondence obtained from the two image-preimage formulas to the quotient projection.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify the preimage of a family of quotient elements with the union of the corresponding disjoint
+    cosets.
+- atom: grp.homs.order-iso-preserves-bounds
+  capability: apply
+  reason: Transport subgroup intersections and generated joins across the lattice isomorphism.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Verify that the explicit representative rule for the index bijection is well defined and injective.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the representative quotient in the quotient group and interpret its size as the corresponding
+    index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Express the three finite indices and quotient sizes as ratios of group orders.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Restrict normality of N in G to each intermediate subgroup K when forming K/N.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Pass relative normality to the image under the restricted projection.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Recover relative normality from normality of the image under the restricted projection.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Use the relative quotient-of-a-quotient isomorphism to identify the two quotients by the corresponding
+    normal subgroups.

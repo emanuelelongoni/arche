@@ -6,9 +6,9 @@ body: '**Comparing the two proofs.** Proof A uses that $f$ maps $P$ to itself, s
   with itself; it never looks at the order beyond the fact that composites of order-preserving maps are
   order-preserving, so it works for any finite structure whose structure-preserving maps compose. Proof
   B never composes $f$ with itself; it compares numbers of comparable pairs, and so it covers bijections
-  between two different posets, where Proof A has nothing to iterate. Proof B also shows what goes wrong
-  for two different finite posets: $f$ is an isomorphism exactly when $Q$ has no more comparable pairs
-  than $P$. Both fail for infinite posets, at the place where finiteness enters: in Proof A the permutation
+  between different finite posets with equal numbers of ordered pairs $x \le y$. Conversely, an order
+  isomorphism induces a bijection of those sets of pairs. For arbitrary infinite posets, each argument
+  can fail where finiteness is used: in Proof A the permutation
   may have infinite order, and in Proof B an injective map of an infinite set into itself may miss something
   ([[grp.order.false-monotone-self-bijection-infinite]]). The same two ideas prove that a non-empty finite
   subset of a group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]): the
@@ -18,7 +18,7 @@ source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 322
   last: 335
-source_proof_group:
+compares:
 - grp.order.finite-monotone-bijection.proof-inverse-is-a-power
 - grp.order.finite-monotone-bijection.proof-count-comparable-pairs
 references:

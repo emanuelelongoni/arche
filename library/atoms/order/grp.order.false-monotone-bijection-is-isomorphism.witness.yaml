@@ -5,11 +5,11 @@ status: draft
 body: |-
   Let $X = \lbrace p, q \rbrace$, first ordered by equality alone (an antichain), then with $p < q$ (a chain). The identity map from the antichain to the chain is a bijection and preserves the order, since the only relations of the antichain, $p \le p$ and $q \le q$, hold in the chain. Its inverse does not: $p \le q$ in the chain and not in the antichain.
 
-  *Where the argument fails.* For groups, the product of two elements of $H$ is the image of a product in $G$, because every element of $H$ is an image. For orders, the relations of $Q$ need not be images of relations of $P$: $Q$ may have more comparable pairs. For finite posets this is exactly what goes wrong, by Proof B of [[grp.order.finite-monotone-bijection]]: an order-preserving bijection is an isomorphism iff the two posets have equally many comparable pairs. Dropping the hypothesis that the codomain is the domain itself loses this count. The failure cannot happen when $P$ is a chain: if $f$ is order-preserving and injective, $P$ is total and $f(x) \le f(y)$, then $x \le y$, for otherwise $y < x$ would give $f(y) \le f(x)$, hence $f(x) = f(y)$ and $x = y$, a contradiction.
+  *Where the argument fails.* For groups, the product of two elements of $H$ is the image of a product in $G$, because every element of $H$ is an image. For orders, the relations of $Q$ need not be images of relations of $P$: $Q$ may have more comparable pairs. For finite posets, equality of the numbers of ordered pairs $x \le y$ guarantees that an order-preserving bijection is an isomorphism ([[grp.order.finite-monotone-bijection-equal-relation-sizes]]). Conversely, an order isomorphism induces a bijection between the two sets of ordered pairs $x \le y$. The count can differ between two posets even when their underlying sets have the same size. The failure cannot happen when $P$ is a chain: if $f$ is order-preserving and injective, $P$ is total and $f(x) \le f(y)$, then $x \le y$, for otherwise $y < x$ would give $f(y) \le f(x)$, hence $f(x) = f(y)$ and $x = y$, a contradiction.
 source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 436
   last: 444
 refutes: grp.order.false-monotone-bijection-is-isomorphism
 references:
-- grp.order.finite-monotone-bijection
+- grp.order.finite-monotone-bijection-equal-relation-sizes

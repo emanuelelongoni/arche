@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* $f$ sends the finite set of comparable pairs of $P$ injectively into that of $Q$. When the two sets have the same size the map is onto, so every comparable pair of values comes from a comparable pair.
 
-  This proves the general statement; the first statement is the case $Q = P$. Let $R_P = \lbrace (x, y) \in P \times P : x \le y \rbrace$ and $R_Q$ likewise. Both are finite, and $|R_P| = |R_Q|$ by hypothesis. Define $F(x, y) = (f(x), f(y))$. Because $f$ is order-preserving, $F$ maps $R_P$ into $R_Q$. Because $f$ is injective, so is $F$: $F(x, y) = F(x', y')$ gives $f(x) = f(x')$ and $f(y) = f(y')$, so $x = x'$ and $y = y'$. An injective map between finite sets of the same size is surjective ([[grp.order.finite-injective-iff-surjective]]), so $F(R_P) = R_Q$.
+  Let $f$ be an order-preserving bijection between finite posets $P$ and $Q$ with equal relation sizes. Let $R_P = \lbrace (x, y) \in P \times P : x \le y \rbrace$ and $R_Q$ likewise. Both are finite, and $|R_P| = |R_Q|$ by hypothesis. Define $F(x, y) = (f(x), f(y))$. Because $f$ is order-preserving, $F$ maps $R_P$ into $R_Q$. Because $f$ is injective, so is $F$: $F(x, y) = F(x', y')$ gives $f(x) = f(x')$ and $f(y) = f(y')$, so $x = x'$ and $y = y'$. An injective map between finite sets of the same size is surjective ([[grp.order.finite-injective-iff-surjective]]), so $F(R_P) = R_Q$.
 
-  Now let $f(x) \le f(y)$. Then $(f(x), f(y)) \in R_Q = F(R_P)$, so $(f(x), f(y)) = (f(x'), f(y'))$ for some $x' \le y'$. Injectivity of $f$ gives $x' = x$ and $y' = y$, so $x \le y$. Thus $f$ reflects the order, and being a bijection that preserves it, it is an order isomorphism. $\blacksquare$
+  Now let $f(x) \le f(y)$. Then $(f(x), f(y)) \in R_Q = F(R_P)$, so $(f(x), f(y)) = (f(x'), f(y'))$ for some $x' \le y'$. Injectivity of $f$ gives $x' = x$ and $y' = y$, so $x \le y$. Thus $f$ reflects the order, and being a bijection that preserves it, it is an order isomorphism. Taking $Q = P$ gives the finite self-map theorem. $\blacksquare$
 source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 322
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.order.finite-injective-iff-surjective]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-isomorphism
   citation: '[[grp.order.finite-injective-iff-surjective]], [[grp.order.order-isomorphism]].'
-legacy_target: grp.order.finite-monotone-bijection
+proves: grp.order.finite-monotone-bijection-equal-relation-sizes
+scope_review: reconciled
 references:
 - grp.order.finite-injective-iff-surjective
 - grp.order.order-isomorphism
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.order.finite-injective-iff-surjective]], [[grp.order.order-isomorphism]].'
   packaging:
   - Direct; a count forces surjectivity.
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The induced injection of the two finite order relations is onto because they have equal size.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: An order isomorphism is a bijection that preserves and reflects the order.

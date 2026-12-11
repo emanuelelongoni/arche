@@ -1,0 +1,22 @@
+id: grp.order.finite-monotone-bijection-equal-relation-sizes
+kind: statement
+cluster: order
+status: draft
+body: If $P$ and $Q$ are finite posets with the same number of pairs $(x, y)$ satisfying $x \le y$, then
+  every order-preserving bijection from $P$ to $Q$ is an order isomorphism.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 234
+  last: 240
+references: []
+relations:
+- relation: generalises
+  target: grp.order.finite-monotone-bijection
+  reason: Taking Q equal to P makes the two relation sizes equal.
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Monotonicity is required of the given bijection.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The assertion concerns monotonicity of the inverse.

@@ -7,35 +7,47 @@ body: |-
 
   *Idea.* A permutation of a finite set has finite order $k$, so its inverse is its $(k-1)$-th power, and a composite of order-preserving maps is order-preserving.
 
-  The permutations of $P$ form a group under composition ([[grp.foundations.symmetric-group-of-set]]), and it is finite, with $|P|!$ elements. So the element $f$ has finite order $k \ge 1$ ([[grp.foundations.finite-group-finite-orders]]): $f^k = \mathrm{id}_P$, where $f^j$ is the composite of $j$ copies of $f$ and $f^0 = \mathrm{id}_P$. Then $f \circ f^{k-1} = f^k = \mathrm{id}_P = f^{k-1} \circ f$, so $f^{-1} = f^{k-1}$. If $k = 1$ this is the identity; otherwise it is a composite of $k - 1$ order-preserving maps. Either way it is order-preserving ([[grp.order.order-preserving-map]]). So $f$ is order-preserving with an order-preserving two-sided inverse, and by (c) of [[grp.order.order-isomorphism]] it is an automorphism. $\blacksquare$
-
-  The group can be avoided: the maps $f, f^2, f^3, \dots$ all lie in the finite set of maps $P \to P$, so $f^i = f^j$ for some $i < j$, and composing with the inverse of $f^i$ gives $f^{j-i} = \mathrm{id}_P$.
+  The permutations of $P$ form a group under composition ([[grp.permutations.symmetric-group]]), and this group is finite because there are only finitely many functions from the finite set $P$ to itself. So the element $f$ has finite order $k \ge 1$ ([[grp.foundations.finite-group-is-torsion]]): $f^k = \mathrm{id}_P$, where $f^j$ is the composite of $j$ copies of $f$ and $f^0 = \mathrm{id}_P$. Then $f \circ f^{k-1} = f^k = \mathrm{id}_P = f^{k-1} \circ f$, so $f^{-1} = f^{k-1}$. If $k = 1$ this is the identity; otherwise it is a composite of $k - 1$ order-preserving maps. Either way it is order-preserving ([[grp.order.order-preserving-map]]). So $f$ is order-preserving with an order-preserving two-sided inverse, and by (c) of [[grp.order.order-isomorphism]] it is an automorphism. $\blacksquare$
 source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 310
   last: 321
 cited_uses:
-- atom: grp.foundations.finite-group-finite-orders
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]],
+- atom: grp.foundations.finite-group-is-torsion
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
     [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
-- atom: grp.foundations.symmetric-group-of-set
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]],
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
     [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-isomorphism
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]],
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
     [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
 - atom: grp.order.order-preserving-map
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]],
+  citation: '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]],
     [[grp.order.order-preserving-map]], [[grp.order.order-isomorphism]].'
-legacy_target: grp.order.finite-monotone-bijection
+proves: grp.order.finite-monotone-bijection
+scope_review: reconciled
 references:
-- grp.foundations.finite-group-finite-orders
-- grp.foundations.symmetric-group-of-set
+- grp.foundations.finite-group-is-torsion
+- grp.permutations.symmetric-group
 - grp.order.order-isomorphism
 - grp.order.order-preserving-map
 annotations:
   uses_note:
-  - '[[grp.foundations.symmetric-group-of-set]], [[grp.foundations.finite-group-finite-orders]], [[grp.order.order-preserving-map]],
+  - '[[grp.permutations.symmetric-group]], [[grp.foundations.finite-group-is-torsion]], [[grp.order.order-preserving-map]],
     [[grp.order.order-isomorphism]].'
   packaging:
-  - Direct.
+  - Direct. The source also derives a positive power equal to the identity directly by applying the pigeonhole principle to powers of the permutation.
+requires:
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Finiteness of the symmetric group gives a positive power of the permutation equal to the identity.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The bijection is an element of the permutation group of its domain.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Composites of monotone self-maps and the identity are monotone.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Criterion (c) turns monotonicity of the self-map and its inverse into an automorphism.

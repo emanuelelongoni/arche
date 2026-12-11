@@ -40,3 +40,16 @@ annotations:
   packaging:
   - 'Direct: the subgroup test.'
 proves: grp.homs.automorphism-group-closed-under-group-operations
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: interpret
+  reason: Use composition of bijections as the operation in the ambient group.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Check that automorphisms contain the identity map and are closed under composition and inverse.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Know that the composite of two automorphisms preserves the group operation.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Know that the inverse bijection of an automorphism preserves the group operation.

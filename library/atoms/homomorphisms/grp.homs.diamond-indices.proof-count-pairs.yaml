@@ -18,6 +18,8 @@ cited_uses:
 - atom: grp.cosets.product-fibres
   citation: '[[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].'
 legacy_target: grp.homs.diamond-indices
+scope_review: Proves the finite product formula and the finite equality of indices when HK is a subgroup.
+  The proof does not construct the general coset bijection or address infinite indices.
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-fibres
@@ -26,3 +28,7 @@ annotations:
   - '[[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; a double count.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Convert the finite cardinality formula to the equality of the two indices when HK is a subgroup.

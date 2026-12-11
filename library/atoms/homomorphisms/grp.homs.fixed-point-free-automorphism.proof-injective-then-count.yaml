@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.inversion-automorphism]], [[grp.foundations.even-order-involution]].'
 - atom: grp.homs.inversion-automorphism
   citation: '[[grp.homs.inversion-automorphism]], [[grp.foundations.even-order-involution]].'
-legacy_target: grp.homs.fixed-point-free-automorphism
+proves: grp.homs.fixed-point-free-automorphism
+scope_review: reconciled
 references:
 - grp.foundations.even-order-involution
 - grp.homs.inversion-automorphism
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.homs.inversion-automorphism]], [[grp.foundations.even-order-involution]].'
   packaging:
   - Direct; part 1 is injective-plus-finite, part 2 a substitution.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Turn a collision into a fixed element and evaluate the automorphism on each expression as an inverse-times-image.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Infer abelianity when the involutory automorphism agrees with inversion.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Produce a nonidentity involution if the order is even, contradicting the fixed-point hypothesis.

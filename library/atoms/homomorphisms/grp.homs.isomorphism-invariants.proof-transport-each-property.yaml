@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.homs.inverse-of-isomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.foundations.order-of-element]],
     [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.homs.isomorphism-invariants
+proves: grp.homs.isomorphism-invariants
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.normal-subgroup
@@ -55,3 +56,24 @@ annotations:
     [[grp.cosets.centre]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, part by part; each converse by applying the forward direction to $f^{-1}$.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport powers, identities and inverses in the arguments for orders, generators, subgroup closure
+    and squares.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Transport abelianity, cyclicity, centrality and normality in the reverse direction.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Read orders from the vanishing exponents that agree on both sides of the isomorphism.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Test centrality against all target elements by writing each as the image of a source element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use invariance under conjugation to show that subgroup images are normal exactly when the original
+    subgroups are.
+- atom: grp.cosets.index
+  capability: interpret
+  reason: Read equality of indices from the bijection on left cosets induced by the isomorphism.

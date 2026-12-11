@@ -38,6 +38,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.zoo.dn]], [[grp.homs.homomorphism]].'
 legacy_target: grp.homs.d3-is-s3
+scope_review: Proves the explicit corner isomorphism for the triangle in Part 1. Its enumeration concerns
+  the six elements of the triangle group.
 references:
 - grp.homs.homomorphism
 - grp.zoo.dn
@@ -46,3 +48,11 @@ annotations:
   - '[[grp.zoo.dn]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit map, checked on a normal form.'
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use unique dihedral normal forms and the reflection relation to derive the product formula.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use preservation of identity and inverses when checking closure of the agreement subgroup for the
+    two corner maps.

@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
     [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
-legacy_target: grp.homs.complement-copies-quotient
+proves: grp.homs.complement-copies-quotient
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.homs.diamond-indices
@@ -41,3 +42,17 @@ annotations:
     [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Identify the restriction from H with image HK/K and kernel the trivial intersection.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce that the restriction is injective and hence an isomorphism onto HK/K.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Recognise the inverse of that isomorphism as an isomorphism sending a coset to its H representative.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify intersecting cosets and translate a representative belonging to a coset into equality of
+    the two cosets.

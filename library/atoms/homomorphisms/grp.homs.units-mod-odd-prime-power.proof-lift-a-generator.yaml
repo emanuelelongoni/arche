@@ -37,6 +37,8 @@ cited_uses:
   citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
     [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
 legacy_target: grp.homs.units-mod-odd-prime-power
+scope_review: Proves cyclicity and both lifting claims in Parts 1 and 3. It does not give the product
+  construction of Part 2 for an arbitrary starting primitive root.
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.fermat-euler
@@ -50,3 +52,24 @@ annotations:
     [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Direct; the lifting from $p^2$ to every $p^e$ is carried by the induction inside [[grp.homs.powers-near-one]].
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Write the (p−1)-th power of a primitive root as one plus a multiple of p.
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: Find the order of that power modulo successive prime powers when the multiple of p has exact valuation
+    one.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: Use the reduction map modulo p to show that p−1 divides the order of the lift.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Recover the order of the lift from the order of its (p−1)-th power.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Start the construction with a generator of the nonzero elements of the prime field.
+- atom: grp.cosets.euler-phi
+  capability: apply
+  reason: Compare the recovered order with the full order of the prime-power unit group to conclude that the
+    lift generates it.

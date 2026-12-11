@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.homs.inversion-automorphism
   citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
     [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
-legacy_target: grp.homs.aut-of-cyclic
+proves: grp.homs.aut-of-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.order-of-element-divides
 - grp.foundations.units-mod-n-form-a-group
@@ -54,3 +55,24 @@ annotations:
     [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
   packaging:
   - Direct; part 1 by exhibiting the inverse in one direction and a kernel element in the other.
+requires:
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: Use the classification and composition rule of finite cyclic endomorphisms as the starting point
+    for selecting automorphisms.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Use that each element is killed by the group order so that power maps depend only on the exponent
+    modulo that order.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use the classes coprime to n as the domain group and its multiplication in the isomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Exclude an exponent with a common factor by exhibiting a nontrivial kernel element.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Write every endomorphism of an infinite cyclic group as a power map.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Know inversion is an automorphism in the infinite cyclic case.

@@ -55,7 +55,8 @@ cited_uses:
     proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
     b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
     is normal.'
-legacy_target: grp.homs.first-isomorphism
+proves: grp.homs.first-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.foundations.transport-of-structure
@@ -75,3 +76,23 @@ annotations:
     is normal.'
   packaging:
   - 'Direct: transport of a group structure along a bijection.'
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Start with the image as a group whose operation can be transported to the set of fibres.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Compute the image of the inverse-times-element chosen when decomposing an arbitrary element of the
+    product fibre.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Use the bijection from image values to fibres to transport the group operation to the set of fibres.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Recognise the product of two fibres, after identifying them as kernel cosets, as the quotient product.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Use normality of the kernel and identify the nonempty fibres as kernel cosets.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Express the resulting factorisation and realise an arbitrary quotient as a projection image.

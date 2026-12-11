@@ -24,6 +24,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
 legacy_target: grp.homs.units-mod-power-of-two
+scope_review: Proves the exponent bound and noncyclicity for large powers of two in Part 3. It leaves
+  the complete list of square roots of one and the decomposition untreated.
 references:
 - grp.cosets.euler-phi
 - grp.foundations.order-of-element
@@ -32,3 +34,10 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
   packaging:
   - Induction on $k$, then contradiction with the existence of a generator.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Turn the vanishing power after repeated squaring into a divisibility bound on all element orders.
+- atom: grp.cosets.euler-phi
+  capability: apply
+  reason: Compare the exponent bound with the size of the unit group to rule out a generator.

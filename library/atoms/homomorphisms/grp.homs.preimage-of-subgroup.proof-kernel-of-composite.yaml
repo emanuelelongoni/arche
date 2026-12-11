@@ -24,6 +24,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
 legacy_target: grp.homs.preimage-of-subgroup
+scope_review: Establishes the normal-preimage result in Part 2 by computing the kernel of the composite.
+  Part 1 applies to arbitrary subgroups of the codomain.
 references:
 - grp.cosets.coset-equality
 - grp.homs.canonical-projection
@@ -33,3 +35,10 @@ annotations:
   - '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: the subgroup is exhibited as a kernel.'
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the projection with kernel the normal subgroup to build the composite homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Apply normality of kernels to the composite after identifying its kernel as the preimage.

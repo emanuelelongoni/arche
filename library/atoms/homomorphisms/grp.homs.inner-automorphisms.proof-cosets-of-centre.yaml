@@ -34,6 +34,8 @@ cited_uses:
 - atom: grp.homs.conjugation-automorphism
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
 legacy_target: grp.homs.inner-automorphisms
+scope_review: Proves the explicit isomorphism in Part 3 by comparing equality of conjugations with equality
+  of cosets of the centre.
 references:
 - grp.cosets.coset-equality
 - grp.cosets.quotient-group
@@ -43,3 +45,14 @@ annotations:
   - '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
   packaging:
   - 'Direct: an explicit bijection.'
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use composition, inversion and the centre as kernel to turn equality of conjugations into a kernel
+    condition.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate the kernel condition to equality of left cosets of the centre.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Check that the map from cosets of the centre preserves products.

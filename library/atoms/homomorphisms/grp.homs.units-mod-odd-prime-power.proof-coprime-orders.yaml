@@ -48,6 +48,8 @@ cited_uses:
     [[grp.foundations.order-of-power]], [[grp.homs.order-of-one-plus-p]], [[grp.foundations.commuting-coprime-orders]],
     [[grp.cosets.euler-phi]].'
 legacy_target: grp.homs.units-mod-odd-prime-power
+scope_review: Proves cyclicity and the coprime-order construction in Parts 1 and 2. The criterion for
+  lifting a primitive root in Part 3 is a separate argument.
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.euler-phi
@@ -63,3 +65,25 @@ annotations:
     [[grp.cosets.euler-phi]].'
   packaging:
   - 'Direct: a generator is constructed.'
+requires:
+- atom: grp.cosets.euler-phi
+  capability: apply
+  reason: Compute the order of the prime-power unit group by counting the residues coprime to p.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Choose a generator of the unit group modulo p as the starting element for reduction.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: Deduce the order of a primitive root modulo p divides the order of its lift.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the possible lift orders by divisibility into the order of the full unit group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Remove the p-part of the lift order by raising the lift to that power of p.
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: Supply a unit of order the full p-part of the group order.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Multiply the two commuting units of coprime orders to obtain a generator of the full group.

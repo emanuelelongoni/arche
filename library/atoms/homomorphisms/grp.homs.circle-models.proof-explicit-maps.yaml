@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.homs.isomorphism-equivalence
   citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
     [[grp.homs.isomorphism-equivalence]].'
-legacy_target: grp.homs.circle-models
+proves: grp.homs.circle-models
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.first-isomorphism
@@ -50,3 +51,20 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
   packaging:
   - 'Direct: explicit maps.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the coset sum in the domain of the exponential map.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Translate two equal additive cosets into representatives differing by an integer to check independence
+    of choice.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce injectivity of the exponential map from the identity being its only kernel coset.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the bijective exponential homomorphism to know its inverse also preserves the operations.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Compose the two explicit isomorphisms to identify an additive coset with its rotation matrix.

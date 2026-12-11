@@ -29,6 +29,9 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]].'
 legacy_target: grp.homs.homs-from-cyclic
+scope_review: Constructs a homomorphism for each admissible generator image in both the finite and infinite
+  cases. The single-valuedness check identifies the finite obstruction, while the proof treats a candidate
+  graph and leaves the theorem's uniqueness and exhaustion claims to the other argument.
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.order-of-element
@@ -44,3 +47,14 @@ relations:
   target: grp.order.well-defined-map
   reason: Both decide whether a rule defines a map by asking whether a relation (here the subgroup generated
     by (a, h) in a product) is single-valued, without choosing representatives.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Form the cyclic subgroup of pairs and multiply and invert its elements coordinatewise.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Determine the exponents giving the identity in the first coordinate in each order case.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Show that the vanishing of the image generator's order-th power is equivalent to vanishing at every
+    multiple of that exponent.

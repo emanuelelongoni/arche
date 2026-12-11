@@ -20,6 +20,8 @@ cited_uses:
 - atom: grp.homs.determined-on-generators
   citation: '[[grp.homs.determined-on-generators]], linear algebra over $\mathbb{F}_2$.'
 legacy_target: grp.homs.aut-of-v4
+scope_review: Proves the restriction isomorphism and hence that every permutation of the three nonzero
+  vectors extends uniquely. The separate assertion about inner automorphisms is omitted.
 references:
 - grp.homs.determined-on-generators
 annotations:
@@ -27,3 +29,14 @@ annotations:
   - '[[grp.homs.determined-on-generators]], linear algebra over $\mathbb{F}_2$.'
   packaging:
   - 'Direct: count, then compare sizes.'
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Use the model of the four-group as two-dimensional vectors with coordinatewise addition modulo two.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use additivity and preservation of zero to identify a group homomorphism with a linear map over the
+    two-element field.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Prove that fixing both basis vectors forces the automorphism to be the identity.

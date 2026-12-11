@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
 - atom: grp.products.direct-product
   citation: '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
-legacy_target: grp.homs.units-mod-n-decomposition
+proves: grp.homs.units-mod-n-decomposition
+scope_review: reconciled
 references:
 - grp.foundations.units-mod-n-form-a-group
 - grp.homs.injective-iff-trivial-kernel
@@ -39,3 +40,14 @@ annotations:
   - '[[grp.foundations.units-mod-n-form-a-group]], [[grp.products.direct-product]], [[grp.homs.injective-iff-trivial-kernel]].'
   packaging:
   - Direct; fact (i) by induction on $r$; surjectivity by comparing sizes.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use the coprimality criterion for units in the domain and codomain and recognise the identity residue
+    in the kernel check.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use multiplication component by component to show that reduction preserves products.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use the product divisibility condition to show that only the identity class lies in the kernel.

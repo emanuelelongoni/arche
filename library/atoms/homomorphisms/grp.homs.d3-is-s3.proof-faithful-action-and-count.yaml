@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
 - atom: grp.zoo.dn
   citation: '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
-legacy_target: grp.homs.d3-is-s3
+proves: grp.homs.d3-is-s3
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.homs.isomorphism-invariants
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
   packaging:
   - Direct; injectivity by the kernel, then a comparison of sizes.
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use the polygon action, the order of the dihedral group and the triangle normal form to evaluate
+    and count the corner permutations.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Convert the fact that a symmetry fixing every corner is the identity into injectivity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the image of the triangle normal form by moving powers through the corner homomorphism.

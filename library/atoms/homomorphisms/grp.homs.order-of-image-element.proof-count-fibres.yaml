@@ -24,6 +24,9 @@ cited_uses:
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.fibres-of-homomorphism]], [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-cyclic-group]].'
 legacy_target: grp.homs.order-of-image-element
+scope_review: Proves the divisibility conclusion in Part 1 and also gives a kernel-size formula for the
+  restriction to the generated cyclic subgroup. Part 2 requires separate treatment of injectivity and
+  infinite order.
 references:
 - grp.foundations.order-of-cyclic-group
 - grp.homs.fibres-of-homomorphism
@@ -33,3 +36,13 @@ annotations:
   - '[[grp.homs.fibres-of-homomorphism]], [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-cyclic-group]].'
   packaging:
   - 'Direct: one finite set counted by sorting it into equal piles.'
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the orders of the generator and its image with the sizes of their generated subgroups.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Count the nonempty fibres of the restriction using their common kernel size.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Identify the image of the cyclic subgroup by moving each integer power through the map.

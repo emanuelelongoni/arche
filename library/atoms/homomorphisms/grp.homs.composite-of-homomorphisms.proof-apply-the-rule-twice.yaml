@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]].'
-legacy_target: grp.homs.composite-of-homomorphisms
+proves: grp.homs.composite-of-homomorphisms
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.homs.homomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the product rule for the inner map and then the outer map, and identify the three map types by
+    their bijectivity conditions.

@@ -56,7 +56,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
     in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
     [[grp.order.well-defined-map]].'
-legacy_target: grp.homs.quotient-universal-property
+proves: grp.homs.quotient-universal-property
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.quotient-group
@@ -70,3 +71,29 @@ annotations:
     part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
   packaging:
   - Direct; part 1 is a cycle of three implications.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the quotient product to check multiplicativity and the representation by cosets to force uniqueness.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate equality of cosets to a condition on representatives in the factorisation and injectivity
+    arguments.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Use constancy on a coset to assign each coset a single value without choosing a representative.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the image of the identity and move inverses through the maps in the kernel and injectivity
+    arguments.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use closure of the kernel under products to show that any of its cosets by the normal subgroup lies
+    entirely in the kernel.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Compose a map on the quotient with its projection to obtain the prescribed homomorphism on the original
+    group.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Check that composing with the projection gives a homomorphism in the target set of the bijection.

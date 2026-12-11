@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
 - atom: grp.zoo.v4
   citation: '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
-legacy_target: grp.homs.aut-of-v4
+proves: grp.homs.aut-of-v4
+scope_review: reconciled
 references:
 - grp.homs.inn-not-cyclic
 - grp.zoo.v4
@@ -30,3 +31,17 @@ annotations:
   - '[[grp.zoo.v4]], [[grp.homs.inn-not-cyclic]].'
   packaging:
   - 'Direct: a check of cases.'
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Use the multiplication table and the fact that the group is abelian to check the extended permutations
+    and identify the inner automorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Know that every automorphism fixes the identity, forcing a permutation of the other three elements.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Identify restriction to the three nonidentity elements as a homomorphism into their permutation group.
+- atom: grp.homs.inn-not-cyclic
+  capability: apply
+  reason: Infer that the inner automorphisms of the abelian four-group form the trivial group.

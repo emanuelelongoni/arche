@@ -31,6 +31,9 @@ cited_uses:
   citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]],
     [[grp.foundations.commuting-powers]].'
 legacy_target: grp.homs.homs-between-cyclic
+scope_review: Identifies the candidate generator images as the unique subgroup of order gcd(m,n), counts
+  them and classifies the endomorphisms. The proof leaves the explicit representative exponents in Part
+  1 unnamed.
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.order-of-element
@@ -42,3 +45,21 @@ annotations:
     [[grp.foundations.commuting-powers]].'
   packaging:
   - Direct; in part 2, a count forces two sets to be equal.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Use existence and uniqueness of the subgroup of each divisor order in both the target and its distinguished
+    subgroup.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Turn the two vanishing power conditions into divisibility of the element order by the greatest common
+    divisor.
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: Identify the homomorphisms with the possible images in the distinguished subgroup.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Show the counted power maps are endomorphisms by applying the power law to commuting elements.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Evaluate nested powers to compute the composite endomorphism.

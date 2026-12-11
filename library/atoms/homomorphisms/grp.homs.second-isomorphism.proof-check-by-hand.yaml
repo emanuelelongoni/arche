@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.homs.second-isomorphism
+proves: grp.homs.second-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.normal-subgroup
@@ -45,3 +46,17 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct. Well-definedness and injectivity are the two directions of one chain of equivalences.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Verify the subgroup conditions for HN by moving the N factors through the H factors.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Test normality of N in the product and of the intersection in H by conjugation.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate equality in both quotients to the same representative-difference condition and reduce hn
+    to h in the target quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiply cosets on both sides to verify the product rule for the map.

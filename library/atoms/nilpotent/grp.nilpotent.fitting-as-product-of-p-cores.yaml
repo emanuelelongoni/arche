@@ -6,6 +6,10 @@ body: |-
   **Theorem (the Fitting subgroup is the product of the $p$-cores).** Let $G$ be a finite group. For each prime $p$ dividing $|G|$, let $O_p(G)$ be its $p$-core, the largest normal $p$-subgroup of $G$. Then $O_p(G)$ is the unique Sylow $p$-subgroup of $F(G)$, allowing the trivial subgroup when $p$ does not divide $|F(G)|$. The multiplication map
   $$\prod_{p \mid |G|} O_p(G) \longrightarrow F(G),\qquad (x_p)_p \longmapsto \prod_{p \mid |G|} x_p$$
   is an isomorphism. Thus $F(G)$ is the internal direct product of the $p$-cores. The empty product is trivial.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/Fitting.lean
+  declaration: Arche.Lessons.Nilpotent.Fitting.fittingSubgroup_product_pCores
+  scope: Direct product over the prime divisors of the Fitting subgroup, omitting trivial factors.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 527

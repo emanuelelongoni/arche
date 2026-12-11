@@ -149,4 +149,54 @@ theorem fittingSubgroup_characterisation [Finite G] :
     fun A normal abelian ↦ le_fittingSubgroup A normal inferInstance, ?_⟩
   exact le_fittingSubgroup (Subgroup.center G) inferInstance inferInstance
 
+/-- The p-core, defined as the intersection of the Sylow p-subgroups. -/
+def pCore (p : ℕ) (G : Type*) [Group G] : Subgroup G :=
+  ⨅ P : Sylow p G, (P : Subgroup G)
+
+/-- In a finite group the Sylow p-subgroup of the Fitting subgroup maps to the p-core. -/
+-- grp.nilpotent.fitting-as-product-of-p-cores.proof-sylow-subgroups-of-f
+theorem sylow_fittingSubgroup_eq_pCore [Finite G] {p : ℕ} [Fact p.Prime]
+    (P : Sylow p (fittingSubgroup G)) :
+    (P : Subgroup (fittingSubgroup G)).map (fittingSubgroup G).subtype = pCore p G := by
+  let F := fittingSubgroup G
+  let : F.Characteristic := fittingSubgroup_characteristic
+  let : Group.IsNilpotent F := fittingSubgroup_isNilpotent
+  let : (P : Subgroup F).Characteristic := P.characteristic_of_normal inferInstance
+  have hP : ((P : Subgroup F).map F.subtype).Normal := inferInstance
+  have hSylow : IsPGroup p ((P : Subgroup F).map F.subtype) := P.isPGroup.map _
+  apply le_antisymm
+  · exact le_iInf fun Q ↦ hSylow.le_sylow_of_normal Q
+  · obtain ⟨Q, hQ⟩ := P.exists_comap_subtype_eq
+    intro x hx
+    have hxQ : x ∈ (Q : Subgroup G) := Subgroup.mem_iInf.mp hx Q
+    suffices hxF : x ∈ F by
+      exact ⟨⟨x, hxF⟩, show ⟨x, hxF⟩ ∈ (P : Subgroup F) from hQ ▸ hxQ, rfl⟩
+    have hc : IsPGroup p (pCore p G) := Q.isPGroup.to_le (iInf_le _ Q)
+    have hnormal : (pCore p G).Normal := by
+      refine ⟨fun y hy g ↦ Subgroup.mem_iInf.mpr fun R ↦ ?_⟩
+      have hyR : y ∈ ((g⁻¹ • R : Sylow p G) : Subgroup G) := Subgroup.mem_iInf.mp hy _
+      change y ∈ (R : Subgroup G).map (MulAut.conj g⁻¹).toMonoidHom at hyR
+      rw [Subgroup.mem_map_equiv] at hyR
+      simpa only [MulAut.conj_symm_apply, inv_inv] using hyR
+    exact le_fittingSubgroup _ hnormal hc.isNilpotent hx
+
+
+/-- The nontrivial p-cores give the direct product decomposition of the Fitting subgroup. -/
+-- grp.nilpotent.fitting-as-product-of-p-cores
+noncomputable def fittingSubgroup_product_pCores [Finite G] :
+    (∀ p : (Nat.card (fittingSubgroup G)).primeFactors, pCore p G) ≃* fittingSubgroup G := by
+  let F := fittingSubgroup G
+  let : Group.IsNilpotent F := fittingSubgroup_isNilpotent
+  let primes := (Nat.card F).primeFactors
+  haveI prime (p : primes) : Fact (Nat.Prime (p : ℕ)) :=
+    ⟨Nat.prime_of_mem_primeFactors p.property⟩
+  let P (p : primes) : Sylow (p : ℕ) F := default
+  haveI unique (p : primes) : Unique (Sylow (p : ℕ) F) := Sylow.unique_of_normal (P p) inferInstance
+  let e (p : primes) : pCore p G ≃* (∀ Q : Sylow (p : ℕ) F, (Q : Subgroup F)) := by
+    let Q : Sylow (p : ℕ) F := (unique p).default
+    have mapped := (Q : Subgroup F).equivMapOfInjective F.subtype F.subtype_injective
+    have toCore := mapped.trans (MulEquiv.subgroupCongr (sylow_fittingSubgroup_eq_pCore Q))
+    exact toCore.symm.trans (MulEquiv.piUnique (fun R : Sylow (p : ℕ) F ↦ (R : Subgroup F))).symm
+  exact (MulEquiv.piCongrRight e).trans (Sylow.directProductOfNormal fun _ ↦ inferInstance)
+
 end Arche.Lessons.Nilpotent.Fitting

@@ -26,7 +26,7 @@ The [coset-space technique](atoms/techniques/tech.identify-image-with-coset-spac
 
 ## Verification and migration
 
-Run `python3 tools/validate_atoms.py --report` from the repository root for counts by cluster, including how many proof targets have been reconciled and how many atoms have explicit prerequisites. CI checks the schema, identities, typed targets, declared requirements, step dependencies, source-marker coverage and the ledger of unresolved mentions. Run `lake build` inside `lean/` to check the imported certificate modules with the pinned Mathlib.
+Run `python3 tools/validate_atoms.py --report` from the repository root for counts by cluster, including how many proof targets have been reconciled and how many atoms have explicit prerequisites. CI checks the schema, identities, typed targets, prerequisite cycles, step dependencies, source-marker coverage and the ledger of unresolved mentions. Run `lake build` inside `lean/` to check the imported certificate modules with the pinned Mathlib.
 
 [Evidence](evidence/) indexes Lean declarations and source annotations, computational assertions and script executions. The [GAP replay](evidence/gap-runs.json) records 18 completed cluster scripts and two technique scripts stopped by the coset-enumeration limit. A completed GAP script produced values for comparison with the historical audit. A successful script run applies to the recorded executable revision. A printed source-unit ID locates the author's check. In particular a finite calculation may justify one numerical example inside a broader unit. A successful Lean build establishes a formal declaration. Correspondence with the prose, and with a particular taught argument, requires separate examination.
 

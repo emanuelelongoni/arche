@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The subgroup $\langle x \rangle N$ is made of some of the cosets of $N$. Their number divides the order of $x$, by the product formula, and divides the index of $N$, by the tower law.
 
-  Let $G$ be finite and let $H = \langle x \rangle$, a subgroup of order $k$. Since $N$ is normal, $hN = Nh$ for every $h \in H$, so $HN = NH$, and therefore $HN$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]). It contains $N$. Let $t = [HN : N]$.
+  Let $G$ be finite and let $H = \langle x \rangle$, a subgroup of order $k$. Since $N$ is normal, $hN = Nh$ for every $h \in H$, so $HN = NH$, and therefore $HN$ is a subgroup of $G$ ([[grp.homs.second-isomorphism]]). It contains $N$. Let $t = [HN : N]$.
 
   - $t$ divides $k$. By the product formula ([[grp.cosets.product-formula]]), $|HN| = |H| \cdot |N| / |H \cap N|$, so $t = |HN| / |N| = k / |H \cap N|$, and $t \cdot |H \cap N| = k$.
   - $t$ divides $d$. By the tower law for $N \le HN \le G$ ([[grp.cosets.index-multiplicative]]), $d = [G:N] = [G:HN] \cdot [HN:N] = [G:HN] \cdot t$.
@@ -24,14 +24,25 @@ cited_uses:
   citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]].'
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.permutations.orders-in-a-quotient
+proves: grp.permutations.finite-normal-subgroup-contains-coprime-order-elements
+scope_review: reconciled
 references:
-- grp.cosets.index-multiplicative
+- grp.homs.second-isomorphism
 - grp.cosets.product-formula
-- grp.cosets.product-is-subgroup
-- tech.squeeze-by-coprime-divisibility
+- grp.cosets.index-multiplicative
 annotations:
   uses_note:
   - '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct. The move is [[tech.squeeze-by-coprime-divisibility]].
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use normality of N to identify the product with the cyclic subgroup as a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Write the order of the product subgroup using the intersection and show that the inner index
+    divides the element order.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Show the inner index also divides the original subgroup index.

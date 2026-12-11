@@ -60,7 +60,8 @@ cited_uses:
     (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
     (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
     (for uniqueness).'
-legacy_target: grp.permutations.cycle-decomposition
+proves: grp.permutations.cycle-decomposition
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 - grp.permutations.disjoint-permutations-commute
@@ -75,3 +76,14 @@ annotations:
     (for uniqueness).'
   packaging:
   - Strong induction on the size of the support, of a strengthened statement.
+requires:
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Use the least return time to peel off one orbit and show each remaining support is again an
+    orbit under the original permutation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Construct the cycle that agrees with the permutation on the removed orbit.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Reorder disjoint factors to cancel the chosen first cycle in the uniqueness argument.

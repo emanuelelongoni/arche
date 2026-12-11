@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
 - atom: grp.permutations.normal-iff-union-of-classes
   citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
-legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+proves: grp.permutations.a4-no-subgroup-of-order-6
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.eg-class-splitting-a4
@@ -33,3 +34,16 @@ annotations:
   - '[[grp.cosets.index-two-normal]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.eg-class-splitting-a4]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Use the order of A4 to give any proposed subgroup of order six index two.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Use index two to make the subgroup a normal subgroup.
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: Write its order as one plus a sum of the sizes of some nonidentity classes.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: Use the class sizes in A4 to show that no sum is six.

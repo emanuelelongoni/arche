@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.subgroup-half-even
+proves: grp.permutations.subgroup-half-even
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, by cases on the image.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Restrict the sign homomorphism to H and divide into the cases of trivial or full image.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the even part normal as the kernel of the restricted sign.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Give the quotient of H by its even part the order of the image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Count each coset using the index and determine the possible subgroups of the two-element image.

@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.permutations.cycle-decomposition
   citation: '[[grp.foundations.generated-subgroup]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-as-transpositions]],
     [[grp.permutations.cycle-decomposition]].'
-legacy_target: grp.permutations.transposition-graph
+proves: grp.permutations.transposition-graph
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.permutations.conjugation-relabels
@@ -51,3 +52,20 @@ annotations:
     [[grp.permutations.cycle-decomposition]].'
   packaging:
   - Two inclusions; induction along a path; for part 2 a witness; for part 3 a count of components.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use containment in all subgroups containing the transpositions and add transpositions obtained
+    by conjugation.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Build the transposition of the two ends of a path from successive edges.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Build all permutations of each connected component using the transpositions proved to be available.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Restrict the cycles to their components to recover each component-preserving permutation.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Count the independent choices of permutations for each component.

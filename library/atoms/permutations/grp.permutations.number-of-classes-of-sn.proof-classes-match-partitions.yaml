@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.permutations.conjugacy-is-cycle-type
   citation: '[[grp.permutations.conjugacy-is-cycle-type]].'
-legacy_target: grp.permutations.number-of-classes-of-sn
+proves: grp.permutations.number-of-classes-of-sn
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 annotations:
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - 'Direct: a bijection checked in three parts.'
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Show that a cycle type specifies exactly one conjugacy class.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Realise a partition by forming disjoint cycles on consecutive blocks of the required sizes.

@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t)
     = -1$), [[grp.cosets.index-two-normal]].'
-legacy_target: grp.permutations.alternating-group
+proves: grp.permutations.alternating-group
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.sign
@@ -35,3 +36,16 @@ annotations:
     = -1$), [[grp.cosets.index-two-normal]].'
   packaging:
   - 'Direct: a bijection between two halves of a finite set.'
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Check subgroup closure and see that multiplying by a transposition switches sign.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Make the set closed under products and inverses and containing the identity a subgroup.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the two equally sized parts of the symmetric group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Recognise normality once the two cosets are identified.

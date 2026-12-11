@@ -48,7 +48,8 @@ cited_uses:
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.an-generated-by-3-cycles]],
     [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]] (a product of two transpositions is
     even).'
-legacy_target: grp.permutations.smaller-generating-sets-of-an
+proves: grp.permutations.smaller-generating-sets-of-an
+scope_review: reconciled
 references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.conjugation-relabels
@@ -60,3 +61,16 @@ annotations:
     [[grp.permutations.sign]] (a product of two transpositions is even).'
   packaging:
   - Direct, by cases (part 1), induction on $k$ (part 2), and an identity (part 3).
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugate the specified cycles to obtain the required 3-cycles in each case.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: Reduce generation of the alternating group to generation of its 3-cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Ensure 3-cycles and pairs of transpositions belong to the alternating group.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Compute the double-transposition product on the five selected points.

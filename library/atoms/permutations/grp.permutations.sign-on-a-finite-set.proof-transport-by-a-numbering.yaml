@@ -58,7 +58,8 @@ cited_uses:
   citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
     [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
     [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
-legacy_target: grp.permutations.sign-on-a-finite-set
+proves: grp.permutations.sign-on-a-finite-set
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.cycle-as-transpositions
@@ -74,3 +75,19 @@ annotations:
     [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: transport of structure along a bijection.'
+requires:
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Transport permutations through the arbitrary numbering using the relabelling isomorphism.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Bring a transposition factorisation on the numbered set back to the original set.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Transfer parity invariance and multiplicativity across the isomorphism.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Identify cycles including fixed points with the orbits whose lengths are preserved by relabelling.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Use the cycle count and the even-length-cycle parity on the numbered set.

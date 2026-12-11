@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.permutations.power-of-a-cycle
   citation: '[[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.generators-of-sn]]
     part (iv), [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.permutations.transposition-and-n-cycle
+proves: grp.permutations.transposition-and-n-cycle
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.permutations.conjugation-relabels
@@ -52,3 +53,19 @@ annotations:
   packaging:
   - 'Two cases on $d$. When $d = 1$: transport a known result along a relabelling. When $d > 1$: an invariant
     structure that every generator preserves.'
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Find the power of the long cycle that follows a by b and visits all points.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Relabel that power and the given transposition to the standard generating pair.
+- atom: grp.permutations.two-standard-generators-for-sn
+  capability: apply
+  reason: Use generation by the standard long cycle and transposition.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Prove the set of permutations of the residue-class blocks forms a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Conclude that two generators preserving the block system generate a subgroup inside its stabiliser.

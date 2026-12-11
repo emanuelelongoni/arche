@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
 - atom: grp.permutations.normal-iff-union-of-classes
   citation: '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.a5-simple
+proves: grp.permutations.a5-simple
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.permutations.classes-of-a5
@@ -39,3 +40,13 @@ annotations:
   - '[[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.classes-of-a5]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a finite list of candidates, all but two excluded by arithmetic. The move is [[tech.build-normal-subgroups-from-classes]].'
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: Write the size of a normal subgroup as one plus some of the other class sizes.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: Obtain the list of the four nonidentity class sizes and the total size of A5.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Require the subgroup order to divide sixty and compare with the subset sums.

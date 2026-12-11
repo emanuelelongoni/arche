@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.free.homs-from-a-free-group
   citation: '[[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]], [[grp.free.eg-maps-of-sets-induce-homomorphisms]],
     [[grp.free.free-group-unique]].'
-legacy_target: grp.free.rank
+proves: grp.free.rank
+scope_review: reconciled
 references:
 - grp.free.cardinality-of-free-group
 - grp.free.eg-maps-of-sets-induce-homomorphisms
@@ -44,3 +45,18 @@ annotations:
     [[grp.free.free-group-unique]].'
   packaging:
   - Direct, by cases on whether the sets are finite.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend a bijection of generating sets and its inverse to mutually inverse homomorphisms.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Get a bijection between homomorphisms into the group of order two and assignments of the free
+    generators.
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: Distinguish infinite ranks by the cardinalities of the underlying free groups.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Compare any two free bases by their isomorphic free groups and interpret the image of the symbol
+    set as a basis.

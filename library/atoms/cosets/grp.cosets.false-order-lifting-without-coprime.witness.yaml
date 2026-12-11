@@ -1,0 +1,15 @@
+id: grp.cosets.false-order-lifting-without-coprime.witness
+kind: witness
+cluster: cosets
+status: draft
+body: In the additive group of integers modulo four, quotient by the subgroup {0,2}. The nonidentity coset
+  {1,3} has order two in the quotient but both representatives have order four. Here the kernel order
+  and the coset order are both two.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  reason: Integer addition modulo four computes the orders in this example.
+  capability: read
+refutes: grp.cosets.false-order-lifting-without-coprime

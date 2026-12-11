@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
 - atom: grp.free.reduction-order
   citation: '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
-legacy_target: grp.free.reduced-words
+proves: grp.free.reduced-words
+scope_review: reconciled
 references:
 - grp.free.confluence-lemma
 - grp.free.elementary-reduction
@@ -42,3 +43,11 @@ annotations:
     deletions. It is the confluence lemma ([[grp.free.confluence-lemma]]) for the removal system, with
     the general argument specialised: the length plays the part of termination, and the three cases are
     the local confluence.'
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Compare the two initial inverse pairs, separating disjoint pairs from overlapping ones.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Use existence of a common reduced descendant after the first steps join and the strict drop
+    of length for induction.

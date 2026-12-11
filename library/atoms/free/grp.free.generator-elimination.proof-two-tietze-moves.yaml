@@ -39,7 +39,8 @@ cited_uses:
 - atom: tech.change-the-presentation
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.consequence-of-relations]],
     equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
-legacy_target: grp.free.generator-elimination
+proves: grp.free.finite-generator-elimination-by-tietze-moves
+scope_review: reconciled
 references:
 - grp.free.consequence-of-relations
 - grp.free.tietze-moves-preserve-the-group
@@ -51,3 +52,14 @@ annotations:
     equation (1) of Proof A. Technique: [[tech.change-the-presentation]].'
   packaging:
   - Direct; a finite sequence of moves described step by step.
+requires:
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Track the isomorphism for adding or removing each relation and the final defining generator.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Show that the old and substituted relators are redundant in succession and that the two defining
+    relators are inverses.
+- atom: grp.free.defined-generator-elimination
+  capability: apply
+  reason: Interpret renaming as adding a fresh symbol and then substituting it for the old symbol.

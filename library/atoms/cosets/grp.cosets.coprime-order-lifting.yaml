@@ -1,0 +1,13 @@
+id: grp.cosets.coprime-order-lifting
+kind: statement
+cluster: cosets
+status: draft
+body: Let N be finite and normal in a group G. If gN has finite order k coprime to |N|, the coset gN contains
+  an element of order exactly k.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.quotient-group
+  reason: The order in the hypothesis is taken in the quotient.
+  capability: read

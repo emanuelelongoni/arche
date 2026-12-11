@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.order.zorn
   citation: '[[grp.free.orbit-subtree]] (and through it [[grp.order.zorn]]); [[grp.free.walks-in-a-tree]];
     [[grp.free.tree-of-reduced-words]]; [[grp.free.free-group-acts-freely-on-its-tree]].'
-legacy_target: grp.free.schreier-transversal
+proves: grp.free.schreier-transversal-as-orbit-subtree
+scope_review: reconciled
 references:
 - grp.free.coset-graph
 - grp.free.free-group-acts-freely-on-its-tree
@@ -49,3 +50,17 @@ annotations:
     [[grp.free.free-group-acts-freely-on-its-tree]].'
   packaging:
   - Direct, from the lemma.
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Read the steps from the empty word to a target word through its successive prefixes.
+- atom: grp.free.walks-in-a-tree
+  capability: apply
+  reason: Recognise the prefix walk as the unique geodesic and use its containment in every subtree joining
+    the endpoints.
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  capability: apply
+  reason: Identify right cosets as the orbits of left multiplication by the subgroup.
+- atom: grp.free.orbit-subtree
+  capability: apply
+  reason: Choose a subtree through the empty word with one vertex per orbit.

@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.free.pair-even-integers-and-dyadic-translations]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.free.q-not-finitely-generated]].'
-legacy_target: grp.free.fg-subgroup-not-fg
+proves: grp.free.fg-subgroup-not-fg
+scope_review: reconciled
 references:
 - grp.free.pair-even-integers-and-dyadic-translations
 - grp.free.q-not-finitely-generated
@@ -41,3 +42,16 @@ annotations:
     [[grp.free.q-not-finitely-generated]].'
   packaging:
   - Direct; the last step by contradiction.
+requires:
+- atom: grp.free.pair-even-integers-and-dyadic-translations
+  capability: apply
+  reason: Use the affine normal forms and the explicit conjugation producing every dyadic translation.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the translations normal as the kernel of the exponent homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the additive integers.
+- atom: grp.free.q-not-finitely-generated
+  capability: apply
+  reason: Rule out finite generation of the noncyclic subgroup of the rationals.

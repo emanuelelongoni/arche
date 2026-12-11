@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.zoo.s3
   citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
     [[grp.zoo.s3]].'
-legacy_target: grp.free.free-group-small-rank
+proves: grp.free.free-group-rank-one-and-nonabelianness
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.free.free-group-unique
@@ -46,3 +47,16 @@ annotations:
     [[grp.zoo.s3]].'
   packaging:
   - 'Direct: compute in an image.'
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: Extend the assignments to the integers and to S3 by freeness.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Use that the single symbol generates the group.
+- atom: grp.foundations.cyclic-classification-exponent-map
+  capability: apply
+  reason: Use infinite order of the generator to make the power map from the integers an isomorphism.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Check that the two assigned permutations do not commute.

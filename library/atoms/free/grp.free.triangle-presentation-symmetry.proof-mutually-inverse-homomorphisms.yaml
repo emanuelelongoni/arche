@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
 - atom: grp.zoo.s3
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
-legacy_target: grp.free.triangle-presentation-symmetry
+proves: grp.free.triangle-presentation-symmetry
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.von-dyck
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
   packaging:
   - 'Direct: mutually inverse homomorphisms, with no count of either group. The groups may be infinite.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Check that the chosen images of the two generators satisfy the three relators for each permutation
+    of the exponents.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Verify the composites are identities by testing their effects on the generators.
+- atom: grp.permutations.two-standard-generators-for-sn
+  capability: apply
+  reason: Use that a cyclic shift and an adjacent exchange generate all permutations of three places.

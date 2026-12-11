@@ -11,7 +11,7 @@ body: |-
 
   $$(i, j)(k, l) = (i + t^j k,\ j + l).$$
 
-  *Well defined.* If $j' \equiv j \pmod n$, say $j' = j + qn$ with $q \ge 0$ after swapping the names if needed, then $t^{j'} = t^j (t^n)^q \equiv t^j \pmod m$. So $t^j k$ modulo $m$ depends only on the residues of $j$ and $k$.
+  *Well defined.* Use nonnegative representatives for the second coordinates. If $j' \equiv j \pmod n$, say $j' = j + qn$ with $q \ge 0$ after swapping the names if needed, then $t^{j'} = t^j (t^n)^q \equiv t^j \pmod m$. So $t^j k$ modulo $m$ depends only on the residues of $j$ and $k$.
 
   *Associative.* Both bracketings of three pairs give the same pair:
 
@@ -24,7 +24,7 @@ body: |-
 
   *Identity and inverses.* $(0, 0)(k, l) = (k, l)$ because $t^0 = 1$, and $(i, j)(0, 0) = (i, j)$. The pair $(-t^{n-j} i,\ -j)$ is a two-sided inverse of $(i, j)$, where $0 \le j < n$ represents the residue: $(i, j)(-t^{n-j} i, -j) = (i - t^n i, 0) = (0, 0)$ and $(-t^{n-j} i, -j)(i, j) = (-t^{n-j} i + t^{n-j} i, 0) = (0, 0)$, using $t^{-j}$ in the form $t^{n-j}$ for the residue $-j$.
 
-  So $M$ is a group of order $mn$. Put $a = (1, 0)$ and $b = (0, 1)$. By induction $a^k = (k, 0)$ and $b^l = (0, l)$, and $a^i b^j = (i, 0)(0, j) = (i, j)$, so $a$ and $b$ generate $M$ and the $mn$ elements $a^i b^j$ are different. Also $a^m = e$, $b^n = e$, and $ba = (0, 1)(1, 0) = (t, 1) = (t, 0)(0, 1) = a^t b$, so $bab^{-1} = a^t$. The rest of the theorem follows from this model exactly as in Step 4 of Proof A. $\blacksquare$
+  So $M$ is a group of order $mn$. Put $a = (1, 0)$ and $b = (0, 1)$. By induction $a^k = (k, 0)$ and $b^l = (0, l)$, and $a^i b^j = (i, 0)(0, j) = (i, j)$, so $a$ and $b$ generate $M$ and the $mn$ elements $a^i b^j$ are different. Also $a^m = e$, $b^n = e$, and $ba = (0, 1)(1, 0) = (t, 1) = (t, 0)(0, 1) = a^t b$, so $bab^{-1} = a^t$. $\blacksquare$
 source:
   path: lessons/groups/free/01-words-and-relations.md
   first: 339
@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.free.model-gives-lower-bound
   citation: '[[grp.free.model-gives-lower-bound]], [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]]
     (Steps 1, 2 and 4).'
-legacy_target: grp.free.metacyclic-by-generators
+proves: grp.free.metacyclic-model-exists
+scope_review: reconciled
 references:
 - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
 - grp.free.model-gives-lower-bound
@@ -46,3 +47,10 @@ annotations:
     (Steps 1, 2 and 4).'
   packaging:
   - 'Direct: verify the axioms of a group.'
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Verify the group axioms directly for the proposed multiplication.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Use residue representatives as exponent coordinates to exhibit the orders and normal forms.

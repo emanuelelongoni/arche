@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
 - atom: grp.free.word
   citation: '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
-legacy_target: grp.free.cayley-graph
+proves: grp.free.cayley-connectivity-and-distance
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.word
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
   packaging:
   - Direct; induction on the length of a walk.
+requires:
+- atom: grp.free.cayley-graph
+  capability: apply
+  reason: Translate each traversal into a letter or its inverse and compare lengths.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Identify the vertices reachable from the identity as the values of all words in S.

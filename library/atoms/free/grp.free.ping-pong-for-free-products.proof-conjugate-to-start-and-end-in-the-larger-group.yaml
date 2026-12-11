@@ -21,7 +21,7 @@ body: |-
 
   *Statement 2.* Claim: $g_r \cdot p \in A$ if $x_r \in H$ and $g_r \cdot p \in B$ if $x_r \in K$. For $r = k$ this is $h \cdot p \in A$ and $k \cdot p \in B$ for non-identity $h$ and $k$. For $r < k$ it follows as in case (i), from $h \cdot B \subseteq A$ and $k \cdot A \subseteq B$. So $g \cdot p \in A \cup B$, and $p \notin A \cup B$; hence $g \ne e$.
 
-  *Statement 3.* Let the reduced sequence have $x_r \in H_{i_r}$, with $i_r \ne i_{r+1}$. As in step 1 of the proof of [[grp.free.ping-pong]], with the term $x_r$ in place of the block $a_{i_r}^{n_r}$: for $j \ne i_k$, $g \cdot X_j \subseteq X_{i_1}$; and with a point $p$ as in the second alternative, $g \cdot p \in X_{i_1}$. In the first alternative choose $j$ different from $i_1$ and $i_k$, which is possible because $I$ has at least three members, and a point $q \in X_j$; then $g \cdot q \in X_{i_1}$ and $q \notin X_{i_1}$. In the second, $p \notin X_{i_1}$. Either way $g \ne e$.
+  *Statement 3.* Let the reduced sequence have $x_r \in H_{i_r}$, with $i_r \ne i_{r+1}$. Start with a point of $X_j$ for $j\ne i_k$, or with the point $p$ from the second alternative. The rightmost syllable sends it into $X_{i_k}$. Each further syllable sends the point from $X_{i_{r+1}}$ into $X_{i_r}$, so it ends in $X_{i_1}$. In the first alternative choose $j$ different from $i_1$ and $i_k$, which is possible because $I$ has at least three members, and a point $q \in X_j$; then $g \cdot q \in X_{i_1}$ and $q \notin X_{i_1}$. In the second, $p \notin X_{i_1}$. Either way $g \ne e$.
 
   *The conclusions.* Let $P = \langle H \cup K \rangle$. The images of $H$ and $K$ generate $P$, and we have shown that no non-empty reduced sequence has value $e$. These are conditions (a) and (b) of statement 5 of [[grp.free.free-product-normal-form]], so $P$ with the two inclusions is a free product of $H$ and $K$. If $x \in H \cap K$ and $x \ne e$, the reduced sequence with first term $x$ (as an element of $H$) and second term $x^{-1}$ (as an element of $K$) would have value $e$; so $H \cap K = \lbrace e \rbrace$. The same for families. $\blacksquare$
 
@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
-legacy_target: grp.free.ping-pong-for-free-products
+proves: grp.free.ping-pong-for-free-products
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.free.free-product-normal-form
@@ -52,3 +53,13 @@ annotations:
   packaging:
   - Direct; cases by the subgroups of the first and last terms, three of them reduced to the first by
     a conjugation ([[tech.conjugate-to-a-convenient-form]]).
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Apply the syllables from the right and test whether the resulting group element moves a point.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Extend the inclusions and test each nonidentity reduced sequence to recognise the free product.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Read detection of nonempty reduced sequences as injectivity of the induced homomorphism.

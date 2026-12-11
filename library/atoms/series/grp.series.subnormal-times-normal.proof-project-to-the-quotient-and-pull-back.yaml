@@ -1,0 +1,24 @@
+id: grp.series.subnormal-times-normal.proof-project-to-the-quotient-and-pull-back
+kind: proof
+cluster: series
+status: draft
+body: Let $\pi:G\to G/N$ be the quotient map. The image $\pi(H)$ is subnormal of defect at most $d$ by
+  part 4 of [[grp.series.subnormal-closure-properties]]. Apply part 5 to pull it back, again without increasing
+  the defect. Its pullback is $HN$ because $\pi(g)\in\pi(H)$ if and only if $g=hn$ for some $h\in H$ and
+  $n\in N$.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 487
+  last: 512
+references:
+- grp.series.subnormal-closure-properties
+- grp.cosets.quotient-group
+proves: grp.series.subnormal-times-normal
+scope_review: reconciled
+requires:
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Surjective images and preimages of subnormal subgroups do not increase the defect.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient map is onto and has kernel N.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.free.word
   citation: '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.free.normal-forms-bound-order
+proves: grp.free.normal-forms-bound-order
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.normal-form-set
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct; induction on the number of moves.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Write each element as an evaluation of a word in the chosen generators and their inverses.
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Use the permitted cancellations and relations to reach a normal form without changing its value.

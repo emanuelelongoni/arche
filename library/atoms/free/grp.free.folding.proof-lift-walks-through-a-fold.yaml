@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.free.labelled-graph
   citation: '[[grp.free.labelled-graph]] (deleting a backtrack keeps the value).'
-legacy_target: grp.free.folding
+proves: grp.free.folding-preserves-based-subgroup
+scope_review: reconciled
 references:
 - grp.free.labelled-graph
 annotations:
@@ -31,3 +32,12 @@ annotations:
   - '[[grp.free.labelled-graph]] (deleting a backtrack keeps the value).'
   packaging:
   - Direct; induction on the number of folds.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Lift successive steps through the edge identification and preserve each label value by inserting
+    inverse-letter detours.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Identify the label values of closed walks in the original wedge with products of the chosen
+    generators and their inverses.

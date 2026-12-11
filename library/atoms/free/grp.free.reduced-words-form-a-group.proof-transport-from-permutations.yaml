@@ -49,7 +49,8 @@ cited_uses:
 - atom: grp.free.word
   citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
     not [[grp.free.reduced-words]].'
-legacy_target: grp.free.reduced-words-form-a-group
+proves: grp.free.reduced-words-form-a-group
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.elementary-reduction
@@ -72,3 +73,20 @@ relations:
   target: grp.free.reduced-words.proof-van-der-waerden-action
   reason: Both let each letter permute the set of reduced words; that proof reads off the uniqueness of
     the reduced form, this one also carries the group axioms across from the group of permutations.
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Use the absence of inverse pairs to construct the prepending maps and check their cancellation
+    properties.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Use existence of a reduced word reached by deletion before proving its uniqueness.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Transport associativity and inverse calculations from composition of permutations.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Reverse and invert the letters to obtain the formal inverse.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Infer generation once every reduced word is a product of its letters.

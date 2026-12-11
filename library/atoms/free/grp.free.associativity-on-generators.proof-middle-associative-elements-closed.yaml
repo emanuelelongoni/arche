@@ -24,7 +24,6 @@ source:
 cited_uses:
 - atom: grp.foundations.operation
   citation: '[[grp.foundations.operation]].'
-legacy_target: grp.free.associativity-on-generators
 references:
 - grp.foundations.operation
 annotations:
@@ -32,3 +31,9 @@ annotations:
   - '[[grp.foundations.operation]].'
   packaging:
   - 'Direct: the set of elements with the property is shown to be closed and to contain the generators.'
+proves: grp.free.associativity-on-generators
+scope_review: reconciled
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: Use the associative identity with the middle variable restricted to the specified closed set.

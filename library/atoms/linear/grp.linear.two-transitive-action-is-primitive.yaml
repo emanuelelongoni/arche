@@ -1,0 +1,23 @@
+id: grp.linear.two-transitive-action-is-primitive
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  A $2$-transitive action on a set with at least two points is primitive. Here a nonempty subset $B$ of the set is a block if for every group element $g$, either $gB=B$ or $gB\cap B=\varnothing$. A transitive action is primitive if its blocks are exactly singletons and the full set.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 158
+  last: 161
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.sl-two-transitive-on-points
+  reason: This supplies the general action-theoretic implication in the primitivity conclusion of the projective
+    action theorem.
+- relation: specialises
+  target: grp.linear.normal-subgroups-of-primitive-groups
+  reason: This is the separate two-transitivity implication appearing as part three of the normal orbit theorem.
+requires:
+- atom: grp.actions.action
+  capability: interpret
+  reason: Read transitivity and translated subsets in an action of a group on a set.

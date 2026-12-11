@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
 - atom: grp.linear.unitriangular-normal-in-triangular
   citation: '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
-legacy_target: grp.linear.triangular-group-solvable
+proves: grp.linear.triangular-group-solvable
+scope_review: reconciled
 references:
 - grp.linear.superdiagonal-filtration
 - grp.linear.unitriangular-group
@@ -37,3 +38,16 @@ annotations:
   - '[[grp.linear.unitriangular-group]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.superdiagonal-filtration]].'
   packaging:
   - Direct, with an induction on $d$.
+requires:
+- atom: grp.linear.unitriangular-group
+  capability: apply
+  reason: Double the superdiagonal level at each derived step by the commutator equality.
+- atom: grp.linear.triangular-group-splits-over-diagonal
+  capability: apply
+  reason: Use the abelian quotient by the unitriangular subgroup to bound the triangular group's derived subgroup.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Generate the unitriangular subgroup by the elementary matrices obtained as commutators.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Turn containment of commutators in a subgroup into containment of the corresponding derived groups.

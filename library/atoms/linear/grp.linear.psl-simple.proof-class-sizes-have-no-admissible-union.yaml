@@ -7,13 +7,13 @@ body: |-
 
   *Idea.* A normal subgroup is a union of conjugacy classes, one of which is $\lbrace 1 \rbrace$, and its order divides the order of the group ([[tech.build-normal-subgroups-from-classes]]). So find the class sizes and test every sum. For $q = 5$ the classes can be found by hand from the action on the six points of the line.
 
-  *The group.* Let $G = \pi(SL_2(\mathbb{F}_5))$, the copy of $PSL_2(\mathbb{F}_5)$ in $PGL_2(\mathbb{F}_5)$; it has order $60$. Its elements are the Möbius maps $z \mapsto (az + b)/(cz + d)$ whose determinant $ad - bc$ is a non-zero square, that is, $1$ or $4$ ([[grp.linear.psl2-two-transitive]], statement 2). $G$ is $2$-transitive on the six points of $P^1(\mathbb{F}_5)$, and an element other than the identity fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]). Two general remarks: if $y$ commutes with $x$, then $y$ maps the set $\mathrm{Fix}(x)$ of fixed points of $x$ to itself (if $x \cdot p = p$ then $x \cdot (y \cdot p) = y \cdot (x \cdot p) = y \cdot p$); and the size of the class of $x$ is $60/|C_G(x)|$ ([[grp.actions.class-size-is-centraliser-index]]).
+  *The group.* Let $G = \pi(SL_2(\mathbb{F}_5))$, the copy of $PSL_2(\mathbb{F}_5)$ in $PGL_2(\mathbb{F}_5)$; it has order $60$. Its elements are the Möbius maps $z \mapsto (az + b)/(cz + d)$ whose determinant $ad - bc$ is a non-zero square, that is, $1$ or $4$ ([[grp.linear.psl2-two-transitive]], statement 2). $G$ is $2$-transitive on the six points of $P^1(\mathbb{F}_5)$, and an element other than the identity fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]). Two general remarks: if $y$ commutes with $x$, then $y$ maps the set $\mathrm{Fix}(x)$ of fixed points of $x$ to itself (if $x \cdot p = p$ then $x \cdot (y \cdot p) = y \cdot (x \cdot p) = y \cdot p$); Under conjugation the stabiliser of $x$ consists of the elements commuting with it, so orbit–stabiliser gives class size $60/|C_G(x)|$.
 
   *Elements with exactly one fixed point.* The stabiliser of $\infty$ in $G$ consists of the maps $z \mapsto az + b$ with $a \in \lbrace 1, 4 \rbrace$ and $b \in \mathbb{F}_5$ ([[grp.linear.stabilisers-on-the-line]]; the determinant is $a$). If $a = 4$ the map also fixes the solution $z = -b/3$ of $4z + b = z$. If $a = 1$ and $b \ne 0$ it fixes no $z \in \mathbb{F}_5$. So exactly four elements fix $\infty$ and nothing else: the maps $z \mapsto z + b$, $b \ne 0$, each of order $5$. By transitivity the same count holds at each of the six points, which gives $6 \cdot 4 = 24$ elements with exactly one fixed point, each conjugate to some $x_b : z \mapsto z + b$. The centraliser of $x_b$: an element $y$ commuting with $x_b$ fixes $\infty$, so $y(z) = az + a'$, and $y x_b = x_b y$ reads $a(z + b) + a' = az + a' + b$, that is $ab = b$, $a = 1$. So $C_G(x_b) = \lbrace z \mapsto z + a' \rbrace$ has order $5$ and the class of $x_b$ has $60/5 = 12$ elements. The $24$ elements are therefore a union of classes of size $12$: two classes.
 
   *Elements with exactly two fixed points.* The elements of $G$ fixing both $\infty$ and $0$ are the maps $z \mapsto az$ with $a \in \lbrace 1, 4 \rbrace$, so exactly one of them is not the identity: $s : z \mapsto 4z = -z$, of order $2$, which fixes no third point. By $2$-transitivity, for each of the $\binom{6}{2} = 15$ pairs of points there is exactly one element other than the identity fixing both points of the pair, and it is a conjugate of $s$. An element with exactly two fixed points is one of these, and different pairs give different elements. So there are $15$ such elements, all conjugate to $s$: one class of size $15$.
 
-  *Elements with no fixed point.* There remain $60 - 1 - 24 - 15 = 20$ elements. Let $x$ be one of them, represented by a matrix $A$ of determinant $1$ and trace $t$. Its characteristic polynomial $X^2 - tX + 1$ has no root in $\mathbb{F}_5$ (a root would give an eigenvector, hence a fixed point), so its discriminant $t^2 - 4$ is not a square. The squares in $\mathbb{F}_5$ are $0, 1, 4$, and $t^2 - 4$ takes the values $1, 2, 0$ for $t^2 = 0, 1, 4$; so $t^2 = 1$, $t = \pm 1$. By the Cayley–Hamilton theorem $A^2 = tA - I$, hence
+  *Elements with no fixed point.* There remain $60 - 1 - 24 - 15 = 20$ elements. Let $x$ be one of them, represented by a matrix $A$ of determinant $1$ and trace $t$. Its characteristic polynomial $X^2 - tX + 1$ has no root in $\mathbb{F}_5$ (a root would give an eigenvector, hence a fixed point), so its discriminant $t^2 - 4$ is not a square. The squares in $\mathbb{F}_5$ are $0, 1, 4$, and $t^2 - 4$ takes the values $1, 2, 0$ for $t^2 = 0, 1, 4$; so $t^2 = 1$, $t = \pm 1$. By [[grp.linear.two-by-two-trace-determinant-identity]], $A^2=tA-I$, hence
 
   $$A^3 = tA^2 - A = t(tA - I) - A = (t^2 - 1)A - tI = -tI .$$
 
@@ -69,7 +69,8 @@ cited_uses:
     [[grp.actions.class-size-is-centraliser-index]], [[grp.actions.cauchy]], [[grp.actions.normal-subgroup-is-union-of-classes]],
     [[grp.cosets.lagrange]], [[grp.zoo.psl2-f7-classes-and-simplicity]]; the Cayley–Hamilton theorem for
     $2 \times 2$ matrices.'
-legacy_target: grp.linear.psl-simple
+proves: grp.linear.psl2-f5-f7-simple
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.class-size-is-centraliser-index
@@ -78,6 +79,7 @@ references:
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.psl2-two-transitive
 - grp.linear.stabilisers-on-the-line
+- grp.linear.two-by-two-trace-determinant-identity
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.build-normal-subgroups-from-classes
 annotations:
@@ -93,3 +95,37 @@ relations:
   target: grp.zoo.a5-normal-subgroups
   reason: Both prove simplicity of a group of order 60 from the class sizes 1, 15, 20, 12, 12 and Lagrange's
     theorem.
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Use the special linear projective group order over the field of five elements.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: Count elements fixing a pair of projective points using two-transitivity and determine membership
+    by the determinant square class.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: Calculate the members commuting with a translation inside the affine point stabiliser.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: Distinguish the three types by fixed points and the characteristic polynomial.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Use the trace identities to show elements without fixed points over the field of five elements have
+    projective order three.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Convert the computed centraliser order into its conjugacy class size by applying orbit–stabiliser
+    to conjugation.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Exclude centralisers divisible by two or five in the no-fixed-point case.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Restrict each possible normal subgroup order to a sum of conjugacy class sizes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Discard the proper class-size sums that are not divisors of the respective group order.
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: Use the six independently computed class sizes over the field of seven elements.

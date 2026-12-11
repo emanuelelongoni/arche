@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.linear.rotation-reflection-rules
   citation: '[[grp.linear.plane-isometry]], [[grp.linear.o2-rotations-and-reflections]], [[grp.linear.rotation-reflection-rules]],
     [[grp.foundations.group]], [[grp.foundations.subgroup]].'
-legacy_target: grp.linear.euclidean-group-decomposition
+proves: grp.linear.euclidean-group-decomposition
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.subgroup
@@ -54,3 +55,17 @@ annotations:
     [[grp.foundations.group]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: Use the fact that translations and composites preserve distance to translate the image of the origin
+    back to zero.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Identify the remaining map and its inverse as linear isometries fixing the origin.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Use the group law on the rotations and reflections when identifying their subgroup of all isometries.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Check that the set of all isometries is a group by composing the inverses of the two parts.

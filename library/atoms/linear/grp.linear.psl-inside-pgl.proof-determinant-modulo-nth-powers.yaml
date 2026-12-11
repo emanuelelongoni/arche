@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.linear.sl-normal-in-gl
   citation: '[[grp.linear.centre-of-gl]], [[grp.linear.sl-normal-in-gl]], [[grp.homs.first-isomorphism]],
     [[grp.homs.kernel-normal]], [[grp.homs.quotient-universal-property]].'
-legacy_target: grp.linear.psl-inside-pgl
+proves: grp.linear.psl-inside-pgl
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
@@ -61,3 +62,23 @@ annotations:
     [[grp.homs.quotient-universal-property]].'
   packaging:
   - 'Direct: a homomorphism is built and its kernel computed.'
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify the two scalar centres, the kernel of the restriction of the quotient map and the finite-field
+    root count.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the two projective groups as specific quotients by the scalar centres.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Use the surjective determinant homomorphism in constructing the quotient modulo nth powers.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute how multiplying a matrix by a nonzero scalar changes its determinant.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the determinant modulo powers through the scalar quotient.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image of the special linear group and the quotient by it.

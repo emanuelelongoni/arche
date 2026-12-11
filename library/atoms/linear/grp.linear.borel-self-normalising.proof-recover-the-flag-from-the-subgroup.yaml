@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.sylow.sylow-subgroup
   citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.cosets.normaliser]], [[grp.sylow.sylow-subgroup]],
     [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
-legacy_target: grp.linear.borel-self-normalising
+proves: grp.linear.borel-self-normalising
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.linear.borel-subgroup
@@ -56,3 +57,16 @@ annotations:
     [[grp.sylow.sylow-of-gl]], [[grp.sylow.conjugacy]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Identify the flag stabiliser and its normal unitriangular subgroup.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Read the highest power of the characteristic prime in the finite general linear group order.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: List all Sylow subgroups as conjugates of the unitriangular subgroup.
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: Represent each flag by a translate of the standard flag and count them all.

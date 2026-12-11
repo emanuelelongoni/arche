@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.zoo.d4
   citation: '[[grp.linear.heisenberg-group]], [[grp.foundations.order-of-element]], [[grp.free.von-dyck]],
     [[grp.zoo.d4]], [[grp.cosets.lagrange]].'
-legacy_target: grp.linear.heisenberg-over-prime-fields
+proves: grp.linear.heisenberg-over-prime-fields
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-element
@@ -51,3 +52,17 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Induction on $k$ for part 1; direct for the rest.
+requires:
+- atom: grp.linear.heisenberg-triple-laws
+  capability: apply
+  reason: Multiply triples and identify the centre in computing finite-field orders.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Read orders from the vanishing positive powers in each characteristic.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Use the order-four and order-two generators satisfying the inversion relation to identify the dihedral
+    group of order eight.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Compare the cyclic rotation subgroup and a reflection with the indicated Heisenberg elements.

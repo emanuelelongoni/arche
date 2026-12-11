@@ -1,0 +1,19 @@
+id: grp.linear.line-fixing-matrices-are-scalars
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $n\ge1$. An invertible linear map on $F^n$ preserves each one-dimensional subspace exactly when it is multiplication by a fixed scalar in $F^\ast$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 135
+  last: 135
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.kernel-on-lines
+  reason: This isolates the scalar criterion used to identify the kernel of the projective action.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read an invertible matrix as a linear map on vectors and their lines.

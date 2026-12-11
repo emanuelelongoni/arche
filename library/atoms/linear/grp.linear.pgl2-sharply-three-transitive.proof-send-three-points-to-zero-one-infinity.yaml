@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser-finite-count]].'
 - atom: grp.linear.projective-line-action
   citation: '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.linear.pgl2-sharply-three-transitive
+proves: grp.linear.pgl2-sharply-three-transitive
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.projective-line-action
@@ -34,3 +35,11 @@ annotations:
   - '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: an explicit normalising map, and uniqueness by comparing two candidates through it.'
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Use the fractional linear formula to check the normalising map and the triviality of the standard
+    triple stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count the group from its transitive action with trivial stabiliser on ordered triples.

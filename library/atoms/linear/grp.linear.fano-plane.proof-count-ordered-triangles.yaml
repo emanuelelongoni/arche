@@ -11,7 +11,7 @@ body: |-
 
   *Three fixed points force seven.* Let $\rho$ be a collineation fixing three non-collinear points $a, b, c$. The line through $a$ and $b$ is $\lbrace a, b, a + b \rbrace$; its image is a line containing $a$ and $b$, so it is the same line, and $\rho$ fixes its third point $a + b$. In the same way $\rho$ fixes $a + c$ and $b + c$. Finally $a \ne b + c$ because the triple is not collinear, and the third point of the line through $a$ and $b + c$ is $a + b + c$; so $\rho$ fixes it. Since $a, b, c$ are independent, the seven vectors $a, b, c, a + b, a + c, b + c, a + b + c$ are all the non-zero vectors. So $\rho$ is the identity.
 
-  *The count.* Send a collineation $\sigma$ to the triple $(\sigma(e_1), \sigma(e_2), \sigma(e_3))$, which is non-collinear. If $\sigma$ and $\tau$ have the same triple, then $\tau^{-1}\sigma$ is a collineation fixing $e_1, e_2, e_3$, so $\sigma = \tau$. So the number of collineations is at most the number of non-collinear ordered triples, which is $7 \cdot 6 \cdot 4 = 168$ (statement 3 of [[grp.linear.collinear-triples]] with $N = 7$, $q = 2$; or directly: $7$ choices, then $6$, then the $4$ points off the line through the first two). The $168$ matrices of $GL_3(\mathbb{F}_2)$ give $168$ different collineations ([[grp.linear.order-of-gl]]). So there are exactly $168$ collineations and all come from matrices. $\blacksquare$
+  *The count.* Send a collineation $\sigma$ to the triple $(\sigma(e_1), \sigma(e_2), \sigma(e_3))$, which is non-collinear. If $\sigma$ and $\tau$ have the same triple, then $\tau^{-1}\sigma$ is a collineation fixing $e_1, e_2, e_3$, so $\sigma = \tau$. So the number of collineations is at most the number of non-collinear ordered triples, which is $7 \cdot 6 \cdot 4 = 168$ (statement 3 of [[grp.linear.collinear-triples]] with $N = 7$, $q = 2$; or directly: $7$ choices, then $6$, then the $4$ points off the line through the first two). The $168$ matrices of $GL_3(\mathbb{F}_2)$ give $168$ different collineations ([[grp.linear.order-of-gl]]). So there are exactly $168$ collineations and all come from matrices. The general linear group has order $168$ by its order formula. As $\mathbb F_2^\ast=\{1\}$, every invertible matrix has determinant one and the scalar centres are trivial, so the four linear and projective groups in degree three coincide under the natural identifications. $\blacksquare$
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 387
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
 - atom: tech.compare-sizes-to-force-equality
   citation: '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
-legacy_target: grp.linear.fano-plane
+proves: grp.linear.fano-plane
+scope_review: reconciled
 references:
 - grp.linear.collinear-triples
 - grp.linear.order-of-gl
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.linear.order-of-gl]], [[grp.linear.collinear-triples]], [[tech.compare-sizes-to-force-equality]].'
   packaging:
   - Direct; an upper bound met by a lower bound.
+requires:
+- atom: grp.linear.projective-space-incidence-and-counts
+  capability: apply
+  reason: Use incidence in the plane to show that a map fixing a triangle fixes every point.
+- atom: grp.linear.collinear-triples
+  capability: apply
+  reason: Count the possible images of an ordered triangle as the non-collinear ordered triples.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Compare the bound on collineations with the known order of the embedded general linear group.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify the projective quotients with the ordinary groups because the field has only one nonzero
+    scalar.

@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]]; dimension of subspaces and the determinant of a triangular
     matrix.'
-legacy_target: grp.linear.triangular-and-diagonal-groups
+proves: grp.linear.triangular-and-diagonal-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 annotations:
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.foundations.subgroup]]; dimension of subspaces and the determinant of a triangular matrix.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Use a matrix as a linear map on the coordinate vectors and their spans.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Transport a basis of a flag subspace by an invertible linear map to preserve its dimension.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Use the identity, product and inverse tests for the four matrix sets.

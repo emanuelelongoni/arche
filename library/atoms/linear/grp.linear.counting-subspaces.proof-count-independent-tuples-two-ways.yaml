@@ -17,7 +17,7 @@ body: |-
 
   $$\binom{n}{k}_q = \frac{N_q(n, k)}{N_q(k, k)} = \prod_{i=0}^{k-1} \frac{q^n - q^i}{q^k - q^i} = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{k-i} - 1} ,$$
 
-  after cancelling $q^i$ from the $i$-th factor. As $i$ runs over $0, \dots, k-1$, so does $k - 1 - i$, so the denominators $q^{k-i} - 1$ are the numbers $q^{i+1} - 1$ in another order, and the product is the one in the statement. $\blacksquare$
+  after cancelling $q^i$ from the $i$-th factor. As $i$ runs over $0, \dots, k-1$, so does $k - 1 - i$, so the denominators $q^{k-i} - 1$ are the numbers $q^{i+1} - 1$ in another order, and the product is the one in the statement. In the order of $GL_n(\mathbb F_q)$ from [[grp.linear.order-of-gl]], the first $k$ factors form $N_q(n,k)$. Each remaining factor, indexed by $i=k+j$, is $q^k(q^{n-k}-q^j)$. Hence $|GL_n|=N_q(n,k)q^{k(n-k)}|GL_{n-k}|$, and $N_q(k,k)=|GL_k|$. This gives the last expression, including the endpoints with $|GL_0|=1$. At $k=1$ the product is $(q^n-1)/(q-1)$. $\blacksquare$
 source:
   path: lessons/groups/linear/02-order-of-gl.md
   first: 267
@@ -25,11 +25,20 @@ source:
 cited_uses:
 - atom: grp.linear.count-independent-tuples
   citation: '[[grp.linear.count-independent-tuples]].'
-legacy_target: grp.linear.counting-subspaces
+proves: grp.linear.counting-subspaces
+scope_review: reconciled
 references:
 - grp.linear.count-independent-tuples
+- grp.linear.order-of-gl
 annotations:
   uses_note:
   - '[[grp.linear.count-independent-tuples]].'
   packaging:
   - Direct; a double count.
+requires:
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: Count independent tuples in the ambient space and ordered bases in the coordinate space of each subspace.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Convert the resulting quotient of products to the equivalent quotient of general linear group orders.

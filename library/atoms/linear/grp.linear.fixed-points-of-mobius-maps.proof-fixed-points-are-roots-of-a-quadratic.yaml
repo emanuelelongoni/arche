@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.linear.projective-line-action
   citation: '[[grp.linear.projective-line-action]].'
-legacy_target: grp.linear.fixed-points-of-mobius-maps
+proves: grp.linear.mobius-fixed-points-in-coordinates
+scope_review: reconciled
 references:
 - grp.linear.projective-line-action
 annotations:
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.linear.projective-line-action]].'
   packaging:
   - Direct; cases on $c$.
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Clear the fractional linear denominator at a finite fixed point and determine when infinity is fixed.

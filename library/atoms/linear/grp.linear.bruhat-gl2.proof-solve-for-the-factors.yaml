@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.linear.unitriangular-normal-in-triangular
   citation: '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B
     = UT$).'
-legacy_target: grp.linear.bruhat-gl2
+proves: grp.linear.bruhat-gl2
+scope_review: reconciled
 references:
 - grp.linear.borel-subgroup
 - grp.linear.unitriangular-normal-in-triangular
@@ -34,3 +35,17 @@ annotations:
   - '[[grp.linear.borel-subgroup]], [[grp.linear.unitriangular-normal-in-triangular]] (for $B = UT$).'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use nonvanishing of the determinant to see the last diagonal entry of the computed factor is nonzero.
+- atom: grp.linear.triangular-group-splits-over-diagonal
+  capability: apply
+  reason: Replace the triangular factor on the left of the double coset by a unitriangular one and a diagonal
+    one.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Move the diagonal factor across the coordinate swap.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Count the triangular and unitriangular factors separately over a finite field.

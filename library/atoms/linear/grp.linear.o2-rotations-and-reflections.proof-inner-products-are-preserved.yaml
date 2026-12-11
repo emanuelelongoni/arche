@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.linear.right-angle-by-distance
   citation: '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is
     shared with Proof A.'
-legacy_target: grp.linear.o2-rotations-and-reflections
+proves: grp.linear.origin-fixing-isometries-have-orthonormal-columns
+scope_review: reconciled
 references:
 - grp.linear.right-angle-by-distance
 annotations:
@@ -35,3 +36,10 @@ annotations:
     Proof A.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: Recover the dot product directly from three preserved distances.
+- atom: grp.linear.positive-definite-inner-product
+  capability: interpret
+  reason: Use the dot product in the proof of the coordinate formula for an orthonormal image basis.

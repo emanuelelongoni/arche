@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.products.internal-semidirect-product
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
     the multiplicativity of the determinant.'
-legacy_target: grp.linear.sl-normal-in-gl
+proves: grp.linear.sl-normal-in-gl
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.homomorphism
@@ -60,3 +61,17 @@ annotations:
     the multiplicativity of the determinant.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use multiplicativity to make the determinant a homomorphism, and use the triangular formula on its
+    diagonal section.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the kernel of the determinant a normal subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by determinant-one matrices with the multiplicative group of the field.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Recognise the determinant kernel and its diagonal complement as the two factors in the internal product.

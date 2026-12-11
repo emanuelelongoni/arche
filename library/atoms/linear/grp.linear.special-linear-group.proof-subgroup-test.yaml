@@ -23,3 +23,11 @@ annotations:
   packaging:
   - 'Direct. The theorem below gives a second packaging: a kernel is always a subgroup.'
 proves: grp.linear.special-linear-group-subgroup
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use multiplicativity and the value on the identity to preserve determinant one under products and
+    inverses.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Conclude that determinant-one matrices form a subgroup.

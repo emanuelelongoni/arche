@@ -15,7 +15,7 @@ body: |-
 
   *Kernel and image.* $L(f)$ is the identity exactly when $f(x) = x + f(0)$ for every $x$, that is when $f$ is the translation $t_{f(0)}$. So the kernel of $L$ is $\mathrm{Trans}_2$, which is therefore normal in $E_2$ ([[grp.homs.kernel-normal]]). $L(s) = s$ for $s \in O_2$, so $L$ is surjective, and [[grp.homs.first-isomorphism]] gives $E_2 / \mathrm{Trans}_2 \cong O_2$.
 
-  *Part 1 again.* For $s \in O_2$, $L(s\, t_a\, s^{-1}) = s \cdot \mathrm{id} \cdot s^{-1}$ is the identity, so $s\, t_a\, s^{-1}$ is a translation, by the vector it sends $0$ to: $s(t_a(s^{-1}(0))) = s(a)$. Part 3 then follows as in Proof A. $\blacksquare$
+  *Part 1 again.* For $s \in O_2$, $L(s\, t_a\, s^{-1}) = s \cdot \mathrm{id} \cdot s^{-1}$ is the identity, so $s\, t_a\, s^{-1}$ is a translation, by the vector it sends $0$ to: $s(t_a(s^{-1}(0))) = s(a)$. By the unique isometry decomposition, the translations and $O_2$ have trivial intersection and multiply onto $E_2$. Since the translation subgroup is normal, this is their internal semidirect product. $\blacksquare$
 source:
   path: lessons/groups/linear/13-plane-isometries.md
   first: 335
@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.linear.euclidean-group-decomposition]], [[grp.linear.o2-rotations-and-reflections]],
     [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]]
     (for part 3).'
-legacy_target: grp.linear.translations-normal-in-euclidean-group
+proves: grp.linear.translations-normal-in-euclidean-group
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
@@ -54,3 +55,20 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]] (for part 3).'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: Identify subtraction of the image of zero with the linear factor and recognise the complementary
+    subgroup.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Use linearity to compare differences of images and prove that taking the linear part respects composition.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Identify translations as the normal kernel of the homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the surjective linear-part image.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Use the normal translation subgroup and its complement to identify the internal product.

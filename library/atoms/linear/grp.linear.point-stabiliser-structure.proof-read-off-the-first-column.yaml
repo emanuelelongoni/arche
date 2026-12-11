@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
     [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
     [[grp.actions.stabilisers-conjugate]].'
-legacy_target: grp.linear.point-stabiliser-structure
+proves: grp.linear.point-stabiliser-structure
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.homs.first-isomorphism
@@ -71,3 +72,26 @@ annotations:
   packaging:
   - Direct. Normality of $Q$ is shown by exhibiting it as a kernel; statement 3 shows it a second time
     by a conjugation formula, which is the same computation $(\ast)$ and not a second idea.
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute determinant from the diagonal blocks and put the row-addition subgroup in the special linear
+    group.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the subgroup of row additions normal as the kernel of the block projection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the product from the diagonal blocks.
+- atom: grp.products.complement
+  capability: interpret
+  reason: Recognise the diagonal-block subgroup as a complement to the normal subgroup of row additions.
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Use the direction being well defined to read each indicated transvection in the row-addition subgroup.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Describe the stabiliser of a general point by conjugating the standard stabiliser.
+- atom: grp.linear.conjugacy-of-transvections
+  capability: apply
+  reason: Identify the translated row-addition subgroup intrinsically by its common transvection direction.

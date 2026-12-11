@@ -24,7 +24,8 @@ source:
 cited_uses:
 - atom: grp.linear.plane-isometry
   citation: '[[grp.linear.plane-isometry]].'
-legacy_target: grp.linear.right-angle-by-distance
+proves: grp.linear.right-angle-by-distance
+scope_review: reconciled
 references:
 - grp.linear.plane-isometry
 annotations:
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.linear.plane-isometry]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: interpret
+  reason: Read distance preservation and the requirement that the map fix the origin.
+- atom: grp.linear.positive-definite-inner-product
+  capability: apply
+  reason: Expand the squared length of the difference by bilinearity and symmetry and identify unit vectors.

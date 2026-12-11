@@ -9,7 +9,7 @@ body: |-
 
   *1.* $U^-$ is a subgroup of $GL_n(F)$: it is the set of transposes of elements of $U$, and $(uv)^{\mathsf T} = v^{\mathsf T} u^{\mathsf T}$. So $P_w U^- P_w^{-1}$ is a subgroup, and $U_w$, an intersection of two subgroups, is a subgroup. By statement 2 of [[grp.linear.permutation-matrices-and-inversions]], a matrix $c$ lies in $P_w U^- P_w^{-1}$ if and only if the matrix with entries $A_{ab} = c_{w(a) w(b)}$ is lower unitriangular, that is, if and only if $c_{kk} = 1$ for all $k$ and $c_{kl} = 0$ whenever $w^{-1}(k) < w^{-1}(l)$. Intersecting with $U$: an element of $U_w$ is a unitriangular matrix whose entry in place $(k, l)$ with $k < l$ is $0$ if $w^{-1}(k) < w^{-1}(l)$ and is unrestricted if $w^{-1}(k) > w^{-1}(l)$. Now $w^{-1}(k)$ is the position of the value $k$ in the list $w(1), \dots, w(n)$. The unrestricted places are the pairs $k < l$ with $w^{-1}(k) > w^{-1}(l)$, which are the inversions of $w^{-1}$; there are $\ell(w^{-1}) = \ell(w)$ of them by statement 3 of the same lemma. Over $\mathbb{F}_q$ this gives $|U_w| = q^{\ell(w)}$.
 
-  *2, existence.* Let $g \in BP_wB$. Run the algorithm of [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] on $g$. It produces a permutation $w'$ with $g \in BP_{w'}B$, and $w' = w$ because the double cosets are disjoint. In step $j$, part (a), the matrices used are $E_{ik}(c)$ with $k = w(j)$, $i < k$, and $i$ not among $w(1), \dots, w(j)$, as was noted there. So $w^{-1}(i) > j = w^{-1}(k)$, and $E_{ik}(c) \in U_w$ by 1. Hence the left factor $u_1$ of the algorithm, a product of such matrices, lies in $U_w$, and $g = u_1^{-1}\,P_w\,(d\,u_2^{-1})$ with $u_1^{-1} \in U_w$ and $d\,u_2^{-1} \in B$.
+  *2, existence.* Let $g \in BP_wB$. Run the algorithm proving [[grp.linear.triangular-reduction-to-permutation]] on $g$. It produces a permutation $w'$ with $g \in BP_{w'}B$, and $w' = w$ because the double cosets are disjoint. In step $j$, part (a), the matrices used are $E_{ik}(c)$ with $k = w(j)$, $i < k$, and $i$ not among $w(1), \dots, w(j)$, as was noted there. So $w^{-1}(i) > j = w^{-1}(k)$, and $E_{ik}(c) \in U_w$ by 1. Hence the left factor $u_1$ of the algorithm, a product of such matrices, lies in $U_w$, and $g = u_1^{-1}\,P_w\,(d\,u_2^{-1})$ with $u_1^{-1} \in U_w$ and $d\,u_2^{-1} \in B$.
 
   *2, uniqueness.* Suppose $u\,P_w\,b = u'\,P_w\,b'$ with $u, u' \in U_w$ and $b, b' \in B$. Then $P_w^{-1}(u'^{-1}u)P_w = b'b^{-1}$. The left side lies in $U^-$, because $u'^{-1}u \in U_w \subseteq P_wU^-P_w^{-1}$; the right side lies in $B$. A matrix that is lower unitriangular and upper triangular is $I$. So $u = u'$ and $b = b'$. $\blacksquare$
 source:
@@ -21,13 +21,31 @@ cited_uses:
   citation: '[[grp.linear.bruhat]] (both halves of Proof A), [[grp.linear.permutation-matrices-and-inversions]].'
 - atom: grp.linear.permutation-matrices-and-inversions
   citation: '[[grp.linear.bruhat]] (both halves of Proof A), [[grp.linear.permutation-matrices-and-inversions]].'
-legacy_target: grp.linear.bruhat-normal-form
+proves: grp.linear.bruhat-normal-form
+scope_review: reconciled
 references:
 - grp.linear.bruhat
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
 - grp.linear.permutation-matrices-and-inversions
+- grp.linear.triangular-reduction-to-permutation
 annotations:
   uses_note:
   - '[[grp.linear.bruhat]] (both halves of Proof A), [[grp.linear.permutation-matrices-and-inversions]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Identify the allowed entries in the conjugated lower unitriangular subgroup and count them by inversion
+    number.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Ensure the permutation yielded by the row and column procedure agrees with the unique cell label.
+- atom: grp.linear.triangular-reduction-to-permutation
+  capability: apply
+  reason: Use the row operations of the constructive proof to keep all operations on the left in the inversion-supported
+    subgroup.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: interpret
+  reason: Use the upper and lower triangular definitions to see that their intersection with a unitriangular
+    factor is the identity.

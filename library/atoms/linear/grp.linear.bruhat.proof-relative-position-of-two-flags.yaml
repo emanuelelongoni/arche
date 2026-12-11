@@ -37,7 +37,7 @@ body: |-
 
   $$\dim(V_i \cap gV_j) = \dim(V_i \cap P_wV_j) = |\lbrace k \le j : w(k) \le i \rbrace|,$$
 
-  the last equality by Step 2 for the basis $e_1, \dots, e_n$ and the permutation $w$, since $P_wV_j = \langle e_{w(1)}, \dots, e_{w(j)} \rangle$. This is the first sentence of statement 3; and as in Step 2 these numbers determine $w$, so $g$ lies in only one of the double cosets $BP_wB$. This proves statement 1 again. $\blacksquare$
+  the last equality by Step 2 for the basis $e_1, \dots, e_n$ and the permutation $w$, since $P_wV_j = \langle e_{w(1)}, \dots, e_{w(j)} \rangle$. This is the first sentence of statement 3; and as in Step 2 these numbers determine $w$, so $g$ lies in only one of the double cosets $BP_wB$. To recover the corner ranks, project $gV_j$ onto the coordinates $i,\dots,n$. Its image has dimension $r_g(i,j)$ and its kernel is $V_{i-1}\cap gV_j$. By rank–nullity the rank is $j-\dim(V_{i-1}\cap gV_j)=|\{k\le j:w(k)\ge i\}|$. Adding the $j$-th column increases this rank exactly when $i\le w(j)$, so $w(j)=\max\{i:r_g(i,j)>r_g(i,j-1)\}$. Thus the ranks distinguish the cells. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 463
@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
-legacy_target: grp.linear.bruhat
+proves: grp.linear.bruhat
+scope_review: reconciled
 references:
 - grp.linear.borel-subgroup
 - grp.linear.flag-action
@@ -59,3 +60,16 @@ annotations:
   - '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
   packaging:
   - Direct; injectivity of $\sigma$ by contradiction.
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Choose vectors adjoined at successive dimensions and compare basis coordinates in the two flags.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Turn matrices that stabilise the standard flag into the triangular factors of a double coset representative.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Translate the reordered flag into a permutation matrix on the coordinate vectors.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Connect the lower-left corner rank with the dimension of an intersection of the flags.

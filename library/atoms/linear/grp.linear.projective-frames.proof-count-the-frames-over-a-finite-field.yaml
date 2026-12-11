@@ -15,7 +15,7 @@ body: |-
 
   frames. This is statement 3.
 
-  *Conclusion.* The orbit of the standard frame is a set of $|PGL_n(\mathbb{F}_q)|$ frames inside a set of $|PGL_n(\mathbb{F}_q)|$ frames, so it is the set of all frames: the action on frames is transitive. The stabiliser of any frame is then conjugate to the stabiliser of the standard frame ([[grp.actions.stabilisers-conjugate]]), so it is trivial. A transitive action with trivial stabilisers has exactly one group element carrying any given point to any other, which is statement 2. $\blacksquare$
+  *Conclusion.* The orbit of the standard frame is a set of $|PGL_n(\mathbb{F}_q)|$ frames inside a set of $|PGL_n(\mathbb{F}_q)|$ frames, so it is the set of all frames: the action on frames is transitive. The stabiliser of any frame is then conjugate to the stabiliser of the standard frame ([[grp.actions.stabilisers-conjugate]]), so it is trivial. A transitive action with trivial stabilisers has exactly one group element carrying any given point to any other. The inverse image of the trivial frame stabiliser in $GL_n(\mathbb F_q)$ is exactly the subgroup of nonzero scalars. $\blacksquare$
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 321
@@ -36,7 +36,8 @@ cited_uses:
 - atom: tech.compare-sizes-to-force-equality
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.linear.regular-action-on-bases]],
     [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
-legacy_target: grp.linear.projective-frames
+proves: grp.linear.finite-field-projective-frame-action
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
@@ -49,3 +50,18 @@ annotations:
     [[grp.linear.order-of-gl]], [[tech.compare-sizes-to-force-equality]].'
   packaging:
   - Direct; an inclusion of finite sets of equal size.
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Count the ordered bases above the first n points of a frame before quotienting by the choices of
+    scalar.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Compare the number of frames with the group order obtained by dividing the linear group order by
+    the scalar subgroup order.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Compute the size of the standard frame orbit from its trivial stabiliser.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Transport the trivial stabiliser to every frame after establishing transitivity.

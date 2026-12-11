@@ -1,0 +1,34 @@
+id: grp.linear.iwasawa-factorisation-for-normal-subgroups.proof-normalise-the-product
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  Let $N\trianglelefteq G$ with $N\not\le K$.
+
+  *Step 1: $N$ is transitive.* The action is primitive and $N \not\le K$, so $N$ is transitive by [[grp.linear.normal-primitive-action-dichotomy]].
+
+  *Step 2: $G = NG_x$.* This is [[grp.linear.transitive-subgroup-factorisation]] for the transitive subgroup $N$ and the point $x$ of the hypotheses.
+
+  *Step 3: $NA$ is a normal subgroup of $G$.* It is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]). Let $g \in G$ and write $g = ns$ with $n \in N$, $s \in G_x$, by step 2. First, $s(NA)s^{-1} = (sNs^{-1})(sAs^{-1}) = NA$: here $sNs^{-1} = N$ because $N \trianglelefteq G$, and $sAs^{-1} = A$ because $A \trianglelefteq G_x$ by hypothesis (i). Second, $n(NA)n^{-1} = NA$, because $n \in N \le NA$ and $NA$ is a subgroup. So $g(NA)g^{-1} = n\big(s(NA)s^{-1}\big)n^{-1} = NA$.
+
+  *Step 4: $G = NA$.* For every $g \in G$, $gAg^{-1} \le g(NA)g^{-1} = NA$ by step 3. So the subgroup $NA$ contains every conjugate of $A$, and by hypothesis (iii) these generate $G$. Hence $G = NA$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 355
+  last: 361
+references:
+- grp.linear.normal-primitive-action-dichotomy
+- grp.linear.transitive-subgroup-factorisation
+- grp.cosets.product-is-subgroup
+proves: grp.linear.iwasawa-factorisation-for-normal-subgroups
+scope_review: reconciled
+requires:
+- atom: grp.linear.normal-primitive-action-dichotomy
+  capability: apply
+  reason: Make the normal subgroup transitive if it is outside the kernel.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: apply
+  reason: Write each group element as an element of the normal subgroup followed by a point stabiliser element.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Use normality to make the product with the subgroup of the stabiliser a subgroup.

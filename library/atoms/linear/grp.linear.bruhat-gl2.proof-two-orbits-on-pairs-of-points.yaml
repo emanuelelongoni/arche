@@ -11,7 +11,7 @@ body: |-
 
   A line other than $\langle e_1 \rangle$ is spanned by a vector with non-zero second coordinate, so it is $\langle (z, 1) \rangle$ for exactly one $z \in F$. The matrix $u_z = \begin{pmatrix} 1 & z \\ 0 & 1 \end{pmatrix}$ sends $e_2$ to $(z, 1)$, and $w e_1 = e_2$; so $u_z w \cdot \langle e_1 \rangle = \langle (z, 1) \rangle$.
 
-  Let $g \in GL_2(F)$ with first column $(\alpha, \gamma)$, $\gamma \ne 0$. Then $g \cdot \langle e_1 \rangle \ne \langle e_1 \rangle$, so $g \cdot \langle e_1 \rangle = \langle (z, 1) \rangle = u_z w \cdot \langle e_1 \rangle$ for exactly one $z$, namely $z = \alpha/\gamma$. Hence $(u_z w)^{-1} g$ fixes $\langle e_1 \rangle$, that is, $g = u_z\,w\,b$ with $b \in B$. If also $g = u_{z'}\,w\,b'$, then $g \cdot \langle e_1 \rangle = u_{z'} w \cdot \langle e_1 \rangle = \langle (z', 1) \rangle$, so $z' = z$, and then $b' = (u_z w)^{-1} g = b$. So every matrix with non-zero lower left entry is $u\,w\,b$ in exactly one way; conversely every element $b_1 w b_2$ of $BwB$ moves $\langle e_1 \rangle$, because $w b_2 \cdot \langle e_1 \rangle = \langle e_2 \rangle$ and $b_1$ fixes $\langle e_1 \rangle$, hence does not carry $\langle e_2 \rangle$ to it. This gives 1, 2 and the uniqueness in 3. Over $\mathbb{F}_q$ there are $q$ values of $z$, so $|BwB| = q|B|$. $\blacksquare$
+  Let $g \in GL_2(F)$ with first column $(\alpha, \gamma)$, $\gamma \ne 0$. Then $g \cdot \langle e_1 \rangle \ne \langle e_1 \rangle$, so $g \cdot \langle e_1 \rangle = \langle (z, 1) \rangle = u_z w \cdot \langle e_1 \rangle$ for exactly one $z$, namely $z = \alpha/\gamma$. Hence $(u_z w)^{-1} g$ fixes $\langle e_1 \rangle$, that is, $g=u_z w b$ with $b\in B$. In entries the factor $b=w^{-1}u_z^{-1}g$ has rows $(\gamma,\delta)$ and $(0,\beta-z\delta)$, where $\beta-z\delta=-(\det g)/\gamma$. If also $g = u_{z'}\,w\,b'$, then $g \cdot \langle e_1 \rangle = u_{z'} w \cdot \langle e_1 \rangle = \langle (z', 1) \rangle$, so $z' = z$, and then $b' = (u_z w)^{-1} g = b$. So every matrix with non-zero lower left entry is $u\,w\,b$ in exactly one way; conversely every element $b_1 w b_2$ of $BwB$ moves $\langle e_1 \rangle$, because $w b_2 \cdot \langle e_1 \rangle = \langle e_2 \rangle$ and $b_1$ fixes $\langle e_1 \rangle$, hence does not carry $\langle e_2 \rangle$ to it. This gives 1, 2 and the uniqueness in 3. Over $\mathbb{F}_q$ there are $q$ values of $z$, so $|BwB|=q|B|$. The two diagonal entries of an element of $B$ have $q-1$ choices each and its upper-right entry has $q$ choices, so $|B|=q(q-1)^2$. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 409
@@ -20,7 +20,8 @@ cited_uses:
 - atom: grp.linear.stabilisers-on-the-line
   citation: '[[grp.linear.stabilisers-on-the-line]] (only as the name of the stabiliser; the fact is proved
     above).'
-legacy_target: grp.linear.bruhat-gl2
+proves: grp.linear.bruhat-gl2
+scope_review: reconciled
 references:
 - grp.linear.stabilisers-on-the-line
 annotations:
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.linear.stabilisers-on-the-line]] (only as the name of the stabiliser; the fact is proved above).'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Identify lines other than the first coordinate line by a unique affine coordinate.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Recognise upper triangular matrices as the line stabiliser and evaluate its finite-field order.

@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.permutations.primitive-group
   citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
     [[grp.foundations.maximal-subgroup]].'
-legacy_target: grp.linear.primitive-iff-maximal-stabiliser
+proves: grp.linear.primitive-iff-maximal-stabiliser
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.stabiliser
@@ -55,3 +56,13 @@ annotations:
     [[grp.foundations.maximal-subgroup]].'
   packaging:
   - Direct; statement 4 is two implications, each direct.
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: interpret
+  reason: Read the block condition and how blocks distinguish primitive actions.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Use the subgroup fixing a point and the setwise stabiliser of a block in the correspondence.
+- atom: grp.foundations.maximal-subgroup
+  capability: interpret
+  reason: Use maximality to reduce the overgroups of a point stabiliser to the two endpoints.

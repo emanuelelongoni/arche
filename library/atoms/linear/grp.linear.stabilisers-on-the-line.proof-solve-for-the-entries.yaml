@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.linear.triangular-and-diagonal-groups
   citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]],
     [[grp.actions.stabilisers-conjugate]].'
-legacy_target: grp.linear.stabilisers-on-the-line
+proves: grp.linear.stabilisers-on-the-line
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.pgl2-sharply-three-transitive
@@ -38,3 +39,14 @@ annotations:
   - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.stabilisers-conjugate]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Turn the conditions on fixed points into precise conditions on the entries of the representing matrix.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Exclude any nonidentity element fixing three points and move an arbitrary ordered pair to the standard
+    pair.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugate the calculated stabiliser subgroups to those of arbitrary points and pairs.

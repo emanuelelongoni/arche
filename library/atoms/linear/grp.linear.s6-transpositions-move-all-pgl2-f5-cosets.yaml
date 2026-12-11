@@ -1,0 +1,23 @@
+id: grp.linear.s6-transpositions-move-all-pgl2-f5-cosets
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $H=PGL_2(\mathbb F_5)\le S_6$ in its action on the projective line. In the action of $S_6$ on the six left cosets of $H$, each transposition acts as a product of three disjoint transpositions. If the coset action is an isomorphism, numbering the cosets gives an outer automorphism of $S_6$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 284
+  last: 290
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: This keeps the cycle-type calculation from the second proof, with its outerness conclusion conditional
+    on the coset action being an isomorphism.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Identify the subgroup acting on the six points of the projective line.
+- atom: grp.actions.coset-action
+  capability: interpret
+  reason: Use left multiplication to read the induced permutation of each coset.

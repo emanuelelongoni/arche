@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.linear.psl-inside-pgl
   citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.linear.psl2-two-transitive
+proves: grp.linear.psl2-two-transitive
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.pgl2-sharply-three-transitive
@@ -35,3 +36,16 @@ annotations:
   - '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - Direct; statement 1 by correcting a first choice.
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Read the determinant modulo squares homomorphism and its kernel in degree two.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Use the unique map between triples to distinguish the orbits of the determinant kernel.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Use a dilation fixing zero and infinity to realise any square class.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count the finite-field triples in each of the orbits with trivial stabiliser.

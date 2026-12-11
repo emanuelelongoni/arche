@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.permutations.cayley
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
     [[grp.permutations.cayley]]; quotient spaces and bases.'
-legacy_target: grp.linear.p-subgroups-fix-a-vector
+proves: grp.linear.p-subgroups-fix-a-vector
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.cosets.lagrange
@@ -45,3 +46,23 @@ annotations:
     [[grp.permutations.cayley]]; quotient spaces and bases.'
   packaging:
   - Part 1 direct (a count modulo $p$); part 2 by induction on $n$.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Force a nonzero common fixed vector by counting fixed points in the finite invariant span over the
+    prime field.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Show the image on the quotient by the fixed line has prime-power order.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Identify the dimension of the quotient by the fixed line for the induction.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Identify a chain with a basis adapted to it and count the prime-field span using basis coordinates.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: Convert the existence of the adapted basis to unitriangular matrices.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Embed an arbitrary finite group of prime-power order into a permutation group.

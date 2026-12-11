@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
 - atom: grp.linear.kernel-on-lines
   citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
-legacy_target: grp.linear.projective-line-action
+proves: grp.linear.projective-line-coordinate-action
+scope_review: reconciled
 references:
 - grp.actions.permutation-representation
 - grp.linear.kernel-on-lines
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: Use the previously established action on lines and the identification of its scalar kernel.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: Identify the quotient by scalar matrices with a faithful group of transformations on the projective
+    line.

@@ -1,0 +1,23 @@
+id: grp.linear.origin-fixing-isometries-have-orthonormal-columns
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Every isometry of $\mathbb R^2$ fixing the origin is a linear map whose columns are perpendicular unit vectors. In particular it is a rotation through some angle $\theta$ or a reflection in a line through the origin at some angle $\varphi$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 132
+  last: 138
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.o2-rotations-and-reflections
+  reason: This keeps the classification and linearity claim obtained directly by recovering coordinates from
+    dot products.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: interpret
+  reason: Read an isometry as a distance-preserving map and use the notation for those fixing the origin.
+- atom: grp.linear.positive-definite-inner-product
+  capability: interpret
+  reason: Read the Euclidean dot product and the condition on perpendicular unit vectors.

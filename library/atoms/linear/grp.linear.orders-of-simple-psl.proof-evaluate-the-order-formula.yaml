@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.linear.psl-simple
   citation: '[[grp.linear.order-of-gl]], [[grp.linear.order-of-sl]], [[grp.linear.projective-groups]],
     [[grp.linear.psl-simple]].'
-legacy_target: grp.linear.orders-of-simple-psl
+proves: grp.linear.orders-of-simple-psl
+scope_review: reconciled
 references:
 - grp.linear.order-of-gl
 - grp.linear.order-of-sl
@@ -42,3 +43,13 @@ annotations:
   - '[[grp.linear.order-of-gl]], [[grp.linear.order-of-sl]], [[grp.linear.projective-groups]], [[grp.linear.psl-simple]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Use the finite field projective order formula and account for the scalar centre.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: Expand the special linear orders for the tables and find lower bounds excluding all further cases.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Verify that every group of the computed orders in the table is simple.

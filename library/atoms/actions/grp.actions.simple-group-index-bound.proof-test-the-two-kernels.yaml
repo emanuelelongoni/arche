@@ -1,0 +1,26 @@
+id: grp.actions.simple-group-index-bound.proof-test-the-two-kernels
+kind: proof
+cluster: actions
+status: draft
+body: The kernel of the coset action is normal in G and contained in the proper subgroup, so simplicity
+  forces it to be trivial. Lagrange gives the divisibility. Composing the embedding with sign gives a
+  homomorphism from G to a group of order two. Its kernel is normal; it cannot be trivial if |G| > 2.
+  Thus the sign homomorphism on G is trivial.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.n-factorial
+  reason: The core is the kernel of the coset action and lies in the proper subgroup.
+  capability: apply
+- atom: grp.permutations.sign
+  reason: The sign tests containment in Aₙ.
+  capability: apply
+- atom: grp.cosets.lagrange
+  reason: The embedded subgroup has order dividing n!.
+  capability: apply
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Each of the two kernels is a normal subgroup of the simple domain.
+proves: grp.actions.simple-group-index-bound
+scope_review: reconciled

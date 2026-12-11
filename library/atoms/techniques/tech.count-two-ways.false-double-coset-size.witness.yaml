@@ -5,11 +5,11 @@ status: draft
 body: |-
   $G = S_3$, $H = K = \langle (1\,2) \rangle$ and $g = (1\,3)$. The formula gives $2 \times 2 / 2 = 2$. But $HgK$ contains $(1\,3)$, $(1\,2)(1\,3) = (1\,3\,2)$, $(1\,3)(1\,2) = (1\,2\,3)$ and $(1\,2)(1\,3)(1\,2) = (2\,3)$: four elements. No smaller witness exists: in an abelian group $gKg^{-1} = K$ and the formula holds, and $S_3$ is the smallest group that is not abelian.
 
-  *The step that breaks.* The size of the fibres. If $h'gk' = hgk$ then $h^{-1}h' = g\,(k k'^{-1})\,g^{-1}$, which lies in $H \cap gKg^{-1}$, not in $H \cap K$. Each element of $HgK$ is hit by exactly $|H \cap gKg^{-1}|$ pairs, so $|HgK| = |H||K| / |H \cap gKg^{-1}|$ ([[grp.cosets.double-coset-size]]). In the witness $gKg^{-1} = \langle (2\,3) \rangle$ meets $H$ only in $e$, and the correct count is $4/1 = 4$. The move is only as good as the count of one fibre.
+  *The step that breaks.* The size of the fibres. If $h'gk' = hgk$ then $h^{-1}h' = g\,(k k'^{-1})\,g^{-1}$, which lies in $H \cap gKg^{-1}$, not in $H \cap K$. Each element of $HgK$ is hit by exactly $|H \cap gKg^{-1}|$ pairs, so $|HgK| = |H||K| / |H \cap gKg^{-1}|$ ([[grp.actions.orbits-on-cosets-are-double-cosets]]). In the witness $gKg^{-1} = \langle (2\,3) \rangle$ meets $H$ only in $e$, and the correct count is $4/1 = 4$. The move is only as good as the count of one fibre.
 source:
   path: lessons/techniques/count-two-ways.md
   first: 188
   last: 198
 refutes: tech.count-two-ways.false-double-coset-size
 references:
-- grp.cosets.double-coset-size
+- grp.actions.orbits-on-cosets-are-double-cosets

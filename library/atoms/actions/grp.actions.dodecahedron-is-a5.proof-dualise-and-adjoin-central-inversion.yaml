@@ -1,0 +1,26 @@
+id: grp.actions.dodecahedron-is-a5.proof-dualise-and-adjoin-central-inversion
+kind: proof
+cluster: actions
+status: draft
+body: Take the dodecahedral vertices to be the face centres of a regular icosahedron. Duality identifies
+  their rotations, and the five cubes on those face centres realise exactly the A₅ action of the icosahedral
+  theorem. Every symmetry fixes the centre, hence is orthogonal in coordinates centred there. Central
+  inversion preserves the solid and has determinant −1. Multiplying an orientation-reversing symmetry
+  by it produces a rotation; central inversion commutes with all the symmetries and is not a rotation.
+  This gives the internal direct product and order 120. Its centre contains inversion, whereas S₅ has
+  trivial centre, so they are not isomorphic.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.zoo.a5-icosahedron
+  reason: The inscribed-cube action gives the rotation group and faithfulness.
+  capability: apply
+- atom: grp.products.internal-direct-product
+  reason: The orientation kernel and central inversion have trivial intersection and generate all symmetries.
+  capability: apply
+- atom: grp.zoo.s5-classes
+  reason: Only the identity has a singleton class in S₅.
+  capability: apply
+proves: grp.actions.dodecahedron-is-a5
+scope_review: reconciled

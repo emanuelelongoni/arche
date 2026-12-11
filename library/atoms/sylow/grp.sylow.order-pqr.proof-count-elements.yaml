@@ -68,7 +68,8 @@ cited_uses:
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.homs.correspondence]], [[grp.sylow.normal-sylow-of-normal-subgroup]],
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.smallest-prime-index]],
     [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.order-pqr
+proves: grp.sylow.order-pqr
+scope_review: reconciled
 references:
 - grp.actions.smallest-prime-index
 - grp.cosets.product-formula
@@ -85,3 +86,31 @@ annotations:
     [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Step 2 by contradiction; Steps 3 and 4 direct.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisor and congruence conditions bound each count and single out the largest prime in the
+    quotient and preimage.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: If none of the Sylow subgroups is unique, the distinct elements of the three prime orders exceed
+    the group order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness gives normality of the Sylow subgroup selected by counting.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of the normal largest-prime subgroup of the quotient is normal of the required
+    order.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: The unique Sylow r-subgroup of the preimage is characteristic there and normal in G.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Normality of R makes QR a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The trivial intersection gives QR order qr.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The product QR has the smallest prime index and is normal.

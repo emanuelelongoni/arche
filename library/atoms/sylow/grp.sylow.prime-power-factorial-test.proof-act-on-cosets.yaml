@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.prime-power-factorial-test
+proves: grp.sylow.prime-power-factorial-test
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.cosets.lagrange
@@ -39,3 +40,16 @@ annotations:
   - '[[grp.sylow.sylow-theorems]], [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Contrapositive.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A Sylow subgroup has index m because its order is the full p-power.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The kernel of the coset action lies inside the proper Sylow subgroup and is trivial under simplicity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The faithful action identifies G with its image in S_m.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order divides m!, yielding the factor divisibility after cancellation.

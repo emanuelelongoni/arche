@@ -21,7 +21,7 @@ body: |-
 
   *Step 2: general $n$.* Choose the blocks as in part 4: $a_j$ blocks of size $p^j$, listed in increasing order of size, $B_1, B_2, \dots$. Let $Y$ be the subgroup of permutations that carry every block onto itself; it is the direct product of the symmetric groups of the blocks, of order $\prod_j ((p^j)!)^{a_j}$. The group $S_n$ acts transitively on the ordered lists of disjoint sets with the sizes of $B_1, B_2, \dots$, and $Y$ is the stabiliser of the list $(B_1, B_2, \dots)$. By [[grp.actions.orbit-stabiliser-index]], $[S_n : Y]$ is the number of such lists, which, choosing the sets one at a time, is a product of binomial coefficients $\binom{N}{p^j}$: one for each block, with $N$ the number of points not yet used.
 
-  Consider the blocks of size $p^j$. When the first of them is chosen, all smaller blocks have been placed, so $N = \sum_{i \ge j} a_i p^i = p^j M$ with $M = a_j + a_{j+1} p + \dots$, and $M \equiv a_j \pmod p$. Choosing one block of size $p^j$ leaves $p^j (M - 1)$ points. By [[grp.sylow.binomial-congruence]], $\binom{p^j M'}{p^j} \equiv M' \pmod p$ for every $M' \ge 1$, so the $a_j$ factors for the blocks of size $p^j$ are congruent to $M, M - 1, \dots, M - a_j + 1$, that is, to $a_j, a_j - 1, \dots, 1$ modulo $p$. None of these is $0$ modulo $p$, because $1 \le a_j \le p - 1$. So $p \nmid [S_n : Y]$, and $n!$ and $|Y|$ have the same $p$-part.
+  Consider the blocks of size $p^j$. When the first of them is chosen, all smaller blocks have been placed, so $N = \sum_{i \ge j} a_i p^i = p^j M$ with $M = a_j + a_{j+1} p + \dots$, and $M \equiv a_j \pmod p$. Choosing one block of size $p^j$ leaves $p^j (M - 1)$ points. By [[grp.sylow.binomial-full-prime-power-mod-prime]], $\binom{p^j M'}{p^j} \equiv M' \pmod p$ for every $M' \ge 1$, so the $a_j$ factors for the blocks of size $p^j$ are congruent to $M, M - 1, \dots, M - a_j + 1$, that is, to $a_j, a_j - 1, \dots, 1$ modulo $p$. None of these is $0$ modulo $p$, because $1 \le a_j \le p - 1$. So $p \nmid [S_n : Y]$, and $n!$ and $|Y|$ have the same $p$-part.
 
   The subgroup $P$ of part 4 lies in $Y$, and it is the direct product of its copies of $W_j$, one on each block of size $p^j$: copies on disjoint blocks commute, and an element of $P$, being a product of elements of the copies, restricts on each block to an element of the copy there and is the product of these restrictions. So $|P| = \prod_j |W_j|^{a_j}$, and by Step 1 each $|W_j|$ is the $p$-part of $(p^j)!$. So $|P|$ is the $p$-part of $\prod_j ((p^j)!)^{a_j} = |Y|$, which is the $p$-part of $n!$, and $P$ is a Sylow $p$-subgroup of $S_n$. Comparing exponents gives the middle expression of part 1, $e = \sum_j a_j (1 + p + \dots + p^{j-1})$, without Legendre's count; the other two expressions follow from it by the arithmetic of Proof A, Step 1. That every Sylow $p$-subgroup has the block form follows from conjugacy as in Proof A. $\blacksquare$
 source:
@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.sylow.first-facts
   citation: '[[grp.sylow.binomial-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.first-facts]],
     [[grp.sylow.conjugacy]].'
-legacy_target: grp.sylow.sylow-of-sn
+proves: grp.sylow.sylow-of-sn
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.sylow.binomial-congruence
@@ -53,3 +54,21 @@ annotations:
     [[grp.sylow.conjugacy]].'
   packaging:
   - Induction on $k$ for $S_{p^k}$; then an index computed modulo $p$.
+requires:
+- atom: grp.sylow.sylow-of-sn.proof-legendre-and-wreath
+  capability: apply
+  reason: Steps 2 and 4 respectively establish the triangular subgroup and its recursive block form, and
+    the valuation formulas use the final arithmetic in Step 1.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The action on ordered block lists expresses the index of the block stabiliser as their number.
+- atom: grp.sylow.binomial-full-prime-power-mod-prime
+  capability: apply
+  reason: Each binomial factor that chooses a block reduces modulo p to the number of blocks of that size
+    still to place.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Relabelling the block construction gives every other Sylow subgroup.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The factorial valuation shows that the constructed subgroups have full prime-power order.

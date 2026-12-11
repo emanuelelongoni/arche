@@ -41,7 +41,7 @@ body: |-
 
   So every group of order $pq$ is cyclic or, when $p$ divides $q - 1$, isomorphic to the one group $C_q \rtimes_{\theta_0} C_p$; and since the argument applies to every injective $\theta$, every non-trivial action of $C_p$ on $C_q$ gives this group.
 
-  *Distinctness.* As in Proof A: one group is abelian and the other is not. $\blacksquare$
+  *Distinctness and the other descriptions.* The cyclic group is abelian and the group constructed from $\theta_0$ is nonabelian, so their isomorphism types are distinct. Each presentation $G_t$ for a residue $t$ of order $p$ gives a nonabelian group of order $pq$ by [[grp.sylow.order-pq-presentation]]. The group $\mathrm{Aff}_p(q)$ likewise has order $pq$ and is nonabelian by [[grp.sylow.affine-group-of-order-pq]]. Both belong to the unique nonabelian isomorphism type just established. By [[grp.sylow.order-pq-structure]], this type has a unique subgroup of order $q$, containing its $q-1$ elements of order $q$. Its $q$ subgroups of order $p$ contain the $q(p-1)$ elements of order $p$ outside that subgroup. $\blacksquare$
 
 
   **The two proofs of the classification compared.** They have the same skeleton, and at the step that matters most they are one idea in two packagings. In Proof B, $\theta(b)$ is the automorphism $x \mapsto x^t$ of $Q$, and an automorphism $\sigma$ of $P$ is $b \mapsto b^k$ with $p \nmid k$; then $\theta \circ \sigma$ sends $b$ to $x \mapsto x^{t^k}$. So "two embeddings of $P$ in $\mathrm{Aut}(Q)$ differ by an automorphism of $P$" is "replacing $b$ by $b^k$ replaces $t$ by $t^k$", and "all embeddings have the same image $D$" is "the roots of one other than $1$ are powers of each other".
@@ -72,7 +72,8 @@ cited_uses:
 - atom: grp.sylow.order-pq-structure
   citation: '[[grp.sylow.order-pq-structure]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]],
     [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.sylow.order-pq
+proves: grp.sylow.order-pq
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.classification.order-8
@@ -93,3 +94,29 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct, as three separate claims.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The product law constructs a group of order pq for a nontrivial action.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphisms of a cyclic group of order q correspond to the units modulo q.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Those units form a cyclic group, so its possible subgroup of order p is unique.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group contains a subgroup of order p exactly when its order is divisible by p.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: A group of order pq has complementary prime-order subgroups and the stated counts.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The complementary subgroups express the given group as a semidirect product.
+- atom: grp.sylow.order-pq-presentation
+  capability: apply
+  reason: Each presentation with a residue of order p gives a nonabelian group of order pq.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The affine group of the same order is nonabelian, so it has the single nonabelian isomorphism
+    type.

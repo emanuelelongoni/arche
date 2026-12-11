@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.actions.smallest-prime-index]], [[grp.cosets.index-multiplicative]],
     [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
-legacy_target: grp.sylow.sylow-intersection-normaliser
+proves: grp.sylow.sylow-intersection-normaliser
+scope_review: reconciled
 references:
 - grp.actions.smallest-prime-index
 - grp.cosets.index-multiplicative
@@ -51,3 +52,20 @@ annotations:
     [[grp.sylow.counting]], [[grp.sylow.counting-mod-higher-power]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The two Sylow subgroups have equal p-power order and each has full order inside the common normaliser.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Their common intersection has index the smallest prime in each and is therefore normal in each.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The relevant indices factor through the normaliser and divide the prime-to-p part.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow subgroups in the normaliser exceeds one and is congruent to one modulo p.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: Failure of the congruence modulo p squared guarantees an intersection of index below p squared
+    and hence of index p.

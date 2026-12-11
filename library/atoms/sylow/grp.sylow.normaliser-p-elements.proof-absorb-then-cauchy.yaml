@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
     [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
     and no Sylow theorem.'
-legacy_target: grp.sylow.normaliser-p-elements
+proves: grp.sylow.normaliser-p-elements
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -66,3 +67,16 @@ annotations:
     [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]], and no Sylow theorem.'
   packaging:
   - Parts 1, 2 and 4 direct; part 3 by contradiction.
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: S is normal in the group stabilising S by conjugation.
+- atom: grp.sylow.product-with-normal-p-subgroup
+  capability: apply
+  reason: Inside the normaliser, the product of S with a p-subgroup is still a p-subgroup.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If the quotient normaliser by S has order divisible by p, it has a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of that subgroup would be a strictly larger p-subgroup containing S.

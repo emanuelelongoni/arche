@@ -58,3 +58,23 @@ annotations:
   packaging:
   - 'Direct: two faithful actions and two comparisons of orders.'
 proves: grp.sylow.simple-of-order-60
+scope_review: reconciled
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The Sylow 5-count of a simple group of order sixty is six.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The Sylow action is transitive, so simplicity makes it faithful.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Neither simple group in the argument has an index-two subgroup.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The signs of the two actions are trivial, placing each image in the alternating group.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The image of G has index six in A_6, and the even stabiliser of a point in degree six is A_5.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action of A_6 on the six cosets of the image of G identifies the latter with a point stabiliser.

@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.normal-subgroup]] (so that $N$ is normal in $NT$ and $NT/N$ is a group), [[grp.homs.second-isomorphism]],
     [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.product-with-normal-p-subgroup
+proves: grp.sylow.product-with-normal-p-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
@@ -45,3 +46,16 @@ annotations:
     [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient of the product subgroup by its normal factor is a group.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The quotient is isomorphic to the second factor modulo the intersection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Multiplying the two prime-power layer orders gives a power of p.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since the product is a subgroup containing both factors, it is their generated subgroup.

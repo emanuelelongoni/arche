@@ -52,7 +52,8 @@ cited_uses:
     3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
     existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
     done here directly, so there is no circle.'
-legacy_target: grp.sylow.existence
+proves: grp.sylow.existence
+scope_review: reconciled
 references:
 - grp.linear.order-of-gl
 - grp.linear.triangular-and-diagonal-groups
@@ -72,3 +73,15 @@ relations:
   target: grp.sylow.sylow-descends-to-subgroup
   reason: All the group theory of the embedding proof is in the descent step from GL_N(F_p), where U_N(F_p)
     has the full p-power order, to the image of G.
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The left regular permutation action embeds the finite group in the group of permutation matrices.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The upper unitriangular matrices have the full p-part of the order of the ambient general linear
+    group.
+- atom: grp.sylow.sylow-descends-to-subgroup
+  capability: apply
+  reason: Intersecting the embedded group with a conjugate of the upper unitriangular subgroup gives a
+    subgroup of its full p-part.

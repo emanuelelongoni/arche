@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.order-pq-structure
   citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
     [[grp.actions.coset-action]].'
-legacy_target: grp.sylow.nonabelian-order-pq-is-affine
+proves: grp.sylow.nonabelian-order-pq-is-affine
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.sylow.affine-group-of-order-pq
@@ -46,3 +47,16 @@ annotations:
     [[grp.actions.coset-action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: The unique products a^i b^j identify the q cosets with residues.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Left multiplication induces a representation on those cosets.
+- atom: grp.sylow.order-pq-relation
+  capability: apply
+  reason: Conjugation by b multiplies the exponent of a by a residue of order p.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The two affine generators generate a group of the same order as G, giving faithfulness.

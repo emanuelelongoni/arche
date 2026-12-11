@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.sylow.order-p-times-q-power
   citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
     [[grp.sylow.no-room-for-a-second-sylow]].'
-legacy_target: grp.sylow.order-p2q
+proves: grp.sylow.order-p2q-normal-sylow
+scope_review: reconciled
 references:
 - grp.sylow.counting
 - grp.sylow.elements-of-order-p
@@ -42,3 +43,19 @@ annotations:
   - '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
   packaging:
   - Direct, by cases on which prime is larger.
+requires:
+- atom: grp.sylow.order-p-times-q-power
+  capability: apply
+  reason: When p is larger than q, the subgroup of order p squared has index below p and is normal.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: When q is larger, its Sylow count is one or p squared by the divisor and congruence constraints.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: In the second case the q-subgroups account for exactly p squared times q-1 elements.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: The complement of those elements has room for only one Sylow p-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique Sylow subgroup in each alternative is a nontrivial proper normal subgroup.

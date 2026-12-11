@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
 - atom: grp.cosets.coset
   citation: '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
-legacy_target: grp.sylow.stabiliser-of-a-subset
+proves: grp.sylow.stabiliser-of-a-subset
+scope_review: reconciled
 references:
 - grp.actions.stabiliser
 - grp.cosets.coset
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.actions.stabiliser]], [[grp.cosets.coset]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The stabiliser of a subset under translation is a subgroup.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Right cosets of the stabiliser partition the subset into blocks of the same size, and rewriting
+    one as a left coset identifies its orbit.

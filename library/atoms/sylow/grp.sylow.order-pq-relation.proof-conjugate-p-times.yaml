@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
 - atom: grp.sylow.order-pq-structure
   citation: '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.sylow.order-pq-relation
+proves: grp.sylow.order-pq-relation
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.sylow.order-pq-structure
@@ -39,3 +40,11 @@ annotations:
   - '[[grp.sylow.order-pq-structure]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct; part 2 by induction on $j$.
+requires:
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: The subgroup of order q is normal and its generator and a prime-order complement generate G.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Conjugating p times gives an equality of powers of the element of order q, hence a congruence
+    modulo q.

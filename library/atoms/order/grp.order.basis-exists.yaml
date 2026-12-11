@@ -3,7 +3,7 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (bases exist).** Let $V$ be a vector space over a field $F$. A subset $J$ of $V$ is *linearly independent* if, whenever $v_1, \dots, v_n$ are distinct elements of $J$ and $c_1, \dots, c_n \in F$ satisfy $c_1 v_1 + \cdots + c_n v_n = 0$, every $c_i$ is $0$. The *span* of $J$ is the set of finite linear combinations of elements of $J$ (the empty combination gives $0$); it is the smallest subspace containing $J$. A *basis* is a linearly independent set whose span is $V$.
+  **Theorem (bases exist).** Let $V$ be a vector space over a field $F$.
 
   Let $I \subseteq S \subseteq V$ with $I$ linearly independent and $S$ spanning $V$. Then there is a basis $B$ of $V$ with $I \subseteq B \subseteq S$. In particular every vector space has a basis (take $I = \emptyset$, $S = V$), every linearly independent set extends to a basis (take $S = V$), and every spanning set contains a basis (take $I = \emptyset$).
 
@@ -14,3 +14,8 @@ source:
   last: 211
 references:
 - grp.order.false-every-abelian-group-has-a-basis
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Read the meaning of a basis before considering whether a prescribed independent
+    set can be extended to one.

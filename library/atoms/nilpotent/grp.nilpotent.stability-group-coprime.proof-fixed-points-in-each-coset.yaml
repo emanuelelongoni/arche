@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.nilpotent.stability-group
   citation: '[[grp.nilpotent.stability-group]], [[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]],
     [[grp.actions.cauchy]].'
-legacy_target: grp.nilpotent.stability-group-coprime
+proves: grp.nilpotent.finite-chain-stability-prime-support
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.fixed-point-congruence
@@ -39,3 +40,18 @@ annotations:
     [[grp.actions.cauchy]].'
   packaging:
   - Reduction to an element of prime order; induction from the bottom of the chain upwards; contradiction.
+requires:
+- atom: grp.nilpotent.stability-group-properties
+  capability: apply
+  reason: A stabilising automorphism permutes each coset of each step of the chain.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: An action of prime order distinct from the primes of the coset size has a fixed point there.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Every prime divisor of the order of the finite stability group occurs as the order of an automorphism
+    in it.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The coset sizes and each element order have prime divisors among those of the corresponding
+    ambient group.

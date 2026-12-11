@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.normal-meets-centre
+proves: grp.nilpotent.normal-meets-centre
+scope_review: reconciled
 references:
 - grp.nilpotent.nilpotent-group
 - grp.nilpotent.upper-central-series
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
   - 'Direct, through an extremal choice: the least index at which the upper series meets $N$.'
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The upper series eventually reaches G, so it has a first term meeting N nontrivially.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: Commutators with elements of the first intersecting term lie in the preceding upper term.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Commutators with members of a normal subgroup remain in that subgroup.

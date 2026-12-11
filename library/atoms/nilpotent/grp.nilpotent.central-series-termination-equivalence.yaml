@@ -1,0 +1,19 @@
+id: grp.nilpotent.central-series-termination-equivalence
+kind: statement
+cluster: nilpotent
+status: draft
+body: For every group $G$ and every integer $c\ge0$, the upper central term $Z_c(G)$ equals $G$ if and
+  only if the lower central term $\gamma_{c+1}(G)$ is trivial.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 129
+  last: 139
+references: []
+relations:
+- relation: specialises
+  target: grp.nilpotent.central-series
+  reason: This assertion compares termination of the two central series at the corresponding indices.
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The upper central series reaches the group when every coset at the previous stage is central.

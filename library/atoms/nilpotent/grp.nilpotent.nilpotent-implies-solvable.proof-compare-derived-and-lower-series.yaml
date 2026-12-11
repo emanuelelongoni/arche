@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
 - atom: grp.solvable.solvable-group
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
-legacy_target: grp.nilpotent.nilpotent-implies-solvable
+proves: grp.nilpotent.nilpotent-implies-solvable
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-central-series
 - grp.solvable.derived-series
@@ -33,3 +34,16 @@ annotations:
   - '[[grp.nilpotent.lower-central-series]], [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
   packaging:
   - Induction on $i$.
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: A lower term is formed by bracketing its predecessor with the entire group.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The containment of factors in a commutator product gives the requisite subgroup containment.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: A derived term is formed by bracketing the previous derived term with itself.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Termination of the derived series is equivalent to solvability.

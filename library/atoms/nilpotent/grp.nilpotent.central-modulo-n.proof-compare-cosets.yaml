@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.nilpotent.central-modulo-n
+proves: grp.nilpotent.central-modulo-n
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.quotient-group
@@ -28,3 +29,12 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Equality of the two product cosets is equivalent to membership of their quotient in the normal
+    subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient multiplication allows centrality to be checked by comparing the two possible product
+    cosets.

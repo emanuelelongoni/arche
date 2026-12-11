@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.nilpotent.class-two-commutator-pairing
   citation: '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.exponent]], [[grp.abelian.finite-structure]]
     (last sentence only).'
-legacy_target: grp.nilpotent.centre-index-square
+proves: grp.nilpotent.class-two-square-central-quotient
+scope_review: reconciled
 references:
 - grp.abelian.exponent
 - grp.abelian.finite-structure
@@ -52,3 +53,14 @@ annotations:
   packaging:
   - Strong induction on $\lvert A \rvert$. The move is the one that splits off a cyclic subgroup of largest
     order from a finite abelian $p$-group, made here for a pair.
+requires:
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: apply
+  reason: The central quotient has a nondegenerate alternating pairing into the cyclic derived subgroup.
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: The exponent of the finite abelian central quotient is attained by an element of largest order.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The cyclic prime-power factors of a double product occur with even multiplicities, which are
+    intrinsic by uniqueness.

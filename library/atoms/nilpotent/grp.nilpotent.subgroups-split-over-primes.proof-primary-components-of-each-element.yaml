@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.nilpotent.direct-product-of-sylows]], [[grp.products.order-in-product]], [[grp.products.internal-product-of-many]],
     [[grp.products.commuting-subgroups-product]], [[grp.sylow.normal-iff-unique]], [[grp.homs.first-isomorphism]],
     [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
-legacy_target: grp.nilpotent.subgroups-split-over-primes
+proves: grp.nilpotent.subgroups-split-over-primes
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.nilpotent.closure-properties
@@ -74,3 +75,29 @@ annotations:
     [[grp.nilpotent.series-of-products]], [[grp.nilpotent.closure-properties]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.direct-product-of-sylows
+  capability: apply
+  reason: Normal Sylow subgroups give an internal product with uniquely determined components.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Since factor orders are powers of distinct primes, the order of an element is the product of
+    its component orders.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Every subgroup and quotient decomposes as the product of the corresponding prime factors once
+    the components lie inside each subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient map identifies each image of a Sylow factor with its quotient by the intersected
+    kernel.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: The upper and lower central terms of a product are products of the corresponding terms in each
+    factor.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The class of the finite product is the maximum of the factor classes.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: An intersected Sylow subgroup normal in the given subgroup is its unique Sylow subgroup.

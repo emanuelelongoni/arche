@@ -1,0 +1,21 @@
+id: grp.nilpotent.stability-group-properties
+kind: statement
+cluster: nilpotent
+status: draft
+body: Let $G=G_0\ge\cdots\ge G_n=1$ be a chain of subgroups. The automorphisms $a$ satisfying $x^{-1}a(x)\in
+  G_{i+1}$ for every $i<n$ and $x\in G_i$ form a subgroup of $\operatorname{Aut}(G)$, and each maps every
+  $G_i$ onto itself. For a normal chain this is exactly the subgroup preserving each term and inducing
+  the identity on each factor $G_i/G_{i+1}$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 134
+  last: 146
+references: []
+relations:
+- relation: illuminates
+  target: grp.nilpotent.stability-group
+  reason: The properties identify the stability subgroup and its action on the chain factors.
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: Stability is defined by the displacement condition at each step of the chain.

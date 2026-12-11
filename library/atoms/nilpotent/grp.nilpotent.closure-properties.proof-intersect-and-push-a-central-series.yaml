@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
   citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
-legacy_target: grp.nilpotent.closure-properties
+proves: grp.nilpotent.closure-properties
+scope_review: reconciled
 references:
 - grp.nilpotent.central-series-definition
 - grp.nilpotent.nilpotent-group
@@ -39,3 +40,17 @@ annotations:
   - '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
   packaging:
   - 'Direct: an explicit central series in each case.'
+requires:
+- atom: grp.nilpotent.central-series-central-factors
+  capability: apply
+  reason: The commutator condition is preserved when a series is intersected with a subgroup or mapped
+    to a quotient.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: A central series of given length bounds the nilpotency class.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Taking products of the central series gives componentwise commutators in the previous term.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Every homomorphic image is isomorphic to a quotient by a normal subgroup.

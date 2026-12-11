@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
 - atom: tech.lift-from-a-quotient
   citation: '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
-legacy_target: grp.nilpotent.frattini-of-quotient
+proves: grp.nilpotent.frattini-of-quotient
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.nilpotent.frattini-subgroup-definition
@@ -35,3 +36,12 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Maximal subgroups of the quotient correspond to maximal subgroups of the original group that
+    contain the normal kernel.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: The intersection of the maximal subgroups determines each Frattini subgroup and gives equality
+    if the quotient keeps all maximal subgroups.

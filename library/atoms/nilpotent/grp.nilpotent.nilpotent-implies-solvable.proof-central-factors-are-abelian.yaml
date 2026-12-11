@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.solvable.solvable-group
   citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
     [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
-legacy_target: grp.nilpotent.nilpotent-implies-solvable
+proves: grp.nilpotent.nilpotent-implies-solvable
+scope_review: reconciled
 references:
 - grp.nilpotent.central-series-definition
 - grp.nilpotent.lower-central-series
@@ -47,3 +48,20 @@ annotations:
     [[grp.solvable.derived-series]], [[grp.solvable.solvable-group]].'
   packaging:
   - Induction on $k$, first for a central series and then along the derived series of the quotient.
+requires:
+- atom: grp.nilpotent.central-series-central-factors
+  capability: apply
+  reason: The factors of a central series are abelian.
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: A normal series with abelian factors bounds the derived length.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The quotient by a lower term has a central series of the corresponding length.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The lower terms map onto the lower terms of the quotient.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The derived series maps onto the derived series of the quotient, placing the indicated term
+    in its kernel.

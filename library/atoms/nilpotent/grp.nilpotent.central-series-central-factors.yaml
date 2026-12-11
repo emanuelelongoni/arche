@@ -1,0 +1,20 @@
+id: grp.nilpotent.central-series-central-factors
+kind: statement
+cluster: nilpotent
+status: draft
+body: A central series $1=G_0\le\cdots\le G_n=G$ consists of normal subgroups of $G$. For a chain of normal
+  subgroups, the condition $[G_{i+1},G]\le G_i$ for each $i$ is equivalent to $G_{i+1}/G_i\le Z(G/G_i)$
+  for each $i$. In particular the factors of a central series are abelian.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 103
+  last: 109
+references: []
+relations:
+- relation: illuminates
+  target: grp.nilpotent.central-series-definition
+  reason: The central-factor condition gives the equivalent quotient description of a central series.
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: A central series is a chain whose adjacent steps satisfy the commutator containment.

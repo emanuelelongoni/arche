@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.series.chief-series
   citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
     [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
-legacy_target: grp.nilpotent.chief-factors-central
+proves: grp.nilpotent.chief-factors-central
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.correspondence
@@ -52,3 +53,20 @@ annotations:
     [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
   packaging:
   - A cycle of implications, each direct.
+requires:
+- atom: grp.series.chief-series
+  capability: apply
+  reason: A chief factor is a minimal nontrivial normal subgroup of the relevant quotient.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: A quotient of a nilpotent group is nilpotent.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A minimal nontrivial normal subgroup of that quotient meets its centre and is therefore central.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Normal subgroups of the quotient correspond to normal subgroups of the group containing its
+    kernel.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: A chief series with central factors is a central series witnessing nilpotence.

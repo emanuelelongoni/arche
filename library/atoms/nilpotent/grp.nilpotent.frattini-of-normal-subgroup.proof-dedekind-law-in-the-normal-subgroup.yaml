@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.cosets.dedekind-law]], [[grp.nilpotent.frattini-supplement]], [[grp.nilpotent.frattini-subgroup-definition]],
     [[grp.homs.characteristic-in-normal]]. Techniques: [[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]],
     [[tech.pass-through-a-characteristic-subgroup]].'
-legacy_target: grp.nilpotent.frattini-of-normal-subgroup
+proves: grp.nilpotent.frattini-of-normal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.homs.characteristic-in-normal
@@ -68,3 +69,18 @@ annotations:
     [[tech.pass-through-a-characteristic-subgroup]].'
   packaging:
   - Part 1 by contradiction; part 2 direct from part 1.
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersecting the product of a normal subgroup and a maximal subgroup with H gives the product
+    needed for the supplement argument.
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: A subgroup of the Frattini subgroup cannot have a proper supplement in H.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Containment in every maximal subgroup gives containment in the Frattini subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The Frattini subgroup of a normal subgroup is normal in the ambient group because it is characteristic
+    in the normal subgroup.

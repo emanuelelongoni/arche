@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
 - atom: grp.nilpotent.three-subgroups-lemma
   citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
-legacy_target: grp.nilpotent.commutators-of-series-terms
+proves: grp.nilpotent.commutators-of-series-terms
+scope_review: reconciled
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.lower-central-series
@@ -43,3 +44,14 @@ annotations:
   packaging:
   - 'Induction on $j$, with the statement quantified over all $i$ so that the step may use the index $i
     + 1$. Technique: [[tech.rotate-with-three-subgroups-lemma]].'
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Replacing a term by its brackets with G turns the target into a triple commutator.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Symmetry and containment of the subgroup commutators let the induction hypotheses bound the
+    other two bracketings.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: If two rotated triple commutators vanish modulo the desired lower term, so does the third.

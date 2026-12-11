@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.nilpotent.normaliser-condition]], [[grp.homs.correspondence]], [[grp.foundations.cyclic-classification]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.nilpotent.maximal-subgroups-normal
+proves: grp.nilpotent.maximal-subgroups-normal
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.homs.correspondence
@@ -41,3 +42,16 @@ annotations:
     [[grp.solvable.derived-subgroup]].'
   packaging:
   - 'Direct. No finiteness is used: the argument on $Q$ works for any group with exactly two subgroups.'
+requires:
+- atom: grp.nilpotent.normaliser-condition
+  capability: apply
+  reason: The normaliser of a proper maximal subgroup must be all of G.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The quotient by a normal maximal subgroup has no nontrivial proper subgroups.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A nontrivial group without proper nontrivial subgroups is cyclic of prime order.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since the quotient is abelian, its kernel contains the derived subgroup.

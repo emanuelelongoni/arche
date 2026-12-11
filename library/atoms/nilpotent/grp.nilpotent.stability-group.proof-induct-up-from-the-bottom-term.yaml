@@ -27,7 +27,8 @@ source:
 cited_uses:
 - atom: grp.homs.automorphism-group
   citation: '[[grp.homs.automorphism-group]].'
-legacy_target: grp.nilpotent.stability-group
+proves: grp.nilpotent.stability-group-properties
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 annotations:
@@ -35,3 +36,11 @@ annotations:
   - '[[grp.homs.automorphism-group]].'
   packaging:
   - Induction from the bottom term of the chain upwards, then direct checks.
+requires:
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The stabilising automorphisms are checked under composition and inversion.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Where adjacent terms are normal, preserving each coset is equivalent to inducing the identity
+    on the quotient factor.

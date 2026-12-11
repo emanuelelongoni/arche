@@ -1,0 +1,19 @@
+id: grp.nilpotent.maximal-abelian-square-central-index
+kind: statement
+cluster: nilpotent
+status: draft
+body: Let $G$ be a finite group of class at most two with cyclic derived subgroup, and let $M$ be a maximal
+  abelian subgroup. Then $Z(G)\le M$ and $[G:Z(G)]=[M:Z(G)]^2$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 165
+  last: 172
+references: []
+relations:
+- relation: specialises
+  target: grp.nilpotent.centre-index-square
+  reason: The conclusion relates the square index of the centre to the order of each maximal abelian subgroup.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices count the cosets of the centre in the two subgroups.

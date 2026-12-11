@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.nilpotent.hall-witt
   citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
     [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
-legacy_target: grp.nilpotent.three-subgroups-lemma
+proves: grp.nilpotent.three-subgroups-lemma
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.quotient-group
@@ -53,3 +54,14 @@ annotations:
     [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
   packaging:
   - 'Direct, after a reduction to a quotient. Techniques: [[tech.work-in-a-quotient]], [[tech.check-on-generators]].'
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: apply
+  reason: After quotienting by N, the first two commutator factors vanish and force the third to vanish.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Quotienting transports commutator products, and commuting with the generators gives commuting
+    with their subgroup.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The elements commuting with a fixed subgroup form a subgroup.

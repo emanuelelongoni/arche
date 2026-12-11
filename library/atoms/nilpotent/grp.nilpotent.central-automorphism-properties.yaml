@@ -1,0 +1,22 @@
+id: grp.nilpotent.central-automorphism-properties
+kind: statement
+cluster: nilpotent
+status: draft
+body: Central automorphisms of a group $G$ form the normal subgroup $C_{\operatorname{Aut}(G)}(\operatorname{Inn}(G))$.
+  For each central automorphism $a$, the displacement $g\mapsto g^{-1}a(g)$ is a homomorphism to $Z(G)$
+  and determines $a$. A homomorphism $f:G\to Z(G)$ is such a displacement exactly when $g\mapsto gf(g)$
+  is bijective. For finite $G$, this holds exactly when no nonidentity $z\in Z(G)$ satisfies $f(z)=z^{-1}$.
+  In particular the number of central automorphisms of finite $G$ is at most $|\operatorname{Hom}(G/G',Z(G))|$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 175
+  last: 182
+references: []
+relations:
+- relation: illuminates
+  target: grp.nilpotent.central-automorphisms
+  reason: The theorem identifies the group of central automorphisms and describes their displacements.
+requires:
+- atom: grp.nilpotent.central-automorphisms
+  capability: read
+  reason: A central automorphism is one inducing the identity modulo the centre.

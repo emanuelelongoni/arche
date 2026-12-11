@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
 - atom: grp.foundations.subgroups-of-infinite-cyclic
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
-legacy_target: grp.foundations.no-proper-subgroups
+proves: grp.foundations.no-proper-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.subgroups-of-infinite-cyclic
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
   packaging:
   - A cycle of three implications, each direct.
+requires:
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Use that a nonidentity element generates a nontrivial subgroup.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: Rule out infinite order using any nontrivial proper subgroup of an infinite cyclic group.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: Match the number of subgroups of a finite cyclic group with the number of divisors of its order.

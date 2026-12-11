@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.zoo.q-finitely-generated-subgroups-cyclic
   citation: Bezout's identity for finitely many integers; [[grp.abelian.sum-of-cyclic-groups]], [[grp.abelian.indecomposable-group]].
     Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
-legacy_target: grp.abelian.finitely-generated-subgroups-of-q
+proves: grp.abelian.finitely-generated-subgroups-of-q
+scope_review: reconciled
 references:
 - grp.abelian.indecomposable-group
 - grp.abelian.sum-of-cyclic-groups
@@ -47,3 +48,16 @@ annotations:
     Not [[grp.zoo.q-finitely-generated-subgroups-cyclic]], which states part 1. No form of choice.
   packaging:
   - Direct in parts 1 and 2; contradiction in parts 3 and 4.
+requires:
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  capability: apply
+  reason: Taking a common denominator reduces a finitely generated rational subgroup to a subgroup of
+    the integers.
+- atom: grp.abelian.indecomposable-group
+  capability: apply
+  reason: Any two nonzero rational subgroups meet nontrivially, ruling out a decomposition into two nonzero
+    factors.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: apply
+  reason: If an indecomposable subgroup of the rationals were a sum of cyclic groups, it would consist
+    of one cyclic summand.

@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.finite-structure]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.homs.first-isomorphism]],
     [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
-legacy_target: grp.abelian.subgroup-and-quotient-types
+proves: grp.abelian.subgroup-and-quotient-types
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.abelian.isomorphism-criterion
@@ -56,3 +57,20 @@ annotations:
     [[grp.foundations.order-of-power]], [[grp.abelian.isomorphism-criterion]].'
   packaging:
   - Direct; the lemma in Step 4 by contradiction; part 2 by construction.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Killed-subgroup counts express the number of elementary divisors at or above each level.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Orders of power images provide the corresponding formula for the same counts.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Choosing a generator power in each cyclic factor realises a desired subgroup order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Kernel and image control the subgroup and quotient bounds and identify the constructed quotient.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The subgroup and quotient constructed with the given elementary divisors are isomorphic to the
+    desired group.

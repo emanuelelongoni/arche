@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.abelian.bases-and-unimodular-matrices]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.bases-and-unimodular-matrices]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.abelian.quotient-from-the-diagonal
+proves: grp.abelian.quotient-from-the-diagonal
+scope_review: reconciled
 references:
 - grp.abelian.bases-and-unimodular-matrices
 - grp.homs.first-isomorphism
@@ -28,3 +29,14 @@ annotations:
   - '[[grp.abelian.bases-and-unimodular-matrices]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: an explicit surjection with a known kernel.'
+requires:
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The rows of the inverse coordinate-change matrix form an integer basis.
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: Row operations preserve the subgroup of relations, and column operations change coordinates
+    in that subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Reducing the indicated coordinates gives a surjection whose kernel is the row subgroup.

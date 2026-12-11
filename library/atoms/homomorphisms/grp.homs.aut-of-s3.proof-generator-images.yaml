@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.isomorphism-invariants
   citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.homs.aut-of-s3
+proves: grp.homs.aut-of-s3
+scope_review: reconciled
 references:
 - grp.homs.determined-on-generators
 - grp.homs.inner-automorphisms
@@ -29,3 +30,16 @@ annotations:
   - '[[grp.homs.isomorphism-invariants]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - 'Direct: count candidates, then compare sizes.'
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Use the generating transposition and three-cycle and enumerate the elements of their two orders.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Require the generator images to have the original orders, bounding the number of possible pairs.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Use the ordered pair of generator images to determine an automorphism.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Know that the six distinct conjugations form a copy of S3, saturating the upper bound.

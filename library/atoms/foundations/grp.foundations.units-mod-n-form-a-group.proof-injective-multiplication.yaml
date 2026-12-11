@@ -13,7 +13,7 @@ body: |-
 
   *If $\gcd(a, n) = d > 1$ then $[a]$ is not invertible.* Then $n/d$ is an integer with $0 < n/d < n$, so $[n/d] \ne [0]$; and $a \cdot \frac{n}{d} = \frac{a}{d} \cdot n$ is a multiple of $n$, so $\mu([n/d]) = [0] = \mu([0])$. So $\mu$ is not injective. If $[a]$ had an inverse $[u]$, then $[ax] = [ay]$ would give $[x] = [u][a][x] = [u][a][y] = [y]$, so $\mu$ would be injective. Hence $[a]$ has no inverse.
 
-  Statements 2 and 3 follow from statement 1 exactly as in Proof A. $\blacksquare$
+  The invertible elements of the commutative residue monoid form an abelian group by [[grp.foundations.units-of-a-monoid]]. Each residue class is represented once by $1,\ldots,n$, and the criterion just proved counts exactly $\varphi(n)$ invertible classes among them. $\blacksquare$
 source:
   path: lessons/groups/foundations/02-group-axioms.md
   first: 200
@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.foundations.units-of-a-monoid
   citation: Unique factorisation of integers into primes, through the fact on divisors of a product; [[grp.foundations.eg-residues-under-addition]],
     [[grp.foundations.units-of-a-monoid]].
-legacy_target: grp.foundations.units-mod-n-form-a-group
+proves: grp.foundations.units-mod-n-form-a-group
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.units-of-a-monoid
@@ -36,3 +37,13 @@ annotations:
   packaging:
   - Direct for the first half; the second half shows that an invertible $[a]$ would make $\mu$ injective,
     and exhibits two classes that $\mu$ identifies.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Read equal residue products as divisibility by n and count all n residue classes.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Use injectivity of the finite self-map to obtain a preimage of the identity class.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Turn the identified invertible residues into an abelian group under multiplication.

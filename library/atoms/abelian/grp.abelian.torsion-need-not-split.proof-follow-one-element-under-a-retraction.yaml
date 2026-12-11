@@ -3,11 +3,11 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of part 4 (follow the element $(1, 1, 1, \dots)$ under a map back to $T$).**
+  **Proof following the all-ones element under a retraction to the torsion subgroup.**
 
   *Idea.* A homomorphism $r : P \to T$ that fixes $T$ must send $u = (1, 1, 1, \dots)$ to an element with only finitely many non-zero coordinates. But at each prime $q$ the coordinate of $r(u)$ can be computed, and it is $1$.
 
-  Suppose $r : P \to T$ is a homomorphism with $r(t) = t$ for all $t \in T$. (By the last paragraph of Proof A's part 4, which does not use parts 2 and 3, such an $r$ exists if $T$ is a direct summand.) Let $u = (1, 1, 1, \dots)$. By part 1, $r(u)$ has finite support. There are infinitely many primes, so there is a prime $q$ outside the support of $r(u)$: the coordinate $r(u)_q$ is $0$.
+  In $P=\prod_p \mathbb{Z}/p\mathbb{Z}$ an element killed by $n>0$ has support only at primes dividing $n$, hence finite support. Conversely the product of the primes in a finite support kills the element. Write $T$ for this torsion subgroup. If $T$ had a complement, projection onto $T$ along the complement would give a homomorphism $r:P\to T$ fixing $T$. Conversely, the kernel of any such $r$ is a complement, since $x=r(x)+(x-r(x))$ and $r$ is the identity on $T$. Suppose $r$ exists and let $u = (1, 1, 1, \dots)$. Then $r(u)$ has finite support. There are infinitely many primes, so there is a prime $q$ outside the support of $r(u)$: the coordinate $r(u)_q$ is $0$.
 
   Let $e \in P$ be the element with $e_q = 1$ and all other coordinates $0$. It has finite support, so $e \in T$ and $r(e) = e$. The element $u - e$ has coordinate $0$ at $q$ and coordinate $1$ at every prime $p \ne q$. Define $y \in P$ by $y_q = 0$ and, for $p \ne q$, $y_p = q'$ where $q'$ is the least positive integer with $q q' \equiv 1 \pmod p$. Then $qy = u - e$: at $q$ both sides are $0$, and at $p \ne q$ both are $1$. Hence
 
@@ -19,7 +19,8 @@ source:
   first: 335
   last: 357
 cited_uses: []
-legacy_target: grp.abelian.torsion-need-not-split
+proves: grp.abelian.prime-product-torsion-nonsummand
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
@@ -27,3 +28,7 @@ annotations:
     are infinitely many primes. No quotient group, and no form of choice.
   packaging:
   - Contradiction.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: A complement to the torsion subgroup would provide the retraction the proof rules out.

@@ -1,0 +1,21 @@
+id: grp.abelian.primary-component-properties
+kind: statement
+cluster: abelian
+status: draft
+body: For an abelian group $A$ and a prime $p$, let $A_p$ denote the elements of $p$-power order and let
+  $A[k]$ denote the elements killed by $k$. Then $A_p$ is the subgroup $\bigcup_{j \ge 1} A[p^j]$. If
+  $A$ is finite of order $p^e m$ with $p \nmid m$, then $A_p = A[p^e]$ and $|A_p|$ is a power of $p$.
+  In particular, a finite $A$ is a $p$-group exactly when $A = A_p$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 120
+  last: 128
+references: []
+relations:
+- relation: illuminates
+  target: grp.abelian.primary-component
+  reason: These are the subgroup and size properties of the set defined by prime-power order.
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The definition specifies which elements count as having prime-power order.

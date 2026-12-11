@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
 - atom: grp.homs.kernel-image-subgroups
   citation: '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
-legacy_target: grp.homs.centre-characteristic
+proves: grp.homs.centre-characteristic
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.homs.hom-preserves-structure
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.homs.kernel-image-subgroups]], [[grp.homs.hom-preserves-structure]], [[grp.cosets.centre]].'
   packaging:
   - Direct, in three parts.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Test whether the image of a central element commutes with the image of every group element.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Identify the restriction of an automorphism to a subgroup with an isomorphism onto its image.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Show an element killed by the m-th power is sent to another element killed by that power.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Conclude characteristicity from inclusion of each subgroup image in the original subgroup.

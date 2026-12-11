@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
 - atom: grp.foundations.meet-and-join
   citation: '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
-legacy_target: grp.foundations.intersection-closed-family-is-complete-lattice
+proves: grp.foundations.intersection-closed-family-is-complete-lattice
+scope_review: reconciled
 references:
 - grp.foundations.closed-under-intersections
 - grp.foundations.lattice
@@ -38,3 +39,15 @@ annotations:
   - '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: apply
+  reason: Use arbitrary intersections in the family, including the empty intersection X and the intersection
+    of all upper bounds.
+- atom: grp.foundations.meet-and-join
+  capability: apply
+  reason: Identify the proposed intersection as a greatest lower bound and the intersection of upper bounds
+    as their least element.
+- atom: grp.foundations.lattice
+  capability: recognise
+  reason: Use the existence of meets and joins of all subfamilies to recognise completeness.

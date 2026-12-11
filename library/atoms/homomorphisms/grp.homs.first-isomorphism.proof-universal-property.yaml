@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
-legacy_target: grp.homs.first-isomorphism
+proves: grp.homs.first-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.homs.quotient-universal-property
@@ -27,3 +28,17 @@ annotations:
   - '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
   packaging:
   - 'Direct: a special case of a more general statement ([[tech.factor-through-the-quotient]]).'
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Check normality of the kernel to obtain an induced map from its quotient.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Specialise to the full kernel so that the induced map is injective and has the original image.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Corestrict the induced map to the image subgroup for the isomorphism and inclusion factorisation.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Express the factorisation through the surjective projection and realise each quotient as such an
+    image.

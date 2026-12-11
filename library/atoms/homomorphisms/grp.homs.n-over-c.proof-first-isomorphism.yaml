@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.homs.n-over-c
+proves: grp.homs.n-over-c
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.normaliser
@@ -45,3 +46,20 @@ annotations:
   - Direct. One idea, the first isomorphism theorem for $\gamma$; checking by hand that $g C_G(H) \mapsto
     \gamma_g$ is a well-defined injective homomorphism is the same idea unpacked. Its use is the technique
     [[tech.act-on-normal-subgroup-by-automorphisms]].
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Use the normaliser as the subgroup of conjugators taking H onto itself.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugations preserving H to automorphisms of H and compose them using multiplication of
+    their conjugating elements.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Identify the kernel as the elements that fix every element of H under conjugation.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer normality of the centraliser inside the normaliser because it is the kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the centraliser with the image inside the automorphisms of H.

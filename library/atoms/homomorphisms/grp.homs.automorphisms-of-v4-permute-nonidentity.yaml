@@ -1,0 +1,26 @@
+id: grp.homs.automorphisms-of-v4-permute-nonidentity
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (automorphisms of the four-group permute its nonidentity elements).** Restriction to the three nonidentity elements of $V_4$ is an isomorphism from $\operatorname{Aut}(V_4)$ onto their symmetric group. Equivalently, every permutation of those three elements extends uniquely to an automorphism of $V_4$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 193
+  last: 193
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.aut-of-v4
+  reason: Isolates the restriction isomorphism and uniqueness of extension for permutations of the three nonidentity
+    elements.
+requires:
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Identify the four-group and its three nonidentity elements.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Read restriction as a map defined on the automorphisms of the whole four-group.
+- atom: grp.permutations.symmetric-group
+  capability: interpret
+  reason: Read the codomain as permutations of the three-element subset.

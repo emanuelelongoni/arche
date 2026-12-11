@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.characteristic-equivalent-forms
   citation: '[[grp.homs.characteristic-equivalent-forms]].'
-legacy_target: grp.homs.characteristic-transitive
+proves: grp.homs.characteristic-transitive
+scope_review: reconciled
 references:
 - grp.homs.characteristic-equivalent-forms
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.homs.characteristic-equivalent-forms]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Restrict an automorphism to the middle characteristic subgroup, then apply equality of the image
+    to the smaller characteristic subgroup.

@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
   citation: '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
-legacy_target: grp.abelian.product-of-cyclics-covers
+proves: grp.abelian.product-of-cyclics-covers
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.products.direct-product
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The smallest subgroup containing the generators consists of products of their powers.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combining and inverting powers gives closure and shows that each coordinate power map is a homomorphism.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The multiplication in the domain of the product map is coordinatewise.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The integer tuple map is the composite of the coordinate power maps and the product map.

@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.foundations.units-mod-n-form-a-group
   citation: '[[grp.foundations.product-of-all-elements]]; [[grp.foundations.units-mod-n-form-a-group]];
     that a prime dividing a product of two integers divides one of them.'
-legacy_target: grp.foundations.wilson-theorem
+proves: grp.foundations.wilson-theorem
+scope_review: reconciled
 references:
 - grp.foundations.product-of-all-elements
 - grp.foundations.units-mod-n-form-a-group
@@ -31,3 +32,10 @@ annotations:
     prime dividing a product of two integers divides one of them.'
   packaging:
   - Direct; the prime $2$ is treated separately.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify the nonzero residues mod p with all elements of the abelian unit group.
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: Compute their product as the unique element of order two for odd p.

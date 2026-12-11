@@ -1,0 +1,24 @@
+id: grp.foundations.lcm-order-exists
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $a,b$ be commuting elements of finite orders $m,n$. Some product $a^i b^j$ with integers $i,j$ has order $\operatorname{lcm}(m,n)$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 179
+  last: 189
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The claim assumes that the two elements commute.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The target order is the lcm of their finite element orders.
+relations:
+- relation: specialises
+  target: grp.foundations.element-of-lcm-order
+  reason: This asserts existence independently of the displayed formula that assigns prime parts to the
+    two factors.

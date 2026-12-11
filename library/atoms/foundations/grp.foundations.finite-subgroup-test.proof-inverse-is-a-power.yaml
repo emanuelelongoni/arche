@@ -11,7 +11,7 @@ body: |-
 
   *$a$ has finite order.* If every element of $H$ has finite order, as in the general form of the theorem, there is nothing to show. If $H$ is finite, the powers $a, a^2, a^3, \dots$ all lie in the finite set $H$, so two of them coincide: $a^i = a^j$ with $1 \le i < j$. Then $a^i e = a^i a^{j-i}$, and cancelling $a^i$ gives $a^{j-i} = e$ with $j - i \ge 1$. So $a$ has finite order; call it $n$, so $n \ge 1$ and $a^n = e$ ([[grp.foundations.order-of-element]]).
 
-  *$e$ and $a^{-1}$ lie in $H$.* First, $e = a^n$ with $n \ge 1$, so $e \in H$. Next, if $n = 1$ then $a = e$ and $a^{-1} = e \in H$. If $n \ge 2$ then $a^{n-1}$ is a positive power of $a$, so it lies in $H$, and $a \cdot a^{n-1} = a^n = e = a^{n-1} \cdot a$; by uniqueness of inverses, $a^{-1} = a^{n-1} \in H$.
+  *$e$ and $a^{-1}$ lie in $H$.* First, $e = a^n$ with $n \ge 1$, so $e \in H$. Next, if $n = 1$ then $a = e$ and $a^{-1} = e \in H$. If $n \ge 2$ then $a^{n-1}$ is a positive power of $a$, so it lies in $H$, and $a \cdot a^{n-1} = a^n = e = a^{n-1} \cdot a$; by [[grp.foundations.identity-and-inverse-unique-left-inverse]], $a^{-1} = a^{n-1} \in H$.
 
   So $H$ is non-empty and closed under the product and under inverses, and $H \le G$ by statement 3 of [[grp.foundations.subgroup-tests]]. $\blacksquare$
 source:
@@ -34,17 +34,34 @@ cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]],
     [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.subgroup-tests]].'
-legacy_target: grp.foundations.finite-subgroup-test
+proves: grp.foundations.torsion-subgroup-test
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.identity-and-inverse-unique
 - grp.foundations.laws-of-exponents
 - grp.foundations.order-of-element
+- grp.foundations.identity-and-inverse-unique-left-inverse
 - grp.foundations.subgroup-tests
-- tech.pigeonhole-on-powers
+- grp.foundations.cancellation-left
 annotations:
   uses_note:
   - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]],
     [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct, with an induction on the exponent and a pigeonhole on the powers ([[tech.pigeonhole-on-powers]]).
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Express multiplication by a as the next power and identify both products with the inverse candidate
+    as a power equal to the identity.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Select a positive exponent that gives the identity.
+- atom: grp.foundations.identity-and-inverse-unique-left-inverse
+  capability: apply
+  reason: Identify the preceding positive power as the inverse from its left inverse equation.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use non-emptiness and closure under products and inverses to conclude the subset is a subgroup.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the lower of two coinciding powers in the finite special case.

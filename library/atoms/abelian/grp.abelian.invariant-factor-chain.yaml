@@ -1,0 +1,21 @@
+id: grp.abelian.invariant-factor-chain
+kind: statement
+cluster: abelian
+status: draft
+body: A finite abelian group $G$ is an internal direct product of cyclic subgroups of orders $d_1,\dots,d_r>1$
+  with $d_i$ dividing $d_{i+1}$. The list is unique and is empty for the trivial group. Its product is
+  $|G|$, and for nontrivial $G$ its largest term $d_r$ is the exponent of $G$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 113
+  last: 128
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.invariant-factors
+  reason: This assertion gives the invariant factor chain and identifies the group order and exponent
+    from it.
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The largest factor order equals the least positive power that kills the whole group.

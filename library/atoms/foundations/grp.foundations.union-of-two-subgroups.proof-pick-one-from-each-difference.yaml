@@ -27,7 +27,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.subgroup-tests]] (closure under products and inverses).'
-legacy_target: grp.foundations.union-of-two-subgroups
+proves: grp.foundations.union-of-two-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroup-tests
 annotations:
@@ -36,3 +37,8 @@ annotations:
   packaging:
   - 'The "only if" is a contrapositive: from "neither contains the other" to "the union is not closed".
     The consequence is by contradiction.'
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: If the union were a subgroup, its product hk would land in one member, where closure under inverses
+    and products forces the other factor to belong.

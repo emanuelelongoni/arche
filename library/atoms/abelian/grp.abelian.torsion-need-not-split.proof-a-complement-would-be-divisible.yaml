@@ -42,7 +42,8 @@ cited_uses:
     (part 1, for the last sentence), that there are infinitely many primes, and inverses modulo a prime.
     In part 3 the element $y$ is given by a rule once $n''$ is taken to be the least positive inverse
     of $n$ modulo $p$, so no choice is needed.'
-legacy_target: grp.abelian.torsion-need-not-split
+proves: grp.abelian.torsion-need-not-split
+scope_review: reconciled
 references:
 - grp.abelian.properties-of-sums-of-cyclics
 - grp.abelian.sum-of-cyclic-groups
@@ -55,3 +56,17 @@ annotations:
     of $n$ modulo $p$, so no choice is needed.'
   packaging:
   - Parts 1 to 3 direct; parts 4 and 5 by contradiction.
+requires:
+- atom: grp.abelian.torsion-subgroup-properties
+  capability: apply
+  reason: The quotient of a group by its torsion subgroup is torsion-free.
+- atom: grp.abelian.divisibility-prime-criterion
+  capability: apply
+  reason: Division by each prime in the quotient implies division by every positive integer.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: A sum of cyclic groups must have its torsion subgroup as a direct summand.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Any complement to torsion is isomorphic to the quotient, and a direct sum supplies a retraction
+    to its summand.

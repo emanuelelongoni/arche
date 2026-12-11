@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
-legacy_target: grp.abelian.primary-decomposition-unique
+proves: grp.abelian.primary-decomposition-unique-finite
+scope_review: reconciled
 references:
 - grp.abelian.primary-decomposition
 - grp.cosets.lagrange
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.abelian.primary-decomposition]] (part 2).'
   packaging:
   - 'Direct: an inclusion, then equal sizes.'
+requires:
+- atom: grp.abelian.primary-decomposition-finite-product
+  capability: apply
+  reason: The canonical primary subgroup has the size of the exact prime power dividing the group order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each element of a primary factor has order dividing the prime-power size of the factor.

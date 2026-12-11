@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.homs.determined-on-generators
+proves: grp.homs.determined-on-generators
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.von-dyck
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Induction on the length of a word.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Express any element as a word in the chosen generators and specialise to the words in the agreement
+    set.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the empty word and transport inverses of generators when evaluating the other words.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Take the last letter out of the image of a word in the inductive step.

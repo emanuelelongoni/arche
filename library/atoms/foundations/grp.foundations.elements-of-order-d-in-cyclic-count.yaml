@@ -1,0 +1,27 @@
+id: grp.foundations.elements-of-order-d-in-cyclic-count
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $G=\langle g\rangle$ be cyclic of finite order $n$. Every element order divides $n$. For each positive divisor $d$ of $n$, the elements of order $d$ are exactly $g^{r(n/d)}$ with $0\le r<d$ and $\gcd(r,d)=1$. They are pairwise distinct and number $\varphi(d)$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 127
+  last: 135
+references:
+- grp.foundations.totient
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The list uses powers of a fixed generator of the finite group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The count groups elements by their individual orders.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number of exponents uses Euler’s totient function.
+relations:
+- relation: specialises
+  target: grp.foundations.elements-of-order-d-in-cyclic
+  reason: The count and explicit exponents are isolated from the identification of their unique subgroup.

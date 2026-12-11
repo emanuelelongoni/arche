@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
 - atom: grp.abelian.maximal-order-and-exponent
   citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
-legacy_target: grp.abelian.exponent
+proves: grp.abelian.exponent
+scope_review: reconciled
 references:
 - grp.abelian.element-of-lcm-order
 - grp.abelian.maximal-order-and-exponent
@@ -26,3 +27,12 @@ annotations:
   - '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
   packaging:
   - Induction on the number of element orders already absorbed.
+requires:
+- atom: grp.abelian.maximal-order-and-exponent
+  capability: apply
+  reason: The exponent is the least common multiple of the finitely many element orders, and attaining
+    it gives the other stated forms.
+- atom: grp.abelian.element-of-lcm-order
+  capability: apply
+  reason: Each induction step constructs an element with order the least common multiple of two known
+    orders.

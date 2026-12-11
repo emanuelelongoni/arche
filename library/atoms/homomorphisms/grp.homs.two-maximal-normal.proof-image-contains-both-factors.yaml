@@ -19,7 +19,8 @@ cited_uses:
 - atom: grp.homs.restriction-of-projection
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.first-isomorphism]], and part 1 and the
     homomorphism $\varphi$ from Proof A.'
-legacy_target: grp.homs.two-maximal-normal
+proves: grp.homs.quotient-by-intersection-of-normal-factors
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.restriction-of-projection
@@ -29,3 +30,14 @@ annotations:
     $\varphi$ from Proof A.'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Use every quotient coset's representative in the other factor to place each coordinate factor inside
+    the image.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use closure of the image under multiplication to reach all pairs from the two coordinate factors.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Deduce the product isomorphism from surjectivity and the kernel computed in the common argument.

@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
     [[grp.foundations.isomorphic-groups]].'
-legacy_target: grp.homs.first-isomorphism
+proves: grp.homs.first-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.quotient-group
@@ -59,3 +60,26 @@ annotations:
     [[grp.foundations.isomorphic-groups]].'
   packaging:
   - 'Direct: an explicit map, with four checks that all come from one chain of equivalences.'
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turn agreement of values into equality of kernel cosets in both directions to establish well-definedness
+    and injectivity.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move the inverse through the original homomorphism when expressing agreement of values as membership
+    in the kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Know the kernel is a normal subgroup so that the quotient by it is available.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the product of two kernel cosets when checking the induced map preserves multiplication.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use the image subgroup as the codomain of the induced isomorphism and include it into the original
+    codomain.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use surjectivity of the quotient projection for the factorisation and for the realisation of any
+    quotient as an image.

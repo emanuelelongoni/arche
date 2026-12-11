@@ -24,7 +24,8 @@ source:
 cited_uses:
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]], `grp.foundations.laws-of-exponents`, division with remainder.'
-legacy_target: grp.foundations.order-of-element
+proves: grp.foundations.exponent-divisibility-criterion
+scope_review: reconciled
 references:
 - grp.foundations.group
 annotations:
@@ -32,3 +33,12 @@ annotations:
   - '[[grp.foundations.group]], `grp.foundations.laws-of-exponents`, division with remainder.'
   packaging:
   - Direct; the finite case rests on the minimality of $n$.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Convert a multiple of the order into a power of the identity, subtract an exponent multiple,
+    and invert a negative exponent.
+- atom: grp.foundations.order-of-element
+  capability: recognise
+  reason: Use the least positive exponent that gives the identity, or its absence, as the definition of
+    order.

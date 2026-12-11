@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
-legacy_target: grp.foundations.transport-of-structure
+proves: grp.foundations.transport-of-structure
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.group
@@ -46,3 +47,10 @@ annotations:
   - '[[grp.foundations.group]], and for the consequence [[grp.foundations.eg-residues-under-addition]].'
   packaging:
   - 'Direct: each axiom checked in turn.'
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Pull associativity, the two identity equations and the inverse equations back along the bijection.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use the additive group of n residues as the source for a bijection onto the given finite set.

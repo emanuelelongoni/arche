@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.foundations.powers-of-a-power]], [[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-isomorphism]], [[grp.foundations.order-isomorphism-preserves-bounds]],
     [[grp.foundations.lattice-of-z]].'
-legacy_target: grp.foundations.subgroup-lattice-of-cyclic
+proves: grp.foundations.subgroup-lattice-of-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.lattice-of-z
@@ -65,3 +66,22 @@ annotations:
     [[grp.foundations.lattice-of-z]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.powers-of-a-power-gcd
+  capability: apply
+  reason: Replace each exponent by its greatest common divisor with n.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Reduce inclusion of cyclic subgroups to membership of one generator.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Convert a generator membership equality to divisibility of the difference of exponents.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: Index subgroups uniquely by positive divisors of n and identify their generators.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Use the divisibility properties of greatest common divisors and least common multiples.
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  capability: apply
+  reason: Transport the gcd and lcm of divisors through both subgroup indexings.

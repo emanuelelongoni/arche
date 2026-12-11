@@ -24,7 +24,8 @@ source:
 cited_uses:
 - atom: grp.foundations.isomorphic-groups
   citation: '[[grp.foundations.isomorphic-groups]].'
-legacy_target: grp.foundations.isomorphism-is-an-equivalence
+proves: grp.foundations.isomorphism-is-an-equivalence
+scope_review: reconciled
 references:
 - grp.foundations.isomorphic-groups
 - grp.foundations.transport-of-structure
@@ -33,3 +34,7 @@ annotations:
   - '[[grp.foundations.isomorphic-groups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Check bijectivity and preservation of products for the identity map, inverse map and a composition.

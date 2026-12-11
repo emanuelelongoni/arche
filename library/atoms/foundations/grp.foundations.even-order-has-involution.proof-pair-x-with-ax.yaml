@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.foundations.involution
   citation: '[[grp.foundations.involution]], `grp.foundations.cancellation`.'
-legacy_target: grp.foundations.even-order-has-involution
+proves: grp.foundations.involution-forces-even-order
+scope_review: reconciled
 references:
 - grp.foundations.involution
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.foundations.involution]], `grp.foundations.cancellation`.'
   packaging:
   - Direct; a partition into pairs.
+requires:
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Use that the translating element squares to the identity and differs from the identity.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Reassociate a(ax) and multiply ax = x on the right by x⁻¹ to rule out fixed points.

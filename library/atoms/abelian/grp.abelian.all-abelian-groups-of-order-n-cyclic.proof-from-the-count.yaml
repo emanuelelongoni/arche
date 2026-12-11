@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.cyclic-classification
   citation: '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.abelian.all-abelian-groups-of-order-n-cyclic
+proves: grp.abelian.all-abelian-groups-of-order-n-cyclic
+scope_review: reconciled
 references:
 - grp.abelian.number-of-abelian-groups
 - grp.foundations.cyclic-classification
@@ -26,3 +27,11 @@ annotations:
   - '[[grp.abelian.number-of-abelian-groups]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The count is the product of the partition counts for the prime exponents.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: There is exactly one cyclic group of the given order, so uniqueness among abelian groups implies
+    cyclicity.

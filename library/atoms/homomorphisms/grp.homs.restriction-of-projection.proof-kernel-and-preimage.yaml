@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.homs.preimage-of-subgroup
   citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
     [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
-legacy_target: grp.homs.restriction-of-projection
+proves: grp.homs.restriction-of-projection
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.normality-is-relative
@@ -47,3 +48,24 @@ annotations:
     [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the subgroup-restricted quotient projection with original kernel N and identify its homomorphism
+    rule.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identify elements of the restricted kernel and reduce each coset of an element hn to the coset of
+    h.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Pull back the image of the subgroup by multiplying it by the full kernel in either order.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Recognise the image of the restricted projection as a subgroup of the quotient.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Know that the preimage of that image is a subgroup containing the kernel.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Restrict ambient normality of N to the preimage subgroup HN.

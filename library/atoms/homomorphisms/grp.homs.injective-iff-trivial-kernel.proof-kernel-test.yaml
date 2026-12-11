@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
-legacy_target: grp.homs.injective-iff-trivial-kernel
+proves: grp.homs.injective-iff-trivial-kernel
+scope_review: reconciled
 references:
 - grp.homs.fibres-of-homomorphism
 - grp.homs.hom-preserves-structure
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
   packaging:
   - Two directions, each direct.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use preservation of the identity to compare each kernel element to the source identity by injectivity.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Convert a collision into a quotient in the kernel and conclude that the quotient is the identity.

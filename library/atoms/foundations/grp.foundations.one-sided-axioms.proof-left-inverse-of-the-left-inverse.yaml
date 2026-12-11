@@ -27,10 +27,19 @@ source:
   first: 301
   last: 324
 cited_uses: []
-legacy_target: grp.foundations.one-sided-axioms
+proves: grp.foundations.one-sided-axioms
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Associativity and the two hypotheses; nothing proved earlier in this lesson.
   packaging:
   - Direct; the right-hand version by passing to the opposite operation.
+requires:
+- atom: grp.foundations.semigroup
+  capability: apply
+  reason: Reassociate the product containing the two left inverse equations and ensure the reversed operation
+    is associative.
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: Simplify products with e on the left before proving that e also acts as identity on the right.

@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.homs.units-mod-power-of-two
   citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
-legacy_target: grp.homs.cyclic-unit-groups
+proves: grp.homs.cyclic-unit-groups
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.isomorphism-invariants
@@ -52,3 +53,25 @@ annotations:
   packaging:
   - The forward direction case by case; the converse by contraposition, exhibiting two elements of order
     $2$.
+requires:
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: Use cyclicity for modulus four and exhibit distinct involutions when the power of two is at least
+    eight.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: Use cyclicity of the unit groups of odd prime powers for the listed moduli.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: Split the unit group along the prime-power factors and identify the units of twice an odd prime power
+    with the units of that prime power.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Use uniqueness of a subgroup of order two to contradict cyclicity when two distinct involutions occur
+    in the product.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Transfer element orders from a prime-power unit product back to the original group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Transfer the criterion to the automorphism group of the cyclic group.

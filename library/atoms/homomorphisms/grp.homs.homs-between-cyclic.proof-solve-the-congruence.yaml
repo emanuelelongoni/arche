@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.homs.determined-on-generators
   citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.homs.homs-between-cyclic
+proves: grp.homs.homs-between-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.distinct-powers
@@ -47,3 +48,23 @@ annotations:
     [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: Identify the candidate generator images as the elements with vanishing m-th power.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Index the generator images by unique exponents in the target range.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Reduce the condition on a power of the target generator to divisibility of its exponent by the target
+    order.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Verify the product rule for the power maps using commutativity of a cyclic group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Evaluate a power of a power to compute composition of the endomorphisms.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify an arbitrary endomorphism with the power map having the same generator image.

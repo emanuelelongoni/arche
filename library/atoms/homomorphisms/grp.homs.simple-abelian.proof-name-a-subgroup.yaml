@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.abelian-all-normal]].'
-legacy_target: grp.homs.simple-abelian
+proves: grp.homs.simple-abelian
+scope_review: reconciled
 references:
 - grp.cosets.abelian-all-normal
 - grp.cosets.prime-order-cyclic
@@ -38,3 +39,17 @@ annotations:
   packaging:
   - 'Part 1: two arguments by contradiction, each excluding one case by exhibiting a subgroup. Part 2:
     direct.'
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Use a nonidentity element to generate the group and express all its elements as powers of that generator.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Construct a proper nontrivial finite subgroup by raising the generator of composite order to a proper
+    divisor.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Use the subgroup structure in prime order for the converse.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Reduce simplicity of an abelian group to the absence of proper nontrivial subgroups.

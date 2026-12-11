@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]];
     Bézout''s identity.'
-legacy_target: grp.foundations.coprime-factorisation
+proves: grp.foundations.coprime-factorisation
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.laws-of-exponents
@@ -49,3 +50,11 @@ annotations:
   packaging:
   - 'Direct: a construction, then uniqueness by computing the constructed elements from any competitor.
     The technique is [[tech.bezout-on-exponents]].'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiply the proposed powers and recover each putative factor from the corresponding power of
+    the commuting product.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute each proposed factor order using the gcd of its exponent and the order of g.

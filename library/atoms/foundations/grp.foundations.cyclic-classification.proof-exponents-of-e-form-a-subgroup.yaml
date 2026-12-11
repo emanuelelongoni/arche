@@ -13,7 +13,7 @@ body: |-
 
   *Equal values.* For integers $j, k$: $g^j = g^k$ if and only if $g^{j - k} = e$ (multiply on the right by $g^{-k}$, or by $g^k$ for the converse), if and only if $j - k \in m\mathbb{Z}$.
 
-  *Conclusion.* The exponent map $\varepsilon(k) = g^k$ respects the operations ($g^{j+k} = g^j g^k$) and is onto $G$ ([[grp.foundations.generated-subgroup]], part 4). If $m = 0$, "equal values" says that $\varepsilon$ is injective, which is part 1. If $m = n \ge 1$, it says that $g^j = g^k$ exactly when $[j] = [k]$ in $\mathbb{Z}/n$: the direction "if" makes $\varepsilon_n([k]) = g^k$ well defined, and "only if" makes it injective. It respects the operations because $\varepsilon$ does, which is part 2. Part 3 follows from parts 1 and 2 as in Proof A. $\blacksquare$
+  *Conclusion.* The exponent map $\varepsilon(k) = g^k$ respects the operations ($g^{j+k} = g^j g^k$) and is onto $G$ ([[grp.foundations.generated-subgroup]], part 4). If $m = 0$, "equal values" says that $\varepsilon$ is injective, which is part 1. If $m = n \ge 1$, it says that $g^j = g^k$ exactly when $[j] = [k]$ in $\mathbb{Z}/n$: the direction "if" makes $\varepsilon_n([k]) = g^k$ well defined, and "only if" makes it injective. It respects the operations because $\varepsilon$ does, and it is surjective because every element is a power of $g$. $\blacksquare$
 source:
   path: lessons/groups/foundations/10-cyclic-groups.md
   first: 348
@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.foundations.subgroups-of-z
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
     [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
-legacy_target: grp.foundations.cyclic-classification
+proves: grp.foundations.cyclic-classification-exponent-map
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.generated-subgroup
@@ -47,3 +48,20 @@ annotations:
     [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
   packaging:
   - Direct; the description of $E$ takes the least positive element and divides by it.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Check closure under differences, compare equal powers, and prove that the exponent map preserves
+    the operations.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use zero and subtraction closure to recognise a subgroup of the integers.
+- atom: grp.foundations.order-of-element
+  capability: recognise
+  reason: Identify the least positive exponent of the identity with the order of the generator.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Show surjectivity from the description of a cyclic group as powers of its generator.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use equality modulo n for well-definedness and injectivity in the finite case.

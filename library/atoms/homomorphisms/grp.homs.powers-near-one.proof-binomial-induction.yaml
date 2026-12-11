@@ -23,10 +23,16 @@ source:
   first: 264
   last: 283
 cited_uses: []
-legacy_target: grp.homs.powers-near-one
+proves: grp.homs.powers-near-one
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - The binomial theorem; that $p$ divides $\binom{p}{i}$ for $0 < i < p$.
   packaging:
   - Induction on $k$, with the strengthened statement "exactly $p^{j+k}$" as the induction hypothesis.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Rewrite the next power as the p-th power of the previous iterate to carry the exact prime exponent
+    through induction.

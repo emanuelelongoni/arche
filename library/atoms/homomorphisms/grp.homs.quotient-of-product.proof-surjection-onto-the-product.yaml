@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
     [[grp.cosets.quotient-group]].'
-legacy_target: grp.homs.quotient-of-product
+proves: grp.homs.quotient-of-product
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.first-isomorphism
@@ -47,3 +48,17 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct ([[tech.identify-a-quotient-by-a-surjection]]).
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check multiplicativity of the pair of projections by doing each operation coordinatewise.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Read each coordinate's identity condition as membership in the corresponding normal subgroup and
+    choose a representative of every coordinate coset.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer that the coordinatewise product subgroup is normal because it is a kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the surjection and its computed kernel to obtain the specified map on quotient cosets.

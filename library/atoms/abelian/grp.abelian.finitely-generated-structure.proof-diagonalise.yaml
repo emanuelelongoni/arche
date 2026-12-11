@@ -43,7 +43,8 @@ cited_uses:
   citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.homs.first-isomorphism]], [[grp.abelian.subgroups-of-free-abelian]],
     [[grp.abelian.smith-normal-form]], [[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.torsion-subgroup]]
     (part 4).'
-legacy_target: grp.abelian.finitely-generated-structure
+proves: grp.abelian.finitely-generated-structure
+scope_review: reconciled
 references:
 - grp.abelian.product-of-cyclics-covers
 - grp.abelian.quotient-from-the-diagonal
@@ -59,3 +60,22 @@ annotations:
     (part 4).'
   packaging:
   - 'Direct: a presentation, then a computation.'
+requires:
+- atom: grp.abelian.product-of-cyclics-covers
+  capability: apply
+  reason: An integer coordinate group maps onto the group by evaluating the generators.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the relation subgroup identifies with the given group.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: The relation subgroup is finitely generated, so its generators form a finite matrix.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Diagonalising the matrix yields a divisor chain of cyclic factor orders.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The quotient is the product of cyclic factors and the remaining free coordinate subgroup.
+- atom: grp.abelian.torsion-subgroup-properties
+  capability: apply
+  reason: Torsion is the finite factor, and the quotient by torsion leaves the free coordinates.

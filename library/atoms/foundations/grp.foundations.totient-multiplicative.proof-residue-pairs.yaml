@@ -31,7 +31,8 @@ source:
 cited_uses:
 - atom: grp.foundations.totient
   citation: '[[grp.foundations.totient]], Euclid''s lemma, unique factorisation; not the totient identity.'
-legacy_target: grp.foundations.totient-multiplicative
+proves: grp.foundations.totient-multiplicative
+scope_review: reconciled
 references:
 - grp.foundations.totient
 - tech.compare-sizes-to-force-equality
@@ -41,3 +42,11 @@ annotations:
   packaging:
   - Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of
     prime divisors.
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Interpret the totient of each modulus as the size of its set of coprime residues.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Upgrade the injective map of residues to residue pairs to a bijection by comparing their finite
+    sizes.

@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
-legacy_target: grp.homs.kernel-image-subgroups
+proves: grp.homs.kernel-image-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.homs.hom-preserves-structure
@@ -33,3 +34,16 @@ annotations:
   - '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Check that both the kernel and the subgroup image contain the identity and are closed under products
+    and inverses.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport the identity and inverses to verify the identity and inverse conditions in both subgroup
+    tests.
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Read kernel membership as mapping to the identity and image membership as having a preimage in the
+    specified subgroup.

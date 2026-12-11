@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.inner-automorphisms
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.homs.centre-characteristic
+proves: grp.homs.centre-is-characteristic
+scope_review: reconciled
 references:
 - grp.homs.conjugation-automorphism
 - grp.homs.inner-automorphisms
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.homs.conjugation-automorphism]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Identify central elements as the ones whose conjugation is the identity.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Compute that the conjugation by an automorphism's image of a central element is still the identity.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Use containment of the image of the centre as the characteristicity criterion.

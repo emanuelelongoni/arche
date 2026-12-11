@@ -40,7 +40,8 @@ cited_uses:
     (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
     of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
     use no form of choice.'
-legacy_target: grp.abelian.baer-specker
+proves: grp.abelian.baer-specker
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-group
 - grp.abelian.properties-of-sums-of-cyclics
@@ -54,3 +55,15 @@ annotations:
     use no form of choice.'
   packaging:
   - 'Contradiction, twice: once for $S$, once for $\Pi$.'
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Unique integer coordinates show distinct basis vectors have distinct classes modulo twice the
+    group.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: apply
+  reason: The general subgroup theorem for free abelian groups implies that S would be free if the ambient
+    product were free.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: A torsion-free direct sum of cyclic subgroups is free abelian.

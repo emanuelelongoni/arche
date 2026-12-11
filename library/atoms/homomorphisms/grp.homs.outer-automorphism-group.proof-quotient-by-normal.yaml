@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
 - atom: grp.homs.inner-automorphisms
   citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.homs.outer-automorphism-group
+proves: grp.homs.outer-automorphism-group-properties
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.quotient-group
@@ -29,3 +30,21 @@ annotations:
   - '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Use normality of the inner automorphism group to form the quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identify the quotient as a group and read triviality from the number of its cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate equality of quotient elements into membership of the quotient of representatives in the
+    inner automorphism group.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the projection's kernel in the abelian case to identify the quotient with the full automorphism
+    group.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Infer that the quotient projection is injective when all inner automorphisms are the identity.

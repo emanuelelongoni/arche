@@ -1,0 +1,21 @@
+id: grp.abelian.subgroup-and-quotient-type-bounds
+kind: statement
+cluster: abelian
+status: draft
+body: Let $G$ be a finite abelian group, let $H \le G$, and let $p$ be prime. Write the $p$-power elementary
+  divisors of $G$ as $p^{\lambda_1},\dots,p^{\lambda_m}$ in decreasing order. For $X=H$ or $X=G/H$, write
+  its $p$-power elementary divisors as $p^{\mu_1},\dots,p^{\mu_l}$ in decreasing order. Then $l \le m$
+  and $\mu_i \le \lambda_i$ for each $1 \le i \le l$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 173
+  last: 180
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.subgroup-and-quotient-types
+  reason: This assertion bounds the elementary divisors of subgroups and quotients.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: Elementary divisors are the orders of the prime-power cyclic factors.

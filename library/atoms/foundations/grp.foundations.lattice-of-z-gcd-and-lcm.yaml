@@ -1,0 +1,24 @@
+id: grp.foundations.lattice-of-z-gcd-and-lcm
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  For nonnegative integers $m,n$, the meet of $m\mathbb{Z}$ and $n\mathbb{Z}$ in the inclusion order is $\operatorname{lcm}(m,n)\mathbb{Z}$, and their join is $\gcd(m,n)\mathbb{Z}$. Here $\gcd(0,0)=0$ and $\operatorname{lcm}(m,0)=\operatorname{lcm}(0,m)=0$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 234
+  last: 244
+references:
+- grp.foundations.meet-and-join
+requires:
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The two formulas give the greatest lower bound and least upper bound for subgroup inclusion.
+- atom: grp.foundations.subgroups-of-z-classification
+  capability: read
+  reason: The groups in both formulas are the subgroups described by nonnegative generators.
+relations:
+- relation: specialises
+  target: grp.foundations.lattice-of-z
+  reason: The meet and join formulas are isolated from the containment criterion and the identities for
+    integer combinations.

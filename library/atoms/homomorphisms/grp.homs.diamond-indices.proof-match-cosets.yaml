@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
-legacy_target: grp.homs.diamond-indices
+proves: grp.homs.diamond-indices
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -40,3 +41,17 @@ annotations:
   - '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct. The proof does not use the product formula, and its part 2 is a proof of it.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Compare equality of cosets of the intersection with equality of cosets of K using the same representative
+    quotient.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Use disjointness and coverage of the cosets to count those that meet H.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Count each coset in HK by the size of K.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Substitute the ratio of finite subgroup orders for the index of the intersection in H.

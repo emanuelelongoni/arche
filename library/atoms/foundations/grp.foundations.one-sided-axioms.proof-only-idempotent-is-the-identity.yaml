@@ -21,16 +21,24 @@ body: |-
 
   *$e$ is a right identity.* As in Proof A: $ae = a(ba) = (ab)a = ea = a$.
 
-  So $S$ is a group. The right-hand version follows from the left-hand one exactly as in Proof A, through the operation $a \circ b = ba$. $\blacksquare$
+  So $S$ is a group. For the right-hand version, set $a \circ b=ba$. The new operation is associative by the original associative law, and the original right identity and right inverses become left identities and left inverses for $\circ$. The left-hand result gives two-sided identities and inverses for $\circ$, hence for the original operation. $\blacksquare$
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 325
   last: 350
 cited_uses: []
-legacy_target: grp.foundations.one-sided-axioms
+proves: grp.foundations.one-sided-axioms
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Associativity and the two hypotheses.
   packaging:
   - Direct, through a lemma.
+requires:
+- atom: grp.foundations.semigroup
+  capability: apply
+  reason: Reassociate the square of ab to expose the known product ba = e.
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: Simplify left multiplication by e to prove that ab is idempotent and that ae = a.

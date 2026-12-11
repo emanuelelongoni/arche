@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]].'
-legacy_target: grp.homs.inverse-of-isomorphism
+proves: grp.homs.inverse-of-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 annotations:
@@ -29,3 +30,12 @@ annotations:
   - '[[grp.homs.homomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check the product rule for the inverse by applying the original map to both sides, and use the original
+    map's injectivity to recover equality.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Show the corestriction has a subgroup as target by moving the identity and inverses through the original
+    homomorphism.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
 - atom: grp.foundations.subgroups-of-z
   citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
-legacy_target: grp.foundations.lattice-of-z
+proves: grp.foundations.lattice-of-z
+scope_review: reconciled
 references:
 - grp.foundations.intersection-of-subgroups
 - grp.foundations.subgroup-tests
@@ -37,3 +38,17 @@ annotations:
   - '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroups-of-z-classification
+  capability: apply
+  reason: Give the intersection and the sum unique generators and establish that the divisibility map
+    is bijective.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Apply the classification to the intersection of the subgroups.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Check the sum is a subgroup by subtracting integer combinations.
+- atom: grp.foundations.meet-and-join
+  capability: apply
+  reason: Identify the sum as the smallest subgroup containing both original subgroups.

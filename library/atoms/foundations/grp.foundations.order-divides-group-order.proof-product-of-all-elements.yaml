@@ -11,7 +11,7 @@ body: |-
 
   *A preliminary fact.* In an abelian group, a product of finitely many factors does not depend on their order. By [[grp.foundations.generalised-associativity]] brackets can be dropped. Exchanging two neighbouring factors does not change the product: $\cdots (x_i x_{i+1}) \cdots = \cdots (x_{i+1} x_i) \cdots$, by associativity and $x_i x_{i+1} = x_{i+1} x_i$. Any reordering of a finite list is reached by a sequence of exchanges of neighbours (move the factor wanted first to the front one place at a time, then do the same with the rest of the list).
 
-  *Proof.* Let $G$ be finite and abelian, list its elements as $x_1, \dots, x_N$ with $N = |G|$, and put $P = x_1 x_2 \cdots x_N$. The map $x \mapsto gx$ is a bijection of $G$ ([[grp.foundations.translations-are-bijections]]), so $g x_1, \dots, g x_N$ is a list of all the elements of $G$, each once, in some order. (i) By the preliminary fact, their product is $P$:
+  *Proof.* Let $G$ be finite and abelian, list its elements as $x_1, \dots, x_N$ with $N = |G|$, and put $P = x_1 x_2 \cdots x_N$. The map $x \mapsto gx$ is a bijection of $G$ ([[grp.foundations.translations-are-bijections-finite]]), so $g x_1, \dots, g x_N$ is a list of all the elements of $G$, each once, in some order. (i) By the preliminary fact, their product is $P$:
 
   $$P = (g x_1)(g x_2) \cdots (g x_N) .$$
 
@@ -19,7 +19,7 @@ body: |-
 
   $$(g x_1)(g x_2) \cdots (g x_N) = g^N x_1 x_2 \cdots x_N = g^N P .$$
 
-  So $P = g^N P$, that is $eP = g^N P$, and cancelling $P$ on the right ([[grp.foundations.cancellation]]) gives $g^N = e$. By the criterion of [[grp.foundations.order-of-element]], $|g|$ divides $N$. $\blacksquare$
+  So $P = g^N P$, that is $eP = g^N P$, and cancelling $P$ on the right ([[grp.foundations.cancellation-right]]) gives $g^N = e$. By the criterion of [[grp.foundations.order-of-element]], $|g|$ divides $N$. $\blacksquare$
 source:
   path: lessons/groups/foundations/06-order-of-power.md
   first: 280
@@ -37,15 +37,30 @@ cited_uses:
 - atom: grp.foundations.translations-are-bijections
   citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]],
     [[grp.foundations.cancellation]], [[grp.foundations.order-of-element]], and that $G$ is abelian.'
-legacy_target: grp.foundations.order-divides-group-order
+proves: grp.foundations.order-divides-abelian-group-order
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
 - grp.foundations.generalised-associativity
-- grp.foundations.order-of-element
-- grp.foundations.translations-are-bijections
+- grp.foundations.translations-are-bijections-finite
+- grp.foundations.cancellation-right
+- grp.foundations.exponent-divisibility-criterion
 annotations:
   uses_note:
   - '[[grp.foundations.generalised-associativity]], [[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]],
     [[grp.foundations.order-of-element]], and that $G$ is abelian.'
   packaging:
   - 'Direct: one product evaluated in two ways.'
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Bracket adjacent commuting factors for swapping and regroup the product after bringing all copies
+    of g together.
+- atom: grp.foundations.translations-are-bijections-finite
+  capability: apply
+  reason: Permute the finite set of group elements by left multiplication with g.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel the full product of group elements to infer that g to the power |G| is the identity.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Convert the resulting identity exponent into divisibility by the order of g.

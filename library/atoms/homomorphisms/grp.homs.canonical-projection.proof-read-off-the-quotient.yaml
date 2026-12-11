@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.homs.canonical-projection
+proves: grp.homs.canonical-projection
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.quotient-group
@@ -33,3 +34,11 @@ annotations:
   packaging:
   - Direct. There is one idea here; no second proof is offered, since every step is a definition read
     off.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiply cosets with the quotient rule and identify the identity coset.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate equality with the identity coset or with any fixed coset into the corresponding element-membership
+    condition.

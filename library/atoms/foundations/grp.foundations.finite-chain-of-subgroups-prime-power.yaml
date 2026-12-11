@@ -1,0 +1,25 @@
+id: grp.foundations.finite-chain-of-subgroups-prime-power
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  If the subgroups of a finite group $G$ are linearly ordered by inclusion, then $G$ is cyclic of order $p^k$ for a prime $p$ and an integer $k\ge0$. The case $k=0$ gives the trivial group.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 183
+  last: 187
+references:
+- grp.foundations.cyclic-group
+- grp.foundations.subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The hypothesis orders the ambient group’s subgroups by inclusion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion asserts that one element generates the group.
+relations:
+- relation: specialises
+  target: grp.foundations.chain-of-subgroups-cyclic
+  reason: This is the forward implication from total comparability of subgroups to the prime-power cyclic
+    classification.

@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.generated-subgroup]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.isomorphism-is-an-equivalence]],
     [[grp.foundations.isomorphism-preserves-order]].'
-legacy_target: grp.foundations.cyclic-classification
+proves: grp.foundations.cyclic-classification
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.eg-residues-under-addition
@@ -61,3 +62,26 @@ annotations:
     [[grp.foundations.isomorphism-preserves-order]].'
   packaging:
   - Direct; the infinite and finite cases are treated separately.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Translate addition of exponents into multiplication of powers.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Show that the exponent map is onto because the group consists of powers of the generator.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Use separation of powers or equality modulo the finite order to obtain injectivity and well-definedness.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Identify equality and addition of the residue-class representatives.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Read the group’s size from the order of the generator.
+- atom: grp.foundations.isomorphism-is-an-equivalence
+  capability: apply
+  reason: Compose one exponent map with the inverse of another to match specified generators.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Carry every power of the specified generator to the corresponding power of its image to prove
+    uniqueness.

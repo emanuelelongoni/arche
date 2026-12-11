@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.foundations.word-in-a-set
   citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.subgroup-tests]], [[grp.foundations.inverse-of-product]],
     [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.foundations.generated-subgroup
+proves: grp.foundations.generated-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.foundations.generalised-associativity
@@ -63,3 +64,18 @@ relations:
   target: grp.order.generated-from-below
   reason: Both describe the smallest closed set containing S from the inside, as everything reached from
     S by finitely many applications of the operations; here the operations are the product and the inverse.
+requires:
+- atom: grp.foundations.word-in-a-set
+  capability: apply
+  reason: Use the empty word, concatenate two words and reverse a word with all signs changed.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Compute the inverse of a word value by reversing its factors and inverting each one.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show that word values form a subgroup and that any subgroup containing S is closed under word
+    evaluation.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine letters on the same generator by adding exponents and interpret integer powers as word
+    values.

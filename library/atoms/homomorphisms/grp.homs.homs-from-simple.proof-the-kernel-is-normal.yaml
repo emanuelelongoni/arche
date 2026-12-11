@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
     [[grp.homs.canonical-projection]].'
-legacy_target: grp.homs.homs-from-simple
+proves: grp.homs.homs-from-simple
+scope_review: reconciled
 references:
 - grp.homs.canonical-projection
 - grp.homs.first-isomorphism
@@ -42,3 +43,19 @@ annotations:
     [[grp.homs.canonical-projection]].'
   packaging:
   - Direct, in both directions.
+requires:
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Use that only the identity subgroup and the whole group can be normal in a nontrivial simple group.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Place the kernel among the normal subgroups of the source.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Identify the trivial-kernel case with injectivity in both directions.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image with the source modulo the kernel in both kernel cases.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Realise any normal subgroup as the kernel of the quotient map for the converse.

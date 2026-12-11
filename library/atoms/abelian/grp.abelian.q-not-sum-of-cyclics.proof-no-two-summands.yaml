@@ -16,7 +16,8 @@ cited_uses:
 - atom: grp.abelian.finitely-generated-subgroups-of-q
   citation: '[[grp.abelian.finitely-generated-subgroups-of-q]] (parts 2, 3 and 4). Nothing about divisibility
     by all $n$.'
-legacy_target: grp.abelian.q-not-sum-of-cyclics
+proves: grp.abelian.noncyclic-rational-subgroups-not-cyclic-sums
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-subgroups-of-q
 annotations:
@@ -25,3 +26,8 @@ annotations:
     by all $n$.'
   packaging:
   - Contrapositive.
+requires:
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: A rational subgroup that decomposes into cyclic groups is cyclic because distinct nonzero summands
+    cannot have trivial intersection.

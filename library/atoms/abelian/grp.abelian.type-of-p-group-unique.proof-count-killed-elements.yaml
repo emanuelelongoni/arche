@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.abelian.size-of-killed-subgroup
   citation: '[[grp.abelian.size-of-killed-subgroup]].'
-legacy_target: grp.abelian.type-of-p-group-unique
+proves: grp.abelian.type-of-p-group-unique
+scope_review: reconciled
 references:
 - grp.abelian.size-of-killed-subgroup
 annotations:
@@ -31,3 +32,8 @@ annotations:
   - '[[grp.abelian.size-of-killed-subgroup]].'
   packaging:
   - 'Direct: an invariant of $P$ is computed in two decompositions.'
+requires:
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The ratio of consecutive killed-subgroup sizes counts a contribution of p from each factor of
+    sufficiently large order.

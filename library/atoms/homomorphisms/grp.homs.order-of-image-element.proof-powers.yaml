@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.homs.order-of-image-element
+proves: grp.homs.order-of-image-element
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.homs.hom-preserves-structure
@@ -28,3 +29,11 @@ annotations:
   - '[[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Characterise finite order by the least positive vanishing exponent and its multiples.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Push vanishing powers to the codomain and, for an injection, use preservation of the identity to
+    pull the equality back.

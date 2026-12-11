@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
-legacy_target: grp.homs.kernel-normal
+proves: grp.homs.kernel-normal
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.canonical-projection
@@ -40,3 +41,18 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.canonical-projection]].'
   packaging:
   - Direct, in both parts.
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Start with the kernel as a subgroup before testing conjugation invariance.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Cancel the image of a conjugating element with the image of its inverse and translate image equality
+    to a kernel condition.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Recognise conjugation invariance as normality and deduce that the two cosets through a fixed representative
+    agree.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Exhibit each normal subgroup as the kernel of its quotient projection.

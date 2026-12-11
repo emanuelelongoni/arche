@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.homs.image-of-normal-subgroup
+proves: grp.homs.image-of-normal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.foundations.subgroup
@@ -38,3 +39,13 @@ annotations:
   packaging:
   - Direct. One idea; no proof by another idea is known to the writer. The step that needs surjectivity
     is the choice of $g$ with $y = f(g)$.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Verify the subgroup conditions for the image of a subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move the identity, inverse and conjugation through the homomorphism to test the subgroup image.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use conjugation in the domain to show stability under every conjugation coming from the image.

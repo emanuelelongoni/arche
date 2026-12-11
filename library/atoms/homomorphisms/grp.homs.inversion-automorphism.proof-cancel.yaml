@@ -20,7 +20,8 @@ source:
 cited_uses:
 - atom: grp.foundations.inverse-of-product
   citation: '[[grp.foundations.inverse-of-product]], cancellation in a group.'
-legacy_target: grp.homs.inversion-automorphism
+proves: grp.homs.inversion-automorphism
+scope_review: reconciled
 references:
 - grp.foundations.inverse-of-product
 - grp.foundations.square-law-abelian
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.foundations.inverse-of-product]], cancellation in a group.'
   packaging:
   - Direct; each part is a chain of equivalences.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Write inversion of a product in reversed order and invert the resulting equality to obtain commutation.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Cancel the outside factors when comparing the square of a product with the product of the squares.

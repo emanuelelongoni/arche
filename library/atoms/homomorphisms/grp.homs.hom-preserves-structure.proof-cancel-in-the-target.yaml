@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
 - atom: grp.foundations.integer-powers
   citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
-legacy_target: grp.homs.hom-preserves-structure
+proves: grp.homs.hom-preserves-structure
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.idempotent-is-identity
@@ -40,3 +41,14 @@ annotations:
   packaging:
   - Direct for Parts 1 and 2; Part 3 by induction on $k \ge 0$, then a reduction of negative exponents
     to positive ones.
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Translate each product of source elements into a product of their images.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiply by an inverse and regroup in the target to force the image of the identity to be the identity.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use the recursion for nonnegative powers and rewrite a negative power as a positive power of the
+    inverse.

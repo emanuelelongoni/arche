@@ -9,7 +9,7 @@ body: |-
 
   *Part 1.* Let $k \ne 0$. If $(g^k)^m = e$ then $g^{km} = g^0$, so $km = 0$, and $m = 0$ because $k \ne 0$. So $g^k$ has no positive exponent: its order is infinite.
 
-  *Part 2.* If $j = k$ there is nothing to prove. If $j = -k$, then $\langle g^{-k} \rangle = \langle g^k \rangle$ by part 4 of [[grp.foundations.powers-of-a-power]] applied to $x = g^k$. Conversely suppose $\langle g^j \rangle = \langle g^k \rangle$. If $k = 0$ this set is $\lbrace e \rbrace$, so $g^j = e = g^0$ and $j = 0 = k$; likewise if $j = 0$ then $k = 0$. Otherwise $g^j \in \langle g^k \rangle$ and $g^k \in \langle g^j \rangle$: there are integers $a, b$ with $g^j = g^{ka}$ and $g^k = g^{jb}$. Since the powers of $g$ are pairwise different, $j = ka$ and $k = jb$, so $j = jab$, and $ab = 1$ because $j \ne 0$. The only integers with product $1$ are $a = b = 1$ and $a = b = -1$, so $j = k$ or $j = -k$.
+  *Part 2.* If $j = k$ there is nothing to prove. If $j = -k$, then $(g^{-k})^m=(g^k)^{-m}$ for every integer $m$, so the two sets of powers agree. Conversely suppose $\langle g^j \rangle = \langle g^k \rangle$. If $k = 0$ this set is $\lbrace e \rbrace$, so $g^j = e = g^0$ and $j = 0 = k$; likewise if $j = 0$ then $k = 0$. Otherwise $g^j \in \langle g^k \rangle$ and $g^k \in \langle g^j \rangle$: there are integers $a, b$ with $g^j = g^{ka}$ and $g^k = g^{jb}$. Since the powers of $g$ are pairwise different, $j = ka$ and $k = jb$, so $j = jab$, and $ab = 1$ because $j \ne 0$. The only integers with product $1$ are $a = b = 1$ and $a = b = -1$, so $j = k$ or $j = -k$.
 
   *Part 3.* $g$ is a power of $g^k$ exactly when $\langle g \rangle \subseteq \langle g^k \rangle$; since $\langle g^k \rangle \subseteq \langle g \rangle$ always, this means $\langle g^k \rangle = \langle g^1 \rangle$, which by part 2 means $k = 1$ or $k = -1$. $\blacksquare$
 
@@ -26,12 +26,20 @@ cited_uses:
 - atom: grp.foundations.powers-of-a-power
   citation: '[[grp.foundations.distinct-powers]] (part 2), `grp.foundations.laws-of-exponents`, part 4
     of [[grp.foundations.powers-of-a-power]].'
-legacy_target: grp.foundations.order-of-power-infinite
+proves: grp.foundations.order-of-power-infinite
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
-- grp.foundations.powers-of-a-power
+- grp.foundations.laws-of-exponents
 annotations:
   uses_note:
   - '[[grp.foundations.distinct-powers]] (part 2), `grp.foundations.laws-of-exponents`, part 4 of [[grp.foundations.powers-of-a-power]].'
   packaging:
   - Direct; part 2 splits into the case of a zero exponent and the general case.
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Replace equations between powers of an infinite-order element by equations between their exponents.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Form the integer product of exponents for nested powers and reindex powers of an inverse.

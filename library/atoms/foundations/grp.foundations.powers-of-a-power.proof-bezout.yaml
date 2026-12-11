@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.foundations.powers-of-a-power
+proves: grp.foundations.powers-of-a-power
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.order-of-power
@@ -38,3 +39,13 @@ annotations:
   - '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
   packaging:
   - 'Direct: two inclusions for part 1; the other parts follow by counting.'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use each exponent identity to show that taking powers preserves the two inclusions.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Read the number of powers of an element from its finite order.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compare the orders of the powers with their greatest common divisors.

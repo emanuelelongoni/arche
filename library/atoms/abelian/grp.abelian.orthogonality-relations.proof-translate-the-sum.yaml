@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
 - atom: grp.abelian.character-extension
   citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
-legacy_target: grp.abelian.orthogonality-relations
+proves: grp.abelian.orthogonality-relations
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.abelian.character-extension
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.abelian.character]], [[grp.abelian.character-extension]] (parts 3 and 4).'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Pointwise products and inverses of characters give the products appearing in orthogonality.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Point separation supplies a character with nontrivial value at any nonidentity element, and
+    the dual has the same order as the group.

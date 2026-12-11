@@ -29,3 +29,13 @@ annotations:
   packaging:
   - Direct. One idea; there is no other.
 proves: grp.homs.characteristic-implies-normal
+requires:
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Use the equality form of invariance for a characteristic subgroup.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Include every conjugation among the automorphisms that preserve the subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Recognise that equality with each conjugate is normality.

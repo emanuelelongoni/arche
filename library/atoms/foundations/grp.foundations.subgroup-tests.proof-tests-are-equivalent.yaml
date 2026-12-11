@@ -13,9 +13,11 @@ body: |-
 
   *3 implies 4.* Let $a, b \in H$. Then $b^{-1} \in H$ by closure under inverses, and $a b^{-1} \in H$ by closure under the product.
 
-  *4 implies 2.* Since $H \ne \emptyset$, choose $a \in H$. Applying the hypothesis to the pair $a, a$ gives $e = a a^{-1} \in H$. Now let $b \in H$; applying the hypothesis to the pair $e, b$ gives $b^{-1} = e b^{-1} \in H$. Finally let $a, b \in H$. Then $b^{-1} \in H$, as just shown, and applying the hypothesis to the pair $a, b^{-1}$ gives $a (b^{-1})^{-1} \in H$. Since $b b^{-1} = e = b^{-1} b$, the element $b$ is an inverse of $b^{-1}$, and inverses are unique ([[grp.foundations.identity-and-inverse-unique]]), so $(b^{-1})^{-1} = b$ and $ab \in H$.
+  *4 implies 2.* Since $H \ne \emptyset$, choose $a \in H$. Applying the hypothesis to the pair $a, a$ gives $e = a a^{-1} \in H$. Now let $b \in H$; applying the hypothesis to the pair $e, b$ gives $b^{-1} = e b^{-1} \in H$. Finally let $a, b \in H$. Then $b^{-1} \in H$, as just shown, and applying the hypothesis to the pair $a, b^{-1}$ gives $a (b^{-1})^{-1} \in H$. By double inversion ([[grp.foundations.inverse-of-product]]), $(b^{-1})^{-1}=b$, so $ab\in H$.
 
-  *2 implies 1.* $H$ is closed under the product, so the product restricts to an operation on $H$. Associativity is an equation that holds for all elements of $G$, so it holds for all elements of $H$ ([[grp.foundations.closed-subset]]). The element $e$ lies in $H$ and satisfies $ea = a = ae$ for every $a \in H$, so it is an identity of $H$. Each $a \in H$ has $a^{-1} \in H$ with $a a^{-1} = e = a^{-1} a$, so it has an inverse in $H$. So $H$ is a group under the restricted product, that is, $H \le G$. $\blacksquare$
+  *2 implies 1.* $H$ is closed under the product, so the product restricts to an operation on $H$. Associativity is an equation that holds for all elements of $G$, so it holds for all elements of $H$ ([[grp.foundations.closed-subset-inherits-equations]]). The element $e$ lies in $H$ and satisfies $ea = a = ae$ for every $a \in H$, so it is an identity of $H$. Each $a \in H$ has $a^{-1} \in H$ with $a a^{-1} = e = a^{-1} a$, so it has an inverse in $H$. So $H$ is a group under the restricted product, that is, $H \le G$.
+
+  For the version with $a^{-1}b$, closure gives $e=a^{-1}a$, then $a^{-1}=a^{-1}e$, then $ab=(a^{-1})^{-1}b$. Conversely a subgroup is closed under inverses and products, hence under $a^{-1}b$. $\blacksquare$
 source:
   path: lessons/groups/foundations/07-subgroups.md
   first: 250
@@ -27,13 +29,26 @@ cited_uses:
   citation: '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
 - atom: grp.foundations.subgroup-identity
   citation: '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
-legacy_target: grp.foundations.subgroup-tests
+proves: grp.foundations.subgroup-tests
+scope_review: reconciled
 references:
-- grp.foundations.closed-subset
-- grp.foundations.identity-and-inverse-unique
 - grp.foundations.subgroup-identity
+- grp.foundations.inverse-of-product
+- grp.foundations.closed-subset-inherits-equations
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
   packaging:
   - A cycle of implications, each direct.
+requires:
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: Identify the identity and inverses in a subgroup with the corresponding elements of the ambient
+    group.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Use double inversion to deduce closure under products from closure under a times the inverse
+    of b.
+- atom: grp.foundations.closed-subset-inherits-equations
+  capability: apply
+  reason: Restrict the ambient associative law to the subset closed under multiplication.

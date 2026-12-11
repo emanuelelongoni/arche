@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.homs.image-of-normal-subgroup
   citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]],
     [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
-legacy_target: grp.homs.third-isomorphism
+proves: grp.homs.third-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.canonical-projection
 - grp.homs.composite-of-homomorphisms
@@ -41,3 +42,26 @@ annotations:
     [[grp.homs.first-isomorphism]]; for parts 3 and 4 those of Proof A.'
   packaging:
   - 'Direct: a surjection out of $G$, then the first isomorphism theorem.'
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Pass normality of M through the surjection to G/N.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use both quotient projections, with kernels N and M/N respectively.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Form the surjective composite and compute its kernel by testing whether the first image lies in M/N.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the computed kernel with the target of the composite, whose inverse gives
+    the map between the iterated quotient and G/M.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Read the index from the cardinality of its quotient in the common consequences.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Write the finite indices as ratios of orders.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Work in the intermediate subgroup for the relative assertion.

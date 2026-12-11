@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
     [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
-legacy_target: grp.abelian.isomorphism-criterion
+proves: grp.abelian.isomorphism-criterion
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.abelian.power-and-torsion-subgroups
@@ -58,3 +59,23 @@ annotations:
     [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
   packaging:
   - A cycle of implications, (a) to (e) to (c) to (d) to (b) to (a).
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Homomorphisms preserve powers, so an isomorphism preserves orders by injectivity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each finite group is killed by its order, which allows the two group orders to be recovered
+    from killed-subgroup sizes.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The number of elements killed by n is the sum of the numbers at orders dividing n.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The sequence of killed-subgroup sizes determines the elementary divisors.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Cyclic groups of the same order are isomorphic.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Isomorphisms of matching cyclic factors combine into an isomorphism of their products.

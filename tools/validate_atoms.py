@@ -27,6 +27,23 @@ def check(emit_lean_checks=False, report=False):
             raise ValueError(f"{path}: inconsistent or duplicate identity")
         catalog[key] = atom
 
+    # Source-document mentions can resolve through the archive. Every mathematical
+    # edge above or below still resolves exclusively through the live atom catalogue.
+    documents = {}
+    markers = set()
+    for path in (LIB / "migration/lessons").rglob("*.json"):
+        record = read_json(path)
+        doc_id = record["frontmatter"]["id"]
+        if doc_id in documents or doc_id in catalog:
+            raise ValueError(f"{path}: ambiguous source document ID {doc_id}")
+        documents[doc_id] = path.relative_to(LIB).as_posix()
+        markers.update(record["units"])
+
+    status = read_json(LIB / "migration/target-status.json")
+    for doc_id, target in status.items():
+        if target["state"] == "source-document" and documents.get(doc_id) != target["document"]:
+            raise ValueError(f"{doc_id}: invalid archived document location")
+    cited_documents = set()
     missing = defaultdict(set)
     for key, atom in catalog.items():
         for field, targets in (("proves", {"statement"}), ("solves", {"problem"}),
@@ -42,7 +59,9 @@ def check(emit_lean_checks=False, report=False):
             if item["atom"] not in catalog or item["atom"] == key:
                 raise ValueError(f"{key}: invalid required atom {item['atom']}")
         for ref in atom["references"]:
-            if ref not in catalog:
+            if ref in documents:
+                cited_documents.add(ref)
+            elif ref not in catalog:
                 missing[ref].add(key)
         link = atom.get("lean")
         if link:
@@ -97,9 +116,6 @@ def check(emit_lean_checks=False, report=False):
     if dict(missing) != {key: set(values) for key, values in ledger.items()}:
         raise ValueError("Unresolved citation ledger differs from atom references")
     crosswalk = read_json(LIB / "migration/crosswalk.json")
-    markers = set()
-    for path in (LIB / "migration/lessons").rglob("*.json"):
-        markers.update(read_json(path)["units"])
     if markers != crosswalk.keys():
         raise ValueError("Source marker inventory differs from the crosswalk")
     for key, ids in crosswalk.items():
@@ -126,7 +142,7 @@ def check(emit_lean_checks=False, report=False):
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
             print(f"#check {declaration}")
     else:
-        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets")
+        print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents")
 
 
 if __name__ == "__main__":

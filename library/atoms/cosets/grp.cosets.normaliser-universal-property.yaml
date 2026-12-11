@@ -1,0 +1,19 @@
+id: grp.cosets.normaliser-universal-property
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G, the normaliser N_G(H) is a subgroup of G containing H. For each intermediate subgroup
+  H ≤ K ≤ G, H is normal in K if and only if K ≤ N_G(H). Thus the normaliser is the largest subgroup in
+  which H is normal, and H is normal in G exactly when N_G(H) = G.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 270
+  last: 293
+references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Specifies the set of allowable conjugators.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The ambient subgroup determines the meaning of normality.

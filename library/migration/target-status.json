@@ -242,11 +242,14 @@
     "description": "a finite group of even order has an element a != e with a a = e; the number of such elements is odd"
   },
   "grp.cosets.normaliser": {
-    "state": "planned",
-    "incoming_atoms": 39,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.cosets",
     "description": "an element a normalises H when a H a^{-1} = H; N_G(H) is the set of such elements",
-    "plan": "migration/source/groups/cosets/plan.yaml"
+    "plan": "migration/source/groups/cosets/plan.yaml",
+    "successors": [
+      "grp.cosets.normaliser"
+    ]
   },
   "grp.nilpotent.fitting-subgroup": {
     "state": "planned",
@@ -683,10 +686,13 @@
     "description": "for a regular action and a chosen base point x_0, g -> g.x_0 is a bijection G -> X that carries left multiplication on G to the action on X"
   },
   "grp.cosets.conjugates-of-subgroup-count": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.cosets.yaml",
-    "description": "g N_G(H) -> g H g^-1 is a bijection from the cosets of the normaliser to the conjugates of H; so H has [G : N_G(H)] conjugates, a divisor of [G:H] when that is finite"
+    "description": "g N_G(H) -> g H g^-1 is a bijection from the cosets of the normaliser to the conjugates of H; so H has [G : N_G(H)] conjugates, a divisor of [G:H] when that is finite",
+    "successors": [
+      "grp.cosets.conjugates-of-subgroup-count"
+    ]
   },
   "grp.permutations.k-transitive": {
     "state": "planned",

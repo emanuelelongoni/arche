@@ -1,0 +1,23 @@
+id: grp.cosets.conjugates-of-subgroup-count
+kind: statement
+cluster: cosets
+status: draft
+body: For any H ≤ G, the map gN_G(H) ↦ gHg⁻¹ is a bijection from the left cosets of the normaliser to
+  the conjugates of H. Consequently their number is [G:N_G(H)]. When [G:H] is finite this number divides
+  [G:H].
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 241
+  last: 256
+references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The domain consists of cosets of the subgroup fixing H.
+- atom: grp.cosets.index
+  capability: read
+  reason: Expresses the cardinality of the domain.
+relations:
+- relation: illuminates
+  target: grp.actions.number-of-conjugates
+  reason: The explicit bijection identifies the two sets whose sizes agree in the counting theorem.

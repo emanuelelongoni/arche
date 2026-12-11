@@ -15,6 +15,8 @@ Cloud writers use the [group atom skill](../.claude/skills/write-group-atoms/SKI
 
 The [technique families](clusters/techniques.json) index moves in the seed registry. Follow `confusable-with` to compare neighbouring moves and `catalogue-instance` to find uses nominated by the author. A nominated instance can point to an entire theorem discussion. A technique attached to a proof step identifies the specific move in that argument. Unresolved catalogue entries are in the [technique link ledger](migration/pending-technique-links.json).
 
+The [concrete group counterexample catalogue](atoms/zoo/grp.zoo.counterexamples.yaml) indexes witnesses by failed property and exhibited group order. Follow each witness to its refuted claim and use the linked lower-bound arguments to check minimum orders.
+
 ## Worked paths through the data
 
 1. Start at the [coset bijection](atoms/actions/grp.actions.orbit-stabiliser-bijection.yaml). Its [proof](atoms/actions/grp.actions.orbit-stabiliser.proof-coset-bijection.yaml) uses the transporter lemma and the coset equality criterion. Applying cardinality gives the [index formula](atoms/actions/grp.actions.orbit-stabiliser-index.yaml). Counting finite fibres directly yields a second proof of the [finite count](atoms/actions/grp.actions.orbit-stabiliser-finite-count.yaml).

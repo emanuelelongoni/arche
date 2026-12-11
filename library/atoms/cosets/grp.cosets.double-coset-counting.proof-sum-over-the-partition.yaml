@@ -1,0 +1,20 @@
+id: grp.cosets.double-coset-counting.proof-sum-over-the-partition
+kind: proof
+cluster: cosets
+status: draft
+body: For the left action of H on G/K the stabiliser of xK is H∩xKx⁻¹. Its orbit therefore has [H:H∩xKx⁻¹]
+  points. Summing over the disjoint orbits gives [G:K], also for finite index in an infinite group. If
+  G is finite, each point is a coset of size |K|. Multiplying the sum by |K| and using Lagrange in H gives
+  the formula for |G|.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: Use the stabiliser and the size of each orbit on G/K.
+  capability: apply
+- atom: grp.cosets.lagrange
+  reason: Write the finite subgroup index as a quotient of orders.
+  capability: apply
+proves: grp.cosets.double-coset-counting
+scope_review: reconciled

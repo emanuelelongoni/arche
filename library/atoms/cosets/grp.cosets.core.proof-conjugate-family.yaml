@@ -1,0 +1,27 @@
+id: grp.cosets.core.proof-conjugate-family
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  Each conjugate is a subgroup, hence their intersection C is a subgroup. The term indexed by the identity is H, so C lies in H.
+
+  Conjugation by x takes the term indexed by g to the term indexed by xg. Left multiplication by x permutes G, so this conjugation takes C onto itself. Thus C is normal in G.
+
+  If N is normal in G and contained in H, conjugate the inclusion by each g. This gives N = gNg⁻¹ ⊆ gHg⁻¹ for every g. Hence N ⊆ C.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 134
+  last: 146
+references: []
+proves: grp.cosets.core
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of the conjugate subgroups is a subgroup.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Conjugation distributes over the intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation fixes each competing normal subgroup as a set.
+scope_review: reconciled

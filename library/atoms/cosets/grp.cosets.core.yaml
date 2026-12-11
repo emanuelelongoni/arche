@@ -1,0 +1,18 @@
+id: grp.cosets.core
+kind: statement
+cluster: cosets
+status: draft
+body: For a subgroup H of G, its core in G is the intersection of all conjugates gHg⁻¹ for g in G. It
+  is the largest normal subgroup of G contained in H.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 134
+  last: 146
+references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Identifies each subgroup in the intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The universal property quantifies over normal subgroups of G.

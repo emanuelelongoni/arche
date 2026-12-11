@@ -35,10 +35,24 @@ references:
 - grp.permutations.normal-subgroups-of-sn
 - grp.series.eg-s3-a4-s4
 annotations:
-  prerequisite_gap:
-  - Uses the classification of the normal subgroups of S_n in degree at least five to choose the first step, and simplicity of A_n to terminate the series.
   uses_note:
   - '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
     [[grp.series.eg-s3-a4-s4]].'
   packaging:
   - Direct, by cases on $n$.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Identify the first descent in a composition series by its simple quotient.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity forces every normal subgroup of the alternating group in degree
+    at least five to be trivial or the whole group.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The normal subgroup list leaves only the alternating group as a proper nontrivial
+    term.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: Read the composition factors in degrees three and four directly from their
+    series.

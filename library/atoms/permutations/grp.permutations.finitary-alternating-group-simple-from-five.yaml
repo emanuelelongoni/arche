@@ -1,0 +1,28 @@
+id: grp.permutations.finitary-alternating-group-simple-from-five
+kind: statement
+cluster: permutations
+status: draft
+body: For every set X with at least five elements, the group of even permutations of X with finite support
+  is simple.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references: []
+requires:
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: The finite alternating subgroups act by extension outside a finite carrier.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion concerns normal subgroups of a nontrivial group.
+lean:
+  path: lean/Arche/Lessons/Permutations/FinitaryAlternating.lean
+  declaration: Arche.Lessons.Permutations.FinitaryAlternating.simple_of_five
+  scope: A finite subset of cardinality at least five suffices for simplicity, on finite or infinite ambient
+    types.
+relations:
+- relation: generalises
+  target: grp.permutations.an-simple
+  reason: On a finite carrier of size at least five this is the simplicity assertion for the ordinary
+    alternating group in those degrees.

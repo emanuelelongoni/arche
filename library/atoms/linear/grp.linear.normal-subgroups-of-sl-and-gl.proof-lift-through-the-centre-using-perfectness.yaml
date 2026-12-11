@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
     [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
     [[grp.abelian.finite-subgroup-of-field-cyclic]].'
-legacy_target: grp.linear.normal-subgroups-of-sl-and-gl
+proves: grp.linear.normal-subgroups-of-sl-and-gl
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.homs.correspondence
@@ -76,3 +77,30 @@ annotations:
   packaging:
   - Direct. Only one proof of this theorem is given; the parenthesis after statement 1 points to a second
     route for that statement.
+requires:
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Use simplicity of the projective special linear group to control the image of each normal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift and descend normal subgroups through the scalar quotient and interpret the finite counts in
+    the cyclic quotient.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: Recover the entire special linear group from its derived subgroup after adjoining central elements.
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: Make a general linear matrix scalar when all its special linear commutators are scalar.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Use the determinant to parametrise subgroups that contain the special linear group by their images.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify the scalar centres with the appropriate cyclic groups over the finite field.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Decide when the special linear projective image fills the projective general linear group and compute
+    the quotient.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: Count subgroups of each cyclic quotient by its divisors.

@@ -1,0 +1,23 @@
+id: grp.linear.psl2-f5-isomorphic-to-a5
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  $PSL_2(\mathbb F_5)\cong A_5$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 234
+  last: 234
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f5-is-a5
+  reason: This keeps the abstract isomorphism with the alternating group without a prescribed action or any
+    general linear claim.
+requires:
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the projective special linear group as the scalar quotient in degree two.
+- atom: grp.permutations.alternating-group
+  capability: interpret
+  reason: Read the model alternating group on five letters.

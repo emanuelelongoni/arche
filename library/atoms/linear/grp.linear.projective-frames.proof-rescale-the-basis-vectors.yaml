@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
-legacy_target: grp.linear.projective-frames
+proves: grp.linear.projective-frames
+scope_review: reconciled
 references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.projective-groups
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
   packaging:
   - Direct. For $n = 2$ this is, word for word, Proof B of [[grp.linear.pgl2-sharply-three-transitive]].
+requires:
+- atom: grp.order.basis-exists
+  capability: interpret
+  reason: Use basis coordinates to read the nonzero coefficient at each line from the frame condition.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Send the two adapted bases to one another to obtain the unique projective map.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: Count matrices modulo nonzero scalar multiples of their representatives in the finite-field formula.

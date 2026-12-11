@@ -74,7 +74,8 @@ cited_uses:
     [[grp.linear.point-stabiliser-structure]], [[grp.linear.transvections-generate]], [[grp.linear.sl-perfect]];
     for statement 4, [[grp.linear.false-sl2-always-perfect]], [[grp.zoo.sl2-f3-quaternion-subgroup]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.linear.psl-simple
+proves: grp.linear.psl-simple
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.linear.false-sl2-always-perfect
@@ -96,3 +97,34 @@ annotations:
     [[grp.homs.correspondence]].'
   packaging:
   - 'Direct: a verification of hypotheses followed by an appeal to a criterion.'
+requires:
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: Obtain primitivity and transitivity of the special linear action on points.
+- atom: grp.linear.projective-space-incidence-and-counts
+  capability: apply
+  reason: Read the special linear action kernel as its scalar centre.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Use the normal abelian subgroup of row additions and the description of its translates by transvection
+    directions.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Generate the group by all transvections in the conjugate subgroups.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: Get the normal subgroup conclusion and then simplicity of the kernel quotient once perfectness is
+    known.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: Use perfectness outside the two exceptional fields.
+- atom: grp.linear.false-sl2-always-perfect
+  capability: apply
+  reason: Use the explicit order-three derived subgroup over the field of two elements.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: Use the order-eight normal subgroup containing the two-element centre to get a normal subgroup of
+    order four downstairs.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Project the normal quaternion subgroup through the scalar centre.

@@ -1,0 +1,23 @@
+id: grp.linear.involution-classes-distinguish-psl3-f4-and-a8
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Both $PSL_3(\mathbb F_4)$ and $A_8$ have order $20160$. The $315$ involutions of $PSL_3(\mathbb F_4)$ are the images of its transvections and form a single conjugacy class. The $315$ involutions of $A_8$ form two conjugacy classes, of $210$ and $105$ elements. The two groups are therefore not isomorphic.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 293
+  last: 299
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.same-order-not-isomorphic
+  reason: This keeps the comparison by involution classes and the equal orders, which require no simplicity
+    hypothesis.
+requires:
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the scalar quotient defining the group of degree three.
+- atom: grp.permutations.alternating-group
+  capability: interpret
+  reason: Identify even permutations on eight points.

@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.linear.transvection-properties
   citation: '[[grp.linear.transvection-properties]], part 2.'
-legacy_target: grp.linear.conjugacy-of-transvections
+proves: grp.linear.conjugacy-of-transvections
+scope_review: reconciled
 references:
 - grp.linear.transvection-properties
 annotations:
@@ -25,3 +26,14 @@ annotations:
   - '[[grp.linear.transvection-properties]], part 2.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.transvection
+  capability: interpret
+  reason: Read the vector and linear form defining the transvection and the elementary notation.
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Use the uniqueness up to rescaling of the normalised vector and form to test conjugacy in dimension
+    two.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Impose the determinant-one condition on the triangular conjugating matrix.

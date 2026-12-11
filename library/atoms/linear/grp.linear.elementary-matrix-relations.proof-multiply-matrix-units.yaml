@@ -19,10 +19,18 @@ source:
   first: 221
   last: 236
 cited_uses: []
-legacy_target: grp.linear.elementary-matrix-relations
+proves: grp.linear.elementary-matrix-relations
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Matrix multiplication only.
   packaging:
   - Direct computation.
+requires:
+- atom: grp.linear.transvection
+  capability: interpret
+  reason: Read the elementary transvection as the identity plus a matrix unit in the product calculation.
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Use the specified commutator convention when translating the product identities.

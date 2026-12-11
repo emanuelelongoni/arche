@@ -1,0 +1,21 @@
+id: grp.actions.rotation-group-orders
+kind: statement
+cluster: actions
+status: draft
+body: The rotation groups of the regular tetrahedron, cube, octahedron, dodecahedron and icosahedron have
+  orders 12, 24, 24, 60 and 60 respectively, in each case twice the number of edges. For the dodecahedron,
+  its six face axes support rotations of order five, its ten vertex axes rotations of order three, and
+  its fifteen edge axes half turns.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.zoo.a4-tetrahedron
+  reason: The tetrahedron acts as A₄ on its vertices.
+  capability: read
+- atom: grp.zoo.s4-cube
+  reason: The cube acts as S₄ on its four diagonals.
+  capability: read
+- atom: grp.zoo.a5-icosahedron
+  reason: The icosahedral rotation group acts as A₅ on the five cubes.
+  capability: read

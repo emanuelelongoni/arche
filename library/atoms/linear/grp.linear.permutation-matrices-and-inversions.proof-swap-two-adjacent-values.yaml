@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.permutations.inversions
   citation: '[[grp.permutations.inversions]] (the definition).'
-legacy_target: grp.linear.permutation-matrices-and-inversions
+proves: grp.linear.permutation-matrices-and-inversions
+scope_review: reconciled
 references:
 - grp.permutations.inversions
 annotations:
@@ -31,3 +32,11 @@ annotations:
   - '[[grp.permutations.inversions]] (the definition).'
   packaging:
   - Direct; 5 by contraposition.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read a permutation matrix as the linear map sending each coordinate vector to the indicated coordinate
+    vector.
+- atom: grp.permutations.inversions
+  capability: interpret
+  reason: Use ordered pairs of positions that are reversed by a permutation to compute the inversion count.

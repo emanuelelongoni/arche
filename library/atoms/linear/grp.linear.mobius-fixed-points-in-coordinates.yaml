@@ -1,0 +1,20 @@
+id: grp.linear.mobius-fixed-points-in-coordinates
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let a Möbius map be represented by $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in GL_2(F)$. A finite point $z$ is fixed exactly when $cz^2+(d-a)z-b=0$, and $\infty$ is fixed exactly when $c=0$. A nonidentity map has at most two fixed points. If $2\ne0$ in $F$, a nonidentity map has two, one or no fixed points according as $(d-a)^2+4bc$ is a nonzero square, zero or a nonsquare.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 180
+  last: 185
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.fixed-points-of-mobius-maps
+  reason: This keeps the coordinate criteria and the fixed-point bound, including the discriminant count in
+    odd characteristic.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the coordinate formula for a Möbius map at finite points and at infinity.

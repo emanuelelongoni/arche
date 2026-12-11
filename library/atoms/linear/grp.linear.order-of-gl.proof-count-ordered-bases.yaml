@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
-legacy_target: grp.linear.order-of-gl
+proves: grp.linear.order-of-gl
+scope_review: reconciled
 references:
 - grp.linear.count-independent-tuples
 - grp.linear.regular-action-on-bases
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.count-independent-tuples]].'
   packaging:
   - Direct; a bijection followed by a count.
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Identify invertible matrices with ordered bases by reading their columns.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: Count full-length independent tuples over the field of q elements.

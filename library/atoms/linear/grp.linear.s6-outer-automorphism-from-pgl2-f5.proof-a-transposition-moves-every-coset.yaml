@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Look at one element instead of a subgroup. A fixed coset of $g$ means that a conjugate of $g$ lies in $H$ ([[tech.interpret-the-fixed-points]]), and $H$ contains no transposition.
 
-  Take statements 1 and 2 as proved above. Let $\tau$ be a transposition. It fixes the coset $gH$ exactly when $\tau g H = gH$, that is, when $g^{-1} \tau g \in H$. Now $g^{-1} \tau g$ is again a transposition, so it fixes four of the six points; but an element of $H = PGL_2(\mathbb{F}_5)$ other than the identity fixes at most two points of $P^1(\mathbb{F}_5)$ ([[grp.linear.fixed-points-of-mobius-maps]], statement 2). So $\tau$ fixes no coset. Then $\theta(\tau)$ is a permutation of six things of order $2$ without fixed points: a product of three disjoint transpositions. So $\alpha(\tau)$ is a product of three disjoint transpositions.
+  Write $\theta$ for the action on the left cosets of $H$, of which there are $720/120=6$. Let $\tau$ be a transposition. It fixes the coset $gH$ exactly when $\tau g H = gH$, that is, when $g^{-1} \tau g \in H$. Now $g^{-1} \tau g$ is again a transposition, so it fixes four of the six points; but an element of $H = PGL_2(\mathbb{F}_5)$ other than the identity fixes at most two points of $P^1(\mathbb{F}_5)$ ([[grp.linear.fixed-points-of-mobius-maps]], statement 2). So $\tau$ fixes no coset. Then $\theta(\tau)$ is a permutation of six things of order $2$ without fixed points: a product of three disjoint transpositions. If $\theta$ is an isomorphism, numbering the cosets yields an automorphism $\alpha$ with this same property.
 
   An inner automorphism $g \mapsto \sigma g \sigma^{-1}$ carries each permutation to one of the same cycle type ([[grp.permutations.conjugation-relabels]]). So $\alpha$ is not inner. $\blacksquare$
 source:
@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and
     statements 1 and 2.'
-legacy_target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+proves: grp.linear.s6-transpositions-move-all-pgl2-f5-cosets
+scope_review: reconciled
 references:
 - grp.linear.fixed-points-of-mobius-maps
 - grp.permutations.conjugation-relabels
@@ -32,3 +33,17 @@ annotations:
     1 and 2.'
   packaging:
   - Direct, then contraposition for the last line.
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Read the projective general linear group order to count its cosets in the symmetric group.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Test a fixed coset of a transposition by whether its conjugate belongs to the subgroup.
+- atom: grp.linear.mobius-fixed-points-in-coordinates
+  capability: apply
+  reason: Exclude transpositions from the subgroup because a nonidentity fractional linear map fixes at most
+    two points.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Show the change from one transposition to three cannot be induced by inner conjugation.

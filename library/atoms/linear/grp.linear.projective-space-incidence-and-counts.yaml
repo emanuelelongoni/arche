@@ -1,0 +1,25 @@
+id: grp.linear.projective-space-incidence-and-counts
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $n\ge2$ and let $P^{n-1}(F)$ consist of the one-dimensional subspaces of $F^n$. Two distinct points lie on the unique two-dimensional subspace spanned by them, and for $n=3$ any two distinct lines meet in a point. Every invertible matrix preserves incidence between points and subspaces. Its fixed points are exactly its eigenlines, with the point sets of distinct eigenspaces disjoint. The matrices fixing all points are the scalars. The induced actions of $PGL_n(F)$ and $PSL_n(F)$ are faithful, and the kernel for $SL_n(F)$ consists of $aI$ with $a^n=1$.
+
+  Over $\mathbb F_q$, a $k$-dimensional vector subspace has $(q^k-1)/(q-1)$ points, including zero points when $k=0$. There are $(q^n-1)/(q-1)$ points and equally many hyperplanes. Each line contains $q+1$ points, there are $(q^n-1)(q^{n-1}-1)/((q^2-1)(q-1))$ lines, and each point lies on $(q^{n-1}-1)/(q-1)$ lines. A matrix with eigenspace dimensions $d_\lambda=\dim\ker(g-\lambda I)$ fixes $\sum_{\lambda\in\mathbb F_q^\ast}(q^{d_\lambda}-1)/(q-1)$ points.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 149
+  last: 154
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.projective-space-action
+  reason: This keeps the incidence, kernel, fixed point and counting results attached to the projective space
+    definition.
+requires:
+- atom: grp.linear.projective-space-action
+  capability: interpret
+  reason: Read points, projective lines and hyperplanes as vector subspaces of the indicated dimensions.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the actions induced by factoring the scalar centres out of the linear groups.

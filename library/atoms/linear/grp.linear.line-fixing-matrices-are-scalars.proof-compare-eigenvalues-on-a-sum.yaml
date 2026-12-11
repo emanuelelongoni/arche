@@ -1,0 +1,28 @@
+id: grp.linear.line-fixing-matrices-are-scalars.proof-compare-eigenvalues-on-a-sum
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Compare eigenvalues on independent vectors and their sum.**
+
+  *Scalars fix every point.* $aI$ sends $v$ to $av$, which spans the same line for $a \ne 0$.
+
+  *A matrix fixing every point is scalar.* Let $g$ fix every point. For each $v \ne 0$, $gv \in \langle v \rangle$, so $gv = \lambda_v v$ for some $\lambda_v \in F$. If $n = 1$ then $g$ is a $1 \times 1$ matrix, hence scalar. Let $n \ge 2$ and let $u, v$ be linearly independent. Then $u + v \ne 0$, and
+
+  $$\lambda_{u+v}(u + v) = g(u + v) = gu + gv = \lambda_u u + \lambda_v v ,$$
+
+  so $(\lambda_{u+v} - \lambda_u)u + (\lambda_{u+v} - \lambda_v)v = 0$, and by linear independence $\lambda_u = \lambda_{u+v} = \lambda_v$. If instead $v = cu$ with $c \ne 0$, then $gv = c\,gu = c\lambda_u u = \lambda_u v$, so again $\lambda_v = \lambda_u$. So all the $\lambda_v$ equal one value $\lambda$, and $g e_k = \lambda e_k$ for every $k$, that is, $g = \lambda I$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 221
+  last: 227
+references: []
+proves: grp.linear.line-fixing-matrices-are-scalars
+scope_review: reconciled
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Apply an invertible linear map to vectors spanning each invariant line.
+- atom: grp.order.basis-exists
+  capability: interpret
+  reason: Compare coefficients of independent vectors and read a linear map on the standard basis.

@@ -1,0 +1,23 @@
+id: grp.linear.s5-isomorphism-via-six-sylow-subgroups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  There is an isomorphism $\varphi:S_5\to PGL_2(\mathbb F_5)$ taking $(1\,2\,3\,4\,5)$ to $z\mapsto z+1$ and $(1\,2)$ to $z\mapsto3(z+1)/(z+2)$. It maps $A_5$ onto $PSL_2(\mathbb F_5)$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 245
+  last: 249
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f5-is-a5
+  reason: This keeps the explicitly described isomorphism into the Möbius group with its specified generator
+    images.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the Möbius transformation formulas on the projective line over the field of five elements.
+- atom: grp.linear.psl-inside-pgl
+  capability: interpret
+  reason: Identify the projective special linear group in the target.

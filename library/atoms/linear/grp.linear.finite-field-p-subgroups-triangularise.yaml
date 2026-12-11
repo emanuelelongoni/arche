@@ -1,0 +1,23 @@
+id: grp.linear.finite-field-p-subgroups-triangularise
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $q$ be a power of the prime $p$. Each subgroup $P\le GL_n(\mathbb F_q)$ of $p$-power order is conjugate to a subgroup of $U_n(\mathbb F_q)$ and fixes some nonzero vector. Equivalently there is a complete flag $0=W_0<\cdots<W_n=\mathbb F_q^n$ satisfying $(g-I)W_j\subseteq W_{j-1}$ for every $g\in P$. Every group of order $p^k$ is isomorphic to a subgroup of $U_{p^k}(\mathbb F_p)$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 227
+  last: 231
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.p-subgroups-fix-a-vector
+  reason: This keeps the finite-field specialisation of the fixed-vector and triangularisation claims, together
+    with the embedding of finite p-groups.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read general linear matrices as automorphisms of a finite-dimensional vector space.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: interpret
+  reason: Identify the unitriangular group and its action on the standard flag.

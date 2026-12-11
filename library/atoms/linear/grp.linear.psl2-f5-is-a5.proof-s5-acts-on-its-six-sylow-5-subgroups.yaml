@@ -52,7 +52,8 @@ cited_uses:
 - atom: grp.zoo.s5-normal-subgroups-and-subgroups
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.generators-of-sn]], [[grp.zoo.s5-normal-subgroups-and-subgroups]],
     [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.psl-inside-pgl]].'
-legacy_target: grp.linear.psl2-f5-is-a5
+proves: grp.linear.s5-isomorphism-via-six-sylow-subgroups
+scope_review: reconciled
 references:
 - grp.linear.psl-inside-pgl
 - grp.permutations.conjugation-relabels
@@ -66,3 +67,26 @@ annotations:
     [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.psl-inside-pgl]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Compute the action of the five-cycle and the transposition on the six labelled subgroups by relabelling
+    their generators.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Conclude that matching the two generator images suffices to land in the projective linear group.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Compare the calculated permutations of six subgroups with the values of the specified Möbius maps.
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: apply
+  reason: Use the specific normal subgroups of the symmetric group of degree five to exclude a nontrivial kernel.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Compare the order of the embedded group with the projective general linear group order.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Identify the special linear projective subgroup as index two.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: Match that unique index-two subgroup with the image of the alternating subgroup.

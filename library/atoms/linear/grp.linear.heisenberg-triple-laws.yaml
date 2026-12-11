@@ -1,0 +1,25 @@
+id: grp.linear.heisenberg-triple-laws
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For a commutative ring $R$ with identity, $H(R)$ consists of the matrices with rows $(1,a,c)$, $(0,1,b)$ and $(0,0,1)$, denoted $(a,b,c)$. It is a group with identity $(0,0,0)$ and laws
+  $$(a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab'),\qquad (a,b,c)^{-1}=(-a,-b,-c+ab).$$
+  The commutator is $[(a,b,c),(a',b',c')]=(0,0,ab'-a'b)$. The centre and derived subgroup both equal $\{(0,0,c):c\in R\}$, and the homomorphism $(a,b,c)\mapsto(a,b)$ identifies the quotient by this subgroup with the additive group $R^2$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 184
+  last: 192
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.heisenberg-group
+  reason: This proves the group laws, centre, derived subgroup and additive quotient supplied alongside the
+    Heisenberg group definition.
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: interpret
+  reason: Identify each triple with its upper unitriangular matrix and read its multiplication convention.
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Read the commutator convention used in the triple formula.

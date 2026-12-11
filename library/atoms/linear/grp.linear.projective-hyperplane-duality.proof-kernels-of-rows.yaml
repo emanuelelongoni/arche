@@ -1,0 +1,26 @@
+id: grp.linear.projective-hyperplane-duality.proof-kernels-of-rows
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *The automorphism.* $(gh)^{-T} = (h^{-1}g^{-1})^T = (g^{-1})^T (h^{-1})^T = g^{-T}h^{-T}$, and $(g^{-T})^{-T} = g$; so $g \mapsto g^{-T}$ is a homomorphism that is its own inverse.
+
+  *Statement 1.* Let $H$ be a hyperplane. Choose a basis of $H$ and one more vector $w$ to make a basis of $F^n$, and let $f$ be the form that vanishes on the basis of $H$ and has $f(w) = 1$. Then $H \subseteq \ker f$, and both have dimension $n - 1$, so $H = \ker f$. If also $H = \ker f'$, put $c = f'(w)$; the form $f' - cf$ vanishes on $H$ and at $w$, so it is $0$, and $c \ne 0$ because $f' \ne 0$. So $f$ is unique up to a non-zero scalar, and $\delta$ is well defined. It is injective because $\langle f^T \rangle = \langle f'^T \rangle$ means $f' = cf$, which gives $\ker f' = \ker f$; it is surjective because every non-zero row has a kernel of dimension $n - 1$. For $g \in GL_n(F)$,
+
+  $$g \cdot \ker f = \lbrace gv : f(v) = 0 \rbrace = \lbrace w : f(g^{-1}w) = 0 \rbrace = \ker(fg^{-1}),$$
+
+  where $fg^{-1}$ is the product of the row $f$ with the matrix $g^{-1}$. Its transpose is $(g^{-1})^T f^T = g^{-T} f^T$. So $\delta(g \cdot \ker f) = \langle g^{-T}f^T \rangle = g^{-T} \cdot \delta(\ker f)$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 346
+  last: 352
+references: []
+proves: grp.linear.projective-hyperplane-duality
+scope_review: reconciled
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend a hyperplane basis by one vector to construct a linear form vanishing exactly on the hyperplane.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Use the dimension of the kernel of a nonzero linear form to identify all such kernels as hyperplanes.

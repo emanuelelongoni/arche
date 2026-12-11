@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.linear.bruhat-normal-form
   citation: '[[grp.linear.bruhat-normal-form]].'
-legacy_target: grp.linear.bruhat-cell-size
+proves: grp.linear.bruhat-cell-order-from-normal-form
+scope_review: reconciled
 references:
 - grp.linear.bruhat-normal-form
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.linear.bruhat-normal-form]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: Count the two independent factors that occur exactly once for each matrix in the cell.

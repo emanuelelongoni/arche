@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.linear.heisenberg-over-prime-fields
   citation: '[[grp.linear.heisenberg-group]], [[grp.linear.heisenberg-over-prime-fields]], [[grp.free.von-dyck]],
     [[grp.free.presentation]].'
-legacy_target: grp.linear.heisenberg-over-the-integers
+proves: grp.linear.heisenberg-over-the-integers
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.free.von-dyck
@@ -56,3 +57,19 @@ annotations:
     [[grp.free.presentation]].'
   packaging:
   - Direct; an induction on the length of a word for the normal form.
+requires:
+- atom: grp.linear.heisenberg-triple-laws
+  capability: apply
+  reason: Compute the triple for an ordered word and use its central commutator to realise the relators.
+- atom: grp.free.presentation
+  capability: interpret
+  reason: Read the group defined by adjoining the two relators to the generators.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Construct a homomorphism from the presented group once the two relators hold in the matrix group.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: Use the three coordinate formulas to exclude all nontrivial finite-order elements over the integers.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: Stop the lower central series after the nontrivial derived subgroup because that subgroup is central.

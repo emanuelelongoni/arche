@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
 - atom: grp.linear.sl-normal-in-gl
   citation: '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.linear.order-of-sl
+proves: grp.linear.order-of-sl
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.linear.order-of-gl
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Read the index of the special linear group from the size of the determinant image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Divide the general linear group order by the index of the special linear group.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Substitute the general linear group order and cancel the factor q minus one.

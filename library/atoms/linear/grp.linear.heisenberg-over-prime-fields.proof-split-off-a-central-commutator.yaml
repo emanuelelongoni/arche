@@ -21,7 +21,7 @@ body: |-
 
   $$(a, b, c)^k = (ka, 0, 0)(0, kb, k(c - ab))\Bigl(0, 0, -\binom{k}{2} ab\Bigr) = \Bigl(ka,\ kb,\ kc - kab + k^2 ab - \binom{k}{2} ab\Bigr) ,$$
 
-  and $k^2 - k - \binom{k}{2} = 2\binom{k}{2} - \binom{k}{2} = \binom{k}{2}$. This is part 1. Parts 2 to 4 follow from part 1 exactly as in Proof A. $\blacksquare$
+  and $k^2 - k - \binom{k}{2} = 2\binom{k}{2} - \binom{k}{2} = \binom{k}{2}$. $\blacksquare$
 source:
   path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
   first: 399
@@ -29,7 +29,8 @@ source:
 cited_uses:
 - atom: grp.linear.heisenberg-group
   citation: '[[grp.linear.heisenberg-group]].'
-legacy_target: grp.linear.heisenberg-over-prime-fields
+proves: grp.linear.heisenberg-power-formula
+scope_review: reconciled
 references:
 - grp.linear.heisenberg-group
 annotations:
@@ -37,3 +38,7 @@ annotations:
   - '[[grp.linear.heisenberg-group]].'
   packaging:
   - Direct, after an induction on $k$ for the general rule.
+requires:
+- atom: grp.linear.heisenberg-triple-laws
+  capability: apply
+  reason: Factor a triple into two elements with a central commutator and compute the power of each factor.

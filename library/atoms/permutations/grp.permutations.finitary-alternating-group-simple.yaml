@@ -1,0 +1,31 @@
+id: grp.permutations.finitary-alternating-group-simple
+kind: statement
+cluster: permutations
+status: draft
+body: For every infinite set X, its group of even finitary permutations is infinite and simple.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references:
+- grp.permutations.finitary-alternating-group
+requires:
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: Defines the group FAlt(X) that the theorem is about.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is that the group is simple.
+relations:
+- relation: specialises
+  target: grp.permutations.finitary-alternating-group-simple-from-five
+  reason: An infinite carrier has at least five elements, so the all-carrier simplicity theorem applies
+    here.
+- relation: illuminates
+  target: grp.permutations.finitary-alternating-group-infinite
+  reason: Infinitude requires the infinite-carrier hypothesis in the combined result.
+lean:
+  path: lean/Arche/Lessons/Permutations/FinitaryAlternating.lean
+  declaration: Arche.Lessons.Permutations.FinitaryAlternating.infinite_and_simple
+  scope: Proves infinitude and simplicity for every infinite type. The subgroup is the union of the even
+    permutations of finite subsets, extended by the identity.

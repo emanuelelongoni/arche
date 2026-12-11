@@ -1,0 +1,26 @@
+id: grp.actions.rotation-group-orders.proof-use-duality-and-the-three-rotation-models
+kind: proof
+cluster: actions
+status: draft
+body: 'The three exhibited faithful permutation models have orders 12, 24 and 60. Passing to the regular
+  dual by taking the face centres preserves the rotation group: a rotation of the original permutes its
+  face centres, and applying duality again recovers the original up to scaling. This gives the octahedral
+  and dodecahedral orders. The edge counts are 6, 12, 12, 30 and 30. For the dodecahedron, turning through
+  a fifth of a turn about opposite pentagonal face centres or a third of a turn about opposite three-face
+  vertices preserves the solid; half turns exchange the endpoints of opposite edges. These axes give 6·4
+  + 10·2 + 15·1 distinct nonidentity rotations and exhaust the 59 available.'
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.zoo.a4-tetrahedron
+  reason: Use its faithful action on four vertices.
+  capability: apply
+- atom: grp.zoo.s4-cube
+  reason: Use its faithful action on four long diagonals.
+  capability: apply
+- atom: grp.zoo.a5-icosahedron
+  reason: Use the permutation model and the regular dual.
+  capability: apply
+proves: grp.actions.rotation-group-orders
+scope_review: reconciled

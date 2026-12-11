@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.linear.projective-line-action
   citation: '[[grp.linear.projective-line-action]].'
-legacy_target: grp.linear.fixed-points-of-mobius-maps
+proves: grp.linear.mobius-fixed-points-from-eigenlines
+scope_review: reconciled
 references:
 - grp.linear.projective-line-action
 annotations:
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.linear.projective-line-action]].'
   packaging:
   - Direct; three cases by the roots of $\chi_A$.
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Interpret a fixed projective point as a preserved one-dimensional subspace.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use the vanishing determinant criterion to recover a nonzero eigenspace from a root of the characteristic
+    polynomial.

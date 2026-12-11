@@ -85,7 +85,8 @@ cited_uses:
   citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
     [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
     of degree $4$ over a field has at most four roots.'
-legacy_target: grp.linear.psl-simple
+proves: grp.linear.psl2-simple-and-noncentral-normal-subgroups
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.linear.kernel-on-lines
@@ -100,3 +101,29 @@ annotations:
     of degree $4$ over a field has at most four roots.'
   packaging:
   - Direct, in two cases; the case of $\mathbb{F}_5$ has a sub-case that reduces to the other.
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify the scalar centre in degree two and test that the elementary transvections outside it make
+    the quotient nontrivial.
+- atom: grp.linear.line-fixing-matrices-are-scalars
+  capability: apply
+  reason: Find a vector moved outside its line by the given nonscalar element.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Rescale a column to put the conjugation into the special linear group.
+- atom: grp.linear.unitriangular-normal-by-conjugation
+  capability: apply
+  reason: Use the dimension-two triangular conjugation formula to turn the upper triangular commutator into
+    an elementary transvection.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Multiply and take powers of elementary transvections, including the prime-field case in which one
+    nonzero entry generates them all.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Generate the special linear group from the two families of elementary transvections forced into the
+    normal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Identify the normal subgroups of the quotient by scalars.

@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.linear.transvection-properties
   citation: '[[grp.linear.transvection-properties]] (parts 1 and 3), [[grp.linear.conjugacy-of-transvections]]
     (part 1), [[grp.foundations.generated-subgroup]]; that a linear form may be prescribed on a basis.'
-legacy_target: grp.linear.transvections-generate
+proves: grp.linear.transvections-generate
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.linear.conjugacy-of-transvections
@@ -53,3 +54,22 @@ annotations:
     (part 1), [[grp.foundations.generated-subgroup]]; that a linear form may be prescribed on a basis.'
   packaging:
   - Induction on $n$; Step 4 is a direct reduction.
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend two independent vectors to prescribe a form that produces a transvection carrying one vector
+    to the other.
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Use determinant one and the rank-one square-zero criterion when lifting transvections from the smaller
+    block.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Preserve determinant one in the first-vector stabiliser and read it off the smaller diagonal block.
+- atom: grp.linear.conjugacy-of-transvections
+  capability: apply
+  reason: Conjugate a direction to the first coordinate vector and transport the linear form to express the
+    result using elementary transvections.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use closure under products and conjugation by elements of the elementary subgroup to get generation.

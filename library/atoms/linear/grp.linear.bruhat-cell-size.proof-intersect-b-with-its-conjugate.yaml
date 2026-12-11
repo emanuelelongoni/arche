@@ -34,7 +34,6 @@ cited_uses:
 - atom: grp.linear.permutation-matrices-and-inversions
   citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
     [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
-legacy_target: grp.linear.bruhat-cell-size
 references:
 - grp.actions.orbits-on-cosets-are-double-cosets
 - grp.linear.borel-subgroup
@@ -47,3 +46,25 @@ annotations:
     [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
   packaging:
   - Direct.
+proves: grp.linear.bruhat-cell-size
+scope_review: reconciled
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Count the free entries that survive imposing both triangular orders.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use the nonzero diagonal entries to count invertible upper triangular matrices.
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: apply
+  reason: Compute the double coset order from the order of the triangular subgroup and its intersection with
+    its conjugate.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Use the finite triangular subgroup order in the cell formula.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Sum the cell orders over a disjoint partition of the general linear group.
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: Compare the sum with the index counted by the complete flag action.

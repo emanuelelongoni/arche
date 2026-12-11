@@ -9,13 +9,7 @@ body: |-
 
   *Statement 1.* Let $N \trianglelefteq G$ and suppose $N \not\le K$.
 
-  *Step 1: $N$ is transitive.* The action is primitive and $N \not\le K$, so $N$ is transitive by statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]].
-
-  *Step 2: $G = NG_x$.* This is [[grp.linear.transitive-subgroup-factorisation]] for the transitive subgroup $N$ and the point $x$ of the hypotheses.
-
-  *Step 3: $NA$ is a normal subgroup of $G$.* It is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]). Let $g \in G$ and write $g = ns$ with $n \in N$, $s \in G_x$, by step 2. First, $s(NA)s^{-1} = (sNs^{-1})(sAs^{-1}) = NA$: here $sNs^{-1} = N$ because $N \trianglelefteq G$, and $sAs^{-1} = A$ because $A \trianglelefteq G_x$ by hypothesis (i). Second, $n(NA)n^{-1} = NA$, because $n \in N \le NA$ and $NA$ is a subgroup. So $g(NA)g^{-1} = n\big(s(NA)s^{-1}\big)n^{-1} = NA$.
-
-  *Step 4: $G = NA$.* For every $g \in G$, $gAg^{-1} \le g(NA)g^{-1} = NA$ by step 3. So the subgroup $NA$ contains every conjugate of $A$, and by hypothesis (iii) these generate $G$. Hence $G = NA$.
+  By [[grp.linear.iwasawa-factorisation-for-normal-subgroups]], $G=NA$.
 
   *Step 5: $G' \le N$.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), applied to the subgroup $A$ and the normal subgroup $N$,
 
@@ -53,11 +47,13 @@ cited_uses:
   citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
     [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.linear.iwasawa
+proves: grp.linear.iwasawa
+scope_review: reconciled
 references:
 - grp.cosets.product-is-subgroup
 - grp.homs.correspondence
 - grp.homs.second-isomorphism
+- grp.linear.iwasawa-factorisation-for-normal-subgroups
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.transitive-subgroup-factorisation
 - grp.solvable.abelian-quotient-criterion
@@ -73,3 +69,17 @@ annotations:
   - 'Direct. Techniques: [[tech.multiply-by-a-normal-subgroup]] (the subgroup $NA$), [[tech.slide-across-the-diamond]]
     (step 5), [[tech.catch-one-generator-and-conjugate]] in the form "a normal subgroup containing $A$
     contains all its conjugates" (step 4).'
+requires:
+- atom: grp.linear.iwasawa-factorisation-for-normal-subgroups
+  capability: apply
+  reason: Express the group as the product of the normal subgroup and the abelian subgroup under the generation
+    assumption.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient by the normal factor as a quotient of the abelian factor.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Place the full derived subgroup inside the normal subgroup once the quotient is abelian.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Classify normal subgroups of the quotient by the action kernel.

@@ -1,0 +1,23 @@
+id: grp.linear.bruhat-corner-ranks-determine-cells
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The sets $BP_wB$ for $w\in S_n$ partition $GL_n(F)$. For a matrix $g$ in $BP_wB$, let $r_g(i,j)$ be the rank of the submatrix formed by rows $i,\dots,n$ and columns $1,\dots,j$, with $r_g(i,0)=0$. Then $r_g(i,j)=|\{k\le j:w(k)\ge i\}|$, and $w(j)=\max\{i:r_g(i,j)>r_g(i,j-1)\}$. Thus the corner ranks are equal for two matrices exactly when they belong to the same cell.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 227
+  last: 239
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.bruhat
+  reason: This keeps the cell partition and its recognition by corner ranks, leaving the separate pair-of-flags
+    description to the flag proof.
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: interpret
+  reason: Identify the upper triangular subgroup acting on each side of the matrix.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: interpret
+  reason: Read columns of permutation matrices from the permutation of the coordinate vectors.

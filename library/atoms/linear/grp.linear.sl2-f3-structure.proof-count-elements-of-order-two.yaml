@@ -9,7 +9,7 @@ body: |-
 
   *Lemma.* Let $F$ be a field in which $1 \ne -1$, and let $A \in SL_2(F)$ with $A^2 = I$. Then $A = I$ or $A = -I$.
 
-  Let $\tau$ be the trace of $A$. The Cayley–Hamilton theorem for a $2 \times 2$ matrix of determinant $1$ says $A^2 - \tau A + I = 0$. With $A^2 = I$ this gives $\tau A = 2I$. Since $2 \ne 0$ in $F$ and $A$ is invertible, $\tau \ne 0$, so $A = (2/\tau) I$ is a scalar matrix $aI$, and $a^2 = 1$ gives $a = \pm 1$.
+  Let $\tau$ be the trace of $A$. By [[grp.linear.two-by-two-trace-determinant-identity]], $A^2-\tau A+I=0$. With $A^2 = I$ this gives $\tau A = 2I$. Since $2 \ne 0$ in $F$ and $A$ is invertible, $\tau \ne 0$, so $A = (2/\tau) I$ is a scalar matrix $aI$, and $a^2 = 1$ gives $a = \pm 1$.
 
   So $-I$ is the only element of order $2$ of $SL_2(\mathbb{F}_3)$. In $S_4$ the elements of order $2$ are the six transpositions and the three products of two disjoint transpositions ([[grp.permutations.order-from-cycle-type]]). An isomorphism preserves the order of each element, so $SL_2(\mathbb{F}_3) \not\cong S_4$.
 
@@ -22,8 +22,10 @@ cited_uses:
 - atom: grp.permutations.order-from-cycle-type
   citation: '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$
     matrices.'
-legacy_target: grp.linear.sl2-f3-structure
+proves: grp.linear.linear-over-f3-different-from-symmetric-models
+scope_review: reconciled
 references:
+- grp.linear.two-by-two-trace-determinant-identity
 - grp.permutations.order-from-cycle-type
 - grp.zoo.sl2-f3-not-s4.proof-count-involutions
 - tech.distinguish-by-an-invariant
@@ -35,3 +37,10 @@ annotations:
     has square $I$ and is not $\pm I$. The zoo proves statement 1 by sorting the $24$ matrices by trace
     ([[grp.zoo.sl2-f3-not-s4.proof-count-involutions]]); that is the same invariant, reached by listing,
     where the lemma reaches it for all fields at once.'
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Force a determinant-one involution in odd characteristic to be scalar.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Count the symmetric involutions and exclude an order-eight element in the direct product.

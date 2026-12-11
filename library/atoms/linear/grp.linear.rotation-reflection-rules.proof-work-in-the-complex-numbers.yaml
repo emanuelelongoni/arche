@@ -17,7 +17,8 @@ source:
   first: 271
   last: 286
 cited_uses: []
-legacy_target: grp.linear.rotation-reflection-rules
+proves: grp.linear.rotation-and-reflection-composition-identities
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
@@ -25,3 +26,8 @@ annotations:
     as in Proof A.
   packaging:
   - Direct, in a model.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: interpret
+  reason: Read the rotation and reflection operations on real coordinates before transferring them to the complex
+    plane.

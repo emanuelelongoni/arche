@@ -1,0 +1,24 @@
+id: grp.linear.psl2-projective-line-transitivity-and-finite-orbit-count
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The image $H$ of $SL_2(F)$ in $PGL_2(F)$ acts $2$-transitively on the projective line. Over $\mathbb F_q$ with $q$ even it is all of $PGL_2(\mathbb F_q)$ and acts sharply $3$-transitively. For $q$ odd it has two orbits on ordered triples of distinct points, each with $(q+1)q(q-1)/2$ triples.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 160
+  last: 165
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-two-transitive
+  reason: This keeps two-transitivity over any field and the finite-field orbit counts without a determinant
+    criterion for individual orbits.
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: interpret
+  reason: Read the projective special linear group as the image of the determinant-one matrices in the projective
+    general linear group.
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the induced action on the projective line and on ordered tuples of distinct points.

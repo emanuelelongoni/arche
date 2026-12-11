@@ -11,7 +11,7 @@ body: |-
 
   $GL_n(F)$ contains $SL_n(F)$ and acts by the same rule, so it is $2$-transitive too. $PGL_n(F)$ and $PSL_n(F)$ act through the images of the same matrices, so they are $2$-transitive.
 
-  *Statement 2.* Let a group $G$ act $2$-transitively on a set $X$ with at least two points, and let $B$ be a block with at least two points, say $x \ne y$ in $B$. Let $z \in X$, $z \ne x$. By $2$-transitivity some $g \in G$ has $g \cdot x = x$ and $g \cdot y = z$. Then $x \in gB \cap B$, so $gB = B$ by the definition of a block, and $z = g \cdot y \in B$. So $B = X$. The only blocks are therefore the one-point sets and $X$, and the action, which is transitive because it is $2$-transitive, is primitive. This is [[grp.permutations.two-transitive-is-primitive]], proved here because it is short. $\blacksquare$
+  By [[grp.linear.two-transitive-action-is-primitive]], these four projective actions are primitive. $\blacksquare$
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 233
@@ -29,9 +29,11 @@ cited_uses:
 - atom: grp.permutations.primitive-group
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
     [[grp.permutations.primitive-group]].'
-legacy_target: grp.linear.sl-two-transitive-on-points
+proves: grp.linear.sl-two-transitive-on-points
+scope_review: reconciled
 references:
 - grp.linear.regular-action-on-bases
+- grp.linear.two-transitive-action-is-primitive
 - grp.permutations.block
 - grp.permutations.k-transitive
 - grp.permutations.primitive-group
@@ -42,3 +44,17 @@ annotations:
     [[grp.permutations.primitive-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend two chosen spanning vectors on each side to ordered bases.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Find the matrix carrying one ordered basis to the other.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Make the change-of-basis matrix determinant one by rescaling a single vector without changing its
+    point.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: Conclude primitivity from two-transitivity of the four actions.

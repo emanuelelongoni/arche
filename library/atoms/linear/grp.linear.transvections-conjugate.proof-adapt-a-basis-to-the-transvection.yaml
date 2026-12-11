@@ -44,7 +44,8 @@ cited_uses:
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.conjugacy-of-transvections]] (part 2),
     [[grp.linear.elementary-matrix-relations]] (part 4), [[grp.linear.sl-normal-in-gl]], [[grp.linear.eg-counting-transvections]];
     that scaling a column scales the determinant.'
-legacy_target: grp.linear.transvections-conjugate
+proves: grp.linear.transvections-conjugate
+scope_review: reconciled
 references:
 - grp.linear.conjugacy-of-transvections
 - grp.linear.eg-counting-transvections
@@ -58,3 +59,29 @@ annotations:
     column scales the determinant.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compute the dimension of the kernel of the defining nonzero linear form.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend the transvection direction to a basis of the kernel and choose the final independent vector
+    outside the kernel.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Build the conjugating matrix from the adapted basis as its columns.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Rescale a single column to give the conjugating matrix determinant one.
+- atom: grp.linear.conjugacy-of-transvections
+  capability: apply
+  reason: Use the square-class criterion to obtain the class bijection in dimension two.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Let a general linear matrix permute the special linear conjugacy classes by normality.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Use diagonal conjugation by a nonsquare to exchange the two classes over a finite field of odd order.
+- atom: grp.linear.eg-counting-transvections
+  capability: apply
+  reason: Divide the total number of transvections in dimension two between the two equally sized classes.

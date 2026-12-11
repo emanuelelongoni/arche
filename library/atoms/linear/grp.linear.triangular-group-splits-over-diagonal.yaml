@@ -1,0 +1,22 @@
+id: grp.linear.triangular-group-splits-over-diagonal
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $n\ge1$. The map $\delta:B_n(F)\to(F^\ast)^n$ taking an invertible upper triangular matrix to its diagonal entries is a surjective homomorphism with kernel $U_n(F)$. In particular $U_n(F)$ is normal and $B_n(F)/U_n(F)\cong(F^\ast)^n$. The diagonal matrices $T_n(F)$ complement $U_n(F)$, so $B_n(F)$ is their internal semidirect product and each $b\in B_n(F)$ has a unique factorisation $b=ut$ with $u\in U_n(F)$ and $t\in T_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 166
+  last: 169
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.unitriangular-normal-in-triangular
+  reason: This keeps the quotient and the semidirect product claims from the triangular group theorem.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: interpret
+  reason: Identify the diagonal map on the triangular group and its unitriangular kernel.
+- atom: grp.products.internal-semidirect-product
+  capability: interpret
+  reason: Read the split product as a normal subgroup with a complementary subgroup.

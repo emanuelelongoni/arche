@@ -13,7 +13,9 @@ body: |-
 
   *$q = 3$.* The order is $4 \cdot 3 \cdot 2 = 24 = 4!$, so $\varphi_3$ is onto. $PSL_2(\mathbb{F}_3)$ has index $\gcd(2, 2) = 2$ in $PGL_2(\mathbb{F}_3)$ ([[grp.linear.psl-inside-pgl]], statement 4), so its image has index $2$ in the group of all permutations of four points; the only subgroup of index $2$ of $S_4$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]).
 
-  *$q = 4$.* The order is $5 \cdot 4 \cdot 3 = 60 = 5!/2$, so the image of $\varphi_4$ is a subgroup of index $2$ of the group of permutations of five points, hence it is the group of even permutations, by the same uniqueness. Every element of $\mathbb{F}_4^\ast$ is a square, because $a = a^4 = (a^2)^2$; so $\pi(SL_2(\mathbb{F}_4)) = PGL_2(\mathbb{F}_4)$ ([[grp.linear.psl-inside-pgl]], statement 3). The kernel of $\pi$ on $SL_2(\mathbb{F}_4)$ is $\lbrace aI : a^2 = 1 \rbrace$, and in characteristic $2$ the equation $a^2 = 1$ reads $(a - 1)^2 = 0$, so the kernel is trivial and $\pi$ maps $SL_2(\mathbb{F}_4)$ isomorphically onto $PGL_2(\mathbb{F}_4)$. $\blacksquare$
+  *$q = 4$.* The order is $5 \cdot 4 \cdot 3 = 60 = 5!/2$, so the image of $\varphi_4$ is a subgroup of index $2$ of the group of permutations of five points, hence it is the group of even permutations, by the same uniqueness. Every element of $\mathbb{F}_4^\ast$ is a square, because $a = a^4 = (a^2)^2$; so $\pi(SL_2(\mathbb{F}_4)) = PGL_2(\mathbb{F}_4)$ ([[grp.linear.psl-inside-pgl]], statement 3). The kernel of $\pi$ on $SL_2(\mathbb{F}_4)$ is $\lbrace aI : a^2 = 1 \rbrace$, and in characteristic $2$ the equation $a^2 = 1$ reads $(a - 1)^2 = 0$, so the kernel is trivial and $\pi$ maps $SL_2(\mathbb{F}_4)$ isomorphically onto $PGL_2(\mathbb{F}_4)$.
+
+  For $q\ge5$, the same injection has image of order $(q+1)q(q-1)$, which is less than $(q+1)!/2$ since $(q-2)!>2$. If $q$ is even, squaring is bijective on the nonzero scalars, so $PGL_2=PSL_2$ is a quotient of the perfect group $SL_2$. Its sign homomorphism is trivial. If $q$ is odd, multiplication by a generator of $\mathbb F_q^\ast$ fixes $0$ and $\infty$ and acts on the remaining points as a single cycle of even length $q-1$. That cycle is an odd permutation. $\blacksquare$
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 303
@@ -34,7 +36,8 @@ cited_uses:
 - atom: grp.permutations.unique-subgroup-of-index-two
   citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
     [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
-legacy_target: grp.linear.small-projective-groups-by-the-line
+proves: grp.linear.small-projective-groups-by-the-line
+scope_review: reconciled
 references:
 - grp.linear.exceptional-cases-solvable
 - grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line
@@ -55,3 +58,27 @@ annotations:
     is simple of order $60$ ([[grp.linear.psl-simple]]), and every simple group of order $60$ is isomorphic
     to $A_5$ ([[grp.sylow.simple-of-order-60]]). It gives no map, and it is the same as Proof B of the
     next theorem.'
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Embed each projective group into the full permutation group of its projective line.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Compute the orders of the images and compare them with the orders of the permutation groups.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Identify the special linear projective subgroup and compute its index and the kernel of the original
+    projection.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: Name the unique index-two subgroup of each of the relevant symmetric groups.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: Use perfectness of the special linear group over even fields with at least four elements to force
+    even permutations.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Pass perfectness to the projective image in the even-field case.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Choose a generator of the multiplicative group to realise an odd cycle over an odd field.

@@ -7,13 +7,13 @@ body: |-
 
   *Idea.* Under the hypothesis of $(\ast)$, $g$ and every $h \in SL_n(F)$ commute as maps of points. If $g$ moved a point $\langle u \rangle$ to $\langle v \rangle$, a transvection that fixes $\langle u \rangle$ but moves $\langle v \rangle$ would tell $gh$ and $hg$ apart.
 
-  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$. For each $h \in SL_n(F)$ we have $gh = c\,hg$ for a non-zero scalar $c$, and scalar matrices fix every point ([[grp.linear.kernel-on-lines]]), so $gh$ and $hg$ have the same effect on every point of $P^{n-1}(F)$. Suppose $g$ moves some point: $g \cdot \langle u \rangle = \langle v \rangle$ with $\langle v \rangle \ne \langle u \rangle$, where $v = gu$. Then $u$ and $v$ are linearly independent, and since $n \ge 2$ they extend to a basis $u, v, w_3, \dots, w_n$ of $F^n$. Let $h$ be the linear map with $hu = u$, $hv = v + u$ and $hw_k = w_k$. In this basis its matrix is $E_{12}(1)$, of determinant $1$, so $h \in SL_n(F)$. Now
+  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$. For each $h \in SL_n(F)$ we have $gh = c\,hg$ for a non-zero scalar $c$, and scalar matrices fix every point, so $gh$ and $hg$ have the same effect on every point of $P^{n-1}(F)$. Suppose $g$ moves some point: $g \cdot \langle u \rangle = \langle v \rangle$ with $\langle v \rangle \ne \langle u \rangle$, where $v = gu$. Then $u$ and $v$ are linearly independent, and since $n \ge 2$ they extend to a basis $u, v, w_3, \dots, w_n$ of $F^n$. Let $h$ be the linear map with $hu = u$, $hv = v + u$ and $hw_k = w_k$. In this basis its matrix is $E_{12}(1)$, of determinant $1$, so $h \in SL_n(F)$. Now
 
   $$(gh) \cdot \langle u \rangle = g \cdot \langle u \rangle = \langle v \rangle, \qquad (hg) \cdot \langle u \rangle = h \cdot \langle v \rangle = \langle v + u \rangle ,$$
 
-  and $\langle v + u \rangle \ne \langle v \rangle$, because $v + u = cv$ would make $u = (c - 1)v$, contradicting independence. This contradicts the fact that $gh$ and $hg$ act alike. So $g$ fixes every point, and by [[grp.linear.kernel-on-lines]] it is scalar.
+  and $\langle v + u \rangle \ne \langle v \rangle$, because $v + u = cv$ would make $u = (c - 1)v$, contradicting independence. This contradicts the fact that $gh$ and $hg$ act alike. So $g$ fixes every point, and by [[grp.linear.line-fixing-matrices-are-scalars]] it is scalar.
 
-  *From $(\ast)$ to the theorem.* As in Proof A. $\blacksquare$
+  *From $(\ast)$ to the theorem.* If a coset of $g$ is central in either projective group, every commutator of $g$ with an element of $SL_n(F)$ belongs to the scalar centre being factored out. Thus $(\ast)$ makes $g$ scalar. This puts $g$ in the centre of its matrix group, so its projective coset is the identity. Both groups in degree one are trivial. $\blacksquare$
 source:
   path: lessons/groups/linear/03-centres-and-projective-groups.md
   first: 274
@@ -25,12 +25,31 @@ cited_uses:
 - atom: grp.linear.kernel-on-lines
   citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of Proof
     A).'
-legacy_target: grp.linear.projective-groups-centreless
+proves: grp.linear.projective-groups-centreless
+scope_review: reconciled
 references:
 - grp.linear.centre-of-gl
 - grp.linear.kernel-on-lines
+- grp.linear.line-fixing-matrices-are-scalars
 annotations:
   uses_note:
   - '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]] (through the last step of Proof A).'
   packaging:
   - Contradiction, inside a direct proof.
+requires:
+- atom: grp.linear.line-fixing-matrices-are-scalars
+  capability: apply
+  reason: Turn the point-action contradiction into scalarity of the original matrix.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend the two vectors from distinct lines to prescribe the linear map used in the contradiction.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Place the map in the special linear group from its triangular matrix and invariance under change
+    of basis.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify scalar elements with the centres of their general and special linear groups.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Use centrality in each quotient to make the commutators with special linear matrices scalar.

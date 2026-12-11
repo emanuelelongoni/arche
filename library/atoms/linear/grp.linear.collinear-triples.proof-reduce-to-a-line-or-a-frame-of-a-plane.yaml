@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
 - atom: grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.regular-action-on-bases]], [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
-legacy_target: grp.linear.collinear-triples
+proves: grp.linear.collinear-triples
+scope_review: reconciled
 references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.projective-space-action
@@ -41,3 +42,18 @@ annotations:
   - 'Direct, in two cases. One proof is given: the collinear case is the adapted-pair argument of Proof
     B of [[grp.linear.pgl2-sharply-three-transitive]] carried out on a line of the larger space, and the
     non-collinear case is Proof A above with three vectors; no second idea was found.'
+requires:
+- atom: grp.linear.projective-space-incidence-and-counts
+  capability: apply
+  reason: Use incidence preservation to distinguish the two orbits and count points on or off the line through
+    two points.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend the independent representatives of each triple, after rescaling representatives in the collinear
+    case.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Find the matrix sending the two adapted ordered bases to each other.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Rescale one convenient column to make the transporter act with determinant one.

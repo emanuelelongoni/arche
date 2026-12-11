@@ -1,0 +1,22 @@
+id: grp.linear.finite-field-projective-frame-action
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For $n\ge2$, an ordered projective frame of $\mathbb F_q^n$ is an ordered list of $n+1$ lines such that any $n$ span the space. The group $PGL_n(\mathbb F_q)$ acts simply transitively on these frames. Thus the number of frames is $|PGL_n(\mathbb F_q)|=|GL_n(\mathbb F_q)|/(q-1)$, and the matrices of $GL_n(\mathbb F_q)$ fixing every point of any frame are exactly the scalar matrices.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 191
+  last: 197
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.projective-frames
+  reason: This keeps the finite-field specialisation of regularity on frames and its counting formula.
+requires:
+- atom: grp.linear.projective-space-action
+  capability: interpret
+  reason: Read each projective point as a vector line in the space acted on by matrices.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the projective general linear group as the linear group modulo scalars.

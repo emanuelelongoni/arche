@@ -15,6 +15,13 @@ details:
   - grp.nilpotent.normal-meets-centre.proof-commute-down-with-g
   near:
   - tech.induct-along-a-series
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Defines the comparison series which bounds the iterated relative commutators.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: Explains why commutating a normal subgroup with the full group yields another subgroup of it.
 references: []
 relations:
 - relation: catalogue-instance

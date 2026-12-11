@@ -21,6 +21,13 @@ details:
   near:
   - tech.rewrite-to-a-normal-form
   - tech.act-on-cosets
+requires:
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Allows the coset list to be checked using representatives.
+- atom: grp.free.presentation
+  capability: read
+  reason: Supplies the generator relations used to close the coset table.
 references: []
 relations:
 - relation: catalogue-instance

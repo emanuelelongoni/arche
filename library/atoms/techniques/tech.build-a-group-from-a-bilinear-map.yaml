@@ -21,6 +21,13 @@ details:
   near:
   - tech.build-a-semidirect-product
   - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Provides the componentwise operations on the abelian factors that the bilinear term modifies.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Explains how the alternating difference of the bilinear term is read off from the new group law.
 references: []
 relations:
 - relation: catalogue-instance

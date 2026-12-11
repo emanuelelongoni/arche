@@ -28,6 +28,13 @@ details:
   - tech.apply-dedekind-modular-law
   - tech.use-orbits-of-a-normal-subgroup-as-blocks
   - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Identifies the subgroup containing the corrected group element.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Explains how an element of the normal subgroup moves the chosen point back.
 references: []
 relations:
 - relation: catalogue-instance

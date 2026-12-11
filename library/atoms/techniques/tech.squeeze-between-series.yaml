@@ -15,6 +15,16 @@ details:
   - grp.nilpotent.central-series.proof-squeeze-any-central-series
   near:
   - tech.induct-along-a-series
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: Defines the required centrality of each comparison factor.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: Defines the extremal upper series used in one induction.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Defines the extremal lower series used in the other induction.
 references: []
 relations:
 - relation: catalogue-instance

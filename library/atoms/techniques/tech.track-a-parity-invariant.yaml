@@ -25,6 +25,13 @@ details:
   - tech.abelianise
   - tech.check-well-definedness
   - tech.induct-on-word-length
+requires:
+- atom: grp.permutations.sign
+  capability: read
+  reason: Provides a worked instance of the multiplicative two-valued invariant that the parity rule has to define.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Explains why the changes under generators determine the changes along arbitrary words.
 references: []
 relations:
 - relation: catalogue-instance

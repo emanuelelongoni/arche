@@ -23,6 +23,16 @@ details:
   - tech.act-on-cosets
   - tech.narrow-the-sylow-count
   - tech.let-the-group-act
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Explains how a group element moves a subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Identifies which elements stabilise a subgroup under conjugation.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: read
+  reason: Counts the conjugates from the index of the stabiliser.
 references: []
 relations:
 - relation: catalogue-instance

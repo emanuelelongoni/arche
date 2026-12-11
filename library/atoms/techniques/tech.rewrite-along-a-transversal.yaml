@@ -26,6 +26,13 @@ details:
   - tech.act-on-cosets
   - tech.choose-a-section-and-measure-its-failure
   - tech.use-the-transfer
+requires:
+- atom: grp.cosets.coset-partitions
+  capability: read
+  reason: Provides the unique coset to which each step of the rewriting belongs.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: Provides the prefix condition on coset representatives that turns the generators into a free basis.
 references: []
 relations:
 - relation: catalogue-instance

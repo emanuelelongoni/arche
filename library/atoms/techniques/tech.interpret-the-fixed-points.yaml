@@ -25,6 +25,13 @@ details:
   - tech.count-fixed-points-mod-p
   - tech.build-a-set-to-act-on
   - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Specifies the universal fixed-point condition to translate into the underlying objects.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Explains the containment that arises from a coset fixed by every element of the acting subgroup.
 references: []
 relations:
 - relation: catalogue-instance

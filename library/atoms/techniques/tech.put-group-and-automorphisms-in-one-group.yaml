@@ -17,6 +17,13 @@ details:
   - grp.products.holomorph
   near:
   - tech.build-a-semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Defines the one group whose multiplication encodes the automorphism action.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Explains how a commutator with an automorphism records its effect on a group element.
 references: []
 relations:
 - relation: catalogue-instance

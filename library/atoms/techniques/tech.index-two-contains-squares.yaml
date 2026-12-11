@@ -17,6 +17,13 @@ details:
   - grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements
   near:
   - tech.abelianise
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: Justifies forming the quotient by an index-two subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Explains why every element in the resulting group of order two has square one.
 references: []
 relations:
 - relation: catalogue-instance

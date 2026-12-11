@@ -11,7 +11,7 @@ body: |-
 
   Label $G$ by $1, \dots, n$, so that $\lambda$ becomes a homomorphism $G \to S_n$, and compose with the sign homomorphism $\mathrm{sgn} : S_n \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]). The composite $\varepsilon = \mathrm{sgn} \circ \lambda : G \to \lbrace 1, -1 \rbrace$ is a homomorphism, and it is onto because $\varepsilon(g) = -1$. Its kernel is $K$. A kernel is a normal subgroup, and by the first isomorphism theorem $G/K \cong \lbrace 1, -1 \rbrace$, so $[G : K] = 2$ ([[grp.homs.first-isomorphism]]).
 
-  *The case $a = 1$.* If $|G| = 2m$ with $m$ odd, then $|G|$ is even, so $G$ has an element of order $2 = 2^1$ ([[grp.foundations.even-order-involution]]), and the theorem applies. If moreover $|G| = 4k + 2$ and $t \in G$ has order $2$, then $\lambda(t)$ is a product of $(4k+2)/2 = 2k + 1$ disjoint transpositions, and its sign is $(-1)^{2k+1} = -1$.
+  *The case $a = 1$.* If $|G| = 2m$ with $m$ odd, then $|G|$ is even, so $G$ has an element of order $2 = 2^1$ ([[grp.foundations.even-order-has-involution]]), and the theorem applies. If moreover $|G| = 4k + 2$ and $t \in G$ has order $2$, then $\lambda(t)$ is a product of $(4k+2)/2 = 2k + 1$ disjoint transpositions, and its sign is $(-1)^{2k+1} = -1$.
 
 
 
@@ -21,24 +21,24 @@ source:
   first: 296
   last: 312
 cited_uses:
-- atom: grp.foundations.even-order-involution
+- atom: grp.foundations.even-order-has-involution
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
 - atom: grp.permutations.cycle-type-of-a-translation
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
 legacy_target: grp.permutations.order-twice-odd
 references:
-- grp.foundations.even-order-involution
+- grp.foundations.even-order-has-involution
 - grp.homs.first-isomorphism
 - grp.permutations.cycle-type-of-a-translation
 - grp.permutations.sign
@@ -48,6 +48,6 @@ references:
 annotations:
   uses_note:
   - '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
-    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-involution]].'
+    [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
   packaging:
   - Direct. The normality comes from exhibiting the subgroup as a kernel ([[tech.show-normal-as-a-kernel]]).

@@ -1,0 +1,23 @@
+id: grp.zoo.units-mod-n
+kind: object
+cluster: zoo
+status: draft
+body: For each integer n ≥ 1, U(n) is the group of invertible residues modulo n under multiplication.
+  Its elements are exactly the residue classes coprime to n. Its identity is [1], and its order is Euler’s
+  totient φ(n). For n = 1 there is one residue, with [0] = [1].
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 139
+  last: 147
+references: []
+requires:
+- atom: grp.foundations.units-of-a-monoid
+  capability: read
+  reason: The underlying set consists of units of the residue monoid.
+relations:
+- relation: example-of
+  target: grp.foundations.group
+  reason: Multiplication of invertible classes has an identity and inverses.
+- relation: uses
+  target: grp.foundations.units-mod-n-form-a-group
+  reason: The coprimality criterion identifies the elements and counts them.

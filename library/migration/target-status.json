@@ -139,11 +139,14 @@
     "plan": "migration/source/groups/zoo/plan.yaml"
   },
   "grp.zoo.infinite-dihedral": {
-    "state": "planned",
-    "incoming_atoms": 61,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.zoo",
     "description": "the infinite dihedral group: the maps x -> x + b and x -> -x + b of Z",
-    "plan": "migration/source/groups/zoo/plan.yaml"
+    "plan": "migration/source/groups/zoo/plan.yaml",
+    "successors": [
+      "grp.zoo.infinite-dihedral"
+    ]
   },
   "lesson.grp.series.composition-series": {
     "state": "source-document",
@@ -178,11 +181,14 @@
     ]
   },
   "grp.zoo.units-mod-n": {
-    "state": "planned",
-    "incoming_atoms": 60,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.zoo",
     "description": "the group of units of Z/n under multiplication, of order phi(n)",
-    "plan": "migration/source/groups/zoo/plan.yaml"
+    "plan": "migration/source/groups/zoo/plan.yaml",
+    "successors": [
+      "grp.zoo.units-mod-n"
+    ]
   },
   "lesson.grp.classification.orders-4p-and-p-squared-q": {
     "state": "source-document",
@@ -217,10 +223,14 @@
     "document": "migration/lessons/groups/classification/07-list-up-to-15.json"
   },
   "grp.foundations.symmetric-group-of-set": {
-    "state": "planned",
-    "incoming_atoms": 7,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "Sym(X), the bijections of a set X under composition; S_n when X = {1, ..., n}, of order n!"
+    "description": "Sym(X), the bijections of a set X under composition; S_n when X = {1, ..., n}, of order n!",
+    "successors": [
+      "grp.permutations.symmetric-group",
+      "grp.permutations.order-of-sn"
+    ]
   },
   "grp.foundations.idempotent-is-identity": {
     "state": "planned",
@@ -236,10 +246,13 @@
     "document": "migration/lessons/groups/homomorphisms/04-kernels-and-projections.json"
   },
   "grp.foundations.even-order-involution": {
-    "state": "planned",
-    "incoming_atoms": 10,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a finite group of even order has an element a != e with a a = e; the number of such elements is odd"
+    "description": "a finite group of even order has an element a != e with a a = e; the number of such elements is odd",
+    "successors": [
+      "grp.foundations.even-order-has-involution"
+    ]
   },
   "grp.cosets.normaliser": {
     "state": "resolved",
@@ -662,16 +675,22 @@
     "description": "AGL_1(F_q) is the holomorph of the additive group of F_q for every q"
   },
   "grp.foundations.conjugate-power": {
-    "state": "planned",
-    "incoming_atoms": 11,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "(g a g^-1)^n = g a^n g^-1 for every integer n"
+    "description": "(g a g^-1)^n = g a^n g^-1 for every integer n",
+    "successors": [
+      "grp.foundations.conjugate-power"
+    ]
   },
   "grp.foundations.units-mod-n": {
-    "state": "planned",
-    "incoming_atoms": 7,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a residue a is invertible mod n iff gcd(a, n) = 1; the unit group (Z/n)^x has phi(n) elements, which defines Euler's phi"
+    "description": "a residue a is invertible mod n iff gcd(a, n) = 1; the unit group (Z/n)^x has phi(n) elements, which defines Euler's phi",
+    "successors": [
+      "grp.foundations.units-mod-n-form-a-group"
+    ]
   },
   "grp.linear.odd-orthogonal-groups-split": {
     "state": "planned",

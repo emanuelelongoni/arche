@@ -1,0 +1,23 @@
+id: grp.permutations.commutator-shrinks-support.proof-regroup-the-commutator
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  Read the commutator as $(gxg^{-1})x^{-1}$. Both factors are in $N$ by normality and closure under inverses. Read it again as $g(xg^{-1}x^{-1})$. A point fixed by both factors is fixed by their product. A point is moved by the second factor exactly when its preimage under $x$ is moved by $g^{-1}$, and $g^{-1}$ moves the same points as $g$. This gives the stated containment and the bound.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 564
+  last: 593
+references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use conjugation by g to keep x in N.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Transport the moved points of the inverse by x.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Test whether a point is fixed by each factor and hence by the product.
+proves: grp.permutations.commutator-shrinks-support
+scope_review: reconciled

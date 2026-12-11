@@ -1,0 +1,26 @@
+id: grp.free.free-product-to-direct-product-has-free-kernel.proof-act-on-the-coset-tree
+kind: proof
+cluster: free
+status: draft
+body: |-
+  The restriction of $\pi$ to each factor is injective, so its normal kernel meets every conjugate of each factor trivially. In the free-product tree these conjugates are the vertex stabilisers and no element can exchange the endpoints of an edge. Thus the kernel acts freely on the tree and is free. The map is surjective because its images of the two factors generate the direct product. When they are finite, the first isomorphism theorem gives index $|G|\,|H|$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 1099
+  last: 1134
+references: []
+requires:
+- atom: grp.free.free-product-coset-tree
+  capability: apply
+  reason: Identify the vertex stabilisers and the impossibility of edge reversal.
+- atom: grp.free.free-product-factors-embed
+  capability: apply
+  reason: Use the restrictions of the product map to identify the images of both factors.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: The kernel acts freely on a tree.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Count the index as the order of the direct-product image.
+proves: grp.free.free-product-to-direct-product-has-free-kernel
+scope_review: reconciled

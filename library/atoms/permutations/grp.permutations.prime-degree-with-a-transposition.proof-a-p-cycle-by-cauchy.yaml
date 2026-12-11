@@ -1,0 +1,26 @@
+id: grp.permutations.prime-degree-with-a-transposition.proof-a-p-cycle-by-cauchy
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  By orbit–stabiliser the order of the subgroup is divisible by $p$. Cauchy’s theorem gives an element of order $p$. Its disjoint cycle lengths divide $p$, and at least one is $p$, so it is a $p$-cycle. In prime degree a $p$-cycle and any transposition generate $S_p$. Both lie in the subgroup, proving equality.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 676
+  last: 676
+references: []
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The action has an orbit of size p, which divides the group order.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of order p.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Recognise that a nonidentity order-p permutation of p points is a single p-cycle.
+- atom: grp.permutations.transposition-and-n-cycle
+  capability: apply
+  reason: Generate the whole symmetric group from that cycle and the given transposition.
+proves: grp.permutations.prime-degree-with-a-transposition
+scope_review: reconciled

@@ -1,0 +1,21 @@
+id: grp.products.regular-normal-subgroup-stabiliser-action
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $K$ be a normal regular subgroup of a transitive permutation group $G$ on $X$. For each $x_0\in X$, the bijection $k\mapsto k(x_0)$ identifies the conjugation action of $G_{x_0}$ on $K$ with its action on $X$. If $X$ is finite with at least two points and $G_{x_0}$ is transitive on $X\setminus\{x_0\}$, then $K$ is elementary abelian of prime-power order.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1273
+  last: 1300
+references: []
+requires:
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Regularity makes the orbit map a bijection.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Only permutations fixing x₀ enter the stabiliser action.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The finite-group conclusion says K is abelian of prime exponent.

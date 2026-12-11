@@ -1,0 +1,24 @@
+id: grp.products.wreath-product
+kind: definition
+cluster: products
+status: draft
+body: |-
+  Let $H$ act on a set $X$ and let $A$ be a group. The unrestricted **wreath product** for this action is $A^X\rtimes H$, with $H$ acting on functions by $(h\cdot f)(x)=f(h^{-1}x)$. The restricted form uses the subgroup of functions equal to the identity off a finite set. For the regular wreath product, take $X=H$ with its left translation action. On finite $X$ the two forms coincide.
+  In the action on $X\times A$ given by $(f,h)\cdot(x,a)=(hx,f(hx)a)$, the orbits of the base group are the fibres $\{x\}\times A$. The coordinate group permutes these fibres.
+
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 232
+  last: 244
+references:
+- grp.products.aut-of-power
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The permutation of coordinates is the action used in the semidirect product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The base consists of functions with pointwise group operations.
+- atom: grp.actions.action
+  capability: read
+  reason: The action on X specifies the coordinate permutation.

@@ -1,0 +1,18 @@
+id: grp.permutations.small-index-in-an
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For $n\ge5$, every proper subgroup of $A_n$ has index at least $n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 617
+  last: 617
+references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The ambient group consists of the even permutations.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index is the number of left cosets.

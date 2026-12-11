@@ -1,0 +1,20 @@
+id: grp.permutations.cycle-of-a-point-has-uniform-length.proof-choose-the-rest-of-the-cycle
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  Write the cycle through $a$ starting at $a$. Choose its remaining $k-1$ entries as an ordered list of distinct points other than $a$. The complement can be permuted independently. The product of the two counts is $\frac{(n-1)!}{(n-k)!}(n-k)!=(n-1)!$. Dividing by $n!$ gives probability $1/n$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 976
+  last: 1002
+references: []
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Specify the cycle through a and a permutation of its complement independently.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the unrestricted permutations of the complement and of the full set.
+proves: grp.permutations.cycle-of-a-point-has-uniform-length
+scope_review: reconciled

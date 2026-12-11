@@ -1,0 +1,29 @@
+id: grp.free.hopfian.proof-permute-the-subgroups-of-each-index
+kind: proof
+cluster: free
+status: draft
+body: |-
+  For each $k\ge1$ a finitely generated group has only finitely many subgroups of index $k$. Preimage under a surjective endomorphism $f$ preserves index because $g f^{-1}(L)\mapsto f(g)L$ is a bijection of coset sets. This preimage map is injective on the finite set of subgroups of index $k$, since $f(f^{-1}(L))=L$. It is therefore surjective on that set. Every subgroup of index $k$ is a preimage and contains $\ker f$. For a nonidentity element of the kernel, residual finiteness would give a finite quotient in which the element survives. The kernel of that quotient would be a finite-index subgroup omitting the element, a contradiction. Thus $f$ is injective. For $F_n$, use residual finiteness of free groups. A generating list of length $n$ defines a surjective endomorphism of $F_n$ by sending the standard basis to that list. It is an automorphism, so the list is a free basis.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 872
+  last: 891
+references: []
+requires:
+- atom: grp.free.finitely-many-subgroups-of-index-n
+  capability: apply
+  reason: Use finiteness of the set on which taking preimages acts.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Compare cosets of a subgroup with cosets of its preimage under the surjection.
+- atom: grp.free.residually-finite
+  capability: apply
+  reason: Separate a nonidentity element in a finite quotient and apply the result to free groups.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend the assignments on the free basis to a surjective endomorphism.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Use the resulting automorphism to identify its image list as a free basis.
+proves: grp.free.hopfian
+scope_review: reconciled

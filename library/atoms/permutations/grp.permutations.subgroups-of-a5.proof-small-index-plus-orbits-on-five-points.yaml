@@ -1,0 +1,32 @@
+id: grp.permutations.subgroups-of-a5.proof-small-index-plus-orbits-on-five-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  The divisors $15,20,30$ would give indices $4,3,2$, excluded by the small-index theorem. Orders $1,2,3,4,5$ occur by the census of $A_5$. The stabiliser of a two-point subset is the even half of $S_2\times S_3$, of order $6$. The elements $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$ generate a dihedral subgroup of order $10$, since conjugation by the second inverts the first. Each point stabiliser is a copy of $A_4$, of order $12$. Conversely a subgroup of order $12$ cannot be transitive on five points because $5$ does not divide $12$. If it has no fixed point, its orbits must have sizes two and three, so it lies in the even half of $S_2\times S_3$ of order six, a contradiction. It fixes a point and equals its stabiliser by equality of orders. Stabiliser groups for different points differ because a $3$-cycle can fix one point and move the other.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 628
+  last: 628
+references: []
+requires:
+- atom: grp.permutations.small-index-in-an
+  capability: apply
+  reason: Exclude the three divisors through their small indices.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: Supply all already counted subgroups of prime order and the Klein four subgroups.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is onto on the permutations preserving the two-point and three-point sets.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Use orbit sizes to force a fixed point in a subgroup of order twelve.
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: Use inversion of the rotation to identify the subgroup of order ten.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Identify a point stabiliser with the even permutations on the other four points.
+proves: grp.permutations.subgroups-of-a5
+scope_review: reconciled

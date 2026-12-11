@@ -1,0 +1,26 @@
+id: grp.permutations.small-index-in-sn.proof-kernel-of-the-coset-action
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  Let a proper subgroup $H$ have index $m<n$. The image of the coset action $S_n\to S_m$ is transitive on more than one point and hence nontrivial. Its order is at most $m!<n!$. By the normal-subgroup classification the only remaining possibility is image order two, with kernel $A_n$. A transitive group of order two has at most two points in its orbit, so $m=2$. The kernel lies in $H$, as it fixes the coset $H$, and both have index two. Thus $H=A_n$. The alternating group does have index two.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 624
+  last: 624
+references: []
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Realise the subgroup as the stabiliser of a point in a transitive action.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: Read off the possible image orders and the unique kernel of index two.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Bound the image order by m! when m<n.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Use the order-two index of the alternating subgroup.
+proves: grp.permutations.small-index-in-sn
+scope_review: reconciled

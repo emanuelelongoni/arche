@@ -1,0 +1,17 @@
+id: grp.permutations.involution-recurrence.proof-fix-or-pair-the-last-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  If $\sigma$ fixes $n$, its restriction to the other points can be any of the $t_{n-1}$ solutions. Otherwise $\sigma$ exchanges $n$ and some $j<n$. There are $n-1$ choices for $j$, and independently $t_{n-2}$ choices for the restriction to the remaining points. This proves the recurrence. The initial values follow by inspecting $S_1$ and $S_2$. The recurrence gives $t_3=4$, and induction from $t_2,t_3$ proves evenness.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 724
+  last: 750
+references: []
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Remove a fixed point or the transposition containing n to obtain the smaller involutive permutation.
+proves: grp.permutations.involution-recurrence
+scope_review: reconciled

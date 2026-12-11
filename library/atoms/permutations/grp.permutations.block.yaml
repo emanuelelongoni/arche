@@ -1,0 +1,18 @@
+id: grp.permutations.block
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  Let $G$ act transitively on $X$. A **block** is a nonempty subset $B$ such that each translate $gB$ equals $B$ or is disjoint from it. The translates of a block form a partition of $X$, its **block system**. Indeed two translates that meet are equal by applying the inverse of one translating element, and transitivity makes the translates cover $X$. Singletons and $X$ itself are the trivial blocks.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 720
+  last: 720
+references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity makes the orbit of each point the full set.
+- atom: grp.actions.action
+  capability: read
+  reason: A translate is the image under the action of a group element.

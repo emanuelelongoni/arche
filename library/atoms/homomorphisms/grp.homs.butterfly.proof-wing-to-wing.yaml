@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
 - atom: grp.homs.butterfly-normality
   citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.homs.butterfly
+proves: grp.homs.butterfly
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.homs.butterfly-body-meets-wings
@@ -40,3 +41,18 @@ annotations:
   - '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative.'
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Use the normality needed to form both wings and the body quotient.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: apply
+  reason: Take representatives in C and use the common intersection K to compare representative equality on
+    the two wings.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Relate equality of two represented cosets to the same difference in K on both sides, giving well-definedness
+    and injectivity.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Verify multiplicativity by computing products of cosets with representatives in C.

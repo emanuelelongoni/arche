@@ -47,7 +47,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
     [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
     [[grp.order.well-defined-map]].'
-legacy_target: grp.homs.homs-from-cyclic
+proves: grp.homs.homs-from-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-group
 - grp.foundations.distinct-powers
@@ -63,3 +64,20 @@ annotations:
     [[grp.order.well-defined-map]].'
   packaging:
   - Direct; existence by checking that a rule on representatives is consistent.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Force the power rule for every candidate map and apply it to the vanishing power in the finite case.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Reduce equality of two powers to a vanishing difference and check the product rule by adding exponents.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Detect which integer exponent differences vanish in the finite case and exclude nonzero differences
+    in the infinite case.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Use that every domain element has some expression as a power of its generator.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Check that every pair of exponents for one domain element yields the same assigned value.

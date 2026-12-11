@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.hom-preserves-structure]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.hom-preserves-structure]].'
-legacy_target: grp.homs.inn-not-cyclic
+proves: grp.homs.inn-not-cyclic
+scope_review: reconciled
 references:
 - grp.homs.conjugation-automorphism
 - grp.homs.hom-preserves-structure
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.homs.conjugation-automorphism]], [[grp.homs.hom-preserves-structure]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use the conjugation homomorphism to place the quotient of an element by a power of the chosen generator
+    in its central kernel.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Convert a power of the generating conjugation into conjugation by the corresponding power.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Compare the reordered products of the two decomposed elements by adding their exponents.

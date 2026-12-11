@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.fibres-of-homomorphism
   citation: '[[grp.homs.fibres-of-homomorphism]].'
-legacy_target: grp.homs.injective-iff-trivial-kernel
+proves: grp.homs.injective-iff-trivial-kernel
+scope_review: reconciled
 references:
 - grp.homs.fibres-of-homomorphism
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.homs.fibres-of-homomorphism]].'
   packaging:
   - Direct; a count of fibres, valid for infinite groups because it compares sizes through bijections.
+requires:
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Replace the size of each nonempty fibre by the size of the kernel.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Identify the singleton kernel with the identity singleton using preservation of the identity.

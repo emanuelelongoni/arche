@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.homs.second-isomorphism]] (parts 1 and 2 only), [[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]],
     [[grp.homs.injective-iff-trivial-kernel]].'
-legacy_target: grp.homs.complement-copies-quotient
+proves: grp.homs.complement-copies-quotient
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.normal-subgroup
@@ -49,3 +50,19 @@ annotations:
     [[grp.homs.injective-iff-trivial-kernel]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use the subgroup property of HK and normality of K in HK before forming the quotient.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Force two H representatives of a coset to differ by an element of the trivial intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugate the intermediate K factor past an H factor to verify the product rule.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiply quotient cosets using their chosen representatives.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce injectivity because only the coset with identity H representative is killed.

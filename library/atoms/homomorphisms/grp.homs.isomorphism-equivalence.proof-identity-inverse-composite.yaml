@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
 - atom: grp.order.equivalence-and-partition
   citation: '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
-legacy_target: grp.homs.isomorphism-equivalence
+proves: grp.homs.isomorphism-equivalence
+scope_review: reconciled
 references:
 - grp.homs.inverse-of-isomorphism
 - grp.order.equivalence-and-partition
@@ -36,3 +37,13 @@ annotations:
   - '[[grp.homs.inverse-of-isomorphism]], [[grp.order.equivalence-and-partition]].'
   packaging:
   - Direct, one property at a time.
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check the identity and composite maps as bijective maps satisfying the homomorphism product rule.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Use the inverse isomorphism to reverse the direction of an isomorphism for symmetry.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Turn the three verified equivalence properties into a partition into isomorphism classes.

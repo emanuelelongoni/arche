@@ -20,7 +20,8 @@ cited_uses:
 - atom: grp.homs.units-mod-n-decomposition.proof-injective-then-count
   citation: Facts (i) and (ii) of [[grp.homs.units-mod-n-decomposition.proof-injective-then-count]], Bezout's
     identity.
-legacy_target: grp.homs.units-mod-n-decomposition
+proves: grp.homs.units-mod-n-decomposition
+scope_review: reconciled
 references:
 - grp.homs.units-mod-n-decomposition.proof-injective-then-count
 annotations:
@@ -29,3 +30,14 @@ annotations:
     identity.
   packaging:
   - 'Direct: an explicit preimage.'
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use coprimality with each modulus to verify that the constructed integer represents a unit modulo
+    their product.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check the shared reduction map is a homomorphism and treat any target element as a tuple of residues.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use the trivial kernel argument shared with the other proof to establish injectivity of reduction.

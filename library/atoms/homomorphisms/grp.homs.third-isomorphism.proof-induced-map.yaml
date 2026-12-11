@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
-legacy_target: grp.homs.third-isomorphism
+proves: grp.homs.third-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normality-is-relative
@@ -53,3 +54,26 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
   packaging:
   - 'Direct: a map out of a quotient, then the first isomorphism theorem.'
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the surjective projection onto G/M with kernel M.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Descend the projection through G/N since it kills N, and compute the image and kernel of the descended
+    map.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer normality of M/N as the kernel of the descended map.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Obtain the stated map from the iterated quotient to G/M from the surjection and its kernel.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Translate the cardinalities of the two isomorphic quotients into indices.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Express each finite quotient order as a ratio of subgroup orders.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Restrict normality of N to the intermediate subgroup to obtain the relative form.

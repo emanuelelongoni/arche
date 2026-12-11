@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
-legacy_target: grp.homs.units-mod-power-of-two
+proves: grp.homs.units-mod-power-of-two
+scope_review: reconciled
 references:
 - grp.cosets.euler-phi
 - grp.foundations.order-of-element
@@ -49,3 +50,22 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
   packaging:
   - Direct; the count of part 2 compares sizes.
+requires:
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: Use the exact order of 5 to count its different powers modulo the given power of two.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Detect which powers of 5 are the identity and which exponents give a square root of the identity.
+- atom: grp.cosets.euler-phi
+  capability: apply
+  reason: Count all odd residue classes to see that the signed powers exhaust the units.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Use trivial intersection, normality and exhaustion to obtain the direct product decomposition.
+- atom: grp.homs.powers-near-one
+  capability: apply
+  reason: Compute the power of 5 of order two explicitly modulo the given power of two.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Use uniqueness of a subgroup of order two to rule out cyclicity when there are three involutions.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
-legacy_target: grp.homs.short-exact-sequence
+proves: grp.homs.short-exact-sequence-normal-quotient
+scope_review: reconciled
 references:
 - grp.homs.canonical-projection
 - grp.homs.first-isomorphism
@@ -31,3 +32,20 @@ annotations:
   - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.short-exact-sequence
+  capability: interpret
+  reason: Use exactness at the middle group to identify the image of the left map with the kernel of the right
+    map.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer normality of the image of the left map from it being a kernel.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Identify the injective left map with an isomorphism onto its image.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the kernel with the image of the surjective right map.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use the quotient projection with kernel K to construct the converse short exact sequence.

@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]].'
-legacy_target: grp.homs.fixed-point-free-automorphism
+proves: grp.homs.fixed-point-free-automorphism-bijection
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 annotations:
@@ -27,3 +28,15 @@ annotations:
   - '[[grp.foundations.subgroup]].'
   packaging:
   - 'Direct: count the fibres.'
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Check by the identity and quotient test that the fixed points form a subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move inverses and products through the automorphism to recognise equality of twisted products as
+    a fixed-point condition.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify the fibres as right cosets of the subgroup of fixed points and count them in the finite
+    case.

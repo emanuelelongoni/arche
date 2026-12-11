@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
 - atom: grp.homs.powers-near-one
   citation: '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.homs.order-of-one-plus-p
+proves: grp.homs.order-of-one-plus-p
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.homs.powers-near-one
@@ -31,3 +32,12 @@ annotations:
   - '[[grp.homs.powers-near-one]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct, with one step by contradiction.
+requires:
+- atom: grp.homs.powers-near-one
+  capability: apply
+  reason: Apply the exact prime-power estimate at two successive exponents to locate the first vanishing prime-power
+    exponent modulo p to the e.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Use divisibility of a vanishing exponent by the element order to narrow the candidates to powers
+    of p.

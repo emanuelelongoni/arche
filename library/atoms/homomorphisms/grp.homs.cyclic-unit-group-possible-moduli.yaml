@@ -1,0 +1,22 @@
+id: grp.homs.cyclic-unit-group-possible-moduli
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (possible moduli for a cyclic unit group).** If $(\mathbb Z/n)^\times$ is cyclic for a positive integer $n$, then $n$ is $1$, $2$, $4$, $p^e$, or $2p^e$, with $p$ an odd prime and $e\ge1$ when an odd prime occurs.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 186
+  last: 186
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.cyclic-unit-groups
+  reason: Isolates the necessary condition on the modulus for cyclicity of the unit group.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Identify the group of units at each proposed modulus.
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Read the hypothesis that the unit group has one generator.

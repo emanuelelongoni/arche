@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.homs.butterfly-normality
   citation: '[[grp.homs.butterfly-normality]].'
-legacy_target: grp.homs.butterfly-body-meets-wings
+proves: grp.homs.butterfly-body-meets-wings
+scope_review: reconciled
 references:
 - grp.homs.butterfly-normality
 annotations:
@@ -25,3 +26,12 @@ annotations:
   - '[[grp.homs.butterfly-normality]].'
   packaging:
   - Direct; double inclusion.
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Use the wing subgroup inclusions and both orders of the body product to establish the two intersection
+    identities.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Move the A0 factor past the C factor by conjugation to express each wing element with its representative
+    in C.

@@ -1,0 +1,26 @@
+id: grp.homs.quotient-by-intersection-of-normal-factors
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (the product of quotients for two normal factors).** Let $M,N\trianglelefteq G$ satisfy $MN=G$. The map $g(M\cap N)\mapsto(gM,gN)$ is an isomorphism $G/(M\cap N)\to G/M\times G/N$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 206
+  last: 215
+references: []
+relations:
+- relation: generalises
+  target: grp.homs.two-maximal-normal
+  reason: Replaces maximality in the product isomorphism of Part 3 by the direct assumption that the two normal
+    subgroups multiply to G.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read normality of both factors in the common ambient group.
+- atom: grp.cosets.quotient-group
+  capability: interpret
+  reason: Distinguish the coset of the intersection from each quotient coordinate.
+- atom: grp.products.direct-product
+  capability: interpret
+  reason: Read the target as pairs of cosets with componentwise multiplication.

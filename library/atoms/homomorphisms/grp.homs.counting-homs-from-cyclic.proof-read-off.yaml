@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.homs-from-cyclic]], [[grp.foundations.distinct-powers]].'
 - atom: grp.homs.homs-from-cyclic
   citation: '[[grp.homs.homs-from-cyclic]], [[grp.foundations.distinct-powers]].'
-legacy_target: grp.homs.counting-homs-from-cyclic
+proves: grp.homs.counting-homs-from-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.homs.homs-from-cyclic
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.homs.homs-from-cyclic]], [[grp.foundations.distinct-powers]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Evaluate a homomorphism at a generator and use the existence, uniqueness and power formula to classify
+    values and identify the cyclic image.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Count the elements of the cyclic image to determine when the map from the finite domain is injective.

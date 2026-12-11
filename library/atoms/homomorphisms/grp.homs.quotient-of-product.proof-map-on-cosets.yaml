@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
     [[grp.products.direct-product]].'
-legacy_target: grp.homs.quotient-of-product
+proves: grp.homs.quotient-of-product
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.normal-subgroup
@@ -47,3 +48,17 @@ annotations:
   - '[[grp.cosets.coset-equality]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute products, inverses and conjugates coordinatewise when checking normality and multiplicativity.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Apply coordinatewise normality to show that every conjugate of a pair remains in the subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate equality of cosets of the product subgroup into equality of cosets in both factors, in
+    both directions.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compare the products of cosets in the domain and codomain of the explicit map.

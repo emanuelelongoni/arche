@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.products.crt
   citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-power-of-two]], [[grp.products.crt]],
     [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
-legacy_target: grp.homs.cyclic-unit-groups
+proves: grp.homs.cyclic-unit-group-possible-moduli
+scope_review: reconciled
 references:
 - grp.cosets.euler-phi
 - grp.homs.hom-preserves-structure
@@ -47,3 +48,19 @@ annotations:
     [[grp.homs.hom-preserves-structure]], [[grp.cosets.euler-phi]].'
   packaging:
   - Direct, through the decomposition.
+requires:
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: Replace the unit group by the product of its prime-power factors.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use the image of a generator to make each projection onto one or two factors cyclic.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: Rule out a factor whose modulus is a power of two at least eight.
+- atom: grp.products.crt
+  capability: apply
+  reason: Deduce that the orders of any two cyclic factors must be coprime.
+- atom: grp.cosets.euler-phi
+  capability: apply
+  reason: Use the parity of the totient of each prime power to restrict the list of factors.

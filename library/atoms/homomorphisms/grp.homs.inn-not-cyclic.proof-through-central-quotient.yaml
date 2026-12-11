@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
 - atom: grp.homs.isomorphism-invariants
   citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
-legacy_target: grp.homs.inn-not-cyclic
+proves: grp.homs.inn-not-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.conjugation-automorphism
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
   packaging:
   - Direct, through an isomorphism.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Identify the inner automorphisms with the quotient by the centre.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Transfer cyclicity from the inner automorphism group to the central quotient.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Infer abelianity from cyclicity of the quotient by the centre.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Recognise triviality of the inner automorphisms as every element belonging to the centre.

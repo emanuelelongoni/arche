@@ -20,7 +20,8 @@ source:
 cited_uses:
 - atom: grp.homs.image-and-preimage
   citation: '[[grp.homs.image-and-preimage]].'
-legacy_target: grp.homs.image-preimage-set-rules
+proves: grp.homs.image-preimage-set-rules
+scope_review: reconciled
 references:
 - grp.homs.image-and-preimage
 annotations:
@@ -28,3 +29,8 @@ annotations:
   - '[[grp.homs.image-and-preimage]].'
   packaging:
   - Direct; chains of equivalences. One idea throughout.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Unpack preimage membership into a condition on one value and image membership into the existence
+    of a preimage, and use fibre saturation to choose a common preimage for an intersection.

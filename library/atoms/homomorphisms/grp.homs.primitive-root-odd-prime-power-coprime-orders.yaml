@@ -1,0 +1,26 @@
+id: grp.homs.primitive-root-odd-prime-power-coprime-orders
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (a primitive root for an odd prime power from two coprime orders).** Let $p$ be an odd prime and $e\ge 1$. For any primitive root $g$ modulo $p$, its order modulo $p^e$ is $(p-1)p^k$ for some $0\le k\le e-1$. The residue of $h=g^{p^k}$ has order $p-1$, and $h(1+p)$ generates $(\mathbb Z/p^e)^\times$, which is cyclic of order $(p-1)p^{e-1}$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 172
+  last: 175
+references: []
+relations:
+- relation: specialises
+  target: grp.homs.units-mod-odd-prime-power
+  reason: Combines cyclicity with the construction of a primitive root from two factors of coprime orders
+    in Parts 1 and 2.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: interpret
+  reason: Read both unit groups as groups of invertible residue classes with different moduli.
+- atom: grp.foundations.generators-of-cyclic
+  capability: interpret
+  reason: Read a primitive root as a generator of a unit group.
+- atom: grp.foundations.order-of-element
+  capability: interpret
+  reason: Read the claimed orders in the unit group modulo the prime power.

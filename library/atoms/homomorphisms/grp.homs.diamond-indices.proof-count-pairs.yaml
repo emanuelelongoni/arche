@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.product-fibres
   citation: '[[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].'
-legacy_target: grp.homs.diamond-indices
+proves: grp.homs.diamond-indices-finite
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-fibres
@@ -26,3 +27,7 @@ annotations:
   - '[[grp.cosets.product-fibres]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; a double count.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Convert the finite cardinality formula to the equality of the two indices when HK is a subgroup.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.inner-automorphisms
   citation: '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.homs.aut-of-s3
+proves: grp.homs.aut-of-s3
+scope_review: reconciled
 references:
 - grp.homs.automorphisms-permute-classes
 - grp.homs.determined-on-generators
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - 'Direct: an upper bound by a faithful action, a lower bound by inner automorphisms.'
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Use the transposition and three-cycle enumeration, the generating transpositions, and the action
+    of conjugation on their labels.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: Use preservation of element orders to get a permutation of the three transpositions.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Show that the automorphism inducing the identity permutation on the transpositions is the identity.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Use the trivial centre to obtain six distinct conjugations and identify S3 with them.

@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
 - atom: grp.homs.butterfly-normality
   citation: '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
-legacy_target: grp.homs.butterfly-body-meets-wings
+proves: grp.homs.butterfly-body-meets-wings
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.permutable-subgroups
@@ -39,3 +40,13 @@ annotations:
   - '[[grp.homs.butterfly-normality]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.dedekind-law]].'
   packaging:
   - Direct; the right wing by symmetry.
+requires:
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Use the wing normality, the intersections lying in C and the two orders of the body product.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Commute the appropriate wing factors and the normal subgroup A0 with the intersection in A.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Move the intersection with C into the product containing the factor already inside C.

@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.homs.preimage-of-subgroup
   citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
     [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
-legacy_target: grp.homs.butterfly-normality
+proves: grp.homs.butterfly-normality
+scope_review: reconciled
 references:
 - grp.homs.canonical-projection
 - grp.homs.image-of-normal-subgroup
@@ -57,3 +58,23 @@ annotations:
     [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
   packaging:
   - Direct; part 4 by symmetry.
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: interpret
+  reason: Identify the intersection subgroups and wing products to be recovered by projections and preimages.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Restrict the projections by A0 and B0 to C and compute their kernels as intersections.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Deduce normality of both intersections as kernels in C.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Recognise subgroup images and show that the small intersection has normal image inside the image
+    of C.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Compute the preimages of the subgroup images as the body product and wing products.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Infer subgroup and normal subgroup properties of the computed preimages under the appropriate restrictions.

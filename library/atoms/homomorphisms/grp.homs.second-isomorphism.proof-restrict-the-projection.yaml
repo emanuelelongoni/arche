@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.restriction-of-projection
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.normaliser]].'
-legacy_target: grp.homs.second-isomorphism
+proves: grp.homs.second-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.homs.first-isomorphism
@@ -47,3 +48,17 @@ annotations:
     [[grp.cosets.normaliser]].'
   packaging:
   - Direct; part 5 by reduction to the normal case inside a smaller group.
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Read off the kernel, image and properties of the preimage of the image from the subgroup-restricted
+    projection.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Infer that H intersect N is normal in H because it is the kernel of the restriction.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Turn the restriction with computed kernel and image into the specified isomorphism of quotient groups.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Use the subgroup of conjugators preserving N as the ambient group when H only normalises N.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.fibres-of-homomorphism]], [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-cyclic-group]].'
 - atom: grp.homs.hom-preserves-structure
   citation: '[[grp.homs.fibres-of-homomorphism]], [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-cyclic-group]].'
-legacy_target: grp.homs.order-of-image-element
+proves: grp.homs.finite-order-of-image-element-divides
+scope_review: reconciled
 references:
 - grp.foundations.order-of-cyclic-group
 - grp.homs.fibres-of-homomorphism
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.homs.fibres-of-homomorphism]], [[grp.homs.hom-preserves-structure]], [[grp.foundations.order-of-cyclic-group]].'
   packaging:
   - 'Direct: one finite set counted by sorting it into equal piles.'
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the orders of the generator and its image with the sizes of their generated subgroups.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Count the nonempty fibres of the restriction using their common kernel size.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Identify the image of the cyclic subgroup by moving each integer power through the map.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   (a) By part 1 of [[grp.series.minimal-normal-subgroup-exists]], $L$ contains a minimal normal subgroup of $G$, which must be $N$.
 
-  (b) The kernel $K$ of the action, the set of elements fixing every point, is a normal subgroup of $G$, and the action is faithful exactly when $K = 1$ ([[grp.actions.kernel-of-action]]). If $K \ne 1$, then $N \le K$ by (a), so no element of $N$ moves a point. Conversely, if no element of $N$ moves a point, then $1 \ne N \le K$, so the action is not faithful.
+  (b) The kernel $K$ of the action, the set of elements fixing every point, is a normal subgroup of $G$, and the action is faithful exactly when $K = 1$ ([[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]]). If $K \ne 1$, then $N \le K$ by (a), so no element of $N$ moves a point. Conversely, if no element of $N$ moves a point, then $1 \ne N \le K$, so the action is not faithful.
 
   (c) An element $n$ fixes the coset $gH$ exactly when $g^{-1} n g \in H$. If $N \le H$, then for $n \in N$ and every $g$, $g^{-1} n g \in N \le H$, so $N$ fixes every coset and the action is not faithful. If $N \not\le H$, pick $n \in N$ with $n \notin H$; then $n$ moves the coset $H$, and the action is faithful by (b).
 
@@ -26,7 +26,8 @@ techniques:
   citation: '[[tech.list-the-possible-kernels]]: a kernel is a normal subgroup, and here every non-trivial
     one contains $N$; [[tech.act-on-cosets]] and [[tech.interpret-the-fixed-points]] in (c).'
 references:
-- grp.actions.kernel-of-action
+- grp.actions.permutation-representation
+- grp.actions.kernel-is-intersection-of-stabilisers
 - grp.actions.simple-group-index-bound
 - grp.cosets.core
 - grp.cosets.product-formula

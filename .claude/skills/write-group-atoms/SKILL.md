@@ -9,6 +9,8 @@ Read the assigned child issue, its parent spec, the library guide and the atom s
 
 Find the cluster scope and named item in library/migration/source/blueprint and the available plans under library/migration/source/groups. Search atom IDs, bodies, hypotheses, cross-cluster equivalents and migration/crosswalk.json. Check the planned target ledger too. That ledger enumerates cited gaps only. An absent spelling can denote existing mathematics. Compare the actual assertions and proof methods. Record the blueprint item, existing IDs and exact uncovered conclusion in the PR. If fully covered, give the issue the matching IDs and evidence and request Sol/Astra's coverage decision.
 
+Run `python3 tools/blueprint_candidates.py --cluster permutations` (or omit the filter for all clusters). The output covers named anchors in all 18 clusters and named statements, false claims and proof methods in the 11 detailed blueprint files. It lists ID mismatches for inspection. Check unnumbered examples, exercise themes, individual cluster plans and the scope of matching IDs by reading them. A matching ID can still conceal a missing argument. Keep private must-cover material out of public branches.
+
 ## Write the atoms
 
 Use one YAML file per ID under library/atoms/<cluster>. Start with the smallest connected family that fulfils the ticket. Read the general, index and finite orbit–stabiliser records and their proofs for worked examples. Follow the schema for required fields, including status draft, references and source.path. Cite the real repository blueprint or plan in source.path for new work. Give a line span only when it locates the actual source passage. Describe original arguments and their justification in the review handoff.

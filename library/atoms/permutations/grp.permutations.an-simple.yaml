@@ -1,0 +1,43 @@
+id: grp.permutations.an-simple
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem ($A_n$ is simple for $n \ge 5$).** Let $n \ge 5$ be an integer. Then the alternating group $A_n$ is simple ([[grp.homs.simple-group]]): it is not trivial, and its only normal subgroups are $\lbrace e \rbrace$ and $A_n$.
+
+  In other words, for $n \ge 5$ a normal subgroup of $A_n$ that contains an element other than $e$ is all of $A_n$.
+
+  *The range.* The bound $n \ge 5$ cannot be lowered to $n \ge 4$: $A_4$ has the normal subgroup $V$ of order $4$ ([[grp.permutations.a4-not-simple]], [[grp.permutations.false-a4-is-simple]]). The theorem is not a characterisation either. $A_3$ has order $3$ and is simple, while $A_1$ and $A_2$ are trivial and so are not simple. So $A_n$ is simple exactly when $n = 3$ or $n \ge 5$, and "$A_n$ is simple if and only if $n \ge 5$" is false ([[grp.permutations.false-an-simple-iff-n-at-least-5]]).
+
+  *One argument for every degree.* The case $n = 5$ is [[grp.permutations.a5-simple]]. Some proofs of that case are computations inside one group: they add up the class sizes of $A_5$, or count its elements of each order. A computation of that kind settles one degree and has to be done again, with new numbers, for the next. The theorem here asks for an argument in which $n$ is arbitrary.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 568
+  last: 568
+references:
+- grp.homs.simple-group
+- grp.permutations.a4-not-simple
+- grp.permutations.a5-simple
+- grp.permutations.false-a4-is-simple
+- grp.permutations.false-an-simple-iff-n-at-least-5
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Identifies the group A_n as the even permutations in S_n.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is the definition of a simple group, with the trivial group excluded.
+relations:
+- relation: generalises
+  target: grp.permutations.a5-simple
+  reason: Setting n = 5 gives the simplicity of A_5; the theorem makes the same assertion for every
+    degree from 5 on.
+- relation: contrasts-with
+  target: grp.permutations.a4-not-simple
+  reason: With four points the double transpositions and the identity form a normal subgroup of A_4;
+    from five points on, a fifth point turns a double transposition of a normal subgroup into a 3-cycle.
+- relation: same-idea-as
+  target: grp.linear.psl-simple
+  reason: Both proofs turn an arbitrary non-identity element of a normal subgroup into an element of
+    one generating conjugacy class by a commutator (a 3-cycle here, a transvection there), and normality
+    then gives the whole class.

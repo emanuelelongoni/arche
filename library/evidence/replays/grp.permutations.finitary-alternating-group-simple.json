@@ -1,0 +1,20 @@
+{
+  "path": "library/evidence/replays/grp.permutations.finitary-alternating-group-simple.g",
+  "sha256": "76d4970585260d516323142c888a976facda5259a5a220cf65dfc5163b6a60bd",
+  "exit": 0,
+  "output_lines": 10,
+  "executed": true,
+  "command": "gap -q library/evidence/replays/grp.permutations.finitary-alternating-group-simple.g < /dev/null",
+  "version": "GAP 4.12.1",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.finitary-permutation",
+    "grp.permutations.finitary-sign",
+    "grp.permutations.finitary-sign.proof-enlarge-the-finite-set",
+    "grp.permutations.finitary-alternating-group",
+    "grp.permutations.finitary-alternating-group-simple",
+    "grp.permutations.finitary-alternating-group-simple.proof-exhaust-by-finite-alternating-groups"
+  ],
+  "scope": "Finite computation on permutations of at most 12 points, with seeded random samples. It checks the cycle-count sign under enlargement of the finite set, the support of a product, the capture step for sampled pairs, and the four-point failure. An infinite set cannot be modelled, so this supports the finite steps only and does not prove the theorem.",
+  "output": "ok   the cycle-count sign is the same on Y, on Y with one more point, and on a\\\n larger set (400 samples)\nok   supp(xy) lies in supp(x) union supp(y) (400 samples)\nok   with Y containing both supports and at least five points, the normal clos\\\nure of x in Alt_Y contains y (300 samples)\nok   four points are not enough: the normal closure of (1,2)(3,4) in Alt_{1..4\\\n} has order 4 and misses (1,2,3)\nok   a fifth point repairs it\nok   the 3-cycles (1,2,c) for c = 3..12 are different and even\nfailures: 0\n"
+}

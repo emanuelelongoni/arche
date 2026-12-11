@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* For $x \in Z_2$, the map $g \mapsto [x, g]$ is a homomorphism from $G$ to the abelian group $Z(G)$, so it kills $G'$; if $G' = G$ it kills everything, and $x$ is central.
 
-  Let $x \in Z_2(G)$ and define $\varphi(g) = [x, g]$. By the element criterion, $\varphi(g) \in Z(G)$ for every $g$. For $g, h \in G$, (C4) gives
+  Let $x \in Z_2(G)$ and define $\varphi(g) = [x, g]$. By the element criterion, $\varphi(g) \in Z(G)$ for every $g$. For $g,h\in G$, expanding the right-action commutators gives
 
   $$\varphi(gh) = [x, gh] = [x, h]\, [x, g]^h = [x, h]\, [x, g] = [x, g]\, [x, h] = \varphi(g)\, \varphi(h),$$
 
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
-legacy_target: grp.nilpotent.grun-lemma
+proves: grp.nilpotent.grun-lemma
+scope_review: reconciled
 references:
 - grp.nilpotent.upper-central-series
 - grp.solvable.derived-subgroup
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: An element of the second upper term has all its commutators in the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Every homomorphism to an abelian group kills the derived subgroup, which is the entire perfect
+    group.

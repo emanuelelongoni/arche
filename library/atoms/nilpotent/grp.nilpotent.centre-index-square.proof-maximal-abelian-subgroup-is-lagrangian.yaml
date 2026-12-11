@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
 - atom: grp.nilpotent.class-two-commutator-pairing
   citation: '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
-legacy_target: grp.nilpotent.centre-index-square
+proves: grp.nilpotent.maximal-abelian-square-central-index
+scope_review: reconciled
 references:
 - grp.abelian.dual-group
 - grp.nilpotent.class-two-commutator-pairing
@@ -36,3 +37,14 @@ annotations:
   - '[[grp.nilpotent.class-two-commutator-pairing]], [[grp.abelian.dual-group]].'
   packaging:
   - 'Direct: a maximal object, then a count that forces a map to be surjective.'
+requires:
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: apply
+  reason: An abelian subgroup containing the centre is isotropic for the pairing, and maximality makes
+    it equal to its orthogonal complement.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: The finite nondegenerate pairing identifies the quotient group with its dual.
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: The index of an annihilator equals the size of the original subgroup, yielding the square index.

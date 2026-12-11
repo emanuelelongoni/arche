@@ -7,13 +7,13 @@ body: |-
 
   *Idea.* Sort the word $xyxy \cdots xy$ into $x^n y^n$ by exchanging adjacent letters; each exchange of a $y$ with an $x$ to its right costs one central factor $[y, x]$, and the number of exchanges is the number of pairs that start in the wrong order.
 
-  Let $n \ge 1$ and $c = [y, x]$, which is central. Write $(xy)^n$ as the word $w = xyxy \cdots xy$ with $n$ letters $x$ and $n$ letters $y$. By (C2), $yx = xyc$; so replacing an adjacent pair $yx$ anywhere in $w$ by $xyc$ does not change the value of the word, and since $c$ is central it can be moved to the end of the word. In short, each exchange of a $y$ with the $x$ just after it is paid for by one factor $c$, collected at the right. Each such replacement puts one pair of letters (a $y$ and an $x$ standing to its right) into the order "$x$ before $y$" and changes the relative order of no other pair. So if we make replacements until no $y$ stands to the left of an $x$, every pair that starts out of order is exchanged exactly once, and the word becomes $x^n y^n$ followed by $c^N$, where $N$ is the number of such pairs.
+  Let $n \ge 1$ and $c = [y, x]$, which is central. Write $(xy)^n$ as the word $w = xyxy \cdots xy$ with $n$ letters $x$ and $n$ letters $y$. For the right-action commutator $c=y^{-1}x^{-1}yx$, we have $yx=xyc$; so replacing an adjacent pair $yx$ anywhere in $w$ by $xyc$ does not change the value of the word, and since $c$ is central it can be moved to the end of the word. In short, each exchange of a $y$ with the $x$ just after it is paid for by one factor $c$, collected at the right. Each such replacement puts one pair of letters (a $y$ and an $x$ standing to its right) into the order "$x$ before $y$" and changes the relative order of no other pair. So if we make replacements until no $y$ stands to the left of an $x$, every pair that starts out of order is exchanged exactly once, and the word becomes $x^n y^n$ followed by $c^N$, where $N$ is the number of such pairs.
 
   Number the letters $y$ as $y_1, \dots, y_n$ from the left; $y_i$ is the second letter of the $i$-th block $xy$. The letters $x$ to its right are those of blocks $i + 1, \dots, n$: there are $n - i$ of them. So
 
   $$N = \sum_{i=1}^{n} (n - i) = (n - 1) + (n - 2) + \dots + 0 = \frac{n(n-1)}{2},$$
 
-  and $(xy)^n = x^n y^n c^{n(n-1)/2}$. The case $n = 0$ reads $e = e$, and negative $n$ follows from positive $n$ by inversion, exactly as at the end of Proof A. $\blacksquare$
+  and $(xy)^n = x^n y^n c^{n(n-1)/2}$. The case $n = 0$ reads $e = e$, and the case $n<0$ follows by inversion. Put $m=-n>0$. The positive formula gives $(xy)^{-m}=c^{-m(m-1)/2} y^{-m}x^{-m}$. Since $yx=xyc$ with $c$ central, moving $x^{-1}$ past $y^{-1}$ gives $y^{-1}x^{-1}=x^{-1}y^{-1}c$. Collecting $m$ such letters of each kind gives $y^{-m}x^{-m}=x^{-m}y^{-m}c^{m^2}$. The resulting exponent is $m^2-m(m-1)/2=m(m+1)/2=n(n-1)/2$. $\blacksquare$
 source:
   path: lessons/groups/nilpotent/07-class-two.md
   first: 219
@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.solvable.commutator
   citation: (C2) of [[grp.solvable.commutator]]; the hypothesis that $[y, x]$ is central. For $n \ge 1$
     not parts 1 and 2; the step to negative $n$ borrows part 2 from Proof A.
-legacy_target: grp.nilpotent.class-two-identities
+proves: grp.nilpotent.class-two-product-powers
+scope_review: reconciled
 references:
 - grp.solvable.commutator
 annotations:
@@ -31,3 +32,11 @@ annotations:
     1 and 2; the step to negative $n$ borrows part 2 from Proof A.
   packaging:
   - 'Direct: a count of the inversions of a word.'
+requires:
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: All commutators are central when the nilpotency class is at most two, allowing the swap factors
+    to be collected.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Inverting the positive-power identity and commuting two powers gives the negative-power identity.

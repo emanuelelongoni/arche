@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.cosets.centre]].'
 - atom: grp.nilpotent.lower-central-series
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.cosets.centre]].'
-legacy_target: grp.nilpotent.class-via-inner-automorphisms
+proves: grp.nilpotent.class-two-inner-automorphisms
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.nilpotent.lower-central-series
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.nilpotent.lower-central-series]], [[grp.cosets.centre]].'
   packaging:
   - A chain of equivalences.
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Conjugation by an element is the identity exactly when that element is central.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Class at most two means that the commutator of the derived subgroup with G is trivial.

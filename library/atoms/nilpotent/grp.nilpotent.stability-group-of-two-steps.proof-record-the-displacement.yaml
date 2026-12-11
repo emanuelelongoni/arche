@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.nilpotent.stability-group
   citation: '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.nilpotent.stability-group-of-two-steps
+proves: grp.nilpotent.stability-group-of-two-steps
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.nilpotent.stability-group
@@ -47,3 +48,11 @@ annotations:
   - '[[grp.nilpotent.stability-group]], [[grp.homs.characteristic-subgroup]].'
   packaging:
   - 'Direct: an explicit isomorphism and its inverse.'
+requires:
+- atom: grp.nilpotent.stability-group-properties
+  capability: apply
+  reason: Stabilising the two-step chain means fixing the normal term elementwise and each coset of it
+    setwise.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The centre of the normal term is invariant under conjugation by the ambient group.

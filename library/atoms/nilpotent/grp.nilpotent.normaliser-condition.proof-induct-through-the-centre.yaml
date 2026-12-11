@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
 - atom: grp.nilpotent.central-quotient-criterion
   citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
-legacy_target: grp.nilpotent.normaliser-condition
+proves: grp.nilpotent.normaliser-condition
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.homs.correspondence
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.nilpotent.central-quotient-criterion]], [[grp.homs.correspondence]], [[grp.cosets.normaliser]].'
   packaging:
   - Induction on the class, with two cases.
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: A central element normalises every subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: When H contains the centre, an element normalising its image lifts to one normalising H itself.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Passing to the quotient by the centre lowers the class and permits induction.

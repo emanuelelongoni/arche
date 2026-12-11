@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
-legacy_target: grp.nilpotent.subgroups-subnormal
+proves: grp.nilpotent.nilpotent-subgroup-subnormal-chain
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-central-series
 - grp.nilpotent.nilpotent-group
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Each lower term is normal and central modulo its successor, giving the normality steps after
+    multiplication by H.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The lower series starts at G and becomes trivial after the class index.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Multiplying by the normal lower terms gives subgroups even when H is not normal.

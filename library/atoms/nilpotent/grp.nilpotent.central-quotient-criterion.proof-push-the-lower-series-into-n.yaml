@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
 - atom: grp.nilpotent.series-terms-characteristic
   citation: '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.central-quotient-criterion
+proves: grp.nilpotent.central-quotient-criterion
+scope_review: reconciled
 references:
 - grp.nilpotent.closure-properties
 - grp.nilpotent.nilpotent-group
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The first trivial lower term of the quotient comes from a subgroup lying in the central kernel.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: One more commutator kills that central term, bounding the length of the lower series.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Taking the central quotient of an already nilpotent group preserves nilpotence.

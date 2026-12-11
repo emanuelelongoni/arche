@@ -138,7 +138,8 @@ cited_uses:
     [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
     [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.nilpotent.finite-characterisation
+proves: grp.nilpotent.finite-characterisation
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -165,3 +166,35 @@ annotations:
   packaging:
   - 'A cycle of implications. Step 4 is by contradiction, with an extremal choice: a largest proper subgroup
     containing $N_G(P)$. Step 8 is an induction on the number of primes.'
+requires:
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: Every subgroup of a nilpotent group lies in a subnormal chain, which implies the normaliser
+    condition.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The chosen Sylow subgroup remains a full Sylow subgroup in any intermediate group containing
+    it.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: A Sylow subgroup in an intermediate normaliser is conjugate to each of its conjugate copies
+    there.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow subgroup is the unique subgroup of its order among the Sylow subgroups.
+- atom: grp.nilpotent.direct-product-of-sylows
+  capability: apply
+  reason: Normal Sylow subgroups generate the whole group as an internal direct product.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: Each finite Sylow factor is nilpotent.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: A finite product of nilpotent groups is nilpotent.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Elements of coprime orders have nontrivial components in disjoint sets of primes.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: If Sylow subgroups for different primes commute, their product has the order of the entire group
+    and each factor is normal.

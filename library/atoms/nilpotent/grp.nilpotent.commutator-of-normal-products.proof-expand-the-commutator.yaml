@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.solvable.commutator
   citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.normal-subgroup]],
     [[grp.cosets.product-is-subgroup]].'
-legacy_target: grp.nilpotent.commutator-of-normal-products
+proves: grp.nilpotent.commutator-of-normal-products
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.product-is-subgroup
@@ -43,3 +44,11 @@ annotations:
     [[grp.cosets.product-is-subgroup]].'
   packaging:
   - Direct; two inclusions.
+requires:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The symmetry, conjugation, and containment rules put the commutators in the intersection of
+    the normal factors.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The product of normal commutator subgroups is itself a normal subgroup.

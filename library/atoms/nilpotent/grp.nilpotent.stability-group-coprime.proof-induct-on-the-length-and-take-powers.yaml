@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
 - atom: grp.nilpotent.stability-group
   citation: '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
-legacy_target: grp.nilpotent.stability-group-coprime
+proves: grp.nilpotent.stability-group-coprime
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -35,3 +36,17 @@ annotations:
   - '[[grp.nilpotent.stability-group]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
   packaging:
   - Induction from the bottom of the chain upwards, with an inner induction on $k$; part 2 by contradiction.
+requires:
+- atom: grp.nilpotent.stability-group-properties
+  capability: apply
+  reason: A stabilising automorphism moves each element by an element of the next chain term.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A displacement killed by the automorphism order must be trivial under the stated order hypothesis.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: For a prime divisor of the stability group order, a prime-order stabilising automorphism exists.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If a prime does not divide the finite group order, the group contains no element of that prime
+    order.

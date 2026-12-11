@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The generators of $\gamma_{i+1}$ form a set closed under conjugation, and bracketing a normal subgroup with $G$ never leaves it.
 
-  *Part 1, by induction on $i$.* $\gamma_1 = G$ is normal. Suppose $\gamma_i$ is normal. For $a \in \gamma_i$ and $g, h \in G$, (C3) gives $[a, g]^h = [a^h, g^h]$, and $a^h \in \gamma_i$. So conjugation by $h$, which is an automorphism of $G$, carries the generating set of $\gamma_{i+1}$ into itself, and therefore carries $\gamma_{i+1}$ into itself: $\gamma_{i+1}$ is normal. Since $\gamma_i$ is normal, (C5) gives $\gamma_{i+1} = [\gamma_i, G] \le \gamma_i$. And $\gamma_2 = [G, G] = G'$ by definition.
+  *Part 1, by induction on $i$.* $\gamma_1 = G$ is normal. Suppose $\gamma_i$ is normal. For $a \in \gamma_i$ and $g,h\in G$, conjugation preserves products and inverses, so $[a, g]^h = [a^h, g^h]$, and $a^h \in \gamma_i$. So conjugation by $h$, which is an automorphism of $G$, carries the generating set of $\gamma_{i+1}$ into itself, and therefore carries $\gamma_{i+1}$ into itself: $\gamma_{i+1}$ is normal. Since $\gamma_i$ is normal, $[a,g]=a^{-1}g^{-1}ag$ belongs to $\gamma_i$ for all such $a,g$, and therefore $\gamma_{i+1} = [\gamma_i, G] \le \gamma_i$. And $\gamma_2 = [G, G] = G'$ by definition.
 
   *Part 2.* Apply part 2 of [[grp.nilpotent.central-modulo-n]] with $H = \gamma_i$ and $N = \gamma_{i+1}$, which is normal and lies in $H$: the condition $[\gamma_i, G] \le \gamma_{i+1}$ holds with equality.
 
@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.nilpotent.central-modulo-n
   citation: '[[grp.nilpotent.central-modulo-n]], (C3), (C5).'
-legacy_target: grp.nilpotent.lower-central-series
+proves: grp.nilpotent.lower-central-series-properties
+scope_review: reconciled
 references:
 - grp.nilpotent.central-modulo-n
 annotations:
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.nilpotent.central-modulo-n]], (C3), (C5).'
   packaging:
   - Induction on $i$.
+requires:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: A commutator subgroup with a normal term lies inside that term and is carried to itself by conjugation.
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: The lower term is central in the quotient by its successor because their commutators are in
+    that successor.

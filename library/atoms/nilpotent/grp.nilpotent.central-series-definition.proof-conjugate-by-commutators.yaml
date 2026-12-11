@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Conjugating an element of $G_{i+1}$ changes it by a commutator, and that commutator lies in $G_i \le G_{i+1}$.
 
-  $G_0 = 1$ is normal. Let $0 \le i < n$, $x \in G_{i+1}$ and $g \in G$. By (C2), $x^g = x [x, g]$, and $[x, g] \in [G_{i+1}, G] \le G_i \le G_{i+1}$. So $x^g \in G_{i+1}$, and $G_{i+1}$ is normal.
+  $G_0 = 1$ is normal. Let $0 \le i < n$, $x \in G_{i+1}$ and $g \in G$. Writing $x^g=g^{-1}xg$ and $[x,g]=x^{-1}g^{-1}xg$, we have $x^g=x[x,g]$, and $[x, g] \in [G_{i+1}, G] \le G_i \le G_{i+1}$. So $x^g \in G_{i+1}$, and $G_{i+1}$ is normal.
 
   Now every $G_i$ is normal and $G_i \le G_{i+1}$, so part 2 of [[grp.nilpotent.central-modulo-n]] applies with $H = G_{i+1}$ and $N = G_i$: $[G_{i+1}, G] \le G_i$ holds if and only if $G_{i+1}/G_i \le Z(G/G_i)$. Conversely, a chain of normal subgroups with $G_{i+1}/G_i \le Z(G/G_i)$ satisfies $[G_{i+1}, G] \le G_i$ by the same lemma. A subgroup of the centre is abelian, so every factor is abelian. $\blacksquare$
 source:
@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.nilpotent.central-modulo-n
   citation: '[[grp.nilpotent.central-modulo-n]], (C2).'
-legacy_target: grp.nilpotent.central-series-definition
+proves: grp.nilpotent.central-series-central-factors
+scope_review: reconciled
 references:
 - grp.nilpotent.central-modulo-n
 annotations:
@@ -25,3 +26,8 @@ annotations:
   - '[[grp.nilpotent.central-modulo-n]], (C2).'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: For normal adjacent terms, the expression of centrality in the quotient is equivalent to containment
+    of commutators.

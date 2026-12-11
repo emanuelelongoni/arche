@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.pgroups.frattini-of-p-group
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian]],
     [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.nilpotent.action-on-frattini-quotient
+proves: grp.nilpotent.action-on-frattini-quotient
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.cosets.lagrange
@@ -59,3 +60,23 @@ annotations:
     [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
   packaging:
   - 'Direct: a free action, counted.'
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The Frattini quotient is characteristic and elementary abelian, defining the action on a vector
+    space.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Each tuple lifting a basis of the Frattini quotient generates the group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism fixing the lifted tuple is the identity.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The kernel acts freely on all lifts of one basis, so its order divides their number.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image order divides the order of the invertible linear group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order of an automorphism of coprime order lying in a p-group must be one.

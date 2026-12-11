@@ -9,7 +9,7 @@ body: |-
 
   *Part 1, upwards.* Induct on $i$. For $i = 0$, $G_0 = 1 = Z_0$. Suppose $G_i \le Z_i$ for some $i < n$, and let $x \in G_{i+1}$ and $g \in G$. Then $[x, g] \in [G_{i+1}, G] \le G_i \le Z_i$, so $x \in Z_{i+1}$ by the element criterion ([[grp.nilpotent.upper-central-series]], part 2). Hence $G_{i+1} \le Z_{i+1}$.
 
-  *Part 1, downwards.* Induct on $i$. For $i = 0$, $\gamma_1 = G = G_n$. Suppose $\gamma_{i+1} \le G_{n-i}$ for some $i < n$. Then, by (C5) and the defining condition of a central series at the index $n - i - 1$,
+  *Part 1, downwards.* Induct on $i$. For $i = 0$, $\gamma_1 = G = G_n$. Suppose $\gamma_{i+1} \le G_{n-i}$ for some $i < n$. Then, by monotonicity of commutator subgroups and the defining condition of a central series at the index $n - i - 1$,
 
   $$\gamma_{i+2} = [\gamma_{i+1}, G] \le [G_{n-i}, G] \le G_{n-i-1} .$$
 
@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
     (C5).'
-legacy_target: grp.nilpotent.central-series
+proves: grp.nilpotent.central-series
+scope_review: reconciled
 references:
 - grp.nilpotent.central-series-definition
 - grp.nilpotent.lower-central-series
@@ -41,3 +42,16 @@ annotations:
     (C5).'
   packaging:
   - Two inductions on $i$, one up and one down; the rest is direct.
+requires:
+- atom: grp.nilpotent.central-series-central-factors
+  capability: apply
+  reason: The defining containments put each step of any central series in the quotient centre.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: The element criterion gives the inductive upper bound on the central-series terms.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The next term is formed by bracketing the preceding lower term with the whole group.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Containment between subgroups gives containment between their commutator subgroups.

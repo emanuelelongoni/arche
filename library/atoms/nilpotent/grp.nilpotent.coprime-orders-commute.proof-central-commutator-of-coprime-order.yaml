@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.nilpotent.central-quotient-criterion
   citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly
     when $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
-legacy_target: grp.nilpotent.coprime-orders-commute
+proves: grp.nilpotent.finite-coprime-orders-in-nilpotent-groups
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.nilpotent.central-quotient-criterion
@@ -39,3 +40,12 @@ annotations:
     $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
   packaging:
   - Induction on the nilpotency class.
+requires:
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Quotienting by the centre decreases the class by one, so induction puts the commutator in the
+    centre.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Orders of the two quotient elements divide the original orders, and the central commutator has
+    order dividing both.

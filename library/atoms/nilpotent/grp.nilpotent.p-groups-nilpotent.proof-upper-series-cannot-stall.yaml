@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
-legacy_target: grp.nilpotent.p-groups-nilpotent
+proves: grp.nilpotent.p-groups-nilpotent
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.nilpotent.upper-central-series
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.upper-central-series]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an iteration along the upper series, with a count of orders.'
+requires:
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: The next term is the full preimage of the centre in the quotient by the current term.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Each proper term gives a nontrivial p-group quotient, so that quotient has nontrivial centre.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each strict inclusion of p-subgroups multiplies the order by at least p.

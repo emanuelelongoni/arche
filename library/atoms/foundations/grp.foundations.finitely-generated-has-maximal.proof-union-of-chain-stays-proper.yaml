@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.order.zorn
   citation: '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.foundations.finitely-generated-has-maximal
+proves: grp.foundations.finitely-generated-has-maximal
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.union-of-chain
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.order.zorn]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct, through Zorn's lemma; the properness of $U$ by contradiction.
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Pass from upper bounds for every chain of proper subgroups containing H to a maximal member
+    of that poset.
+- atom: grp.foundations.union-of-chain
+  capability: apply
+  reason: Use the union of a nonempty chain as a subgroup and proposed upper bound.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A single chain member containing all the finitely many generators would contain the entire group.

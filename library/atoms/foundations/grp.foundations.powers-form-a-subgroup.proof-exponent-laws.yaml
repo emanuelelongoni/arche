@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.subgroup]].'
-legacy_target: grp.foundations.powers-form-a-subgroup
+proves: grp.foundations.powers-form-a-subgroup
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.laws-of-exponents
@@ -43,3 +44,14 @@ annotations:
     [[grp.foundations.subgroup]].'
   packaging:
   - Direct; statement 2 by induction on the exponent.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Turn products and inverses of powers into powers indexed by sums and negatives.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use closure under one-step quotients and read the closure properties of each subgroup containing
+    the generator.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Count the powers of the generator and determine when their integer indexing repeats elements.

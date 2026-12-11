@@ -20,7 +20,8 @@ source:
 cited_uses:
 - atom: grp.foundations.neutral-element
   citation: '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
-legacy_target: grp.foundations.neutral-element-unique
+proves: grp.foundations.neutral-element-unique
+scope_review: reconciled
 references:
 - grp.foundations.neutral-element
 annotations:
@@ -28,3 +29,7 @@ annotations:
   - '[[grp.foundations.neutral-element]] and nothing else; associativity is not used.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: Evaluate the same product using the left neutral law and the right neutral law.

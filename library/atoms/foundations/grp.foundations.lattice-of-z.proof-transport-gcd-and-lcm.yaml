@@ -7,15 +7,15 @@ body: |-
 
   *Idea.* Divisibility is a lattice in which the meet is the gcd and the join is the lcm, which can be read off from prime factorisations. Part 5 says that $n \mapsto n\mathbb{Z}$ is an order isomorphism onto the subgroups ordered by reverse inclusion, and order isomorphisms carry meets to meets.
 
-  Parts 1 and 5 are proved as in Proof A; they need only [[grp.foundations.subgroups-of-z]]. Take as known that every positive integer is a product of primes in only one way, up to order.
+  By [[grp.foundations.subgroups-of-z-classification]], the map $n\mapsto n\mathbb{Z}$ is bijective. It carries divisibility to reverse inclusion: $n\mid m$ puts every multiple of $m$ in $n\mathbb{Z}$, and $m\mathbb{Z}\subseteq n\mathbb{Z}$ puts $m$ itself there. Take as known that every positive integer is a product of primes in only one way, up to order.
 
   *Meets and joins for divisibility.* Let $m, n > 0$, with $m = \prod p^{a_p}$ and $n = \prod p^{b_p}$ over the primes $p$, all but finitely many exponents being $0$. A positive integer $c = \prod p^{c_p}$ divides $m$ exactly when $c_p \le a_p$ for every $p$. So the common divisors are the $c$ with $c_p \le \min(a_p, b_p)$ for every $p$; the number $g = \prod p^{\min(a_p, b_p)}$ is one of them, every common divisor divides it, and it is the largest. So $g = \gcd(m, n)$ and $g$ is the meet of $m$ and $n$ in the divisibility order. In the same way $\operatorname{lcm}(m, n) = \prod p^{\max(a_p, b_p)}$ is a common multiple dividing every common multiple, so it is the join. If $n = 0$: every integer divides $0$, so $0$ is the greatest element, and the meet of $m$ and $0$ is $m = \gcd(m, 0)$ and their join is $0 = \operatorname{lcm}(m, 0)$; likewise if $m = 0$.
 
-  *Transport.* Let $\varphi(n) = n\mathbb{Z}$ and order $\operatorname{Sub}(\mathbb{Z})$ by $A \le' B$ when $A \supseteq B$. By part 5, $\varphi$ is an order isomorphism. The meet of $A$ and $B$ for $\le'$ is a subgroup $C$ with $C \supseteq A$ and $C \supseteq B$ that is contained in every other such subgroup: that is the join $A \vee B$ for inclusion ([[grp.foundations.subgroups-form-a-complete-lattice]]). Likewise the join for $\le'$ is $A \cap B$. By [[grp.foundations.order-isomorphism-preserves-bounds]],
+  *Transport.* Let $\varphi(n) = n\mathbb{Z}$ and order $\operatorname{Sub}(\mathbb{Z})$ by $A \le' B$ when $A \supseteq B$. The divisibility criterion makes $\varphi$ an order isomorphism. The meet of $A$ and $B$ for $\le'$ is a subgroup $C$ with $C \supseteq A$ and $C \supseteq B$ that is contained in every other such subgroup: that is the join $A \vee B$ for inclusion ([[grp.foundations.subgroups-form-a-complete-lattice]]). Likewise the join for $\le'$ is $A \cap B$. By [[grp.foundations.order-isomorphism-preserves-bounds]],
 
   $$\gcd(m, n)\,\mathbb{Z} = \varphi(m \wedge n) = m\mathbb{Z} \vee n\mathbb{Z}, \qquad \operatorname{lcm}(m, n)\,\mathbb{Z} = \varphi(m \vee n) = m\mathbb{Z} \cap n\mathbb{Z} .$$
 
-  That the join $m\mathbb{Z} \vee n\mathbb{Z}$ is the set $m\mathbb{Z} + n\mathbb{Z}$ is shown as in Proof A, and part 4 then follows as there. $\blacksquare$
+  $\blacksquare$
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 349
@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.foundations.subgroups-of-z
   citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]],
     [[grp.foundations.subgroups-form-a-complete-lattice]], and unique factorisation into primes.'
-legacy_target: grp.foundations.lattice-of-z
+proves: grp.foundations.lattice-of-z-gcd-and-lcm
+scope_review: reconciled
 references:
 - grp.foundations.order-isomorphism-preserves-bounds
 - grp.foundations.subgroups-form-a-complete-lattice
@@ -41,3 +42,14 @@ annotations:
     and unique factorisation into primes.'
   packaging:
   - 'Direct: transport of structure.'
+requires:
+- atom: grp.foundations.subgroups-of-z-classification
+  capability: apply
+  reason: Use uniqueness and existence of a nonnegative generator to make the divisibility map bijective.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: apply
+  reason: Identify the meet in the ordinary subgroup order as its intersection and interpret the join
+    after reversing the order.
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  capability: apply
+  reason: Send the meet and join in the divisibility order to the join and meet for subgroup inclusion.

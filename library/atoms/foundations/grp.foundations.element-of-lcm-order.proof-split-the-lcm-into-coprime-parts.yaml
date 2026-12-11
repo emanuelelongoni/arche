@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-powers]], [[grp.foundations.commuting-coprime-orders]];
     prime factorisation.'
-legacy_target: grp.foundations.element-of-lcm-order
+proves: grp.foundations.element-of-lcm-order
+scope_review: reconciled
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.commuting-powers
@@ -40,3 +41,13 @@ annotations:
     prime factorisation.'
   packaging:
   - Direct; a construction.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Cut each original element down to the portion of its order assigned to it.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Ensure that the chosen powers of the two commuting elements still commute.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: Compute the order of the product by multiplying the two coprime portions.

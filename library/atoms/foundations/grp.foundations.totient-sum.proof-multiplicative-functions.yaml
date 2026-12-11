@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.totient-multiplicative
   citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
     [[grp.foundations.totient]], unique factorisation of integers.'
-legacy_target: grp.foundations.totient-sum
+proves: grp.foundations.totient-sum
+scope_review: reconciled
 references:
 - grp.foundations.totient
 - grp.foundations.totient-multiplicative
@@ -41,3 +42,10 @@ annotations:
     [[grp.foundations.totient]], unique factorisation of integers.'
   packaging:
   - 'Direct: reduction to prime powers, then a telescoping sum.'
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Factor the totient on coprime prime-power factors and telescope the prime-power divisor sum.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Use the value of the totient at 1 for the empty product and the initial telescoping term.

@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.foundations.totient
   citation: The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors;
     no group theory.
-legacy_target: grp.foundations.totient-sum
+proves: grp.foundations.totient-sum
+scope_review: reconciled
 references:
 - grp.foundations.totient
 - tech.count-two-ways
@@ -34,3 +35,7 @@ annotations:
     theory.
   packaging:
   - 'Direct: an explicit bijection, then a count of the target by its first coordinate ([[tech.count-two-ways]]).'
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Count the allowed numerators for a fixed denominator d among the reduced fractions.

@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
-legacy_target: grp.foundations.check-on-generators
+proves: grp.foundations.commuting-with-generators
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.generated-subgroup
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
   packaging:
   - Induction on the length of a word.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Express each member of the generated subgroup as the value of a word.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Pass from a generator commuting with x to its inverse commuting with x.

@@ -1,0 +1,18 @@
+id: grp.foundations.wilson-primality-criterion.proof-proper-divisor
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  Wilson’s theorem gives the congruence for a prime $n$. If $n$ is composite, take a divisor $d$ with $1<d<n$. Then $d$ divides $(n-1)!$. If $(n-1)!\equiv-1\pmod n$, then $d$ also divides $(n-1)!+1$, since $d$ divides $n$. Thus $d$ divides $1$, which is impossible.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 330
+  last: 335
+proves: grp.foundations.wilson-primality-criterion
+scope_review: reconciled
+references:
+- grp.foundations.wilson-theorem
+requires:
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: Supply the factorial congruence when n is prime.

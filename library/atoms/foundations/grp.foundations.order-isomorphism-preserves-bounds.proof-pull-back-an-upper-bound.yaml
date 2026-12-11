@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
 - atom: grp.foundations.order-isomorphism
   citation: '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
-legacy_target: grp.foundations.order-isomorphism-preserves-bounds
+proves: grp.foundations.order-isomorphism-preserves-bounds
+scope_review: reconciled
 references:
 - grp.foundations.lattice
 - grp.foundations.meet-and-join
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
   packaging:
   - Direct; the statement for meets is the dual of the statement for joins.
+requires:
+- atom: grp.foundations.order-isomorphism
+  capability: apply
+  reason: Pull every upper bound back through the bijection using order reflection.
+- atom: grp.foundations.meet-and-join
+  capability: apply
+  reason: Check least upper bounds and use the opposite orders to obtain the meet statement.
+- atom: grp.foundations.lattice
+  capability: recognise
+  reason: Recognise that the existence conditions for lattices and complete lattices transfer under the
+    bijection.

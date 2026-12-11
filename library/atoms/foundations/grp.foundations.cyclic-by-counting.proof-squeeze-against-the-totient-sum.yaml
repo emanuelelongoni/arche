@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
     (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
     [[grp.foundations.roots-of-identity-among-powers]].'
-legacy_target: grp.foundations.cyclic-by-counting
+proves: grp.foundations.cyclic-by-counting
+scope_review: reconciled
 references:
 - grp.foundations.at-most-phi-elements-of-order-d
 - grp.foundations.cyclic-by-order-counts
@@ -54,3 +55,13 @@ annotations:
     through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
   packaging:
   - Direct, as a cycle of implications. The techniques are [[tech.count-elements-by-order]] and [[tech.squeeze-a-sum]].
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Count all solutions of each identity power equation inside the cyclic group.
+- atom: grp.foundations.at-most-phi-elements-of-order-d
+  capability: apply
+  reason: Bound the number of elements of order d by the corresponding totient.
+- atom: grp.foundations.cyclic-by-order-counts
+  capability: apply
+  reason: Deduce cyclicity once the termwise bounds hold for every divisor of the group order.

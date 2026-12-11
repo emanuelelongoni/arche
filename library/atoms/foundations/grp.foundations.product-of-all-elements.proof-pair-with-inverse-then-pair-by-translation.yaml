@@ -15,7 +15,7 @@ body: |-
 
   *Step 3: the cases $|T| = 1$ and $|T| = 2$.* If $T = \lbrace e \rbrace$, then $G$ has no element of order $2$ and $P = P_T = e$. If $T = \lbrace e, t \rbrace$, then $t$ is the only element of order $2$ and $P = P_T = e\,t = t$.
 
-  *Step 4: the case $|T| > 2$.* Then $G$ has more than one element of order $2$. Fix $a \in T$ with $a \ne e$, and let $\lambda(x) = ax$ for $x \in T$. Since $T$ is a subgroup, $\lambda$ maps $T$ to $T$. It is its own inverse: $\lambda(\lambda(x)) = a^2 x = x$. It fixes no element: $ax = x$ would give $a = e$ by cancellation ([[grp.foundations.cancellation]]). So $T$ falls into two-element sets $\lbrace x, ax \rbrace$, any two of them equal or disjoint; let $m$ be their number, so that $|T| = 2m$. The product of the two members of a set is $x \cdot ax = a x^2 = a$. Taking the members of each set next to each other in $P_T$ gives
+  *Step 4: the case $|T| > 2$.* Then $G$ has more than one element of order $2$. Fix $a \in T$ with $a \ne e$, and let $\lambda(x) = ax$ for $x \in T$. Since $T$ is a subgroup, $\lambda$ maps $T$ to $T$. It is its own inverse: $\lambda(\lambda(x)) = a^2 x = x$. It fixes no element: $ax = x$ would give $a = e$ by cancellation ([[grp.foundations.cancellation-right]]). So $T$ falls into two-element sets $\lbrace x, ax \rbrace$, any two of them equal or disjoint; let $m$ be their number, so that $|T| = 2m$. The product of the two members of a set is $x \cdot ax = a x^2 = a$. Taking the members of each set next to each other in $P_T$ gives
 
   $$P_T = a^m \qquad \text{for every } a \in T \text{ with } a \ne e .$$
 
@@ -43,12 +43,15 @@ cited_uses:
   citation: '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not
     depend on the order of the factors); [[grp.foundations.commuting-powers]]; [[grp.foundations.subgroup-tests]];
     [[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.product-of-all-elements
+proves: grp.foundations.product-of-all-elements
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
+- grp.foundations.involution
+- grp.foundations.inverse-of-product
 - grp.foundations.commuting-powers
 - grp.foundations.subgroup-tests
-- x.grp.foundations.binary-operations.15
+- grp.foundations.cancellation-right
+- tech.reindex-a-product-along-a-bijection
 annotations:
   uses_note:
   - '[[x.grp.foundations.binary-operations.15]] (a product in a commutative semigroup does not depend
@@ -57,3 +60,23 @@ annotations:
   packaging:
   - Direct, by cases on the size of $T$. The last case contains a short argument by contradiction for
     the parity of $m$.
+requires:
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Identify the elements outside the subgroup of square-one elements as those not fixed by inversion.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Use double inversion to partition those elements into disjoint inverse pairs.
+- atom: tech.reindex-a-product-along-a-bijection
+  capability: apply
+  reason: Put the members of each inverse or translation pair next to each other in the product.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Expand the square of a product of two commuting square-one elements.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use the identity and closure under products and inverses to show that square-one elements form
+    a subgroup.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Rule out fixed points of left multiplication by a nonidentity member of the subgroup.

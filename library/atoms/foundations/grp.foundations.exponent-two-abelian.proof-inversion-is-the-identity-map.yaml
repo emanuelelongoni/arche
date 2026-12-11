@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Under the hypothesis every element is its own inverse. Taking inverses reverses the order of a product, and here taking inverses changes nothing; so the order of a product does not matter.
 
-  For $x \in G$, multiplying $x^2 = e$ on the left by $x^{-1}$ gives $x = x^{-1}$. Let $a, b \in G$. Then
+  Each $x\in G$ equals its own inverse, by the square criterion in [[grp.foundations.involution]]. Let $a, b \in G$. Then
 
   $$ab = (ab)^{-1} = b^{-1} a^{-1} = ba ,$$
 
@@ -19,11 +19,20 @@ source:
 cited_uses:
 - atom: grp.foundations.inverse-of-product
   citation: '[[grp.foundations.inverse-of-product]].'
-legacy_target: grp.foundations.exponent-two-abelian
+proves: grp.foundations.exponent-two-abelian
+scope_review: reconciled
 references:
+- grp.foundations.involution
 - grp.foundations.inverse-of-product
 annotations:
   uses_note:
   - '[[grp.foundations.inverse-of-product]].'
   packaging:
   - A chain of equalities.
+requires:
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Use the equivalence between squaring to the identity and equalling one’s own inverse.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the two factors when inverting their product.

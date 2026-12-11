@@ -7,11 +7,11 @@ body: |-
 
   *Idea.* Multiplying every element of $H$ on the left by a fixed $a \in H$ maps the finite set $H$ into itself without collisions, so it is onto. Then $a$ itself, and $e$ too once it is known to lie in $H$, are values of the map.
 
-  Fix $a \in H$ and define $\lambda : H \to H$ by $\lambda(x) = ax$. The values lie in $H$ because $H$ is closed under the product. The map $x \mapsto ax$ is injective on all of $G$ ([[grp.foundations.translations-are-bijections]]), so $\lambda$ is injective. An injective map from a finite set to itself is surjective, since its image has as many elements as the set ([[tech.compare-sizes-to-force-equality]]). So $\lambda$ is onto $H$.
+  Fix $a \in H$ and define $\lambda : H \to H$ by $\lambda(x) = ax$. The values lie in $H$ because $H$ is closed under the product. By [[grp.foundations.cancellation-left]], $\lambda$ is injective. An injective map from a finite set to itself is surjective, since its image has as many elements as the set ([[tech.compare-sizes-to-force-equality]]). So $\lambda$ is onto $H$.
 
   *$e \in H$.* The element $a$ lies in $H$, so $a = \lambda(x) = ax$ for some $x \in H$. Then $ax = ae$, and cancelling $a$ gives $x = e$. So $e \in H$.
 
-  *$a^{-1} \in H$.* Now $e \in H$, so $e = \lambda(y) = ay$ for some $y \in H$. Multiplying $ay = e$ on the left by $a^{-1}$ gives $y = a^{-1}$. So $a^{-1} \in H$.
+  *$a^{-1} \in H$.* Now $e \in H$, so $e = \lambda(y) = ay$ for some $y \in H$. The equation $ay=e$ identifies $y=a^{-1}$ by [[grp.foundations.identity-and-inverse-unique-right-inverse]]. So $a^{-1} \in H$.
 
   The element $a \in H$ was arbitrary, so $H$ is closed under inverses, and $H \le G$ by statement 3 of [[grp.foundations.subgroup-tests]]. $\blacksquare$
 source:
@@ -25,14 +25,28 @@ cited_uses:
   citation: '[[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]], [[grp.foundations.subgroup-tests]].'
 - atom: grp.foundations.translations-are-bijections
   citation: '[[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]], [[grp.foundations.subgroup-tests]].'
-legacy_target: grp.foundations.finite-subgroup-test
+proves: grp.foundations.finite-subgroup-test
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.subgroup-tests
-- grp.foundations.translations-are-bijections
+- grp.foundations.cancellation-left
 - tech.compare-sizes-to-force-equality
+- grp.foundations.identity-and-inverse-unique-right-inverse
+- grp.foundations.subgroup-tests
 annotations:
   uses_note:
   - '[[grp.foundations.translations-are-bijections]], [[grp.foundations.cancellation]], [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct; a counting argument on a finite set.
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Make the restricted translation injective and identify a preimage of a as the identity.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Upgrade the injective map on a finite subset to a surjective map.
+- atom: grp.foundations.identity-and-inverse-unique-right-inverse
+  capability: apply
+  reason: Identify a preimage of the identity under left translation as the inverse of a.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use non-emptiness and closure under products and inverses to deduce the subgroup condition.

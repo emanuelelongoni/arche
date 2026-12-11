@@ -11,16 +11,22 @@ body: |-
 
   $$a^j a^{i-j} = a^i = a^j = a^j e .$$
 
-  Left cancellation of the element $a^j$ gives $a^{i-j} = e$. Put $k = i - j \ge 1$ and $b = a^{k-1}$ (with $a^0 = e$). Then $ab = a^k = e$ and $ba = a^k = e$, again by the law of exponents. So $b$ is an inverse of $a$, and $M$ is a group. $\blacksquare$
+  Left cancellation of the element $a^j$ gives $a^{i-j} = e$. Put $k = i - j \ge 1$ and $b = a^{k-1}$ (with $a^0 = e$). Then $ab = a^k = e$ and $ba = a^k = e$, again by the law of exponents. So $b$ is an inverse of $a$, and $M$ is a group. Right cancellation alone suffices by applying the same proof to the monoid with multiplication reversed. $\blacksquare$
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 409
   last: 426
 cited_uses: []
-legacy_target: grp.foundations.finite-cancellative-monoid
+proves: grp.foundations.finite-cancellative-monoid
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Left cancellation, finiteness, and the laws of exponents in a monoid.
   packaging:
   - Direct; the pigeonhole principle on the list of powers.
+requires:
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: Split the longer power at the shorter one and multiply a by the preceding power to obtain both
+    inverse equations.

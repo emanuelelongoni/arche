@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* If $(ab)^k = e$ then $a^k = b^{-k}$ is at once a power of $a$ and a power of $b$. The order of such an element divides both $m$ and $n$, so it is $1$.
 
-  *Part 2.* Let $z \in \langle a \rangle \cap \langle b \rangle$, say $z = a^i = b^j$ with integers $i, j$. By part 1 of [[grp.foundations.order-of-power]], $|z| = |a^i|$ divides $m$ and $|z| = |b^j|$ divides $n$. So $|z|$ is a common divisor of $m$ and $n$, hence $|z| = 1$ and $z = e$. As $e$ lies in both subgroups, $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$.
+  *The intersection is trivial.* Let $z \in \langle a \rangle \cap \langle b \rangle$, say $z = a^i = b^j$ with integers $i, j$. By part 1 of [[grp.foundations.order-of-power]], $|z| = |a^i|$ divides $m$ and $|z| = |b^j|$ divides $n$. So $|z|$ is a common divisor of $m$ and $n$, hence $|z| = 1$ and $z = e$. As $e$ lies in both subgroups, $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$.
 
-  *Part 1.* Let $k$ be an integer with $(ab)^k = e$. By $(\ast)$, $a^k b^k = e$, so $a^k = (b^k)^{-1} = b^{-k}$. This element is a power of $a$ and a power of $b$, so by part 2 it is $e$: $a^k = e$, and then $b^k = (b^{-k})^{-1} = e$. By the criterion of [[grp.foundations.order-of-element]], $m$ divides $k$ and $n$ divides $k$. As $\gcd(m, n) = 1$, $mn$ divides $k$ (coprime divisors multiply). Taking $k = |ab|$ shows that $mn$ divides $|ab|$. It was shown before the proof that $|ab|$ divides $mn$. Two positive integers that divide one another are equal, so $|ab| = mn$. $\blacksquare$
+  *The product order.* Because $a$ and $b$ commute, $(ab)^j=a^j b^j$ for every integer $j$. For $j=mn$ both factor powers are the identity, so $|ab|$ is finite and divides $mn$. Let $k$ satisfy $(ab)^k=e$. Then $a^k b^k = e$, so $a^k = (b^k)^{-1} = b^{-k}$. This element is a power of $a$ and a power of $b$, so the trivial-intersection calculation gives $e$: $a^k = e$, and then $b^k = (b^{-k})^{-1} = e$. By the criterion of [[grp.foundations.order-of-element]], $m$ divides $k$ and $n$ divides $k$. As $\gcd(m, n) = 1$, $mn$ divides $k$ (coprime divisors multiply). Taking $k = |ab|$ shows that $mn$ divides $|ab|$. Two positive integers that divide one another are equal, so $|ab| = mn$. $\blacksquare$
 source:
   path: lessons/groups/foundations/13-coprime-orders.md
   first: 228
@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]],
     [[grp.foundations.laws-of-exponents]]; the fact that coprime divisors multiply.'
-legacy_target: grp.foundations.commuting-coprime-orders
+proves: grp.foundations.commuting-coprime-product-order
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.laws-of-exponents
@@ -41,3 +42,14 @@ annotations:
   packaging:
   - 'Direct. The technique is [[tech.squeeze-by-coprime-divisibility]]: one number, the order of $z$,
     divides two coprime numbers.'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Split powers of the commuting product into factor powers and invert one factor in the identity
+    equation.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Show that a power shared by both cyclic subgroups has order dividing both finite orders.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Convert identity powers of the factors and product into divisibility conditions.

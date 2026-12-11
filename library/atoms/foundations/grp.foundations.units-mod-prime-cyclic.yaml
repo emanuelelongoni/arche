@@ -1,0 +1,24 @@
+id: grp.foundations.units-mod-prime-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  For each prime $p$, the group $(\mathbb{Z}/p)^\times$ of invertible residues under multiplication is cyclic of order $p-1$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 188
+  last: 196
+references:
+- grp.foundations.units-mod-n-form-a-group
+- grp.foundations.cyclic-group
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The multiplicative group consists of invertible residues.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion asserts existence of a single generator.
+relations:
+- relation: specialises
+  target: grp.foundations.primitive-root-mod-p
+  reason: Cyclicity and the order of the prime unit group supply all the primitive-root counts and tests.

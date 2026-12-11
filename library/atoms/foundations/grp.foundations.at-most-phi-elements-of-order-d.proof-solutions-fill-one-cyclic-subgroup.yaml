@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.foundations.order-of-cyclic-group
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]], [[grp.foundations.order-divides-group-order]]
     (part 3 only), [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.foundations.at-most-phi-elements-of-order-d
+proves: grp.foundations.at-most-phi-elements-of-order-d
+scope_review: reconciled
 references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.laws-of-exponents
@@ -47,3 +48,20 @@ annotations:
   packaging:
   - Direct. The step that turns an inclusion between two sets into an equality by comparing their sizes
     is [[tech.compare-sizes-to-force-equality]]; the count of generators is [[tech.count-elements-by-order]].
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Count the powers of an element of order d and identify all order-d elements in that subgroup
+    as its generators.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Raise each power of the chosen element to d and obtain the identity.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Identify an included d-element subgroup with the solution set bounded by d.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Count the generators of a cyclic group of order d.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Show that every element of any subgroup of size d satisfies the identity power equation.

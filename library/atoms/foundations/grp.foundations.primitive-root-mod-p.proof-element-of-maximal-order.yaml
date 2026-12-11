@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* In an abelian group the largest order $m$ of an element is a multiple of every order, so every unit is a root of $X^m - 1$. That polynomial has at most $m$ roots, so there are at most $m$ units; and an element of order $m$ has $m$ different powers, so there are at least $m$.
 
-  $U$ is finite, so among the orders of its elements there is a largest one, $m$; let $a \in U$ have order $m$.
+  Let $p$ be prime. By [[grp.foundations.units-mod-n-form-a-group]], $U=(\mathbb{Z}/p)^\times$ is an abelian group of order $p-1$. Among the orders of its elements there is a largest one, $m$; let $a \in U$ have order $m$.
 
-  *Every order divides $m$.* Let $b \in U$ have order $k$. The elements $a$ and $b$ commute, because $U$ is abelian. By [[grp.foundations.element-of-lcm-order]] some element of $U$ has order $\operatorname{lcm}(m, k)$. By the choice of $m$, $\operatorname{lcm}(m, k) \le m$; and $\operatorname{lcm}(m, k)$ is a multiple of $m$. So $\operatorname{lcm}(m, k) = m$, which says that $k$ divides $m$.
+  *Every order divides $m$.* Let $b \in U$ have order $k$. The elements $a$ and $b$ commute, because $U$ is abelian. By [[grp.foundations.lcm-order-exists]] some element of $U$ has order $\operatorname{lcm}(m, k)$. By the choice of $m$, $\operatorname{lcm}(m, k) \le m$; and $\operatorname{lcm}(m, k)$ is a multiple of $m$. So $\operatorname{lcm}(m, k) = m$, which says that $k$ divides $m$.
 
   *Count.* Hence $b^m = 1$ for every $b \in U$ ([[grp.foundations.order-of-element]]): all $p - 1$ elements of $U$ are roots mod $p$ of $X^m - 1$. By [[grp.foundations.root-bound-mod-p]] that polynomial has at most $m$ roots, so $p - 1 \le m$. On the other hand $\langle a \rangle$ is a subset of $U$ with $m$ elements ([[grp.foundations.order-of-cyclic-group]]), so $m \le p - 1$. So $m = p - 1$: the element $a$ has order $|U|$, and $U = \langle a \rangle$ is cyclic. $\blacksquare$
 source:
@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.foundations.units-mod-n-form-a-group
   citation: '[[grp.foundations.element-of-lcm-order]], [[grp.foundations.root-bound-mod-p]], [[grp.foundations.order-of-cyclic-group]],
     [[grp.foundations.order-of-element]], [[grp.foundations.units-mod-n-form-a-group]].'
-legacy_target: grp.foundations.primitive-root-mod-p
+proves: grp.foundations.units-mod-prime-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.element-of-lcm-order
 - grp.foundations.order-of-cyclic-group
@@ -48,3 +49,21 @@ annotations:
   packaging:
   - 'Direct, with an extremal choice: [[tech.choose-an-extremal-object]], then a squeeze $m \le p - 1
     \le m$ between two numbers. Technique for the count: [[tech.polynomial-root-bound]].'
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify the finite abelian multiplicative group of the p−1 nonzero classes.
+- atom: grp.foundations.lcm-order-exists
+  capability: apply
+  reason: Combine a maximal-order element and an arbitrary element to show that every order divides the
+    maximal one.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Raise each element to the maximal order to produce a root of the same polynomial.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: Bound the group order by the degree of the polynomial containing every unit among its roots.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Count the powers of the maximal-order element and recognise it as a generator when the two sizes
+    agree.

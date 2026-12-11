@@ -1,0 +1,24 @@
+id: grp.foundations.order-of-power-finite
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $g$ be an element of finite order $n$ in a group and let $k$ be an integer. The order of $g^k$ is $n/\gcd(n,k)$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 119
+  last: 126
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The formula compares the finite order of g with the order of its power.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The exponent k may be negative or zero.
+relations:
+- relation: specialises
+  target: grp.foundations.order-of-power
+  reason: The finite-order hypothesis selects the gcd formula from the statement that also treats infinite
+    order.

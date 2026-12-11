@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Conjugating by $x$ keeps orders. So $x t x^{-1}$ is again an involution, and there is only one.
 
-  *Proof.* Let $x \in G$. By [[grp.foundations.order-of-conjugate]], $|x t x^{-1}| = |t| = 2$, so $x t x^{-1}$ is an involution. Since $t$ is the only involution of $G$, $x t x^{-1} = t$. Multiplying on the right by $x$ gives $xt = tx$. $\blacksquare$
+  *Proof.* Let $x \in G$. By [[grp.foundations.conjugation-preserves-order]], $|x t x^{-1}| = |t| = 2$, so $x t x^{-1}$ is an involution. Since $t$ is the only involution of $G$, $x t x^{-1} = t$. Multiplying on the right by $x$ gives $xt = tx$. $\blacksquare$
 
 
   Only one idea is given. Any proof has to produce an involution from $t$ and $x$ and compare it with $t$, and the conjugate is the natural one; the same argument is set as Exercise 11 of [[lesson.grp.foundations.order-of-element]]. The proof uses nothing about $t$ except that it is the only element of its order, which is why the statement generalises, but only formally (see the statement).
@@ -18,12 +18,20 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-conjugate
   citation: '[[grp.foundations.order-of-conjugate]].'
-legacy_target: grp.foundations.unique-involution-central
+proves: grp.foundations.unique-involution-central
+scope_review: reconciled
 references:
-- grp.foundations.order-of-conjugate
-- lesson.grp.foundations.order-of-element
+- grp.foundations.conjugation-preserves-order
+- grp.foundations.involution
 annotations:
   uses_note:
   - '[[grp.foundations.order-of-conjugate]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Show that the conjugate of the unique element of order two has the same order.
+- atom: grp.foundations.involution
+  capability: recognise
+  reason: Use the definition to identify an element of order two as the unique involution.

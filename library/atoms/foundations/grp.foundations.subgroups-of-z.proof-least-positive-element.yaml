@@ -22,7 +22,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.subgroup-tests]]; division with remainder in $\mathbb{Z}$.'
-legacy_target: grp.foundations.subgroups-of-z
+proves: grp.foundations.subgroups-of-z
+scope_review: reconciled
 references:
 - grp.foundations.subgroup-tests
 - tech.take-least-exponent-and-divide
@@ -38,3 +39,8 @@ relations:
   reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them
     divides by the least positive one, exactly as Proof A divides each member of H by its least positive
     member.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Check the difference criterion for multiples of n and take differences inside the subgroup being
+    classified.

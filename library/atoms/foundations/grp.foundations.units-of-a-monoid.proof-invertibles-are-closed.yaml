@@ -27,7 +27,8 @@ cited_uses:
   citation: '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]].
     The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`,
     repeated here so that the proof can be read alone.'
-legacy_target: grp.foundations.units-of-a-monoid
+proves: grp.foundations.units-of-a-monoid
+scope_review: reconciled
 references:
 - grp.foundations.group
 annotations:
@@ -37,3 +38,14 @@ annotations:
     repeated here so that the proof can be read alone.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Use the two inverse equations to check closure under products and inverses.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Regroup the proposed product inverse to place the two inverse pairs next to each other.
+- atom: grp.foundations.group
+  capability: recognise
+  reason: Check that the restricted multiplication, its identity and its inverses satisfy the three group
+    axioms.

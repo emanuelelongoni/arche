@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
     [[grp.foundations.commuting-powers]].'
-legacy_target: grp.foundations.coprime-factorisation
+proves: grp.foundations.coprime-factorisation-exists-unique
+scope_review: reconciled
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.commuting-powers
@@ -49,3 +50,26 @@ annotations:
     [[grp.foundations.commuting-powers]].'
   packaging:
   - Direct. Existence by [[tech.compare-sizes-to-force-equality]]; uniqueness by [[tech.squeeze-by-coprime-divisibility]].
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the orders of the generators and show that a common element has order dividing both
+    m and n.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Compute the sizes of the two cyclic subgroups and of the group they multiply into.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Conclude that an injective multiplication map between sets of size mn is onto.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: Identify the order of the product with the product of its factor orders to show the factors
+    have the required orders.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Show that factors of any competing decomposition commute with powers of g and split the corresponding
+    powers of mixed factors.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Show that the common element obtained from competing decompositions has order dividing m and
+    n.

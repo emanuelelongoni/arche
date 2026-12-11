@@ -1,0 +1,21 @@
+id: grp.foundations.subgroups-of-z-classification
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Every subgroup $H$ of the additive group $\mathbb{Z}$ is $n\mathbb{Z}$ for exactly one $n\ge0$. This $n$ is zero for $H=\{0\}$ and is otherwise the least positive element of $H$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 221
+  last: 228
+references:
+- grp.foundations.subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The subgroups inherit the additive operation of the integers.
+relations:
+- relation: specialises
+  target: grp.foundations.subgroups-of-z
+  reason: The classification for an arbitrary subgroup is separated from checking which sets of multiples
+    are themselves subgroups.

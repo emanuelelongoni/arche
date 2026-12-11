@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
     [[grp.foundations.cyclic-by-order-counts]].'
-legacy_target: grp.foundations.cyclic-iff-unique-subgroups
+proves: grp.foundations.cyclic-iff-unique-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.at-most-phi-elements-of-order-d
 - grp.foundations.cyclic-by-counting
@@ -45,3 +46,14 @@ annotations:
   packaging:
   - Direct, as a cycle of implications. The technique is [[tech.count-elements-by-order]], followed by
     [[tech.squeeze-a-sum]] inside the lemma.
+requires:
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: Give the existence and uniqueness of subgroups of each divisor order in a cyclic group.
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: Count elements of order d by multiplying the number of cyclic subgroups by the number of generators
+    of each one.
+- atom: grp.foundations.cyclic-by-order-counts
+  capability: apply
+  reason: Infer cyclicity from the resulting upper bounds.

@@ -1,0 +1,20 @@
+id: grp.foundations.wilson-primality-criterion
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  For each integer $n\ge2$, the congruence $(n-1)!\equiv-1\pmod n$ holds if and only if $n$ is prime.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 146
+  last: 152
+references:
+- grp.foundations.eg-residues-under-addition
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The congruence identifies the factorial and minus one as equal residue classes modulo n.
+relations:
+- relation: generalises
+  target: grp.foundations.wilson-theorem
+  reason: Wilson’s theorem is the prime direction of the equivalence for all integers n at least two.

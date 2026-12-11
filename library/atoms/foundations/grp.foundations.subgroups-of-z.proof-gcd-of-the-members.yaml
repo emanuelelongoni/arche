@@ -9,7 +9,7 @@ body: |-
 
   Bézout's identity, taken as known from arithmetic: for integers $m_1, \dots, m_k$, not all $0$, their greatest common divisor $\gcd(m_1, \dots, m_k)$ equals $c_1 m_1 + \dots + c_k m_k$ for some integers $c_1, \dots, c_k$.
 
-  Let $H \le \mathbb{Z}$ with $H \ne \lbrace 0 \rbrace$; the case $H = \lbrace 0 \rbrace$ is as in Proof A, and so is statement 1.
+  The zero subgroup is $0\mathbb{Z}$. Let $H\le\mathbb{Z}$ be nonzero.
 
   *Integer combinations of members are members.* For $m \in H$ and an integer $c$, $cm \in H$: for $c \ge 0$ by induction on $c$, as in Proof A, and for $c < 0$ as the negative of $(-c)m$. A sum of members is a member. So every integer combination of members is a member.
 
@@ -17,7 +17,7 @@ body: |-
 
   *$g$ divides every member.* Let $m \in H$. If $m = 0$, then $g$ divides $m$. If $m \ne 0$, the list $m_1, \dots, m_k, m$ is also a list of non-zero members, so its greatest common divisor $g'$ satisfies $g' \ge g$ by the choice of $g$. But $g'$ divides $m_1, \dots, m_k$, so it divides $g$, and so $g' \le g$. Hence $g' = g$, and $g = g'$ divides $m$.
 
-  So $H \subseteq g\mathbb{Z}$, and $g\mathbb{Z} \subseteq H$ because $g \in H$. So $H = g\mathbb{Z}$ with $g \ge 1$. Uniqueness is as in Proof A. $\blacksquare$
+  So $H \subseteq g\mathbb{Z}$, and $g\mathbb{Z} \subseteq H$ because $g \in H$. So $H = g\mathbb{Z}$ with $g \ge 1$. The positive integer $g$ is the least positive element of $g\mathbb{Z}$, so it is uniquely determined by $H$. The zero subgroup has no such positive generator. $\blacksquare$
 source:
   path: lessons/groups/foundations/07-subgroups.md
   first: 368
@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.subgroup-tests]]; Bézout''s identity.'
-legacy_target: grp.foundations.subgroups-of-z
+proves: grp.foundations.subgroups-of-z-classification
+scope_review: reconciled
 references:
 - grp.foundations.subgroup-tests
 annotations:
@@ -33,3 +34,7 @@ annotations:
   - '[[grp.foundations.subgroup-tests]]; Bézout''s identity.'
   packaging:
   - Direct, with an extremal choice (a list of least greatest common divisor).
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Form all the finite integer combinations of subgroup members by closure under sums and negatives.

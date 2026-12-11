@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$
     is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined
     in Step 1 if $S$ has none).'
-legacy_target: grp.foundations.generalised-associativity
+proves: grp.foundations.generalised-associativity
+scope_review: reconciled
 references:
 - grp.foundations.neutral-element
 - grp.foundations.semigroup
@@ -52,3 +53,10 @@ relations:
   reason: Both let each element act on the whole set by left multiplication, so that products become composites
     of maps; Cayley's theorem does this for a group and gets permutations, the proof here does it for
     a monoid (with a neutral element adjoined if need be) and gets maps.
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: Replace (qr)x by q(rx) to apply the two shorter sequences of left multiplications in order.
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: Evaluate the action at the adjoined or original neutral element to recover the bracketed product.

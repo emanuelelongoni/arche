@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
 - atom: grp.homs.kernel-image-subgroups
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
-legacy_target: grp.homs.normal-hall-characteristic
+proves: grp.homs.normal-hall-characteristic
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -35,3 +36,18 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.homs.kernel-image-subgroups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the index as the order of the quotient and compute powers of each quotient coset.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Bound the orders of subgroup elements by the subgroup orders and the order of each coset by the quotient
+    order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Relate vanishing powers of elements and cosets to divisibility of their orders.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use the subgroup image under an automorphism and uniqueness at its order to identify it with the
+    original subgroup.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
-legacy_target: grp.homs.simple-abelian
+proves: grp.homs.simple-abelian-iff-cyclic-prime-order
+scope_review: reconciled
 references:
 - grp.cosets.prime-order-cyclic
 - grp.foundations.order-of-power
@@ -32,3 +33,20 @@ annotations:
   - '[[grp.foundations.order-of-power]]; for the converse, [[grp.cosets.prime-order-cyclic]].'
   packaging:
   - A case split, the second case ending in a contradiction.
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Make the power maps homomorphisms using commutativity.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use the kernel and image of each power map as subgroups and thus as normal subgroups in the abelian
+    group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Obtain an element of prime order from a nonidentity element of finite order.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce that each positive power map is injective in the torsion-free case.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Establish the converse for cyclic groups of prime order from their subgroup structure.

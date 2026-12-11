@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.products.direct-product]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.homs.two-maximal-normal
+proves: grp.homs.two-maximal-normal
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.maximal-normal-subgroup
@@ -45,3 +46,24 @@ annotations:
     [[grp.homs.first-isomorphism]].'
   packaging:
   - Part 1 by contradiction; parts 2 and 3 direct.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Use maximality to force the product of the two normal subgroups to be the whole group and translate
+    quotient simplicity back to maximal normality of the intersection.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Show the product is a subgroup and identify each quotient by one factor with the other factor modulo
+    the intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Verify the product and intersection are normal by conjugating each factor.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Compute the two coordinate kernels of the map onto the product of the quotient groups.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use componentwise multiplication to check the map into the product is a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Obtain the product isomorphism from the surjection with kernel the intersection.

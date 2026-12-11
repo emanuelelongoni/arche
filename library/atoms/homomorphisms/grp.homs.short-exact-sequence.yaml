@@ -7,10 +7,9 @@ body: |-
 
   $$1 \to N \xrightarrow{\ \iota\ } G \xrightarrow{\ \pi\ } Q \to 1$$
 
-  such that $\iota$ is injective, $\pi$ is surjective, and $\operatorname{im} \iota = \ker \pi$. (The outer arrows, from and to the trivial group $1$, are there to record injectivity and surjectivity: at each of the three middle places, the image of the arrow coming in is the kernel of the arrow going out.) The group $G$ is then called an *extension of $N$ by $Q$*. Two equivalent forms:
+  such that $\iota$ is injective, $\pi$ is surjective, and $\operatorname{im} \iota = \ker \pi$. (The outer arrows, from and to the trivial group $1$, are there to record injectivity and surjectivity: at each of the three middle places, the image of the arrow coming in is the kernel of the arrow going out.) The group $G$ is then called an *extension of $N$ by $Q$*.
 
-  1. Given a short exact sequence, $\iota(N)$ is a normal subgroup of $G$ isomorphic to $N$, and $g\,\iota(N) \mapsto \pi(g)$ is an isomorphism $G/\iota(N) \cong Q$.
-  2. Conversely, for every $K \trianglelefteq G$, the inclusion of $K$ in $G$ and the projection $G \to G/K$ form a short exact sequence $1 \to K \to G \to G/K \to 1$.
+  The normal subgroup and quotient descriptions are given in [[grp.homs.short-exact-sequence-normal-quotient]].
 
   So "$G$ is an extension of $N$ by $Q$" means that $G$ has a normal subgroup isomorphic to $N$ with quotient isomorphic to $Q$: Form 1 gives one direction, and for the other, if $K \trianglelefteq G$ with isomorphisms $\alpha : N \to K$ and $\beta : G/K \to Q$, compose the sequence of Form 2 with them, taking $\iota$ to be $\alpha$ followed by the inclusion and $\pi$ to be the projection followed by $\beta$. Archē puts the normal subgroup first; some texts use the opposite order, so read each source's convention. The two ends do not determine $G$ ([[grp.homs.false-extension-determined-by-ends]]); which groups $G$ occur for given ends, and in how many ways, is the subject of [[grp.extensions.extension]], and the case in which $G$ has a subgroup $H$ with $H \cap \iota(N) = \lbrace e \rbrace$ and $H\,\iota(N) = G$ (equivalently, $\pi$ restricted to $H$ is an isomorphism onto $Q$) is the subject of [[grp.products.complement]]. A subgroup isomorphic to $Q$ that meets $\iota(N)$ only in $e$ is not enough when $G$ is infinite: take $N = \lbrace 0 \rbrace$ and $G = Q = \mathbb{Z}$, with $\pi$ the identity; the subgroup $2\mathbb{Z}$ is isomorphic to $Q$ and meets $\iota(N)$ only in $0$, but $2\mathbb{Z} + \lbrace 0 \rbrace \ne \mathbb{Z}$.
 source:
@@ -18,6 +17,7 @@ source:
   first: 226
   last: 237
 references:
+- grp.homs.short-exact-sequence-normal-quotient
 - grp.extensions.extension
 - grp.homs.false-extension-determined-by-ends
 - grp.products.complement

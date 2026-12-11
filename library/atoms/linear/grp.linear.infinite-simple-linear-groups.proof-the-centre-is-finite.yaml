@@ -23,7 +23,8 @@ cited_uses:
 - atom: grp.linear.psl-simple
   citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over
     a field has at most $n$ roots.'
-legacy_target: grp.linear.infinite-simple-linear-groups
+proves: grp.linear.infinite-simple-linear-groups
+scope_review: reconciled
 references:
 - grp.linear.centre-of-gl
 - grp.linear.psl-simple
@@ -33,3 +34,14 @@ annotations:
     has at most $n$ roots.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Obtain simplicity outside the two finite-field exceptions.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Count at most n roots in the centre and make simplicity of the special linear group equivalent to
+    a trivial centre.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Recognise that a proper nontrivial scalar centre obstructs simplicity.

@@ -1,0 +1,20 @@
+id: grp.linear.mobius-fixed-points-from-eigenlines
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The fixed points of a Möbius map represented by $A\in GL_2(F)$ are the eigenlines of $A$ over $F$. For a nonidentity map the count is two, one or zero according as the characteristic polynomial of $A$ splits with distinct roots, has a repeated root in $F$, or has no root in $F$. In the repeated-root case no matrix representing the map is diagonalisable over $F$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 180
+  last: 184
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.fixed-points-of-mobius-maps
+  reason: This keeps the eigenline characterisation and the fixed-point counts from the characteristic polynomial.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Identify a projective point with the line spanned by a vector and a Möbius map with a matrix modulo
+    scalars.

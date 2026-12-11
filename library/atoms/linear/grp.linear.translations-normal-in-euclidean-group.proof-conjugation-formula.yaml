@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.products.internal-semidirect-product
   citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.linear.euclidean-group-decomposition]],
     [[grp.cosets.normal-subgroup]], [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.linear.translations-normal-in-euclidean-group
+proves: grp.linear.translations-normal-in-euclidean-group
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.first-isomorphism
@@ -57,3 +58,20 @@ annotations:
     [[grp.products.internal-semidirect-product]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Use linearity to move the translation vector through the conjugating map.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: Write each isometry as a translation and a linear map fixing the origin to compute conjugation and
+    the projection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Deduce normality because all conjugates of translations are translations.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Identify the full group from the normal subgroup, trivial intersection and complementary subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by translations with the image of the linear-part homomorphism.

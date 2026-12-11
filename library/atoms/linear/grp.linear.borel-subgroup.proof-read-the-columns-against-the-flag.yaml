@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.unitriangular-normal-in-triangular]].'
 - atom: grp.linear.unitriangular-normal-in-triangular
   citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.unitriangular-normal-in-triangular]].'
-legacy_target: grp.linear.borel-subgroup
+proves: grp.linear.borel-subgroup
+scope_review: reconciled
 references:
 - grp.linear.triangular-and-diagonal-groups
 - grp.linear.unitriangular-normal-in-triangular
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.unitriangular-normal-in-triangular]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: Use the column description of the upper triangular and unitriangular subgroups in terms of the standard
+    flag.
+- atom: grp.linear.triangular-group-splits-over-diagonal
+  capability: apply
+  reason: Obtain the internal product and normality of its unitriangular factor.

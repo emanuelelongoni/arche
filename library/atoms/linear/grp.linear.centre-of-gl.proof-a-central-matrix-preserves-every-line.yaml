@@ -9,7 +9,7 @@ body: |-
 
   Let $n \ge 2$ and let $z \in GL_n(F)$ commute with every element of $SL_n(F)$; this covers $z \in Z(GL_n(F))$ and $z \in Z(SL_n(F))$. Let $L = \langle v \rangle$ be any point. Extend $v$ to a basis $v_1 = v, v_2, \dots, v_n$ of $F^n$ and let $g$ be the linear map with $g v_1 = v_1$ and $g v_k = v_k + v_{k-1}$ for $2 \le k \le n$. In the basis $v_1, \dots, v_n$ the matrix of $g$ is upper triangular with every diagonal entry $1$, so $\det g = 1$ (the determinant does not depend on the basis) and $g \in SL_n(F)$. A vector $x = \sum_k c_k v_k$ satisfies $gx = x$ exactly when $\sum_{k \ge 2} c_k v_{k-1} = 0$, that is, when $c_2 = \dots = c_n = 0$, because $v_1, \dots, v_{n-1}$ are linearly independent. So the set of vectors fixed by $g$ is exactly $L$.
 
-  If $x \in L$ then $g(zx) = z(gx) = zx$, because $z$ commutes with $g$; so $zx \in L$. Thus $zL \subseteq L$, and since $z$ is injective, $zL$ is a line, so $zL = L$. As $L$ was any point, $z$ fixes every point of $P^{n-1}(F)$, and by [[grp.linear.kernel-on-lines]] $z$ is a scalar matrix. From here the proof ends as Proof A does: each centre is the set of scalar matrices in the group, and statement 3 is the count of $n$-th roots of $1$ given there. $\blacksquare$
+  If $x \in L$ then $g(zx) = z(gx) = zx$, because $z$ commutes with $g$; so $zx \in L$. Thus $zL \subseteq L$, and since $z$ is injective, $zL$ is a line, so $zL = L$. As $L$ was any point, $z$ fixes every point of $P^{n-1}(F)$, and by [[grp.linear.line-fixing-matrices-are-scalars]] $z$ is a scalar matrix. Scalars commute with all matrices, so each centre consists exactly of the scalar matrices in its group. The nonzero scalars form a copy of $F^\ast$ via $aI\mapsto a$, and the special linear ones are those with $\det(aI)=a^n=1$. The same descriptions hold for the two groups of degree one. Over $\mathbb F_q$, let $\gamma$ generate the cyclic group $\mathbb F_q^\ast$. If $d=\gcd(n,q-1)$, then $(\gamma^j)^n=1$ exactly when $(q-1)/d$ divides $j$. These roots form a cyclic group of order $d$. $\blacksquare$
 source:
   path: lessons/groups/linear/03-centres-and-projective-groups.md
   first: 200
@@ -19,9 +19,11 @@ cited_uses:
   citation: '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar,
     whose proof does not use this theorem; the determinant of a triangular matrix; for statement 3, the
     count in Proof A.'
-legacy_target: grp.linear.centre-of-gl
+proves: grp.linear.centre-of-gl
+scope_review: reconciled
 references:
 - grp.linear.kernel-on-lines
+- grp.linear.line-fixing-matrices-are-scalars
 annotations:
   uses_note:
   - '[[grp.linear.kernel-on-lines]], only its statement that a matrix fixing every point is scalar, whose
@@ -29,3 +31,16 @@ annotations:
     in Proof A.'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend a vector along the desired fixed line to a basis for a determinant-one shift.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Place the shift in the special linear group and test which scalars lie in that group.
+- atom: grp.linear.line-fixing-matrices-are-scalars
+  capability: apply
+  reason: Conclude that a central matrix preserving every fixed line is scalar.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Count the roots of unity in the finite-field special linear centre using a cyclic generator.

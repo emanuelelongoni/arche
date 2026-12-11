@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
 - atom: grp.linear.pgl2-sharply-three-transitive
   citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.linear.stabilisers-on-the-line
+proves: grp.linear.finite-projective-line-affine-stabiliser
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.pgl2-sharply-three-transitive
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: an inclusion and a count.'
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Use transitivity and the group order from the counts of ordered triples.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Find the size of the stabiliser of infinity and compare it with the affine maps already found.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Use matrices with triangular form to exhibit q times q minus one distinct maps fixing infinity.

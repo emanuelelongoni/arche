@@ -1,0 +1,19 @@
+id: grp.actions.induced-actions.proof-compose-the-induced-permutations
+kind: proof
+cluster: actions
+status: draft
+body: Every g acts bijectively and therefore preserves subset size. Acting first by h and then by g sends
+  each subset member or tuple entry x to g(hx)=(gh)x; the identity fixes each entry. For functions, applying
+  g after h evaluates f at h⁻¹(g⁻¹x)=(gh)⁻¹x. Precomposing with the identity changes nothing.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.action
+  reason: Composition and identity reduce to the action laws on X.
+  capability: apply
+- atom: grp.foundations.inverse-of-product
+  reason: The inverse of gh reverses the order of the precompositions.
+  capability: apply
+proves: grp.actions.induced-actions
+scope_review: reconciled

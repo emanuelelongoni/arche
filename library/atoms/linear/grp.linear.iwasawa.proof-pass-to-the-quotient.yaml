@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* In $G/N$ the image of $G_x$ is everything, so the image of $A$ is a normal subgroup of $G/N$. A normal subgroup is its own only conjugate; so the hypothesis that the conjugates of $A$ generate $G$ says, in $G/N$, that the image of $A$ is the whole group ([[tech.work-in-a-quotient]]).
 
-  Let $N \trianglelefteq G$ with $N \not\le K$, and let $\pi : G \to G/N$ be the quotient map. As in steps 1 and 2 of Proof A, $G = NG_x$. So every element of $G/N$ is $\pi(ns) = \pi(s)$ with $s \in G_x$: $\pi(G_x) = G/N$.
+  Let $N \trianglelefteq G$ with $N \not\le K$, and let $\pi : G \to G/N$ be the quotient map. The primitive-action dichotomy makes $N$ transitive, so $G=NG_x$ by the transitive subgroup factorisation. So every element of $G/N$ is $\pi(ns) = \pi(s)$ with $s \in G_x$: $\pi(G_x) = G/N$.
 
   The subgroup $\pi(A)$ is normal in $G/N$: an element of $G/N$ is $\pi(s)$ with $s \in G_x$, and $\pi(s)\pi(A)\pi(s)^{-1} = \pi(sAs^{-1}) = \pi(A)$ by hypothesis (i).
 
@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.solvable.abelian-quotient-criterion
   citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
     [[grp.solvable.abelian-quotient-criterion]].'
-legacy_target: grp.linear.iwasawa
+proves: grp.linear.iwasawa-normal-subgroup-conclusion
+scope_review: reconciled
 references:
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.transitive-subgroup-factorisation
@@ -38,3 +39,14 @@ annotations:
     [[grp.solvable.abelian-quotient-criterion]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.normal-primitive-action-dichotomy
+  capability: apply
+  reason: Make each normal subgroup outside the action kernel transitive.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: apply
+  reason: Show the point stabiliser surjects onto the quotient by that normal subgroup.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Put the derived subgroup inside the normal subgroup by showing the quotient is the image of a single
+    abelian group.

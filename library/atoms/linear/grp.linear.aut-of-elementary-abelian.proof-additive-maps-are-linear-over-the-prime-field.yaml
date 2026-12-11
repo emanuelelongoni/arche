@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.linear.order-of-gl
   citation: '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$
     are given by matrices.'
-legacy_target: grp.linear.aut-of-elementary-abelian
+proves: grp.linear.aut-of-elementary-abelian
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.linear.order-of-gl
@@ -35,3 +36,13 @@ annotations:
     are given by matrices.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Identify each linear automorphism with its unique invertible matrix and composition with matrix multiplication.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Read the operation on automorphisms as composition.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Count the invertible matrices over the prime field.

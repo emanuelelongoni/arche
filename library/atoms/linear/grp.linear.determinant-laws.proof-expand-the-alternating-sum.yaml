@@ -1,0 +1,33 @@
+id: grp.linear.determinant-laws.proof-expand-the-alternating-sum
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  Matrix multiplication and the coordinate basis $e_1,\dots,e_n$ are used here.
+
+  Every term of the defining sum takes one entry from each column, so the determinant is linear in each column. If two columns coincide, pairing each permutation with the permutation that exchanges their assigned rows pairs equal products with opposite signs. The pairing has no fixed points. This proves vanishing in every characteristic. Exchanging any two columns negates the sum by the same reindexing. Only the identity permutation contributes to $\det I$, with contribution $1$. Replacing each permutation by its inverse proves $\det A^T=\det A$, since a sign equals the sign of its inverse.
+
+  For any multilinear function $f$ of $n$ column vectors that vanishes when two coincide, expand each $v_j=\sum_i b_{ij}e_i$ in the basis. Terms with repeated basis vectors vanish. Exchanging two arguments negates $f$, as follows by expanding its value with the same sum of those two vectors in both positions. Therefore the term using the vectors $e_{\sigma(1)},\dots,e_{\sigma(n)}$ contributes $\operatorname{sgn}(\sigma)f(e_1,\dots,e_n)\prod_j b_{\sigma(j),j}$. Summing gives $f(v_1,\dots,v_n)=\det B\,f(e_1,\dots,e_n)$ for the matrix $B$ of columns $v_j$. Apply this to $f(v_1,\dots,v_n)=\det(Av_1,\dots,Av_n)$ to get multiplicativity.
+
+  If $A$ is invertible, then $\det A\det A^{-1}=\det I=1$. If $A$ is singular, its linear map on $F^n$ has nonzero kernel by rank–nullity. Its columns are therefore dependent, and one column is a linear combination of the others. Expanding in that column gives terms with repeated columns, or zero if the combination is empty. Hence $\det A=0$.
+
+  For a block upper triangular matrix, each column in the first block must take its row from the first block for a permutation term to be nonzero. There are exactly as many such rows as columns, so these rows are all used. Repeating this argument for each block shows that surviving permutations preserve each diagonal block. Their signs multiply as the product of the signs on the blocks, and their products of entries factor into the products from each diagonal block. The alternating sum thus factors into the product of the diagonal-block determinants. Transposition gives the block lower triangular case, and the triangular case uses blocks of size one.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 129
+  last: 132
+references: []
+proves: grp.linear.determinant-laws
+scope_review: reconciled
+annotations:
+  provenance:
+  - New supporting proof of the determinant criterion and related laws that the original source invokes as
+    elementary linear algebra.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use multiplicativity of sign, the sign of a transposition and the equality of the signs of a permutation
+    and its inverse.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Identify a singular endomorphism of a finite-dimensional vector space as one with nonzero kernel.

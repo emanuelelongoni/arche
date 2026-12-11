@@ -1,0 +1,23 @@
+id: grp.linear.triangular-reduction-to-permutation
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For $g\in GL_n(F)$ with $n\ge1$, upper unitriangular matrices $u_1,u_2$, a permutation matrix $P_w$, and an invertible diagonal matrix $d$ exist with $u_1gu_2=P_wd$. Hence $g\in BP_wB$, where $B$ is the upper triangular subgroup. The left factor $u_1$ is a product of elementary matrices $E_{ik}(c)$ with $i<k$ and $w^{-1}(i)>w^{-1}(k)$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 228
+  last: 232
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.bruhat
+  reason: This keeps the existence half of the Bruhat decomposition and records the row and column reduction
+    it gives.
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: interpret
+  reason: Identify the triangular group defining the cells and its upper unitriangular subgroup.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: interpret
+  reason: Read a permutation matrix from the rows of its nonzero column entries.

@@ -1,0 +1,22 @@
+id: grp.linear.psl2-f5-f7-simple
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The groups $PSL_2(\mathbb F_5)$ and $PSL_2(\mathbb F_7)$ are simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 242
+  last: 242
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl-simple
+  reason: This specialises the simplicity theorem to the two fields treated by the conjugacy class argument.
+requires:
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read $PSL_2$ as the quotient of the determinant-one matrices by the scalar centre.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Read simplicity as being nontrivial with only the trivial and full normal subgroups.

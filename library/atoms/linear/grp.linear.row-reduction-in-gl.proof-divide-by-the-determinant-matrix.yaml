@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.linear.transvections-generate
   citation: '[[grp.linear.transvections-generate]]; multiplicativity of the determinant.'
-legacy_target: grp.linear.row-reduction-in-gl
+proves: grp.linear.row-reduction-in-gl
+scope_review: reconciled
 references:
 - grp.linear.elementary-matrix-relations
 - grp.linear.transvections-generate
@@ -27,3 +28,10 @@ annotations:
     ($A = P^{-1} \Delta Q^{-1}$, and $\Delta Q^{-1} \Delta^{-1}$ is again a product of elementary transvections
     by part 4 of [[grp.linear.elementary-matrix-relations]]); that is not a new idea, so it is not written
     out as a second proof.
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Show division by the displayed diagonal matrix leaves a determinant-one matrix.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Write the determinant-one factor as a product of elementary transvections.

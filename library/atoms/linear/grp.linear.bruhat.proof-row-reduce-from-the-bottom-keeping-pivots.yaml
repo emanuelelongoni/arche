@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.linear.transvection
   citation: '[[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]]
     (a monomial matrix is $P_w d$).'
-legacy_target: grp.linear.bruhat
+proves: grp.linear.triangular-reduction-to-permutation
+scope_review: reconciled
 references:
 - grp.linear.monomial-group
 - grp.linear.transvection
@@ -41,3 +42,11 @@ annotations:
     (a monomial matrix is $P_w d$).'
   packaging:
   - An algorithm with an invariant; induction on the column index.
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Keep every row and column addition in the unitriangular subgroup so the final transformation lies
+    in the same triangular double coset.
+- atom: grp.linear.monomial-group
+  capability: apply
+  reason: Extract the diagonal and permutation factors from the matrix with one pivot per row and column.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
-legacy_target: grp.linear.pgl2-sharply-three-transitive
+proves: grp.linear.projective-line-triples-uniquely-related
+scope_review: reconciled
 references:
 - grp.linear.projective-line-action
 - grp.linear.regular-action-on-bases
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Construct the unique linear map carrying the two adapted basis vectors to the respective target vectors.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: interpret
+  reason: Identify two matrices that differ by a common scalar as the same projective action.

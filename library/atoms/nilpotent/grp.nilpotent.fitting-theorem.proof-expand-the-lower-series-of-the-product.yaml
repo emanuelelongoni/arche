@@ -1,0 +1,106 @@
+id: grp.nilpotent.fitting-theorem.proof-expand-the-lower-series-of-the-product
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of Fitting's theorem: expand the lower central series of the product.**
+
+  *Idea.* The $n$-th term of the lower central series of $HK$ is the product of the $2^n$ subgroups $[X_1, \dots, X_n]$ in which each $X_i$ is $H$ or $K$. Such a subgroup with at least $m$ entries equal to $H$ lies in $\gamma_m(H)$. When $n = c + d + 1$, each one has more than $c$ entries $H$ or more than $d$ entries $K$, so each one is trivial.
+
+  *Setting.* $HK$ is a normal subgroup of $G$ because $H$ and $K$ are ([[grp.cosets.normal-intersection-and-product]]). By hypothesis $\gamma_{c+1}(H) = 1$ and $\gamma_{d+1}(K) = 1$ ([[grp.nilpotent.nilpotent-group]]). A *word* of length $n \ge 1$ is a sequence $w = (X_1, \dots, X_n)$ in which each $X_i$ is one of the two subgroups $H$, $K$. For a word $w$ define a subgroup $C_w$ of $G$ by
+
+  $$C_{(X_1)} = X_1 , \qquad C_{(X_1, \dots, X_n)} = [\,C_{(X_1, \dots, X_{n-1})},\, X_n\,] \quad (n \ge 2) .$$
+
+  *Step 1: every $C_w$ is a normal subgroup of $G$.* For $n = 1$ this is the hypothesis. If $A$ is normal in $G$ and $X$ is $H$ or $K$, then $[A, X]$ is normal in $G$ by part 1 of [[grp.nilpotent.commutator-of-normal-products]]. Induct on $n$.
+
+  *Step 2: for every $n \ge 1$, $\gamma_n(HK)$ is the product of the subgroups $C_w$ over all words $w$ of length $n$.* A product of finitely many normal subgroups of $G$ is a normal subgroup and does not depend on the order of the factors ([[grp.cosets.normal-intersection-and-product]]). For $n = 1$ the claim reads $HK = HK$. Suppose it holds for $n$.
+
+  Part 2 of [[grp.nilpotent.commutator-of-normal-products]] says $[AB, L] = [A, L][B, L]$ for normal subgroups $A$, $B$, $L$ of $G$. By induction on $k$ it gives $[A_1 \cdots A_k, L] = [A_1, L] \cdots [A_k, L]$ for normal subgroups $A_1, \dots, A_k, L$, since $A_1 \cdots A_{k-1}$ is again normal. Take $L = HK$ and for the $A_i$ the subgroups $C_w$ with $w$ of length $n$:
+
+  $$\gamma_{n+1}(HK) = [\gamma_n(HK), HK] = \prod_{w} [C_w, HK] .$$
+
+  For one normal subgroup $A$ of $G$, using $[A, B] = [B, A]$ (part 1 of [[grp.nilpotent.commutator-subgroup-basics]]) before and after the same rule,
+
+  $$[A, HK] = [HK, A] = [H, A][K, A] = [A, H][A, K] .$$
+
+  So $\gamma_{n+1}(HK) = \prod_w [C_w, H]\,[C_w, K]$. As $w$ runs over the words of length $n$, the subgroups $[C_w, H]$ and $[C_w, K]$ are exactly the $C_{w'}$ for the words $w'$ of length $n + 1$. This is the claim for $n + 1$.
+
+  *Step 3: if at least $m \ge 1$ of the entries of $w$ are equal to $H$, then $C_w \le \gamma_m(H)$.* Induct on the length $n$ of $w$. For $n = 1$ the only case is $w = (H)$ and $m = 1$, and $C_w = H = \gamma_1(H)$. Let $n \ge 2$, write $w = (X_1, \dots, X_n)$ and $A = C_{(X_1, \dots, X_{n-1})}$, so that $C_w = [A, X_n]$. By Step 1, $A$ is normal in $G$.
+
+  - *$X_n = K$.* Then at least $m$ of $X_1, \dots, X_{n-1}$ are $H$, so $A \le \gamma_m(H)$ by the induction hypothesis. The subgroup $\gamma_m(H)$ is characteristic in $H$ ([[grp.nilpotent.series-terms-characteristic]]) and $H$ is normal in $G$, so $\gamma_m(H)$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). In particular $K$ normalises $\gamma_m(H)$, which says $[\gamma_m(H), K] \le \gamma_m(H)$ (parts 1 and 3 of [[grp.nilpotent.commutator-subgroup-basics]]). Since a commutator subgroup grows with its entries (part 6 there), $C_w = [A, K] \le [\gamma_m(H), K] \le \gamma_m(H)$.
+  - *$X_n = H$ and $m = 1$.* Then $C_w = [A, H] \le A \cap H \le H = \gamma_1(H)$ by part 1 of [[grp.nilpotent.commutator-of-normal-products]].
+  - *$X_n = H$ and $m \ge 2$.* Then at least $m - 1 \ge 1$ of $X_1, \dots, X_{n-1}$ are $H$, so $A \le \gamma_{m-1}(H)$ by the induction hypothesis, and $C_w = [A, H] \le [\gamma_{m-1}(H), H] = \gamma_m(H)$ ([[grp.nilpotent.lower-central-series]]).
+
+  The same argument with $H$ and $K$ exchanged shows: if at least $m \ge 1$ entries of $w$ are $K$, then $C_w \le \gamma_m(K)$.
+
+  *Step 4: the count.* Let $w$ be a word of length $c + d + 1$. If at most $c$ of its entries were $H$ and at most $d$ were $K$, its length would be at most $c + d$. So at least $c + 1$ entries are $H$, and then $C_w \le \gamma_{c+1}(H) = 1$, or at least $d + 1$ entries are $K$, and then $C_w \le \gamma_{d+1}(K) = 1$. By Step 2, $\gamma_{c+d+1}(HK) = 1$. So $HK$ is nilpotent of class at most $c + d$ ([[grp.nilpotent.nilpotent-group]]). $\blacksquare$
+
+
+  *What the proof uses.* Only the rules for commutators of normal subgroups. No finiteness enters, and no prime. Normality of both $H$ and $K$ is used in every step: in Step 1 and Step 2 for the product rule, and in Step 3 to keep $[\gamma_m(H), K]$ inside $\gamma_m(H)$.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/Fitting.lean
+  declaration: Arche.Lessons.Nilpotent.Fitting.fitting_product_lowerCentralSeries
+  scope: The lower central series bound by induction on the sum of the two indices, using the commutator distribution identities.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 533
+  last: 533
+proves: grp.nilpotent.fitting-theorem
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The product of normal subgroups is a normal subgroup, independent of the order of the factors.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Class at most c is read as the vanishing of the term of index c + 1 of the lower central series.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: Supplies the recursion that defines each term from the previous one, for HK and for H.
+- atom: grp.nilpotent.commutator-of-normal-products
+  capability: apply
+  reason: Part 1 keeps each C_w normal and inside its entries; part 2 expands a commutator with a product.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Symmetry of the commutator subgroup, the normalising criterion and monotonicity in both entries.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: Each term of the lower central series of H is characteristic in H.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: A characteristic subgroup of the normal subgroup H is normal in G.
+scope_review: reconciled
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.characteristic-in-normal
+- grp.nilpotent.commutator-of-normal-products
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.series-terms-characteristic
+steps:
+- id: normal
+  inputs:
+  - H and K normal in G
+  output: Every C_w is a normal subgroup of G.
+- id: expand
+  inputs:
+  - the rule [AB, L] = [A, L][B, L] for normal subgroups
+  output: The n-th term of the lower central series of HK is the product of the C_w over the words of length n.
+  after:
+  - normal
+  technique: tech.expand-a-commutator-of-products
+- id: bound
+  inputs:
+  - a word with at least m entries H
+  - the m-th term of the lower central series of H is characteristic in H, hence normal in G
+  output: C_w lies in the m-th term of the lower central series of H; likewise for K.
+  after:
+  - normal
+  technique: tech.pass-through-a-characteristic-subgroup
+- id: count
+  inputs:
+  - a word of length c + d + 1
+  output: Every C_w of that length is trivial, so the term of index c + d + 1 of the series of HK is trivial.
+  after:
+  - expand
+  - bound

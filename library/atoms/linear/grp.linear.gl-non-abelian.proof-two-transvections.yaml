@@ -24,7 +24,8 @@ source:
 cited_uses:
 - atom: grp.linear.general-linear-group
   citation: '[[grp.linear.general-linear-group]].'
-legacy_target: grp.linear.gl-non-abelian
+proves: grp.linear.gl-non-abelian
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.linear.eg-gl2-f2
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.linear.general-linear-group]].'
   packaging:
   - 'Direct: a witness.'
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read the invertible matrix group whose commutativity is in question.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Place the two triangular matrices with diagonal entries one in the general linear group.

@@ -38,7 +38,9 @@ import Arche.Lessons.Homomorphisms.KernelsAndProjections
 import Arche.Lessons.Homomorphisms.MapsFromCyclic
 import Arche.Lessons.Homomorphisms.SecondIsomorphism
 import Arche.Lessons.Homomorphisms.SimpleGroups
+import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Permutations.AlternatingSimple
+import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType

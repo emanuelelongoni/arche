@@ -1,0 +1,23 @@
+id: grp.linear.pgl2-f5-acts-on-five-sylow-subgroups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For $k\in\mathbb F_5$ let $V_k$ consist of the identity and the three maps $z\mapsto2k-z$, $z\mapsto k+1/(z-k)$ and $z\mapsto k-1/(z-k)$. These are the five distinct Sylow $2$-subgroups of $PSL_2(\mathbb F_5)$. Conjugation on them is an isomorphism $PGL_2(\mathbb F_5)\to\mathrm{Sym}(\mathbb F_5)$ that sends $PSL_2(\mathbb F_5)$ to the even permutations. On $z\mapsto z+1$, $z\mapsto-1/z$ and $z\mapsto2z$ it has values $(0\,1\,2\,3\,4)$, $(1\,2)(3\,4)$ and $(1\,2\,4\,3)$, respectively.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 234
+  last: 250
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f5-is-a5
+  reason: This keeps the description of the conjugation action on the five Sylow subgroups and its values on
+    the indicated generators.
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: interpret
+  reason: Read the special linear projective subgroup inside the projective general linear group.
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the named maps as transformations of the projective line.

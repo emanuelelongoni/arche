@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.linear.pgl2-sharply-three-transitive
   citation: '[[grp.linear.pgl2-sharply-three-transitive]].'
-legacy_target: grp.linear.cross-ratio
+proves: grp.linear.cross-ratio
+scope_review: reconciled
 references:
 - grp.linear.pgl2-sharply-three-transitive
 annotations:
@@ -33,3 +34,8 @@ annotations:
   - '[[grp.linear.pgl2-sharply-three-transitive]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Use the unique normalising map to prove invariance, decide orbit equivalence and recover the cross-ratio
+    formula.

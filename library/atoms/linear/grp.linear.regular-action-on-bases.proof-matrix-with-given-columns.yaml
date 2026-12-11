@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.linear.general-linear-group]], and from linear algebra: injective
     linear maps preserve independence; independent sets extend to bases; a square matrix is invertible
     exactly when its columns form a basis.'
-legacy_target: grp.linear.regular-action-on-bases
+proves: grp.linear.regular-action-on-bases
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.linear.general-linear-group
@@ -38,3 +39,14 @@ annotations:
     when its columns form a basis.'
   packaging:
   - Direct; statements 2 and 3 are reduced to statement 1.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Use the equivalence between invertible matrices and invertible linear maps in specifying the change-of-basis
+    matrix.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check that multiplication of matrices and the identity give an action on ordered tuples and subspaces.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend independent tuples and bases of subspaces to full ordered bases before applying transitivity.

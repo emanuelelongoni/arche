@@ -1,0 +1,23 @@
+id: grp.linear.s6-outer-automorphism-moves-stabiliser
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $H=PGL_2(\mathbb F_5)$ act as a subgroup of $S_6$ on its projective line. Then $H$ is a transitive subgroup isomorphic to $S_5$, of index $6$. The left action of $S_6$ on its six cosets of $H$ is an isomorphism to their symmetric group. With any numbering of the cosets it yields an outer automorphism of $S_6$, since it carries the transitive subgroup $H$ to a point stabiliser.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 284
+  last: 290
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  reason: This keeps the coset-action construction and the subgroup argument for outerness without the later
+    cycle-type calculation.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the labelled action of the projective general linear group on six points.
+- atom: grp.actions.coset-action
+  capability: interpret
+  reason: Read the left-coset action by a group and its stabiliser of the identity coset.

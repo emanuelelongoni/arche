@@ -1,0 +1,29 @@
+id: grp.linear.projective-line-coordinate-action
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Every point of $P^1(F)$ has exactly one representative of the form $\langle(z,1)\rangle$ for $z\in F$ or $\langle(1,0)\rangle=\infty$. In these coordinates the line action of a matrix $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in GL_2(F)$ is
+  $$
+  z\mapsto\begin{cases}(az+b)/(cz+d)&cz+d\ne0,\\ \infty&cz+d=0,\end{cases}
+  \qquad
+  \infty\mapsto\begin{cases}a/c&c\ne0,\\ \infty&c=0.\end{cases}
+  $$
+  This action of $GL_2(F)$ descends to a faithful action of $PGL_2(F)$. Matrices induce the same map exactly when one is a nonzero scalar multiple of the other, and multiplication corresponds to composition with the right factor acting first. Over $\mathbb F_q$ the projective line has $q+1$ points.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 131
+  last: 138
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.projective-line-action
+  reason: This proves the coordinate and action claims attached to the projective line definition.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Identify the points of the projective line with the one-dimensional subspaces of the two-dimensional
+    vector space.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the projective group as the quotient by nonzero scalar matrices.

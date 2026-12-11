@@ -1,0 +1,19 @@
+id: grp.linear.bruhat-cell-order-from-normal-form
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  If $B$ is the invertible upper triangular subgroup of $GL_n(\mathbb F_q)$ and $P_w$ is the permutation matrix of $w\in S_n$, then $|BP_wB|=q^{\ell(w)}|B|$, where $\ell(w)$ is the inversion count of $w$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 262
+  last: 265
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.bruhat-cell-size
+  reason: This keeps the order of the cell from the counting proof using its unique normal form.
+requires:
+- atom: grp.linear.bruhat-normal-form
+  capability: interpret
+  reason: Identify the factors parametrising a cell and the entries allowed in its unitriangular factor.

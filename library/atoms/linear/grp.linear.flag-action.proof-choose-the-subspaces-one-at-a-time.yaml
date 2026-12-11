@@ -20,7 +20,8 @@ cited_uses:
 - atom: grp.linear.counting-subspaces
   citation: Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$;
     compare [[grp.linear.counting-subspaces]].
-legacy_target: grp.linear.flag-action
+proves: grp.linear.complete-flag-count-by-dimension
+scope_review: reconciled
 references:
 - grp.linear.counting-subspaces
 annotations:
@@ -29,3 +30,8 @@ annotations:
     [[grp.linear.counting-subspaces]].
   packaging:
   - Direct count by successive choices.
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Use basis coordinates to count vectors in each dimension and observe how adjoining a vector raises
+    the dimension by one.

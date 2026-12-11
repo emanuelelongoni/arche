@@ -22,10 +22,18 @@ source:
   first: 169
   last: 187
 cited_uses: []
-legacy_target: grp.linear.centraliser-of-elementary-matrices
+proves: grp.linear.centraliser-of-elementary-matrices
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Matrix multiplication; the determinant of a triangular matrix.
   packaging:
   - 'Direct: a comparison of entries.'
+requires:
+- atom: grp.linear.transvection
+  capability: interpret
+  reason: Identify an elementary transvection as the map adding one coordinate to another.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Put the triangular matrices with unit diagonal in the special linear group for the final consequence.

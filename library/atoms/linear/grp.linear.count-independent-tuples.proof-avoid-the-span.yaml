@@ -15,10 +15,16 @@ source:
   first: 189
   last: 200
 cited_uses: []
-legacy_target: grp.linear.count-independent-tuples
+proves: grp.linear.count-independent-tuples
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Linear algebra only.
   packaging:
   - Direct; a count by successive choices, which is an induction on $k$.
+requires:
+- atom: grp.order.basis-exists
+  capability: interpret
+  reason: Use the definitions of span, independence and unique basis coordinates to count the forbidden choices
+    at each step.

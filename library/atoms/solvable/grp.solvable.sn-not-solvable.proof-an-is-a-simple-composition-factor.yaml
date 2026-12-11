@@ -33,10 +33,19 @@ references:
 - grp.solvable.nonsolvable-section-criterion
 - grp.solvable.solvable-simple-is-prime-order
 annotations:
-  prerequisite_gap:
-  - The argument uses simplicity of A_n for n at least five, then rules out solvability of that nonabelian simple subgroup. The prerequisite grp.permutations.an-simple is pending.
   uses_note:
   - '[[grp.permutations.an-simple]], [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]],
     [[grp.solvable.nonsolvable-section-criterion]].'
   packaging:
   - Contrapositive of part 1 of the closure theorem.
+requires:
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity forces every normal subgroup of the alternating group in degree
+    at least five to be trivial or the whole group.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Solvability passes to the alternating subgroup.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: A nonabelian simple group cannot be solvable.

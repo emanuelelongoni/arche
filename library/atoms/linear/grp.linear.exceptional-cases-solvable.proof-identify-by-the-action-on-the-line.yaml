@@ -15,7 +15,7 @@ body: |-
 
   *Statement 3, all other cases.* Let $(n, F)$ be not exceptional. $S = SL_n(F)$ is perfect and not trivial, so every term of its derived series is $S$, and $S$ is not solvable. $PSL_n(F)$ is a quotient of $S$, hence perfect (the image of a commutator is a commutator), and it is not trivial, being simple; so it is not solvable either. $GL_n(F)$ contains $S$, and $PGL_n(F)$ contains $\pi(S) \cong PSL_n(F)$; a group with a subgroup that is not solvable is not solvable ([[grp.solvable.closure-properties]]).
 
-  *Statement 4.* $GL_2(\mathbb{F}_3)' = SL_2(\mathbb{F}_3)$ by statement 2 of [[grp.linear.sl-perfect]] (its only exception is $\mathbb{F}_2$). $SL_2(\mathbb{F}_3)' = Q_8$ by [[grp.zoo.sl2-f3-quaternion-subgroup]]. $Q_8$ is not abelian and $Q_8/\lbrace I, -I \rbrace$ has order $4$, hence is abelian; so $Q_8' \le \lbrace I, -I \rbrace$ ([[grp.solvable.abelian-quotient-criterion]]) and $Q_8' \ne \lbrace I \rbrace$, which gives $Q_8' = \lbrace I, -I \rbrace$. That group is abelian, so its derived subgroup is trivial. That $Q_8$ consists of $\pm I$ and the six matrices of trace $0$: those six have square $-I$ by the Cayley–Hamilton theorem, so the eight matrices have order dividing $4$, and $Q_8$ is by definition the set of the eight elements of order dividing $4$. Over $\mathbb{F}_2$: the derived subgroup has order $3$ ([[grp.linear.false-sl2-always-perfect]]), and a group of order $3$ is abelian. $\blacksquare$
+  *Statement 4.* $GL_2(\mathbb{F}_3)' = SL_2(\mathbb{F}_3)$ by statement 2 of [[grp.linear.sl-perfect]] (its only exception is $\mathbb{F}_2$). $SL_2(\mathbb{F}_3)' = Q_8$ by [[grp.zoo.sl2-f3-quaternion-subgroup]]. $Q_8$ is not abelian and $Q_8/\lbrace I, -I \rbrace$ has order $4$, hence is abelian; so $Q_8' \le \lbrace I, -I \rbrace$ ([[grp.solvable.abelian-quotient-criterion]]) and $Q_8' \ne \lbrace I \rbrace$, which gives $Q_8' = \lbrace I, -I \rbrace$. That group is abelian, so its derived subgroup is trivial. That $Q_8$ consists of $\pm I$ and the six matrices of trace $0$: those six have square $-I$ by [[grp.linear.two-by-two-trace-determinant-identity]], so the eight matrices have order dividing $4$, and $Q_8$ is by definition the set of the eight elements of order dividing $4$. Over $\mathbb{F}_2$: the derived subgroup has order $3$ ([[grp.linear.false-sl2-always-perfect]]), and a group of order $3$ is abelian. $\blacksquare$
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 440
@@ -61,7 +61,8 @@ cited_uses:
   citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
     [[grp.permutations.unique-subgroup-of-index-two]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-equivalent-definitions]],
     [[grp.linear.sl-perfect]], [[grp.linear.psl-simple]], [[grp.zoo.sl2-f3-quaternion-subgroup]], [[grp.solvable.abelian-quotient-criterion]].'
-legacy_target: grp.linear.exceptional-cases-solvable
+proves: grp.linear.exceptional-cases-solvable
+scope_review: reconciled
 references:
 - grp.linear.false-sl2-always-perfect
 - grp.linear.order-of-gl
@@ -70,6 +71,7 @@ references:
 - grp.linear.psl-inside-pgl
 - grp.linear.psl-simple
 - grp.linear.sl-perfect
+- grp.linear.two-by-two-trace-determinant-identity
 - grp.permutations.unique-subgroup-of-index-two
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.closure-properties
@@ -84,3 +86,36 @@ annotations:
     [[grp.linear.sl-perfect]], [[grp.linear.psl-simple]], [[grp.zoo.sl2-f3-quaternion-subgroup]], [[grp.solvable.abelian-quotient-criterion]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Embed each exceptional projective general linear group into the permutation group on its projective
+    line.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Compare its order with the full symmetric group in the two small fields.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Read the projective special linear image and its index in the projective general linear group.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: Identify the image of index two with the alternating group on four letters.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Compute the orders of the two larger linear groups in the second exceptional case.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Use closure under subgroup, quotient and extension to prove and disprove solvability.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: Use perfectness to exclude solvability outside the two exceptions and find the first derived term
+    in the order-forty-eight group.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: Identify the order-eight derived term in the order-twenty-four subgroup.
+- atom: grp.linear.false-sl2-always-perfect
+  capability: apply
+  reason: Read the exact first derived term in the group of order six.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Verify the trace-zero description of the six nonscalar elements of the quaternion subgroup.

@@ -7,15 +7,16 @@ body: |-
 
   *Idea.* Collect the theorems above.
 
-  Rows 1 to 4 are [[grp.linear.small-projective-groups-by-the-line]]. Rows 5 and 6 are [[grp.linear.psl2-f5-is-a5]]. Row 7 is [[grp.linear.psl2-f7-is-gl3-f2]]. Row 8 is [[grp.linear.psl2-f9-is-a6]]. The orders are those of [[grp.linear.orders-of-simple-psl]] and of [[grp.linear.pgl2-sharply-three-transitive]]. The statement about $PSL_3(\mathbb{F}_4)$ and $A_8$ is [[grp.linear.same-order-not-isomorphic]]; if $PSL_4(\mathbb{F}_2) \cong A_8$ is granted, $PSL_3(\mathbb{F}_4) \not\cong PSL_4(\mathbb{F}_2)$ follows.
+  Rows 1 to 4 are [[grp.linear.small-projective-groups-by-the-line]]. Rows 5 and 6 are [[grp.linear.psl2-f5-is-a5]]. Row 7 is [[grp.linear.psl2-f7-is-gl3-f2]]. Row 8 is [[grp.linear.psl2-f9-is-a6]]. The orders are those of [[grp.linear.orders-of-simple-psl]] and of [[grp.linear.pgl2-sharply-three-transitive]]. The entries in rows 4 and 5 give $PSL_2(\mathbb F_4)\cong PSL_2(\mathbb F_5)$.
 
-  Row 9 is not proved. $\blacksquare$
+  This proves all eight listed isomorphisms. $\blacksquare$
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 649
   last: 660
 cited_uses: []
-legacy_target: grp.linear.exceptional-isomorphisms
+proves: grp.linear.proved-small-projective-group-coincidences
+scope_review: reconciled
 references:
 - grp.linear.orders-of-simple-psl
 - grp.linear.pgl2-sharply-three-transitive
@@ -29,3 +30,23 @@ annotations:
   - The five theorems named.
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.small-projective-groups-by-the-line
+  capability: apply
+  reason: Supply the projective groups on three, four and five points in the first four rows.
+- atom: grp.linear.pgl2-f5-acts-on-five-sylow-subgroups
+  capability: apply
+  reason: Supply the alternating and symmetric groups realised by the two projective groups over the field
+    of five elements.
+- atom: grp.linear.gl3-f2-acts-on-eight-sylow-subgroups
+  capability: apply
+  reason: Supply the isomorphism in order one hundred sixty-eight.
+- atom: grp.linear.psl2-f9-is-a6
+  capability: apply
+  reason: Supply the alternating-group isomorphism in order three hundred sixty.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: Fill in the numerical orders of the simple groups.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Fill in the corresponding orders of the projective general linear groups.

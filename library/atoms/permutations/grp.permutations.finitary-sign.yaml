@@ -1,0 +1,31 @@
+id: grp.permutations.finitary-sign
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Proposition (the sign of a finitary permutation).** Let $X$ be a non-empty set. Notation is that of [[grp.permutations.finitary-permutation]].
+
+  1. *Subgroups.* $\operatorname{FSym}(X)$ is a subgroup of $\operatorname{Sym}(X)$, and for every $Y \subseteq X$, $\operatorname{Sym}_Y$ is a subgroup of $\operatorname{Sym}(X)$. If $Y$ is finite, then $\operatorname{Sym}_Y \le \operatorname{FSym}(X)$.
+  2. *Restriction.* For non-empty $Y \subseteq X$, every $\sigma \in \operatorname{Sym}_Y$ maps $Y$ onto $Y$, and restriction $\sigma \mapsto \sigma|_Y$ is an isomorphism $\operatorname{Sym}_Y \to \operatorname{Sym}(Y)$.
+  3. *The sign does not depend on the finite set.* Let $\sigma \in \operatorname{FSym}(X)$, and let $Y$ and $Y'$ be non-empty finite subsets of $X$ that both contain $\operatorname{supp}(\sigma)$. Then $\operatorname{sgn}_Y(\sigma|_Y) = \operatorname{sgn}_{Y'}(\sigma|_{Y'})$, where $\operatorname{sgn}_Y$ is the sign on the finite set $Y$ ([[grp.permutations.sign-on-a-finite-set]]). This common value is written $\operatorname{sgn}(\sigma)$.
+  4. *Homomorphism.* $\operatorname{sgn} : \operatorname{FSym}(X) \to \lbrace 1, -1 \rbrace$ is a homomorphism. A cycle of length $k$ has sign $(-1)^{k-1}$. In particular a transposition has sign $-1$ and a $3$-cycle has sign $1$.
+  5. *Finite pieces.* For a non-empty finite $Y \subseteq X$ with $m$ elements and a bijection $\beta : Y \to \lbrace 1, \dots, m \rbrace$, the map $\sigma \mapsto \beta \, \sigma|_Y \, \beta^{-1}$ is an isomorphism $\operatorname{Sym}_Y \to S_m$ that preserves the sign. It maps $\lbrace \sigma \in \operatorname{Sym}_Y : \operatorname{sgn}(\sigma) = 1 \rbrace$ onto $A_m$.
+
+  If $X$ is finite, taking $Y = X$ in part 3 shows that $\operatorname{sgn}$ is the sign $\operatorname{sgn}_X$ already defined.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references:
+- grp.permutations.finitary-permutation
+- grp.permutations.sign-on-a-finite-set
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: Supplies the support, FSym(X) and Sym_Y, which the proposition is about.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: read
+  reason: Part 3 compares the signs on two finite sets, each defined there.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 5 identifies the even elements of Sym_Y with A_m.

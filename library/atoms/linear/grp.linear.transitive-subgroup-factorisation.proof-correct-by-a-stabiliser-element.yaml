@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
 - atom: grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
   citation: '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
-legacy_target: grp.linear.transitive-subgroup-factorisation
+proves: grp.linear.transitive-subgroup-factorisation
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Identify the correction obtained by matching the image of one point as an element of its stabiliser.

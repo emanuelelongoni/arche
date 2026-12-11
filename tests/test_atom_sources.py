@@ -17,6 +17,7 @@ def archive(tmp_path, monkeypatch):
     source = {"frontmatter": {"id": "lesson.test"}, "units": []}
     for path, value in {
         "migration/lessons/test.json": source,
+        "clusters/test.json": {"inventory": {"statement": 1}},
         "migration/target-status.json": {"lesson.test": {"state": "source-document", "document": "migration/lessons/test.json"}},
         "migration/pending-references.json": {},
         "migration/pending-technique-links.json": [],
@@ -61,9 +62,17 @@ def test_circular_prerequisites_identify_the_atoms(archive):
 
 def test_comparison_links_may_be_reciprocal(archive):
     path, atom = archive
+    (validate_atoms.LIB / "clusters/test.json").write_text(json.dumps({"inventory": {"statement": 2}}))
     for key, other in [("test.proposition", "test.lemma"), ("test.lemma", "test.proposition")]:
         node = dict(atom, id=key, relations=[
             {"relation": "same-idea-as", "target": other, "reason": "Both use the same argument."}
         ])
         path.with_name(key + ".yaml").write_text(yaml.safe_dump(node))
     validate_atoms.check()
+
+
+def test_inventory_detects_a_stale_kind_count(archive):
+    path, atom = archive
+    path.write_text(yaml.safe_dump(dict(atom, kind="explanation")))
+    with pytest.raises(ValueError, match="test: cluster inventory"):
+        validate_atoms.check()

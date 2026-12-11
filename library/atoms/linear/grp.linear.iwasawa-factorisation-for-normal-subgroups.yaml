@@ -1,0 +1,23 @@
+id: grp.linear.iwasawa-factorisation-for-normal-subgroups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $G$ act primitively on $X$ with $|X|\ge2$ and kernel $K$. Suppose $A$ is a normal subgroup of a point stabiliser $G_x$ and its conjugates by $G$ generate $G$. Then for every normal subgroup $N$ of $G$, either $N\le K$ or $G=NA$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 234
+  last: 242
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.iwasawa
+  reason: This isolates the normal subgroup factorisation, which holds using the normality and generation assumptions
+    alone.
+requires:
+- atom: grp.linear.normal-primitive-action-dichotomy
+  capability: interpret
+  reason: Read the role of primitivity in the action and what membership in its kernel means.
+- atom: grp.actions.stabiliser
+  capability: interpret
+  reason: Read $G_x$ as the stabiliser of the chosen point.

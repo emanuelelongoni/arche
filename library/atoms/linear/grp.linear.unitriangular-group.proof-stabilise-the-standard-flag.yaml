@@ -41,7 +41,7 @@ body: |-
 
   $$c_{n-1} = E_{n-1,n}(1), \qquad c_s = [E_{s,s+1}(1),\ c_{s+1}] \quad (1 \le s \le n - 2) .$$
 
-  By descending induction on $s$, $c_s = E_{sn}(1)$ and $c_s \in \gamma_{n-s}(U)$. For $s = n - 1$ both hold, since $\gamma_1(U) = U$. If they hold for $s + 1 \le n - 1$, then $c_s = [E_{s,s+1}(1), E_{s+1,n}(1)] = E_{sn}(1)$ by the relation $[E_{st}(1), E_{tr}(1)] = E_{sr}(1)$ of [[grp.linear.elementary-matrix-relations]], whose indices $s, s + 1, n$ are distinct; and $c_s \in [U, \gamma_{n-s-1}(U)] = [\gamma_{n-s-1}(U), U] = \gamma_{n-s}(U)$. So $E_{1n}(1) = c_1 \in \gamma_{n-1}(U)$. For $n = 2$ the relation is not used at all: $c_1 = E_{12}(1) \in U = \gamma_1(U)$. The reverse inclusions $U_{n,i+j} \le [U_{n,i}, U_{n,j}]$, $U_{n,k} \le \gamma_k(U)$ and $Z_k(U) \le U_{n,n-k}$ are not reached this way; they are Steps 2, 3 and 5 of Proof A. $\blacksquare$
+  By descending induction on $s$, $c_s = E_{sn}(1)$ and $c_s \in \gamma_{n-s}(U)$. For $s = n - 1$ both hold, since $\gamma_1(U) = U$. If they hold for $s + 1 \le n - 1$, then $c_s = [E_{s,s+1}(1), E_{s+1,n}(1)] = E_{sn}(1)$ by the relation $[E_{st}(1), E_{tr}(1)] = E_{sr}(1)$ of [[grp.linear.elementary-matrix-relations]], whose indices $s, s + 1, n$ are distinct; and $c_s \in [U, \gamma_{n-s-1}(U)] = [\gamma_{n-s-1}(U), U] = \gamma_{n-s}(U)$. So $E_{1n}(1) = c_1 \in \gamma_{n-1}(U)$. For $n = 2$ the relation is not used at all: $c_1 = E_{12}(1) \in U = \gamma_1(U)$. The nontrivial element of $\gamma_{n-1}(U)$ gives class at least $n-1$, matching the upper bound. $\blacksquare$
 source:
   path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
   first: 333
@@ -62,7 +62,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description), [[grp.nilpotent.three-subgroups-lemma]],
     [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
-legacy_target: grp.linear.unitriangular-group
+proves: grp.linear.unitriangular-central-series-bounds
+scope_review: reconciled
 references:
 - grp.linear.elementary-matrix-relations
 - grp.linear.triangular-and-diagonal-groups
@@ -75,3 +76,21 @@ annotations:
     [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.upper-central-series]].'
   packaging:
   - 'Direct: the three subgroups lemma applied in the larger group $U_{n+1}(F)$, then inductions on $k$.'
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Use the flag-lowering interpretation of levels to control the commutator with translations.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: Trade the commutators of two matrix subgroups against translated vectors for iterated commutators
+    that lower the flag.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: Iterate the commutator containment and place the terminal elementary transvection in the lower central
+    series.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Use the commutator criterion to put the reversed chain inside the upper central series.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Identify a nonzero iterated elementary commutator that proves the sharp class bound.

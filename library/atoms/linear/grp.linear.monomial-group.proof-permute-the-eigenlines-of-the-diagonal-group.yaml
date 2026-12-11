@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.wreath-product
   citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
     [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
-legacy_target: grp.linear.monomial-group
+proves: grp.linear.monomial-group
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.linear.permutation-matrices-and-inversions
@@ -45,3 +46,14 @@ annotations:
     [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
   packaging:
   - Direct; the first step of 3 by contradiction.
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Relabel the nonzero coordinates to factor the matrix and track the diagonal entries under conjugation.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Identify the product of the normal diagonal subgroup and the disjoint permutation subgroup.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Force a triangular invertible matrix to have nonzero diagonal so a monomial triangular matrix must
+    be diagonal.

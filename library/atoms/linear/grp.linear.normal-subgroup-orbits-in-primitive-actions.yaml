@@ -1,0 +1,22 @@
+id: grp.linear.normal-subgroup-orbits-in-primitive-actions
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $N\trianglelefteq G$ and let $G$ act on $X$ with kernel $K$. Then $g(N\cdot x)=N\cdot(g\cdot x)$ for all $g,x$. In a transitive action each $N$-orbit is a block. If the action is primitive and $|X|\ge2$, then either $N\le K$ or $N$ is transitive on $X$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 218
+  last: 221
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.normal-subgroups-of-primitive-groups
+  reason: This keeps the two claims about normal subgroup orbits and the primitive action dichotomy.
+requires:
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: interpret
+  reason: Read the definitions of blocks and primitive actions used in the dichotomy.
+- atom: grp.actions.action
+  capability: interpret
+  reason: Read the action of a subgroup, its orbits, and how the ambient group moves those orbits.

@@ -32,7 +32,7 @@ body: |-
 
   *Step 5: statement 3.* By induction on $k$, for $0 \le k \le n - 1$. For $k = 0$, $Z_0(U) = \lbrace I \rbrace = U_{n,n}$. Suppose $Z_k(U) = U_{n,n-k}$ with $k \le n - 2$. By the element criterion, $x \in Z_{k+1}(U)$ exactly when $[x, g] \in U_{n,n-k}$ for every $g \in U$. If $x \in U_{n,n-k-1}$, this holds by $(\ast)$ with $j = 1$. Suppose instead that $x \in Z_{k+1}(U)$ but $x \notin U_{n,n-k-1}$. Then $x \ne I$, so $x \in U_{n,m} \setminus U_{n,m+1}$ for some $m$ with $1 \le m < n - k - 1$, so $m \le n - 2$. Step 4 gives $E \in U$ with $[x, E] \notin U_{n,m+2}$. But $m + 2 \le n - k$, so $U_{n,n-k} \subseteq U_{n,m+2}$, and $[x, E] \notin Z_k(U)$, contradicting $x \in Z_{k+1}(U)$. So $Z_{k+1}(U) = U_{n,n-k-1}$.
 
-  *Step 6: statement 4.* By Step 3, $\gamma_n(U) = U_{n,n} = \lbrace I \rbrace$, while for $n \ge 2$, $\gamma_{n-1}(U) = U_{n,n-1}$ contains $E_{1n}(1) \ne I$. So the least $c$ with $\gamma_{c+1}(U) = \lbrace I \rbrace$ is $n - 1$ (for $n = 1$ the group is trivial and $c = 0 = n - 1$). Steps 3 and 5 show that $\gamma_k(U) = Z_{n-k}(U)$, so the two series are one chain. $U' = \gamma_2(U) = U_{n,2}$, and $Z(U) = Z_1(U) = U_{n,n-1}$, whose elements are $I + a\, e_{1n}$, since $e_{1n}$ is the only matrix unit $e_{ij}$ with $j - i \ge n - 1$. $\blacksquare$
+  *Step 6: statement 4.* By Step 3, $\gamma_n(U) = U_{n,n} = \lbrace I \rbrace$, while for $n \ge 2$, $\gamma_{n-1}(U) = U_{n,n-1}$ contains $E_{1n}(1) \ne I$. So the least $c$ with $\gamma_{c+1}(U) = \lbrace I \rbrace$ is $n - 1$ (for $n = 1$ the group is trivial and $c = 0 = n - 1$). Steps 3 and 5 show that $\gamma_k(U) = Z_{n-k}(U)$, so the two series are one chain. $U' = \gamma_2(U) = U_{n,2}$, and for $n\ge2$ its centre is $Z(U) = Z_1(U) = U_{n,n-1}$, whose elements are $I + a\, e_{1n}$, since $e_{1n}$ is the only matrix unit $e_{ij}$ with $j - i \ge n - 1$. $\blacksquare$
 source:
   path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
   first: 298
@@ -53,7 +53,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.linear.superdiagonal-filtration]], [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]],
     [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.linear.unitriangular-group
+proves: grp.linear.unitriangular-group
+scope_review: reconciled
 references:
 - grp.linear.elementary-matrix-relations
 - grp.linear.superdiagonal-filtration
@@ -67,3 +68,20 @@ annotations:
   packaging:
   - Direct; inductions on $k$ in Steps 3 and 5, and a contradiction inside the induction step of Step
     5.
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Use the multiplication rule on levels for forward containment and the elementary generators for the
+    reverse containment.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Write each elementary matrix at level i plus j as a commutator of matrices at levels i and j.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: Iterate the commutator equality with the full group to identify every lower central term.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Recognise upper central terms using the commutator criterion and the detecting elementary commutator.
+- atom: grp.nilpotent.nilpotent-group
+  capability: interpret
+  reason: Read the class from the first trivial term of the lower central series.

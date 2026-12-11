@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.linear.triangular-and-diagonal-groups
   citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
     multiplication of matrices.'
-legacy_target: grp.linear.superdiagonal-filtration
+proves: grp.linear.superdiagonal-filtration
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -53,3 +54,16 @@ annotations:
     multiplication of matrices.'
   packaging:
   - Direct, with a descending induction on $m$ in part 3.
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: Use closure of the upper triangular subgroup under inverse when proving normality of each level.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Use the products and nilpotent inverse expansion to conclude that each level is a subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify consecutive levels modulo one another by the first nonzero superdiagonal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Multiply the orders of the consecutive factors to count the matrices at each level.

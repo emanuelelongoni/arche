@@ -7,19 +7,13 @@ body: |-
 
   *Idea.* A hyperplane is the kernel of a row, determined up to a scalar, so hyperplanes are the points of a second copy of projective space, on which $g$ acts as $g^{-T}$. Fixed hyperplanes are then eigenlines of the transpose, and a matrix and its transpose have eigenspaces of equal dimensions. A point stabiliser, though, fixes no hyperplane when $n \ge 3$.
 
-  *The automorphism.* $(gh)^{-T} = (h^{-1}g^{-1})^T = (g^{-1})^T (h^{-1})^T = g^{-T}h^{-T}$, and $(g^{-T})^{-T} = g$; so $g \mapsto g^{-T}$ is a homomorphism that is its own inverse.
+  The inverse-transpose automorphism and the bijection $\delta$ with its action formula are established in [[grp.linear.projective-hyperplane-duality]].
 
-  *Statement 1.* Let $H$ be a hyperplane. Choose a basis of $H$ and one more vector $w$ to make a basis of $F^n$, and let $f$ be the form that vanishes on the basis of $H$ and has $f(w) = 1$. Then $H \subseteq \ker f$, and both have dimension $n - 1$, so $H = \ker f$. If also $H = \ker f'$, put $c = f'(w)$; the form $f' - cf$ vanishes on $H$ and at $w$, so it is $0$, and $c \ne 0$ because $f' \ne 0$. So $f$ is unique up to a non-zero scalar, and $\delta$ is well defined. It is injective because $\langle f^T \rangle = \langle f'^T \rangle$ means $f' = cf$, which gives $\ker f' = \ker f$; it is surjective because every non-zero row has a kernel of dimension $n - 1$. For $g \in GL_n(F)$,
-
-  $$g \cdot \ker f = \lbrace gv : f(v) = 0 \rbrace = \lbrace w : f(g^{-1}w) = 0 \rbrace = \ker(fg^{-1}),$$
-
-  where $fg^{-1}$ is the product of the row $f$ with the matrix $g^{-1}$. Its transpose is $(g^{-1})^T f^T = g^{-T} f^T$. So $\delta(g \cdot \ker f) = \langle g^{-T}f^T \rangle = g^{-T} \cdot \delta(\ker f)$.
-
-  *Statement 2.* By statement 1, $g$ fixes $H = \ker f$ exactly when $g^{-T}$ fixes the point $\langle f^T \rangle$, that is, when $f^T$ is an eigenvector of $g^{-T}$ (statement 3 of [[grp.linear.projective-space-action]]). Now $g^{-T}z = \mu z$ is the same as $g^T z = \mu^{-1} z$. So $\delta$ restricts to a bijection from the hyperplanes fixed by $g$ to the points of the eigenspaces $E_\lambda(g^T)$, $\lambda \in F^\ast$. For each $\lambda$,
+  *Statement 2.* By statement 1, $g$ fixes $H = \ker f$ exactly when $g^{-T}$ fixes the point $\langle f^T \rangle$, that is, when $f^T$ is an eigenvector of $g^{-T}$. Now $g^{-T}z = \mu z$ is the same as $g^T z = \mu^{-1} z$. So $\delta$ restricts to a bijection from the hyperplanes fixed by $g$ to the points of the eigenspaces $E_\lambda(g^T)$, $\lambda \in F^\ast$. For each $\lambda$,
 
   $$\dim E_\lambda(g^T) = n - \mathrm{rank}\big((g - \lambda I)^T\big) = n - \mathrm{rank}(g - \lambda I) = \dim E_\lambda(g),$$
 
-  because a matrix and its transpose have the same rank. Choose for each $\lambda$ a linear isomorphism $E_\lambda(g) \to E_\lambda(g^T)$; it carries the points of the first space bijectively to the points of the second. Since no point lies in two eigenspaces of one matrix, these bijections fit together to a bijection from the fixed points of $g$ to the points of the spaces $E_\lambda(g^T)$, and composing with $\delta^{-1}$ gives a bijection to the fixed hyperplanes of $g$. Over $\mathbb{F}_q$ both sets are finite, so they have the same number of elements.
+  For the rank equality, let $A=g-\lambda I$ and let $r$ be the dimension of its image. A column $z$ is in $\ker A^T$ exactly when the row $z^T$ vanishes on the image of $A$. Extending a basis of that image to a basis of $F^n$ leaves $n-r$ independent coordinates for such a linear form. Thus $\dim\ker A^T=n-r=\dim\ker A$ by rank–nullity. Choose for each $\lambda$ a linear isomorphism $E_\lambda(g) \to E_\lambda(g^T)$; it carries the points of the first space bijectively to the points of the second. Since no point lies in two eigenspaces of one matrix, these bijections fit together to a bijection from the fixed points of $g$ to the points of the spaces $E_\lambda(g^T)$, and composing with $\delta^{-1}$ gives a bijection to the fixed hyperplanes of $g$. Over $\mathbb{F}_q$ both sets are finite, so they have the same number of elements.
 
   *Statement 3.* For $n = 2$ a hyperplane is a one-dimensional subspace, that is a point, and $g \cdot H = gH$ is the action on points. Let $n \ge 3$ and suppose $\varphi$ exists. Let $S$ be the stabiliser of $\langle e_1 \rangle$ in $SL_n(F)$ and $H_0 = \varphi(\langle e_1 \rangle) = \ker f$. For $g \in S$, $g \cdot H_0 = \varphi(g \cdot \langle e_1 \rangle) = H_0$. So every $g \in S$ fixes $H_0$; applying this to $g^{-1} \in S$ and using $g^{-1} \cdot \ker f = \ker(fg)$ gives: for every $g \in S$ there is $c_g \in F^\ast$ with $fg = c_g f$. Write $f = (f_1, f')$ with $f'$ a row of length $n - 1$.
 
@@ -47,11 +41,13 @@ cited_uses:
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.point-stabiliser-structure]], [[grp.actions.equivariant-map]],
     [[grp.actions.stabilisers-under-equivariant-maps]] (the step "$S$ fixes $\varphi(\langle e_1 \rangle)$",
     proved inline).'
-legacy_target: grp.linear.points-and-hyperplanes
+proves: grp.linear.points-and-hyperplanes
+scope_review: reconciled
 references:
 - grp.actions.equivariant-map
 - grp.actions.stabilisers-under-equivariant-maps
 - grp.linear.point-stabiliser-structure
+- grp.linear.projective-hyperplane-duality
 - grp.linear.projective-space-action
 annotations:
   uses_note:
@@ -69,3 +65,19 @@ annotations:
     counts agree, so $M$ is square and invertible. It intertwines the permutation matrices of the two
     actions, by preservation of incidence. Those matrices therefore have the same trace, which counts
     their fixed objects.
+requires:
+- atom: grp.linear.projective-hyperplane-duality
+  capability: apply
+  reason: Turn fixed hyperplanes into fixed points of the inverse transpose and transport their linear forms.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend a basis of the image to count the dimension of the annihilator and compare the fixed sets
+    on equal-dimensional eigenspaces.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compare eigenspace dimensions of a matrix and its transpose by identifying the dimension of the kernel
+    of the dual map.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Use the subgroup of row additions and the elementary matrices in the bottom block to exclude a fixed
+    hyperplane for the special linear point stabiliser.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Over $\mathbb{F}_q$ the group $U_n(\mathbb{F}_q)$ is already a Sylow $p$-subgroup, and the Sylow theorems put every $p$-subgroup inside a conjugate of it.
 
-  Let $F = \mathbb{F}_q$ with $q$ a power of $p$, and $P \le GL_n(\mathbb{F}_q)$ of order a power of $p$. By [[x.grp.linear.order-of-gl.16]], $U = U_n(\mathbb{F}_q)$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$ (for $q = p$ this is [[grp.sylow.sylow-of-gl]]). By [[grp.sylow.containment]], $P$ lies in some Sylow $p$-subgroup $S$, and by [[grp.sylow.conjugacy]], $S = hUh^{-1}$ for some $h \in GL_n(\mathbb{F}_q)$. So $h^{-1} P h \le U$, which is part 2. Every element of $U$ fixes $e_1$, since its first column is $e_1$; so for $g \in P$, $g (h e_1) = h (h^{-1} g h) e_1 = h e_1$, and $h e_1 \ne 0$ is fixed by $P$, which is part 1. Part 3 follows from part 2 with $F = \mathbb{F}_p$ exactly as in Proof A. $\blacksquare$
+  Let $F = \mathbb{F}_q$ with $q$ a power of $p$, and $P \le GL_n(\mathbb{F}_q)$ of order a power of $p$. By [[grp.linear.superdiagonal-filtration]], $U=U_n(\mathbb F_q)$ has order $q^{n(n-1)/2}$, the full power of $p$ dividing the general linear group order by [[grp.linear.order-of-gl]]. Thus $U$ is a Sylow $p$-subgroup. By [[grp.sylow.containment]], $P$ lies in some Sylow $p$-subgroup $S$, and by [[grp.sylow.conjugacy]], $S = hUh^{-1}$ for some $h \in GL_n(\mathbb{F}_q)$. So $h^{-1} P h \le U$, which is part 2. Every element of $U$ fixes $e_1$, since its first column is $e_1$; so for $g \in P$, $g (h e_1) = h (h^{-1} g h) e_1 = h e_1$, and $h e_1 \ne 0$ is fixed by $P$, which is part 1. The flag is the translate by $h$ of the standard flag, and a basis adapted to such a flag gives the same triangularisation. A group of order $p^k$ embeds in $S_{p^k}$ by Cayley, and permutation matrices embed this symmetric group in $GL_{p^k}(\mathbb F_p)$. The same Sylow argument conjugates the resulting copy into $U_{p^k}(\mathbb F_p)$. $\blacksquare$
 source:
   path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
   first: 467
@@ -19,8 +19,11 @@ cited_uses:
   citation: '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
 - atom: x.grp.linear.order-of-gl.16
   citation: '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
-legacy_target: grp.linear.p-subgroups-fix-a-vector
+proves: grp.linear.finite-field-p-subgroups-triangularise
+scope_review: reconciled
 references:
+- grp.linear.order-of-gl
+- grp.linear.superdiagonal-filtration
 - grp.sylow.conjugacy
 - grp.sylow.containment
 - grp.sylow.sylow-of-gl
@@ -30,3 +33,23 @@ annotations:
   - '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Compute the highest power of the characteristic prime dividing the general linear group order.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Count matrices in the unitriangular group and identify that count with the full Sylow order.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Place the given prime-power subgroup inside a Sylow subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Move the Sylow subgroup into the standard unitriangular subgroup.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: apply
+  reason: Read the standard fixed vector and the flag-lowering chain from unitriangular matrices.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Embed a finite group of prime-power order via permutation matrices before conjugating into unitriangular
+    form.

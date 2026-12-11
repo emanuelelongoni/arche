@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.linear.centraliser-of-elementary-matrices
   citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement
     3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
-legacy_target: grp.linear.centre-of-gl
+proves: grp.linear.centre-of-gl
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.centre
@@ -34,3 +35,16 @@ annotations:
   - '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.cosets.centre]], and for statement 3 [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: Force a central matrix to be scalar by testing commutation with elementary transvections.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Read centrality as commutation with every group element.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute the determinant of scalar matrices to identify the special linear centre.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Write each nonzero finite-field scalar as a power of one generator to count roots.

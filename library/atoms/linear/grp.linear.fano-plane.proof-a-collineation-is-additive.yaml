@@ -15,7 +15,7 @@ body: |-
   - If $x = y \ne 0$: $\sigma(x + x) = \sigma(0) = 0 = \sigma(x) + \sigma(x)$, since every vector is its own negative.
   - If $x \ne y$ are both non-zero: $\lbrace x, y, x + y \rbrace$ is a line, so its image $\lbrace \sigma(x), \sigma(y), \sigma(x + y) \rbrace$ is a line containing the distinct points $\sigma(x)$ and $\sigma(y)$. The only line through them is $\lbrace \sigma(x), \sigma(y), \sigma(x) + \sigma(y) \rbrace$. Since $\sigma$ is injective, $\sigma(x + y)$ is the third point: $\sigma(x + y) = \sigma(x) + \sigma(y)$.
 
-  So $\sigma$ is additive. The only scalars are $0$ and $1$, and $\sigma(0 \cdot x) = 0 = 0 \cdot \sigma(x)$, $\sigma(1 \cdot x) = 1 \cdot \sigma(x)$; so $\sigma$ is linear. It is a bijection of $\mathbb{F}_2^3$. So $\sigma$ is $x \mapsto gx$ for a matrix $g \in GL_3(\mathbb{F}_2)$, whose columns are $\sigma(e_1), \sigma(e_2), \sigma(e_3)$. $\blacksquare$
+  So $\sigma$ is additive. The only scalars are $0$ and $1$, and $\sigma(0 \cdot x) = 0 = 0 \cdot \sigma(x)$, $\sigma(1 \cdot x) = 1 \cdot \sigma(x)$; so $\sigma$ is linear. It is a bijection of $\mathbb{F}_2^3$. So $\sigma$ is $x \mapsto gx$ for a matrix $g \in GL_3(\mathbb{F}_2)$, whose columns are $\sigma(e_1), \sigma(e_2), \sigma(e_3)$. The general linear group has order $168$ by its order formula. As $\mathbb F_2^\ast=\{1\}$, every invertible matrix has determinant one and the scalar centres are trivial, so the four linear and projective groups in degree three coincide under the natural identifications. $\blacksquare$
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 369
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
 - atom: grp.linear.projective-space-action
   citation: '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
-legacy_target: grp.linear.fano-plane
+proves: grp.linear.fano-plane
+scope_review: reconciled
 references:
 - grp.linear.general-linear-group
 - grp.linear.projective-space-action
@@ -34,3 +35,17 @@ annotations:
   - '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
   packaging:
   - Direct, by cases on $x, y$.
+requires:
+- atom: grp.linear.projective-space-incidence-and-counts
+  capability: apply
+  reason: Read the incidences and small finite counts in projective dimension two over the field of two elements.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Turn the additive bijection, which is linear over the prime field, into an invertible matrix.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Count the resulting collineations as the general linear group over the field of two elements.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Use the trivial group of nonzero scalars to identify the projective quotients with their respective
+    matrix groups.

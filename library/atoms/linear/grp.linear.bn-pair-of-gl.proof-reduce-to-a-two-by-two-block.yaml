@@ -59,7 +59,8 @@ cited_uses:
 - atom: grp.permutations.generators-of-sn
   citation: '[[grp.linear.bruhat]], [[grp.linear.bruhat-cell-size]] (statement 1, for $B''$), [[grp.linear.permutation-matrices-and-inversions]],
     [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
-legacy_target: grp.linear.bn-pair-of-gl
+proves: grp.linear.bn-pair-of-gl
+scope_review: reconciled
 references:
 - grp.linear.bruhat
 - grp.linear.bruhat-cell-size
@@ -73,3 +74,22 @@ annotations:
     [[grp.linear.bruhat-gl2]], [[grp.linear.monomial-group]], [[grp.permutations.generators-of-sn]].'
   packaging:
   - Direct; statement 2 is reduced to statement 1 for the shorter permutation $sw$.
+requires:
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: Identify the intersection of the triangular subgroup with its conjugate as the subgroup missing the
+    entry at the adjacent positions.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Determine when conjugation by a permutation moves the chosen entry above the diagonal and track inversion
+    length.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: Factor the two-by-two lower triangular block with nonzero lower entry into the upper triangular double
+    coset of the swap.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Identify the product cells and show that the triangular and monomial groups generate every matrix.
+- atom: grp.linear.monomial-group
+  capability: apply
+  reason: Identify the intersection of the two generating groups and the quotient by its diagonal subgroup.

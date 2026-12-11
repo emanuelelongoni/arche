@@ -13,7 +13,7 @@ body: |-
 
   Two different transvections have different images in $PSL_3(\mathbb{F}_4)$. Suppose $t' = c\,t$ with transvections $t, t'$ and $c \ne 1$. The fixed planes of $t$ and $t'$ meet in at least a line; a non-zero $v$ on it has $t'v = v$ and $c\,tv = cv \ne v$, a contradiction.
 
-  So, by the lemma of Proof A, $PSL_3(\mathbb{F}_4)$ has exactly $315$ elements of order $2$, forming one class. The size of a class is the index of the centraliser of one of its elements ([[grp.actions.class-size-is-centraliser-index]]), so the centraliser of an element of order $2$ has $20160/315 = 64$ elements.
+  By [[grp.linear.involution-classes-distinguish-psl3-f4-and-a8]], these images exhaust the $315$ involutions and form one conjugacy class. The stabiliser of an involution for conjugation is its centraliser, so orbit–stabiliser gives this centraliser order $20160/315=64$.
 
   *No element of order $6$.* If $g \in PSL_3(\mathbb{F}_4)$ had order $6$, then $g^3$ would have order $2$, and $g^2$, of order $3$, would commute with it. So the centraliser of $g^3$, of order $64$, would contain an element of order $3$, against Lagrange's theorem ([[grp.cosets.lagrange]]).
 
@@ -35,10 +35,12 @@ cited_uses:
 - atom: grp.permutations.order-from-cycle-type
   citation: The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
     [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
-legacy_target: grp.linear.same-order-not-isomorphic
+proves: grp.linear.order-six-distinguishes-psl3-f4-and-a8
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.cosets.lagrange
+- grp.linear.involution-classes-distinguish-psl3-f4-and-a8
 - grp.linear.transvection-properties
 - grp.permutations.order-from-cycle-type
 - tech.count-elements-by-order
@@ -48,3 +50,23 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
   packaging:
   - Direct, with one step by contradiction.
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Construct even permutations of orders six and fifteen from disjoint cycles.
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Count transvections using the freedom to rescale one spanning vector and its paired linear form.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Count forms vanishing on a vector and deduce that two fixed planes in dimension three meet in a line.
+- atom: grp.linear.involution-classes-distinguish-psl3-f4-and-a8
+  capability: apply
+  reason: Identify the order and the single conjugacy class of projective involutions needed for the centraliser
+    computation.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Compute the order of the involution centraliser using its conjugation orbit.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Exclude an element of order three in a centraliser of order sixty-four.

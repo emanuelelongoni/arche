@@ -1,0 +1,42 @@
+id: grp.nilpotent.fitting-as-product-of-p-cores.proof-sylow-subgroups-of-f
+kind: proof
+cluster: nilpotent
+status: draft
+proves: grp.nilpotent.fitting-as-product-of-p-cores
+scope_review: reconciled
+body: |-
+  Fix a prime $p$ dividing $|G|$ and write $F=F(G)$. The group $F$ is finite, nilpotent and normal in $G$ ([[grp.nilpotent.fitting-subgroup]]). It has a unique Sylow $p$-subgroup $P$, where $P=1$ if $p$ does not divide $|F|$ ([[grp.nilpotent.finite-characterisation]]). A normal Sylow subgroup of a normal subgroup is normal in the ambient group ([[grp.sylow.normal-sylow-of-normal-subgroup]]). Hence $P$ is a normal $p$-subgroup of $G$ and $P\le O_p(G)$.
+
+  In the other direction, $O_p(G)$ is a finite $p$-group and therefore nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). Since it is also normal in $G$, it lies in $F$. It is a normal $p$-subgroup of $F$, so it lies in the Sylow $p$-subgroup $P$ by [[grp.sylow.p-core]]. This gives $P=O_p(G)$.
+
+  Apply the internal direct product decomposition of the finite nilpotent group $F$ into its Sylow subgroups ([[grp.nilpotent.finite-characterisation]]). Every prime divisor of $|F|$ divides $|G|$. Indexing the factors by the primes dividing $|G|$ simply adds a trivial factor for each prime absent from $|F|$.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/Fitting.lean
+  declaration: Arche.Lessons.Nilpotent.Fitting.sylow_fittingSubgroup_eq_pCore
+  scope: Identification of the Sylow subgroup of F(G) with the intersection of the ambient Sylow subgroups, for every prime.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 535
+  last: 535
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.p-groups-nilpotent
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.p-core
+requires:
+- atom: grp.nilpotent.fitting-subgroup
+  capability: read
+  reason: Places each normal nilpotent p-core in F and gives the nilpotence and normality of F.
+- atom: grp.nilpotent.finite-characterisation
+  capability: read
+  reason: Provides the unique Sylow subgroups of F and their direct product decomposition.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: read
+  reason: Makes each finite p-core eligible for containment in the Fitting subgroup.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: read
+  reason: Promotes normality of the unique Sylow subgroup from F to G.
+- atom: grp.sylow.p-core
+  capability: read
+  reason: Compares a normal p-subgroup of G with the p-core and a normal p-subgroup of F with its Sylow subgroup.

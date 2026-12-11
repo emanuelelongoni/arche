@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* If $g$ commutes with a transvection $x$ up to a scalar $c$, then $cx$ is conjugate to $x$. But $x$ has only the eigenvalue $1$ and $cx$ only the eigenvalue $c$, so $c = 1$: $g$ commutes with $x$ exactly, and the lemma applies.
 
-  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$ and let $x = E_{ij}(1)$ with $i \ne j$, which lies in $SL_n(F)$. By hypothesis $g x g^{-1} x^{-1} = cI$ for some $c \in F^\ast$, so $g x g^{-1} = cx$. Conjugate matrices have the same characteristic polynomial. The matrix $x$ is triangular with every diagonal entry $1$, so its characteristic polynomial is $(t - 1)^n$; the matrix $cx$ is triangular with every diagonal entry $c$, so its characteristic polynomial is $(t - c)^n$. Hence $(t - c)^n = (t - 1)^n$, and putting $t = 1$ gives $(1 - c)^n = 0$; in a field this forces $c = 1$. So $g$ commutes with $x$. As $i \ne j$ were arbitrary, $g$ commutes with every $E_{ij}(1)$, and by [[grp.linear.centraliser-of-elementary-matrices]] $g$ is scalar.
+  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$ and let $x = E_{ij}(1)$ with $i \ne j$, which lies in $SL_n(F)$. By hypothesis $g x g^{-1} x^{-1} = cI$ for some $c \in F^\ast$, so $g x g^{-1} = cx$. Conjugate matrices have the same characteristic polynomial because $tI-gxg^{-1}=g(tI-x)g^{-1}$ and the determinant is multiplicative over the rational function field $F(t)$. The matrix $x$ is triangular with every diagonal entry $1$, so its characteristic polynomial is $(t - 1)^n$; the matrix $cx$ is triangular with every diagonal entry $c$, so its characteristic polynomial is $(t - c)^n$. Hence $(t - c)^n = (t - 1)^n$, and putting $t = 1$ gives $(1 - c)^n = 0$; in a field this forces $c = 1$. So $g$ commutes with $x$. As $i \ne j$ were arbitrary, $g$ commutes with every $E_{ij}(1)$, and by [[grp.linear.centraliser-of-elementary-matrices]] $g$ is scalar.
 
   *From $(\ast)$ to the theorem.* Let $gZ \in Z(PGL_n(F))$. For every $h \in GL_n(F)$, $gZ$ commutes with $hZ$, so $g h g^{-1} h^{-1} \in Z$, a scalar matrix; in particular this holds for every $h \in SL_n(F)$. By $(\ast)$, $g \in Z$, so $gZ$ is the identity of $PGL_n(F)$. Next let $s\,Z(SL_n(F))$ be central in $PSL_n(F)$, with $s \in SL_n(F)$. For every $h \in SL_n(F)$, $s h s^{-1} h^{-1} \in Z(SL_n(F))$, which consists of scalar matrices. By $(\ast)$, $s$ is scalar; being in $SL_n(F)$, it lies in $Z(SL_n(F))$ by [[grp.linear.centre-of-gl]], so $s\,Z(SL_n(F))$ is the identity of $PSL_n(F)$. $\blacksquare$
 source:
@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.linear.centre-of-gl
   citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate
     matrices have the same characteristic polynomial.'
-legacy_target: grp.linear.projective-groups-centreless
+proves: grp.linear.projective-groups-centreless
+scope_review: reconciled
 references:
 - grp.linear.centraliser-of-elementary-matrices
 - grp.linear.centre-of-gl
@@ -31,3 +32,17 @@ annotations:
     have the same characteristic polynomial.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Keep the characteristic polynomial under conjugation and compare the triangular determinants of the
+    two matrices.
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: Make the element scalar after showing that it commutes exactly with all elementary transvections.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Identify scalar elements with the centres of their general and special linear groups.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Use centrality in each projective group to express the corresponding ordinary commutator as a scalar.

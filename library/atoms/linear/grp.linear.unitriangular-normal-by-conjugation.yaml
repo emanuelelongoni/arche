@@ -1,0 +1,26 @@
+id: grp.linear.unitriangular-normal-by-conjugation
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For every field $F$ and $n\ge1$, the group $U_n(F)$ of upper unitriangular matrices is normal in the group $B_n(F)$ of invertible upper triangular matrices. In dimension two, conjugation is given by
+  $$
+  \begin{pmatrix}a&b\\ 0&d\end{pmatrix}\begin{pmatrix}1&x\\0&1\end{pmatrix}
+  \begin{pmatrix}a&b\\0&d\end{pmatrix}^{-1}
+  =\begin{pmatrix}1&ax/d\\0&1\end{pmatrix}
+  \qquad (a,d\in F^\ast,\ b,x\in F).
+  $$
+  Under $U_2(F)\cong(F,+)$ via the upper-right entry, this action is multiplication by $a/d$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 168
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.unitriangular-normal-in-triangular
+  reason: This keeps normality and the two-dimensional conjugation formula from the triangular group theorem.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: interpret
+  reason: Identify the triangular and unitriangular groups and the associated flag.

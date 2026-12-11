@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]]; commutativity of $R$, in the product rule.'
-legacy_target: grp.linear.heisenberg-group
+proves: grp.linear.heisenberg-triple-laws
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 annotations:
@@ -27,3 +28,16 @@ annotations:
   - '[[grp.homs.first-isomorphism]]; commutativity of $R$, in the product rule.'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Read the commutator as the quotient of the two opposite-order products.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Use commutation with every triple to identify exactly the central triples.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Identify the derived subgroup because every commutator is central and each central triple is a commutator.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the central quotient with the additive group of pairs.

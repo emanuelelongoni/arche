@@ -1,0 +1,22 @@
+id: grp.foundations.wilson-theorem.proof-conjugate-p-cycles
+kind: proof
+cluster: foundations
+status: draft
+body: Let σ be a p-cycle. Its cyclic group acts by conjugation on the set of all p-cycles, of size (p−1)!
+  since a cycle has a unique notation starting at one specified letter. A fixed p-cycle commutes with
+  σ. A commuting permutation is determined by the image of one letter, since it must carry the successive
+  images under σ to successive images of that letter’s image. Thus it is a power of σ. All p−1 nonidentity
+  powers are p-cycles, and these are all fixed points. The fixed-point congruence gives (p−1)! ≡ p−1 ≡
+  −1 modulo p.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.fixed-point-congruence
+  reason: The nonfixed orbits of conjugation by a group of order p have p elements.
+  capability: apply
+- atom: grp.permutations.centraliser-of-n-cycle
+  reason: The centraliser of a full cycle consists of its powers.
+  capability: apply
+proves: grp.foundations.wilson-theorem
+scope_review: reconciled

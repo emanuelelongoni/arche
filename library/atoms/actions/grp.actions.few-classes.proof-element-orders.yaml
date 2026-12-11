@@ -11,9 +11,9 @@ body: |-
 
   If $p = 2$, then $g^2 = e$ for every $g$, so $G$ is abelian ([[grp.foundations.exponent-two-abelian]]); every class of an abelian group has one element, and two classes means $|G| = 2$.
 
-  If $p$ is odd, $|G|$ is a power of $p$ and so odd. Take $x \ne e$. Then $x^{-1} \ne e$, and $x^{-1} \ne x$ because $x^2 \ne e$ (the order $p$ of $x$ is odd). So $x^{-1}$ lies in the one class other than $\lbrace e \rbrace$, which is the class of $x$: $x$ is conjugate to $x^{-1}$. This contradicts Statement 1 of [[grp.actions.self-inverse-classes]]. So $p = 2$ and $|G| = 2$.
+  If $p$ is odd, $|G|$ is a power of $p$ and so odd. Take $x \ne e$. Then $x^{-1} \ne e$, and $x^{-1} \ne x$ because $x^2 \ne e$ (the order $p$ of $x$ is odd). So $x^{-1}$ lies in the one class other than $\lbrace e \rbrace$, which is the class of $x$: $x$ is conjugate to $x^{-1}$. This contradicts [[grp.actions.odd-element-orders-no-nontrivial-self-inverse-class]]. So $p = 2$ and $|G| = 2$.
 
-  The converse is the one line of Proof A: a group of order $2$ is abelian, so each of its two elements is a class. And Statement 4 follows as at the end of Proof A, from Statement 1 and Statement 2: a group of order at least $3$ has neither one class nor two. $\blacksquare$
+  Conversely a group of order $2$ is cyclic and hence abelian, so each of its two elements is a class. $\blacksquare$
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 364
@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.exponent-two-abelian
   citation: '[[grp.actions.conjugacy-class]], [[grp.actions.cauchy]], [[grp.foundations.exponent-two-abelian]],
     [[grp.actions.self-inverse-classes]].'
-legacy_target: grp.actions.few-classes
+proves: grp.actions.two-conjugacy-classes
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.conjugacy-class
@@ -43,3 +44,20 @@ annotations:
     [[grp.actions.self-inverse-classes]].'
   packaging:
   - Direct, with the case of odd $p$ by contradiction.
+requires:
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Give all nonidentity elements the same order if they occupy one conjugacy class.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Make that common order any prime dividing the finite group order.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Conclude that the group is abelian if all nonidentity elements have order two.
+- atom: grp.actions.odd-element-orders-no-nontrivial-self-inverse-class
+  capability: apply
+  reason: Contradict the assertion that one nonidentity class contains an element and its inverse when
+    the common order is odd.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Give the converse because a group of order two is cyclic.

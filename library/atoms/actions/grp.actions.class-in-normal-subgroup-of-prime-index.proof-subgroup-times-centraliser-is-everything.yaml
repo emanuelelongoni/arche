@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
     [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
-legacy_target: grp.actions.class-in-normal-subgroup-of-prime-index
+proves: grp.actions.class-in-normal-subgroup-of-prime-index
+scope_review: reconciled
 references:
 - grp.actions.class-splitting-in-normal-subgroup
 - grp.actions.transitive-subgroup-factorisation
@@ -57,3 +58,22 @@ annotations:
     [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Make the centraliser permute with the normal subgroup H.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Use the subgroup structure of HC in the index tower.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Force the intermediate subgroup HC to be either H or G because the index of H is prime.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Read the index of the subgroup centraliser in C from the isomorphic product quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Convert the centraliser index into an order formula when C is finite.
+- atom: grp.actions.class-splitting-in-normal-subgroup
+  capability: apply
+  reason: Count the equal-size H-class pieces by the index of HC when C lies in H.

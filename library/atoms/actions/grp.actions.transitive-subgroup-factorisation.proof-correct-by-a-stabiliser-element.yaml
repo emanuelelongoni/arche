@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.cosets.product-formula
   citation: '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]],
     [[grp.cosets.product-formula]].'
-legacy_target: grp.actions.transitive-subgroup-factorisation
+proves: grp.actions.transitive-subgroup-factorisation
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.coset-action
@@ -40,3 +41,19 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.coset-action]], [[grp.cosets.product-formula]].'
   packaging:
   - Direct; part 1 by two inclusions.
+requires:
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Identify transitivity with the orbit of a chosen point being the whole set.
+- atom: grp.actions.action
+  capability: apply
+  reason: Turn equality of two moves of x into the condition that their quotient fixes x.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Identify K as the base stabiliser in the transitive action on G/K.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compute the finite cardinality of HK using the intersection of H and K.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Express the index of the finite subgroup as the quotient of group orders.

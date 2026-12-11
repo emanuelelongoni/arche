@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and
     the linear algebra stated above.'
-legacy_target: grp.actions.orbit-counting
+proves: grp.actions.orbit-counting
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.fixed-points
@@ -49,3 +50,16 @@ annotations:
     algebra stated above.'
   packaging:
   - 'Direct: one number, the trace of $P$, computed two ways.'
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Make the linear maps permuting the basis respect composition by the action laws.
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Reindex the sum of the maps to show that each acting element fixes the average operator’s image.
+- atom: tech.take-the-trace
+  capability: apply
+  reason: Compare the trace of the averaging projection with that of the individual permutation operators.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Build one independent fixed vector per orbit from the disjoint sets of basis elements.

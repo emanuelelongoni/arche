@@ -1,0 +1,28 @@
+id: grp.actions.kernel-of-left-coset-action
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $H\le G$ and let $G$ act on the left cosets of $H$ by left multiplication. The kernel is $\operatorname{core}_G(H)$, the largest normal subgroup of $G$ contained in $H$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 156
+  last: 166
+references:
+- grp.cosets.coset-space
+- grp.actions.permutation-representation
+- grp.cosets.core
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The group acts on left cosets of H.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel consists of elements fixing every coset.
+- atom: grp.cosets.core
+  capability: read
+  reason: The named core is the maximal normal subgroup contained in H.
+relations:
+- relation: specialises
+  target: grp.actions.coset-action
+  reason: This isolates the kernel calculation for the action already constructed on left cosets.

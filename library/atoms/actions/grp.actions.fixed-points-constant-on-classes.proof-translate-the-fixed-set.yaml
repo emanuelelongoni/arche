@@ -34,7 +34,8 @@ cited_uses:
 - atom: x.grp.actions.actions.15
   citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
     The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
-legacy_target: grp.actions.fixed-points-constant-on-classes
+proves: grp.actions.fixed-points-constant-on-classes
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.conjugacy-class
@@ -47,3 +48,13 @@ annotations:
     computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Undo and redo h on a point to transport its fixing equation between conjugate elements.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Sort the acting group into conjugacy classes.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Replace the group-element sum of fixed-point counts by a classwise sum.

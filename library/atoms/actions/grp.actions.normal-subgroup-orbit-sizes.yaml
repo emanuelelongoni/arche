@@ -1,0 +1,33 @@
+id: grp.actions.normal-subgroup-orbit-sizes
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $G$ act transitively on $X$ and let $N\trianglelefteq G$. The $N$-orbits have the same size, namely $[N:N\cap G_x]$ for any $x\in X$. This size divides $|X|$ when $X$ is finite and divides $|N|$ when $N$ is finite.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 173
+  last: 181
+references:
+- grp.actions.transitive-action
+- grp.cosets.normal-subgroup
+- grp.actions.stabiliser
+- grp.cosets.index
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The ambient action has a single orbit, while N acts by restriction.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup N is required to remain invariant under conjugation by G.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The intersection in the formula is the stabiliser of x restricted to N.
+- atom: grp.cosets.index
+  capability: read
+  reason: The common size is expressed as a subgroup index.
+relations:
+- relation: specialises
+  target: grp.actions.normal-subgroup-orbits-equal-size
+  reason: This isolates the orbit size and divisibility conclusions from the induced action on the set
+    of N-orbits.

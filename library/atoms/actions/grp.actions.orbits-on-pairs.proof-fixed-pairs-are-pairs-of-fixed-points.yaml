@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
 - atom: grp.actions.transitive-action
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
-legacy_target: grp.actions.orbits-on-pairs
+proves: grp.actions.orbits-on-pairs
+scope_review: reconciled
 references:
 - grp.actions.orbit-counting
 - grp.actions.stabiliser
@@ -39,3 +40,17 @@ annotations:
   - '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]], [[grp.actions.stabiliser]].'
   packaging:
   - Direct; part 2 is an explicit bijection between two sets of orbits.
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Count simultaneous fixed pairs by squaring the fixed-point count before averaging.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Move the first member of any ordered pair to the chosen point.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise the elements that fix the first coordinate as the group acting on the second coordinate.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: Use that the acting elements give bijections when proving the complement of the diagonal is
+    preserved.

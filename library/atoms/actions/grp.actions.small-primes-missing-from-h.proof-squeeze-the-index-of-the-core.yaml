@@ -20,7 +20,8 @@ cited_uses:
   citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
 - atom: grp.cosets.lagrange
   citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
-legacy_target: grp.actions.small-primes-missing-from-h
+proves: grp.actions.small-primes-missing-from-h
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.actions.smallest-prime-index
@@ -31,3 +32,13 @@ annotations:
   - Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
   packaging:
   - Direct, with a contradiction inside. The technique is [[tech.squeeze-by-coprime-divisibility]].
+requires:
+- atom: grp.actions.coset-stabiliser-core-factorial-index
+  capability: apply
+  reason: Make the index of the core divide (n−1) factorial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make the same index divide |H|, whose prime factors are too large.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Use normality of the core once the index forces it to equal H.

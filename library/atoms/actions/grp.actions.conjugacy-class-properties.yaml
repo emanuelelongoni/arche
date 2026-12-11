@@ -1,0 +1,28 @@
+id: grp.actions.conjugacy-class-properties
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  In any group, conjugacy is an equivalence relation, and the class of $x$ is $\{gxg^{-1}:g\in G\}$. This class is a singleton exactly when $x\in Z(G)$. All elements of each class have the same finite order or all have infinite order.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 160
+  last: 166
+references:
+- grp.order.equivalence-relation
+- grp.cosets.centre
+- grp.foundations.order-of-element
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The classes are for the asserted equivalence relation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The singleton classes are characterised by central elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order assertion includes finite and infinite element orders.
+relations:
+- relation: specialises
+  target: grp.actions.conjugacy-class
+  reason: This records the assertions about conjugacy classes separately from the definition and notation.

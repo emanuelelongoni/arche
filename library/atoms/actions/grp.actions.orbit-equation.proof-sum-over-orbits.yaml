@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
-legacy_target: grp.actions.orbit-equation
+proves: grp.actions.orbit-equation
+scope_review: reconciled
 references:
 - grp.actions.orbit-representatives
 - grp.actions.orbit-stabiliser
@@ -39,3 +40,16 @@ annotations:
   - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-representatives]].'
   packaging:
   - 'Direct: one finite set, counted orbit by orbit.'
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Partition the finite set into the orbits whose cardinalities are summed.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Identify the size of each orbit with the index of the representative stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Read finite-group divisibility for each orbit size.
+- atom: grp.actions.orbit-representatives
+  capability: apply
+  reason: Choose one point per orbit and recognise the singleton orbits as fixed points.

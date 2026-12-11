@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.number-of-conjugates]], [[grp.actions.conjugation-on-subgroups]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.number-of-conjugates]], [[grp.actions.conjugation-on-subgroups]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.union-of-conjugates
+proves: grp.actions.union-of-conjugates
+scope_review: reconciled
 references:
 - grp.actions.conjugation-on-subgroups
 - grp.actions.number-of-conjugates
@@ -34,3 +35,13 @@ annotations:
   - '[[grp.actions.number-of-conjugates]], [[grp.actions.conjugation-on-subgroups]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count. The same argument is the solution of [[x.grp.actions.orbit-stabiliser.09]].'
+requires:
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: Bound the number of different conjugates of H by its index.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Count each conjugate as a subgroup of the same size as H and separate their shared identity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use the product of the index and subgroup order to express the cardinality bound.

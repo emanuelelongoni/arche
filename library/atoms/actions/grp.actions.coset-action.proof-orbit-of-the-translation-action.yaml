@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $G$ already acts on all of its subsets by left translation; the left cosets of $H$ form the orbit of $H$, and an action restricted to one orbit is a transitive action. Nothing is defined through a representative, so there is nothing to check for well-definedness.
 
-  Let $\mathcal{P}(G)$ be the set of subsets of $G$ and let $G$ act on it by $g \cdot S = gS = \lbrace gs : s \in S \rbrace$; this is an action ([[grp.actions.action-on-subsets]]). For a left coset $aH$, the set $g(aH) = \lbrace gah : h \in H \rbrace$ is the left coset $(ga)H$. So the orbit of the subset $H$ is $\lbrace gH : g \in G \rbrace = G/H$. An orbit is carried to itself by every element, and the action restricted to an orbit is a transitive action ([[grp.actions.decomposition-into-transitive-actions]], parts 1 and 2). So $a \cdot xH = axH$ is a transitive action of $G$ on $G/H$, which gives parts 2 and 3; each $\mu_a$ is then a permutation with inverse $\mu_{a^{-1}}$, because in any action $a$ and $a^{-1}$ act by mutually inverse permutations ([[grp.actions.action]]), which is part 1. Here "$axH$" is a product of an element and a set, computed without choosing $x$: if $xH = yH$ as sets then $a(xH) = a(yH)$ as sets, with no argument needed. For part 4, stay with sets. First, for $y \in G$, $yH = H$ exactly when $y \in H$: if $yH = H$ then $y = ye \in H$, and if $y \in H$ then $yH \subseteq H$ by closure and $H = y(y^{-1}H) \subseteq yH$. Now $g(aH) = aH$ as sets exactly when $a^{-1}gaH = H$, since multiplying a subset on the left by $a^{-1}$ or by $a$ undoes the other; by the first remark this says $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$. (As an aside: an exercise of a later lesson, [[x.grp.actions.subgroups-and-subsets.02]], finds the stabiliser of the subset $aH$ under translation directly; this proof does not rely on it.) $\blacksquare$
+  Let $\mathcal{P}(G)$ be the set of subsets of $G$ and let $G$ act on it by $g \cdot S = gS = \lbrace gs : s \in S \rbrace$; this is an action ([[grp.actions.subset-actions-preserve-size]]). For a left coset $aH$, the set $g(aH) = \lbrace gah : h \in H \rbrace$ is the left coset $(ga)H$. So the orbit of the subset $H$ is $\lbrace gH : g \in G \rbrace = G/H$. An orbit is carried to itself by every element, and the action restricted to an orbit is a transitive action ([[grp.actions.decomposition-into-transitive-actions]], parts 1 and 2). So $a \cdot xH = axH$ is a transitive action of $G$ on $G/H$, which gives parts 2 and 3; each $\mu_a$ is then a permutation with inverse $\mu_{a^{-1}}$, because in any action $a$ and $a^{-1}$ act by mutually inverse permutations ([[grp.actions.action]]), which is part 1. Here "$axH$" is a product of an element and a set, computed without choosing $x$: if $xH = yH$ as sets then $a(xH) = a(yH)$ as sets, with no argument needed. For part 4, stay with sets. First, for $y \in G$, $yH = H$ exactly when $y \in H$: if $yH = H$ then $y = ye \in H$, and if $y \in H$ then $yH \subseteq H$ by closure and $H = y(y^{-1}H) \subseteq yH$. Now $g(aH) = aH$ as sets exactly when $a^{-1}gaH = H$, since multiplying a subset on the left by $a^{-1}$ or by $a$ undoes the other; by the first remark this says $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$. (As an aside: an exercise of a later lesson, [[x.grp.actions.subgroups-and-subsets.02]], finds the stabiliser of the subset $aH$ under translation directly; this proof does not rely on it.) $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 266
@@ -17,7 +17,7 @@ cited_uses:
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.decomposition-into-transitive-actions]],
     [[grp.actions.action]], [[grp.actions.permutation-representation]] (an action is the same as a homomorphism
     to the symmetric group, which turns "this is an action" into part 2).'
-- atom: grp.actions.action-on-subsets
+- atom: grp.actions.subset-actions-preserve-size
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.decomposition-into-transitive-actions]],
     [[grp.actions.action]], [[grp.actions.permutation-representation]] (an action is the same as a homomorphism
     to the symmetric group, which turns "this is an action" into part 2).'
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.decomposition-into-transitive-actions]],
     [[grp.actions.action]], [[grp.actions.permutation-representation]] (an action is the same as a homomorphism
     to the symmetric group, which turns "this is an action" into part 2).'
-legacy_target: grp.actions.coset-action
+proves: grp.actions.left-coset-action-transitive
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.action-on-subsets
@@ -43,3 +44,18 @@ annotations:
     group, which turns "this is an action" into part 2).'
   packaging:
   - 'Direct: restriction of a known action to an orbit.'
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Take left translation on subsets and recognise the left cosets of H as the orbit of the subset
+    H.
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Restrict the subset action to the orbit to obtain a transitive action.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: Use that acting by a and its inverse gives mutually inverse permutations.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use closure of H under products and inverses to show that left multiplication by a member preserves
+    H.

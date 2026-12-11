@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.actions.conjugacy-class
   citation: '[[grp.actions.conjugacy-class]].'
-legacy_target: grp.actions.inverse-of-class-is-class
+proves: grp.actions.inverse-of-class-is-class
+scope_review: reconciled
 references:
 - grp.actions.conjugacy-class
 annotations:
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.actions.conjugacy-class]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the three factors to turn inversion of a conjugate into conjugation of the inverse.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Use the class description by conjugates and the disjointness of different classes.

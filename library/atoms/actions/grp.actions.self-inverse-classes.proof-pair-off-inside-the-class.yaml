@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.self-inverse-classes
+proves: grp.actions.self-inverse-classes
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.inverse-of-class-is-class
@@ -35,3 +36,20 @@ annotations:
   - '[[grp.actions.inverse-of-class-is-class]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
   packaging:
   - Statement 2 direct; Statement 1 by contradiction. Both pair off with an involution ([[tech.pair-off-with-an-involution]]).
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Use double inversion to partition the group and any inversion-invariant subset into pairs and
+    singletons.
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Recognise the nonidentity fixed points of inversion as elements of order two.
+- atom: grp.actions.inverse-of-class-is-class
+  capability: apply
+  reason: Identify the inverse class with the class of the inverse of its representative.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Rule out elements of order two in a finite group of odd order.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Make each conjugacy class size divide the finite group order.

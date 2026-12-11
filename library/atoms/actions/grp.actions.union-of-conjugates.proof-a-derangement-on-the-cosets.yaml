@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
 - atom: grp.actions.orbit-counting
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
-legacy_target: grp.actions.union-of-conjugates
+proves: grp.actions.union-of-conjugates
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.derangement-exists
@@ -40,3 +41,12 @@ annotations:
   - '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
   packaging:
   - 'Direct: an inequality read off an exact count.'
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Use the transitive coset action and identify elements fixing a coset with members of the corresponding
+    conjugate.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Use the total fixing count of |G| and the identity’s contribution to bound how many elements
+    fix a coset.

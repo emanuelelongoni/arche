@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.actions.action
   citation: '[[grp.actions.action]].'
-legacy_target: grp.actions.action-on-subsets
+proves: grp.actions.subset-actions-preserve-size
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.false-right-multiplication-is-a-left-action
@@ -28,3 +29,16 @@ annotations:
   - '[[grp.actions.action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Check that multiplication of acting elements agrees with composition on subsets.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse factors when composing conjugation and right translation through inverses.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Show that left translation is injective on the original subset.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Check when right multiplication can preserve the required order of the acting factors.

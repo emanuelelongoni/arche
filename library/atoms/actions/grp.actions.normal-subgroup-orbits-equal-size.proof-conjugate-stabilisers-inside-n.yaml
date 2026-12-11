@@ -9,7 +9,7 @@ body: |-
 
   Let $x \in X$ and $g \in G$, and put $y = g \cdot x$. The stabiliser of $y$ in $N$ is $N_y = N \cap G_y = N \cap g G_x g^{-1}$, by [[grp.actions.stabilisers-conjugate]]. This equals $g N_x g^{-1}$. If $m \in N \cap g G_x g^{-1}$, write $m = g k g^{-1}$ with $k \in G_x$; then $k = g^{-1} m g$ lies in $N$ because $N$ is normal, so $k \in N_x$. Conversely, for $k \in N_x$ the element $g k g^{-1}$ lies in $N$ by normality and in $g G_x g^{-1}$, so in $N_y$.
 
-  Let $c : N \to N$ be $n \mapsto g n g^{-1}$. It maps $N$ into $N$ by normality, it is a homomorphism, and $n \mapsto g^{-1} n g$ is its inverse, so it is an automorphism of $N$; and $c(N_x) = N_y$. It carries the left coset $n N_x$ onto $c(n) N_y$, so it induces a bijection from the left cosets of $N_x$ in $N$ to the left cosets of $N_y$ in $N$, and $[N : N_x] = [N : N_y]$. By [[grp.actions.orbit-stabiliser-index]] applied to $N$, $|N \cdot x| = [N : N_x]$ and $|N \cdot y| = [N : N_y]$. Every point of $X$ is $g \cdot x$ for some $g$, by transitivity, so every orbit of $N$ has $[N : N_x]$ points. The divisibility claims follow as in Proof A. $\blacksquare$
+  Let $c : N \to N$ be $n \mapsto g n g^{-1}$. It maps $N$ into $N$ by normality, it is a homomorphism, and $n \mapsto g^{-1} n g$ is its inverse, so it is an automorphism of $N$; and $c(N_x) = N_y$. It carries the left coset $n N_x$ onto $c(n) N_y$, so it induces a bijection from the left cosets of $N_x$ in $N$ to the left cosets of $N_y$ in $N$, and $[N : N_x] = [N : N_y]$. By [[grp.actions.orbit-stabiliser-index]] applied to $N$, $|N \cdot x| = [N : N_x]$ and $|N \cdot y| = [N : N_y]$. Every point of $X$ is $g \cdot x$ for some $g$, by transitivity, so every orbit of $N$ has $[N : N_x]$ points. If $X$ is finite, its partition into $N$-orbits shows that the common size divides $|X|$. If $N$ is finite, [[grp.actions.orbit-stabiliser-finite-count]] shows that each orbit size divides $|N|$. $\blacksquare$
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 320
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.actions.normal-subgroup-orbits-equal-size
+proves: grp.actions.normal-subgroup-orbit-sizes
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.actions.stabilisers-conjugate
@@ -31,3 +32,22 @@ annotations:
   - '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Identify the ambient stabiliser at the translated point as a conjugate.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep N invariant under the conjugation that matches its two stabilisers.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Send each stabiliser coset to the corresponding coset under the automorphism.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Turn the bijection of coset spaces into equality between the N-orbit sizes.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum the equal-size N-orbits to obtain divisibility when X is finite.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Obtain divisibility when N is finite.

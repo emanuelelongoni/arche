@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.simple-group-embeds-in-an
+proves: grp.actions.simple-group-embeds-in-an
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -48,3 +49,23 @@ annotations:
   - 'Direct. The technique is [[tech.list-the-possible-kernels]], used twice. The slug of this proof describes
     the second use in other words: $\psi(G) \cap A_n$ is a normal subgroup of $\psi(G)$ of index $1$ or
     $2$, and index $2$ is impossible in a simple group with more than two elements.'
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Use the coset representation whose kernel is the proper core and whose image lies in S_n.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Restrict the kernel of each representation of the simple group to the trivial subgroup or all
+    of G.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Use normality of the kernel of the composite with the sign.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Take the sign of the permutation image as a homomorphism to a two-element group.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Identify even permutations as A_n and use its order n!/2.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Deduce divisibility from the inclusion of the isomorphic image in A_n.

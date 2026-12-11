@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.centraliser
   citation: '[[grp.cosets.centraliser]].'
-legacy_target: grp.actions.self-inverse-classes
+proves: grp.actions.odd-element-orders-no-nontrivial-self-inverse-class
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 annotations:
@@ -27,3 +28,16 @@ annotations:
   - '[[grp.cosets.centraliser]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Rewrite the conjugate of an inverse as the inverse of the conjugate.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use oddness of the conjugating element’s order to express it as a power of its square.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Put the powers of the square in the centraliser.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Use that x has odd order dividing two to conclude that x is the identity.

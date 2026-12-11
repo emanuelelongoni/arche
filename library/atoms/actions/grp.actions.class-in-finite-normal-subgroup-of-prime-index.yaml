@@ -1,0 +1,32 @@
+id: grp.actions.class-in-finite-normal-subgroup-of-prime-index
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $G$ be finite, $H\trianglelefteq G$ have prime index $p$, and $x\in H$. If some element outside $H$ commutes with $x$, then $G=H C_G(x)$, $[C_G(x):C_H(x)]=p$, and the $G$- and $H$-classes of $x$ coincide. Otherwise $C_G(x)=C_H(x)$ and the $G$-class of $x$ is the disjoint union of $p$ equal-sized $H$-classes.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 158
+  last: 163
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.index
+- grp.cosets.centraliser
+- grp.actions.conjugacy-class-properties
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: Its finite index is prime.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The two cases compare centralisers in G and H.
+- atom: grp.actions.conjugacy-class-properties
+  capability: read
+  reason: The conclusion compares the conjugacy classes in the two groups.
+relations:
+- relation: specialises
+  target: grp.actions.class-in-normal-subgroup-of-prime-index
+  reason: This is the finite case of the prime-index splitting theorem.

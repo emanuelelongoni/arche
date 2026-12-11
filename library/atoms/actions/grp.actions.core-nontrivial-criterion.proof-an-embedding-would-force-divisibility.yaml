@@ -23,7 +23,8 @@ cited_uses:
   citation: Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
 - atom: grp.homs.simple-group
   citation: Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
-legacy_target: grp.actions.core-nontrivial-criterion
+proves: grp.actions.core-nontrivial-criterion
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -33,3 +34,16 @@ annotations:
   - Parts 1 and 2 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
   packaging:
   - Contradiction, for the claim $N \ne \lbrace e \rbrace$; the rest is direct.
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Use that the core is normal and contained in H and that the quotient by the core embeds in S_n.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identify G with its quotient by a trivial core.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Conclude that a group embedding in the finite symmetric group has order dividing n factorial.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Use the proper nontrivial normal subgroup to rule out simplicity.

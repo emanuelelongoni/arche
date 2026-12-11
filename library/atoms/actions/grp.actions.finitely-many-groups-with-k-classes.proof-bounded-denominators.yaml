@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.actions.unit-fraction-equation-finite]].'
 - atom: grp.actions.unit-fraction-equation-finite
   citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.actions.unit-fraction-equation-finite]].'
-legacy_target: grp.actions.finitely-many-groups-with-k-classes
+proves: grp.actions.finitely-many-groups-with-k-classes
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.actions.class-size-is-centraliser-index
@@ -36,3 +37,19 @@ annotations:
   - '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.actions.unit-fraction-equation-finite]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Write the whole group order as the sum of its conjugacy class sizes.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Regard each class as an orbit and each centraliser as the corresponding stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Rewrite the class sizes as ratios of the group order to the centraliser orders.
+- atom: grp.actions.unit-fraction-equation-finite
+  capability: apply
+  reason: Bound the identity centraliser order by the largest possible denominator.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Move each group law onto a fixed labelled set to bound the number of multiplication tables.

@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].'
 - atom: grp.actions.orbit-stabiliser
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].'
-legacy_target: grp.actions.fixed-point-congruence
+proves: grp.actions.fixed-point-congruence
+scope_review: reconciled
 references:
 - grp.actions.fixed-points-divisibility
 - grp.actions.orbit-equation
@@ -38,3 +39,11 @@ annotations:
   packaging:
   - Direct. Statement 2 is the case $k = p$ of [[grp.actions.fixed-points-divisibility]], and the argument
     above is the proof of that statement written out again with $p$ for $k$.
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Make each orbit size divide the finite prime-power order of the acting group.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Subtract the fixed-point count and express the difference as a sum of the sizes divisible by
+    p.

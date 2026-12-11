@@ -12,7 +12,17 @@ LP := l -> Product(Reversed(l));
 LComm := function(x, y) return x*y*x^-1*y^-1; end;
 P := function(arg) local a; for a in arg do Print(a); od; Print("\n"); end;
 # finite fp group -> isomorphic perm group
-PG := function(G) return Image(IsomorphismPermGroup(G)); end;
+PermIso := function(G)
+  local iso, gens;
+  iso := IsomorphismPermGroup(G);
+  # GAP may return fail for a presentation of the trivial group.
+  if iso = fail and Size(G) = 1 then
+    gens := GeneratorsOfGroup(G);
+    return GroupHomomorphismByImages(G, Group(()), gens, List(gens, g -> ()));
+  fi;
+  return iso;
+end;
+PG := function(G) return Image(PermIso(G)); end;
 # IdGroups of all quotients of a finite group (the groups that "fit" a template without
 # an order condition), sorted, without repetition
 Quots := function(G) local H;
@@ -183,7 +193,7 @@ G := F/[a^2, b^3, a*b^-2];;
 P("x.grp.free.words-and-relations.04: |<a,b|a^2,b^3,a=b^2>| = ", Size(G), " so no group of order 6: false");
 G := F/[a^2, b^2, LComm(a,b)];;
 P("x.grp.free.words-and-relations.05: quotients of <a,b|a^2,b^2,ab=ba> in which a<>e: ",
-  Ids(Set(Filtered(NormalSubgroups(PG(G)), N -> not (Image(IsomorphismPermGroup(G), G.1) in N)),
+  Ids(Set(Filtered(NormalSubgroups(PG(G)), N -> not (Image(PermIso(G), G.1) in N)),
      N -> IdGroup(PG(G)/N))));
 names := [["A",A],["B",B],["C",C]];;
 P("x.grp.free.words-and-relations.06: namings (a,b,c) with c^2=abc: ",
@@ -787,7 +797,7 @@ P("grp.free.cyclic-and-abelian-presentations: <a|a^n> orders n=1..8: ", List([1.
 P("grp.free.dihedral-presentation: n=1..10: [|<r,s|r^n,s^2,srsr>|, |<u,v|u^2,v^2,(uv)^n>|]: ",
   List([1..10], n -> [Size(DnP(n)), Size(DnP2(n))]));
 P("  order of image of uv in <u,v|u^2,v^2,(uv)^n>, n=1..10: ", List([1..10], function(n) local G, h;
-     G := DnP2(n); h := IsomorphismPermGroup(G); return Order(Image(h, G.1*G.2)); end));
+     G := DnP2(n); h := PermIso(G); return Order(Image(h, G.1*G.2)); end));
 P("  IdGroup equal to D_n (n>=3) for both presentations: ", List([3..10], n -> IdGroup(PG(DnP(n))) = IdGroup(Dn(n)) and IdGroup(PG(DnP2(n))) = IdGroup(Dn(n))),
   " ; sigma, sigma rho satisfy u,v relators, rho,sigma satisfy r,s relators: ",
   ForAll([1..10], n -> IsOne(Sgm(n)^2) and IsOne((Sgm(n)*Rho(n))^2) and IsOne((Sgm(n)*Sgm(n)*Rho(n))^n)
@@ -797,11 +807,11 @@ P("grp.free.quaternion-presentation: |<a,b|a^4,a^2b^-2,bab^-1a>| = ", Size(Q8P),
   " ; |<a,b|a^2=b^2=(ab)^2>| = ", Size(Q8P2), " ", StructureDescription(PG(Q8P2)),
   " ; A,B satisfy relators: ", [IsOne(A^4), A^2 = B^2, IsOne(B*A*B^-1*A), A^2 = (A*B)^2],
   " ; |<A,B>| = ", Size(Group(A,B)), " ; a^i b^j distinct in Q8P: ",
-  Length(Set(List(Cartesian([0..3],[0..1]), ij -> Image(IsomorphismPermGroup(Q8P), Q8P.1^ij[1]*Q8P.2^ij[2])))));
+  Length(Set(List(Cartesian([0..3],[0..1]), ij -> Image(PermIso(Q8P), Q8P.1^ij[1]*Q8P.2^ij[2])))));
 P("grp.free.metacyclic-presentation: sweep m<=10, n<=5, 0<=t<m: |G| = n gcd(m,t^n-1), |a| = d, |b| = n, failures: ",
   Filtered(Cartesian([1..10],[1..5],[0..9]), function(x) local m, n, t, d, G, h;
      m := x[1]; n := x[2]; t := x[3]; if t >= m then return false; fi;
-     d := Gcd(m, t^n - 1); G := Meta(m, n, t); h := IsomorphismPermGroup(G);
+     d := Gcd(m, t^n - 1); G := Meta(m, n, t); h := PermIso(G);
      return not (Size(G) = n*d and Order(Image(h, G.1)) = d and Order(Image(h, G.2)) = n
        and (Size(G) = m*n) = ((t^n - 1) mod m = 0)); end));
 P("grp.free.eg-homs-out-of-a-cyclic-presentation: |Hom(C4,S3)| = ", NHom(CycP(4), S3), " |Hom(C6,S3)| = ", NHom(CycP(6), S3),
@@ -839,7 +849,7 @@ P("grp.free.false-right-orders-of-generators-imply-injective: <a,b|a^2,b^2> abel
   " ; |<u,v|u^2,v^2,(uv)^6>| = ", Size(DnP2(6)), " ; u->sigma, v->sigma rho relators in D3: ",
   [IsOne(Sgm(3)^2), IsOne((Sgm(3)*Rho(3))^2), IsOne((Sgm(3)*Sgm(3)*Rho(3))^6)]);
 G6 := DnP2(6);; h6 := GroupHomomorphismByImages(G6, D3, GeneratorsOfGroup(G6), [Sgm(3), Sgm(3)*Rho(3)]);;
-P("  kernel order ", Size(Kernel(h6)), " ; (uv)^3 in kernel ", (G6.1*G6.2)^3 in Kernel(h6), " ; order uv ", Order(Image(IsomorphismPermGroup(G6), G6.1*G6.2)),
+P("  kernel order ", Size(Kernel(h6)), " ; (uv)^3 in kernel ", (G6.1*G6.2)^3 in Kernel(h6), " ; order uv ", Order(Image(PermIso(G6), G6.1*G6.2)),
   " image order ", Order(Image(h6, G6.1*G6.2)), " ; kernel meets <u>,<v> trivially: ",
   [Size(Intersection(Kernel(h6), Subgroup(G6,[G6.1]))), Size(Intersection(Kernel(h6), Subgroup(G6,[G6.2])))]);
 P("grp.free.false-orders-dividing-the-exponents-suffice: r->(12), s->(13): (13)(12) lesson = ", LP([(1,3),(1,2)]),
@@ -872,7 +882,7 @@ P("x.grp.free.von-dyck.05: (a) rho,sigma satisfy D4 relators ", Ext(DnP(4), [rh,
   " ; (b) D4^ab, Q8^ab: ", AbelianInvariants(DnP(4)), AbelianInvariants(Q8P),
   " ; Hom(D4,C4)=Hom(Q8,C4)? ", [NHom(DnP(4), C4), NHom(Q8P, C4)], " Hom to C2xC4: ", [NHom(DnP(4), DirectProduct(C2,C4)), NHom(Q8P, DirectProduct(C2,C4))]);
 P("x.grp.free.von-dyck.06: n=3..12, |<a,b|a^2,b^2,(ab)^n>| = 2n and |ab| = n: ",
-  ForAll([3..12], n -> Size(DnP2(n)) = 2*n and (function(G) return Order(Image(IsomorphismPermGroup(G), G.1*G.2)) = n; end)(DnP2(n))),
+  ForAll([3..12], n -> Size(DnP2(n)) = 2*n and (function(G) return Order(Image(PermIso(G), G.1*G.2)) = n; end)(DnP2(n))),
   " ; model x->-x, x->1-x on Z/n gives group of order 2n: ", ForAll([3..12], n -> Size(Group(Sgm(n), PermList(List([0..n-1], x -> ((1-x) mod n)+1)))) = 2*n));
 P("x.grp.free.von-dyck.07: (a) exists epi D_n -> D_m iff m|n, for 3<=m,n<=9: ",
   ForAll(Cartesian([3..9],[3..9]), nm -> (NEpi(DnP(nm[1]), Dn(nm[2])) > 0) = (nm[1] mod nm[2] = 0)),
@@ -880,7 +890,7 @@ P("x.grp.free.von-dyck.07: (a) exists epi D_n -> D_m iff m|n, for 3<=m,n<=9: ",
   ForAll(Filtered(Cartesian([3..12],[3..12]), nm -> nm[1] mod nm[2] = 0), nm -> NEpi(DnP(nm[1]), Dn(nm[2])) = nm[2]*Phi(nm[2])),
   " ; |Aut(D_m)| = m phi(m), m=3..10: ", ForAll([3..10], m -> Size(AutomorphismGroup(Dn(m))) = m*Phi(m)));
 G9 := F/[a^8, b^2, b*a*b^-1*a^-2];;
-P("x.grp.free.von-dyck.09: |<a,b|a^8,b^2,bab^-1a^-2>| = ", Size(G9), " a trivial: ", IsOne(Image(IsomorphismPermGroup(G9), G9.1)),
+P("x.grp.free.von-dyck.09: |<a,b|a^8,b^2,bab^-1a^-2>| = ", Size(G9), " a trivial: ", IsOne(Image(PermIso(G9), G9.1)),
   " ; gcd(8,3) = ", Gcd(8,3));
 P("x.grp.free.von-dyck.10: |<a,b|a^3,b^2,(ab)^2>| = ", Size(F/[a^3,b^2,(a*b)^2]), " ", StructureDescription(PG(F/[a^3,b^2,(a*b)^2])),
   " ; alpha beta = (123)(12) lesson = ", LP([(1,2,3),(1,2)]), " ; extends: ", Ext(F/[a^3,b^2,(a*b)^2], [(1,2,3),(1,2)]));

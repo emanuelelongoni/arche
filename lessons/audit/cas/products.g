@@ -603,8 +603,11 @@ ends := Filtered(Cartesian([0..3],[0..3],[0..1],[0..1]), q ->
   ForAll(els, x -> ForAll(els, y -> mk(q[1],q[2],q[3],q[4])([(x[1]+y[1]) mod 4, (x[2]+y[2]) mod 2]) =
      [(mk(q[1],q[2],q[3],q[4])(x)[1] + mk(q[1],q[2],q[3],q[4])(y)[1]) mod 4, (mk(q[1],q[2],q[3],q[4])(x)[2] + mk(q[1],q[2],q[3],q[4])(y)[2]) mod 2])));
 auts := Filtered(ends, q -> Length(Set(List(els, mk(q[1],q[2],q[3],q[4])))) = 8);
-ord := function(q) local f, k, x; f := mk(q[1],q[2],q[3],q[4]); k := 1;
-  while not ForAll(els, x -> Iterated(List([1..k], i -> f), function(acc, g) return g(acc); end, x) = x) do k := k+1; od; return k; end;
+ord := function(q)
+  local f;
+  f := mk(q[1], q[2], q[3], q[4]);
+  return Order(PermList(List(els, x -> Position(els, f(x)))));
+end;
 P("grp.products.eg-aut-of-c4-times-c2", "#endos, #auts [u,beta,gamma,delta], involutions as (u,beta(1),gamma(1))",
   [Length(ends), Length(auts), List(Filtered(auts, q -> ord(q) = 2), q -> [q[1], q[2], q[3]])]);
 P("grp.products.eg-aut-of-c4-times-c2", "Aut(C4xC2) structure", StructureDescription(AutomorphismGroup(AbelianGroup([4,2]))));

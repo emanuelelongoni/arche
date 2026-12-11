@@ -206,7 +206,7 @@ $$b\, a\, b^{-1} = a^t, \quad\text{equivalently}\quad b\, a = a^t\, b .$$
 
 The two forms are equivalent: multiply the first on the right by $b$, or the second on the right by $b^{-1}$. The rule says how to move $b$ from the left of $a$ to its right, and what $a$ turns into on the way. It does not say that $a$ and $b$ commute; they do exactly when $a^t = a$.
 
-*Where it comes from.* Let $N = \langle a \rangle$ be cyclic of order $n$ and $H = \langle b \rangle$ cyclic of order $m$, and let $\varphi : H \to \operatorname{Aut}(N)$ send $b$ to the automorphism $x \mapsto x^t$, which exists exactly when $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, as in the definition of $C_n \rtimes_t C_m$. In $G = N \rtimes_\varphi H$ put $\hat a = (a, e)$ and $\hat b = (e, b)$. By part 5 of [[grp.products.semidirect-structure]], $\hat b\, \hat a\, \hat b^{-1} = (a^t, e) = \hat a^t$: the elements $\hat a$ and $\hat b$ satisfy the commutation rule with exponent $t$. By part 3, every element of $G$ is $\hat a^i \hat b^j$ for exactly one pair $(i, j)$ with $0 \le i < n$ and $0 \le j < m$, since $(a^i, b^j) = (a^i, e)(e, b^j)$. The next two theorems show that the one rule $\hat b \hat a = \hat a^t \hat b$ determines how any two such elements multiply. Which groups have exactly this shape is the subject of [[grp.products.metacyclic-construction]].
+*Where it comes from.* Let $N = \langle a \rangle$ be cyclic of order $n$ and $H = \langle b \rangle$ cyclic of order $m$, and send $b$ to the power map $x \mapsto x^t$. This defines a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ exactly when $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, as in the definition of $C_n \rtimes_t C_m$. In $G = N \rtimes_\varphi H$ put $\hat a = (a, e)$ and $\hat b = (e, b)$. By part 5 of [[grp.products.semidirect-structure]], $\hat b\, \hat a\, \hat b^{-1} = (a^t, e) = \hat a^t$: the elements $\hat a$ and $\hat b$ satisfy the commutation rule with exponent $t$. By part 3, every element of $G$ is $\hat a^i \hat b^j$ for exactly one pair $(i, j)$ with $0 \le i < n$ and $0 \le j < m$, since $(a^i, b^j) = (a^i, e)(e, b^j)$. The next two theorems show that the one rule $\hat b \hat a = \hat a^t \hat b$ determines how any two such elements multiply. Which groups have exactly this shape is the subject of [[grp.products.metacyclic-construction]].
 
 <!-- unit: kind=theorem id=grp.products.commutation-rule-powers check=attacked -->
 **Theorem (moving a power past a power).** Let $a, b$ be elements of a group with $b a b^{-1} = a^t$. Then for every integer $j \ge 0$ and every integer $k$,
@@ -220,7 +220,7 @@ The hypothesis says nothing about $b^{-1} a b$, so $j$ must not be negative here
 
 $$(a^i b^j)(a^k b^l) = a^{\,i + k t^j}\, b^{\,j + l} .$$
 
-So in a group where every element is $a^i b^j$, the product of two elements in that form is again in that form, and the exponents are found by the rule $(i, j)(k, l) = (i + k t^j,\ j + l)$, the same rule as the multiplication of $C_n \rtimes_t C_m$.
+The product of two elements in this form, with $j \ge 0$ in the first factor, is again in this form, with exponents given by the rule $(i, j)(k, l) = (i + k t^j,\ j + l)$, the same rule as the multiplication of $C_n \rtimes_t C_m$.
 
 <!-- unit: kind=theorem id=grp.products.semidirect-direct-iff-trivial-action check=attacked -->
 **Theorem (when the product is direct).** For $G = N \rtimes_\varphi H$ the following are equivalent.
@@ -531,7 +531,7 @@ Take $\alpha : V \to A_4$ the inclusion and $\beta$ as above. Condition $(\ast)$
 
 *Witness.* In $C_3 \rtimes_{-1} C_2$ the element $(1, 1)$ has coordinates of orders $3$ and $2$, but $(1, 1)(1, 1) = (1 - 1,\ 0) = (0, 0)$, so its order is $2$, not $6$.
 
-*Where the argument fails.* $(n, h) = (n, e)(e, h)$, and the order of a product is the least common multiple of the orders only when the factors commute. Here $(e, h)$ and $(n, e)$ commute only if $\varphi_h(n) = n$. The correct power is given by [[grp.products.semidirect-inverse-and-powers]].
+*Where the argument fails.* $(n, h) = (n, e)(e, h)$. The least-common-multiple argument for direct products uses commuting coordinate factors with trivial intersection. Here $(e, h)$ and $(n, e)$ commute exactly when $\varphi_h(n) = n$. The correct power is given by [[grp.products.semidirect-inverse-and-powers]].
 
 <!-- unit: kind=false-statement id=grp.products.false-semidirect-symmetric check=attacked,script -->
 **False: "$N$ and $H$ play symmetric roles: if a non-direct $N \rtimes H$ exists, so does a non-direct $H \rtimes N$."**
@@ -664,7 +664,7 @@ Powers are computed coordinate by coordinate in a direct product, not in a semid
 
 **Techniques.** None from the registry. The wrong step is found by computing the power it claims to compute.
 
-**Where else.** The false statement [[grp.products.false-semidirect-powers-coordinatewise]]; the correct use of least common multiples needs commuting factors ([[tech.compute-order-as-lcm]], [[grp.foundations.order-of-commuting-product]]).
+**Where else.** The false statement [[grp.products.false-semidirect-powers-coordinatewise]]; for these coordinate factors, commuting is sufficient for the least-common-multiple formula ([[tech.compute-order-as-lcm]], [[grp.foundations.order-of-commuting-product]]).
 
 </details>
 

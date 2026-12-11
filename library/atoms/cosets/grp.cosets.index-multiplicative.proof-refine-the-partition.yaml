@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.order.axiom-of-choice
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.transversal]], [[grp.cosets.index]],
     and for infinitely many cosets [[grp.order.axiom-of-choice]].'
-legacy_target: grp.cosets.index-multiplicative
+proves: grp.cosets.index-multiplicative
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -56,3 +57,13 @@ annotations:
     and for infinitely many cosets [[grp.order.axiom-of-choice]].'
   packaging:
   - 'Direct: an explicit bijection; statement 2 by induction on the length of the tower.'
+requires:
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: Selects a representative for each outer coset.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Supplies a simultaneous selection when there are infinitely many outer cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Tests equality in the inner coset coordinate and recovers injectivity.

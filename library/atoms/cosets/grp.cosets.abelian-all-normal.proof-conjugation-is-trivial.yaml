@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
-legacy_target: grp.cosets.abelian-all-normal
+proves: grp.cosets.abelian-all-normal
+scope_review: reconciled
 references:
 - grp.cosets.class-of-central-element
 - grp.cosets.normal-subgroup
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Tests normality by conjugating elements of the subgroup.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Conjugation fixes each central element individually.

@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
     proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
-legacy_target: grp.pgroups.counting-subgroups
+proves: grp.pgroups.counting-subgroups
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.pgroups.counting-normal-subgroups
@@ -37,3 +38,10 @@ annotations:
     [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
   packaging:
   - Direct, given the theorem on normal subgroups, which is proved by induction on $n$.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The conjugation action on fixed-order subgroups leaves precisely the normal subgroups fixed.
+- atom: grp.pgroups.counting-normal-subgroups
+  capability: apply
+  reason: The number of fixed points is congruent to one modulo p.

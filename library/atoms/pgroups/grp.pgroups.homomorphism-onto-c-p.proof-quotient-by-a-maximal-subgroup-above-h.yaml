@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
 - atom: grp.pgroups.maximal-subgroups
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.homomorphism-onto-c-p
+proves: grp.pgroups.homomorphism-onto-c-p
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.maximal-subgroups
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A maximal subgroup containing H is normal and has cyclic quotient of order p.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient map is onto with that maximal subgroup as its kernel.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A cyclic quotient of order p is isomorphic to the stated cyclic group.

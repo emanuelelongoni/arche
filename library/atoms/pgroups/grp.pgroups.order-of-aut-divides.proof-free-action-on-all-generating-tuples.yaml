@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.pgroups.elementary-abelian-automorphisms
   citation: '[[grp.pgroups.burnside-basis]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.homs.determined-on-generators]],
     [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.pgroups.order-of-aut-divides
+proves: grp.pgroups.order-of-aut-divides
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.homs.determined-on-generators
@@ -42,3 +43,17 @@ annotations:
     [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - Direct count ([[tech.act-freely-and-divide]]).
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Generating tuples of minimum length are exactly the lifts of ordered bases of the Frattini quotient.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: The number of ordered bases is the order of the corresponding invertible matrix group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Only the identity automorphism fixes a generating tuple.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The free action makes every orbit have the size of the automorphism group and equality is equivalent
+    to transitivity.

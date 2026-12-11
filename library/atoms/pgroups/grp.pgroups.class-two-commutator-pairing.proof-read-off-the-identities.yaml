@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.pgroups.class-two-commutator-pairing
+proves: grp.pgroups.class-two-commutator-pairing
+scope_review: reconciled
 references:
 - grp.pgroups.class-two-identities
 - grp.pgroups.elementary-abelian
@@ -30,3 +31,15 @@ annotations:
   - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - 'Direct. No second proof with a different idea is known to us: the theorem is a rereading of the identities.'
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Central commutator identities make the pairing independent of coset representatives, bilinear
+    and alternating.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The values of the pairing are all commutators, which generate the derived subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: When the quotient is killed by p, additivity of the pairing gives linearity over the field of
+    p elements.

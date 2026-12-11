@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.homs.correspondence
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.abelian-subgroups-of-every-order
+proves: grp.pgroups.abelian-subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -36,3 +37,16 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
   packaging:
   - Induction on $a$.
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking a power of an element of nontrivial prime-power order gives an element of order p.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The cyclic subgroup on that element is normal and the quotient is a smaller abelian p-group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A subgroup from the quotient has a preimage containing the cyclic kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Pulling the subgroup back multiplies its order by p.

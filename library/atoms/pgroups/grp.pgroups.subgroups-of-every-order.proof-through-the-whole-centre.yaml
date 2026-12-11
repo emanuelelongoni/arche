@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.pgroups.abelian-subgroups-of-every-order]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.subgroups-of-every-order
+proves: grp.pgroups.subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.quotient-group
@@ -47,3 +48,17 @@ annotations:
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
   packaging:
   - Strong induction on $n$, with two cases.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre is nontrivial so quotienting by it decreases the group order.
+- atom: grp.pgroups.abelian-subgroups-of-every-order
+  capability: apply
+  reason: The centre is abelian and contains subgroups of all its prime-power orders.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by the centre is a smaller p-group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling back a normal subgroup of the quotient gives a normal subgroup of the requested larger
+    order.

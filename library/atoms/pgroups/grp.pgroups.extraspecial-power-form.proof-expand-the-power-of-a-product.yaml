@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.pgroups.p-th-power-map-class-two
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.extraspecial-central-product-decomposition]],
     [[grp.pgroups.extraspecial-symplectic-form]].'
-legacy_target: grp.pgroups.extraspecial-power-form
+proves: grp.pgroups.extraspecial-power-form
+scope_review: reconciled
 references:
 - grp.pgroups.class-two-identities
 - grp.pgroups.extraspecial-central-product-decomposition
@@ -53,3 +54,16 @@ annotations:
     [[grp.pgroups.extraspecial-symplectic-form]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The central commutator correction of a product is trivial for odd p and gives the polarization
+    term for p equal to two.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: apply
+  reason: The symplectic pairs give independent planes and commute across different planes, so the power
+    form is computed plane by plane.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The alternating pairing gives the cross term for the quadratic power form in characteristic
+    two.

@@ -77,7 +77,8 @@ cited_uses:
     the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
     [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
     [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
-legacy_target: grp.pgroups.non-abelian-order-p-cubed-odd
+proves: grp.pgroups.non-abelian-order-p-cubed-odd
+scope_review: reconciled
 references:
 - grp.cosets.fermat-euler
 - grp.foundations.order-of-power
@@ -98,3 +99,27 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
   packaging:
   - A case split on the exponent; direct in each case.
+requires:
+- atom: grp.pgroups.omega-of-order-p-cubed
+  capability: apply
+  reason: The kernel of the p-th power map is the whole group or an elementary abelian subgroup of order
+    p squared.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The derived subgroup equals the centre of order p, and a noncentral element has centraliser
+    of order p squared.
+- atom: grp.pgroups.heisenberg-recognition
+  capability: apply
+  reason: Noncommuting elements of order p with their nontrivial central commutator give the Heisenberg
+    model.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: apply
+  reason: A pair of the required orders with the normalized action on the cyclic subgroup gives the semidirect
+    product model.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Conjugation on the cyclic subgroup of order p squared is given by a unit modulo p squared.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: An action of p-power order is trivial on the residue modulo p, so the exponent has the form
+    one plus a multiple of p.

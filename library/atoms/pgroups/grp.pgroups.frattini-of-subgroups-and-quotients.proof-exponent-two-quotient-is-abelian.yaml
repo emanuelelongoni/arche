@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
-legacy_target: grp.pgroups.frattini-of-subgroups-and-quotients
+proves: grp.pgroups.frattini-equals-squares
+scope_review: reconciled
 references:
 - grp.foundations.exponent-two-abelian
 - grp.pgroups.frattini-of-p-group
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.foundations.exponent-two-abelian]], [[grp.solvable.derived-subgroup]], [[grp.pgroups.frattini-of-p-group]].'
   packaging:
   - Direct, through a quotient.
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The Frattini subgroup is the product of the square subgroup and the commutator subgroup.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The quotient by the square subgroup is abelian because each of its elements squares to the identity.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The commutator subgroup lies in the square subgroup because the quotient by squares is abelian.

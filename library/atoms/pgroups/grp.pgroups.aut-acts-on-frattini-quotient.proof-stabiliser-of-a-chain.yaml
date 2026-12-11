@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Divide $G$ by a characteristic subgroup $N$ that is central, of exponent $p$ and inside $\Phi$. An automorphism in $K$ induces one of $G/N$ of the same kind. Those that induce the identity on $G/N$ multiply each $g$ by an element of $N$ that depends on $g$ through a homomorphism $G \to N$; there are at most $\lvert N \rvert^d$ of those. Repeating this until the quotient has trivial Frattini subgroup gives a chain of subgroups of $G$, one layer at a time, and bounds $K$ by the product of the layers' contributions.
 
-  Parts 1 and 3, and the first sentence of part 2, are proved as in Proof A; they do not involve the bound. Write $K(G)$ for the kernel $K$ of the group $G$. We prove, by induction on $n$, that $\lvert K(G) \rvert$ divides $p^{d(n-d)}$ for every $p$-group $G$ of order $p^n$ with $d = d(G)$.
+  Write $K(G)$ for the kernel $K$ of the group $G$. We prove, by induction on $n$, that $\lvert K(G) \rvert$ divides $p^{d(n-d)}$ for every $p$-group $G$ of order $p^n$ with $d = d(G)$.
 
   *If $\Phi(G)$ is trivial* (this includes $n = 0$), then $\alpha \in K(G)$ means $\alpha(x) \in x\lbrace e \rbrace$ for all $x$, so $K(G)$ is trivial and its order $1$ divides everything.
 
@@ -75,7 +75,8 @@ cited_uses:
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.frattini-of-subgroups-and-quotients]],
     [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.characteristic-subgroup]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.aut-acts-on-frattini-quotient
+proves: grp.pgroups.frattini-automorphism-kernel-bound
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.characteristic-subgroup
@@ -95,3 +96,26 @@ annotations:
   packaging:
   - Induction on the order of $G$ ([[tech.induct-on-the-order]]), through the quotient by a characteristic
     subgroup.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The nontrivial normal Frattini subgroup meets the centre nontrivially, supplying a characteristic
+    elementary abelian layer.
+- atom: grp.pgroups.frattini-of-subgroups-and-quotients
+  capability: apply
+  reason: The Frattini subgroup modulo that layer is the Frattini subgroup of the quotient.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Quotienting by a subgroup inside Frattini does not change the minimal generator count.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Central twists in the elementary abelian subgroup form a finite group of homomorphisms whose
+    order is a power of p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient action separates the order of the kernel into the order of twists and the order
+    of the induced image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup of possible twists and the induced image have orders dividing their respective
+    ambient groups.

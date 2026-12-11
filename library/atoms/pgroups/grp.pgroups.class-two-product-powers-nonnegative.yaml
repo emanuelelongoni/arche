@@ -1,0 +1,19 @@
+id: grp.pgroups.class-two-product-powers-nonnegative
+kind: statement
+cluster: pgroups
+status: draft
+body: If all commutators in $G$ are central, then $(xy)^m=x^m y^m [y,x]^{m(m-1)/2}$ for every $x,y\in
+  G$ and integer $m\ge 0$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 139
+  last: 148
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.class-two-identities
+  reason: The word-sorting argument counts swaps in a word with a nonnegative number of factors.
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The commutator tracks the difference between the two orders of multiplication.

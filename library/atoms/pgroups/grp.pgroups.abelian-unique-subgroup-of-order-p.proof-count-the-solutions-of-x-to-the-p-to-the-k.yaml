@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.abelian-unique-subgroup-of-order-p
+proves: grp.pgroups.abelian-unique-subgroup-of-order-p
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -39,3 +40,11 @@ relations:
   target: grp.abelian.finite-subgroup-of-field-cyclic
   reason: Both bound the number of solutions of x^d = e by d and conclude that some element has order
     equal to the order of the group.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each element not of full group order is killed by the next smaller power of p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the power map on each layer has order at most p, so the layer sizes grow by at
+    most a factor of p.

@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.pgroups.centre-nontrivial]], [[grp.cosets.quotient-group]],
     [[grp.cosets.quotient-by-centre-cyclic]]. It does not use [[grp.pgroups.centre-index-at-least-p-squared]],
     whose case $n = 2$ is this theorem.'
-legacy_target: grp.pgroups.order-p-squared
+proves: grp.pgroups.order-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.lagrange
@@ -56,3 +57,13 @@ annotations:
     whose case $n = 2$ is this theorem.'
   packaging:
   - A case split on $\lvert Z(G) \rvert$, with the middle case refuted by contradiction.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre has at least p elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A proper centre would have order p, so its quotient would have prime order and be cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre implies the group is abelian, contradicting a proper centre.

@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of part 2: sum a geometric series in the exponent.**
+  **Proof of the power formula by summing a geometric series in the exponent.**
 
   *Idea.* The power formula of the normal-form theorem holds for every action $x \mapsto x^r$; for $r = 1 + p^{n-2}$ the series $1 + \rho + \cdots + \rho^{p-1}$ can be summed.
 
@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.cyclic-index-p-normal-form
   citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 5).'
-legacy_target: grp.pgroups.modular-group-properties
+proves: grp.pgroups.modular-group-power-formula
+scope_review: reconciled
 references:
 - grp.pgroups.cyclic-index-p-normal-form
 annotations:
@@ -29,3 +30,8 @@ annotations:
   - '[[grp.pgroups.cyclic-index-p-normal-form]] (part 5).'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The normal-form power formula reduces the answer to an exponent obtained by summing a finite
+    geometric series.

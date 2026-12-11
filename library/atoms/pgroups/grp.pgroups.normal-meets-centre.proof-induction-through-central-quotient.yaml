@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.normal-meets-centre
+proves: grp.pgroups.normal-meets-centre
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -56,3 +57,19 @@ relations:
   target: grp.pgroups.centre-nontrivial
   reason: The proof needs a central element of order p in every non-trivial p-group, including the quotients
     met in the induction.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A nontrivial central element provides a central cyclic subgroup of order p after taking a power.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The appropriate power of a nonidentity element of prime-power order has order p.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Subgroup orders are powers of p, and the quotient by the selected subgroup is strictly smaller.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient permits a lift of a central element whose commutators lie in the kernel.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The image of N under the quotient remains normal.

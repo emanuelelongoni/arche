@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.normal-of-order-p-central
+proves: grp.pgroups.normal-of-order-p-central
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.normal-meets-centre
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The intersection of N with the centre is nontrivial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A nontrivial subgroup of a subgroup of prime order equals that subgroup.

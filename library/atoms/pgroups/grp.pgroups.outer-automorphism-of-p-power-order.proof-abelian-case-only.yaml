@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.automorphism-of-order-p
   citation: '[[grp.pgroups.automorphism-of-order-p]].'
-legacy_target: grp.pgroups.outer-automorphism-of-p-power-order
+proves: grp.pgroups.abelian-outer-automorphism-of-order-p
+scope_review: reconciled
 references:
 - grp.pgroups.automorphism-of-order-p
 annotations:
@@ -25,3 +26,10 @@ annotations:
   - '[[grp.pgroups.automorphism-of-order-p]].'
   packaging:
   - Direct, for one of the two cases of the statement.
+requires:
+- atom: grp.pgroups.automorphism-of-order-p-exists
+  capability: apply
+  reason: Every finite p-group of order at least p squared has an automorphism of order p.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Every inner automorphism of an abelian group is the identity.

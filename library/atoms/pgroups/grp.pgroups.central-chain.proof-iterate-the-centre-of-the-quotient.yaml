@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.central-chain
+proves: grp.pgroups.central-chain
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.correspondence
@@ -34,3 +35,13 @@ annotations:
   - '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
   packaging:
   - Iteration (an induction on $i$ that builds the chain from the bottom).
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Each nontrivial quotient along the chain has a nontrivial centre.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The centre of that quotient contains an element of order p obtained by taking a power.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling the central cyclic subgroup back produces the next normal subgroup in the chain.

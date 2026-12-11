@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-automorphisms]],
     [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.pgroups.elementary-abelian-complements
+proves: grp.pgroups.elementary-abelian-complements
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.pgroups.elementary-abelian-automorphisms
@@ -39,3 +40,16 @@ annotations:
     [[grp.products.internal-direct-product]], [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: A subgroup is a subspace, and a linear automorphism is a group automorphism.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The spanning sets coming from the two parts of the basis give complementary subgroups.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: An automorphism can send a nonzero vector in the subgroup to a vector outside it.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: A subgroup moved by an automorphism is not characteristic.

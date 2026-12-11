@@ -65,7 +65,8 @@ cited_uses:
   citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 3 and 6), [[grp.pgroups.dihedral-quaternion-semidihedral]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
     [[grp.cosets.index-two-normal]].'
-legacy_target: grp.pgroups.generalised-quaternion-properties
+proves: grp.pgroups.generalised-quaternion-properties
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.index-two-normal
@@ -84,3 +85,24 @@ annotations:
   - 'Direct, by the normal form ([[tech.rewrite-to-a-normal-form]]). Only one idea is offered for this
     theorem: the facts are read off from the two relations, and a second proof would be the same computation
     in a model, for instance in the quaternions ([[grp.pgroups.eg-finite-2-subgroups-of-the-quaternions]]).'
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: Normal forms give the cosets and classify smaller quaternion and dihedral quotients from their
+    data.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: The quaternion and dihedral model data identify the subgroup and quotient types.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Every subgroup of the cyclic subgroup is determined by the divisor specifying its generator.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each subgroup of index two is normal, completing the normal subgroup list.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: A quotient of order four with two different involutions is elementary abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Any nontrivial subgroup of the quaternion group has an involution, which must be the unique
+    one.

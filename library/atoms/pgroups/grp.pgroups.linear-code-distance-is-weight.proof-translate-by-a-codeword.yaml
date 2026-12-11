@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
 - atom: grp.zoo.binary-words-hamming-weight
   citation: '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
-legacy_target: grp.pgroups.linear-code-distance-is-weight
+proves: grp.pgroups.linear-code-distance-is-weight
+scope_review: reconciled
 references:
 - grp.pgroups.linear-code
 - grp.zoo.binary-words-hamming-weight
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.zoo.binary-words-hamming-weight]], [[grp.pgroups.linear-code]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.linear-code
+  capability: apply
+  reason: The sum of two codewords is a codeword, and translating by a codeword preserves the code.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The Hamming distance of two binary words is the weight of their sum.

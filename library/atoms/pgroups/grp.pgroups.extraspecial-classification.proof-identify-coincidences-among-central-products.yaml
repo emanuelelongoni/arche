@@ -88,7 +88,8 @@ cited_uses:
   citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.extraspecial-normal-form]],
     [[grp.pgroups.central-product-of-extraspecial-groups]], [[grp.pgroups.central-product]], [[grp.pgroups.class-two-identities]],
     [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
-legacy_target: grp.pgroups.extraspecial-classification
+proves: grp.pgroups.extraspecial-central-product-models
+scope_review: reconciled
 references:
 - grp.pgroups.central-product
 - grp.pgroups.central-product-of-extraspecial-groups
@@ -105,3 +106,32 @@ annotations:
     [[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-shape]].'
   packaging:
   - 'Direct: existence by induction on $n$; completeness by reducing the data of a symplectic family.'
+requires:
+- atom: grp.pgroups.central-product-of-extraspecial-groups
+  capability: apply
+  reason: The iterated central products over the common centre are extraspecial and have the expected
+    orders.
+- atom: grp.pgroups.central-product-factor-properties
+  capability: apply
+  reason: The factors embed, commute with one another, and identify their centres under the chosen gluing.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: apply
+  reason: Every extraspecial group is a central product of its pair subgroups of order p cubed.
+- atom: grp.pgroups.extraspecial-normal-form
+  capability: apply
+  reason: Two symplectic families with the same power data give isomorphic groups.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The nonabelian groups of order p cubed are extraspecial and have central p-th powers.
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: For odd p, p-th powers are a homomorphism, so a change of generators can remove the unwanted
+    power data.
+- atom: grp.pgroups.omega-of-order-p-cubed
+  capability: apply
+  reason: In the odd case a nontrivial p-th power homomorphism gives the desired order-p generator in
+    a suitable pair.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Central commutator and power rules verify that changing two pairs preserves the symplectic coordinate
+    conditions.

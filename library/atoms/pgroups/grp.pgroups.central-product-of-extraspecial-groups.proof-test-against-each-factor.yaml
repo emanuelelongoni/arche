@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
 - atom: grp.pgroups.frattini-of-p-group
   citation: '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
-legacy_target: grp.pgroups.central-product-of-extraspecial-groups
+proves: grp.pgroups.central-product-of-extraspecial-groups
+scope_review: reconciled
 references:
 - grp.pgroups.central-product
 - grp.pgroups.frattini-of-p-group
@@ -38,3 +39,10 @@ annotations:
   - '[[grp.pgroups.central-product]], [[grp.pgroups.frattini-of-p-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.central-product-factor-properties
+  capability: apply
+  reason: The commuting factors generate the whole group with exactly their common centre as intersection.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The derived subgroup and subgroup of p-th powers determine the Frattini subgroup of the product.

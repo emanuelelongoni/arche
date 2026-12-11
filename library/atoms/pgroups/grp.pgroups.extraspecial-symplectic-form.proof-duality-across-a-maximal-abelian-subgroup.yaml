@@ -7,8 +7,6 @@ body: |-
 
   *Idea.* Take an abelian subgroup $A$ that is as large as possible. Commutation pairs $G/A$ with $A/Z$, and each of the two embeds in the group of homomorphisms from the other to $Z$. A vector space and its space of functionals have the same size, so $|G/A| = |A/Z|$.
 
-  This proof does not use the form $f$, parts 1 and 3, or Proof A.
-
   Let $A$ be an abelian subgroup of $G$ such that no abelian subgroup contains it strictly; one exists because $G$ is finite. Put $Z = Z(G)$.
 
   *Step 1: $Z \le A$ and $C_G(A) = A$.* If $g \in C_G(A)$, then $\langle A, g \rangle$ is abelian, since its generators commute with one another; by maximality $g \in A$. So $C_G(A) \le A$, and $A \le C_G(A)$ because $A$ is abelian. Also $Z \le C_G(A) = A$.
@@ -33,7 +31,8 @@ cited_uses:
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.extraspecial-symplectic-form
+proves: grp.pgroups.extraspecial-order-and-maximal-abelian-size
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.class-two-identities
@@ -44,3 +43,17 @@ annotations:
   - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; two inequalities that force an equality.
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The product commutator identities make every pairing against a fixed element a homomorphism.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Both quotients are vector spaces, so the sets of homomorphisms to a group of order p have the
+    same size as their respective domains.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The entire central quotient is elementary abelian, and so are its subgroups and quotients.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Kernels of the two pairing maps identify the mutually embedded quotients.

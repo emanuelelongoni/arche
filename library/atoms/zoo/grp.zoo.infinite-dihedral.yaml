@@ -1,0 +1,23 @@
+id: grp.zoo.infinite-dihedral
+kind: object
+cluster: zoo
+status: draft
+body: The infinite dihedral group D∞ consists of the maps x ↦ εx + b on the integers, with ε ∈ {1,−1}
+  and b ∈ ℤ, under composition. Composing (ε,b) after (δ,c) gives (εδ,b+εc). The identity is (1,0) and
+  the inverse of (ε,b) is (ε,−εb). Distinct translations x ↦ x+b give infinitely many elements.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 294
+  last: 305
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group operation is composition of bijections of the integers.
+relations:
+- relation: example-of
+  target: grp.foundations.group
+  reason: The displayed maps are closed under composition and inversion and include the identity.
+- relation: illuminates
+  target: grp.free.infinite-dihedral-presentation
+  reason: The translations and reflections realise both presentations concretely.

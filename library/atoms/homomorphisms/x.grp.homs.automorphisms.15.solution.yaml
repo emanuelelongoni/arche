@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (a) True. (b) False. (c) False.
 
-  (a) If $x \mapsto x^2$ is an automorphism, it is an endomorphism, so $G$ is abelian ([[grp.homs.inversion-automorphism]], part 2). It is injective, so $x^2 = e$ only for $x = e$, so $G$ has no element of order $2$, and $|G|$ is odd ([[grp.foundations.even-order-involution]]). Conversely, if $G$ is abelian the map is an endomorphism; if $|G|$ is odd, no element has order $2$, since the order of an element divides $|G|$ ([[grp.cosets.order-of-element-divides]]); so the kernel is trivial and the map is injective, hence bijective because $G$ is finite.
+  (a) If $x \mapsto x^2$ is an automorphism, it is an endomorphism, so $G$ is abelian ([[grp.homs.inversion-automorphism]], part 2). It is injective, so $x^2 = e$ only for $x = e$, so $G$ has no element of order $2$, and $|G|$ is odd ([[grp.foundations.even-order-has-involution]]). Conversely, if $G$ is abelian the map is an endomorphism; if $|G|$ is odd, no element has order $2$, since the order of an element divides $|G|$ ([[grp.cosets.order-of-element-divides]]); so the kernel is trivial and the map is injective, hence bijective because $G$ is finite.
 
   (b) Let $H$ be the set of triples $(a, b, c)$ of integers modulo $3$ with product $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. This is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$, written in coordinates. It is not abelian: $(1,0,0)(0,1,0) = (1,1,1)$ but $(0,1,0)(1,0,0) = (1,1,0)$. Squaring gives $(a,b,c)^2 = (2a, 2b, 2c + ab)$ and then $(a,b,c)^3 = (3a, 3b, 3c + ab + 2ab) = (0,0,0)$. So $x \mapsto x^3$ is the map sending everything to $e$, which is an endomorphism.
 
@@ -25,7 +25,7 @@ techniques:
 references:
 - grp.cosets.order-of-element-divides
 - grp.foundations.cube-law
-- grp.foundations.even-order-involution
+- grp.foundations.even-order-has-involution
 - grp.homs.fixed-point-free-automorphism
 - grp.homs.inversion-automorphism
 - grp.zoo.heisenberg-p

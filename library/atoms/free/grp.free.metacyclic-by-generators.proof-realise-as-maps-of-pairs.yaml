@@ -23,7 +23,7 @@ body: |-
 
   $$\alpha(x, y) = (x + 1,\ y), \qquad \beta(x, y) = (t x,\ y + 1).$$
 
-  Both are bijections, with inverses $(x, y) \mapsto (x - 1, y)$ and $(x, y) \mapsto (t^{n-1} x, y - 1)$, so both lie in the group of all bijections of $X$ under composition ([[grp.foundations.symmetric-group-of-set]]). Now $\alpha^k(x, y) = (x + k, y)$ for every integer $k$, so $\alpha^m$ is the identity. By induction $\beta^j(x, y) = (t^j x, y + j)$, so $\beta^n(x, y) = (t^n x, y + n) = (x, y)$. And
+  Both are bijections, with inverses $(x, y) \mapsto (x - 1, y)$ and $(x, y) \mapsto (t^{n-1} x, y - 1)$, so both lie in the group of all bijections of $X$ under composition ([[grp.permutations.symmetric-group]]). Now $\alpha^k(x, y) = (x + k, y)$ for every integer $k$, so $\alpha^m$ is the identity. By induction $\beta^j(x, y) = (t^j x, y + j)$, so $\beta^n(x, y) = (t^n x, y + n) = (x, y)$. And
 
   $$\beta \alpha \beta^{-1}(x, y) = \beta\alpha(t^{n-1}x,\ y - 1) = \beta(t^{n-1}x + 1,\ y - 1) = (t^n x + t,\ y) = (x + t,\ y) = \alpha^t(x, y).$$
 
@@ -39,29 +39,29 @@ source:
 cited_uses:
 - atom: grp.foundations.conjugate-power
   citation: '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
-- atom: grp.foundations.symmetric-group-of-set
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
+- atom: grp.permutations.symmetric-group
   citation: '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
 - atom: grp.free.model-gives-lower-bound
   citation: '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
 - atom: grp.free.normal-forms-bound-order
   citation: '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
 legacy_target: grp.free.metacyclic-by-generators
 references:
 - grp.foundations.conjugate-power
 - grp.foundations.order-of-element
-- grp.foundations.symmetric-group-of-set
+- grp.permutations.symmetric-group
 - grp.free.model-gives-lower-bound
 - grp.free.normal-forms-bound-order
 annotations:
   uses_note:
   - '[[grp.free.normal-forms-bound-order]], [[grp.free.model-gives-lower-bound]], [[grp.foundations.conjugate-power]],
-    [[grp.foundations.order-of-element]], [[grp.foundations.symmetric-group-of-set]].'
+    [[grp.foundations.order-of-element]], [[grp.permutations.symmetric-group]].'
   packaging:
   - Direct. Statement 1 by counting normal forms; existence by construction; uniqueness by comparing sizes.

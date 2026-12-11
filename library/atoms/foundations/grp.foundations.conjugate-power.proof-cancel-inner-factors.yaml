@@ -1,0 +1,25 @@
+id: grp.foundations.conjugate-power.proof-cancel-inner-factors
+kind: proof
+cluster: foundations
+status: draft
+body: For k = 0 both sides are the identity. Multiplying xgᵏx⁻¹ by xgx⁻¹ cancels the middle x⁻¹x and gives
+  xgᵏ⁺¹x⁻¹. Induction proves the identity for nonnegative integers. Taking inverses of the identity for
+  a positive exponent gives the corresponding negative exponent, since the inverse of xgᵏx⁻¹ is xg⁻ᵏx⁻¹.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 236
+  last: 255
+references: []
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverses the three factors upon inversion.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Interprets negative powers as inverses of positive powers.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.order-of-conjugate.proof-conjugate-the-powers
+  reason: This induction and inversion argument is the first part of the proof comparing element orders.
+proves: grp.foundations.conjugate-power
+scope_review: reconciled

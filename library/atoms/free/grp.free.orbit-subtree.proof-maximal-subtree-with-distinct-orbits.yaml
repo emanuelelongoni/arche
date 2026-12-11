@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
 - atom: grp.order.zorn
   citation: '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
-legacy_target: grp.free.orbit-subtree
+proves: grp.free.orbit-subtree
+scope_review: reconciled
 references:
 - grp.actions.orbit
 - grp.free.free-action-on-a-tree
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
   packaging:
   - A maximal object by Zorn's lemma, then a contradiction with maximality.
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: Use graph automorphisms to translate an edge into a position where it extends the subtree.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Take the union of the orbits meeting the subtree and compare candidate vertices by their orbits.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Use unions of chains as upper bounds for the subtrees containing the base vertex with distinct
+    orbits.

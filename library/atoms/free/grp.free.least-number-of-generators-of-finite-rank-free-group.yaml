@@ -1,0 +1,25 @@
+id: grp.free.least-number-of-generators-of-finite-rank-free-group
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For each integer $n\ge0$, the least size of a generating set for $F_n$ is $n$.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 170
+  last: 175
+references:
+- grp.free.free-group
+- grp.foundations.generated-subgroup
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The standard set of symbols has size n.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The count minimises over generating sets.
+relations:
+- relation: specialises
+  target: grp.free.free-group-needs-rank-generators
+  reason: This isolates the minimal size of a generating set for the free group itself from the quotient
+    description of other groups.

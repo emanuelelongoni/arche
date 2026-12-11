@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.free.homs-out-of-a-presentation]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]];
     the rank theorem of linear algebra over a field. Techniques: [[tech.distinguish-by-an-invariant]],
     [[tech.do-linear-algebra-over-fp]].'
-legacy_target: grp.free.invariants-from-presentations
+proves: grp.free.invariants-from-presentations
+scope_review: reconciled
 references:
 - grp.free.homs-out-of-a-presentation
 - grp.homs.first-isomorphism
@@ -51,3 +52,13 @@ annotations:
     [[tech.do-linear-algebra-over-fp]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Transport the set of commutators and its generated subgroup under isomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the derived subgroup from the kernel of the transported quotient map.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Use relator solutions as the homomorphisms, with the exponent-sum formula for abelian targets.

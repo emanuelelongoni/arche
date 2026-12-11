@@ -1,0 +1,24 @@
+id: grp.free.two-involutions-free-product-is-infinite-dihedral
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The map $C_2\ast C_2\to D_\infty$ sending the two nonidentity generators to $x\mapsto -x$ and $x\mapsto1-x$ on $\mathbb Z$ is an isomorphism.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 202
+  last: 207
+references:
+- grp.free.free-product
+- grp.free.infinite-dihedral-presentation
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The domain is the free product of the two order-two groups.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: read
+  reason: The target is the group of integral translations and reflections.
+relations:
+- relation: specialises
+  target: grp.free.infinite-dihedral-as-free-product
+  reason: This isolates the identification of the free product from the element-order and parity descriptions.

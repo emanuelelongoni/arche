@@ -55,12 +55,11 @@ cited_uses:
   citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
-legacy_target: grp.free.reduced-words
+proves: grp.free.reduced-words
+scope_review: reconciled
 references:
-- grp.actions.action
-- grp.permutations.symmetric-group
 - grp.free.elementary-reduction
-- grp.free.free-group
+- grp.permutations.symmetric-group
 - grp.free.reduction-order
 annotations:
   uses_note:
@@ -70,3 +69,13 @@ annotations:
   packaging:
   - 'Direct: an invariant of removal steps (the permutation $\sigma_w$) that can be read off a reduced
     word. The step $\sigma_r(\epsilon) = r$ is an induction on length.'
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Decide whether prepending one letter must cancel the first letter.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Compose the bijections and cancel adjacent pairs of mutually inverse bijections.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Know that a reduced form exists and can be compared through any sequence of deletions.

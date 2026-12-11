@@ -59,7 +59,8 @@ cited_uses:
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.free.mobius-action-on-irrationals]], [[grp.free.ping-pong-for-free-products]], [[grp.free.free-product-normal-form]],
     [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.free.psl2z-is-free-product
+proves: grp.free.psl2z-is-free-product
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.free.free-product-normal-form
@@ -75,3 +76,19 @@ annotations:
   packaging:
   - Direct; generation by induction on the size of the lower left entry ([[tech.reduce-to-the-identity-by-generators]]),
     injectivity by [[tech.play-ping-pong]].
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Use determinant one when row reduction gives an upper triangular integer matrix.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the orders of the images of the indicated matrices modulo the scalar signs.
+- atom: grp.free.mobius-action-on-irrationals
+  capability: apply
+  reason: Use the explicit fractional linear maps on positive and negative irrationals.
+- atom: grp.free.ping-pong-for-free-products
+  capability: apply
+  reason: Use the two-factor criterion for the cyclic subgroups of orders two and three.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Extend the factor maps and identify the induced map to the generated group.

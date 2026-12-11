@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
 - atom: grp.free.words-over-an-alphabet
   citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
-legacy_target: grp.free.word-monoid
+proves: grp.free.word-monoid
+scope_review: reconciled
 references:
 - grp.foundations.invertible-element
 - grp.foundations.monoid
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.free.words-over-an-alphabet]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Use the ordered list of letters, empty word, concatenation and length to compare the words.
+- atom: grp.free.word
+  capability: apply
+  reason: Use inverses of letters and reverse their order to compute the formal word inverse.
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Recognise the associative operation with an identity and use the definition of an invertible
+    element.

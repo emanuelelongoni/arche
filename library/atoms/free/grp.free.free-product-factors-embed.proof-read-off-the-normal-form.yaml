@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
 - atom: grp.free.free-product-normal-form
   citation: '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
-legacy_target: grp.free.free-product-factors-embed
+proves: grp.free.free-product-retraction-to-one-factor
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.free.free-product-normal-form
@@ -33,3 +34,18 @@ annotations:
   - '[[grp.free.free-product-normal-form]], [[grp.cosets.normal-closure]].'
   packaging:
   - Direct, with an induction on the length of a reduced sequence for statement 3.
+requires:
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: Reduce to the concrete free product on tagged reduced sequences.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Use evaluation of the factor maps to define the retraction and obtain its uniqueness.
+- atom: grp.free.free-product-reduced-sequences-form-group
+  capability: apply
+  reason: Identify the factors with the distinct length-one sequences and multiply the written terms in
+    order.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Move terms from the second factor to the right by conjugation so that they lie in its normal
+    closure.

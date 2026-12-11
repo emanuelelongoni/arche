@@ -1,0 +1,17 @@
+id: grp.foundations.idempotent-is-identity.proof-cancel
+kind: proof
+cluster: foundations
+status: draft
+body: The identity satisfies e² = e. If x² = x, rewrite the equation as xx = xe and cancel x on the left.
+  Thus x = e.
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 75
+  last: 75
+references: []
+proves: grp.foundations.idempotent-is-identity
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancel the same left factor from xx and xe.
+scope_review: reconciled

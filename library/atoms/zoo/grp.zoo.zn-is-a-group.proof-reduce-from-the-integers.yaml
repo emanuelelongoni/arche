@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
     [[grp.homs.homomorphism]].
-legacy_target: grp.zoo.zn-is-a-group
+proves: grp.zoo.zn-is-a-group
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-group
 - grp.foundations.group
@@ -45,3 +46,10 @@ annotations:
     [[grp.homs.homomorphism]].
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Checks the group axioms after reduction of integer sums.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Interprets the surjective reduction map and its kernel.

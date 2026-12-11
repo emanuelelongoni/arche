@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]], [[grp.zoo.d4-elements-and-classes]], [[grp.cosets.index-two-normal]].'
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]], [[grp.zoo.d4-elements-and-classes]], [[grp.cosets.index-two-normal]].'
-legacy_target: grp.zoo.d4-subgroup-lattice
+proves: grp.zoo.d4-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
@@ -43,3 +44,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.v4]], [[grp.zoo.d4-elements-and-classes]], [[grp.cosets.index-two-normal]].'
   packaging:
   - Direct; a case split on the order.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Limits subgroup orders to divisors of eight.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Enumerates involutions and tests normality via conjugacy.

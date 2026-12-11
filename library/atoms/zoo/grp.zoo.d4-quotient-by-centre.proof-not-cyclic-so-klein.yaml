@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.zoo.v4]], [[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.d4-quotient-by-centre
+proves: grp.zoo.square-central-quotient-klein
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-by-centre-cyclic
@@ -33,3 +34,10 @@ relations:
 - relation: uses
   target: grp.cosets.quotient-by-centre-cyclic
   reason: A central quotient of order 4 that were cyclic would make D_4 abelian; so it is V_4.
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Excludes the cyclic possibility.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Identifies the remaining order-four group.

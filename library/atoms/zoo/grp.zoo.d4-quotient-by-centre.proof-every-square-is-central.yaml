@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.zoo.v4
   citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
     [[grp.zoo.d4-subgroup-lattice]].'
-legacy_target: grp.zoo.d4-quotient-by-centre
+proves: grp.zoo.d4-quotient-by-centre
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.solvable.derived-subgroup
@@ -45,3 +46,10 @@ annotations:
     [[grp.zoo.d4-subgroup-lattice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Locates all squares in the centre.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Computes the exponent and order of the central quotient.

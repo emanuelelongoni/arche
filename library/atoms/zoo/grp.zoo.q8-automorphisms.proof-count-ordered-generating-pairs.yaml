@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.zoo.q8-subgroup-lattice
   citation: '[[grp.zoo.q8-generators]], [[grp.zoo.q8-hamiltonian]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.q8-classes-and-centre]],
     [[grp.free.presentation]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.zoo.q8-automorphisms
+proves: grp.zoo.q8-automorphisms
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.homs.inner-automorphisms
@@ -62,3 +63,10 @@ annotations:
   packaging:
   - Direct. Item 1 is an upper bound by counting candidates, then existence for each candidate; item 4
     builds an injective homomorphism and compares sizes twice.
+requires:
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Tests which ordered pairs extend to automorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Identifies the kernel of the permutation action on the three cyclic subgroups.

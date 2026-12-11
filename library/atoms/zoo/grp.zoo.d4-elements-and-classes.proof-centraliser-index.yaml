@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.quotient-by-centre-cyclic
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.d4-elements-and-classes
+proves: grp.zoo.square-conjugacy-classes-and-centre
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.cosets.lagrange
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; a count of orbit sizes.
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Computes the class sizes from the centralisers.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Excludes a centre of index two in the nonabelian group.

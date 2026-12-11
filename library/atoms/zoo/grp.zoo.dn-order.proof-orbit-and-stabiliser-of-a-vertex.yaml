@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.zoo.dn-order.proof-adjacent-vertices
   citation: '[[grp.actions.orbit-stabiliser]]; (F2); the definition [[grp.zoo.dn]]; the paragraph on distances
     of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
-legacy_target: grp.zoo.dn-order
+proves: grp.zoo.polygon-symmetry-count
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.zoo.dn
@@ -40,3 +41,7 @@ annotations:
     on distances of [[grp.zoo.dn-order.proof-adjacent-vertices]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Counts symmetries from the vertex orbit and its two-element stabiliser.

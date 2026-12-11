@@ -23,7 +23,8 @@ cited_uses:
   citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
 - atom: grp.zoo.dn
   citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
-legacy_target: grp.zoo.dn-involutions
+proves: grp.zoo.dn-involutions
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
@@ -33,3 +34,10 @@ annotations:
   - (N2), (N3) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
   packaging:
   - Direct, by cases.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Separates rotations from reflections and squares each reflection.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Computes orders of rotations.

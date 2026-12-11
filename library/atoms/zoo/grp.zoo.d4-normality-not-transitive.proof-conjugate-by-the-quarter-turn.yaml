@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
 - atom: grp.zoo.d4-subgroup-lattice
   citation: '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
-legacy_target: grp.zoo.d4-normality-not-transitive
+proves: grp.zoo.d4-normality-not-transitive
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.zoo.d4-subgroup-lattice
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.zoo.d4-subgroup-lattice]], [[grp.cosets.index-two-normal]].'
   packaging:
   - Direct, with an explicit conjugate.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Verifies normality of each link in the chain.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Identifies which subgroup the quarter-turn moves.

@@ -34,7 +34,8 @@ cited_uses:
   citation: (N2), (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
 - atom: grp.zoo.dn
   citation: (N2), (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
-legacy_target: grp.zoo.dn-subgroups
+proves: grp.zoo.dn-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
@@ -44,3 +45,10 @@ annotations:
   - (N2), (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].
   packaging:
   - Existence (part 1), completeness (part 2), distinctness (part 3), each direct.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Classifies the intersection with the rotation subgroup.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: All remaining elements of a subgroup are in its reflection coset.

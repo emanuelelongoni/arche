@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: (N3), (N5) of [[grp.zoo.dn]]; [[grp.foundations.order-of-power]], [[grp.homs.automorphism-group]],
     [[grp.products.holomorph]].
-legacy_target: grp.zoo.dn-automorphisms
+proves: grp.zoo.dn-automorphisms
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.automorphism-group
@@ -55,3 +56,10 @@ annotations:
     [[grp.products.holomorph]].
   packaging:
   - 'Direct: an upper bound by candidates, then every candidate realised.'
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Determines the possible rotation and reflection images.
+- atom: grp.zoo.dihedral-generator-recognition
+  capability: apply
+  reason: The generating images preserve the defining relations.

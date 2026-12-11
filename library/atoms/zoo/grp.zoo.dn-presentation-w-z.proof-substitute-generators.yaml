@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
 - atom: grp.zoo.dn-presentation-rotation-reflection
   citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
-legacy_target: grp.zoo.dn-presentation-w-z
+proves: grp.zoo.dn-presentation-w-z
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.free.tietze
@@ -37,3 +38,10 @@ annotations:
   - '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
   packaging:
   - 'Direct: two homomorphisms inverse to one another.'
+requires:
+- atom: grp.free.tietze
+  capability: apply
+  reason: Changes the presentation by substituting the alternate generators.
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  capability: apply
+  reason: Identifies the rotation-reflection presentation.

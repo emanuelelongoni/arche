@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.zoo.q8-generators
   citation: '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
     [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.q8-automorphisms
+proves: grp.zoo.quaternion-eight-automorphism-group-s4
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.linear.order-of-gl
@@ -47,3 +48,10 @@ annotations:
     [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: realise, conjugate, compute the kernel, compare sizes.'
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Counts the conjugating matrices.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Removes the scalar kernel in the four-line action.

@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.zoo.v4
   citation: '[[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]], [[grp.zoo.q8-generators]],
     [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
-legacy_target: grp.zoo.q8-classes-and-centre
+proves: grp.zoo.q8-classes-and-centre
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.quotient-group
@@ -52,3 +53,10 @@ annotations:
     [[grp.cosets.centre]], [[grp.cosets.quotient-group]], [[grp.solvable.derived-subgroup]], [[grp.zoo.v4]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Computes conjugacy and commutators using the quaternion generators.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identifies the central quotient.

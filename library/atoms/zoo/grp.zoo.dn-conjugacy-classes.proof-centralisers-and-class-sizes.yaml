@@ -25,7 +25,8 @@ cited_uses:
   citation: (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]], [[grp.foundations.order-of-power]].
 - atom: grp.zoo.dn
   citation: (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]], [[grp.foundations.order-of-power]].
-legacy_target: grp.zoo.dn-conjugacy-classes
+proves: grp.zoo.dn-conjugacy-classes
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.foundations.order-of-power
@@ -36,3 +37,10 @@ annotations:
   - (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser-finite-count]], [[grp.foundations.order-of-power]].
   packaging:
   - 'Direct: compute stabilisers, then an orbit of the known size.'
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Counts conjugates from the centraliser index.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Exhibits the conjugates and the elements commuting with a reflection.

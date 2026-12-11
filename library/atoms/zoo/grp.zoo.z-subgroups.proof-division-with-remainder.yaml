@@ -28,7 +28,8 @@ cited_uses:
   citation: Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
 - atom: grp.zoo.zn-is-a-group
   citation: Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
-legacy_target: grp.zoo.z-subgroups
+proves: grp.zoo.z-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.homs.first-isomorphism
@@ -38,3 +39,10 @@ annotations:
   - Division with remainder, [[grp.foundations.subgroup]], [[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].
   packaging:
   - Direct; the step $s = 0$ is by minimality of $n$.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Subtracts multiples of the least positive member to eliminate remainders.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Interprets the index through residue classes.

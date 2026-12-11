@@ -1,0 +1,23 @@
+id: grp.cosets.index-splits-across-finite-subgroups
+kind: statement
+cluster: cosets
+status: draft
+body: Let H ≤ L and let K be another subgroup of the same group. If L and K are finite, then [L:H] = (|LK|/|HK|)[L
+  ∩ K:H ∩ K].
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 142
+  last: 152
+references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The numerator and denominator count sets of products.
+- atom: grp.cosets.index
+  capability: read
+  reason: The other factors are subgroup indices.
+relations:
+- relation: specialises
+  target: grp.cosets.index-splits-across-a-subgroup
+  reason: Finite subgroup orders allow the coset counts in the general identity to be written as size
+    ratios.

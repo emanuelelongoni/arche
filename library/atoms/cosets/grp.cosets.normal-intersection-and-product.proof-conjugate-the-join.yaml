@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.normal-intersection-and-product
+proves: grp.cosets.normal-intersections-and-joins
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-respects-meets-and-joins
 - grp.cosets.normal-subgroup
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.conjugation-respects-meets-and-joins]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Conjugates both lattice operations memberwise.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Every member is fixed, so the resulting subgroups are fixed.

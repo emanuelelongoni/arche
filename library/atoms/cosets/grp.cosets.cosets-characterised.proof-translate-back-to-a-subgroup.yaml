@@ -49,7 +49,8 @@ cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]],
     [[grp.foundations.inverse-of-product]].'
-legacy_target: grp.cosets.cosets-characterised
+proves: grp.cosets.cosets-characterised
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.set-product-laws
@@ -60,3 +61,13 @@ annotations:
   - '[[grp.cosets.set-product-laws]], [[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]].'
   packaging:
   - Direct; part 2 by a cycle of implications, (i) and (ii) each imply (iii), and (iii) implies both.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Tests whether a nonempty translate is a subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies the coset containing the identity.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Translating back recovers the unique candidate subgroup.

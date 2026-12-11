@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.index-two-normal
+proves: grp.cosets.index-two-normal
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The two partitions each have one block complementary to H.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: Ensures there are also exactly two right cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Equality of the left and right cosets implies normality.

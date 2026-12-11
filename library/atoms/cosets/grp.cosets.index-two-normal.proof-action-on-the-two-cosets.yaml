@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
 - atom: grp.actions.kernel-of-action
   citation: '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
-legacy_target: grp.cosets.index-two-normal
+proves: grp.cosets.normality-at-index-two
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.kernel-of-action
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.actions.coset-action]], [[grp.actions.kernel-of-action]].'
   packaging:
   - 'Direct: two inclusions.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Acts on the two cosets by left multiplication.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The kernel fixing both points is normal.

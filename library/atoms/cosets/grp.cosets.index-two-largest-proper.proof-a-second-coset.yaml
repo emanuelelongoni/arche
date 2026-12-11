@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.index-two-largest-proper
+proves: grp.cosets.index-two-largest-proper
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.lagrange
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: An element outside the subgroup exhibits a second coset.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converts the finite index bound to the subgroup order bound.

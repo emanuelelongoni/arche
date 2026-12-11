@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
 - atom: grp.foundations.intersection-of-subgroups
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
-legacy_target: grp.cosets.intersection-of-cosets
+proves: grp.cosets.intersection-of-cosets
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -33,3 +34,7 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.foundations.intersection-of-subgroups]].'
   packaging:
   - Direct; chains of equivalences.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Replaces each original representative with a common point.

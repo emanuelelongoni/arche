@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.coset-equality
   citation: '[[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.poincare-several-subgroups
+proves: grp.cosets.poincare-several-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: an explicit injection.'
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Coordinatewise equality is membership in every subgroup, hence in the intersection.

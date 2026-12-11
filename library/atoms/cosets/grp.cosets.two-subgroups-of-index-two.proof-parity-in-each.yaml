@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
 - atom: grp.cosets.index-two-parity
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
-legacy_target: grp.cosets.two-subgroups-of-index-two
+proves: grp.cosets.two-subgroups-of-index-two
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.index-two-meets-subgroup
@@ -40,3 +41,16 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-two-meets-subgroup]], [[grp.cosets.index-two-parity]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: The two parity maps distinguish four cosets and their third nontrivial product.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: Computes the intersection index in either subgroup.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Gives the total index four.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Classifies intermediate subgroups using the four-element quotient.

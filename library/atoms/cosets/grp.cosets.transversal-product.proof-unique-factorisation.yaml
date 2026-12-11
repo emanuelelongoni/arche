@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.transversal
   citation: '[[grp.cosets.transversal]].'
-legacy_target: grp.cosets.transversal-product
+proves: grp.cosets.transversal-product
+scope_review: reconciled
 references:
 - grp.cosets.transversal
 annotations:
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.cosets.transversal]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Applies the unique decomposition successively in the two subgroup inclusions.

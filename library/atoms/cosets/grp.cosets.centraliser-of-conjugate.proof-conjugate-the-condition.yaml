@@ -15,6 +15,8 @@ body: |-
 
 
   Part (a) of [[x.grp.cosets.conjugation.14]] is the case of one element.
+
+  The two centralisers are conjugate subgroups, so conjugation restricts to an isomorphism and preserves their indices.
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 321
@@ -24,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
-legacy_target: grp.cosets.centraliser-of-conjugate
+proves: grp.cosets.centraliser-of-conjugate
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.cosets.conjugation-respects-meets-and-joins
@@ -34,3 +37,13 @@ annotations:
   - '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation preserves and reflects commutation.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Handles simultaneous centralisation by intersecting centralisers.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Transfers the order, index and isomorphism conclusions.

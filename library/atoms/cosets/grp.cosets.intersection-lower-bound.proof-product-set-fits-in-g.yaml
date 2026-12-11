@@ -18,7 +18,8 @@ source:
 cited_uses:
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]].'
-legacy_target: grp.cosets.intersection-lower-bound
+proves: grp.cosets.intersection-lower-bound
+scope_review: reconciled
 references:
 - grp.cosets.index-of-intersection
 - grp.cosets.product-formula
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.cosets.product-formula]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Computes the size of the product set inside the ambient finite group.

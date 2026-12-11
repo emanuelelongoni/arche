@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.index-two-normal
+proves: grp.cosets.index-two-normal
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.normal-subgroup
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Contradiction, inside a case split on whether $g \in H$.
+requires:
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: An escaping conjugate must belong to the single outside coset.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugation criterion implies normality and equality of left and right cosets.

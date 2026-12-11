@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
 - atom: grp.cosets.cosets-same-size
   citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
-legacy_target: grp.cosets.lagrange
+proves: grp.cosets.lagrange
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.cosets-same-size
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
   packaging:
   - 'Direct: a count of $G$ by a partition into equal pieces.'
+requires:
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: Decomposes the finite group as a disjoint union.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each part has the order of the subgroup.
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: Repeats the equal-block count with right cosets.

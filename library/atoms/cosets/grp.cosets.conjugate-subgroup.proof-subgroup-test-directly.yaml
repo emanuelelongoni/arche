@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
-legacy_target: grp.cosets.conjugate-subgroup
+proves: grp.cosets.conjugate-subgroup-closure
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.subgroup
@@ -30,3 +31,7 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.foundations.group]].'
   packaging:
   - 'Direct: the one-step subgroup test.'
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Checks nonemptiness and closure under xy⁻¹ in the conjugated subset.

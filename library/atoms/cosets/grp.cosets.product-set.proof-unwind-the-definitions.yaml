@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.product-set
+proves: grp.cosets.product-set-basic-identities
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.subgroup
@@ -28,3 +29,13 @@ annotations:
   - '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Associativity passes from elements to the product sets.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Gives the elementwise inverse formula.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Supplies subgroup closure and the identity.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
 - atom: grp.cosets.index-of-intersection
   citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.cosets.poincare
+proves: grp.cosets.poincare
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.index-of-intersection]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct; the last sentence is an induction on the number of subgroups.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factors the intersection index through one subgroup.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Bounds the inner index by counting cosets in G.

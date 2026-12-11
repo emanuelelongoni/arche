@@ -1,0 +1,22 @@
+id: grp.cosets.index-two-meets-finite-subgroup-product
+kind: statement
+cluster: cosets
+status: draft
+body: Let G be finite, H a subgroup of index two and K a subgroup not contained in H. Then KH = G and
+  |K ∩ H| = |K|/2.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 178
+  last: 185
+references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: H has exactly two left cosets.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: KH is the product set of K and H.
+relations:
+- relation: specialises
+  target: grp.cosets.index-two-meets-subgroup
+  reason: Counting the finite product proves the cardinal conclusion for finite ambient G.

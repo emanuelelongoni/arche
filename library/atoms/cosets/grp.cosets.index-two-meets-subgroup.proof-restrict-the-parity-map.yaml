@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.index-two-meets-subgroup
+proves: grp.cosets.index-two-meets-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.index-two-parity
 - grp.cosets.lagrange
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.cosets.index-two-parity]], [[grp.homs.homomorphism]], and for the finite form [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with a case split.
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: Restricts the sign homomorphism to K and identifies its kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Computes the finite cardinal conclusion in K.

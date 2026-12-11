@@ -12,6 +12,8 @@ body: |-
   *The inclusion $HK \cap L \subseteq H(K \cap L)$.* Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Then $k = h^{-1}x$. Here $h^{-1} \in L$, because $h \in H \subseteq L$ and $L$ is closed under inverses, and $x \in L$; so $k \in L$, because $L$ is closed under products. Hence $k \in K \cap L$ and $x = hk \in H(K \cap L)$.
 
   *The second equality.* Take inverses of all elements in the first. The inverse of a product set is the product of the inverses in the opposite order, $(ST)^{-1} = T^{-1}S^{-1}$ ([[grp.cosets.product-set]]); inversion is a bijection of $G$, so it carries an intersection of two sets to the intersection of their images; and a subgroup is its own inverse. So the inverse of $H(K \cap L)$ is $(K \cap L)H$ and the inverse of $HK \cap L$ is $KH \cap L$, and these are equal because the sets they invert are equal. $\blacksquare$
+
+  For arbitrary subsets H ⊆ L and K ⊆ G, if hk lies in L with h ∈ H and k ∈ K, then k = h⁻¹(hk) lies in L. Conversely a product h k with k also in L lies in L. For the other equality use k = (kh)h⁻¹ whenever kh lies in L. These implications also cover empty subsets.
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 155
@@ -21,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
-legacy_target: grp.cosets.dedekind-law
+proves: grp.cosets.dedekind-law
+scope_review: reconciled
 references:
 - grp.cosets.product-set
 - grp.foundations.subgroup
@@ -30,3 +33,10 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
   packaging:
   - 'Direct: two inclusions, then a symmetry.'
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Unpacks a factorisation hk of a point in the intersection.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Closure in L puts the other factor back into L.

@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
 - atom: grp.foundations.subgroups-of-z
   citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
-legacy_target: grp.cosets.power-lands-in-finite-index
+proves: grp.cosets.power-lands-in-finite-index
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.foundations.subgroup
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
   packaging:
   - Direct, with one step by contradiction ($E \ne \lbrace 0 \rbrace$).
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Classifies integer exponents giving elements of the subgroup.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies equal power cosets with congruence of exponents.

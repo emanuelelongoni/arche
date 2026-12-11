@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
 - atom: grp.foundations.join-of-subgroups
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
-legacy_target: grp.cosets.conjugation-respects-meets-and-joins
+proves: grp.cosets.conjugation-respects-meets-and-joins
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.foundations.generated-subgroup
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.generated-subgroup]], [[grp.foundations.join-of-subgroups]].'
   packaging:
   - 'Direct: compute with elements.'
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Transports each letter and its inverse.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Describes subgroup elements as words in the generators and their inverses.

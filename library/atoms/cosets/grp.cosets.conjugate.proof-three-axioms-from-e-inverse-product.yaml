@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.foundations.inverse-of-product
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
-legacy_target: grp.cosets.conjugate
+proves: grp.cosets.conjugacy-equivalence
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.inverse-of-product
@@ -32,3 +33,7 @@ annotations:
   - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
   packaging:
   - 'Direct: the three properties in turn.'
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Combines successive conjugators and reverses the conjugation relation.

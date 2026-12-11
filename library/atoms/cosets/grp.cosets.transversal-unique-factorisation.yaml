@@ -1,0 +1,20 @@
+id: grp.cosets.transversal-unique-factorisation
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G and T ⊆ G, T is a left transversal exactly when each g ∈ G has a unique factorisation
+  g = th with t ∈ T and h ∈ H. Then t ↦ tH bijects T with the left cosets. Dually T is a right transversal
+  exactly when each g is uniquely ht.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 153
+  last: 162
+references: []
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Identifies each choice of a coset representative.
+relations:
+- relation: illuminates
+  target: grp.cosets.transversal
+  reason: Unique factorisation characterises a transversal without quantifying over cosets.

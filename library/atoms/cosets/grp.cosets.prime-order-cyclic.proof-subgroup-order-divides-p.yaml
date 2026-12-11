@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
 - atom: grp.foundations.cyclic-group
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
-legacy_target: grp.cosets.prime-order-cyclic
+proves: grp.cosets.prime-order-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.cyclic-group
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
   packaging:
   - Direct, by cases on the order of a subgroup.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restricts the order of every subgroup to one or the given prime.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Interprets generation by a single nonidentity element.

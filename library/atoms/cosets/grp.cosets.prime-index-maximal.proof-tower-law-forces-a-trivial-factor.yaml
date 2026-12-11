@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index]].'
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index]].'
-legacy_target: grp.cosets.prime-index-maximal
+proves: grp.cosets.prime-index-maximal
+scope_review: reconciled
 references:
 - grp.cosets.index
 - grp.cosets.index-multiplicative
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index]].'
   packaging:
   - Direct; (2) is (1) applied with $P$ in place of $G$ and $\lbrace e \rbrace$ in place of $H$.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factors the prime index through any intermediate subgroup.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Index one forces each intermediate subgroup to equal one endpoint.

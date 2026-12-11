@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.normal-union-of-classes
+proves: grp.cosets.normal-union-of-classes
+scope_review: reconciled
 references:
 - grp.cosets.conjugate
 - grp.cosets.lagrange
@@ -31,3 +32,13 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Describes every element of a conjugacy class.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Closure under all conjugations is exactly normality.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restricts the cardinality of a finite normal subgroup.

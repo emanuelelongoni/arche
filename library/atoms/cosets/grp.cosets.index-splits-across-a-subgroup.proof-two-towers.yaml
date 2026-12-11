@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
-legacy_target: grp.cosets.index-splits-across-a-subgroup
+proves: grp.cosets.index-splits-across-a-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.product-formula
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
   packaging:
   - 'Direct: one number computed in two ways.'
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Compares the two routes through H and L ∩ K.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Identifies the indices counting K-cosets inside the two products.

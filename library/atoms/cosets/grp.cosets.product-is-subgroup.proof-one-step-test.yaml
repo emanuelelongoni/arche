@@ -31,7 +31,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.product-is-subgroup
+proves: grp.cosets.product-is-subgroup
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 annotations:
@@ -40,3 +41,10 @@ annotations:
   packaging:
   - Direct, through a claim about any two subgroups; the claim is found by assuming the conclusion and
     asking what it forces.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Checks closure under the quotient of two products.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Supplies the characterisation used in the closing join argument.

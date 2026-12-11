@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.conjugate]], [[grp.cosets.centraliser-sandwich]],
     [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.cosets.commuting-probability
+proves: grp.cosets.commuting-probability
+scope_review: reconciled
 references:
 - grp.cosets.central-quotient-not-prime
 - grp.cosets.centraliser-sandwich
@@ -56,3 +57,16 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.central-quotient-not-prime]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - 'Direct: a count of one set in two ways, then two estimates.'
+requires:
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: Each conjugacy class contributes exactly |G| commuting pairs.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: Bounds the size of the centre and supplies the equality case at index four.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: Locates the centraliser of a noncentral element strictly between the centre and G.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converts proper containment into the half-order bound.

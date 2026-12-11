@@ -1,0 +1,18 @@
+id: grp.cosets.index-multiplicative-finite-group
+kind: statement
+cluster: cosets
+status: draft
+body: Let K ≤ H ≤ G with G finite. Then [G:K] = [G:H] [H:K].
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 120
+  last: 130
+references: []
+relations:
+- relation: specialises
+  target: grp.cosets.index-multiplicative
+  reason: All three groups have finite order, so the indices can be computed by dividing orders.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Each factor counts left cosets of the specified subgroup.

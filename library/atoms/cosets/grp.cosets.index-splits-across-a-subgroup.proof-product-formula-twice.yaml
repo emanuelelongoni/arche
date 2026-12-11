@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.index-splits-across-a-subgroup
+proves: grp.cosets.index-splits-across-finite-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: Computes |LK| and |HK| from subgroup orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converts the resulting subgroup order quotients to indices.

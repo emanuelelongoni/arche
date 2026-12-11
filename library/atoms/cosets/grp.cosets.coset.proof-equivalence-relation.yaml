@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
 - atom: grp.order.equivalence-and-partition
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
-legacy_target: grp.cosets.coset
+proves: grp.cosets.coset-partitions
+scope_review: reconciled
 references:
 - grp.foundations.inverse-of-product
 - grp.foundations.subgroup
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The equivalence classes of the group-element relation partition its domain.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Provides inverses and products to verify symmetry and transitivity.

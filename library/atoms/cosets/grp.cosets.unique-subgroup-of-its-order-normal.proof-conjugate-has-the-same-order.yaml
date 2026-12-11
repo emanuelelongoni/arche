@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.unique-subgroup-of-its-order-normal
+proves: grp.cosets.unique-subgroup-of-its-order-normal
+scope_review: reconciled
 references:
 - grp.cosets.conjugate-subgroup
 - grp.cosets.normal-subgroup
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugates preserve subgroup order, isomorphism type and index.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Being fixed by every conjugation characterises normality.

@@ -1,0 +1,35 @@
+id: grp.classification.order-18-model-invariants
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  The following table gives the Sylow $3$-subgroup $P$, order of the centre, number of involutions and action of any involution $b$ on $P$ in five groups of order $18$. The groups are pairwise non-isomorphic.
+
+  | Group | $P$ | Order of centre | Involutions | How $b$ acts on $P$ |
+  |---|---|---|---|---|
+  | $C_{18}$ | $C_9$ | $18$ | $1$ | as the identity |
+  | $C_6 \times C_3$ | $C_3 \times C_3$ | $18$ | $1$ | as the identity |
+  | $D_9$ | $C_9$ | $1$ | $9$ | inverts every element |
+  | $S_3 \times C_3$ | $C_3 \times C_3$ | $3$ | $3$ | fixes a subgroup of order $3$ and inverts another |
+  | $\mathrm{Dih}(C_3 \times C_3)$ | $C_3 \times C_3$ | $1$ | $9$ | inverts every element |
+
+  Here $\mathrm{Dih}(C_3 \times C_3)$ is the semidirect product by $C_2$ acting by inversion.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 234
+  last: 244
+references: []
+relations:
+- relation: specialises
+  target: grp.classification.order-18
+  reason: This supplies the model comparison and invariant table used in the classification of order eighteen.
+requires:
+- atom: grp.classification.split-data-determine-group
+  capability: interpret
+  reason: Read the involution actions as semidirect product data.
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Read the order-nine rotation group and its inversion action in the dihedral model.
+- atom: grp.zoo.s3
+  capability: interpret
+  reason: Read the order-three subgroup and transposition action in the symmetric-group model.

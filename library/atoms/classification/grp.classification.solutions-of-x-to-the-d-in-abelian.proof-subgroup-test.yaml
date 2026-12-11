@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
-legacy_target: grp.classification.solutions-of-x-to-the-d-in-abelian
+proves: grp.classification.solutions-of-x-to-the-d-in-abelian
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroup
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Recognise the subset closed under products and inverses and containing the identity as a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Deduce its size divides the ambient order.

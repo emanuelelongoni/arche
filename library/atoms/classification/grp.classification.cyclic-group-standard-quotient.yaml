@@ -1,0 +1,23 @@
+id: grp.classification.cyclic-group-standard-quotient
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (standard quotient for a cyclic group).** A cyclic group of finite order $n$ is isomorphic to $\mathbb Z/n\mathbb Z$, and an infinite cyclic group is isomorphic to $\mathbb Z$. Hence cyclic groups of the same order are isomorphic.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 150
+  last: 150
+references: []
+relations:
+- relation: specialises
+  target: grp.classification.order-complete-on-cyclic
+  reason: Extracts the classification of an existing cyclic group by comparison with the standard cyclic group
+    of the same order.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: interpret
+  reason: Read cyclicity as generation by powers of a single element.
+- atom: grp.homs.isomorphic-groups
+  capability: interpret
+  reason: Read the identification of a cyclic group with its standard model.

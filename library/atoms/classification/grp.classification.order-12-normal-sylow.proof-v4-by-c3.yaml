@@ -5,9 +5,9 @@ status: draft
 body: |-
   **Proof B of the theorem on the normal Sylow subgroup: build $G$ from $V$ and an element of order 3.**
 
-  *Idea.* Steps 1 and 2 of Proof A stand. In the case $n_3 = 4$ they give a normal subgroup $V$ of order $4$. An element of order $3$ then acts on $V$ by an automorphism of order $3$, and only one group of order $4$ has such an automorphism, in essentially one way.
+  *Idea.* When $n_3=4$, the Sylow count gives a normal subgroup $V$ of order four. An element of order $3$ then acts on $V$ by an automorphism of order $3$, and only one group of order $4$ has such an automorphism, in essentially one way.
 
-  Suppose $n_3 = 4$, and let $V$ be the normal subgroup of order $4$ found in Step 2 of Proof A; it contains no element of order $3$. Let $a \in G$ have order $3$ and put $H = \langle a \rangle$. Then $V \cap H = \lbrace e \rbrace$, so $VH$ has $4 \times 3 = 12$ elements ([[grp.cosets.product-formula]]) and $VH = G$.
+  By [[grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting]], a unique Sylow $3$-subgroup is normal. Otherwise $n_3=4$, and the non-order-three elements form the unique Sylow $2$-subgroup $V$. Let $a \in G$ have order $3$ and put $H = \langle a \rangle$. Then $V \cap H = \lbrace e \rbrace$, so $VH$ has $4 \times 3 = 12$ elements ([[grp.cosets.product-formula]]) and $VH = G$.
 
   *The action is not trivial.* Since $V$ is normal, $\kappa(v) = a v a^{-1}$ defines an automorphism $\kappa$ of $V$, and $\kappa^3$ is conjugation by $a^3 = e$, the identity map. Suppose $\kappa$ were the identity map. Then every $v \in V$ commutes with $a$, so $vHv^{-1} = H$; and $H$ is carried to itself by its own elements. So every element of $G = VH$ would carry $H$ to itself, $H$ would be normal, and $n_3$ would be $1$ ([[grp.sylow.normal-iff-unique]]). So $\kappa$ is not the identity, and $\kappa$ has order $3$.
 
@@ -17,7 +17,7 @@ body: |-
 
   *The same data in $A_4$.* In $A_4$ let $V' = \lbrace e, u_1', u_2', u_3' \rbrace$ with $u_1' = (1\,2)(3\,4)$, $u_2' = (1\,4)(2\,3)$, $u_3' = (1\,3)(2\,4)$, and let $a' = (1\,2\,3)$ and $H' = \langle a' \rangle$. The opening pair showed that $V'$ is a normal subgroup of $A_4$ and that $a' u_1' a'^{-1} = u_2'$, $a' u_2' a'^{-1} = u_3'$, $a' u_3' a'^{-1} = u_1'$. Also $V' \cap H' = \lbrace e \rbrace$ and $V'H'$ has $12$ elements, so $V'H' = A_4$.
 
-  Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphism, because in both groups each non-identity element squares to $e$ and the product of two different non-identity elements is the third. Let $\psi : H \to H'$ send $a^i$ to $a'^i$. Condition $(\dagger)$ for $h = a$ reads $\varphi(a u_i a^{-1}) = a' u_i' a'^{-1}$ for $i = 1, 2, 3$, and both sides are $u_{i+1}'$ (with $u_4' = u_1'$). Since $a$ generates $H$, the lemma [[grp.classification.split-data-determine-group]] gives $G \cong A_4$. The remaining claims of case 2 were proved in Step 2 of Proof A and just above. $\blacksquare$
+  Let $\varphi : V \to V'$ send $e$ to $e$ and $u_i$ to $u_i'$. It is an isomorphism, because in both groups each non-identity element squares to $e$ and the product of two different non-identity elements is the third. Let $\psi : H \to H'$ send $a^i$ to $a'^i$. Condition $(\dagger)$ for $h = a$ reads $\varphi(a u_i a^{-1}) = a' u_i' a'^{-1}$ for $i = 1, 2, 3$, and both sides are $u_{i+1}'$ (with $u_4' = u_1'$). Since $a$ generates $H$, the lemma [[grp.classification.split-data-determine-group]] gives $G \cong A_4$. $\blacksquare$
 source:
   path: lessons/groups/classification/06-order-12-completeness.md
   first: 333
@@ -51,8 +51,10 @@ cited_uses:
   citation: 'Steps 1 and 2 of Proof A; [[grp.cosets.product-formula]], [[grp.sylow.normal-iff-unique]],
     [[grp.classification.order-up-to-7]], [[grp.zoo.v4]], [[grp.classification.split-data-determine-group]].
     Techniques: [[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]].'
-legacy_target: grp.classification.order-12-normal-sylow
+proves: grp.classification.order-12-normal-sylow
+scope_review: reconciled
 references:
+- grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting
 - grp.classification.order-up-to-7
 - grp.classification.split-data-determine-group
 - grp.cosets.product-formula
@@ -67,3 +69,29 @@ annotations:
     [[tech.act-on-normal-subgroup-by-automorphisms]].'
   packaging:
   - Direct; one step by contradiction (the action is not trivial).
+requires:
+- atom: grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting
+  capability: apply
+  reason: Reduce to a characteristic count giving a normal subgroup of order four when there are four Sylow
+    three-subgroups.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the order-four subgroup and the generated order-three subgroup fill the group.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Rule out trivial conjugation action because it would make the Sylow three-subgroup normal.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Reduce the normal subgroup of order four to C_4 or V_4.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Rule out an automorphism of order three on C_4.
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Compare the products of the nonidentity elements in the two Klein four factors.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: Read the normal Klein four factor and the order-three action by rotating its nonidentity elements.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: Identify the middle group with A_4 by matching the complement action on V_4.

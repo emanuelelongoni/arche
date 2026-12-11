@@ -1,0 +1,15 @@
+id: grp.cosets.false-one-sided-normaliser.witness
+kind: witness
+cluster: cosets
+status: draft
+body: 'Take the permutation group of the integers and let H fix each negative integer pointwise. For the
+  shift g(n)=n+1, the conjugate gHg⁻¹ fixes every nonpositive integer. This lies strictly inside H: transposing
+  0 and 1 belongs to H but moves 0. Thus the shift satisfies the inclusion and does not normalise H.'
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  reason: Conjugating a pointwise stabiliser transports its fixed set by the permutation.
+  capability: read
+refutes: grp.cosets.false-one-sided-normaliser

@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.products.semidirect-isomorphism-criterion
   citation: '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
     [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
-legacy_target: grp.classification.faithful-c4-on-cp-unique
+proves: grp.classification.faithful-c4-on-cp-unique
+scope_review: reconciled
 references:
 - grp.classification.f4p
 - grp.classification.order-p-squared-q-scheme
@@ -37,3 +38,13 @@ annotations:
     [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Split each group using its normal subgroup of order p and the cyclic subgroup of order four.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Identify the products by using inversion on the cyclic complement to intertwine the two actions.
+- atom: grp.classification.f4p
+  capability: interpret
+  reason: Recognise the faithful semidirect product from its factor orders and generator action.

@@ -1,0 +1,14 @@
+id: grp.zoo.smallest-equal-order-statistics
+kind: statement
+cluster: zoo
+status: draft
+body: The least order of two nonisomorphic finite groups with the same element-order counts is sixteen.
+  One pair is C₄ × C₄ and C₂ × Q₈, each having one identity, three involutions and twelve elements of
+  order four.
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.foundations.order-of-element
+  reason: The invariant counts the elements of each possible order.
+  capability: read

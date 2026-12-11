@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
     [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
-legacy_target: grp.classification.order-4p-distinct
+proves: grp.classification.order-4p-distinct
+scope_review: reconciled
 references:
 - grp.classification.f4p
 - grp.classification.twist-determines-the-group
@@ -61,3 +62,32 @@ annotations:
     [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
   packaging:
   - Direct computation, then comparison of invariants.
+requires:
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Use conjugacy to make the Sylow subgroup type independent of the chosen subgroup.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Place any element of order four inside a Sylow subgroup of order four.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Identify the Sylow subgroup lacking an order-four element as a Klein four group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Count elements of each order among the powers of the rotation or cyclic generator.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use the rotation and reflection normal form to compute the dihedral centre and element orders.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: Use the square of the outside generator in the dicyclic group to compute orders outside its cyclic
+    subgroup.
+- atom: grp.products.crt
+  capability: apply
+  reason: Separate each abelian model into its two Sylow factors.
+- atom: grp.classification.f4p
+  capability: interpret
+  reason: Identify the rotation generator, complement generator and order-four twist in the faithful model.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Compute powers in the faithful model from its twist and normal form.

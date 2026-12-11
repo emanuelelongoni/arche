@@ -6,6 +6,10 @@ body: |-
   **Theorem (Fitting's theorem).** Let $H$ and $K$ be normal subgroups of a group $G$. Suppose that $H$ is nilpotent of class at most $c$ and $K$ is nilpotent of class at most $d$. Then $HK$ is a normal subgroup of $G$, and it is nilpotent of class at most $c + d$.
 
   *Scope.* $G$ may be infinite; nothing is assumed beyond the hypotheses on $H$ and $K$. Both subgroups must be normal in $G$: in $S_3$ the subgroups $A_3$ and $\langle (1\,2) \rangle$ are nilpotent, only the first is normal, and their product $S_3$ is not nilpotent ([[grp.nilpotent.false-generated-by-nilpotent-subgroups]]). The theorem is about two subgroups, and so, by induction, about finitely many. For infinitely many nilpotent normal subgroups the subgroup they generate need not be nilpotent ([[grp.nilpotent.false-fitting-in-infinite-groups]]).
+lean:
+  path: lean/Arche/Lessons/Nilpotent/Fitting.lean
+  declaration: Arche.Lessons.Nilpotent.Fitting.fitting_product_nilpotencyClass_le
+  scope: The product is the carrier of the subgroup join, is normal and nilpotent, and satisfies the stated class bound.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 525

@@ -1,0 +1,23 @@
+id: grp.nilpotent.fitting-as-product-of-p-cores
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the Fitting subgroup is the product of the $p$-cores).** Let $G$ be a finite group. For each prime $p$ dividing $|G|$, let $O_p(G)$ be its $p$-core, the largest normal $p$-subgroup of $G$. Then $O_p(G)$ is the unique Sylow $p$-subgroup of $F(G)$, allowing the trivial subgroup when $p$ does not divide $|F(G)|$. The multiplication map
+  $$\prod_{p \mid |G|} O_p(G) \longrightarrow F(G),\qquad (x_p)_p \longmapsto \prod_{p \mid |G|} x_p$$
+  is an isomorphism. Thus $F(G)$ is the internal direct product of the $p$-cores. The empty product is trivial.
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 527
+  last: 527
+references: []
+requires:
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: Gives the meaning of F(G).
+- atom: grp.sylow.p-core
+  capability: read
+  reason: Identifies the factors as the largest normal p-subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Distinguishes the internal factors of F(G) from the external product in the domain of the multiplication map.

@@ -11,9 +11,13 @@ body: |-
 
   So a finite group has a largest nilpotent normal subgroup, and $F(G)$ is it. In particular $F(G)$ contains every abelian normal subgroup of $G$, and the centre $Z(G)$. It is also characteristic in $G$ ([[grp.nilpotent.fitting-subgroup-characteristic]]).
 
-  *Which parts need $G$ finite.* Finiteness enters through one fact only, that $F(G)$ is nilpotent ([[grp.nilpotent.fitting-subgroup-nilpotent]]). For an arbitrary group, $F(G)$ is still a characteristic subgroup containing every nilpotent normal subgroup, and "$G$ nilpotent implies $F(G) = G$" still holds. What can fail is that $F(G)$ is nilpotent, and with it parts 1 and 2 and the implication "$F(G) = G$ implies $G$ nilpotent" ([[grp.nilpotent.false-fitting-in-infinite-groups]]).
+  *Which parts need $G$ finite.* Finiteness enters through one fact only, that $F(G)$ is nilpotent ([[grp.nilpotent.fitting-subgroup-nilpotent]]). For an arbitrary group, $F(G)$ is still a characteristic subgroup containing every nilpotent normal subgroup, and "$G$ nilpotent implies $F(G) = G$" still holds. There need not be a largest nilpotent normal subgroup, and $F(G) = G$ can hold even when $G$ is not nilpotent ([[grp.nilpotent.false-fitting-in-infinite-groups]]).
 
   *Normality matters.* $F(G)$ need not contain every nilpotent subgroup of $G$: a Sylow $2$-subgroup of $S_4$ is nilpotent of order $8$, while $F(S_4)$ has order $4$ ([[grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6]]).
+lean:
+  path: lean/Arche/Lessons/Nilpotent/Fitting.lean
+  declaration: Arche.Lessons.Nilpotent.Fitting.fittingSubgroup_characterisation
+  scope: Greatest normal nilpotent subgroup, characteristicity, the equality criterion, and containment of abelian normal subgroups and the centre.
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 526

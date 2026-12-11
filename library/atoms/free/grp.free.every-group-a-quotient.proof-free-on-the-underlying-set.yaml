@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.free.every-group-a-quotient
+proves: grp.free.group-is-quotient-of-free-group-on-underlying-set
+scope_review: reconciled
 references:
 - grp.free.universal-property
 - grp.homs.first-isomorphism
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend the assignment of the symbol indexed by each group element to that element.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the resulting surjection to identify the quotient by its kernel.

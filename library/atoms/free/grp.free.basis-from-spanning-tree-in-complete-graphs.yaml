@@ -1,0 +1,25 @@
+id: grp.free.basis-from-spanning-tree-in-complete-graphs
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $\Delta$ be a connected complete folded based $X$-graph with subgroup $H$, let $Y$ be a spanning tree and let $t_u$ be its label to the vertex $u$. For each edge $e:u\xrightarrow{x}v$ put $g_e=t_uxt_v^{-1}\in H$. Then $e$ lies in $Y$ exactly when the element $t_u x$ belongs to the tree-label transversal, in which case $g_e$ is the identity. For edges outside $Y$ the words are reduced as written and their values are distinct and form a free basis of $H$. If $\Delta$ is finite the rank is $|E|-|V|+1$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 225
+  last: 238
+references:
+- grp.free.spanning-tree
+- grp.free.labelled-graph
+requires:
+- atom: grp.free.spanning-tree
+  capability: read
+  reason: The tree labels are determined by the unique reduced walks inside the spanning tree.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: A based folded complete graph has a subgroup defined by the labels of its closed walks.
+relations:
+- relation: specialises
+  target: grp.free.basis-from-spanning-tree
+  reason: This is the complete-graph case, identifying tree labels with coset representatives and the
+    basis with the Schreier generators.

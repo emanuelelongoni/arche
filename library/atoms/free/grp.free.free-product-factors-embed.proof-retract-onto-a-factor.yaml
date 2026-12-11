@@ -43,7 +43,8 @@ cited_uses:
   citation: '[[grp.free.free-product]], [[grp.free.free-product-unique]], [[grp.homs.quotient-universal-property]],
     [[grp.cosets.normal-closure]], [[grp.products.direct-product]]; for the last sentence of statement
     4, [[grp.free.free-product-normal-form]].'
-legacy_target: grp.free.free-product-factors-embed
+proves: grp.free.free-product-factors-embed
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.free.free-product
@@ -60,3 +61,19 @@ annotations:
   packaging:
   - Direct; each statement is a consequence of the existence and uniqueness of one induced homomorphism
     ([[tech.retract-onto-a-factor]]).
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: Induce the retraction and the map to the direct product from the given maps on the factors.
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: Use the images of both factors to generate the quotient after killing one of them.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the retraction through the normal closure of the other factor.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute the image of the specified commutator by coordinate operations.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Recognise the nonempty alternating commutator word as a nonidentity element.

@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.free.tree-of-reduced-words
   citation: '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]];
     [[grp.free.cayley-graph]].'
-legacy_target: grp.free.free-group-acts-freely-on-its-tree
+proves: grp.free.free-group-acts-freely-on-its-tree
+scope_review: reconciled
 references:
 - grp.free.cayley-graph
 - grp.free.paths-in-the-tree
@@ -40,3 +41,19 @@ annotations:
   - '[[grp.free.tree-of-reduced-words]]; [[grp.free.paths-in-the-tree]]; [[grp.free.reduced-words]]; [[grp.free.cayley-graph]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Describe every neighbour by right multiplication by one letter.
+- atom: grp.free.paths-in-the-tree
+  capability: apply
+  reason: Use the left action by tree automorphisms before checking that it is free.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Exclude equality of a nonempty reduced word with the identity.
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: Check the vertex and edge conditions for free actions and restrict to the subgroup.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify the orbit of each word under left multiplication as its right coset.

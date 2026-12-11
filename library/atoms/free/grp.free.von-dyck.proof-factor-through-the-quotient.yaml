@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
     [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.von-dyck
+proves: grp.free.von-dyck
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.cosets.quotient-group
@@ -53,3 +54,19 @@ annotations:
     [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct, in both directions; uniqueness from generators.
+requires:
+- atom: grp.free.presentation
+  capability: apply
+  reason: Read the presented group as the quotient by the normal closure of the relators.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend the arbitrary generator assignment first to a homomorphism from the free group.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the kernel of the free-group homomorphism a normal subgroup containing the relators.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor through the presentation exactly when the relators vanish.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Verify uniqueness from the generating images of the free symbols.

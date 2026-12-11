@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
 - atom: grp.linear.orthogonal-group
   citation: '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
-legacy_target: grp.free.free-subgroup-of-so3
+proves: grp.free.free-subgroup-of-so3
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.linear.orthogonal-group
@@ -64,3 +65,11 @@ annotations:
   - '[[grp.free.basis-criterion]], [[grp.linear.orthogonal-group]].'
   packaging:
   - Direct ([[tech.reduce-mod-p]]).
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Multiply the matrices in the group of real matrices of determinant one.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Conclude that the rotations freely generate after excluding the identity for every nonempty
+    reduced word.

@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
 - atom: grp.free.reduction-order
   citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
-legacy_target: grp.free.free-equivalence-by-reduced-form
+proves: grp.free.free-equivalence-by-reduced-form
+scope_review: reconciled
 references:
 - grp.free.free-equivalence
 - grp.free.reduced-words
@@ -35,3 +36,16 @@ annotations:
   - '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
   packaging:
   - 'Direct: the reduced form is an invariant of each step, so of each class.'
+requires:
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Use uniqueness of the reduced word below any word to retain the same reduced form after a removal
+    or insertion.
+- atom: grp.free.free-equivalence
+  capability: apply
+  reason: Read insertion as backward removal and pass the one-step argument along a chain of equivalent
+    words.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Compare lengths to obtain the unique shortest representative and ensure every deletion sequence
+    terminates.

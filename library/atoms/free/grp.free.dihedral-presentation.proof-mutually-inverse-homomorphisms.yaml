@@ -7,13 +7,15 @@ body: |-
 
   *Idea.* Do not count anything in the second presentation. Von Dyck's theorem gives a homomorphism each way as soon as each set of images satisfies the other's relators, and the two composites fix the generators, so they are identity maps.
 
-  Let $G = \langle r, s \mid r^n, s^2, srsr \rangle$ and $K = \langle u, v \mid u^2, v^2, (uv)^n \rangle$, and take statement 1 as proved.
+  Let $G = \langle r, s \mid r^n, s^2, srsr \rangle$ and $K = \langle u, v \mid u^2, v^2, (uv)^n \rangle$.
 
   *From $K$ to $G$.* Try $u \mapsto \bar s$, $v \mapsto \bar s \bar r$. The relators of $K$ go to $\bar s^2 = e$; $(\bar s \bar r)^2 = \bar s \bar r \bar s \bar r = e$; and $(\bar s \cdot \bar s \bar r)^n = \bar r^n = e$. By [[grp.free.von-dyck]] there is a homomorphism $\alpha \colon K \to G$ with $\alpha(\bar u) = \bar s$, $\alpha(\bar v) = \bar s \bar r$.
 
   *From $G$ to $K$.* Try $r \mapsto \bar u \bar v$, $s \mapsto \bar u$. The relators of $G$ go to $(\bar u \bar v)^n = e$; $\bar u^2 = e$; and $\bar u (\bar u \bar v) \bar u (\bar u \bar v) = \bar u^2\, \bar v\, \bar u^2\, \bar v = \bar v^2 = e$. So there is a homomorphism $\beta \colon G \to K$ with $\beta(\bar r) = \bar u \bar v$, $\beta(\bar s) = \bar u$.
 
-  *The composites.* $\beta\alpha(\bar u) = \beta(\bar s) = \bar u$ and $\beta\alpha(\bar v) = \beta(\bar s)\beta(\bar r) = \bar u\, \bar u \bar v = \bar v$. So $\beta \circ \alpha$ agrees with the identity of $K$ on the generators $\bar u, \bar v$, and the two are equal ([[grp.foundations.check-on-generators]]). Likewise $\alpha\beta(\bar r) = \alpha(\bar u)\alpha(\bar v) = \bar s\, \bar s \bar r = \bar r$ and $\alpha\beta(\bar s) = \bar s$, so $\alpha \circ \beta$ is the identity of $G$. Hence $\alpha$ is an isomorphism. Composing with statement 1, $K \cong D_n$ by $\bar u \mapsto \sigma$, $\bar v \mapsto \sigma\rho$, and $\bar u \bar v \mapsto \sigma\sigma\rho = \rho$, of order $n$. $\blacksquare$
+  *The composites.* $\beta\alpha(\bar u) = \beta(\bar s) = \bar u$ and $\beta\alpha(\bar v) = \beta(\bar s)\beta(\bar r) = \bar u\, \bar u \bar v = \bar v$. So $\beta \circ \alpha$ agrees with the identity of $K$ on the generators $\bar u, \bar v$, and the two are equal ([[grp.foundations.check-on-generators]]). Likewise $\alpha\beta(\bar r) = \alpha(\bar u)\alpha(\bar v) = \bar s\, \bar s \bar r = \bar r$ and $\alpha\beta(\bar s) = \bar s$, so $\alpha \circ \beta$ is the identity of $G$. Hence $\alpha$ and $\beta$ are inverse isomorphisms. $\blacksquare$
+
+  Combining this isomorphism with the rotational presentation gives $K \cong D_n$ by $\bar u \mapsto \sigma$, $\bar v \mapsto \sigma\rho$, and $\bar u \bar v \mapsto \sigma\sigma\rho = \rho$, of order $n$.
 source:
   path: lessons/groups/free/08-von-dyck.md
   first: 322
@@ -25,13 +27,20 @@ cited_uses:
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], statement 1 of [[grp.free.dihedral-presentation]].'
 - atom: grp.free.von-dyck
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], statement 1 of [[grp.free.dihedral-presentation]].'
-legacy_target: grp.free.dihedral-presentation
+proves: grp.free.dihedral-presentations-equivalent
+scope_review: reconciled
 references:
-- grp.foundations.check-on-generators
-- grp.free.dihedral-presentation
 - grp.free.von-dyck
+- grp.homs.determined-on-generators
 annotations:
   uses_note:
   - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], statement 1 of [[grp.free.dihedral-presentation]].'
   packaging:
   - 'Direct: mutually inverse homomorphisms.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Check that each pair of generator images satisfies the relators of the domain.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify each composite with the identity because it fixes the named generators.

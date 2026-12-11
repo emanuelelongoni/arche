@@ -1,0 +1,24 @@
+id: grp.free.symmetric-presentation-by-coset-count
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For $n\ge1$, the involutions $s_1,\dots,s_{n-1}$ with relations $s_i s_{i+1}s_i=s_{i+1}s_i s_{i+1}$ and $s_i s_j=s_j s_i$ for $|i-j|\ge2$ present $S_n$ by $s_i\mapsto(i\,i+1)$. With the involution relations, the braid and distant-commutation relations are equivalent to $(s_i s_{i+1})^3=e$ and $(s_i s_j)^2=e$, respectively.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 228
+  last: 243
+references:
+- grp.free.presentation
+- grp.permutations.cycle
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The involutions and the listed relations specify the candidate group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The standard generator assignment uses adjacent transpositions.
+relations:
+- relation: specialises
+  target: grp.free.symmetric-group-presentation
+  reason: This isolates the group isomorphism and relator replacement proved via coset counting.

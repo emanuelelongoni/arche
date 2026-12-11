@@ -51,7 +51,8 @@ cited_uses:
 - atom: tech.change-the-presentation
   citation: '[[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]], [[grp.free.consequence-of-relations]].
     Technique: [[tech.change-the-presentation]].'
-legacy_target: grp.free.trefoil-two-presentations
+proves: grp.free.trefoil-presentation-isomorphism
+scope_review: reconciled
 references:
 - grp.free.consequence-of-relations
 - grp.free.generator-elimination
@@ -63,3 +64,17 @@ annotations:
     Technique: [[tech.change-the-presentation]].'
   packaging:
   - Direct; a sequence of moves.
+requires:
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Add the two new symbols and relations and remove the final redundant relator.
+- atom: grp.free.finite-generator-elimination-by-tietze-moves
+  capability: apply
+  reason: Eliminate the original two symbols while substituting the specified words into every remaining
+    relator.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Use free cancellation and conjugation to certify that the extra relators are consequences.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Track what the composite of the moves does to each generator.

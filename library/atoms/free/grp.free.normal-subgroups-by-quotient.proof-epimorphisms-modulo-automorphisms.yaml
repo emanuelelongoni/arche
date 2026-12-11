@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.normal-subgroups-by-quotient
+proves: grp.free.normal-subgroups-by-quotient
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.homs.automorphism-group
@@ -33,3 +34,18 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.homs.automorphism-group]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct; an action of $\mathrm{Aut}(Q)$ whose orbits are counted.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify each quotient by a kernel with the fixed target and compare the induced isomorphisms
+    for two epimorphisms with that kernel.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Compose automorphisms of the target with the epimorphisms to define the action.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Count each orbit by the automorphism group because every epimorphism is surjective and has trivial
+    stabiliser.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Bound the number of epimorphisms by the possible images of a finite generating set.

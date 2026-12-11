@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.free.reduced-words-form-a-group
   citation: '[[grp.free.reduced-words-form-a-group]], [[grp.cosets.centre]], and that elements of $F(X)$
     are reduced words, compared letter by letter.'
-legacy_target: grp.free.free-group-small-rank
+proves: grp.free.free-group-small-rank
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.free.reduced-words-form-a-group
@@ -39,3 +40,17 @@ annotations:
     words, compared letter by letter.'
   packaging:
   - Direct, with a case split on the first and last letters in statement 3.
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: Use reduced words as the group elements and reduction of concatenation as the product.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Compare lengths after multiplying by a single letter and compute cancellation of powers in rank
+    one.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Compare the lists of letters and form the formal reverse inverse.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Require a central word to commute with two different symbols.

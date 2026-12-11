@@ -292,7 +292,7 @@ $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} . \qquad (\da
 3. If $F = \mathbb{F}_q$, the classes have sizes $1$, $q - 1$, and $q$ repeated $q - 2$ times. There are $q$ classes, and the class equation is $q(q - 1) = 1 + (q - 1) + (q - 2)\, q$.
 4. For $a \ne 1$, the order of $f_{a,b}$ is the order of $a$ in $F^\times$. If $F$ has characteristic $p > 0$, every translation other than the identity has order $p$; if $F$ has characteristic $0$, it has infinite order.
 
-Part 1 uses division by $1 - a$, so it needs $F$ to be a field; over the ring $\mathbb{Z}/n$ it fails ([[grp.products.false-affine-fixed-point-over-rings]]).
+The fixed-point formula uses the inverse of $1 - a$. In a field this exists whenever $a \ne 1$. Over a ring such as $\mathbb{Z}/8$, a nonzero $1 - a$ can be a nonunit ([[grp.products.false-affine-fixed-point-over-rings]]).
 
 <!-- unit: kind=theorem id=grp.products.sn-as-semidirect check=attacked -->
 **Theorem (symmetric groups as semidirect products).**
@@ -1260,7 +1260,7 @@ Suppose $K$ has the two properties. Then $K \cap G_{x_0} = \lbrace e \rbrace$. F
 
 Apart from the last row, every $K$ is abelian, its order is a power of a prime $p$, and all its elements other than $e$ have order $p$: $C_2$, $C_3$, $C_2 \times C_2$, and the additive group of a field of characteristic $p$. The last row spoils the pattern: $C_n$ for any $n$. What separates $D_n$, $n \ge 4$, from the others is how the point stabiliser acts on the remaining points. In $S_n$, $A_4$ and $\operatorname{Aff}(\mathbb{F}_q)$ the stabiliser of a point carries any other point to any other (for the affine group this is Exercise 11). The group $A_3$ fits the pattern without having this property: its point stabiliser is trivial, and $K = A_3$ has prime order for the plain reason that $3$ is prime. In $D_n$ the stabiliser of the corner $0$ is $\lbrace e, s \rbrace$, which cannot carry the corner $1$ to the corner $2$ when $n \ge 4$.
 
-*Conjecture.* If the stabiliser of a point carries any other point to any other, then a normal complement of the point stabiliser has prime power order, is abelian, and has all its elements other than $e$ of the same prime order. Exercise 21 proves this.
+*Conjecture.* If the set has at least two points and the stabiliser of a point carries any other point to any other, then a normal complement of the point stabiliser has prime power order, is abelian, and has all its elements other than $e$ of the same prime order. Exercise 21 proves this.
 
 *What else a reader might find.* For $n = 3$ the group $D_3 = S_3$ does fit the pattern. In $D_n$ with $n$ even, there is a second normal regular subgroup, $\langle r^2,rs\rangle$. It has index $2$ and does not contain $s$, so it too is a normal complement of the stabiliser $\langle s\rangle$ of $0$. And (a) does not need $K$ to be normal: a subgroup $K$ with the two properties always satisfies $K \cap G_{x_0} = \lbrace e \rbrace$ and $G = K G_{x_0}$.
 

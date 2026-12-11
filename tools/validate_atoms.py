@@ -2,7 +2,7 @@
 import argparse
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
@@ -16,7 +16,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(emit_lean_checks=False):
+def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
@@ -105,6 +105,22 @@ def check(emit_lean_checks=False):
     for key, ids in crosswalk.items():
         if not ids or any(i not in catalog for i in ids):
             raise ValueError(f"{key}: invalid crosswalk")
+    if report:
+        by_cluster = defaultdict(Counter)
+        for atom in catalog.values():
+            counts = by_cluster[atom["cluster"]]
+            counts["atoms"] += 1
+            counts["proofs"] += atom["kind"] == "proof"
+            counts["exact"] += "proves" in atom
+            counts["legacy"] += "legacy_target" in atom
+            counts["requires"] += bool(atom.get("requires"))
+            counts["links"] += len(atom.get("relations", []))
+        print("| Cluster | Atoms | Proofs | Exact targets | Legacy targets | With stated prerequisites | Reasoned links |")
+        print("|---|---:|---:|---:|---:|---:|---:|")
+        for cluster, counts in sorted(by_cluster.items()):
+            fields = ("atoms", "proofs", "exact", "legacy", "requires", "links")
+            print("| " + " | ".join([cluster, *(str(counts[f]) for f in fields)]) + " |")
+        print()
     if emit_lean_checks:
         print("import Arche")
         for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
@@ -115,5 +131,8 @@ def check(emit_lean_checks=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
-    check(parser.parse_args().lean_checks)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--report", action="store_true", help="show atom and proof-target coverage by cluster")
+    modes.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
+    args = parser.parse_args()
+    check(args.lean_checks, args.report)

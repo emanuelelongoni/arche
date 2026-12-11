@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.homs.characteristic-subgroup
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.foundations.generated-subgroup]],
     [[grp.cosets.poincare-several-subgroups]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.free.finitely-many-subgroups-of-index-n
+proves: grp.free.finitely-many-subgroups-of-index-n
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.orbit-stabiliser-index
@@ -54,3 +55,26 @@ annotations:
     [[grp.cosets.poincare-several-subgroups]], [[grp.homs.characteristic-subgroup]].'
   packaging:
   - 'Direct: a bijection between two finite sets, and then a count of one of them.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Attach to each subgroup the action on left cosets and the stabiliser of the distinguished coset.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Recover an index-n subgroup as the stabiliser of 1 in the transitive action.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Check that the proposed numbering is well defined and invertible by matching cosets whose representatives
+    send 1 to the same point.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Bound the number of homomorphisms by the number of possible generator images.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the label choices and possible images using factorials.
+- atom: grp.cosets.poincare-several-subgroups
+  capability: apply
+  reason: Bound the index of the intersection of all index-n subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Conclude characteristicity from invariance of the intersection under every automorphism.

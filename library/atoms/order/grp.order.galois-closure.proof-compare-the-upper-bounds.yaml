@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.supremum]], [[grp.order.poset]].'
 - atom: grp.order.supremum
   citation: '[[grp.order.supremum]], [[grp.order.poset]].'
-legacy_target: grp.order.galois-closure
+proves: grp.order.galois-adjoints-preserve-bounds
+scope_review: reconciled
 references:
 - grp.order.poset
 - grp.order.supremum
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.order.supremum]], [[grp.order.poset]].'
   packaging:
   - Direct, by a chain of equivalences.
+requires:
+- atom: grp.order.galois-connection
+  capability: apply
+  reason: The defining equivalences turn bounds of images into bounds of the source set, including after
+    duality.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The element with the same upper or lower bounds as the image family is its supremum or infimum.

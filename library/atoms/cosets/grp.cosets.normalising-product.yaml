@@ -1,0 +1,16 @@
+id: grp.cosets.normalising-product
+kind: statement
+cluster: cosets
+status: draft
+body: If H and K are subgroups of G and K normalises H, then HK = KH is a subgroup of G in which H is
+  normal.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.normaliser
+  reason: The premise means kHk⁻¹=H for every k in K.
+  capability: read
+- atom: grp.cosets.product-set
+  reason: HK denotes the set of pairwise products.
+  capability: read

@@ -1,0 +1,24 @@
+id: grp.free.trefoil-presentation-isomorphism
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The groups $B=\langle x,y\mid xyx=yxy\rangle$ and $T=\langle a,b\mid a^2=b^3\rangle$ are isomorphic by $x\mapsto b^{-1}a$, $y\mapsto a^{-1}b^2$, with inverse $a\mapsto xyx$, $b\mapsto xy$. The two presentations are connected by finitely many Tietze moves.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 202
+  last: 211
+references:
+- grp.free.presentation
+- grp.free.tietze-transformations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups are specified by their displayed generators and relations.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The stated equivalence is realised by moves on the presentations.
+relations:
+- relation: specialises
+  target: grp.free.trefoil-two-presentations
+  reason: This isolates the explicit equivalence of the presentations from the quotient computations.

@@ -69,3 +69,10 @@ relations:
   reason: For a homomorphism f the classes of the kernel relation are the cosets of the kernel subgroup,
     so the middle bijection of the canonical factorisation is a bijection from G/ker f onto the image,
     and it is an isomorphism because it is induced from a homomorphism.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel and image belong to the specified homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced isomorphism has a quotient group as its domain.

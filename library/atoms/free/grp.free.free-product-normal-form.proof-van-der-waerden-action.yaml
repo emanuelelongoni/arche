@@ -62,12 +62,11 @@ cited_uses:
 - atom: grp.free.words-over-an-alphabet
   citation: '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
     the group axioms of each $G_i$.'
-legacy_target: grp.free.free-product-normal-form
 references:
 - grp.actions.action
+- grp.foundations.subgroup-tests
+- grp.free.free-product
 - grp.permutations.symmetric-group
-- grp.free.words-over-an-alphabet
-- tech.act-on-normal-forms
 annotations:
   uses_note:
   - '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
@@ -82,3 +81,15 @@ relations:
   reason: Both let the pieces of a word act on the set of normal forms and recover a normal form r as
     the image of the empty one under the permutation that r spells; here a whole factor acts at once,
     by multiplying into the first term.
+proves: grp.free.free-product-reduced-sequences-form-group
+scope_review: reconciled
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: Use the reduction rules and the first-factor tags to construct the prepending maps.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Carry the sequence product into the group of permutations of reduced sequences.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show the permutations represented by sequences form a subgroup of the symmetric group.

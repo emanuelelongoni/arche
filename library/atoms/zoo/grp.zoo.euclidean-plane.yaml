@@ -1,0 +1,18 @@
+id: grp.zoo.euclidean-plane
+kind: object
+cluster: zoo
+status: draft
+body: The Euclidean plane isometry group E(2) consists of all distance-preserving maps of the real plane
+  with composition. Every such map has a unique expression x ↦ Ax+b, with A an orthogonal two-by-two matrix
+  and b a real two-vector. The identity is (I,0), multiplication is (A,b)(C,d)=(AC,Ad+b), and the inverse
+  is (A⁻¹,−A⁻¹b).
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.linear.plane-isometry
+  reason: The maps preserve the Euclidean distance.
+  capability: read
+- atom: grp.linear.euclidean-group-decomposition
+  reason: Translation and the orthogonal part give the asserted unique expression.
+  capability: read

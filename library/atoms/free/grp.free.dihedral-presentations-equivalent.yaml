@@ -1,0 +1,20 @@
+id: grp.free.dihedral-presentations-equivalent
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For $n\ge1$, the presentations $\langle u,v\mid u^2,v^2,(uv)^n\rangle$ and $\langle r,s\mid r^n,s^2,srsr\rangle$ are isomorphic by $u\mapsto s$ and $v\mapsto sr$, with inverse $r\mapsto uv$ and $s\mapsto u$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 202
+  last: 209
+references:
+- grp.free.presentation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The displayed relators constrain the named generators in each domain and target.
+relations:
+- relation: specialises
+  target: grp.free.dihedral-presentation
+  reason: This isolates the explicit change of generators between the two presentations.

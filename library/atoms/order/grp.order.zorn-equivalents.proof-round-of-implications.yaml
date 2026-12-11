@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
     [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
     [[grp.order.chain-conditions]].'
-legacy_target: grp.order.zorn-equivalents
+proves: grp.order.zorn-equivalents
+scope_review: reconciled
 references:
 - grp.order.bourbaki-witt
 - grp.order.chain-conditions
@@ -71,3 +72,24 @@ annotations:
     and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
   packaging:
   - A round of implications, each direct.
+requires:
+- atom: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+  capability: apply
+  reason: The fixed-point proof derives Hausdorff's principle from choice without a separate assumption
+    of Zorn.
+- atom: grp.order.zorn.proof-bound-of-a-maximal-chain
+  capability: apply
+  reason: An upper bound of a maximal chain proves the implication from Hausdorff to Zorn.
+- atom: grp.order.tukey-finite-character.proof-finite-subsets-sit-in-one-member
+  capability: apply
+  reason: The union argument derives Tukey's principle solely from Zorn.
+- atom: grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+  capability: apply
+  reason: End-extensions derive the well-ordering theorem from Zorn.
+- atom: grp.order.finite-character
+  capability: apply
+  reason: Partial choice functions meet the finite-character criterion, so a maximal one supplied by Tukey
+    is total.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: Every nonempty member of a family has a unique least point in a well-order of the union.

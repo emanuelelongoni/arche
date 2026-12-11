@@ -3,11 +3,11 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B of 2 implies 1: split off one Sylow subgroup at a time.** *Not on the default route: it quotes a theorem from the cluster on extensions, on which this cluster does not depend.*
+  **Split off one Sylow subgroup at a time.**
 
   *Idea.* Under the condition, a Sylow subgroup of prime order is central in its normaliser, so Burnside's theorem gives it a normal complement; the complement is cyclic by induction, and the Sylow subgroup can act on it only by the identity.
 
-  Induct on $n$; $n = 1$ is clear. Let $n > 1$ with $\gcd(n, \varphi(n)) = 1$, so $n$ is squarefree, and let $p$ be a prime dividing $n$. A Sylow $p$-subgroup $P$ of $G$ has order $p$. The group $N_G(P)/C_G(P)$ embeds in $\mathrm{Aut}(P)$, of order $p - 1$ ([[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]]); its order divides $n$ and $p - 1$, and $p - 1$ divides $\varphi(n)$, so it is $1$. Thus $N_G(P) = C_G(P)$: $P$ lies in the centre of its normaliser. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) $G$ has a normal subgroup $K$ of order $n/p$ with $K \cap P = \lbrace e \rbrace$, and $G = KP$. By Step 1 of Proof A, $\gcd(n/p, \varphi(n/p)) = 1$, so $K$ is cyclic by induction. Conjugation by $P$ gives a homomorphism from $P$ to $\mathrm{Aut}(K)$, of order $\varphi(n/p)$, which divides $\varphi(n)$ and so is prime to $p$; the homomorphism is trivial. So a generator of $K$ commutes with a generator of $P$, their orders $n/p$ and $p$ are coprime, and their product generates $G$ ([[grp.foundations.commuting-coprime-orders]]). $\blacksquare$
+  Induct on $n$; $n = 1$ is clear. Let $n > 1$ with $\gcd(n, \varphi(n)) = 1$. The totient product formula [[grp.foundations.totient-multiplicative]] makes $n$ squarefree, since $p^2\mid n$ would imply $p\mid\varphi(n)$. Let $p$ be a prime dividing $n$. A Sylow $p$-subgroup $P$ of $G$ has order $p$. The group $N_G(P)/C_G(P)$ embeds in $\mathrm{Aut}(P)$, of order $p - 1$ ([[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]]); its order divides $n$ and $p - 1$, and $p - 1$ divides $\varphi(n)$, so it is $1$. Thus $N_G(P) = C_G(P)$: $P$ lies in the centre of its normaliser. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) $G$ has a normal subgroup $K$ of order $n/p$ with $K \cap P = \lbrace e \rbrace$, and $G = KP$. The same formula gives $\varphi(n)=(p-1)\varphi(n/p)$. Thus $\gcd(n/p,\varphi(n/p))=1$, so $K$ is cyclic by induction. Conjugation by $P$ gives a homomorphism from $P$ to $\mathrm{Aut}(K)$, of order $\varphi(n/p)$, which divides $\varphi(n)$ and so is prime to $p$; the homomorphism is trivial. So a generator of $K$ commutes with a generator of $P$, their orders $n/p$ and $p$ are coprime, and their product generates $G$ ([[grp.foundations.commuting-coprime-orders]]). $\blacksquare$
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 314
@@ -25,10 +25,12 @@ cited_uses:
 - atom: grp.homs.n-over-c
   citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
     [[grp.foundations.commuting-coprime-orders]], Step 1 of Proof A.'
-legacy_target: grp.classification.cyclic-orders
+proves: grp.classification.coprime-totient-implies-cyclic
+scope_review: reconciled
 references:
 - grp.extensions.burnside-normal-complement
 - grp.foundations.commuting-coprime-orders
+- grp.foundations.totient-multiplicative
 - grp.homs.aut-of-cyclic
 - grp.homs.n-over-c
 annotations:
@@ -42,3 +44,23 @@ relations:
   target: grp.extensions.burnside-normal-complement
   reason: Proof B splits off a Sylow subgroup of prime order, which is central in its normaliser by the
     coprimality condition, with Burnside's theorem.
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Show the group order is squarefree and that the totient of the complement order divides the totient
+    of the full order.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a Sylow subgroup of prime order in the induction step.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Embed the quotient of its normaliser by its centraliser into its automorphism group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Compute the automorphism group orders of both cyclic factors to rule out nontrivial conjugation actions.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Obtain the normal complement once the Sylow subgroup lies in the centre of its normaliser.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Take the product of the commuting cyclic generators to obtain a generator of the full group.

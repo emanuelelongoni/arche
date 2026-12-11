@@ -1,0 +1,21 @@
+id: grp.free.schreier-generators-form-a-basis
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $T$ be a Schreier transversal of $H\le F(X)$. Write $\overline{ty}$ for the representative of $Hty$ and put $\gamma(t,y)=ty\,\overline{ty}^{-1}$ for $t\in T$ and $y\in X^\pm$. Then $\gamma(t,y)=e$ precisely when $ty\in T$. The other pairs $(t,y)$ give distinct values, with $\gamma(\overline{ty},y^{-1})=\gamma(t,y)^{-1}$. The values with $y\in X$ and $ty\notin T$ form a free basis of $H$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 208
+  last: 221
+references:
+- grp.free.schreier-transversal
+requires:
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The bars denote the unique representatives in the prefix-closed transversal.
+relations:
+- relation: specialises
+  target: grp.free.schreier-basis
+  reason: This retains the triviality, injectivity, inverse pairing and basis claims without the assertion
+    about the written word already being reduced.

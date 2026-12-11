@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.order.choice-formulations
   citation: (O1), (O2), (O3) as quoted; the axiom of choice, in the form (b) of [[grp.order.choice-formulations]].
-legacy_target: grp.order.zorn
+proves: grp.order.zorn
+scope_review: reconciled
 references:
 - grp.order.bourbaki-witt
 - grp.order.choice-formulations
@@ -26,3 +27,10 @@ annotations:
   - (O1), (O2), (O3) as quoted; the axiom of choice, in the form (b) of [[grp.order.choice-formulations]].
   packaging:
   - 'Contradiction: a climb that never stops, stopped by Hartogs'' lemma.'
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: A choice map chooses one strict upper bound for each nonempty chain at an iteration stage.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The previously chosen increasing terms form a chain, so a strict upper bound is available.

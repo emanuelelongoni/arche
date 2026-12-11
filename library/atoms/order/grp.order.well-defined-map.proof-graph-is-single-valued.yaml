@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.order.quotient-set
   citation: '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
     [[grp.order.kernel-of-a-map]].'
-legacy_target: grp.order.well-defined-map
+proves: grp.order.well-defined-map
+scope_review: reconciled
 references:
 - grp.order.binary-relation
 - grp.order.classes-equal-or-disjoint
@@ -51,3 +52,16 @@ annotations:
     [[grp.order.kernel-of-a-map]].'
   packaging:
   - 'Direct: the map is built as a set of pairs, and its existence is a property of that set.'
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: A total single-valued relation is the graph of a function.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Two classes agree precisely when their representatives are equivalent.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Every class is hit by the projection, so the proposed graph is total.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Equality of output values is the kernel relation and gives the injectivity criterion.

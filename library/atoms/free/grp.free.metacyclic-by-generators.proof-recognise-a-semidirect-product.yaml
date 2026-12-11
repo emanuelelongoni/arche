@@ -13,7 +13,7 @@ body: |-
 
   $$(a^i b^j)(a^k b^l) = (c^i\, \varphi^j(c^k),\ d^{j+l}) = (c^{\,i + t^j k},\ d^{\,j+l}) = a^{\,i + t^j k}\, b^{\,j+l}.$$
 
-  With $j = k = 1$ and $i = l = 0$ the left side is $b \cdot a$ and the right side is $a^t b$, so $ba = a^t b$. The rest follows from this model as in Step 4 of Proof A. $\blacksquare$
+  With $j = k = 1$ and $i = l = 0$ the left side is $b \cdot a$ and the right side is $a^t b$, so $ba = a^t b$. $\blacksquare$
 source:
   path: lessons/groups/free/01-words-and-relations.md
   first: 366
@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
     [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
-legacy_target: grp.free.metacyclic-by-generators
+proves: grp.free.metacyclic-model-exists
+scope_review: reconciled
 references:
 - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
 - grp.free.model-gives-lower-bound
@@ -43,3 +44,17 @@ annotations:
     [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
   packaging:
   - 'Direct: an instance of a general construction.'
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Use coprimality to obtain the power automorphism of the finite cyclic group.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Use that the power automorphism has an order dividing n to define the cyclic action.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Give the constructed semidirect product its group structure and order.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the standard embeddings and pair factorisation for the generators, their orders and the
+    conjugation relation.

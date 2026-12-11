@@ -29,7 +29,6 @@ cited_uses:
   citation: '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.permutations.symmetric-group]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.permutations.symmetric-group]].'
-legacy_target: grp.order.order-isomorphism
 references:
 - grp.permutations.symmetric-group
 - grp.order.one-sided-inverses
@@ -39,3 +38,19 @@ annotations:
   - '[[grp.order.poset]], [[grp.order.one-sided-inverses]], [[grp.permutations.symmetric-group]].'
   packaging:
   - Direct; a cycle of implications.
+proves: grp.order.order-isomorphism
+scope_review: reconciled
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry turns reflected equality of images into equality of the original elements.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Preservation and reflection of comparisons define the order embeddings in the argument.
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The two-sided inverse of a bijection expresses order reflection as preservation by the inverse.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The order-preserving permutations and their order-preserving inverses lie in the group of all
+    permutations.

@@ -46,7 +46,8 @@ cited_uses:
 - atom: grp.order.subgroups-of-cyclic-as-divisors
   citation: '[[grp.order.subgroups-of-cyclic-as-divisors]], [[grp.order.pair-z-and-prufer]], [[grp.order.maps-induced-on-subgroups]],
     [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.order.subgroups-form-a-chain
+proves: grp.order.subgroups-form-a-chain
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-power
@@ -60,3 +61,21 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
   packaging:
   - Direct, in steps; the isomorphism is built by recursion on $k$.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Subgroups of distinct prime orders are incomparable.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Powers provide subgroups of every required prime-power order below an existing element order.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: Cyclic groups of p-power order have a chain of subgroups and each larger cyclic subgroup contains
+    the required smaller one.
+- atom: grp.abelian.prufer-group
+  capability: apply
+  reason: The Prüfer group is the union of the increasing cyclic subgroups of orders p^k, which are all
+    its proper subgroups.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: An isomorphism of groups transports the subgroup chains.

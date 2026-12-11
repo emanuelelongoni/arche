@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.free.presentation]], [[grp.cosets.normal-closure]], [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]],
     [[grp.foundations.check-on-generators]]. Techniques: [[tech.define-on-generators-and-check-relations]],
     [[tech.mutually-inverse-homs]].'
-legacy_target: grp.free.tietze-moves-preserve-the-group
+proves: grp.free.tietze-moves-preserve-the-group
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.foundations.check-on-generators
@@ -72,3 +73,16 @@ annotations:
     [[tech.mutually-inverse-homs]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Identify each move and its inverse from the allowed conditions on relators and symbols.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Use the consequence condition to keep the normal closure unchanged for relator moves.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Construct both homomorphisms when introducing or removing a defined generator.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Check that the two composites are identities and establish uniqueness on the common generators.

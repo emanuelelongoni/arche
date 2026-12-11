@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.order.lattice
   citation: '[[grp.order.lattice]].'
-legacy_target: grp.order.lattice-inequalities
+proves: grp.order.lattice-inequalities
+scope_review: reconciled
 references:
 - grp.order.lattice
 annotations:
@@ -27,3 +28,8 @@ annotations:
   - '[[grp.order.lattice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: The lattice identities and the bound tests for meets and joins convert each comparison to simpler
+    inequalities.

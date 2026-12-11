@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.order.order-preserving-map
   citation: '[[grp.order.complete-lattice]] (least and greatest elements), [[grp.order.order-preserving-map]],
     [[grp.order.chain-conditions]] (for infinite $L$).'
-legacy_target: grp.order.knaster-tarski
+proves: grp.order.fixed-points-by-iteration
+scope_review: reconciled
 references:
 - grp.order.chain-conditions
 - grp.order.complete-lattice
@@ -45,3 +46,15 @@ annotations:
     [[grp.order.chain-conditions]] (for infinite $L$).'
   packaging:
   - Induction on $n$, then the pigeonhole principle (Case 1) or a limit (Case 2).
+requires:
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: The least and greatest elements initialise the iteration, and suprema or infima of its terms
+    exist.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: The iterates are increasing from below and stay beneath every fixed point, with the dual inequalities
+    from above.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The appropriate chain condition gives eventual constancy of the monotone sequence.

@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.free.presentation-is-largest-model]], [[grp.free.free-group]], [[grp.free.reduced-words-form-a-group]],
     [[grp.cosets.normal-closure]], [[grp.free.free-equivalence-by-reduced-form]], [[grp.free.normal-form-set]],
     [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.free.consequence-of-relations
+proves: grp.free.consequence-of-relations
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.foundations.generated-subgroup
@@ -73,3 +74,21 @@ annotations:
     [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct; a cycle of implications together with the identification of $C$.
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use that all relators vanish and that the named images generate the presented group.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: Identify reduction of a concatenation with multiplication of the reduced factors and connect
+    equal reduced forms by free moves.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show that products of conjugates and inverse conjugates form a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Verify this subgroup is normal and use conjugation closure of any subgroup containing the relators.
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Translate ordinary equality of relation sides to the equivalent system of relator insertions
+    and deletions.

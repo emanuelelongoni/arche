@@ -15,3 +15,7 @@ relations:
   target: grp.order.classes-equal-or-disjoint
   reason: The proof that the orbits of an action partition the set checks the three axioms for 'y = g·x
     for some g' and then uses that the classes of an equivalence relation are equal or disjoint.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The partition classes are the sets of points reachable from each starting point.

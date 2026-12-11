@@ -2,16 +2,31 @@ id: grp.extensions.commuting-maps-common-eigenvector.proof-restrict-to-an-eigens
 kind: proof
 cluster: extensions
 status: draft
-body: |-
-  **Proof of the lemma on commuting maps.**
+body: '**Proof of the lemma on commuting maps.**
 
-  *Idea.* An eigenspace of one of the maps is carried to itself by all the others, so the problem can be restricted to it; if the eigenspace is smaller than $V$, induct.
 
-  Strong induction on $\dim V \ge 1$. Suppose the statement holds for all non-zero spaces of smaller dimension (there are none when $\dim V = 1$).
+  *Idea.* An eigenspace of one of the maps is carried to itself by all the others, so the problem can
+  be restricted to it; if the eigenspace is smaller than $V$, induct.
 
-  If every $A \in \mathcal{A}$ is a scalar multiple of the identity, every non-zero vector of $V$ is an eigenvector of every $A$, and $V \ne 0$ has one. This covers $\dim V = 1$ and the case of an empty set $\mathcal{A}$.
 
-  Otherwise choose $A \in \mathcal{A}$ that is not a scalar multiple of the identity. As $F$ is algebraically closed and $V \ne 0$ is finite-dimensional, $A$ has an eigenvalue $\lambda$. Let $E = \ker(A - \lambda\,\mathrm{id})$. Then $E \ne 0$, and $E \ne V$ because $A \ne \lambda\,\mathrm{id}$. For $B \in \mathcal{A}$ and $x \in E$, $A(Bx) = B(Ax) = \lambda Bx$, since $A$ and $B$ commute; so $Bx \in E$. The restrictions $B|_E$, for $B \in \mathcal{A}$, are therefore linear maps $E \to E$ any two of which commute, and $1 \le \dim E < \dim V$. By the induction hypothesis they have a common eigenvector $v \in E$, $v \ne 0$, and $v$ is an eigenvector of every $B \in \mathcal{A}$. For a representation $\rho$ whose operators form this family, write $\rho(h)v=\lambda_h v$. Each $\lambda_h$ is nonzero by invertibility, and applying $\rho(hh')=\rho(h)\rho(h')$ to $v$ gives $\lambda_{hh'}=\lambda_h\lambda_{h'}$. $\blacksquare$
+  Strong induction on $\dim V \ge 1$. Suppose the statement holds for all non-zero spaces of smaller dimension
+  (there are none when $\dim V = 1$).
+
+
+  If every $A \in \mathcal{A}$ is a scalar multiple of the identity, every non-zero vector of $V$ is an
+  eigenvector of every $A$, and $V \ne 0$ has one. This covers $\dim V = 1$ and the case of an empty set
+  $\mathcal{A}$.
+
+
+  Otherwise choose $A \in \mathcal{A}$ that is not a scalar multiple of the identity. As $F$ is algebraically
+  closed and $V \ne 0$ is finite-dimensional, $A$ has an eigenvalue $\lambda$. Let $E = \ker(A - \lambda\,\mathrm{id})$.
+  Then $E \ne 0$, and $E \ne V$ because $A \ne \lambda\,\mathrm{id}$. For $B \in \mathcal{A}$ and $x \in
+  E$, $A(Bx) = B(Ax) = \lambda Bx$, since $A$ and $B$ commute; so $Bx \in E$. The restrictions $B|_E$,
+  for $B \in \mathcal{A}$, are therefore linear maps $E \to E$ any two of which commute, and $1 \le \dim
+  E < \dim V$. By the induction hypothesis they have a common eigenvector $v \in E$, $v \ne 0$, and $v$
+  is an eigenvector of every $B \in \mathcal{A}$. For a representation $\rho$ whose operators form this
+  family, write $\rho(h)v=\lambda_h v$. Each $\lambda_h$ is nonzero by invertibility, and applying $\rho(hh'')=\rho(h)\rho(h'')$
+  to $v$ gives $\lambda_{hh''}=\lambda_h\lambda_{h''}$. $\blacksquare$'
 source:
   path: lessons/groups/extensions/10-representations-and-maschke.md
   first: 323
@@ -25,10 +40,12 @@ scope_review: reconciled
 references:
 - tech.eigenspaces-of-commuting-maps-are-invariant
 annotations:
-  prerequisite_gap:
-  - Restricting to an invariant eigenspace is encoded as tech.eigenspaces-of-commuting-maps-are-invariant. The initial existence of an eigenvalue for an endomorphism of a nonzero finite-dimensional space over an algebraically closed field is assumed and has no corresponding atom.
   uses_note:
   - 'From linear algebra, the existence of an eigenvalue over an algebraically closed field. Technique:
     [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
   packaging:
   - Strong induction on the dimension.
+requires:
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field
+  capability: apply
+  reason: A nonscalar member of the family has a nonzero proper eigenspace on which to apply induction.

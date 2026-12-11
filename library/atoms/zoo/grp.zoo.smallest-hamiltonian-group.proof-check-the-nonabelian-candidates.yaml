@@ -1,0 +1,24 @@
+id: grp.zoo.smallest-hamiltonian-group.proof-check-the-nonabelian-candidates
+kind: proof
+cluster: zoo
+status: draft
+body: 'Below eight the only nonabelian candidate is S₃: conjugating (12) by (123) sends its subgroup to
+  a different subgroup. In order eight the nonabelian candidates are the dihedral and quaternion groups.
+  A quarter turn conjugates a reflection subgroup of the square to a different one. In Q₈ the unique subgroup
+  of order two is central and each subgroup of order four has index two, hence is normal. The identity
+  subgroup and Q₈ are also normal, exhausting the possibilities.'
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.classification.order-up-to-15
+  reason: The small-order classification gives precisely the candidates.
+  capability: apply
+- atom: grp.zoo.q8-subgroup-lattice
+  reason: The lattice identifies all proper quaternion subgroups.
+  capability: apply
+- atom: grp.cosets.index-two-normal
+  reason: The quaternion subgroups of order four have index two.
+  capability: apply
+proves: grp.zoo.smallest-hamiltonian-group
+scope_review: reconciled

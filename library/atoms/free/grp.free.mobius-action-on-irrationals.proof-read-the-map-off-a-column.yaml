@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.free.mobius-action-on-irrationals
+proves: grp.free.mobius-action-on-irrationals
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.cosets.quotient-group
@@ -42,3 +43,13 @@ annotations:
   - '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Use determinant one to rule out zero denominators and rational outputs.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use multiplication of cosets to check that the well-defined signs-quotient map is an action.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check identity and composition for both integer matrix actions.

@@ -1,0 +1,13 @@
+id: grp.actions.regular-is-the-group-itself
+kind: statement
+cluster: actions
+status: draft
+body: For a regular left action of G on X and a chosen point x, the orbit map g ↦ gx is an equivariant
+  bijection from G with its left multiplication action onto X.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.regular-action
+  reason: Regularity supplies both transitivity and freeness.
+  capability: read

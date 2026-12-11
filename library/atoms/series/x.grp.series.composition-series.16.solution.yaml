@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** True.
 
-  A subgroup of finite index contains a normal subgroup $K$ of $G$ of finite index ([[grp.cosets.finite-index-contains-normal]]). Since $K \trianglelefteq G$, $K$ has a composition series, by Exercise 13. $K$ is normal in $H$ too, and $H/K$ is finite, of order $[H:K] \le [G:K]$, so it has a composition series ([[grp.series.composition-series-exists]]). Pull a composition series of $H/K$ back to a chain from $H$ down to $K$ and continue with a composition series of $K$: by [[grp.series.splicing-series]] this is a subnormal series of $H$ whose factors are those of the two series, all simple. $\blacksquare$
+  A subgroup of finite index contains a normal subgroup $K$ of $G$ of finite index ([[grp.actions.n-factorial]]). Since $K \trianglelefteq G$, $K$ has a composition series, by Exercise 13. $K$ is normal in $H$ too, and $H/K$ is finite, of order $[H:K] \le [G:K]$, so it has a composition series ([[grp.series.composition-series-exists]]). Pull a composition series of $H/K$ back to a chain from $H$ down to $K$ and continue with a composition series of $K$: by [[grp.series.splicing-series]] this is a subnormal series of $H$ whose factors are those of the two series, all simple. $\blacksquare$
 
   Without "finite index" the statement is false ([[grp.series.false-subgroups-inherit-composition-series]]). An infinite simple group has no proper subgroup of finite index at all, since $K$ above would be a normal subgroup other than $1$ and the group. Nor does $\mathrm{FAlt}(\mathbb{N}) \times C_2$ give anything new: there $K \cap (\mathrm{FAlt}(\mathbb{N}) \times 1)$ is a normal subgroup of finite index of the infinite simple group $\mathrm{FAlt}(\mathbb{N}) \times 1$, so it is all of it, and every subgroup of finite index contains $\mathrm{FAlt}(\mathbb{N}) \times 1$, has index $1$ or $2$, and is normal, a case of Exercise 13. A case that Exercise 13 does not cover is $G = \mathrm{FAlt}(\mathbb{N}) \times S_3$, with the composition series $G > \mathrm{FAlt}(\mathbb{N}) \times A_3 > \mathrm{FAlt}(\mathbb{N}) \times 1 > 1$, and $H = \mathrm{FAlt}(\mathbb{N}) \times \langle (1\,2) \rangle$, of index $3$ and not normal, since $\langle (1\,2) \rangle$ is not normal in $S_3$.
 source:
@@ -20,7 +20,6 @@ techniques:
   citation: '[[tech.combine-all-conjugates]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
 references:
 - grp.actions.n-factorial
-- grp.cosets.finite-index-contains-normal
 - grp.cosets.poincare
 - grp.series.composition-series-exists
 - grp.series.false-subgroups-inherit-composition-series

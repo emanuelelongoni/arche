@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
 - atom: grp.order.zorn-for-set-families
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
-legacy_target: grp.order.basis-exists
+proves: grp.order.basis-exists
+scope_review: reconciled
 references:
 - grp.order.finite-poset-has-maximal
 - grp.order.maximal-and-greatest
@@ -35,3 +36,15 @@ annotations:
   - '[[grp.order.zorn-for-set-families]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
   packaging:
   - 'Direct, with a contradiction for spanning. Techniques: [[tech.take-a-maximal-object-by-zorn]], [[tech.finitely-many-elements-lie-in-one-member]].'
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Among finitely many chain members containing vectors of a finite dependence, there is a maximal
+    member.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: That maximal member contains all the chosen vectors because the members are totally ordered.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: The family of independent subsets between I and S is closed under unions of chains and has a
+    maximal member.

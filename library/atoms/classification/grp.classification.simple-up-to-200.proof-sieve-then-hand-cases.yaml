@@ -79,7 +79,8 @@ cited_uses:
     [[grp.sylow.elements-of-order-p]], [[grp.classification.no-simple-of-order-120]], [[grp.classification.eg-order-144]],
     [[grp.classification.no-simple-of-order-180]], [[grp.sylow.counting]], [[grp.permutations.a5-simple]],
     [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
-legacy_target: grp.classification.simple-up-to-200
+proves: grp.classification.simple-up-to-200
+scope_review: reconciled
 references:
 - grp.classification.eg-order-144
 - grp.classification.eg-sieve-table
@@ -100,3 +101,39 @@ annotations:
     [[grp.zoo.psl2-f7]], [[grp.linear.psl-simple]] (quoted).'
   packaging:
   - 'Direct: a sieve, then the survivors one by one.'
+requires:
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Discard all orders smaller than sixty before using the sieve.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Restrict the possible orders and apply the factorial divisibility obstruction in the cases left by
+    the sieve.
+- atom: grp.classification.eg-sieve-table
+  capability: apply
+  reason: Read the exhaustive finite list of orders passing the sieve through two hundred.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Find the possible Sylow numbers at orders one hundred five and one hundred thirty-two.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Count enough prime-order elements to rule out those two orders.
+- atom: grp.classification.no-simple-of-order-120
+  capability: apply
+  reason: Eliminate order one hundred twenty using the established obstruction.
+- atom: grp.classification.eg-order-144
+  capability: apply
+  reason: Eliminate order one hundred forty-four using the established obstruction.
+- atom: grp.classification.no-simple-of-order-180
+  capability: apply
+  reason: Eliminate order one hundred eighty using the established obstruction.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Exhibit a simple group of order sixty.
+- atom: grp.zoo.psl2-f7
+  capability: apply
+  reason: Exhibit a group of order one hundred sixty-eight as the projective special linear group over the
+    field of seven elements.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Use the projective special linear simplicity theorem at dimension two over the field of seven elements.

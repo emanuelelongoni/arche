@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
     [[grp.homs.injective-iff-trivial-kernel]].
-legacy_target: grp.free.free-product-normal-form
+proves: grp.free.free-product-reduced-sequence-universal-property
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.free-product-unique
@@ -46,3 +47,17 @@ annotations:
   packaging:
   - 'Direct: an explicit formula, uniqueness on generators, then transport along the isomorphism of [[grp.free.free-product-unique]].
     It follows [[grp.free.universal-property.proof-evaluate-words]] step for step.'
+requires:
+- atom: grp.free.free-product-reduced-sequences-form-group
+  capability: apply
+  reason: Use the group of reduced sequences and generation by the images of its factors.
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: Transport the concrete reduced expressions to every free-product model and recognise the compatible
+    isomorphism.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Deduce uniqueness of the extension from the union of the factor images.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Identify injectivity with nonempty reduced words avoiding the identity.

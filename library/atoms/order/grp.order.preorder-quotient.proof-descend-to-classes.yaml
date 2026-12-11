@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
 - atom: grp.order.well-defined-map
   citation: '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
-legacy_target: grp.order.preorder-quotient
+proves: grp.order.preorder-quotient
+scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.equivalence-relation
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.order.equivalence-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]].'
   packaging:
   - Direct, axiom by axiom.
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Mutual comparison defines an equivalence relation by the preorder axioms.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Equality of classes is equivalent to mutual comparison of representatives.
+- atom: grp.order.poset
+  capability: apply
+  reason: The descended relation is reflexive and transitive, and mutual comparison now implies equality.

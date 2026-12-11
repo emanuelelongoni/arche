@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.order.family]], [[grp.order.cartesian-product]].'
 - atom: grp.order.family
   citation: '[[grp.order.family]], [[grp.order.cartesian-product]].'
-legacy_target: grp.order.product-empty-cases
+proves: grp.order.product-empty-cases
+scope_review: reconciled
 references:
 - grp.order.cartesian-product
 - grp.order.family
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.order.family]], [[grp.order.cartesian-product]].'
   packaging:
   - Statements 1 and 2 direct; statement 3 by induction on the number of indices.
+requires:
+- atom: grp.order.family
+  capability: apply
+  reason: Each coordinate of a family must be chosen at its index, so restriction and extension are inverse.
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: The induction reads the family as a pair of its restriction and its last coordinate.

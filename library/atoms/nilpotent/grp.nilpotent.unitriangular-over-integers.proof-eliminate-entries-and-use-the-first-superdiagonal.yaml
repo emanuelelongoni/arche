@@ -1,0 +1,23 @@
+id: grp.nilpotent.unitriangular-over-integers.proof-eliminate-entries-and-use-the-first-superdiagonal
+kind: proof
+cluster: nilpotent
+status: draft
+body: 'The class is $n-1$ by [[grp.nilpotent.unitriangular-nilpotency-class]]. For $i<j<k$, multiplication
+  of matrix units gives $[I+E_{ij},I+E_{jk}]=I+E_{ik}$ for the commutator $x^{-1}y^{-1}xy$. Inducting
+  on $k-i$ gives every $I+E_{ik}$ from the adjacent generators. Their integer powers are $I+tE_{ik}$ for
+  $t\in\mathbb Z$. Elementary elimination reduces a unitriangular matrix to $I$ using these matrices:
+  clear the rows from bottom to top, subtracting integer multiples of the already cleared rows from each
+  row. This proves generation. For torsion-freeness, take $A=I+N\ne I$, and let $r$ be the first superdiagonal
+  on which $N$ has a nonzero entry. Every $N^j$ with $j\ge2$ vanishes on that diagonal. For each positive
+  integer $m$, the $r$-th superdiagonal of $A^m-I$ is therefore $m$ times the same superdiagonal of $N$,
+  which is nonzero over $\mathbb Z$. Thus $A$ has infinite order.'
+source:
+  path: migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.unitriangular-nilpotency-class
+proves: grp.nilpotent.unitriangular-over-integers
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotency-class
+  capability: apply
+  reason: The nilpotency class formula applies to the ring of integers.

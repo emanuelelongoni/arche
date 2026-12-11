@@ -9,7 +9,7 @@ body: |-
 
   If a sequence of covers leads from $x$ to $y$, then $x \le y$ by transitivity, applied $k - 1$ times (and if $k = 0$ then $x = y$). Conversely let $x \le y$. If $x = y$, take $k = 0$. Otherwise $x < y$.
 
-  Call a *strict sequence from $x$ to $y$* a sequence $x = z_0 < z_1 < \cdots < z_k = y$ with $k \ge 1$; its set of terms is a chain in the sense of [[grp.order.poset]]. There is at least one, with $k = 1$. In any one the elements $z_0, \dots, z_k$ are distinct, by the argument of Proof A of [[grp.order.finite-poset-has-maximal]], and each lies in the interval $[x, y]$, since $x \le z_i \le y$ by transitivity. So $k + 1$ is at most the number of elements of $[x, y]$, which is finite because $P$ is. So the possible values of $k$ are bounded, and we may choose a strict sequence from $x$ to $y$ with the largest $k$.
+  Call a *strict sequence from $x$ to $y$* a sequence $x = z_0 < z_1 < \cdots < z_k = y$ with $k \ge 1$; its set of terms is a chain in the sense of [[grp.order.poset]]. There is at least one, with $k = 1$. In any one the elements $z_0, \dots, z_k$ are distinct, by the argument of Proof A of [[grp.order.finite-poset-has-maximal]], and each lies in the interval $[x, y]$, since $x \le z_i \le y$ by transitivity. So $k + 1$ is at most the number of elements of $[x, y]$, which is finite by hypothesis. So the possible values of $k$ are bounded, and we may choose a strict sequence from $x$ to $y$ with the largest $k$.
 
   Every step of this strict sequence is a cover. Suppose $z_i < z_{i+1}$ were not a cover. Then some $w \in P$ has $z_i < w < z_{i+1}$, and
 
@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
-legacy_target: grp.order.covering-and-hasse
+proves: grp.order.covering-and-hasse
+scope_review: reconciled
 references:
 - grp.order.finite-poset-has-maximal
 - grp.order.finite-poset-has-maximal.proof-climb-until-stuck
@@ -37,3 +38,10 @@ annotations:
   - '[[grp.order.poset]], and the distinctness argument from [[grp.order.finite-poset-has-maximal.proof-climb-until-stuck]].'
   packaging:
   - An extremal choice followed by a contradiction.
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: The strict relation is transitive, and the terms in a strict chain are distinct.
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: The finite interval contains all terms, so a sequence of maximal length exists.

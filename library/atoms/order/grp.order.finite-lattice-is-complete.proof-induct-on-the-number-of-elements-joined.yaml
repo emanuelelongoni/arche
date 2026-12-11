@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.order.complete-lattice
   citation: '[[grp.order.complete-lattice]].'
-legacy_target: grp.order.finite-lattice-is-complete
+proves: grp.order.finite-lattice-is-complete
+scope_review: reconciled
 references:
 - grp.order.complete-lattice
 annotations:
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.order.complete-lattice]].'
   packaging:
   - Induction on the number of elements of the subset.
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: Pairwise meets and joins extend to each nonempty finite subset by induction.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: The empty infimum is the greatest element, and having all infima gives completeness.

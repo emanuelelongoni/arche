@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.free.every-group-a-quotient
+proves: grp.free.every-group-a-quotient
+scope_review: reconciled
 references:
 - grp.free.universal-property
 - grp.homs.first-isomorphism
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.free.universal-property]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Construct the map from the free group and obtain its image from the given generating set.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the target with the quotient by the evaluation kernel.
+- atom: grp.free.presentation
+  capability: apply
+  reason: Use that the normal closure of a set already forming a normal subgroup is that subgroup.

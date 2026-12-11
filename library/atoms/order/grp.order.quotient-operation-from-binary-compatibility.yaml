@@ -1,0 +1,16 @@
+id: grp.order.quotient-operation-from-binary-compatibility
+kind: statement
+cluster: order
+status: draft
+body: Let $X$ have a binary operation $(x,y)\mapsto xy$ and let $\sim$ be an equivalence relation on $X$.
+  An operation on $X/{\sim}$ with $[x][y]=[xy]$ exists if and only if $x\sim x'$ and $y\sim y'$ imply
+  $xy\sim x' y'$. When it exists it is unique.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 127
+  last: 137
+references: []
+relations:
+- relation: specialises
+  target: grp.order.well-defined-operation
+  reason: This states the joint compatibility criterion and uniqueness of the induced binary operation.

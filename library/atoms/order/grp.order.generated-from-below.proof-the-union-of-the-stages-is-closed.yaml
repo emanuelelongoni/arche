@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.order.closure-operator
   citation: '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.order.generated-from-below
+proves: grp.order.generated-from-below
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.foundations.subgroup
@@ -41,3 +42,17 @@ annotations:
   - '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, with inductions on the stage.
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The union of the stages is closed and least among closed sets containing A, identifying it with
+    the closure.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The group operations and identity give the finitary rules for a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Adding closure under all conjugations gives the finitary rules for a normal subgroup.
+- atom: grp.order.generated-equivalence-by-zigzags
+  capability: apply
+  reason: The equivalence rules generate exactly the pairs related by finite zigzags.

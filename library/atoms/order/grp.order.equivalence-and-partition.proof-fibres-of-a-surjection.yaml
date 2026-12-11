@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
 - atom: grp.order.partition
   citation: '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
-legacy_target: grp.order.equivalence-and-partition
+proves: grp.order.equivalence-partition-correspondence
+scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.kernel-of-a-map
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
   packaging:
   - 'Direct: both directions are reduced to one statement about surjections.'
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: The kernel of a surjection has its nonempty fibres as classes, and a quotient projection recovers
+    its defining relation.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: The fibre of the quotient projection over a class is that class itself.
+- atom: grp.order.partition
+  capability: apply
+  reason: Every point maps to its unique block and every nonempty block is in the image.

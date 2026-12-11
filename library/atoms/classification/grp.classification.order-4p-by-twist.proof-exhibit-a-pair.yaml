@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.dicn
   citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
     [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
-legacy_target: grp.classification.order-4p-by-twist
+proves: grp.classification.order-4p-by-twist
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.classification.f4p
@@ -56,3 +57,19 @@ annotations:
   packaging:
   - 'Direct: three constructions, then one cited theorem. The lemma has one proof here; it is a check
     of three cases, and no second idea offers itself.'
+requires:
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Identify each named group by finding a pair with the right twist and factor orders.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: Choose the square of the main generator and the outside generator in the dicyclic model.
+- atom: grp.classification.f4p
+  capability: interpret
+  reason: Identify the generators and twist in the faithful model.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Show that the only order-four twists are the two generators of one cyclic subgroup.
+- atom: grp.classification.faithful-c4-on-cp-unique
+  capability: apply
+  reason: Identify the groups arising from the two possible generators of the order-four action.

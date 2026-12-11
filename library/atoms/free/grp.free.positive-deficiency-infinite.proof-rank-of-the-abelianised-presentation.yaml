@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[x.grp.free.free-group.10]], [[grp.free.presentation-is-largest-model]], [[grp.abelian.smith-normal-form]].'
 - atom: x.grp.free.free-group.10
   citation: '[[x.grp.free.free-group.10]], [[grp.free.presentation-is-largest-model]], [[grp.abelian.smith-normal-form]].'
-legacy_target: grp.free.positive-deficiency-infinite
+proves: grp.free.positive-deficiency-infinite
+scope_review: reconciled
 references:
 - grp.abelian.smith-normal-form
 - grp.free.presentation-is-largest-model
@@ -31,3 +32,14 @@ annotations:
   - '[[x.grp.free.free-group.10]], [[grp.free.presentation-is-largest-model]], [[grp.abelian.smith-normal-form]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Give the quotient of the free abelian group by exponent sums as a surjective model.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Choose aligned bases for the subgroup of exponent-sum vectors and the ambient free abelian group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Reduce the lattice surjection modulo two and use a coordinate missing from the relation subgroup
+    for the final surjection.

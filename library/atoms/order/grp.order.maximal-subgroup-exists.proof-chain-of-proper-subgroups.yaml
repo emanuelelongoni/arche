@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.order.zorn-for-set-families
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
     [[grp.order.maximal-and-greatest]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.order.maximal-subgroup-exists
+proves: grp.order.maximal-subgroup-exists
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.order.finite-poset-has-maximal
@@ -48,3 +49,19 @@ annotations:
   packaging:
   - 'Direct, with a contradiction inside the step showing that the union is proper. Techniques: [[tech.take-a-maximal-object-by-zorn]],
     with [[tech.finitely-many-elements-lie-in-one-member]] to keep the union proper.'
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A member containing H and all the added generators would contain G.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The union of a chain of proper subgroups containing H is a subgroup containing H.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Finitely many chosen members of the chain have a maximal one within their finite set.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: In a total order that maximal member contains all the chosen members.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: The closed family of proper subgroups containing H has a maximal element.

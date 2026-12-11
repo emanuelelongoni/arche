@@ -1,0 +1,25 @@
+id: grp.free.schreier-transversal-as-orbit-subtree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  A set of reduced words containing the empty word is closed under prefixes exactly when it is a subtree of the tree of reduced words. A Schreier transversal for $H\le F(X)$ is consequently a subtree through the empty word meeting each orbit of the left $H$-action once, and such a subtree exists.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 199
+  last: 207
+references:
+- grp.free.free-group-acts-freely-on-its-tree
+- grp.free.free-action-on-a-tree
+requires:
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  capability: read
+  reason: The orbits of the left action of the subgroup are its right cosets.
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The subtree condition is connectivity using only vertices in the set.
+relations:
+- relation: specialises
+  target: grp.free.schreier-transversal
+  reason: This isolates existence and the orbit-subtree characterisation from the shortest-representative
+    claim.

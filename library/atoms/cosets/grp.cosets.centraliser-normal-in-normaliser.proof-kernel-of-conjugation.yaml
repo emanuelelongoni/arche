@@ -1,0 +1,19 @@
+id: grp.cosets.centraliser-normal-in-normaliser.proof-kernel-of-conjugation
+kind: proof
+cluster: cosets
+status: draft
+body: Conjugation on H gives a homomorphism from N_G(H) to Aut(H). Its kernel consists precisely of the
+  elements commuting with all members of H. Every such element normalises H, so this kernel is the full
+  C_G(H). Kernels are normal.
+source:
+  path: migration/source/groups/cosets/plan.yaml
+references: []
+requires:
+- atom: grp.homs.conjugation-automorphism
+  reason: A normalising element restricts to an automorphism of H.
+  capability: apply
+- atom: grp.homs.kernel-normal
+  reason: The kernel of the restricted conjugation action is normal.
+  capability: apply
+proves: grp.cosets.centraliser-normal-in-normaliser
+scope_review: reconciled

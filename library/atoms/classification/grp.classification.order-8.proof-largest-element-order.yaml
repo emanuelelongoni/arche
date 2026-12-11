@@ -29,14 +29,7 @@ body: |-
 
   All four elements outside $A$ have the same square $w = b^2$, and $w \in \lbrace e, a^2 \rbrace$ by step 2. So either every element outside $A$ is an involution ($w = e$), or every one has order $4$ ($w = a^2$).
 
-  *Naming the group: the table is fixed by $t$ and $w$.* Write $w = a^{2\varepsilon}$ with $\varepsilon \in \lbrace 0, 1 \rbrace$. For $i, k \in \mathbb{Z}$ and $j, l \in \lbrace 0, 1 \rbrace$, moving $b^j$ past $a^k$ and then multiplying $b^j b^l$ gives
-
-  $$a^i b^j \cdot a^k b^l = a^{\,i + (-1)^j k + 2\varepsilon j l}\; b^{\,(j + l) \bmod 2},$$
-
-  with the exponent of $a$ read modulo $4$: when $j = l = 1$ the factor $b^j b^l = b^2 = a^{2\varepsilon}$ is absorbed into the power of $a$. So the multiplication of the eight elements $a^i b^j$ is decided by $\varepsilon$ alone.
-
-  - If $\varepsilon = 0$: in $D_4$ the elements $r$ and $s$ satisfy $r^4 = e$, $s r s^{-1} = r^{-1}$ and $s^2 = e$ (computed in the pair), the eight elements $r^i s^j$ are distinct, and the same computation gives the same rule for their products. So the bijection $a^i b^j \mapsto r^i s^j$ preserves products, and $G \cong D_4$.
-  - If $\varepsilon = 1$: in $Q_8$ the elements $i$ and $j$ satisfy $i^4 = 1$, $j i j^{-1} = i^{-1}$ and $j^2 = i^2$ (computed in the pair), and the eight elements $i^p j^q$ are $1, i, -1, -i, j, k, -j, -k$, all distinct. The same rule holds, so $a^p b^q \mapsto i^p j^q$ is an isomorphism and $G \cong Q_8$.
+  By [[grp.classification.dihedral-or-quaternion-from-index-two-relations]], the case $w=e$ gives $D_4$ and the case $w=a^2$ gives $Q_8$.
 
   *Existence.* $C_8$ is the integers modulo $8$ under addition ([[grp.zoo.cn]]), and $C_4 \times C_2$ and $C_2^3$ are direct products of groups ([[grp.products.direct-product]]); each has order $8$. $D_4$ is the group of symmetries of a square, and its eight elements $r^i s^j$ are distinct: $s \ne e$ and $s$ fixes corner $1$, while $r$, $r^2$, $r^3$ do not, so $s \notin \langle r \rangle$ ([[grp.zoo.d4]]). For $Q_8$ take the $2 \times 2$ complex matrices, with $\sqrt{-1}$ the imaginary unit,
 
@@ -127,8 +120,10 @@ cited_uses:
     [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
     [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
-legacy_target: grp.classification.order-8
+proves: grp.classification.order-8
+scope_review: reconciled
 references:
+- grp.classification.dihedral-or-quaternion-from-index-two-relations
 - grp.classification.largest-order-dichotomy
 - grp.classification.standard-invariants
 - grp.cosets.index-two-normal
@@ -159,3 +154,41 @@ relations:
   target: grp.classification.largest-order-dichotomy
   reason: Each of the three branches m = 8, m = 2 and m = 4 of the proof opens with the matching part
     of the dichotomy of the lesson on orders up to 7.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Limit element orders to divisors of eight and infer the size of the cyclic subgroup.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: Identify the cyclic and exponent-two branches and obtain the index-two framework in the remaining
+    branch.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Limit conjugation on the cyclic subgroup of order four to identity or inversion.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Identify possible squares of elements outside the cyclic subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Count the elements of the kernel of squaring in the abelian branch.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the cyclic subgroup and outside involution cover the group in the abelian branch.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Identify the resulting group as the product of those two cyclic subgroups.
+- atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
+  capability: apply
+  reason: Identify the two inversion cases by the square of a representative outside the cyclic subgroup.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Compute the order statistics of the direct products in the list.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Use the different order statistics to distinguish all five groups.
+- atom: grp.zoo.d4
+  capability: interpret
+  reason: Read the square symmetries and their relations for the explicit existence claim.
+- atom: grp.zoo.q8
+  capability: interpret
+  reason: Read the quaternion table realised by the eight displayed matrices.

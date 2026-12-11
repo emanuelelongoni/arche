@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]], [[grp.classification.twist-up-to-generator-change]],
     [[grp.classification.f4p]].'
-legacy_target: grp.classification.faithful-c4-on-cp-unique
+proves: grp.classification.faithful-c4-on-cp-unique
+scope_review: reconciled
 references:
 - grp.classification.f4p
 - grp.classification.twist-determines-the-group
@@ -39,3 +40,13 @@ annotations:
     [[grp.classification.f4p]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: Replace the generator of the cyclic complement by its cube and cube its twist.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Use the matching twists to build an isomorphism with the other product and the named model.
+- atom: grp.classification.f4p
+  capability: interpret
+  reason: Identify the defining pair and its twist in the faithful model.

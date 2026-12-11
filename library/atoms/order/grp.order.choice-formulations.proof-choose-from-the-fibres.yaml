@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
 - atom: grp.order.transversal
   citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
-legacy_target: grp.order.choice-formulations
+proves: grp.order.choice-formulations
+scope_review: reconciled
 references:
 - grp.order.cartesian-product
 - grp.order.equivalence-relation
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
   packaging:
   - A round of four implications, each direct.
+requires:
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: Families of nonempty sets can be represented by tagged pairs and their choice functions.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: The quotient projection is a surjection, so the corresponding implication may take it as input.
+- atom: grp.order.transversal-section-correspondence
+  capability: apply
+  reason: The image of a section meets every class in exactly one point.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Equality of first coordinates defines the equivalence classes indexed by the original family.

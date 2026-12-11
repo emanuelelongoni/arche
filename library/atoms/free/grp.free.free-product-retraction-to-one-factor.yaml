@@ -1,0 +1,24 @@
+id: grp.free.free-product-retraction-to-one-factor
+kind: statement
+cluster: free
+status: draft
+body: |-
+  In a free product $P=G\ast H$, the retraction $r_G:P\to G$ along the first factor and trivial on the second sends a reduced sequence to the ordered product of its terms from $G$. Both factors embed with trivial intersection, and the kernel of $r_G$ is the normal closure of the second factor.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 176
+  last: 185
+references:
+- grp.free.free-product
+- grp.cosets.normal-closure
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The factors enter the free product through the indicated maps.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The subgroup killed by the retraction is the smallest normal subgroup containing the other factor.
+relations:
+- relation: specialises
+  target: grp.free.free-product-factors-embed
+  reason: This isolates the retraction, intersection and kernel from the map to the direct product.

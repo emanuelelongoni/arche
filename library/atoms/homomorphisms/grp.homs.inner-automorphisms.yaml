@@ -34,3 +34,10 @@ relations:
   target: grp.homs.first-isomorphism
   reason: Proof A applies the first isomorphism theorem to the homomorphism g -> c_g from G onto Inn(G),
     whose kernel is Z(G).
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Inner automorphisms form a subgroup of the full automorphism group.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Their values are obtained by conjugating elements.

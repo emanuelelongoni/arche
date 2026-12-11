@@ -1,0 +1,24 @@
+id: grp.free.cayley-connectivity-and-distance
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The Cayley graph of $G$ for $S$ is connected exactly when $S$ generates $G$. In that case the distance between $g$ and $h$ is the word length $\ell_S(g^{-1}h)$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 183
+  last: 188
+references:
+- grp.free.cayley-graph
+- grp.foundations.generated-subgroup
+requires:
+- atom: grp.free.cayley-graph
+  capability: read
+  reason: Edges and word length are defined using the chosen generating set.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The generating condition concerns words in S and their inverses.
+relations:
+- relation: specialises
+  target: grp.free.cayley-graph
+  reason: This isolates the connectivity and distance consequences of the Cayley graph construction.

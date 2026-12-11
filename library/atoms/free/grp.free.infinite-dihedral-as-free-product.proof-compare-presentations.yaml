@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.free.cyclic-and-abelian-presentations]], [[grp.free.free-product-presentation]], [[grp.free.infinite-dihedral-presentation]],
     [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.free.infinite-dihedral-as-free-product
+proves: grp.free.infinite-dihedral-as-free-product
+scope_review: reconciled
 references:
 - grp.free.cyclic-and-abelian-presentations
 - grp.free.free-product-normal-form
@@ -47,3 +48,22 @@ annotations:
     [[grp.free.free-product-normal-form]], [[grp.free.torsion-in-free-products]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: three known isomorphisms composed.'
+requires:
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: Present both involutions as generators of cyclic groups of order two.
+- atom: grp.free.free-product-presentation
+  capability: apply
+  reason: Use the union of the two cyclic presentations.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: Identify the union with the infinite dihedral model through the named reflections.
+- atom: grp.free.free-product-reduced-sequence-universal-property
+  capability: apply
+  reason: Use the reduced sequences and evaluate the parity homomorphism on their terms.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Show the alternating product of the two involutions has infinite order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Give the even-length subgroup index two because the parity homomorphism is onto.

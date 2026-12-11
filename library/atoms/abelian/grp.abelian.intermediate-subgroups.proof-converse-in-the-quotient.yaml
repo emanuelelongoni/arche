@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.homs.correspondence
   citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.intermediate-subgroups
+proves: grp.abelian.intermediate-subgroups
+scope_review: reconciled
 references:
 - grp.abelian.converse-of-lagrange
 - grp.cosets.lagrange
@@ -40,3 +41,16 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient of K by H is abelian and provides the group to which the converse is applied.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the quotient is the index of the subgroup.
+- atom: grp.abelian.converse-of-lagrange
+  capability: apply
+  reason: The quotient has a subgroup whose order is the prescribed divisor.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of that subgroup is the desired intermediate subgroup.

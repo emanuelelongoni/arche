@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
 - atom: grp.products.internal-direct-product
   citation: '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
-legacy_target: grp.abelian.order-p-squared
+proves: grp.abelian.order-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.internal-direct-product
@@ -34,3 +35,11 @@ annotations:
   packaging:
   - Two cases, by the largest order of an element ([[tech.split-cases-by-largest-element-order]]); direct
     in each.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The nonidentity element orders divide p squared, and distinct subgroups of order p have trivial
+    intersection.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Two subgroups of order p with trivial intersection and covering product give a direct product.

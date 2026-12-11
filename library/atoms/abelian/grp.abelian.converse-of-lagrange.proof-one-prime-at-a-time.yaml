@@ -46,7 +46,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.cauchy-abelian]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.abelian.converse-of-lagrange
+proves: grp.abelian.converse-of-lagrange
+scope_review: reconciled
 references:
 - grp.abelian.cauchy-abelian
 - grp.abelian.primary-decomposition
@@ -60,3 +61,21 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]].'
   packaging:
   - A reduction to groups of prime power order, a strong induction on $n$ for those, and an assembly.
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The group is a direct product of its primary subgroups, allowing one subgroup to be chosen for
+    each prime.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Cauchy's theorem rules out any other prime dividing the size of a primary subgroup.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A suitable power of an element of nontrivial p-power order gives an element killed by p.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Coset counts give the sizes of the kernel and the increasing chain of small subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The order of a preimage under the p-th power homomorphism is the order of its image times the
+    order of the kernel.

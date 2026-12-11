@@ -1,0 +1,21 @@
+id: grp.abelian.primary-decomposition-finite-product
+kind: statement
+cluster: abelian
+status: draft
+body: Let $A$ be a finite abelian group of order $\prod_{i=1}^{m} p_i^{e_i}$ with distinct primes $p_i$
+  and positive $e_i$. Then $A$ is the internal direct product of its primary subgroups $A_{p_i}$, where
+  $|A_{p_i}| = p_i^{e_i}$. The trivial group is the empty product.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 136
+  last: 145
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.primary-decomposition-finite-components
+  reason: The finite decomposition and its factor sizes follow from the stronger assertion with component
+    formulas.
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The decomposition uses the subgroup of elements of prime-power order at each prime.

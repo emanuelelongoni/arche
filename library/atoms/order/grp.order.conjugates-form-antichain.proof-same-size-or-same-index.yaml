@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.cosets.index-multiplicative]].'
-legacy_target: grp.order.conjugates-form-antichain
+proves: grp.order.conjugates-same-size-or-index
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - tech.compare-sizes-to-force-equality
@@ -31,3 +32,10 @@ annotations:
   packaging:
   - 'Direct, in two cases. The move is [[tech.compare-sizes-to-force-equality]]: prove only an inclusion,
     and let a count give the rest.'
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation bijects the subgroup and its cosets with those of the conjugate subgroup.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: A contained conjugate of the same finite ambient index has index one in H.

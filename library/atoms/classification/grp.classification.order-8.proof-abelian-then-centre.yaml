@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.zoo.q8
   citation: '[[grp.abelian.finite-structure]], [[grp.classification.nonabelian-order-8]], [[grp.classification.standard-invariants]],
     [[grp.zoo.d4]], [[grp.zoo.q8]].'
-legacy_target: grp.classification.order-8
+proves: grp.classification.order-8
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.classification.nonabelian-order-8
@@ -45,3 +46,19 @@ annotations:
     [[grp.zoo.d4]], [[grp.zoo.q8]].'
   packaging:
   - Direct, by cases on whether the group is abelian.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Classify the abelian order-eight groups by the partitions of the prime-power exponent.
+- atom: grp.classification.nonabelian-order-8
+  capability: apply
+  reason: Identify each nonabelian group as dihedral or quaternion via its inversion and square relations.
+- atom: grp.zoo.d4
+  capability: interpret
+  reason: Read the existence and element orders of the dihedral example.
+- atom: grp.zoo.q8
+  capability: interpret
+  reason: Read the existence and element orders of the quaternion example.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Separate the two nonabelian examples by element order and separate the abelian and nonabelian types.

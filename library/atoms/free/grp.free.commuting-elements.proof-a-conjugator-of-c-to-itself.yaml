@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.free.rotations-of-a-word
   citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
     [[grp.free.reduced-words-form-a-group]].'
-legacy_target: grp.free.commuting-elements
+proves: grp.free.commuting-elements
+scope_review: reconciled
 references:
 - grp.free.conjugacy-in-free-groups
 - grp.free.cyclically-reduced-word
@@ -43,3 +44,17 @@ annotations:
     [[grp.free.reduced-words-form-a-group]].'
   packaging:
   - Direct, after reducing to the case where $u$ is cyclically reduced.
+requires:
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Conjugate one nonidentity element to its cyclic reduction and conjugate the other along with
+    it.
+- atom: grp.free.conjugators-between-cyclically-reduced-words
+  capability: apply
+  reason: Read the commuting conjugator as a power followed by a prefix giving the same cyclic word.
+- atom: grp.free.rotations-of-a-word
+  capability: apply
+  reason: Express the two commuting strings as positive powers of one primitive string.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Identify the string powers with the corresponding group powers.

@@ -1,0 +1,19 @@
+id: grp.classification.coprime-totient-implies-cyclic
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  Let $n\ge 1$ and let $\varphi(n)$ be Euler's totient, the number of invertible residues modulo $n$. If $\gcd(n,\varphi(n))=1$, every group of order $n$ is cyclic.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 218
+  last: 225
+references: []
+relations:
+- relation: specialises
+  target: grp.classification.cyclic-orders
+  reason: This isolates the sufficiency of the coprime-totient condition in the cyclic-order criterion.
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: interpret
+  reason: Read the totient as the number of units modulo the order of a cyclic group.

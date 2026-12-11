@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* If $x < y$ is not a cover, an element $z$ strictly between them gives two smaller intervals inside $[x, y]$, namely $[x, z]$ and $[z, y]$; join a sequence of covers across each.
 
-  Only the direction from $x \le y$ to a sequence of covers needs proof; the other is as in Proof A. We prove it by strong induction on the number of elements of the interval $[x, y]$, which is finite because $P$ is.
+  A sequence of covers gives $x\le y$ by transitivity, with reflexivity for the empty sequence. For the converse use strong induction on the number of elements of the finite interval $[x,y]$.
 
-  If $x = y$, take $k = 0$. If $x \lessdot y$, take $k = 1$. Otherwise $x < y$ and some $z$ has $x < z < y$. Then $[x, z] \subseteq [x, y]$ by transitivity, and $y \notin [x, z]$, since $y \le z$ together with $z < y$ would give $y = z$ by antisymmetry. So $[x, z]$ has fewer elements than $[x, y]$, and in the same way $x \notin [z, y]$, so $[z, y]$ has fewer elements than $[x, y]$. By the induction hypothesis there are sequences of covers from $x$ to $z$ and from $z$ to $y$. Put one after the other. $\blacksquare$
+  If $x = y$, take $k = 0$. If $x \lessdot y$, take $k = 1$. Otherwise $x < y$ and some $z$ has $x < z < y$. Then $[x, z] \subseteq [x, y]$ by transitivity, and $y \notin [x, z]$, since $y \le z$ together with $z < y$ would give $y = z$ by antisymmetry. So $[x, z]$ has fewer elements than $[x, y]$, and in the same way $x \notin [z, y]$, so $[z, y]$ has fewer elements than $[x, y]$. By the induction hypothesis there are sequences of covers from $x$ to $z$ and from $z$ to $y$. Concatenating them gives the required sequence. Thus, for finite $P$, the order is determined by the covering pairs. A strict comparison is exactly an upward path in the Hasse diagram. $\blacksquare$
 source:
   path: lessons/groups/order/04-poset.md
   first: 297
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
-legacy_target: grp.order.covering-and-hasse
+proves: grp.order.covering-and-hasse
+scope_review: reconciled
 references:
 - grp.order.interval-and-down-set
 - grp.order.poset
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.order.poset]], [[grp.order.interval-and-down-set]].'
   packaging:
   - Strong induction on the size of the interval.
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: An intermediate element partitions the argument into two subintervals of smaller cardinality.
+- atom: grp.order.poset
+  capability: apply
+  reason: Transitivity gives the reverse implication from the resulting cover path.

@@ -36,7 +36,8 @@ cited_uses:
   citation: '[[grp.free.ping-pong]], [[grp.actions.action]].'
 - atom: grp.free.ping-pong
   citation: '[[grp.free.ping-pong]], [[grp.actions.action]].'
-legacy_target: grp.free.sanov-subgroup
+proves: grp.free.sanov-subgroup
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.free.ping-pong
@@ -46,3 +47,13 @@ annotations:
   - '[[grp.free.ping-pong]], [[grp.actions.action]].'
   packaging:
   - 'Direct: verify the hypotheses of the lemma.'
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: Use the determinant-one shear matrices and their inverses.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the left action of the matrices on column vectors.
+- atom: grp.free.ping-pong
+  capability: apply
+  reason: Apply the two-set criterion to the two absolute-value inequalities.

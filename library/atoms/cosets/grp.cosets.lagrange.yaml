@@ -31,3 +31,7 @@ relations:
   target: grp.foundations.order-divides-group-order
   reason: The set of powers of g is a subgroup with |g| elements, so Lagrange's theorem for that subgroup
     gives that |g| divides |G|.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The order formula counts the parts of the partition into cosets of the specified subgroup.

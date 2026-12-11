@@ -1,0 +1,13 @@
+id: grp.linear.inner-product-from-basis
+kind: statement
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: Every finite-dimensional real or complex vector space admits an inner product in which a given basis
+  is orthonormal.
+references: []
+requires:
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: Orthonormality and positive definiteness are properties of the proposed inner product.

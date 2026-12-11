@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The maximal elements form an antichain; removing them lowers the height by exactly one. Repeat.
 
-  We prove by induction on $|P|$ that a finite non-empty poset of height $h$ is a union of $h + 1$ antichains; statement 3 is proved as in Proof A. Let $M$ be the set of maximal elements of $P$. It is non-empty by [[grp.order.finite-poset-has-maximal]], and it is an antichain: if $m < m'$ with both in $M$, then $m$ is not maximal (Exercise 2).
+  We prove by induction on $|P|$ that a finite non-empty poset of height $h$ is a union of $h + 1$ antichains; any cover by antichains requires at least $h+1$ of them since a chain of length $h$ meets an antichain in at most one element. Let $M$ be the set of maximal elements of $P$. It is non-empty by [[grp.order.finite-poset-has-maximal]], and it is an antichain: if $m < m'$ with both in $M$, then $m$ is not maximal (Exercise 2).
 
   If $M = P$, then $P$ is an antichain. Its height is $0$, since a chain $x < y$ would make $x$ not maximal; so one antichain suffices.
 
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
 - atom: grp.order.finite-poset-has-maximal
   citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.height-and-levels
+proves: grp.order.finite-poset-antichain-cover
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.finite-poset-has-maximal
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
   packaging:
   - Induction on the number of elements.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The length of a longest chain gives the lower bound on the number of antichains in a cover.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Any chain in the smaller poset extends by a maximal element in the original poset.

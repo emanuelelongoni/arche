@@ -1,0 +1,13 @@
+id: grp.cosets.double-coset
+kind: definition
+cluster: cosets
+status: draft
+body: For subgroups H,K of G and x in G the double coset HxK is the set of all hxk with h in H and k in
+  K. The set of these subsets as x ranges over G is written H∖G/K.
+source:
+  path: migration/source/groups/cosets/plan.yaml
+references: []
+requires:
+- atom: grp.cosets.product-set
+  reason: Double cosets multiply subsets H, {x} and K inside one group.
+  capability: read

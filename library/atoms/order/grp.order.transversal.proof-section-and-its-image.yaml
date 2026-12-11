@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
 - atom: grp.order.quotient-set
   citation: '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
-legacy_target: grp.order.transversal
+proves: grp.order.transversal-section-correspondence
+scope_review: reconciled
 references:
 - grp.order.one-sided-inverses
 - grp.order.quotient-set
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
   packaging:
   - 'Direct: two constructions, each checked.'
+requires:
+- atom: grp.order.transversal
+  capability: apply
+  reason: The property of selecting one point in each class defines a transversal.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: The quotient projection sends each point to the class in which the transversal meets it.

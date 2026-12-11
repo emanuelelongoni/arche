@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.order.equivalence-relation
   citation: '[[grp.order.equivalence-relation]].'
-legacy_target: grp.order.generated-equivalence
+proves: grp.order.generated-equivalence-by-intersection
+scope_review: reconciled
 references:
 - grp.order.equivalence-relation
 annotations:
@@ -25,3 +26,7 @@ annotations:
   - '[[grp.order.equivalence-relation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Each of the three axioms passes to the intersection of equivalence relations.

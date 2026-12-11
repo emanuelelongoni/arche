@@ -18,3 +18,10 @@ relations:
   target: grp.cosets.conjugation-preserves-structure
   reason: Both rest on the computation g(xy)g^{-1} = (gxg^{-1})(gyg^{-1}); this lesson adds that g ->
     c_g is a homomorphism into Aut(G) with kernel Z(G).
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The self-map is given by conjugating with one fixed group element.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion asserts that this self-map is an automorphism.

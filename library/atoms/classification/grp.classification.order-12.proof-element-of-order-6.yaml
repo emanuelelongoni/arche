@@ -9,7 +9,7 @@ body: |-
 
   Let $G$ be a group of order $12$ that is not isomorphic to $A_4$. By [[grp.classification.order-12-normal-sylow]], $G$ has a normal subgroup $N = \langle a \rangle$ of order $3$.
 
-  *Step 1: an element of order 6.* As in Proof A, $g a g^{-1} = a^{\varepsilon(g)}$ defines a homomorphism $\varepsilon : G \to \lbrace 1, -1 \rbrace$. Its kernel is the centraliser $C = C_G(a)$, the set of elements commuting with $a$, and its image has order $1$ or $2$, so $C$ has order $12$ or $6$ ([[grp.homs.first-isomorphism]]). Either way the order of $C$ is even, so $C$ contains an element $z$ of order $2$ ([[grp.actions.cauchy]]). Then $a$ and $z$ commute and have coprime orders, so $c = az$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]).
+  *Step 1: an element of order 6.* Conjugation on the normal cyclic subgroup $\langle a\rangle$ of order three sends $a$ to $a$ or $a^{-1}$, and composing conjugations multiplies the exponents. Thus $g a g^{-1} = a^{\varepsilon(g)}$ defines a homomorphism $\varepsilon : G \to \lbrace 1, -1 \rbrace$. Its kernel is the centraliser $C = C_G(a)$, the set of elements commuting with $a$, and its image has order $1$ or $2$, so $C$ has order $12$ or $6$ ([[grp.homs.first-isomorphism]]). Either way the order of $C$ is even, so $C$ contains an element $z$ of order $2$ ([[grp.actions.cauchy]]). Then $a$ and $z$ commute and have coprime orders, so $c = az$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]).
 
   *Step 2: an outside element.* The subgroup $Q = \langle c \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Choose $b \in G$ outside $Q$. Then $G = Q \cup Qb$, so $c$ and $b$ generate $G$. Two facts hold:
 
@@ -28,7 +28,7 @@ body: |-
 
   If $k = 3$: $b^2 = c^3 \ne e$ and $b^4 = c^6 = e$, so $b$ has order $4$. The element $c^2 = a^2 z^2 = a^2$ generates $N$, and $b$ inverts it: $b c^2 b^{-1} = c^{-2}$. So $G$ has the normal subgroup $N = \langle c^2 \rangle$ of order $3$ and the subgroup $\langle b \rangle$ of order $4$, which meet in $\lbrace e \rbrace$ and whose product has $12$ elements. This is the situation of Case 2 of Proof A, and the same application of [[grp.classification.split-data-determine-group]], with $\varphi(c^{2i}) = x^i$ and $\psi(b^j) = y^j$, gives $G \cong \mathrm{Dic}_3$.
 
-  So a group of order $12$ is isomorphic to $A_4$ or to one of the other four. That no two of the five are isomorphic is shown as at the end of Proof A, which uses only properties of the five named groups. $\blacksquare$
+  So a group of order $12$ is isomorphic to $A_4$ or to one of the other four. $\blacksquare$
 source:
   path: lessons/groups/classification/06-order-12-completeness.md
   first: 412
@@ -112,7 +112,8 @@ cited_uses:
     [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
     [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
     Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
-legacy_target: grp.classification.order-12
+proves: grp.classification.order-twelve-completeness-of-the-list
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.classification.dihedral-from-inverting-involution
@@ -136,3 +137,44 @@ annotations:
     Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
   packaging:
   - Direct, by cases.
+requires:
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: Exclude the already classified alternating case and obtain a normal subgroup of order three.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Compute the order of the centraliser of the order-three generator from the image of its sign action.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Choose an involution in the even-order centraliser.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Find an element of order six as the product of the commuting coprime-order elements.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make that element's cyclic group normal and examine the other coset.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Force an element outside that cyclic subgroup to have square in it.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Recognise the only two generators of the cyclic order-six subgroup as the element and its inverse.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Distinguish the possible Sylow two-subgroups in the abelian case.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Express the abelian cases as a direct product of the order-three and Sylow two-subgroups.
+- atom: grp.products.crt
+  capability: apply
+  reason: Identify the abelian direct products with the named models.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: Recognise the dihedral case when the outside element is an involution that inverts the generator.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: Read the dicyclic model as an order-three subgroup complemented by an order-four subgroup acting
+    by inversion.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: Identify the case with an outside order-four element with the matching dicyclic model.

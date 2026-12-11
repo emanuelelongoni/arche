@@ -13,7 +13,7 @@ body: |-
 
   *Statement 3.* Let $S \subseteq \mathrm{Fix}(f)$ and $s = \bigvee S$ in $L$. For $x \in S$, $x \le s$ gives $x = f(x) \le f(s)$; so $f(s)$ is an upper bound of $S$, and $s \le f(s)$.
 
-  Let $I = \lbrace y \in L : s \le y \rbrace$, with the order induced from $L$. Then $f$ maps $I$ into itself: if $s \le y$ then $s \le f(s) \le f(y)$. And $I$ is a complete lattice. By statement 1 of [[grp.order.complete-lattice]] it is enough that every subset $T$ of $I$ has an infimum in $I$. If $T = \varnothing$, the greatest element $\bigwedge \varnothing$ of $L$ lies in $I$ and is greatest in $I$. If $T \ne \varnothing$, then $s$ is a lower bound of $T$, so $s \le \bigwedge T$ (infimum in $L$), and $\bigwedge T \in I$; an infimum in $L$ that lies in $I$ is the infimum in $I$ ([[grp.order.false-supremum-independent-of-ambient]], dualised).
+  Let $I = \lbrace y \in L : s \le y \rbrace$, with the order induced from $L$. Then $f$ maps $I$ into itself: if $s \le y$ then $s \le f(s) \le f(y)$. And $I$ is a complete lattice. By statement 1 of [[grp.order.complete-lattice]] it is enough that every subset $T$ of $I$ has an infimum in $I$. If $T = \varnothing$, the greatest element $\bigwedge \varnothing$ of $L$ lies in $I$ and is greatest in $I$. If $T \ne \varnothing$, then $s$ is a lower bound of $T$, so $s \le \bigwedge T$ (infimum in $L$), and $\bigwedge T \in I$; Every lower bound of $T$ in $I$ is also a lower bound in $L$ and therefore lies below $\bigwedge T$. Thus $\bigwedge T$ is the infimum in $I$.
 
   Apply statement 1 to $f$ restricted to $I$, an order-preserving map of the complete lattice $I$ to itself. It has a least fixed point $p$. Then $p \in \mathrm{Fix}(f)$ and $s \le p$, so $p$ is an upper bound of $S$ in $\mathrm{Fix}(f)$. If $q \in \mathrm{Fix}(f)$ is an upper bound of $S$, then $s \le q$, because $s$ is the least upper bound of $S$ in $L$; so $q$ is a fixed point of $f$ in $I$, and $p \le q$. So $p$ is the supremum of $S$ in $\mathrm{Fix}(f)$.
 
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
 - atom: grp.order.order-preserving-map
   citation: '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
-legacy_target: grp.order.knaster-tarski
+proves: grp.order.knaster-tarski
+scope_review: reconciled
 references:
 - grp.order.complete-lattice
 - grp.order.false-supremum-independent-of-ambient
@@ -39,3 +40,11 @@ annotations:
   - '[[grp.order.complete-lattice]], [[grp.order.order-preserving-map]], [[grp.order.false-supremum-independent-of-ambient]].'
   packaging:
   - Direct; the fixed point is defined as an infimum and then shown to be fixed.
+requires:
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: All pre-fixed points have an infimum, and a principal up-set is a complete lattice under its
+    own order.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Monotonicity carries lower bounds and inequalities through the map and its restriction.

@@ -1,0 +1,25 @@
+id: grp.free.free-group-elements-have-no-nontrivial-finite-order
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Every element of a free group with finite order is the identity.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 146
+  last: 154
+references:
+- grp.free.free-group
+- grp.foundations.order-of-element
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion applies to every group free on a set.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Finite order means some positive power of the element is the identity.
+relations:
+- relation: specialises
+  target: grp.free.free-groups-torsion-free
+  reason: This isolates the torsion-free conclusion from the exact formulas for the lengths and cyclic
+    reductions of powers.

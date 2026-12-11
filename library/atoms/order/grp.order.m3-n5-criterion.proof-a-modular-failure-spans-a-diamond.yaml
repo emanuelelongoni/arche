@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
     [[grp.order.sublattice-and-homomorphism]].'
-legacy_target: grp.order.m3-n5-criterion
+proves: grp.order.m3-n5-criterion
+scope_review: reconciled
 references:
 - grp.order.lattice
 - grp.order.modular-lattice
@@ -61,3 +62,17 @@ annotations:
   packaging:
   - A cycle of three implications; the last by contradiction, with the diamond built explicitly and its
     joins obtained from its meets by duality ([[tech.dualise-the-statement]]).
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: Lattice identities identify the tested meets and joins in the cancellation and diamond constructions.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: Modularity rewrites nested meet and join expressions when their endpoints are comparable.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: The absence of a pentagon implies modularity before testing an instance where distributivity
+    fails.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The meet and join computations put the five displayed elements in a diamond sublattice.

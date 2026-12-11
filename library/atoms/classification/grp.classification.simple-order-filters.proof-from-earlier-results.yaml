@@ -64,7 +64,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
     [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
     [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.classification.simple-order-filters
+proves: grp.classification.simple-order-filters
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.n-factorial
@@ -85,3 +86,31 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - Parts 1 to 3 by contradiction; part 4 direct; part 5 by reduction to part 4.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Exclude prime-power order using the normal centre.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: Exclude twice an odd order using its normal odd-order subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Exclude a single Sylow subgroup in any of the primes dividing the order.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Embed the simple group in the symmetric group on the cosets of a proper subgroup by testing the kernel.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the kernel of the sign homomorphism to put the image in the alternating group.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Compute the alternating group's order in the factorial divisibility obstruction.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Control the index of the kernel of the composite with sign.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Make the action on Sylow subgroups transitive.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Read the number of Sylow subgroups as the index of a normaliser.

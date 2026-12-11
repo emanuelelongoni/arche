@@ -9,7 +9,7 @@ body: |-
 
   Suppose $G$ is simple of order $180 = 2^2 \cdot 3^2 \cdot 5$; it is not abelian, since $180$ is not prime. The values allowed for $n_5$ are the divisors of $36$ that are $1$ modulo $5$: $1$, $6$ and $36$. By part 3 of [[grp.classification.simple-order-filters]], $n_5 \ne 1$.
 
-  *Case $n_5 = 6$.* By parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$, of index $360/180 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $1 < 180 < 360$, so $A_6$ is not simple, against [[grp.permutations.an-simple]]. (Without that theorem: a subgroup $H$ of index $2$ is normal and $A_6/H$ has order $2$, so $(gH)^2 = H$ and $g^2 \in H$ for every $g$; an element $g$ of odd order $2j + 1$ is the square $(g^{j+1})^2 = g^{2j+2}$, so $H$ contains every element of odd order, and $A_6$ has $1 + 40 + 40 + 144 = 225$ of these, the identity, the $3$-cycles, the products of two disjoint $3$-cycles and the $5$-cycles; $225 > 180$.)
+  *Case $n_5 = 6$.* By parts 4 and 5, $G$ is isomorphic to a subgroup $G'$ of $A_6$ of index $360/180=2$. This subgroup is normal ([[grp.cosets.index-two-normal]]), so $A_6/G'$ has order two. Every element $g$ of odd order $2j+1$ is the square $(g^{j+1})^2$, hence belongs to $G'$. On six letters the odd-order permutations are the identity, the $3$-cycles, the products of two disjoint $3$-cycles and the $5$-cycles. All are even. Their counts are $1$, $\binom{6}{3}\cdot 2=40$, $\binom{6}{3}\cdot 2^2/2=40$, and $6\cdot 4!=144$. This puts $225$ elements in $G'$ of order $180$, a contradiction. Alternatively, the proper nontrivial normal subgroup $G'$ contradicts simplicity of $A_6$ ([[grp.permutations.an-simple]]).
 
   *Case $n_5 = 36$.* Two distinct subgroups of order $5$ meet only in $e$ ([[grp.sylow.elements-of-order-p]]), so $G$ has $36 \cdot 4 = 144$ elements of order $5$. The values allowed for $n_3$ are the divisors of $20$ that are $1$ modulo $3$: $1$, $4$ and $10$. Part 3 excludes $1$, and part 5 excludes $4$ because $180$ does not divide $4!/2 = 12$; so $n_3 = 10$, and each Sylow $3$-subgroup has order $9$. If every two distinct Sylow $3$-subgroups met only in $e$, they would hold $10 \cdot 8 = 80$ elements other than $e$, each of order $3$ or $9$, and with the $144$ elements of order $5$ and the identity that makes $225 > 180$. So there are Sylow $3$-subgroups $P \ne Q$ with $D = P \cap Q \ne \lbrace e \rbrace$. As $D$ is a proper subgroup of $P$, $|D| = 3$.
 
@@ -72,3 +72,34 @@ annotations:
   packaging:
   - Contradiction, in two cases.
 proves: grp.classification.no-simple-of-order-180
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Find the permissible values for the numbers of Sylow five- and three-subgroups.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Use embedding and factorial divisibility to exclude small indices and control the Sylow numbers.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Compute the order of the ambient alternating group in the case of six Sylow five-subgroups.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Put every element of odd order in a purported index-two subgroup of that alternating group.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Enumerate the cycle types of odd order on six letters.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Place the odd-order permutations counted by their cycle types in the alternating group.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Count the elements of order five when all thirty-six Sylow subgroups occur.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Make each of two intersecting groups of order nine normalise the common subgroup of order three.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Bound the order of the normaliser from below by counting the product set of the two Sylow subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict the normaliser order to divisors of one hundred eighty that are multiples of nine.

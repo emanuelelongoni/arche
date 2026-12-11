@@ -64,7 +64,8 @@ cited_uses:
   citation: '[[grp.sylow.order-p2q]], [[grp.sylow.existence]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
     [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
     [[grp.products.semidirect-isomorphism-criterion]], [[grp.pgroups.order-p-squared]].'
-legacy_target: grp.classification.order-p-squared-q-scheme
+proves: grp.classification.order-p-squared-q-scheme
+scope_review: reconciled
 references:
 - grp.classification.false-inequivalent-actions-differ
 - grp.cosets.lagrange
@@ -85,3 +86,31 @@ annotations:
   packaging:
   - Direct; the "only if" half by an explicit modification of the given isomorphism, the last paragraph
     by contradiction.
+requires:
+- atom: grp.sylow.order-p2q
+  capability: apply
+  reason: Find a normal Sylow factor in every group of order p squared q.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a Sylow subgroup for the other prime as a complement.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Count the elements of the product of the two Sylow subgroups.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Turn the product of a normal factor and its disjoint complement into a semidirect product.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Use the compatible automorphisms to construct an isomorphism of the two products.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Force an isomorphism to preserve the normal Sylow factor.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Conjugate the image of the complement to the standard complement before reading off the action.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Enumerate the two possible Sylow subgroups of order p squared in the two runs.
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: Reduce a product appearing in both runs to a direct product when both Sylow subgroups are normal.

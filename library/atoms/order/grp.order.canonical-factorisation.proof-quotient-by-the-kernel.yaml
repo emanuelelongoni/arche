@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.order.well-defined-map
   citation: '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
     [[grp.order.counting-by-classes]].'
-legacy_target: grp.order.canonical-factorisation
+proves: grp.order.canonical-factorisation
+scope_review: reconciled
 references:
 - grp.order.counting-by-classes
 - grp.order.equivalence-and-partition
@@ -39,3 +40,13 @@ annotations:
     [[grp.order.counting-by-classes]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: The nonempty fibres are exactly the kernel classes.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The map induces an injection on its kernel classes, with the original image as its range.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: The fibre sizes add to the cardinality of a finite domain.

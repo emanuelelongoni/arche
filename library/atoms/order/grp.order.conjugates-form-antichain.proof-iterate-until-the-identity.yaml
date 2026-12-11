@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]] (only that $g^n = e$ gives $g^{-1} = g^{n-1}$).'
-legacy_target: grp.order.conjugates-form-antichain
+proves: grp.order.conjugates-by-finite-order-elements
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.foundations.order-of-element]] (only that $g^n = e$ gives $g^{-1} = g^{n-1}$).'
   packaging:
   - Induction on $k$, then direct.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: For an element of order n, conjugation by its inverse is conjugation by its power n-1.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation preserves inclusion, so the iterated containments can be translated back.

@@ -27,7 +27,8 @@ source:
 cited_uses:
 - atom: grp.free.free-action-on-a-tree
   citation: Only the definition of a tree in [[grp.free.free-action-on-a-tree]].
-legacy_target: grp.free.walks-in-a-tree
+proves: grp.free.walks-in-a-tree
+scope_review: reconciled
 references:
 - grp.free.free-action-on-a-tree
 annotations:
@@ -35,3 +36,8 @@ annotations:
   - Only the definition of a tree in [[grp.free.free-action-on-a-tree]].
   packaging:
   - Statement 1 by a shortest counterexample; the rest by contradiction with statement 1.
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: apply
+  reason: Use the definitions of trees, subtrees, cycles and backtracking to shorten walks and rule out
+    competing paths.

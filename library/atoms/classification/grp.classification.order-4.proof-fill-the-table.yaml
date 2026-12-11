@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]], [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.classification.order-4
+proves: grp.classification.order-4
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.foundations.group
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.foundations.group]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - Direct, by cases on whether some square is not $e$.
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use cancellation to constrain each row of the multiplication table and force the remaining entries.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identify the group as cyclic of order four when one element generates the entire table.
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Recognise the symmetric table of involutions as the Klein four group.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Distinguish the two tables by their element orders.

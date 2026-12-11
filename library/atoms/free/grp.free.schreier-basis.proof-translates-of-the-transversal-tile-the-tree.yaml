@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.free.schreier-transversal
   citation: '[[grp.free.free-action-implies-free]]; [[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.schreier-transversal]],
     statement 2.'
-legacy_target: grp.free.schreier-basis
+proves: grp.free.schreier-generators-form-a-basis
+scope_review: reconciled
 references:
 - grp.free.free-action-implies-free
 - grp.free.free-group-acts-freely-on-its-tree
@@ -41,3 +42,14 @@ annotations:
     statement 2.'
   packaging:
   - 'Direct: an identification of the data of one theorem with the data of another.'
+requires:
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  capability: apply
+  reason: Let the subgroup act on the reduced-word tree and identify all edges out of a chosen vertex.
+- atom: grp.free.schreier-transversal-as-orbit-subtree
+  capability: apply
+  reason: Use the Schreier transversal as a subtree meeting each orbit exactly once.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: Use the unique edges to neighbouring translates for injectivity and choose one element per inverse
+    pair for a basis.

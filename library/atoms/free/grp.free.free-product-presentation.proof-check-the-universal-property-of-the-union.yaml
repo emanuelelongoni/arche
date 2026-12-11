@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.free.von-dyck
   citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
     [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
-legacy_target: grp.free.free-product-presentation
+proves: grp.free.free-product-presentation
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.cyclic-and-abelian-presentations
@@ -62,3 +63,20 @@ annotations:
     inverse homomorphisms between $P$ and the group of reduced sequences on generators; it rests on the
     same two facts (von Dyck''s theorem one way, the universal property of the free product the other
     way), so it is the same idea in other packaging.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Assemble compatible factor homomorphisms by testing relators confined to each alphabet.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use that each named generating set generates its presented group and satisfies its relators.
+- atom: grp.free.free-product-unique
+  capability: apply
+  reason: Identify the constructed model with the free product by its universal property.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: Substitute the presentations of cyclic groups to get the named product examples.
+- atom: grp.free.every-group-a-quotient
+  capability: apply
+  reason: Choose a presentation for each arbitrary factor; tagging the generators makes the alphabets
+    disjoint.

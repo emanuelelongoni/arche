@@ -1,0 +1,20 @@
+id: grp.linear.inner-product-from-basis.proof-coordinate-sum
+kind: proof
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: In coordinates in the given basis define ⟨v,w⟩ as the sum of vᵢ times the complex conjugate of wᵢ.
+  The formula is linear in v and conjugate symmetric. The value at (v,v) is the sum of squared absolute
+  values, positive when any coordinate is nonzero. On basis vectors it equals one for equal indices and
+  zero otherwise. The empty basis gives the empty sum on the zero space.
+references: []
+proves: grp.linear.inner-product-from-basis
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Basis coordinates exist and are unique.
+- atom: grp.linear.positive-definite-inner-product
+  capability: apply
+  reason: Check the defining properties on the coordinate sum.
+scope_review: reconciled

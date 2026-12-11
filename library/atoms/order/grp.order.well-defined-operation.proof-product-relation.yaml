@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
 - atom: grp.order.well-defined-map
   citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
-legacy_target: grp.order.well-defined-operation
+proves: grp.order.quotient-operation-from-binary-compatibility
+scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.well-defined-map
@@ -30,3 +31,15 @@ annotations:
   - '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
   packaging:
   - 'Direct: a reduction to the theorem on maps on classes.'
+requires:
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Equal class pairs identify the kernel of the componentwise projection.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The binary operation factors through the product relation exactly when it is constant on its
+    classes.
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The bijection from product-relation classes to pairs of classes transports the unique induced
+    map.

@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.order.union-of-chain-of-subgroups
   citation: '[[grp.foundations.generated-subgroup]], [[grp.order.union-of-chain-of-subgroups]], and the
     last paragraph of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
-legacy_target: grp.order.maximal-subgroup-exists
+proves: grp.order.finitely-generated-maximal-subgroup-in-zf
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
@@ -45,3 +46,11 @@ annotations:
     of [[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]].'
   packaging:
   - Construction by recursion along a listing of the group, then a proof by contradiction of maximality.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Words in a finite generating family give a listing, and adjoining a listed element gives the
+    next subgroup in the recursion.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The recursive ascending family has a union subgroup still avoiding the chosen final generator.

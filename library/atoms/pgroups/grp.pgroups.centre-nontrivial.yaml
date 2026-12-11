@@ -32,3 +32,7 @@ relations:
   target: grp.pgroups.false-infinite-p-group-has-centre
   reason: The element-wise definition of a p-group makes sense for infinite groups, but the theorem needs
     finiteness; the restricted wreath product is an infinite p-group of exponent p^2 with trivial centre.
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion concerns elements commuting with every group element.

@@ -31,7 +31,8 @@ cited_uses:
   citation: (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
 - atom: grp.order.axiom-of-choice
   citation: (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
-legacy_target: grp.order.every-set-a-group
+proves: grp.order.choice-implies-group-structures
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.order.axiom-of-choice
@@ -41,3 +42,15 @@ annotations:
   - (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
   packaging:
   - 'Direct: a bijection with a known group.'
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: The finite subsets form a group under symmetric difference and a bijection transports its group
+    operation.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: A simultaneous choice lists the members of each nonempty finite subset of an infinite set.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: A well-order supplies a countably infinite sequence of distinct points of the infinite set by
+    repeatedly taking a least unused point.

@@ -1,0 +1,29 @@
+id: grp.nilpotent.abelian-normal-complemented.proof-minimal-supplement
+kind: proof
+cluster: nilpotent
+status: draft
+body: Take $H$ of least order with $AH=G$, and put $K=A\cap H$. Both $A$ and $H$ normalise $K$, since
+  $A$ is abelian and normal, so $K\trianglelefteq G$. If $K\ne1$, then $K\not\le\Phi(G)$, and some maximal
+  subgroup $M$ misses $K$. Normality of $K$ gives $KM=G$. By [[grp.cosets.dedekind-law]], $H=H\cap KM=K(H\cap
+  M)$ since $K\le H$. Then $A(H\cap M)=G$, with $H\cap M$ a proper subgroup of $H$ because $K\not\le M$.
+  This contradicts the choice of $H$. Thus $A\cap H=1$, and $H$ is a complement.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 492
+  last: 517
+references:
+- grp.nilpotent.frattini-subgroup-definition
+- grp.cosets.normalising-product
+- grp.cosets.dedekind-law
+proves: grp.nilpotent.abelian-normal-complemented
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: A subgroup outside the intersection of maximal subgroups is missed by at least one maximal subgroup.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: The product of a normal subgroup and a maximal subgroup missing it fills G.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersecting the product KM with H gives a smaller supplement to A.

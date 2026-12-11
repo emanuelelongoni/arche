@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.order.intersection-structure
   citation: '[[grp.order.intersection-structure]].'
-legacy_target: grp.order.closure-operator
+proves: grp.order.closure-operator
+scope_review: reconciled
 references:
 - grp.order.intersection-structure
 annotations:
@@ -33,3 +34,11 @@ annotations:
   - '[[grp.order.intersection-structure]].'
   packaging:
   - Direct; statement 3 by composing the two passages each way.
+requires:
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: The least closed superset is the intersection of closed supersets, and closure of a union computes
+    the join.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: The argument generalises to arbitrary meets by interpreting the empty meet as the greatest element.

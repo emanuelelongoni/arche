@@ -59,7 +59,8 @@ cited_uses:
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.order.lattice]], [[grp.order.lattice-inequalities]], [[grp.order.eg-power-set-lattice]],
     [[grp.order.eg-number-orders]], [[grp.order.sublattice-and-homomorphism]].'
-legacy_target: grp.order.distributive-lattice
+proves: grp.order.distributive-lattice
+scope_review: reconciled
 references:
 - grp.order.eg-number-orders
 - grp.order.eg-power-set-lattice
@@ -74,3 +75,20 @@ annotations:
     [[grp.order.sublattice-and-homomorphism]].'
   packaging:
   - Direct; statement 1 one way and then by duality.
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: Commutativity, associativity, absorption, and passage to the dual control the distributive and
+    complement identities.
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: Monotonicity of meet proves distributivity in a total order.
+- atom: grp.order.eg-number-orders
+  capability: apply
+  reason: Divisibility orders use gcd and lcm, whose prime exponents are minima and maxima.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: Inclusion gives meet by intersection and join by union, with ordinary set complements.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: A sublattice inherits distributivity because its operations are those of the ambient lattice.

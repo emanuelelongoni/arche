@@ -15,7 +15,7 @@ body: |-
 
   *From hom to inj.* Suppose $\hom(Y, A) = \hom(Y, B)$ for every finite group $Y$. Then $\operatorname{inj}(X, A) = \operatorname{inj}(X, B)$ for every finite $X$, by strong induction on $|X|$: the term $K = \lbrace e \rbrace$ of the sum is $\operatorname{inj}(X, A)$, and every other term is $\operatorname{inj}(X/K, A)$ with $|X/K| < |X|$, equal to $\operatorname{inj}(X/K, B)$ by induction; subtracting from the equal totals gives $\operatorname{inj}(X, A) = \operatorname{inj}(X, B)$.
 
-  *Cancel.* Now let $G \times C_m \cong H \times C_m$. For every finite $Y$, $\hom(Y, G) \hom(Y, C_m) = \hom(Y, H) \hom(Y, C_m)$, and $\hom(Y, C_m) \ge 1$ (the trivial homomorphism), so $\hom(Y, G) = \hom(Y, H)$. Hence $\operatorname{inj}(G, H) = \operatorname{inj}(G, G) \ge 1$: there is an injective homomorphism $G \to H$. As $|G| m = |H| m$, the groups have the same order, so it is an isomorphism. The count of classes follows as in Proof A. $\blacksquare$
+  *Cancel.* Now let $G \times C_m \cong H \times C_m$. For every finite $Y$, $\hom(Y, G) \hom(Y, C_m) = \hom(Y, H) \hom(Y, C_m)$, and $\hom(Y, C_m) \ge 1$ (the trivial homomorphism), so $\hom(Y, G) = \hom(Y, H)$. Hence $\operatorname{inj}(G, H) = \operatorname{inj}(G, G) \ge 1$: there is an injective homomorphism $G \to H$. As $|G| m = |H| m$, the groups have the same order, so it is an isomorphism. The assignment $[G]\mapsto [G\times C_m]$ is defined on isomorphism classes and takes an order-$n$ group to an order-$nm$ group. Cancellation makes it injective, so $\operatorname{gnu}(n)\le\operatorname{gnu}(nm)$. $\blacksquare$
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 336
@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]].'
-legacy_target: grp.classification.gnu-doubling
+proves: grp.classification.gnu-doubling
+scope_review: reconciled
 references:
 - grp.products.direct-product
 annotations:
@@ -31,3 +32,12 @@ annotations:
   - '[[grp.products.direct-product]].'
   packaging:
   - Direct, with a strong induction on $|X|$ inside.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Express a homomorphism into a direct product as its two component homomorphisms and multiply the
+    two counts.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Partition the homomorphisms by kernel and identify the maps in each part with the injective maps
+    out of the corresponding quotient.

@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.free.reduced-words-form-a-group]], [[grp.free.universal-property]], [[grp.homs.kernel-normal]],
     [[grp.cosets.normal-closure]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.presentation-is-largest-model
+proves: grp.free.presentation-is-largest-model
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.foundations.check-on-generators
@@ -56,3 +57,19 @@ annotations:
     [[grp.cosets.normal-closure]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.presentation
+  capability: apply
+  reason: Use the quotient by the normal closure to see that the images of relators are trivial.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend each assignment to the free group and determine the image of the extension.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Place the normal closure of the relators inside the kernel of the free-group homomorphism.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the homomorphism through the presented group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Make the comparison homomorphism unique because the images of the free symbols generate.

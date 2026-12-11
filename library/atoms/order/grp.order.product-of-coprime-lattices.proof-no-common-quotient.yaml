@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
-legacy_target: grp.order.product-of-coprime-lattices
+proves: grp.order.coprime-product-subgroups-split
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.goursat
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; the common order is squeezed to $1$ ([[tech.squeeze-by-coprime-divisibility]]).
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: Every subgroup comes from equal-order quotients of its projections.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Coprime ambient orders force these quotient orders to equal one.

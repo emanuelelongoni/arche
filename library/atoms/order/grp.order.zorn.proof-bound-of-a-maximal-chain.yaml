@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.order.hausdorff-maximality
   citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
     [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.zorn
+proves: grp.order.zorn
+scope_review: reconciled
 references:
 - grp.order.bourbaki-witt
 - grp.order.chains-and-antichains
@@ -38,3 +39,11 @@ annotations:
     [[grp.order.chains-and-antichains]].'
   packaging:
   - 'Contradiction: an element above the bound would enlarge a maximal chain.'
+requires:
+- atom: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+  capability: apply
+  reason: The proof from choice via the fixed-point theorem supplies a maximal chain without appealing
+    back to Zorn.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: An element above an upper bound of a chain can be adjoined while preserving comparability.

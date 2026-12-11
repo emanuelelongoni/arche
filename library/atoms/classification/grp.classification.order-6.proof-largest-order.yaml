@@ -46,7 +46,8 @@ cited_uses:
 - atom: grp.zoo.s3
   citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.order-of-power]],
     [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.s3]].'
-legacy_target: grp.classification.order-6
+proves: grp.classification.order-6
+scope_review: reconciled
 references:
 - grp.classification.largest-order-dichotomy
 - grp.cosets.lagrange
@@ -59,3 +60,20 @@ annotations:
     [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.s3]].'
   packaging:
   - Direct, by cases on the largest order, with two cases closed by contradiction.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict possible element orders at each branch.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: Identify the cyclic case, exclude exponent two and obtain index-two relations in the remaining case.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Exclude order three for an element outside the cyclic subgroup by comparing its powers.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Rule out trivial conjugation by making the commuting pair produce an element of order six.
+- atom: grp.zoo.s3
+  capability: interpret
+  reason: Compare the resulting normal forms and inversion relation with those of the symmetric group on three
+    letters.

@@ -22,7 +22,7 @@ body: |-
 
   *Case $d = 4$.* Now $C = P$ and $G / P$ is isomorphic to a subgroup of order $4$ of a cyclic group, so it is cyclic, and $4 \mid p - 1$. A Sylow $2$-subgroup $Q$ meets $P$ in $e$, so $Q \to G/P$, $q \mapsto qP$, is injective, hence an isomorphism: $Q = \langle b \rangle$ is cyclic and $\gamma(b)$ has order $4$. So the twist of $b$ on $a$ has order $4$ in $(\mathbb{Z}/p)^\times$, it is $i$ or $-i$, and $G \cong F_{4p}$ by [[grp.classification.faithful-c4-on-cp-unique]].
 
-  The three cases cover every group of order $4p$, and give the list of the theorem; the case $d = 4$ occurs only when $p \equiv 1 \pmod 4$. That the groups exist and differ is as in Step 5 of Proof A. $\blacksquare$
+  The three cases cover every group of order $4p$, and give the list of the theorem; the case $d = 4$ occurs only when $p \equiv 1 \pmod 4$. The cyclic products, dihedral and dicyclic groups, and the faithful semidirect product in its indicated congruence class are models of order $4p$. Their invariant table [[grp.classification.order-4p-distinct]] proves pairwise non-isomorphism, so there are four classes for $p\equiv 3\pmod4$ and five for $p\equiv1\pmod4$. $\blacksquare$
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 338
@@ -103,7 +103,8 @@ cited_uses:
     [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.pgroups.order-p-squared]], [[grp.products.internal-direct-product]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
-legacy_target: grp.classification.order-4p
+proves: grp.classification.order-4p
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.actions.cauchy
@@ -128,3 +129,41 @@ annotations:
     [[grp.classification.order-4p-by-twist]], [[grp.classification.faithful-c4-on-cp-unique]], [[grp.classification.order-4p-distinct]].'
   packaging:
   - Direct, by cases on the index of the centraliser.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Force the normal subgroup of order p as in the other proof.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Use conjugation on the normal subgroup of order p to put the quotient by its centraliser inside its
+    automorphism group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify that automorphism group with the multiplicative group of the field of p elements.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Identify the actions of order two and four and their possible image orders.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Classify the Sylow subgroup of order four when the subgroup of order p is central.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognise the product of Sylow subgroups when both are normal with trivial intersection.
+- atom: grp.products.crt
+  capability: apply
+  reason: Name the direct products in the central case.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an involution in the centraliser of order twice p.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Multiply the involution with the generator of the subgroup of order p to generate the centraliser.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: Identify the group when an outside element inverting the cyclic centraliser has order two.
+- atom: grp.classification.order-4p-by-twist
+  capability: apply
+  reason: Identify the group when the relevant outside generator has order four.
+- atom: grp.classification.order-4p-distinct
+  capability: apply
+  reason: Use the invariant table to distinguish the groups arising in the three centraliser cases.

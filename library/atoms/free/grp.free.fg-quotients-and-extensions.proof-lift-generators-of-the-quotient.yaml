@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.free.word]].'
 - atom: grp.free.word
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.free.word]].'
-legacy_target: grp.free.fg-quotients-and-extensions
+proves: grp.free.fg-quotients-and-extensions
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.foundations.generated-subgroup
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.free.word]].'
   packaging:
   - Direct, statement by statement.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Express each element as a word to track generation under maps and to enumerate a finitely generated
+    group.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move products and inverses through the homomorphism when pushing generators forward.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Lift words in the quotient and correct them by an element of the kernel.

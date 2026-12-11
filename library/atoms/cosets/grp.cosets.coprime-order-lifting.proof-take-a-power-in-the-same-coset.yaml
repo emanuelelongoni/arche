@@ -1,0 +1,20 @@
+id: grp.cosets.coprime-order-lifting.proof-take-a-power-in-the-same-coset
+kind: proof
+cluster: cosets
+status: draft
+body: The power gᵏ lies in N, so has finite order d dividing |N|. Then gᵏᵈ=e and d is coprime to k. Choose
+  a positive s divisible by d with s ≡ 1 modulo k, possible by coprimality (for k=1 take s=d). The element
+  gˢ lies in gN and its kth power is one. Its image has order k, so its order is a multiple of k as well
+  as a divisor of k. Thus it has order k.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.lagrange
+  reason: The order of gᵏ in the finite subgroup divides |N|.
+  capability: apply
+- atom: grp.homs.hom-preserves-structure
+  reason: The projection sends the s-th power to the s-th power of the coset.
+  capability: apply
+proves: grp.cosets.coprime-order-lifting
+scope_review: reconciled

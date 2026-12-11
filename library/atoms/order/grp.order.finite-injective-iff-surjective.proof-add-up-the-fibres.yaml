@@ -19,7 +19,8 @@ source:
   first: 315
   last: 330
 cited_uses: []
-legacy_target: grp.order.finite-injective-iff-surjective
+proves: grp.order.finite-injective-iff-surjective
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
@@ -27,3 +28,7 @@ annotations:
     theirs.
   packaging:
   - Direct count; each direction by contradiction on one term of the sum.
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: Each point belongs to a single fibre since a map assigns a unique output.

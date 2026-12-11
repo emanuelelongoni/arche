@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
 - atom: grp.order.supremum
   citation: '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
-legacy_target: grp.order.lattice
+proves: grp.order.lattice
+scope_review: reconciled
 references:
 - grp.order.poset
 - grp.order.supremum
@@ -48,3 +49,11 @@ annotations:
   - '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
   packaging:
   - Direct, law by law and axiom by axiom.
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: Reflexivity, antisymmetry, and transitivity are checked for the relation encoded by the meet.
+- atom: grp.order.supremum
+  capability: apply
+  reason: Upper and lower bound characterisations establish the laws and recover the binary supremum and
+    infimum.

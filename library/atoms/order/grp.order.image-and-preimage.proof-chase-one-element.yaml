@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.order.binary-relation
   citation: '[[grp.order.binary-relation]] only for the notion of map.'
-legacy_target: grp.order.image-and-preimage
+proves: grp.order.image-and-preimage
+scope_review: reconciled
 references:
 - grp.order.binary-relation
 annotations:
@@ -31,3 +32,8 @@ annotations:
   - '[[grp.order.binary-relation]] only for the notion of map.'
   packaging:
   - 'Direct: chains of equivalences, and a witness for the converse in statement 3.'
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: A map assigns a single value at each argument, giving the membership conditions used in the
+    proof.

@@ -21,7 +21,7 @@ body: |-
 
   $$\bar y\, \bar G\, \bar y^{-1} = \kappa(\alpha(G)) = \alpha(\varphi_{y_H}(G)) = \alpha(G) = \bar G .$$
 
-  *Step 4: $P = \bar G \bar H$.* The normaliser $N_P(\bar G)$ is a subgroup of $P$ ([[grp.cosets.normaliser]]). It contains every $\bar y$ by Step 3 and every $\bar x$ because $\bar x \in \bar G$. These generate $P$, so $N_P(\bar G) = P$: the subgroup $\bar G$ is normal. Then $\bar G \bar H = \bar H \bar G$, so $\bar G \bar H$ is a subgroup ([[grp.cosets.product-is-subgroup]]); it contains every generator of $P$, so $P = \bar G \bar H$. Every element of $P$ is $\alpha(g)\beta(h)$ for some $g \in G$, $h \in H$.
+  *Step 4: $P = \bar G \bar H$.* The normaliser $N_P(\bar G)$ is a subgroup of $P$ ([[grp.actions.conjugation-on-subgroups]]). It contains every $\bar y$ by Step 3 and every $\bar x$ because $\bar x \in \bar G$. These generate $P$, so $N_P(\bar G) = P$: the subgroup $\bar G$ is normal. Then $\bar G \bar H = \bar H \bar G$, so $\bar G \bar H$ is a subgroup ([[grp.homs.second-isomorphism]]); it contains every generator of $P$, so $P = \bar G \bar H$. Every element of $P$ is $\alpha(g)\beta(h)$ for some $g \in G$, $h \in H$.
 
   *Step 5: $\theta$ is injective.* Let $p \in \ker\theta$ and write $p = \alpha(g)\beta(h)$. By Step 2, $\theta(p) = (g, e)(e, h) = (g, h)$. So $(g, h) = (e, e)$, and $p = \alpha(e)\beta(e) = e$. Hence $\theta$ is an isomorphism, which is statement 1.
 
@@ -49,14 +49,15 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.free.von-dyck]], [[grp.products.semidirect-product]], [[grp.products.semidirect-structure]],
     [[grp.foundations.check-on-generators]], [[grp.cosets.normaliser]], [[grp.cosets.product-is-subgroup]].'
-legacy_target: grp.free.product-presentations
+proves: grp.free.product-presentations
+scope_review: reconciled
 references:
-- grp.cosets.normaliser
-- grp.cosets.product-is-subgroup
-- grp.foundations.check-on-generators
-- grp.free.von-dyck
-- grp.products.semidirect-product
 - grp.products.semidirect-structure
+- grp.free.von-dyck
+- grp.homs.determined-on-generators
+- grp.actions.conjugation-on-subgroups
+- grp.homs.second-isomorphism
+- grp.homs.injective-iff-trivial-kernel
 annotations:
   uses_note:
   - '[[grp.free.von-dyck]], [[grp.products.semidirect-product]], [[grp.products.semidirect-structure]],
@@ -64,3 +65,25 @@ annotations:
   packaging:
   - 'Direct: a surjection onto the model, and a factorisation of the presented group that makes the kernel
     visible. Nothing is counted, so the groups may be infinite.'
+requires:
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use coordinate factorisation and conjugation to verify the defining relators and recover both
+    factors from the image.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Construct the map to the product and each of the factor homomorphisms into the presentation.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify the two composites with the standard inclusions and extend the conjugation equation
+    from the generators.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Use the normaliser as a subgroup containing all generators to make the image of the first factor
+    normal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use normality of that factor to see that the product of the two images is a subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use unique coordinates to show the product map has trivial kernel.

@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
 - atom: grp.order.product-empty-cases
   citation: '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
-legacy_target: grp.order.finite-choice
+proves: grp.order.finite-choice
+scope_review: reconciled
 references:
 - grp.order.cartesian-product
 - grp.order.product-empty-cases
@@ -27,3 +28,10 @@ annotations:
   packaging:
   - Induction on the number of indices. The two uses of "pick" (an index $k$, an element $y$) are single
     choices from non-empty sets, which logic allows.
+requires:
+- atom: grp.order.product-empty-cases
+  capability: apply
+  reason: The empty family supplies the base case and the restricted product supplies the inductive step.
+- atom: grp.order.family
+  capability: apply
+  reason: Adding the last indexed pair to a choice family produces exactly one member at every index.

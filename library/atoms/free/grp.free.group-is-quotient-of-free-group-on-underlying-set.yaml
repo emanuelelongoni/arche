@@ -1,0 +1,25 @@
+id: grp.free.group-is-quotient-of-free-group-on-underlying-set
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For any group $G$, the homomorphism from the free group on symbols $\{x_g:g\in G\}$ to $G$ given by $x_g\mapsto g$ is surjective, and identifies its quotient by the kernel with $G$.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 188
+  last: 194
+references:
+- grp.free.free-group
+- grp.cosets.quotient-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The domain has one free generator for each element of G.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The isomorphism is with the quotient by the kernel of evaluation.
+relations:
+- relation: specialises
+  target: grp.free.every-group-a-quotient
+  reason: This isolates the construction on the entire underlying set, requiring no choice of a smaller
+    generating set.

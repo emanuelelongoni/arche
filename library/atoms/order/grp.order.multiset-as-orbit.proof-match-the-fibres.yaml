@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.order.multiset
   citation: '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite
     set.'
-legacy_target: grp.order.multiset-as-orbit
+proves: grp.order.multiset-as-orbit
+scope_review: reconciled
 references:
 - grp.order.family
 - grp.order.multiset
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.order.multiset]], [[grp.order.family]]; the count of $n$-element subsets of a finite set.'
   packaging:
   - Direct; an explicit permutation, then an explicit bijection for the count.
+requires:
+- atom: grp.order.family
+  capability: apply
+  reason: A tuple is a family indexed by its positions, so its occurrences form well-defined fibres.
+- atom: grp.order.multiset
+  capability: apply
+  reason: The multiplicity function gives the number of occurrences of each value.

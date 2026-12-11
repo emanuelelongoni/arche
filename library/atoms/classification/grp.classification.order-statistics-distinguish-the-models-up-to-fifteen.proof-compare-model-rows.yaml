@@ -1,0 +1,28 @@
+id: grp.classification.order-statistics-distinguish-the-models-up-to-fifteen.proof-compare-model-rows
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  The order statistics of every group of the list are computed, with reasons, in [[grp.classification.eg-table-up-to-15]]. Only the orders $4, 6, 8, 9, 10, 12, 14$ have more than one group. For each, here is a count that differs.
+
+  - *Order 4.* $C_4$ has elements of order $4$; $V_4$ has none.
+  - *Order 6.* $C_6$ has elements of order $6$; $S_3$ has none.
+  - *Order 8.* The numbers of elements of order $2$ are $1, 3, 7, 5, 1$ for $C_8, C_4 \times C_2, C_2^3, D_4, Q_8$. This separates every pair except $C_8$ and $Q_8$, and $C_8$ has elements of order $8$ while $Q_8$ has none.
+  - *Order 9.* $C_9$ has elements of order $9$; $C_3 \times C_3$ has none.
+  - *Order 10.* $C_{10}$ has elements of order $10$; $D_5$ has none.
+  - *Order 12.* The numbers of elements of order $2$ are $1, 3, 3, 7, 1$ for $C_{12}, C_6 \times C_2, A_4, D_6, \mathrm{Dic}_3$. The pair $C_{12}$, $\mathrm{Dic}_3$ is separated by elements of order $12$ ($4$ against $0$), and the pair $C_6 \times C_2$, $A_4$ by elements of order $6$ ($6$ against $0$).
+  - *Order 14.* $C_{14}$ has elements of order $14$; $D_7$ has none.
+
+  Thus the two order statistics differ for every pair of named groups of the same order. $\blacksquare$
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 226
+  last: 240
+proves: grp.classification.order-statistics-distinguish-the-models-up-to-fifteen
+scope_review: reconciled
+references:
+- grp.classification.eg-table-up-to-15
+requires:
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: Look up the element-order counts and choose a differing column for each same-order pair.

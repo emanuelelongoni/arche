@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the full list: assemble the orders.**
 
-  *Idea.* A classification is three claims: the groups listed exist, every group is isomorphic to one of them, and no two of them are isomorphic. The first two have been proved order by order in earlier lessons; the third is part 1 of [[grp.classification.order-statistics-complete-up-to-15]].
+  *Idea.* A classification is three claims: the groups listed exist, every group is isomorphic to one of them, and no two of them are isomorphic. The first two have been proved order by order in earlier lessons; the third is [[grp.classification.order-statistics-distinguish-the-models-up-to-fifteen]].
 
   *Existence.* Each listed group is given by a concrete model with the stated number of elements: $\mathbb{Z}/n$ for $C_n$, pairs for the direct products, the symmetries of a regular $n$-gon for $D_n$, the even permutations of four points for $A_4$, and the models of $Q_8$ and $\mathrm{Dic}_3$ in [[grp.zoo.q8]] and [[grp.zoo.dic3]]. The table in [[grp.classification.eg-table-up-to-15]] records the data of each, computed from these models.
 
@@ -20,7 +20,7 @@ body: |-
   - $n = 12$: [[grp.classification.order-12]] gives the five groups listed.
   - $n = 15$: $G$ is cyclic, by [[grp.classification.eg-order-15]] (or by [[grp.sylow.order-pq]], since $3$ does not divide $5 - 1$).
 
-  *Distinctness.* Two groups of different orders are not isomorphic, since an isomorphism is a bijection. Two different groups of the list of the same order have different order statistics by part 1 of [[grp.classification.order-statistics-complete-up-to-15]], whose proofs of part 1 below use only the listed groups and not this theorem; the order statistics are an isomorphism invariant, so the two groups are not isomorphic.
+  *Distinctness.* Two groups of different orders are not isomorphic, since an isomorphism is a bijection. Two different groups of the list of the same order have different order statistics by [[grp.classification.order-statistics-distinguish-the-models-up-to-fifteen]]; the order statistics are an isomorphism invariant, so the two groups are not isomorphic.
 
   *Count.* Adding the column $\operatorname{gnu}$ gives $1 + 6 + 2 + 2 + 5 + 2 + 2 + 5 + 2 + 1 = 28$. $\blacksquare$
 
@@ -86,8 +86,10 @@ cited_uses:
     [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.classification.order-2p]],
     [[grp.classification.order-12]], [[grp.classification.eg-order-15]], [[grp.sylow.order-pq]], [[grp.classification.order-statistics-complete-up-to-15]]
     (part 1), [[grp.classification.standard-invariants]].'
-legacy_target: grp.classification.order-up-to-15
+proves: grp.classification.order-up-to-15
+scope_review: reconciled
 references:
+- grp.classification.order-statistics-distinguish-the-models-up-to-fifteen
 - grp.classification.eg-order-15
 - grp.classification.eg-order-9
 - grp.classification.eg-table-up-to-15
@@ -110,3 +112,31 @@ annotations:
     (part 1), [[grp.classification.standard-invariants]].'
   packaging:
   - 'Direct: three claims, the second split into cases by the order.'
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Classify the prime orders in the range.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Supply the cases of orders four and six.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Supply all five groups of order eight.
+- atom: grp.classification.eg-order-9
+  capability: apply
+  reason: Supply the cyclic and elementary abelian models of order nine.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: Supply the cyclic and dihedral models of orders ten and fourteen.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: Supply all five order-twelve models.
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: Show that the order-fifteen case is cyclic.
+- atom: grp.classification.order-statistics-distinguish-the-models-up-to-fifteen
+  capability: apply
+  reason: Distinguish any two models in the same row of the assembled list.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Use order and the counts of elements of each order to deduce pairwise nonisomorphism.

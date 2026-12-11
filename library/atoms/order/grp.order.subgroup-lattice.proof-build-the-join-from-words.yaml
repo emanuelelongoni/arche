@@ -15,7 +15,7 @@ body: |-
 
   $W$ is the least upper bound: a subgroup $L$ containing every $H_i$ contains $S$ and, being closed under products, every finite product of elements of $S$; so $W \subseteq L$.
 
-  So every family has a supremum, $W = \langle S \rangle$. For $I$ empty, $S$ is empty and $W = \lbrace e \rbrace$. The infimum of the family is its intersection when $I$ is non-empty and $G$ when $I$ is empty, by the first paragraph of Proof A, which does not use completeness. So every subset of $\operatorname{Sub}(G)$ has a supremum and an infimum. $\blacksquare$
+  So every family has a supremum, $W = \langle S \rangle$. For $I$ empty, $S$ is empty and $W = \lbrace e \rbrace$. The infimum of the family is its intersection when $I$ is non-empty and $G$ when $I$ is empty, by the first paragraph of Proof A, which does not use completeness. So every subset of $\operatorname{Sub}(G)$ has a supremum and an infimum. In particular its least and greatest elements are $\lbrace e\rbrace$ and $G$. $\blacksquare$
 source:
   path: lessons/groups/order/11-subgroup-lattice.md
   first: 270
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
     with the operations product and inverse, where one stage is enough once products of any length are
     allowed.'
-legacy_target: grp.order.subgroup-lattice
+proves: grp.order.subgroup-lattice
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.order.generated-from-below
@@ -40,3 +41,13 @@ annotations:
     allowed.'
   packaging:
   - Direct; the supremum is constructed from below.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The words obtained from the members form a subgroup and every common upper bound contains them.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reversing the word and inverting its letters stays among words from the subgroups.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection supplies infima of nonempty families, with G the empty infimum.

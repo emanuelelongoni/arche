@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.order.zorn-for-set-families
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.order.maximal-subgroup-exists
+proves: grp.order.maximal-subgroup-exists
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.order.union-of-chain-of-subgroups
@@ -35,3 +36,14 @@ annotations:
   packaging:
   - Direct. The least index $k$ is an extremal choice among finitely many; Zorn's lemma is applied to
     the subgroups avoiding one element ([[tech.take-a-maximal-object-by-zorn]]).
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The first generator that produces G with its predecessors determines the subgroup H' and the
+    element to avoid.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: A union of a chain in the family is a subgroup and still avoids the specified element.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: A maximal subgroup among those avoiding the last generator is the required maximal subgroup.

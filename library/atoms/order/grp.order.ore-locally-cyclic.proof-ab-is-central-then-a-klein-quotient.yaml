@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.order.maps-induced-on-subgroups
   citation: '[[grp.cosets.centraliser]], [[grp.order.distributive-lattice]], [[grp.order.correspondence-lattice-isomorphism]],
     [[grp.cosets.product-formula]], [[grp.abelian.finitely-generated-structure]], [[grp.order.maps-induced-on-subgroups]].'
-legacy_target: grp.order.ore-locally-cyclic
+proves: grp.order.distributive-implies-locally-cyclic
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-structure
 - grp.cosets.centraliser
@@ -61,3 +62,26 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.abelian.finitely-generated-structure]], [[grp.order.maps-induced-on-subgroups]].'
   packaging:
   - Direct for Step 1; contradiction for Step 4; induction on the number of generators for Step 5.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The two pieces of the distributive decomposition commute with a, so the cyclic subgroup they
+    generate centralises a.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: A finitely generated abelian group that is not cyclic has a quotient C_p times C_p for some
+    prime p.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The subgroup lattice of each quotient of a subgroup identifies with an interval of the original
+    lattice.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Every sublattice of a distributive lattice remains distributive.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The three chosen subgroups of order p pairwise generate the elementary abelian group of order
+    p squared.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A surjection onto the elementary abelian group identifies it with the quotient by its kernel.

@@ -21,7 +21,7 @@ body: |-
 
   So $G$ has order $2 \cdot 2p$, an element $\rho$ of order $2p \ge 3$ and an involution $s$ inverting it, and $G \cong D_{2p}$ ([[grp.classification.dihedral-from-inverting-involution]]).
 
-  *Step 5: the count.* Steps 3 and 4 give four groups, or five when $p \equiv 1 \pmod 4$, and every group of order $4p$ is isomorphic to one of them. The groups $F_{4p}$, $\mathrm{Dic}_p$ and $D_{2p}$ exist as constructed or as data sheets ([[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]]), and they are pairwise non-isomorphic by [[grp.classification.order-4p-distinct]]. $\blacksquare$
+  *Step 5: the count.* Steps 3 and 4 give four groups, or five when $p \equiv 1 \pmod 4$, and every group of order $4p$ is isomorphic to one of them. The groups $F_{4p}$, $\mathrm{Dic}_p$ and $D_{2p}$ exist as constructed or as data sheets ([[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]]), and all the groups in the list are pairwise non-isomorphic by [[grp.classification.order-4p-distinct]]. $\blacksquare$
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
   first: 314
@@ -97,7 +97,8 @@ cited_uses:
     [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
     [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
-legacy_target: grp.classification.order-4p
+proves: grp.classification.order-4p
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.classification.dihedral-from-inverting-involution
@@ -121,3 +122,35 @@ annotations:
     [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
   packaging:
   - Direct, by cases on the Sylow $2$-subgroup and then on the class of the action.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Force the Sylow subgroup of order p to be unique from the divisors of four.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Identify the possible Sylow subgroups of order four.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: apply
+  reason: Split into Sylow factors and classify the actions up to automorphisms of the factors.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Express automorphisms of the prime-order factor as multiplication by units.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: List the possible images of a generator of each cyclic factor of the complement.
+- atom: grp.classification.order-4p-by-twist
+  capability: apply
+  reason: Name the groups arising from the three actions of a cyclic complement.
+- atom: grp.products.crt
+  capability: apply
+  reason: Combine the coprime cyclic factors in the product from the trivial action of the Klein four group.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Produce a rotation of order twice p by multiplying commuting elements from the normal factor and
+    the kernel of the action.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: Recognise the nontrivial Klein four action as a dihedral group of order four p.
+- atom: grp.classification.order-4p-distinct
+  capability: apply
+  reason: Distinguish the named models to turn the exhaustive list into the stated counts.

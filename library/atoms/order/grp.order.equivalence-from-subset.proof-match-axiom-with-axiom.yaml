@@ -13,7 +13,7 @@ body: |-
 
   *3.* Suppose $\sim_H$ is transitive and let $h, k \in H$. Then $e \sim_H h$ (as $e^{-1} h = h$) and $h \sim_H hk$ (as $h^{-1} hk = k$), so transitivity gives $e \sim_H hk$, that is $hk \in H$. Conversely, suppose $H$ is closed under products, $x \sim_H y$ and $y \sim_H z$. Then $x^{-1} z = (x^{-1} y)(y^{-1} z)$ is a product of two elements of $H$, so it lies in $H$ and $x \sim_H z$.
 
-  *The consequences.* By 1 to 3, $\sim_H$ is an equivalence relation exactly when $H$ contains $e$ and is closed under inverses and products. If so, $H$ is non-empty and the subgroup test ([[grp.foundations.subgroup]]) makes it a subgroup; conversely a subgroup contains $e$ ([[grp.foundations.subgroup-identity]]) and is closed under inverses and products. When $H$ is a subgroup, the class of $x$ is $\lbrace y : x^{-1} y \in H \rbrace$. Writing $h = x^{-1} y$, the condition says $y = xh$ with $h \in H$, so the class is $xH$. The class of $e$ is $eH = H$. $\blacksquare$
+  *The consequences.* By 1 to 3, $\sim_H$ is an equivalence relation exactly when $H$ contains $e$ and is closed under inverses and products. If so, $H$ is non-empty and the subgroup test ([[grp.foundations.subgroup]]) makes it a subgroup; conversely a subgroup contains $e$ ([[grp.foundations.subgroup-identity]]) and is closed under inverses and products. When $H$ is a subgroup, the class of $x$ is $\lbrace y : x^{-1} y \in H \rbrace$. Writing $h = x^{-1} y$, the condition says $y = xh$ with $h \in H$, so the class is $xH$. The classes partition $G$ by [[grp.order.equivalence-and-partition]], so the left cosets partition $G$. The class of $e$ is $eH = H$. $\blacksquare$
 
 
   Note what is used where: reflexivity needs only $e \in H$, symmetry only inverses, transitivity only products. The left-multiplication idea needs only the group axioms of $G$, not anything of $H$.
@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.foundations.subgroup-identity
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]],
     [[grp.foundations.subgroup-identity]].'
-legacy_target: grp.order.equivalence-from-subset
+proves: grp.order.equivalence-from-subset
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.inverse-of-product
@@ -46,3 +47,13 @@ annotations:
     [[grp.foundations.subgroup-identity]].'
   packaging:
   - Direct; three equivalences, each proved in both directions.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reversing the relation inverts the group difference.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The identity, inverse, and product conditions give exactly the subgroup test.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Once each class is identified as a coset, the classes partition the group.

@@ -145,7 +145,8 @@ cited_uses:
     [[grp.classification.split-data-determine-group]], [[grp.classification.dihedral-from-inverting-involution]],
     [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]]. Techniques: [[tech.recognise-a-product-from-inside]],
     [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
-legacy_target: grp.classification.order-12
+proves: grp.classification.order-12
+scope_review: reconciled
 references:
 - grp.classification.dihedral-from-inverting-involution
 - grp.classification.order-12-normal-sylow
@@ -171,3 +172,39 @@ annotations:
     [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'
   packaging:
   - Direct, by cases.
+requires:
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: Identify the four-Sylow-three case as A_4 and choose a normal order-three subgroup in the other case.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Recognise the two possible Sylow two-subgroups as cyclic or Klein four.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Assemble products of cyclic and Sylow factors using their coprime sizes.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Obtain direct products in the abelian cases after checking conjugation is trivial.
+- atom: grp.products.crt
+  capability: apply
+  reason: Identify the two resulting direct products as C_12 and C_6 times C_2.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: Read the order and inversion relations of the factors in the dicyclic model.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: Use the matching inversion action of a cyclic order-four subgroup to identify the dicyclic group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Compute the kernel of the nontrivial sign action of the Klein four group.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Produce an element of order six as the product of the order-three generator and an involution fixing
+    it.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: Recognise the dihedral group from two involutions whose product has order six.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Distinguish the five models by their numbers of order-three subgroups, abelianness and Sylow two-subgroup
+    types.

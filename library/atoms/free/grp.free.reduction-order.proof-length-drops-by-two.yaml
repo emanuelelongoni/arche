@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
 - atom: grp.free.word-monoid
   citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
-legacy_target: grp.free.reduction-order
+proves: grp.free.reduction-order
+scope_review: reconciled
 references:
 - grp.free.elementary-reduction
 - grp.free.word-monoid
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
   packaging:
   - Direct; statement 4 is a procedure that stops because a whole number decreases.
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Use inverse-pair removals as the order steps and identify the minimal words as the ones with
+    no such pair.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Compute the change of word length under concatenation and under deleting two letters.

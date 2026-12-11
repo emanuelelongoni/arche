@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.order.choice-formulations
   citation: (O1), (O2), (O3); [[grp.order.choice-formulations]].
-legacy_target: grp.order.well-ordering-theorem
+proves: grp.order.well-ordering-theorem
+scope_review: reconciled
 references:
 - grp.order.bourbaki-witt
 - grp.order.choice-formulations
@@ -26,3 +27,10 @@ annotations:
   - (O1), (O2), (O3); [[grp.order.choice-formulations]].
   packaging:
   - Construction by transfinite recursion; contradiction with Hartogs' lemma for its termination.
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: The choice function picks the next unlisted element at each ordinal stage.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: Copying the ordinal's order along the resulting bijection gives a well-ordering of the set.

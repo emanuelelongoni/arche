@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A complement of $S$ would be a line on which the group acts by the identity. But the only fixed vectors of the regular representation are the multiples of the sum of all basis vectors, and that sum lies in $S$ exactly when $|G| = 0$ in $F$.
 
-  *$S$ is invariant of dimension $|G| - 1$.* Let $\varepsilon : F[G] \to F$ be the linear map $\varepsilon\big(\sum_g a_g e_g\big) = \sum_g a_g$, so $S = \ker \varepsilon$. For $h \in G$, $\rho(h)$ permutes the basis vectors, so it permutes the coefficients of a vector and does not change their sum: $\varepsilon(\rho(h)v) = \varepsilon(v)$ for all $v$. Hence $\rho(h)S \subseteq S$. Since $\varepsilon(e_e) = 1$, $\varepsilon$ is onto $F$, and $\dim S = |G| - 1$ by the rank formula for a linear map.
+  *$S$ is invariant of dimension $|G| - 1$.* Let $\varepsilon : F[G] \to F$ be the linear map $\varepsilon\big(\sum_g a_g e_g\big) = \sum_g a_g$, so $S = \ker \varepsilon$. For $h \in G$, $\rho(h)$ permutes the basis vectors, so it permutes the coefficients of a vector and does not change their sum: $\varepsilon(\rho(h)v) = \varepsilon(v)$ for all $v$. Hence $\rho(h)S \subseteq S$. Because $\varepsilon(e_e)=1$, every vector has a unique decomposition $v=(v-\varepsilon(v)e_e)+\varepsilon(v)e_e$ with the first term in $S$. Thus $F[G]=S\oplus Fe_e$ as vector spaces and $\dim S=|G|-1$.
 
   *A complement would consist of fixed vectors.* Suppose $U$ is an invariant subspace with $F[G] = S \oplus U$. Then $\dim U = 1$. Let $u \in U$ and $h \in G$. The vector $\rho(h)u - u$ lies in $U$, because $U$ is an invariant subspace, and it lies in $S$, because $\varepsilon(\rho(h)u - u) = \varepsilon(u) - \varepsilon(u) = 0$. As $S \cap U = 0$, $\rho(h)u = u$. So every vector of $U$ is a fixed vector.
 
@@ -27,7 +27,8 @@ cited_uses:
 - atom: tech.interpret-the-fixed-points
   citation: '[[grp.extensions.linear-representation]] (the regular representation). Technique: [[tech.interpret-the-fixed-points]]
     (a fixed vector of the regular representation is a vector with all coefficients equal).'
-legacy_target: grp.extensions.maschke-converse
+proves: grp.extensions.maschke-converse
+scope_review: reconciled
 references:
 - grp.extensions.linear-representation
 - grp.extensions.maschke
@@ -38,3 +39,12 @@ annotations:
     (a fixed vector of the regular representation is a vector with all coefficients equal).'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Use the coordinate action of the regular representation to identify its fixed vectors and the invariant
+    coordinate-sum kernel.
+- atom: grp.extensions.maschke
+  capability: apply
+  reason: Supply the reverse implication of the final equivalence in the characteristic where the group order
+    is invertible.

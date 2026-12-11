@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.solvable.commutator-identities
   citation: '[[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]] (the definition of
     $f_s$), [[grp.extensions.group-from-cocycle]].'
-legacy_target: grp.extensions.commutator-pairing
+proves: grp.extensions.commutator-pairing
+scope_review: reconciled
 references:
 - grp.extensions.factor-set
 - grp.extensions.group-from-cocycle
@@ -59,3 +60,21 @@ annotations:
     [[grp.extensions.group-from-cocycle]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Use that changing a lift changes it only by an element of the central kernel.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Carry commutators through projection, use the product rules for bilinearity and reverse the variables
+    for alternation.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Read the commutator of two section values as the skew part of the factor set and identify its cohomology
+    class.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Realise the skew parts of all normalised cocycles as extension pairings.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Show coboundaries have zero skew part for an abelian quotient and trivial action.

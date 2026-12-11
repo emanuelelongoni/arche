@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.extensions.transfer-cycle-formula
+proves: grp.extensions.transfer-cycle-formula
+scope_review: reconciled
 references:
 - grp.extensions.transfer
 - grp.solvable.derived-subgroup
@@ -34,3 +35,11 @@ annotations:
   - '[[grp.extensions.transfer]] (part 1 and the definition of $V$; not part 2), [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct, with an induction on the position in a cycle.
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Use the left coset action and the defining correction factors to telescope the product along one
+    cycle.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Ignore conjugation by elements of H and reorder factors after passing to its abelian quotient.

@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.extensions.linear-representation
   citation: '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal
     matrix, from linear algebra.'
-legacy_target: grp.extensions.character
+proves: grp.extensions.character-basic-properties
+scope_review: reconciled
 references:
 - grp.extensions.linear-representation
 annotations:
@@ -33,3 +34,11 @@ annotations:
     from linear algebra.'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Read how a representation acts on the identity, under an isomorphism of representations, and on direct
+    summands.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Use trace invariance under conjugation and compute the sum of the traces of the invariant blocks.

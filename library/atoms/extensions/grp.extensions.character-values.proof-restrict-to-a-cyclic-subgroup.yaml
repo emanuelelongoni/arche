@@ -35,7 +35,8 @@ cited_uses:
 - atom: tech.restrict-the-action-to-a-subgroup
   citation: '[[grp.extensions.complete-reducibility]], [[grp.extensions.irreducibles-of-abelian-groups]]
     (part 1), [[grp.extensions.character]]; fact (T3). Technique: [[tech.restrict-the-action-to-a-subgroup]].'
-legacy_target: grp.extensions.character-values
+proves: grp.extensions.character-values
+scope_review: reconciled
 references:
 - grp.extensions.character
 - grp.extensions.complete-reducibility
@@ -47,3 +48,16 @@ annotations:
     1), [[grp.extensions.character]]; fact (T3). Technique: [[tech.restrict-the-action-to-a-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Decompose the restricted action of the cyclic subgroup into irreducible invariant summands.
+- atom: grp.extensions.abelian-groups-have-only-one-dimensional-irreducibles
+  capability: apply
+  reason: Make the summands lines to obtain a basis of eigenvectors.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Compute the character as the sum of the eigenvalues in a diagonal basis.
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: Read the degree and compare the trace of the identity with the dimension.

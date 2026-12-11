@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.extensions.burnside-normal-complement
+proves: grp.extensions.burnside-normal-complement
+scope_review: reconciled
 references:
 - grp.extensions.burnside-fusion
 - grp.extensions.focal-subgroup
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct, as a corollary of a general theorem.
+requires:
+- atom: grp.extensions.burnside-fusion
+  capability: apply
+  reason: Show conjugate elements of P are already conjugate by elements that centralise P, so all focal generators
+    vanish.
+- atom: grp.extensions.focal-subgroup
+  capability: apply
+  reason: Compute the transfer power formula and show the image has full order by triviality of the focal subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Get the order of the transfer kernel and identify its quotient.
+- atom: grp.extensions.normal-p-complement
+  capability: interpret
+  reason: Recognise the normal p-complement from the order and quotient of the kernel.

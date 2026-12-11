@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.extensions.derivation
+proves: grp.extensions.first-cohomology-from-derivations
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.two-cocycle
@@ -43,3 +44,20 @@ annotations:
   - '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.derivation
+  capability: interpret
+  reason: Read the defining identity and specialise it at the identity and at inverse pairs.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read the coboundary formula to identify the derivations as its kernel.
+- atom: grp.extensions.normalised-cochains-compute-second-cohomology
+  capability: apply
+  reason: Use the fact that the coboundary formula gives a homomorphism on the normalised cochains.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the group of principal derivations with the quotient by the fixed subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the order of the finite derivation group by multiplying the quotient order and the order
+    of its principal subgroup.

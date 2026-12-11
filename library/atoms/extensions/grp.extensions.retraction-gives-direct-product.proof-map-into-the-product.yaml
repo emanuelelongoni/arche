@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.product-universal-property
   citation: '[[grp.products.product-universal-property]], [[grp.products.direct-product]], [[grp.products.normal-trivial-intersection-commute]],
     [[grp.extensions.split-iff-complement]].'
-legacy_target: grp.extensions.retraction-gives-direct-product
+proves: grp.extensions.retraction-gives-direct-product
+scope_review: reconciled
 references:
 - grp.extensions.split-iff-complement
 - grp.products.direct-product
@@ -46,3 +47,22 @@ annotations:
   packaging:
   - Direct; a cycle of three implications, then the bijection and the splitting by the same argument as
     in Proof A.
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Read exactness and the inclusion and projection identities needed for the product equivalence.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: Combine the retraction and the quotient map into a homomorphism to the direct product.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use agreement with the inclusion to show that an element with both coordinates trivial must be trivial.
+- atom: grp.homs.preimage-of-normal-subgroup
+  capability: apply
+  reason: Pull the second-coordinate normal subgroup back to a normal complement.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Make the two factors commute so the first-coordinate map associated to a normal complement is a homomorphism.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Conclude splitting from the existence of the complement.

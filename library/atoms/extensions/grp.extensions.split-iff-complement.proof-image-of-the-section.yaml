@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
     [[grp.products.semidirect-product]].'
-legacy_target: grp.extensions.split-iff-complement
+proves: grp.extensions.split-iff-complement
+scope_review: reconciled
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.extension
@@ -56,3 +57,24 @@ annotations:
   - A cycle of three implications, then a check that two maps are mutually inverse. The step from (b)
     to (c) is [[grp.products.internal-semidirect-product]] with the maps $i$ and $\pi$ kept in view; all
     three steps rest on the one idea in the Idea line, so this is one proof, not three.
+requires:
+- atom: grp.extensions.split-extension
+  capability: interpret
+  reason: Read splitting as a homomorphic right inverse to the quotient map.
+- atom: grp.products.complement
+  capability: interpret
+  reason: Recognise a complement from trivial intersection and the product filling the group.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use triviality of the relevant kernels to identify a complement with the quotient and the product
+    with the original extension.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Compute the action of a chosen section on the kernel by conjugation.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Multiply standard pairs to show that the map from the semidirect product is a homomorphism and that
+    its coordinate inclusion is a section.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Reverse the isomorphism of extensions to bring the standard section back to the given extension.

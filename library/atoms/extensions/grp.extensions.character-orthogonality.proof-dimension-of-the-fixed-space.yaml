@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
     [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
     Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
-legacy_target: grp.extensions.character-orthogonality
+proves: grp.extensions.character-orthogonality
+scope_review: reconciled
 references:
 - grp.extensions.fixed-space-dimension
 - grp.extensions.hom-representation
@@ -60,3 +61,16 @@ annotations:
     Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: grp.extensions.hom-representation
+  capability: apply
+  reason: Identify the character inner product with the dimension of the space of intertwiners.
+- atom: grp.extensions.schur-nonzero-intertwiner-is-isomorphism
+  capability: apply
+  reason: Make that space zero for nonisomorphic irreducibles.
+- atom: grp.extensions.kernel-and-image-invariant
+  capability: apply
+  reason: Use the inverse of an intertwining isomorphism to identify intertwiners with endomorphisms.
+- atom: grp.extensions.schur-endomorphisms-are-scalars
+  capability: apply
+  reason: Show every intertwiner in the isomorphic case is a scalar multiple of a fixed isomorphism.

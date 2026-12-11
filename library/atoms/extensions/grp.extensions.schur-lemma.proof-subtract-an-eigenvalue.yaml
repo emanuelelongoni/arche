@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Subtracting an eigenvalue from $T$ gives a homomorphism that is not injective; by part 1 it must be zero.
 
-  Let $T : V \to V$ be a homomorphism of representations. Since $V$ is irreducible, $V \ne 0$, and $V$ is finite-dimensional, so $T$ has a characteristic polynomial of degree $\dim V \ge 1$; since $F$ is algebraically closed this polynomial has a root $\lambda \in F$, which is an eigenvalue of $T$: there is $v \ne 0$ with $Tv = \lambda v$. This is the fact of linear algebra used, and the only place where the two extra hypotheses enter. By item 3 of [[grp.extensions.kernel-and-image-invariant]], $T - \lambda\,\mathrm{id}$ is a homomorphism of representations $V \to V$. It is not injective, because it kills $v$, so it is not an isomorphism. By part 1 it is zero: $T = \lambda\,\mathrm{id}$. $\blacksquare$
+  Let $T : V \to V$ be a homomorphism of representations. Since $V$ is irreducible, $V \ne 0$, and $V$ is finite-dimensional, so $T$ has a characteristic polynomial of degree $\dim V \ge 1$; since $F$ is algebraically closed this polynomial has a root $\lambda \in F$, which is an eigenvalue of $T$: there is $v \ne 0$ with $Tv = \lambda v$. This is the fact of linear algebra used, and the only place where the two extra hypotheses enter. By item 3 of [[grp.extensions.kernel-and-image-invariant]], $T - \lambda\,\mathrm{id}$ is a homomorphism of representations $V \to V$. It is not injective, because it kills $v$, so it is not an isomorphism. By [[grp.extensions.schur-nonzero-intertwiner-is-isomorphism]] it is zero: $T = \lambda\,\mathrm{id}$. $\blacksquare$
 
 
   The two halves have different ideas, one for each: part 1 is about invariant subspaces and uses nothing about the field; part 2 adds the existence of an eigenvalue. No second proof of either half is given here. For part 2 a variant applies the lemma on eigenspaces directly (the eigenspace $\ker(T - \lambda\,\mathrm{id})$ is invariant and non-zero, so it is $V$); that is the same idea, since it is part 1 with the kernel written out.
@@ -24,11 +24,15 @@ cited_uses:
   citation: Part 1 ([[grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant]]), [[grp.extensions.kernel-and-image-invariant]];
     from linear algebra, that a linear map of a non-zero finite-dimensional space over an algebraically
     closed field has an eigenvalue.
-legacy_target: grp.extensions.schur-lemma
+proves: grp.extensions.schur-endomorphisms-are-scalars
+scope_review: reconciled
 references:
+- grp.extensions.schur-nonzero-intertwiner-is-isomorphism
 - grp.extensions.kernel-and-image-invariant
 - grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant
 annotations:
+  prerequisite_gap:
+  - The proof uses the invariant kernel criterion and the first part of Schur’s lemma. It also assumes the existence of an eigenvalue for an endomorphism of a nonzero finite-dimensional space over an algebraically closed field, which has no corresponding atom.
   uses_note:
   - Part 1 ([[grp.extensions.schur-lemma.proof-kernel-and-image-are-invariant]]), [[grp.extensions.kernel-and-image-invariant]];
     from linear algebra, that a linear map of a non-zero finite-dimensional space over an algebraically

@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.solvable.commutator-identities
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]],
     [[grp.solvable.commutator-identities]]; for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
-legacy_target: grp.extensions.schur-centre-finite-index
+proves: grp.extensions.schur-centre-finite-index
+scope_review: reconciled
 references:
 - grp.extensions.commutator-power-shortens
 - grp.extensions.commutators-depend-on-cosets
@@ -47,3 +48,17 @@ annotations:
     for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
   packaging:
   - Contradiction, on a shortest expression (clause 2); then counting.
+requires:
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: Bound the number of distinct commutators that may occur in a shortest word.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Use closure under inversion and conjugation to gather repeated commutators without leaving the generating
+    set.
+- atom: grp.extensions.commutator-power-shortens
+  capability: apply
+  reason: Replace n plus one copies of the repeated commutator with a shorter block.
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: apply
+  reason: Supply the separate order-divisibility assertion through the transfer argument.

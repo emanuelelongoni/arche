@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
     (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
     Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
-legacy_target: grp.extensions.fixed-space-dimension
+proves: grp.extensions.fixed-space-dimension
+scope_review: reconciled
 references:
 - grp.extensions.character
 - grp.extensions.linear-representation
@@ -55,3 +56,18 @@ annotations:
     [[tech.average-over-the-group]], [[tech.take-the-trace]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Recognise the invariant vectors as the image of the averaging operator.
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Form the averaging projection and use translation of the finite sum to show every element of the
+    group fixes its image.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Take the trace in a basis adapted to the projection and compare it with the average of the traces
+    of the action operators.
+- atom: grp.extensions.character
+  capability: interpret
+  reason: Identify the average of the character with the inner product against the trivial character.

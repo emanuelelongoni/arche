@@ -1,0 +1,23 @@
+id: grp.extensions.schur-finite-derived-order-and-exponent
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (size and exponent of the derived subgroup in Schur's theorem).** Let $n=[G:Z(G)]<\infty$. The derived subgroup $G'$ is finite, its order is at most $n^{2n^3}$, and the order of every element of $G'$ divides $n$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 142
+  last: 147
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.schur-centre-finite-index
+  reason: Extracts clauses 1, 3 and 4, which follow from finite generation at the centre together with the
+    exponent bound.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the central subgroup whose finite index is assumed.
+- atom: grp.solvable.derived-subgroup
+  capability: interpret
+  reason: Identify the subgroup for which finiteness and bounds are asserted.

@@ -1,0 +1,25 @@
+id: grp.extensions.first-cohomology-from-derivations
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (first cohomology from derivations).** Let $A$ be a $Q$-module. Derivations form an additive group $Z^1(Q,A)$. They satisfy $d(e)=0$ and $d(x^{-1})=-x^{-1}\cdot d(x)$ and are precisely the kernel of the coboundary map on normalised $1$-cochains.
+
+  The map $a\mapsto d_a$ with $d_a(x)=a-x\cdot a$ is an additive map into $Z^1(Q,A)$ with kernel $A^Q$, the group of fixed points. Its image $B^1(Q,A)$ is isomorphic to $A/A^Q$. The quotient $H^1(Q,A)=Z^1(Q,A)/B^1(Q,A)$ satisfies $|Z^1(Q,A)|=|H^1(Q,A)|[A:A^Q]$ for finite $Q$ and $A$. For the trivial action, $H^1(Q,A)=Z^1(Q,A)=\operatorname{Hom}(Q,A)$.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 163
+  last: 172
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.derivation
+  reason: Extracts the subgroup, kernel and quotient facts proved alongside the definitions of derivation and
+    first cohomology.
+requires:
+- atom: grp.extensions.derivation
+  capability: interpret
+  reason: Read the derivation identity and the formula for a principal derivation.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Read the normalised cochains and the coboundary map whose kernel appears here.

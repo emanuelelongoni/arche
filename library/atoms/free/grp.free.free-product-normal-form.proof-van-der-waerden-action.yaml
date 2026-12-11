@@ -23,7 +23,7 @@ body: |-
 
   $$\sigma_i(g)\, \sigma_i(g') \langle h; r \rangle = \langle g(g'h); r \rangle = \langle (gg')h; r \rangle = \sigma_i(gg') \langle h; r \rangle, \qquad \sigma_i(e) \langle h; r \rangle = \langle h; r \rangle,$$
 
-  by the associative law and the identity law of $G_i$. So $\sigma_i(g) \circ \sigma_i(g^{-1}) = \sigma_i(e) = \mathrm{id} = \sigma_i(g^{-1}) \circ \sigma_i(g)$: each $\sigma_i(g)$ is a permutation of $\mathcal{R}$, and $\sigma_i$ is a homomorphism from $G_i$ to the group $\mathrm{Sym}(\mathcal{R})$ of all permutations of $\mathcal{R}$ ([[grp.foundations.symmetric-group-of-set]]); that is, an action of $G_i$ on $\mathcal{R}$ ([[grp.actions.action]]).
+  by the associative law and the identity law of $G_i$. So $\sigma_i(g) \circ \sigma_i(g^{-1}) = \sigma_i(e) = \mathrm{id} = \sigma_i(g^{-1}) \circ \sigma_i(g)$: each $\sigma_i(g)$ is a permutation of $\mathcal{R}$, and $\sigma_i$ is a homomorphism from $G_i$ to the group $\mathrm{Sym}(\mathcal{R})$ of all permutations of $\mathcal{R}$ ([[grp.permutations.symmetric-group]]); that is, an action of $G_i$ on $\mathcal{R}$ ([[grp.actions.action]]).
 
   *Sequences.* For a letter $a = (i, g)$ put $\sigma_a = \sigma_i(g)$, and for a sequence $w = [a_1, \dots, a_n]$ put $\sigma_w = \sigma_{a_1} \circ \sigma_{a_2} \circ \cdots \circ \sigma_{a_n}$, with $\sigma_{[\,]} = \mathrm{id}$. Then $\sigma_{uv} = \sigma_u \circ \sigma_v$ for all sequences $u$, $v$. This definition needs no group structure on sequences: it is a composite of permutations.
 
@@ -54,23 +54,23 @@ source:
   last: 273
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
     the group axioms of each $G_i$.'
-- atom: grp.foundations.symmetric-group-of-set
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
     the group axioms of each $G_i$.'
 - atom: grp.free.words-over-an-alphabet
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
     the group axioms of each $G_i$.'
 legacy_target: grp.free.free-product-normal-form
 references:
 - grp.actions.action
-- grp.foundations.symmetric-group-of-set
+- grp.permutations.symmetric-group
 - grp.free.words-over-an-alphabet
 - tech.act-on-normal-forms
 annotations:
   uses_note:
-  - '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+  - '[[grp.permutations.symmetric-group]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
     the group axioms of each $G_i$.'
   packaging:
   - 'Direct: an invariant of steps (the permutation $\sigma_w$) that can be read off a reduced sequence;

@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.series.composition-iff-unrefinable]] and its proof, [[grp.series.composition-series-exists]]
     (only its length bound), [[grp.series.subnormal-subgroup]].'
-legacy_target: grp.series.composition-series-through-a-normal-subgroup
+proves: grp.series.composition-series-through-a-normal-subgroup
+scope_review: reconciled
 references:
 - grp.series.composition-iff-unrefinable
 - grp.series.composition-series-exists
@@ -37,3 +38,14 @@ annotations:
     (only its length bound), [[grp.series.subnormal-subgroup]].'
   packaging:
   - 'An iteration that must stop: induction on $\log_2 |G|$ minus the length.'
+requires:
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Insert a single intermediate term with the two required normal inclusions whenever a factor is not
+    simple.
+- atom: grp.series.composition-series-exists.proof-take-a-series-of-greatest-length
+  capability: apply
+  reason: Use the chain-length estimate to force the sequence of strict insertions to terminate.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Put a subnormal subgroup in a witnessing series, then keep it while refining the series.

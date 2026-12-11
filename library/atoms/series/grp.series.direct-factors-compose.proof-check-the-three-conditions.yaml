@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.products.direct-factor-quotient]]; [[grp.products.internal-product-of-many]]; [[grp.cosets.normal-intersection-and-product]]
     for the product of two normal subgroups.'
-legacy_target: grp.series.direct-factors-compose
+proves: grp.series.direct-factors-compose
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.products.direct-factor-quotient
@@ -37,3 +38,14 @@ annotations:
     for the product of two normal subgroups.'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Pass normality of each subgroup of a direct factor to the full group.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Know that the regrouped complement remains normal as a product of normal subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Check normality, exhaustive product and successive trivial intersections for the concatenated list
+    of factors.

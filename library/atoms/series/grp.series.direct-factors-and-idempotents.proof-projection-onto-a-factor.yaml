@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].'
 - atom: grp.products.internal-direct-product-equivalents
   citation: '[[grp.products.internal-direct-product-equivalents]]; [[grp.homs.kernel-normal]].'
-legacy_target: grp.series.direct-factors-and-idempotents
+proves: grp.series.direct-factors-and-idempotents
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.products.internal-direct-product-equivalents
@@ -42,3 +43,19 @@ annotations:
     idempotent endomorphism with normal image $H$ is a retraction onto the normal subgroup $H$, so $H$
     is a direct factor with complement the kernel. That route still needs the computation that the projection
     is normal, so it is the same proof with one step outsourced.'
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Use normality of the kernel of an idempotent and identify its complementary image by the identity
+    of the map on that image.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Evaluate the image of the inverse-times-element used to place each element into an image times kernel
+    product.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Use unique factorisation and commutation of factors to define a normal projection and recognise its
+    converse splitting.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Exclude direct product pairs other than the two with a trivial factor.

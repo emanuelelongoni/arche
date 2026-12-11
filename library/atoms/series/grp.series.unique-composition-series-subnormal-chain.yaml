@@ -1,0 +1,22 @@
+id: grp.series.unique-composition-series-subnormal-chain
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (uniqueness when the subnormal subgroups form a chain).** A finite group has exactly one composition series if and only if its subnormal subgroups are totally ordered by inclusion. In that case the terms of the series are exactly its subnormal subgroups.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 233
+  last: 241
+references: []
+relations:
+- relation: specialises
+  target: grp.series.unique-composition-series
+  reason: Isolates the equivalence of (a) and (c) and identifies the terms of the unique series.
+requires:
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Identify the kind of chain claimed to be unique.
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Identify the subgroups being compared by inclusion in the chain criterion.

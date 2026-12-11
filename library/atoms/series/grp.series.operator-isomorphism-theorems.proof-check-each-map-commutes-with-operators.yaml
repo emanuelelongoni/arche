@@ -53,7 +53,8 @@ cited_uses:
 - atom: grp.series.butterfly-grid
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
     [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
-legacy_target: grp.series.operator-isomorphism-theorems
+proves: grp.series.operator-isomorphism-theorems
+scope_review: reconciled
 references:
 - grp.homs.butterfly
 - grp.homs.correspondence
@@ -69,3 +70,36 @@ annotations:
     [[grp.homs.correspondence]], [[grp.homs.butterfly]], [[grp.series.butterfly-grid]].'
   packaging:
   - Direct; each part is the ordinary theorem plus one check.
+requires:
+- atom: grp.series.operator-group
+  capability: interpret
+  reason: Use that each operator is an endomorphism and that equivariant homomorphisms commute with every specified
+    operator.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use preservation of products and inverses when checking closure of generated subgroups and well-definedness
+    of induced operators.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Move equality of representatives through each operator to define its action on the quotient.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Apply ordinary normality of kernels after checking the kernel is preserved by each operator.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the ordinary isomorphism as the underlying map and check that its defining rule is equivariant.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use the ordinary product, intersection and induced quotient map before checking admissibility and
+    equivariance.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Use the ordinary quotient-of-quotient map and verify commutation with each operator.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Restrict the ordinary subgroup correspondence to operator subgroups using preservation under images
+    and preimages.
+- atom: grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell
+  capability: apply
+  reason: Use the product and intersection identities to identify each wing factor with the body quotient by
+    an equivariant second isomorphism.

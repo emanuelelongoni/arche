@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
 - atom: grp.products.internal-direct-product-equivalents
   citation: '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
-legacy_target: grp.series.complete-normal-subgroup-is-a-direct-factor
+proves: grp.series.complete-normal-subgroup-is-a-direct-factor
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-intermediate
 - grp.homs.n-over-c
@@ -37,3 +38,17 @@ annotations:
   - '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Identify the centraliser of N as the kernel of the action of G by conjugation on the normal subgroup.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify the intersection of N with this centraliser as the trivial centre of N.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Use trivial intersection, normality and exhaustion to obtain the direct product and use commutation
+    to put any complement inside the centraliser.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: Use containment of the proposed complement in the centraliser to show the two subgroups coincide.

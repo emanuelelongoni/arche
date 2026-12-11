@@ -46,7 +46,8 @@ cited_uses:
   citation: '[[grp.series.minimal-normal-subgroups-commute]]; [[grp.series.minimal-normal-subgroup-exists]];
     [[grp.series.direct-factors-and-normality]]; [[grp.cosets.dedekind-law]]; [[grp.products.internal-direct-product]];
     [[grp.series.direct-factors-compose]].'
-legacy_target: grp.series.completely-reducible-groups
+proves: grp.series.finite-complete-reducibility-equivalences
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.products.internal-direct-product
@@ -62,3 +63,24 @@ annotations:
   - 'Two moves. To build a complement: take a normal subgroup that is as large as possible subject to
     meeting $N$ only in the identity, and show that a minimal normal subgroup outside $NK$ would enlarge
     it. To pass (ii) to a direct factor: cut a complement in $G$ down to $K$ with Dedekind''s law.'
+requires:
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Choose a minimal normal subgroup disjoint from the product and enlarge the proposed complement.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Assemble direct products from the verified normality, trivial intersections and product identities.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a nontrivial minimal normal subgroup for the induction.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Pass normality from each direct factor to the whole group, so the first factor is simple and the
+    second inherits the complement condition.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersect a direct complement decomposition of the whole group with the factor in which the induction
+    continues.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Combine the simple factor with the smaller group's simple factors.

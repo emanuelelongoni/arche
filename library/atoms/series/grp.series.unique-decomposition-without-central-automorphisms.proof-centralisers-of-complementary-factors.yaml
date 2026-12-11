@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.series.indecomposable-group
   citation: '[[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.cosets.dedekind-law]],
     [[grp.series.indecomposable-group]].'
-legacy_target: grp.series.unique-decomposition-without-central-automorphisms
+proves: grp.series.unique-remak-decomposition-of-centreless-group
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.products.internal-direct-product
@@ -51,3 +52,20 @@ annotations:
     [[grp.series.indecomposable-group]].'
   packaging:
   - Direct, with one short contradiction.
+requires:
+- atom: grp.cosets.centraliser
+  capability: interpret
+  reason: Read the subgroup defined by commuting with every element of the complement.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Use commuting projections and assemble the product of the two intersections.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Separate each Remak factor from the product of all others and recover elements from their coordinates.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: Eliminate a nontrivial direct complement in an indecomposable factor.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersect the product of the given factor and its complement with the Remak factor that contains
+    it.

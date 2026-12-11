@@ -44,7 +44,8 @@ cited_uses:
     (a). The argument never claims that $G_n$ satisfies Max-n or Min-n as a group: the chain conditions
     are applied to normal subgroups of $G$ only, which is why the claim that $G_n$ and $K_n$ are normal
     in $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
-legacy_target: grp.series.direct-decomposition-exists
+proves: grp.series.direct-decomposition-exists
+scope_review: reconciled
 references:
 - grp.series.chain-conditions
 - grp.series.direct-factors-compose
@@ -57,3 +58,16 @@ annotations:
     $G$ is needed. A normal subgroup of a group with Max-n need not have Max-n ([[grp.series.false-max-n-passes-to-normal-subgroups]]).'
   packaging:
   - Contradiction, with a sequence built by dependent choices.
+requires:
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Recognise when a subgroup splits into two nontrivial factors or is itself a decomposition into indecomposable
+    factors.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Combine decompositions and maintain that each retained factor and its growing complement multiply
+    directly to G.
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Contradict either normal subgroup chain condition with the corresponding strict sequence of retained
+    factors or complements.

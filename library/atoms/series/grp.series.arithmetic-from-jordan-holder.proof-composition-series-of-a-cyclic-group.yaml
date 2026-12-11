@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.series.order-from-factors
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.composition-series-exists]],
     [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
-legacy_target: grp.series.arithmetic-from-jordan-holder
+proves: grp.series.arithmetic-from-jordan-holder
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -57,3 +58,23 @@ annotations:
     [[grp.homs.simple-abelian]], [[grp.series.order-from-factors]], [[grp.series.jordan-holder]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Get some series of the finite cyclic group to obtain a prime factorisation of its order.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Read every simple cyclic factor as a cyclic group of prime order.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Read the integer n as the product of those prime factor orders.
+- atom: grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+  capability: apply
+  reason: Use the subgroup classification via division with remainder to construct a chain from each proposed
+    factorisation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the orders of the factors in each constructed chain from adjacent ratios.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Match isomorphic factors in both composition series and hence match the original primes with multiplicity.

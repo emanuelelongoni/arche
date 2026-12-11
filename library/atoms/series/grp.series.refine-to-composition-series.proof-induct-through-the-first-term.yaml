@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[x.grp.series.composition-series.13]], [[grp.series.splicing-series]], [[grp.series.composition-series]].'
 - atom: x.grp.series.composition-series.13
   citation: '[[x.grp.series.composition-series.13]], [[grp.series.splicing-series]], [[grp.series.composition-series]].'
-legacy_target: grp.series.refine-to-composition-series
+proves: grp.series.refine-to-composition-series
+scope_review: reconciled
 references:
 - grp.series.composition-series
 - grp.series.splicing-series
@@ -35,3 +36,19 @@ annotations:
   - '[[x.grp.series.composition-series.13]], [[grp.series.splicing-series]], [[grp.series.composition-series]].'
   packaging:
   - Strong induction on the length $n$ of a composition series, for all groups at once.
+requires:
+- atom: x.grp.series.composition-series.13.solution
+  capability: apply
+  reason: Use the independent calculation that cutting a composition series by a normal subgroup yields two
+    composition series whose lengths add to the original length.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Use that a nontrivial quotient has a positive-length series to decrease the induction parameter inside
+    the first normal step.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Lift the quotient composition series above the first normal step and attach the refined tail below
+    it.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Use a witnessing chain to put each subnormal subgroup into a series for the inherited-existence claim.

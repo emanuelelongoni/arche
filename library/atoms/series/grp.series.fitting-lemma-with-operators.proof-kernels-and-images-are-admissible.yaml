@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
 - atom: grp.series.operator-group
   citation: '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
-legacy_target: grp.series.fitting-lemma-with-operators
+proves: grp.series.fitting-lemma-with-operators
+scope_review: reconciled
 references:
 - grp.series.endomorphism-chains-stabilise
 - grp.series.fitting-lemma.proof-stabilise-then-split
@@ -30,3 +31,16 @@ annotations:
   - '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
   packaging:
   - Direct; the earlier proof is reread with "normal $W$-subgroup" for "normal subgroup" ([[tech.carry-over-by-analogy]]).
+requires:
+- atom: grp.series.operator-group
+  capability: interpret
+  reason: Use commutation with every operator to show each power of the endomorphism keeps its kernel and image
+    invariant.
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: Use normality and monotonicity of the two invariant sequences to find a common stable level under
+    the operator chain hypotheses.
+- atom: grp.series.fitting-lemma.proof-stabilise-then-split
+  capability: apply
+  reason: Reuse the splitting, restriction and uniqueness computations once the common stable level has been
+    established.

@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.operator-normal-subgroup-and-quotient]]
     (existence only), [[grp.cosets.normal-intersection-and-product]], [[grp.series.two-maximal-normal-subgroups]]
     (whose proof is repeated here), [[grp.series.refinement]].'
-legacy_target: grp.series.operator-jordan-holder
+proves: grp.series.operator-jordan-holder-equivalence
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups
@@ -64,3 +65,18 @@ annotations:
     (whose proof is repeated here), [[grp.series.refinement]].'
   packaging:
   - Strong induction on the length of one series, the statement quantified over all $W$-groups.
+requires:
+- atom: grp.series.operator-composition-series
+  capability: interpret
+  reason: Read operator equivalence as a factor matching to extend and compose in the induction.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Use the operator correspondence to identify the first maximal normal steps and the operator second
+    isomorphism to exchange the two top factors.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Know the product and intersection of the first steps are normal before checking operator invariance.
+- atom: grp.series.operator-composition-series-induced-by-normal-subgroup
+  capability: apply
+  reason: Obtain a composition series on the common intersection from the given series in the first maximal
+    normal operator subgroup.

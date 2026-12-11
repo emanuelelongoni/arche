@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.characteristic-in-normal
   citation: '[[grp.homs.characteristic-in-normal]].'
-legacy_target: grp.series.minimal-normal-is-characteristically-simple
+proves: grp.series.minimal-normal-is-characteristically-simple
+scope_review: reconciled
 references:
 - grp.homs.characteristic-in-normal
 - tech.pass-through-a-characteristic-subgroup
@@ -24,3 +25,7 @@ annotations:
   - '[[grp.homs.characteristic-in-normal]].'
   packaging:
   - Direct. The move is [[tech.pass-through-a-characteristic-subgroup]].
+requires:
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Show a characteristic subgroup of the minimal normal subgroup is itself normal in the ambient group.

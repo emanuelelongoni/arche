@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
 - atom: grp.series.splicing-series
   citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
-legacy_target: grp.series.series-with-factors-in-a-class
+proves: grp.series.series-with-factors-in-a-class
+scope_review: reconciled
 references:
 - grp.series.poly-x
 - grp.series.series-on-subgroups-and-quotients
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.poly-x
+  capability: interpret
+  reason: Read the property as existence of a subnormal series whose factors all lie in the specified isomorphism-closed
+    class.
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Identify induced factors with subgroups or quotients of the original factors, using the corresponding
+    closure assumption.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Lift and attach the two series in an extension so that every new factor comes from one of the original
+    two series.

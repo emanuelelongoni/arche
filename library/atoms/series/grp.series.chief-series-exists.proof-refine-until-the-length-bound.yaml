@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.series.order-from-factors]], [[grp.series.refinement]].'
 - atom: grp.series.refinement
   citation: '[[grp.series.order-from-factors]], [[grp.series.refinement]].'
-legacy_target: grp.series.chief-series-exists
+proves: grp.series.chief-series-exists
+scope_review: reconciled
 references:
 - grp.series.order-from-factors
 - grp.series.refinement
@@ -32,3 +33,15 @@ annotations:
   packaging:
   - Direct for part 1; part 2 chooses an extremal object ([[tech.choose-an-extremal-object]]) and argues
     by contradiction.
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Bound the length by multiplying the strict indices each of which is at least two.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Delete repeated terms of a proper normal refinement and retain each original term and at least one
+    new one.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Recognise an unrefinable normal series and use the lack of ambient normal intermediates to keep the
+    specified chief factor consecutive.

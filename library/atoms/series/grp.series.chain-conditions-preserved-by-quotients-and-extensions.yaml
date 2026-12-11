@@ -1,0 +1,26 @@
+id: grp.series.chain-conditions-preserved-by-quotients-and-extensions
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (closure of group chain conditions).** Let $N\trianglelefteq G$. The following hold for both the ascending and the descending condition.
+
+  1. The condition on all subgroups passes to subgroups and to $G/N$, and holds in $G$ if it holds in $N$ and $G/N$.
+  2. The condition on normal subgroups passes to $G/N$. It holds in $G$ if it holds for the normal subgroups of $G$ inside $N$ and for the normal subgroups of $G/N$. In particular it holds if it holds for the normal subgroups of $N$ and those of $G/N$.
+  3. The condition on subnormal subgroups passes to subnormal subgroups and to $G/N$, and holds in $G$ if it holds in $N$ and $G/N$.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 206
+  last: 210
+references: []
+relations:
+- relation: specialises
+  target: grp.series.chain-conditions-closure
+  reason: Isolates the closure statements established by comparing intersections and images in Parts 1 to 3.
+requires:
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Distinguish the three families of tested subgroups and the two directions of monotone chains.
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Identify the fixed normal subgroup used to pass between the group and its quotient.

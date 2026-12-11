@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.homs.second-isomorphism]], [[grp.homs.maximal-normal-subgroup]],
     and for 4 [[grp.homs.first-isomorphism]].'
-legacy_target: grp.series.two-maximal-normal-subgroups
+proves: grp.series.two-maximal-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.homs.first-isomorphism
@@ -47,3 +48,20 @@ annotations:
     and for 4 [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form the normal product and normal intersection of the two maximal normal subgroups.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Force the strictly larger normal product to be all of G and translate simplicity of each quotient
+    into maximal normality of the intersection.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient by either maximal normal subgroup with the opposite subgroup modulo the intersection.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Build the homomorphism on both quotient coordinates and recognise its kernel as the intersection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the intersection with the full product once all pairs are in the image.

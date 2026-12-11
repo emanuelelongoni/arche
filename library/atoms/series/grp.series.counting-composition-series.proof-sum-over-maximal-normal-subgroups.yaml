@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.series.length-additive
   citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.simple-abelian]], [[grp.order.product-of-coprime-lattices]],
     [[grp.series.length-additive]].'
-legacy_target: grp.series.counting-composition-series
+proves: grp.series.counting-composition-series
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.homs.simple-abelian
@@ -49,3 +50,22 @@ annotations:
     [[grp.series.length-additive]].'
   packaging:
   - Part 1 is a bijection; parts 2 and 3 are inductions (on $n$, on $l(A) + l(B)$) driven by part 1.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Translate a simple top factor into a choice of first maximal normal subgroup.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify the maximal normal subgroups of the elementary abelian group with its hyperplanes via quotient
+    order p.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Write subgroups of the coprime product as products so a maximal normal subgroup changes just one
+    coordinate.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: Check that the quotient by a product of normal subgroups is the product of the coordinate quotients.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Compute how each maximal normal step lowers composition length when applying the recurrence to coprime
+    products.

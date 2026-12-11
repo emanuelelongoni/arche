@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.series.refinement-of-normal-series
   citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
     [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
-legacy_target: grp.series.chief-jordan-holder
+proves: grp.series.chief-series-equivariant-factor-equivalence
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 - grp.series.butterfly-grid
@@ -58,3 +59,21 @@ annotations:
     [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
   packaging:
   - Direct. Step 1 is [[tech.slide-across-the-diamond]] with the action of $G$ carried along.
+requires:
+- atom: grp.series.perspective-factors
+  capability: interpret
+  reason: Identify the product and intersection presentations in which the map on coset representatives can
+    be compared.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use the subgroup-induced isomorphism on representatives and check it commutes with ambient conjugation.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: Compare each transposed pair of cell factors by its perspective central quotient.
+- atom: grp.series.refinement-of-normal-series
+  capability: apply
+  reason: Know that the grid terms are normal in G so the factor actions and equivariant isomorphisms are defined.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Force a single nontrivial step in each original chief interval and use transposed matches to identify
+    the original factors.

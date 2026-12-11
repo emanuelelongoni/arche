@@ -65,7 +65,8 @@ cited_uses:
 - atom: grp.series.sum-of-endomorphisms
   citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
-legacy_target: grp.series.central-automorphism
+proves: grp.series.central-automorphism
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.homs.first-isomorphism
@@ -79,3 +80,25 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Translate centrality of the correction term into commutation with every group element.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Add the identity and the centre-valued homomorphism to obtain an endomorphism.
+- atom: grp.homs.inner-automorphisms
+  capability: interpret
+  reason: Identify the conjugations whose centraliser is the central automorphism group.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: Show that the automorphisms commuting with all inner automorphisms form a subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Translate the computed kernel into the injectivity criterion.
+- atom: grp.series.fitting-lemma
+  capability: apply
+  reason: Use injectivity to remove the kernel factor in the decomposition for a sufficiently high power.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image of the centre-valued map with an abelian quotient.

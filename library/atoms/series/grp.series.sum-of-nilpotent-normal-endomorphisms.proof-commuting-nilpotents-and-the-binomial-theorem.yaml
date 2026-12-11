@@ -46,7 +46,8 @@ cited_uses:
 - atom: grp.series.sum-of-endomorphisms
   citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
     [[grp.series.normal-endomorphism-properties]], part 1.'
-legacy_target: grp.series.sum-of-nilpotent-normal-endomorphisms
+proves: grp.series.sum-of-nilpotent-normal-endomorphisms
+scope_review: reconciled
 references:
 - grp.series.indecomposable-normal-endomorphisms
 - grp.series.normal-endomorphism
@@ -62,3 +63,17 @@ annotations:
     in $W_m$ with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i}
     a^i b^{m-i}$", but the proof needs only that every term vanishes, and so never has to ask whether
     a repeated term such as $a \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'
+requires:
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Make the defined sum normal and use distributivity over composition in the normalisation and commutation
+    steps.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: apply
+  reason: Apply the nilpotent or invertible dichotomy to the sum and to the noninjective normalised summands.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Keep the inverse of the hypothetical automorphism and the normalised summands normal.
+- atom: grp.series.normal-endomorphism
+  capability: interpret
+  reason: Use vanishing of a sufficiently high power of a nilpotent summand in every term of the expansion.

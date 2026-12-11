@@ -1,0 +1,22 @@
+id: grp.series.finite-normal-series-refine-to-chief-series
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a finite normal series refines to a chief series).** Every normal series without repeated terms of a finite group has a refinement that is a chief series. In particular every finite group has a chief series.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 223
+  last: 226
+references: []
+relations:
+- relation: specialises
+  target: grp.series.chief-series-exists
+  reason: Isolates the existence and refinement result in Part 2.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Read a normal series as a chain of subgroups all normal in the ambient group.
+- atom: grp.series.chief-series
+  capability: interpret
+  reason: Read the refinement goal as attaining a series with no proper normal refinement.

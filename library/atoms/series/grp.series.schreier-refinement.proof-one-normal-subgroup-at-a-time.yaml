@@ -76,7 +76,8 @@ cited_uses:
   citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]],
     [[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.series.refinement]], [[x.grp.series.series-and-refinements.12]];
     for part 2, the deletion of repeated terms in [[grp.series.schreier-refinement.proof-butterfly-grid]].'
-legacy_target: grp.series.schreier-refinement
+proves: grp.series.schreier-refinement
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-is-subgroup
@@ -98,3 +99,28 @@ relations:
   target: x.grp.series.series-and-refinements.12
   reason: The first step of each segment of the refined series is the subgroup L_i of that exercise, with
     the isomorphism of its part (c).
+requires:
+- atom: grp.series.series-on-subgroups-and-quotients
+  capability: apply
+  reason: Form the induced chains in the first proper ambient step and in the quotient by it for the induction.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form the first inserted subgroup as a normal product inside the current term.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Identify the first factor kernel and the intersection used for each later lifted factor.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the first factor in each block with its counterpart above the first normal step.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Match the later factors of each block with the factors of the refined chain inside the first normal
+    step.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Check increasing positions of original terms and match the positions of the quotient factors and
+    the inductive factors.
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Identify repeated terms with trivial factors so their matched positions can be deleted in the repetition-free
+    case.

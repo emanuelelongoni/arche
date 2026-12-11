@@ -22,7 +22,8 @@ source:
 cited_uses:
 - atom: grp.homs.maximal-normal-subgroup
   citation: '[[grp.homs.maximal-normal-subgroup]] (only for "$G/M$ is simple").'
-legacy_target: grp.series.maximal-normal-subgroup
+proves: grp.series.maximal-normal-subgroup
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.order.maximal-normal-subgroup-exists
@@ -32,3 +33,7 @@ annotations:
   - '[[grp.homs.maximal-normal-subgroup]] (only for "$G/M$ is simple").'
   packaging:
   - 'Direct: an extremal choice, then a contradiction with it.'
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Use the proper normal subgroup maximal by inclusion to obtain a simple quotient.

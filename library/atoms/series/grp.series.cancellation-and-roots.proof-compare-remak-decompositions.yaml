@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.series.krull-remak-schmidt
   citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
     [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.series.cancellation-and-roots
+proves: grp.series.cancellation-and-roots
+scope_review: reconciled
 references:
 - grp.products.internal-product-of-many
 - grp.series.chain-conditions-closure
@@ -50,3 +51,19 @@ annotations:
     [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
   packaging:
   - Direct, from the main theorem.
+requires:
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: Obtain Remak decompositions from Max-n to define the multiplicities.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: Make the multiplicity of each isomorphism type independent of the chosen decomposition.
+- atom: grp.series.chain-conditions-preserved-by-quotients-and-extensions
+  capability: apply
+  reason: Verify the product still satisfies both chain conditions so its multiplicities are defined.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Combine Remak decompositions of the two direct factors into one for their product.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Identify products with the same factor types and multiplicities using coordinate isomorphisms.

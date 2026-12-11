@@ -60,7 +60,8 @@ cited_uses:
     [[grp.series.order-from-factors]]; [[grp.series.chief-factor-structure]]; [[grp.series.chief-jordan-holder]];
     [[grp.series.direct-factors-and-normality]]; [[grp.series.composition-factors-of-products]]. The Krull–Remak–Schmidt
     theorem is not used.'
-legacy_target: grp.series.length-inequalities
+proves: grp.series.length-inequalities
+scope_review: reconciled
 references:
 - grp.pgroups.centre-nontrivial
 - grp.series.chief-factor-structure
@@ -79,3 +80,33 @@ annotations:
   - A direct decomposition gives a normal series; a normal series refines to a chief series; a chief series
     refines to a composition series; and a composition series has factors of order at least $2$. Each
     inequality is one refinement, and each case of equality says that the refinement added nothing.
+requires:
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Turn each subnormal inclusion into a finite normal-step chain inside the preceding subgroup.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Refine the concatenated chain to composition length and characterise equality.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Compare the product of the orders of the composition factors with two to the composition length.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Show a nontrivial simple finite p-group is abelian via its centre.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Deduce that a simple group of prime power order has order equal to that prime.
+- atom: grp.series.chief-factor-structure
+  capability: apply
+  reason: Compute composition length as the sum of the numbers of simple constituents of the chief factors.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Use the common chief length and the factor matching to test the simple-factor equality on any chief
+    series.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Show that the minimal normal term at the end of the chief series is simple because it is a direct
+    factor.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: Compute the composition length of a direct product of simple groups.

@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.homs.maximal-normal-subgroup
   citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
-legacy_target: grp.series.minimal-normal-subgroup
+proves: grp.series.finite-minimal-normal-simple-power
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.homs.first-isomorphism
@@ -46,3 +47,22 @@ annotations:
   - '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
   packaging:
   - Choice of an extremal object (a shortest list), with induction on $j$ in Step 4.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Choose a maximal normal subgroup with simple quotient and force products strictly above each conjugate
+    to equal N.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form normal products with successive intersections when proving the product projection is onto.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Transport the maximal normal subgroup and its quotient by each ambient conjugation restricted to
+    N.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Assemble successive quotient coordinates into the map with kernel their intersection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the surjection onto the product and its trivial kernel to obtain the direct power of the simple
+    quotient.

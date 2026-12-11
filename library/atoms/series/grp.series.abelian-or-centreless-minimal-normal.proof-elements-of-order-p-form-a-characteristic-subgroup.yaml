@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.homs.centre-characteristic]], [[grp.homs.characteristic-in-normal]], [[grp.solvable.abelian-minimal-normal-prime-exponent]],
     [[grp.solvable.minimal-normal-irreducible-action]], [[grp.series.minimal-normal-subgroup]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
     [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.series.abelian-or-centreless-minimal-normal
+proves: grp.series.abelian-or-centreless-minimal-normal
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.homs.centre-characteristic
@@ -72,3 +73,29 @@ annotations:
     [[grp.series.direct-factors-and-normality]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: grp.homs.centre-is-characteristic
+  capability: apply
+  reason: Use characteristicity of the centre and minimality to separate the full-centre and trivial-centre
+    cases.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make the centre and the characteristic subgroup of p-torsion normal in the ambient group.
+- atom: grp.solvable.abelian-minimal-normal-prime-exponent
+  capability: apply
+  reason: Identify the abelian minimal normal subgroup as elementary abelian by choosing a nontrivial element
+    of prime order.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: Translate invariant subspaces in the abelian case to normal subgroups of the ambient group.
+- atom: grp.series.finite-minimal-normal-simple-power
+  capability: apply
+  reason: Obtain a direct product of isomorphic simple groups for the centreless case.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Use coordinatewise centres to exclude abelian factors in any competing decomposition of the centreless
+    group.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Identify and uniquely recover the minimal factors and use their automorphism permutability to show
+    that the product of one ambient conjugacy orbit is normal.

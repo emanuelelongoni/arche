@@ -1,0 +1,23 @@
+id: grp.series.max-normal-implies-hopfian
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (Max-n implies the Hopfian property).** If the normal subgroups of $G$ satisfy the ascending chain condition, then every surjective endomorphism of $G$ is injective.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 233
+  last: 235
+references: []
+relations:
+- relation: specialises
+  target: grp.series.endomorphisms-under-chain-conditions
+  reason: Isolates injectivity of surjective endomorphisms under the ascending normal subgroup condition in
+    Part 1.
+requires:
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Read Max-n as the ascending chain condition on normal subgroups.
+- atom: grp.homs.automorphism-group
+  capability: interpret
+  reason: Distinguish endomorphisms from the bijective endomorphisms they become under the conclusion.

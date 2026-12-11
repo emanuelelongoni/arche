@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.order.multiset
   citation: '[[grp.order.multiset]]; the count of $n$-element subsets of a finite set.'
-legacy_target: grp.order.multiset-as-orbit
+proves: grp.order.multiset-as-orbit
+scope_review: reconciled
 references:
 - grp.order.multiset
 annotations:
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.order.multiset]]; the count of $n$-element subsets of a finite set.'
   packaging:
   - Direct; a normal form for each orbit, then a shift bijection for the count.
+requires:
+- atom: grp.order.multiset
+  capability: apply
+  reason: Identical multiplicities give the same possible sorted tuple.
+- atom: grp.order.family
+  capability: apply
+  reason: A finite tuple has a finite support, so ordering its values requires only a finite arrangement.

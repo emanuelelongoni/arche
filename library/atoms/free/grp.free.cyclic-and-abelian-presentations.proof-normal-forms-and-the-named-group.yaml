@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]],
     [[grp.products.direct-product]].'
-legacy_target: grp.free.cyclic-and-abelian-presentations
+proves: grp.free.cyclic-and-abelian-presentations
+scope_review: reconciled
 references:
 - grp.free.eg-z-squared
 - grp.free.free-group-small-rank
@@ -43,3 +44,19 @@ annotations:
   - '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]], [[grp.products.direct-product]].'
   packaging:
   - 'Direct, four times: an upper bound by normal forms and a model.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Use inverse cancellations, cyclic relators and commuting relations to rewrite every word in
+    fixed generator order.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Use the order of the generator to distinguish the residues and use integer powers in infinite
+    rank one.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Distinguish the ordered exponent pairs by their independent coordinates in the two product models.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Use the distinct word values in each named group and the earlier normal forms to establish the
+    four isomorphisms.

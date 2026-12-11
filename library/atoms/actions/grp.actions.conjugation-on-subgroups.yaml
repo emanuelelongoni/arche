@@ -22,3 +22,10 @@ relations:
   target: grp.actions.stabilisers-conjugate
   reason: N_G(aHa^{-1}) = a N_G(H) a^{-1} is the statement G_{a.x} = a G_x a^{-1} for the point x = H
     of the action on subgroups.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The theorem uses the induced action on the set of subgroups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Conjugation supplies the permutation attached to each element.

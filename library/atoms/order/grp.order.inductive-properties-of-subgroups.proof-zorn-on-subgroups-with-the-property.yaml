@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
 - atom: grp.order.zorn-for-set-families
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
-legacy_target: grp.order.inductive-properties-of-subgroups
+proves: grp.order.inductive-properties-of-subgroups
+scope_review: reconciled
 references:
 - grp.order.union-of-chain-of-subgroups
 - grp.order.zorn-for-set-families
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]].'
   packaging:
   - Direct ([[tech.take-a-maximal-object-by-zorn]]).
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: Subgroup status and the stated abelian and prime-power-order properties pass to the union.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Each subgroup in a family closed under chain unions lies in a maximal member.

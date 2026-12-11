@@ -46,7 +46,8 @@ cited_uses:
 - atom: tech.define-on-generators-and-check-relations
   citation: '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
     Technique: [[tech.define-on-generators-and-check-relations]].'
-legacy_target: grp.free.finitely-presented-on-any-generators
+proves: grp.free.finitely-presented-on-any-generators
+scope_review: reconciled
 references:
 - grp.free.consequence-of-relations
 - grp.free.presentation-is-largest-model
@@ -59,3 +60,18 @@ annotations:
     Technique: [[tech.define-on-generators-and-check-relations]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Find the finite set of relators occurring in a consequence expressing each relator or generator
+    translation.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Construct the comparison homomorphisms from the two compatible presentations.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify the composite with the original presentation isomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use surjectivity of the intermediate comparison and injectivity of the composite to eliminate
+    the kernel.

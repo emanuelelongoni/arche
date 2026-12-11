@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.free.reduction-order
   citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
     language of walks.'
-legacy_target: grp.free.tree-of-reduced-words
+proves: grp.free.tree-of-reduced-words
+scope_review: reconciled
 references:
 - grp.free.cayley-graph
 - grp.free.reduced-product-length
@@ -49,3 +50,18 @@ annotations:
   packaging:
   - 'Statement 1: direct for connectedness; for the absence of cycles, a contradiction from a vertex of
     greatest length. Statements 2 and 3: direct, the second by induction on $i$.'
+requires:
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Use the additive length of concatenation and read the unique prefix obtained by removing the
+    last letter.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Read each next edge through the possible cancellation at the end of the current word.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Identify the endpoints of the successive walk with the unique reduced forms of the prefixes.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Compare the original and reduced lengths for the characterization of a walk that always moves
+    away from the root.

@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.order.order-isomorphism
   citation: '[[grp.order.lattice]], [[grp.order.false-supremum-independent-of-ambient]], [[grp.order.order-isomorphism]],
     [[grp.order.isomorphism-invariants]].'
-legacy_target: grp.order.sublattice-and-homomorphism
+proves: grp.order.sublattice-and-homomorphism
+scope_review: reconciled
 references:
 - grp.order.false-supremum-independent-of-ambient
 - grp.order.isomorphism-invariants
@@ -43,3 +44,13 @@ annotations:
     [[grp.order.isomorphism-invariants]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: The order is expressed as a meet or join identity and determines the lattice operations.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The inverse of a bijective lattice homomorphism preserves order once it preserves the operations.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: An order isomorphism preserves the least upper bounds and greatest lower bounds of pairs.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
 - atom: grp.order.isomorphism-invariants
   citation: '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
-legacy_target: grp.order.correspondence-lattice-isomorphism
+proves: grp.order.correspondence-lattice-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.order.false-supremum-independent-of-ambient
@@ -33,3 +34,20 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: Meets and joins of a nonempty family containing N remain in the interval above N.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A subgroup containing the kernel is the full preimage of its image, and all subgroups of the
+    quotient arise this way.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: The quotient correspondence preserves arbitrary meets and joins because it is an order isomorphism.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Equality of the two cosets is tested by whether the difference lies in the relevant subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The correspondence transports conjugation in both directions, so it matches normality.

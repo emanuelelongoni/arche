@@ -1,0 +1,21 @@
+id: grp.linear.rank-nullity.proof-extend-a-kernel-basis
+kind: proof
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/series/plan.yaml
+body: Take a basis of the kernel and extend it to a basis of V by vectors u₁,…,uᵣ. Every image is a linear
+  combination of the Tuᵢ, since the kernel basis maps to zero. If a combination of the Tuᵢ is zero, the
+  corresponding combination of the uᵢ lies in the span of the kernel basis. Independence of the extended
+  basis makes all its coefficients zero. Thus the Tuᵢ form a basis of the image. Counting the two parts
+  of the basis of V gives the formula.
+references: []
+proves: grp.linear.rank-nullity
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend a basis of the kernel to a basis of the domain.
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: apply
+  reason: Counting these basis vectors computes the corresponding dimensions.
+scope_review: reconciled

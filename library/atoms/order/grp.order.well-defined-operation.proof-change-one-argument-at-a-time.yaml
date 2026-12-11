@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.order.well-defined-map
   citation: '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description
     of a map as a total single-valued relation), [[grp.foundations.group]].'
-legacy_target: grp.order.well-defined-operation
+proves: grp.order.well-defined-operation
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.order.classes-equal-or-disjoint
@@ -41,3 +42,14 @@ annotations:
     a map as a total single-valued relation), [[grp.foundations.group]].'
   packaging:
   - Direct; a cycle of implications.
+requires:
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Representatives of the same class are equivalent and products determine the same class under
+    compatibility.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The total single-valued graph argument gives a unique operation on pairs of classes.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The group laws for classes follow from the corresponding laws on representatives.

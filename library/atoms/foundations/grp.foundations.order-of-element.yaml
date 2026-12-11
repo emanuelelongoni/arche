@@ -28,3 +28,7 @@ relations:
   target: grp.foundations.laws-of-exponents
   reason: The criterion g^k = e iff |g| divides k writes k = qn + r and computes g^k = (g^n)^q g^r, which
     uses a^m a^n = a^(m+n) and (a^m)^n = a^(mn) for integer exponents.
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Order is determined by the positive powers of the element equal to the identity.

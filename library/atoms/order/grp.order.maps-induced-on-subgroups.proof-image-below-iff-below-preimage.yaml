@@ -50,7 +50,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]],
     [[grp.homs.inverse-of-isomorphism]], [[grp.homs.conjugation-automorphism]], [[grp.order.image-and-preimage]],
     [[grp.order.order-isomorphism]].'
-legacy_target: grp.order.maps-induced-on-subgroups
+proves: grp.order.maps-induced-on-subgroups
+scope_review: reconciled
 references:
 - grp.homs.conjugation-automorphism
 - grp.homs.homomorphism
@@ -68,3 +69,22 @@ annotations:
     [[grp.order.order-isomorphism]].'
   packaging:
   - Direct; monotonicity is deduced from statement 1, not checked element by element.
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: An image of a subgroup is a subgroup.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: A preimage of a subgroup is a subgroup.
+- atom: grp.order.image-and-preimage
+  capability: apply
+  reason: The image is contained in a set exactly when the original set is contained in its preimage.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The inverse homomorphism gives the inverse of the induced image map for a group isomorphism.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Mutually inverse order-preserving maps identify the two subgroup posets.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation acts by group automorphisms, and hence by automorphisms on the subgroup poset.

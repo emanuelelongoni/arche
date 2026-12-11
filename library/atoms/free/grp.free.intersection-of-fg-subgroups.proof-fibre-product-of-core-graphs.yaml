@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
     statement 4.'
-legacy_target: grp.free.intersection-of-fg-subgroups
+proves: grp.free.intersection-of-fg-subgroups
+scope_review: reconciled
 references:
 - grp.free.basis-from-spanning-tree
 - grp.free.core-graph
@@ -40,3 +41,16 @@ annotations:
   packaging:
   - Direct. Only one proof is given. The usual proofs of this theorem without graphs work with double
     cosets and Schreier transversals and are longer; the lesson does not give one.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Use the definition of a folded graph when forming paired steps in the product.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Test each possible group element by its reduced word in both graphs simultaneously.
+- atom: grp.free.core-graph
+  capability: apply
+  reason: Choose finite folded graph models of the two finitely generated subgroups.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: Read off a finite free basis and its rank in the component of the base pair.

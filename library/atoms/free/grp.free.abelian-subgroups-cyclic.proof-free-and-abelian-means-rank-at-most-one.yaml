@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.free.rank
   citation: '[[grp.free.nielsen-schreier]]; [[grp.free.rank]]; [[grp.free.free-group-small-rank]]; [[grp.free.maps-between-free-groups]];
     [[grp.free.free-group-needs-rank-generators]].'
-legacy_target: grp.free.abelian-subgroups-cyclic
+proves: grp.free.abelian-subgroups-cyclic
+scope_review: reconciled
 references:
 - grp.free.free-group-needs-rank-generators
 - grp.free.free-group-small-rank
@@ -43,3 +44,16 @@ annotations:
     [[grp.free.free-group-needs-rank-generators]].'
   packaging:
   - Direct, with a contradiction for the upper bound on the rank.
+requires:
+- atom: grp.free.nielsen-schreier
+  capability: apply
+  reason: Use freeness of each subgroup under consideration.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: Identify the free groups of ranks zero and one and the nonabelian groups of higher rank.
+- atom: grp.free.maps-between-free-groups
+  capability: apply
+  reason: Map a free group with at least three basis elements onto the free group of rank three.
+- atom: grp.free.free-group-needs-rank-generators
+  capability: apply
+  reason: Exclude a two-element generating set for the free group of rank three.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
-legacy_target: grp.classification.order-4
+proves: grp.classification.order-4
+scope_review: reconciled
 references:
 - grp.classification.largest-order-dichotomy
 - grp.cosets.lagrange
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
   packaging:
   - Direct, by cases on the largest order.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict the largest element order to two or four.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: Identify the cyclic case and prove the other case is abelian of exponent two.
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Recognise the forced multiplication table as that of the Klein four group.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Distinguish the two groups by the existence of an element of order four.

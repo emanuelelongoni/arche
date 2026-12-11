@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.coset]],
     [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.classification.largest-order-dichotomy
+proves: grp.classification.largest-order-dichotomy
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index-two-normal
@@ -59,3 +60,23 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct, in three parts; the count in part 2 is an induction on the number of doubling steps.
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identify the group when an element has the full group order.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Deduce abelianness when the largest order is two.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Double the order by adding a disjoint coset and locate the square of a representative in the index-two
+    subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Translate the order of the cyclic subgroup into its index.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Ensure conjugation by an outside representative preserves that cyclic subgroup.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Turn triviality of a power of the generator into the required congruence.

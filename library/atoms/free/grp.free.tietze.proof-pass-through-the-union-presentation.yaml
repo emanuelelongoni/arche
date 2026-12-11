@@ -64,7 +64,8 @@ cited_uses:
   citation: '[[grp.free.tietze-transformations]], [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]]
     (statement 4, only when $X \cap Y \ne \emptyset$), [[grp.free.presentation-is-largest-model]] (the
     $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
-legacy_target: grp.free.tietze
+proves: grp.free.tietze
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.generator-elimination
@@ -79,3 +80,20 @@ annotations:
     $\bar x$ generate), [[grp.foundations.check-on-generators]]. Technique: [[tech.change-the-presentation]].'
   packaging:
   - Direct and constructive, given $\theta$.
+requires:
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Add each new generator and redundant relator and reverse the moves on the other side.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Track the composite isomorphism on the generators at every stage.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use generation in both presentations to choose words representing the images and preimages of
+    all named symbols.
+- atom: grp.free.finite-generator-elimination-by-tietze-moves
+  capability: apply
+  reason: Rename the overlapping generators to obtain disjoint generating alphabets by finitely many moves.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify the composite move isomorphism with the prescribed isomorphism on all the generators.

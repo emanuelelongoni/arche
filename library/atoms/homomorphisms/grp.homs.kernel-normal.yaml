@@ -28,3 +28,10 @@ relations:
   target: grp.cosets.normal-subgroup
   reason: 'The theorem adds one more description to the list of equivalent descriptions of a normal subgroup:
     a subgroup of G is normal exactly when it is the kernel of a homomorphism defined on G.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel is the inverse image of the identity under a group homomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion characterises normal subgroups.

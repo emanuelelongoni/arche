@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
-legacy_target: grp.order.maximal-and-greatest
+proves: grp.order.maximal-and-greatest
+scope_review: reconciled
 references:
 - grp.order.extremal-elements
 - grp.order.poset
@@ -35,3 +36,11 @@ annotations:
   - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
   packaging:
   - Direct, each statement separately; statement 4 by passing to the dual.
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Greatest and maximal elements satisfy the indicated inequalities, which reverse in the dual.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry identifies elements that lie below each other, and totality makes each comparison
+    possible.

@@ -17,3 +17,10 @@ relations:
   target: grp.actions.n-factorial
   reason: For n = 2 part 3 says that the index of the core in H divides 1! = 1, so H equals its core and
     is normal; this holds for infinite groups too.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis counts two cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion identifies the subgroup as normal.

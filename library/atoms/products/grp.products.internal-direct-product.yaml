@@ -29,3 +29,10 @@ relations:
   target: grp.products.internal-semidirect-product
   reason: An internal semidirect product N ⋊ H in which the complement H is also normal is the internal
     direct product of N and H, and then the conjugation action is trivial (Exercise 3).
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The multiplication map is compared with the external direct product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The internal criterion refers to normal factors.

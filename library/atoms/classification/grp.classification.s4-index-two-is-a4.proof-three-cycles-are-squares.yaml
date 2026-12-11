@@ -40,3 +40,16 @@ annotations:
   packaging:
   - Direct.
 proves: grp.classification.s4-index-two-is-a4
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make each order-twelve subgroup normal in S_4.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Place every square in the kernel of the quotient map to the order-two group.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Identify the eight three-cycles as even permutations in A_4.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Force the intersection containing nine elements to have full order twelve.

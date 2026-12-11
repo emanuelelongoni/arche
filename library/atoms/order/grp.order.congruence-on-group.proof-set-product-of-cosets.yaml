@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.order.well-defined-operation
   citation: '[[grp.order.equivalence-from-subset]], [[grp.order.well-defined-operation]], [[grp.cosets.coset]],
     [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.group]].'
-legacy_target: grp.order.congruence-on-group
+proves: grp.order.congruence-on-group
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.normal-subgroup
@@ -59,3 +60,19 @@ annotations:
     [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.group]].'
   packaging:
   - Direct, in two halves, each by computing with subsets.
+requires:
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Compatibility means each set product of two classes lies in a single class.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The identity class contains the identity and is closed under products and inverses.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Equality of left and right translates of the identity class characterises normality.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: The classes of the relation defined by a normal subgroup are its cosets.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: For a normal subgroup the set product of cosets is their quotient group product.

@@ -1,0 +1,34 @@
+id: grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting.proof-count-order-three-elements
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  Let $G$ have order $12 = 2^2 \cdot 3$. Its Sylow $3$-subgroups are its subgroups of order $3$ and its Sylow $2$-subgroups are its subgroups of order $4$; both kinds exist ([[grp.sylow.existence]]).
+
+  *Step 1: $n_3$ is $1$ or $4$.* By [[grp.sylow.counting]], $n_3$ divides $4$ and $n_3 \equiv 1 \pmod 3$. The divisors of $4$ are $1, 2, 4$, and $2 \not\equiv 1 \pmod 3$. So $n_3 \in \lbrace 1, 4 \rbrace$, and exactly one of the two cases holds. If $n_3 = 1$, the one subgroup of order $3$ is normal ([[grp.sylow.normal-iff-unique]]). That is case 1 of the theorem. From here on suppose $n_3 = 4$.
+
+  *Step 2: counting elements.* Two different subgroups of order $3$ meet in a subgroup whose order divides $3$ and is not $3$, so they share only $e$ ([[grp.cosets.lagrange]]). Each has two elements of order $3$, so the four subgroups hold $4 \times 2 = 8$ elements of order $3$, and every element of order $3$ is among them, since it generates a subgroup of order $3$. Let $V$ be the set of the other $12 - 8 = 4$ elements. A Sylow $2$-subgroup has order $4$ and contains no element of order $3$, so it is a subset of $V$ with $4$ elements: it is $V$. So $V$ is a subgroup, it is the only Sylow $2$-subgroup, and it is normal ([[grp.sylow.normal-iff-unique]]). $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 316
+  last: 320
+proves: grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting
+scope_review: reconciled
+references:
+- grp.cosets.lagrange
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Use the divisor and congruence conditions to reduce to one or four Sylow three-subgroups.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Supply a Sylow two-subgroup whose elements must be among the four remaining ones.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Count eight elements of order three in the four disjoint-off-identity Sylow three-subgroups.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Conclude normality in either uniqueness case.

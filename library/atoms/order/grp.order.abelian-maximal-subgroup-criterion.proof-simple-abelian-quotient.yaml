@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.order.basis-exists
   citation: '[[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
     [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.order.basis-exists]].'
-legacy_target: grp.order.abelian-maximal-subgroup-criterion
+proves: grp.order.abelian-maximal-subgroup-criterion
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -60,3 +61,26 @@ annotations:
   packaging:
   - 'Direct, in both directions. Techniques: [[tech.lift-from-a-quotient]] (from $G/M$, and from a subspace
     of $G/pG$, back to $G$) and [[tech.do-linear-algebra-over-fp]].'
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A proper factor of a composite cyclic group order would give a nontrivial proper cyclic subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Every subgroup of an abelian group is normal and defines an abelian quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Maximality is equivalent to the absence of nontrivial proper subgroups in the quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In a quotient of prime order p, the p-fold multiple of every element is zero.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Prime index prevents strict containment on both sides of any intermediate subgroup.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extending a nonzero vector to a basis of G/pG gives an additive coefficient map onto the prime
+    field.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the resulting homomorphism has index p.

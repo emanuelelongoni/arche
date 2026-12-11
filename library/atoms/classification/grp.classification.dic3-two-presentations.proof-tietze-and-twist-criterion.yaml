@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
 - atom: grp.free.tietze
   citation: '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
-legacy_target: grp.classification.dic3-two-presentations
+proves: grp.classification.dic3-two-presentations
+scope_review: reconciled
 references:
 - grp.classification.twist-determines-the-group
 - grp.free.metacyclic-by-generators
@@ -45,3 +46,15 @@ annotations:
   - '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
   packaging:
   - Direct; a chain of equivalent presentations, then a computation in a normal form.
+requires:
+- atom: grp.free.tietze
+  capability: apply
+  reason: Add and remove generators and implied relations while preserving the presented group and tracking
+    the stated substitutions.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: Get the order and distinct normal forms in the second presentation once the twist satisfies the modular
+    condition.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Compute products in the second presentation to determine its involutions and centre.

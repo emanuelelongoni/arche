@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
 - atom: grp.free.free-group-acts-freely-on-its-tree
   citation: '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
-legacy_target: grp.free.nielsen-schreier
+proves: grp.free.nielsen-schreier
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.free-action-implies-free
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.free.free-group-acts-freely-on-its-tree]]; [[grp.free.free-action-implies-free]]; [[grp.free.basis-criterion]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Move from an arbitrary free group to the reduced-word model and transport a free basis back.
+- atom: grp.free.free-group-acts-freely-on-its-tree
+  capability: apply
+  reason: Restrict the left action of the free group to the subgroup in the reduced-word model.
+- atom: grp.free.free-action-implies-free
+  capability: apply
+  reason: Obtain a free basis of the subgroup from its free tree action.

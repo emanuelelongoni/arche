@@ -1,0 +1,30 @@
+id: grp.permutations.false-an-simple-iff-n-at-least-5.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $n = 3$. The group $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has order $3$. The order of a subgroup divides $3$ ([[grp.cosets.lagrange]]), so the only subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$, and $A_3$ is not trivial. So $A_3$ is simple ([[grp.homs.simple-group]]) although $3 < 5$.
+
+  *The correct statement.* $A_n$ is simple exactly when $n = 3$ or $n \ge 5$. For $n = 1$ and $n = 2$ the group $A_n$ is trivial, and the trivial group is not simple. $A_4$ is not simple ([[grp.permutations.false-a4-is-simple]]). For $n \ge 5$ the group $A_n$ is simple ([[grp.permutations.an-simple]]). The two kinds differ: $A_3$ is abelian, a cyclic group of prime order ([[grp.homs.simple-abelian]]), while $A_n$ for $n \ge 5$ is not abelian.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 582
+  last: 582
+refutes: grp.permutations.false-an-simple-iff-n-at-least-5
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup of A_3 divides 3, which leaves only the two trivial candidates.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The witness must be non-trivial with no normal subgroups besides the trivial one and itself.
+references:
+- grp.cosets.lagrange
+- grp.homs.simple-abelian
+- grp.homs.simple-group
+- grp.permutations.an-simple
+- grp.permutations.false-a4-is-simple
+lean:
+  path: lean/Arche/Lessons/Permutations/AlternatingSimple.lean
+  declaration: Arche.Lessons.Permutations.AlternatingSimple.simpleAtThree
+  scope: Checks that the alternating group on three points is simple, using its prime order.

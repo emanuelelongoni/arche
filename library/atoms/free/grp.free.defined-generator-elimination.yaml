@@ -1,0 +1,24 @@
+id: grp.free.defined-generator-elimination
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $x\in X$ and let $w$ be a word in $X\setminus\{x\}$. If $x^{-1}w$ is a relator of $P=\langle X\mid R\rangle$, then removing that relator and replacing $x$ by $w$ in every other relator presents an isomorphic group on $X\setminus\{x\}$. The isomorphism sends $x$ to $w$ and fixes the other generators. If a relator has the form $ux^\varepsilon v$ with $u,v$ omitting $x$, one may first replace it by $x^{-1}w$ with $w=u^{-1}v^{-1}$ for $\varepsilon=1$ and $w=vu$ for $\varepsilon=-1$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 171
+  last: 184
+references:
+- grp.free.presentation
+- grp.free.word
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The same named generators are used to compare both presentations.
+- atom: grp.free.word
+  capability: read
+  reason: The eliminated generator is replaced by a word in the remaining symbols.
+relations:
+- relation: specialises
+  target: grp.free.generator-elimination
+  reason: This isolates elimination and the single-occurrence reduction for arbitrary relator sets.

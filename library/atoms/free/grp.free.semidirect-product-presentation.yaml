@@ -1,0 +1,25 @@
+id: grp.free.semidirect-product-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $G=\langle X\mid R\rangle$, $H=\langle Y\mid S\rangle$ with $X,Y$ disjoint, and let $\varphi:H\to\operatorname{Aut}(G)$ be an action. If $w_{x,y}$ is an $X$-word representing $\varphi_y(x)$, then $\langle X\cup Y\mid R\cup S\cup\{yxy^{-1}w_{x,y}^{-1}:x\in X,y\in Y\}\rangle\cong G\rtimes_\varphi H$ by sending the symbols of $X$ and $Y$ to their standard factor images.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 324
+  last: 337
+references:
+- grp.free.presentation
+- grp.products.semidirect-product
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The candidate group uses both sets of relators and additional conjugation relators.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The target depends on the specified action.
+relations:
+- relation: specialises
+  target: grp.free.product-presentations
+  reason: This isolates the external semidirect product identification from the direct-product case and
+    the word-factorisation assertions.

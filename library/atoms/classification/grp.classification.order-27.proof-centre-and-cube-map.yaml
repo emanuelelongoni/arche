@@ -27,7 +27,7 @@ body: |-
 
   *Exponent 9: $|K| = 9$.* Choose $a$ with $a^3 \ne e$; it has order $9$. Then $a^3$ is a non-trivial element of $Z$, so $Z = \langle a^3 \rangle \le A = \langle a \rangle$. The subgroup $A/Z$ of the abelian group $G/Z$ is normal, so $A$ is normal in $G$ ([[grp.homs.correspondence]]). The elements of $A$ in $K$ are the $a^i$ with $3i \equiv 0 \pmod 9$, three of them, and $K$ has nine, so some $b \in K$ lies outside $A$; it has order $3$. Then $A \cap \langle b \rangle = \lbrace e \rbrace$ and $|A \langle b \rangle| = 9 \cdot 3 = 27$ ([[grp.cosets.product-formula]]), so $G = A \langle b \rangle$. The twist $t$ of $b$ on $a$ exists ([[grp.classification.twist-congruence]], part 3) and satisfies $t^3 \equiv 1 \pmod 9$ (part 2, as $b^3 = e$), so $t \in \lbrace 1, 4, 7 \rbrace$; $t \ne 1$ because $G$ is not abelian. If $t = 7$, replace $b$ by $b^2$, whose twist is $7^2 = 49 \equiv 4$ ([[grp.classification.twist-up-to-generator-change]]). With twist $4$, [[grp.classification.twist-determines-the-group]] gives $G \cong C_9 \rtimes C_3$.
 
-  *Distinct.* The three abelian groups are different from each other and from the two others; $H_3$ has exponent $3$ and $C_9 \rtimes C_3$ has an element of order $9$. $\blacksquare$
+  *Distinct.* The three abelian groups are different from each other and from the two others; $H_3$ has exponent $3$ and $C_9 \rtimes C_3$ has an element of order $9$, and every element has order dividing $9$, since an element of order $27$ would make the group cyclic. $\blacksquare$
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 242
@@ -88,7 +88,8 @@ cited_uses:
     [[grp.pgroups.order-p-squared]], [[grp.classification.eg-order-9]], [[grp.homs.correspondence]], [[grp.cosets.product-formula]],
     [[grp.classification.twist-congruence]], [[grp.classification.twist-up-to-generator-change]], [[grp.classification.twist-determines-the-group]],
     [[grp.free.metacyclic-by-generators]].'
-legacy_target: grp.classification.order-27
+proves: grp.classification.order-27
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.classification.eg-order-9
@@ -110,3 +111,37 @@ annotations:
     [[grp.free.metacyclic-by-generators]].'
   packaging:
   - Existence, completeness, distinctness; completeness by cases, first abelian or not, then by the exponent.
+requires:
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: Construct the named group using the order-three automorphism of the cyclic group of order nine.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: List and distinguish the three abelian models by partitions of the exponent of three.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Start the calculation of the centre order in each non-abelian group of order twenty-seven.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Exclude a cyclic quotient by the centre in the non-abelian case.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Identify the resulting noncyclic quotient of order nine as elementary abelian.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Count the kernel of the cube homomorphism from its possible images in the centre.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Make the cyclic subgroup of order nine normal by looking at its image in the abelian central quotient.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the cyclic subgroup and order-three complement multiply onto the whole group.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Restrict the twist of the order-three generator to the solutions of its cubic congruence.
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: Replace an action with twist seven by the same action written with twist four.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Match the corrected twist to the named semidirect product.

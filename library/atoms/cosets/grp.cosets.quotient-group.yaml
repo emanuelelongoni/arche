@@ -21,3 +21,7 @@ relations:
   target: grp.foundations.eg-residues-under-addition
   reason: 'The group of residues mod n is the quotient group Z/nZ: the same classes a + nZ with the same
     addition (part 1 of the theorem on quotients of cyclic groups).'
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of the denominator is what permits multiplication of its cosets.

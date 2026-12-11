@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.order.choice-formulations
   citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
     [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.hausdorff-maximality
+proves: grp.order.hausdorff-maximality
+scope_review: reconciled
 references:
 - grp.order.bourbaki-witt
 - grp.order.chains-and-antichains
@@ -38,3 +39,14 @@ annotations:
   - '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].'
   packaging:
   - 'Direct: a fixed point of an inflationary map, found by the fixed-point theorem.'
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: Unions of inclusion chains of chains remain chains, supplying their least upper bounds.
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: A choice function on nonempty subsets chooses a single point with which to enlarge each nonmaximal
+    chain.
+- atom: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+  capability: apply
+  reason: The choice-free fixed-point proof applies to the inflationary enlargement on the poset of chains.

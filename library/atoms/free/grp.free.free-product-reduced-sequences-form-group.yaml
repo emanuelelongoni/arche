@@ -1,0 +1,21 @@
+id: grp.free.free-product-reduced-sequences-form-group
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For a family of groups $(G_i)$ every tagged sequence has a unique reduced sequence under deletion of identity terms and merging neighbouring terms from the same factor. The reduced sequences form a group with product $\rho(uv)$, empty identity and formal inverses. The maps of the factors into one-term sequences are injective homomorphisms, and reduced sequences are products of their listed terms. Concatenation is unchanged as a group product whenever already reduced.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 144
+  last: 162
+references:
+- grp.free.free-product
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The sequences, factor tags and reduction rules are fixed by the construction.
+relations:
+- relation: specialises
+  target: grp.free.free-product-normal-form
+  reason: This isolates the reduced-sequence group construction from its universal property and recognition
+    consequences.

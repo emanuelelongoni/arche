@@ -1,0 +1,19 @@
+id: grp.nilpotent.cyclic-abelianisation.proof-no-proper-supplement-of-the-derived-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: Choose $xG'$ generating $G/G'$. Every coset of $G'$ then contains a power of $x$, so $G=\langle
+  x\rangle G'$. The derived subgroup of a nilpotent group has no proper supplement ([[grp.nilpotent.no-proper-supplement-of-derived]]).
+  Thus $G=\langle x\rangle$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 678
+  last: 699
+references:
+- grp.nilpotent.no-proper-supplement-of-derived
+proves: grp.nilpotent.cyclic-abelianisation
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.no-proper-supplement-of-derived
+  capability: apply
+  reason: The cyclic subgroup surjects onto the abelianisation and therefore equals the original group.

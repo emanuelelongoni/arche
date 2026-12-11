@@ -1,0 +1,13 @@
+id: grp.linear.rank-nullity
+kind: statement
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/series/plan.yaml
+body: For a linear map T from a finite-dimensional vector space V to any vector space over the same field,
+  dim V = dim ker T + dim im T.
+references: []
+requires:
+- atom: grp.order.basis-exists
+  capability: read
+  reason: Dimension is the size of a basis, and the kernel and image are subspaces.

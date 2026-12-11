@@ -22,3 +22,10 @@ source:
   last: 170
 references:
 - grp.sylow.false-normal-p-subgroup-holds-every-p-element
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Uniqueness is among all Sylow subgroups for that prime.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The criterion concerns invariance under conjugation by the ambient group.

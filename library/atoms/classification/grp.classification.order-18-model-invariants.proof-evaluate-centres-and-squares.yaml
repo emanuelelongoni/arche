@@ -1,0 +1,33 @@
+id: grp.classification.order-18-model-invariants.proof-evaluate-centres-and-squares
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  Use the normal forms $v b^j$, $j\in\{0,1\}$, for the five displayed models, where $v$ is in the normal subgroup $P$ of order $9$. The abelian models split as $C_9\times C_2$ and $C_3\times C_3\times C_2$. In $D_9$, the rotations form $C_9$ and a reflection inverts them. In $S_3\times C_3$, a transposition inverts the first factor of $P=A_3\times C_3$ and fixes the second. In the generalised dihedral model, the complement acts by inversion by definition. Every involution lies outside $P$ because $|P|$ is odd, and conjugation by $v b$ acts on $P$ just as conjugation by $b$ does, since $P$ is abelian.
+
+  When $P$ is cyclic, denote its generator by $a$ and the twist by $t$. When $P=C_3\times C_3$, use additive notation and a basis $u,w$ in which a mixed action has matrix $M=\mathrm{diag}(1,-1)$, with $E_-$ the span of $w$.
+
+  *Exactly one.* The five groups are different because $C_{18}$ and $D_9$ have a cyclic Sylow $3$-subgroup and the other three do not; $C_{18}$ is abelian and $D_9$ is not; among the other three the centres have orders $18$, $3$ and $1$. These centres are read off the actions: $b$ commutes with everything when it acts as the identity, and $C_{18}$ and $C_6 \times C_3$ are abelian; $D_9$ has trivial centre, as an element $a^k b$ does not commute with $a$ and $a^k$ commutes with $b$ only when $a^{-k} = a^k$, that is $k \equiv 0 \pmod 9$; for $M = \mathrm{diag}(1, -1)$ an element $v b^j$ is central only if $j = 0$ (as $b$ moves $w$) and $Mv = v$, so the centre is $\langle u \rangle$; for $M = -I$ the only vector with $-v = v$ is $0$, so the centre is $\lbrace e \rbrace$. The counts of involutions in the table follow in the same way: an element $v b$ outside $P$ has square $v \cdot M v$ (written additively, $v + Mv$), which is $0$ for every $v$ when $M = -I$, for the $3$ vectors of $E_-$ when $M = \mathrm{diag}(1, -1)$, and only for $v = 0$ when $M = I$; for $P = C_9$, $(a^k b)^2 = a^{k(1 + t)}$, which is $e$ for all $k$ when $t \equiv -1$ and only for $k = 0$ when $t \equiv 1$. A group of odd order $9$ has no involutions, so these are all of them. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 414
+  last: 414
+references: []
+proves: grp.classification.order-18-model-invariants
+scope_review: reconciled
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: Write each abelian model as the product of its group of order nine and an order-two complement.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use normal forms and inversion of the rotation subgroup for the dihedral model.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Use the order-three subgroup and transposition action in the symmetric-group model.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: Square an element in the involution coset using the semidirect product action.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Exclude involutions inside the normal subgroup of odd order.

@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
 - atom: grp.order.cartesian-product
   citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
-legacy_target: grp.order.one-sided-inverses
+proves: grp.order.one-sided-inverses
+scope_review: reconciled
 references:
 - grp.order.axiom-of-choice
 - grp.order.binary-relation
@@ -40,3 +41,13 @@ annotations:
   - '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
   packaging:
   - Direct, in each direction.
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: A function has one value at each argument, letting one write and check compositions of its inverses.
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: A right inverse is specified by a family whose coordinates lie in the respective fibres.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: An arbitrary family of nonempty fibres has a choice function.

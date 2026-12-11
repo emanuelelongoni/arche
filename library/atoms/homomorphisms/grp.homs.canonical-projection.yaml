@@ -18,3 +18,10 @@ relations:
   target: grp.cosets.quotient-group
   reason: That the projection a -> aN preserves products is the definition of the product of cosets in
     G/N.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The codomain multiplies cosets of the given normal subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assertion identifies a surjective homomorphism and its kernel.

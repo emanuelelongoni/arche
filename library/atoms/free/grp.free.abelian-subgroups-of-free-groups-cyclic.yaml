@@ -1,0 +1,21 @@
+id: grp.free.abelian-subgroups-of-free-groups-cyclic
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Every abelian subgroup of a free group is trivial or infinite cyclic.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 222
+  last: 229
+references:
+- grp.free.free-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group is free on some set of generators.
+relations:
+- relation: specialises
+  target: grp.free.abelian-subgroups-cyclic
+  reason: This isolates the abelian-subgroup claim from the separate rank calculation for two noncommuting
+    generators.

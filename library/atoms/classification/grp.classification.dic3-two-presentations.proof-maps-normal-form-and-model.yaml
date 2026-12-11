@@ -56,7 +56,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.products.direct-product]], [[grp.permutations.sign]],
     [[grp.homs.kernel-normal]].'
-legacy_target: grp.classification.dic3-two-presentations
+proves: grp.classification.dic3-two-presentations
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.free.von-dyck
@@ -69,3 +70,21 @@ annotations:
     [[grp.homs.kernel-normal]].'
   packaging:
   - Direct; the order is squeezed between an upper bound from a normal form and a lower bound from a model.
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Extend generator substitutions respecting the relations to homomorphisms and map the presentation
+    onto the concrete model.
+- atom: grp.free.presentation
+  capability: interpret
+  reason: Read the two lists of defining relations when reducing every word to a prescribed normal form.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply the chosen model elements coordinatewise and compare the coordinates to prove the twelve
+    representatives are distinct.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the sign condition to realise a subgroup of index two in the product.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Find the size of the concrete subgroup from the kernel of its surjective sign map.

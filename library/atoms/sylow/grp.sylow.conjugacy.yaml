@@ -22,3 +22,10 @@ relations:
   target: grp.actions.fixed-point-congruence
   reason: Both proofs find a fixed point of a p-subgroup, among the conjugates of S in Proof A and among
     the cosets of P in Proof B, by counting fixed points modulo p.
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The compared subgroups are Sylow subgroups for the same prime.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion identifies them by conjugation inside the ambient group.

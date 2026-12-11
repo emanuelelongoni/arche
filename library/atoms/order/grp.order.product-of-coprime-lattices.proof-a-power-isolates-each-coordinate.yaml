@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.order.product-order]], [[grp.order.sublattice-and-homomorphism]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.order.product-order]], [[grp.order.sublattice-and-homomorphism]].'
-legacy_target: grp.order.product-of-coprime-lattices
+proves: grp.order.product-of-coprime-lattices
+scope_review: reconciled
 references:
 - grp.order.product-order
 - grp.order.sublattice-and-homomorphism
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.order.product-order]], [[grp.order.sublattice-and-homomorphism]].'
   packaging:
   - Direct. The exponent comes from Bezout's identity ([[tech.bezout-on-exponents]]).
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Powers are componentwise and extracting each coordinate gives a product of the projections.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An element in a finite factor is annihilated by raising it to the order of the factor.
+- atom: grp.order.product-order
+  capability: apply
+  reason: An inclusion between products is equivalent to inclusion in each coordinate.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The order isomorphism between the lattices preserves meets and joins.

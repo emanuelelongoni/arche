@@ -1,0 +1,24 @@
+id: grp.zoo.infinite-dihedral-models.proof-normalise-the-reflection-centres
+kind: proof
+cluster: zoo
+status: draft
+body: 'By an affine change of real coordinate, send the two reflection centres to 0 and 1/2. Their reflections
+  become s(x)=−x and t(x)=1−x. The product ts is translation r(x)=x+1, so the generated group consists
+  of exactly x ↦ ±x+b for integers b. Restriction to the integers is faithful and onto the isometry group
+  there: an integer-line isometry is determined by the images of 0 and 1, which are adjacent and determine
+  the same translation or reflected translation on all integers. In the presentation, sr=r⁻¹s reduces
+  each word to rᵇ or rᵇs. Their integer-line maps are distinct, proving the presentation faithful. Finally
+  the free product on involutions s,t maps onto this group; conversely t=rs is an involution by the presentation,
+  and r=ts, giving mutually inverse substitutions.'
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.free.infinite-dihedral-presentation
+  reason: The integer translations and reflection realise the normal forms.
+  capability: apply
+- atom: grp.free.infinite-dihedral-as-free-product
+  reason: The free product has the universal property for two involutions.
+  capability: apply
+proves: grp.zoo.infinite-dihedral-models
+scope_review: reconciled

@@ -1,0 +1,25 @@
+id: grp.free.psl2z-cyclic-factor-map-injective
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and $U=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$. The homomorphism $C_2\ast C_3\to PSL_2(\mathbb Z)$ sending the named cyclic generators to the images of $S,U$ modulo $\{I,-I\}$ is injective.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 222
+  last: 234
+references:
+- grp.free.free-product
+- grp.free.mobius-action-on-irrationals
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The homomorphism is fixed by the assignments on the two cyclic factors.
+- atom: grp.free.mobius-action-on-irrationals
+  capability: read
+  reason: The projective modular group is the integer matrix quotient by the scalar signs.
+relations:
+- relation: specialises
+  target: grp.free.psl2z-is-free-product
+  reason: This isolates the injectivity argument from the order and generation results for the projective
+    modular group.

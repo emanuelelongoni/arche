@@ -1,0 +1,25 @@
+id: grp.zoo.smallest-equal-order-statistics.proof-distinguish-the-small-groups
+kind: proof
+cluster: zoo
+status: draft
+body: The classification through order fifteen leaves more than one group only in orders 4, 6, 8, 9, 10,
+  12 and 14. For 4 and 9 cyclicity is detected by an element of full order. For 6, 10 and 14 the cyclic
+  group has an element of full order and the nonabelian dihedral group does not. In orders 8 and 12 even
+  the pair (largest element order, number of involutions) distinguishes all cases. For order 8 these pairs
+  for C₈, C₄ × C₂, C₂³, the square dihedral group and Q₈ are respectively (8,1), (4,3), (2,7), (4,5),
+  (4,1). In order 12 the corresponding pairs for C₁₂, C₆ × C₂, A₄, the hexagon dihedral group and the
+  dicyclic group are (12,1), (6,3), (3,3), (6,7), (6,1). In the dicyclic group the six elements outside
+  the cyclic subgroup of order six square to its unique involution. This proves the lower bound. The two
+  order-sixteen groups in the statement attain it by the explicit count in the witness.
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.classification.order-up-to-15
+  reason: Use the exhaustive list through order fifteen.
+  capability: apply
+- atom: grp.zoo.false-order-statistics-determine-the-group.witness
+  reason: The explicit order-sixteen pair attains the lower bound.
+  capability: apply
+proves: grp.zoo.smallest-equal-order-statistics
+scope_review: reconciled

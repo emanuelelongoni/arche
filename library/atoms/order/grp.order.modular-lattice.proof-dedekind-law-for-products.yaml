@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
     [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
     [[grp.zoo.q8-hamiltonian]].'
-legacy_target: grp.order.modular-lattice
+proves: grp.order.modular-lattice
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.order.join-of-subgroups
@@ -67,3 +68,27 @@ annotations:
     [[grp.zoo.q8-hamiltonian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: The usual inequality with the smaller expression on the left reduces modularity to the reverse
+    comparison.
+- atom: grp.order.lattice
+  capability: apply
+  reason: Meet and join interchange in the dual.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The operations of a sublattice agree with the ambient operations, so it inherits the modular
+    identity.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Two permuting subgroups have their product as join.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: When H is contained in L, the two expressions H(K intersect L) and HK intersect L agree.
+- atom: grp.order.normal-subgroup-lattice
+  capability: apply
+  reason: The normal subgroups form a sublattice and their joins are the permuting products.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: Every subgroup of Q_8 is normal, making the result apply to its full subgroup lattice.

@@ -130,6 +130,15 @@ def check(emit_lean_checks=False, report=False):
     for key, ids in crosswalk.items():
         if not ids or any(i not in catalog for i in ids):
             raise ValueError(f"{key}: invalid crosswalk")
+    inventories = {path.stem: read_json(path)["inventory"] for path in (LIB / "clusters").glob("*.json")}
+    actual = defaultdict(Counter)
+    for atom in catalog.values():
+        actual[atom["cluster"]][atom["kind"]] += 1
+    for cluster in sorted(inventories.keys() | actual.keys()):
+        recorded = inventories.get(cluster)
+        if recorded is None or Counter(recorded) != actual[cluster]:
+            raise ValueError(f"{cluster}: cluster inventory {recorded} differs from actual {dict(actual[cluster])}")
+
     if report:
         by_cluster = defaultdict(Counter)
         for atom in catalog.values():

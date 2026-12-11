@@ -1,0 +1,24 @@
+id: grp.linear.orthogonal-complement-decomposition.proof-solve-the-gram-system
+kind: proof
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: 'Choose a basis w₁,…,wᵣ of W. Write w = Σ cᵢwᵢ. The map from the coefficient column to the list
+  (⟨w,wⱼ⟩)ⱼ is linear. Its kernel is zero: a vector w orthogonal to the entire basis is orthogonal to
+  itself, hence zero by positive definiteness. This is a linear map between spaces of the same finite
+  dimension, so it is onto. For each v, solve uniquely for the coefficients such that ⟨w,wⱼ⟩ = ⟨v,wⱼ⟩
+  for every j. Then u = v − w is in W⊥. Uniqueness follows from the same zero-kernel calculation.'
+references: []
+proves: grp.linear.orthogonal-complement-decomposition
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Choose a basis of the subspace.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Injectivity of the square Gram system implies surjectivity.
+- atom: grp.linear.positive-definite-inner-product
+  capability: apply
+  reason: Positive definiteness forces W and its perpendicular to meet only at zero.
+scope_review: reconciled

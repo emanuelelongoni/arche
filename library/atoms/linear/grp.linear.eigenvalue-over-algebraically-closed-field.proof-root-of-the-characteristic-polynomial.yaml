@@ -1,0 +1,15 @@
+id: grp.linear.eigenvalue-over-algebraically-closed-field.proof-root-of-the-characteristic-polynomial
+kind: proof
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: Choose a basis and let A be the matrix of T. In positive dimension d, det(tI − A) is monic of degree
+  d, so it has a root λ in F. Then λI − A is singular. A nonzero vector in its kernel satisfies Tv = λv.
+references: []
+proves: grp.linear.eigenvalue-over-algebraically-closed-field
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A basis represents the endomorphism by a square matrix.
+scope_review: reconciled

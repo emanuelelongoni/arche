@@ -2,6 +2,8 @@
 
 Author mathematical content under `atoms/<cluster>/<id>.yaml`. The ID survives a file move. Give each distinct mathematical conclusion and each argument for it its own record. A cluster describes scope and coverage. Cross-cluster links use the same IDs as local links.
 
+Cloud writers use the [group atom skill](../.claude/skills/write-group-atoms/SKILL.md) and [technique skill](../.claude/skills/write-technique-atoms/SKILL.md). Sol/Astra reviews each mathematical slice.
+
 ## Reading a record
 
 - `kind`, `id`, `cluster`, `body` and `source` identify the item and its origin. All records from this migration are drafts. For extracted material the inclusive line range locates the parent passage at the revision in [the source manifest](migration/revision.json). Several children can share a parent passage.

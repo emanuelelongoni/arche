@@ -1,8 +1,12 @@
 # Instructions for agents working in this repo
 
+## Group theory atom authoring
+
+When assigned an atom ticket, use [.claude/skills/write-group-atoms/SKILL.md](.claude/skills/write-group-atoms/SKILL.md). For technique work also use [.claude/skills/write-technique-atoms/SKILL.md](.claude/skills/write-technique-atoms/SKILL.md). These instructions govern group theory authoring. The lesson-session briefs under library/migration/source are historical documents. Fable authors draft atoms. Sol/Astra performs independent mathematical review.
+
 ## Research phase: read this first
 
-Since 29 November 2026 the project is in a research phase. Until this notice is removed, it overrides the rest of this file wherever the two disagree.
+Since 29 November 2026 the project is in a research phase. For research assignments, follow the instructions in this section.
 
 - **Do not take a job.** All jobs are retired (`jobs/retired/`). Do not write or edit nodes, courses, viewpoints or the schema.
 - **Read `docs/vision/vision-statement.md` before anything else.** It says what is fixed, what is a hypothesis, which fields are in scope, and how the research runs.

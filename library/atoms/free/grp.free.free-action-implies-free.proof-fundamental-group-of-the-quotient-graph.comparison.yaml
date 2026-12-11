@@ -2,18 +2,23 @@ id: grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-gr
 kind: comparison
 cluster: free
 status: draft
-body: '**Comparing the two proofs.** Proof A is complete and uses only walks in a tree. It produces the
-  basis explicitly, and it shows where each hypothesis enters. Proof B explains why trees appear at all:
-  the tree is the universal cover of a graph, and the theorem is the statement that fundamental groups
-  of graphs are free. Proof B generalises to actions on other simply connected spaces; Proof A generalises,
-  with stabilisers allowed, to the description of groups acting on trees as built from the stabilisers,
-  which is outside this library. They are different ideas, but the combinatorial core is shared: a spanning
-  tree of the quotient in B is the subtree $D$ in A.'
+body: '**Comparing the combinatorial proof and the topological outline.** Proof A is complete and uses
+  only walks in a tree. It produces the basis explicitly, and it shows where each hypothesis enters. Proof
+  B explains why trees appear at all: the tree is the universal cover of a graph, and the theorem is the
+  statement that fundamental groups of graphs are free. Proof B generalises to actions on other simply
+  connected spaces; Proof A generalises, with stabilisers allowed, to the description of groups acting
+  on trees as built from the stabilisers, which is outside this library. They are different ideas, but
+  the combinatorial core is shared: a spanning tree of the quotient in B is the subtree $D$ in A.'
 source:
   path: lessons/groups/free/13-nielsen-schreier.md
   first: 318
   last: 338
-source_proof_group:
-- grp.free.free-action-implies-free.proof-tile-the-tree-by-translates
-- grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph
 references: []
+relations:
+- relation: illuminates
+  target: grp.free.free-action-implies-free.proof-tile-the-tree-by-translates
+  reason: The complete combinatorial proof constructs the free basis from a subtree and translates.
+- relation: illuminates
+  target: grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph
+  reason: The comparison identifies how the quotient-graph explanation uses the corresponding spanning
+    tree.

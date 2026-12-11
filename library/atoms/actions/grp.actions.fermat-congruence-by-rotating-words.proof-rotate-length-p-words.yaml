@@ -1,0 +1,17 @@
+id: grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words
+kind: proof
+cluster: actions
+status: draft
+body: First take a nonnegative a. Cyclic rotation acts on words of length p in an alphabet of size a.
+  There are aᵖ words and a fixed word has all entries equal, giving exactly a fixed words. Each nonfixed
+  orbit has p members, so aᵖ ≡ a modulo p. An arbitrary integer has the same residue as a nonnegative
+  one and raising to the pth power respects congruence.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.fixed-point-congruence
+  reason: Count fixed words modulo p for the action of the cyclic group of order p.
+  capability: apply
+proves: grp.actions.fermat-congruence-by-rotating-words
+scope_review: reconciled

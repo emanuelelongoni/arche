@@ -25,7 +25,8 @@ cited_uses:
 - atom: x.grp.series.composition-series.13
   citation: '[[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]]
     (part 1, deleting repeated terms), [[grp.series.jordan-holder]].'
-legacy_target: grp.series.length-additive
+proves: grp.series.length-additive
+scope_review: reconciled
 references:
 - grp.series.equivalence-ignores-trivial-factors
 - grp.series.jordan-holder
@@ -36,3 +37,14 @@ annotations:
     1, deleting repeated terms), [[grp.series.jordan-holder]].'
   packaging:
   - Direct.
+requires:
+- atom: x.grp.series.composition-series.13.solution
+  capability: apply
+  reason: Allocate each factor of a given series to exactly one of the composition series induced on the normal
+    subgroup and on the quotient.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Use invariance under choice of series to make each count a multiplicity of the corresponding group.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Iterate additivity to bound the multiplicity along each normal step of the witnessing chain.

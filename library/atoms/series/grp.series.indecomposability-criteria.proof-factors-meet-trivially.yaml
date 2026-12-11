@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
 - atom: grp.products.quotient-of-internal-product
   citation: '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
-legacy_target: grp.series.indecomposability-criteria
+proves: grp.series.indecomposability-criteria
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.products.quotient-of-internal-product
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.homs.maximal-normal-subgroup]]; [[grp.products.quotient-of-internal-product]].'
   packaging:
   - Contrapositive in all three parts.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: interpret
+  reason: Use that a nontrivial internal decomposition gives two nontrivial normal subgroups with trivial intersection.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Choose a maximal normal subgroup in each finite factor and recognise each resulting simple quotient
+    as giving one in the whole group.
+- atom: grp.products.quotient-of-internal-product
+  capability: apply
+  reason: Identify the quotient by the lifted normal subgroup as the simple quotient of that factor.

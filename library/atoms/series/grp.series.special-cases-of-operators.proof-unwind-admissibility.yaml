@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.series.operator-isomorphism-theorems
   citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
     [[grp.series.operator-isomorphism-theorems]].'
-legacy_target: grp.series.special-cases-of-operators
+proves: grp.series.special-cases-of-operators
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.characteristic-subgroup
@@ -48,3 +49,24 @@ annotations:
   packaging:
   - Direct, case by case. The theorem is a list of definitions seen through one lens; no second proof
     is offered.
+requires:
+- atom: grp.series.operator-composition-series
+  capability: interpret
+  reason: Interpret the chain conditions and factor simplicity for each proposed set of operators.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Use correspondence to test when a relative quotient has any intermediate normal operator subgroup
+    and use the induced operators on the quotient module.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Identify invariance under all ambient conjugations as normality and restrict it to a smaller ambient
+    group when needed.
+- atom: grp.homs.inner-automorphism
+  capability: interpret
+  reason: Identify the operator set of inner automorphisms with the conjugations already considered.
+- atom: grp.homs.characteristic-equivalent-forms
+  capability: apply
+  reason: Use invariance under inverse automorphisms to turn inclusion into equality for characteristic subgroups.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: interpret
+  reason: Read invariance under all endomorphisms as the strongest of the stated subgroup conditions.

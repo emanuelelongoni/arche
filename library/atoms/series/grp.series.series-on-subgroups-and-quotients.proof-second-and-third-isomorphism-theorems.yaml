@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.homs.third-isomorphism
   citation: '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]],
     [[grp.cosets.dedekind-law]].'
-legacy_target: grp.series.series-on-subgroups-and-quotients
+proves: grp.series.series-on-subgroups-and-quotients
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.homs.correspondence
@@ -55,3 +56,30 @@ annotations:
   - '[[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]].'
   packaging:
   - Direct, one index $i$ at a time.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Use normality of each term relative to its predecessor and interpret the quotient factors of the
+    two induced chains.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify each subgroup factor with a subgroup of the original factor and express each quotient factor
+    using a kernel intersection.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Form the intermediate products of each original term with N as subgroups.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Know that the conjugators preserving the next product form a subgroup, so conjugation by the two
+    factors suffices.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: View the intermediate product quotients as subgroups and carry normality to the quotient series.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Replace the intersection of an original term with the next product by the product of the next term
+    with the intersection with N.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Compare relative quotients by N with quotients of the product terms, and express the kernel quotient
+    as a quotient of the original factor.

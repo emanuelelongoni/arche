@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.series.direct-factors-compose
   citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
     rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
-legacy_target: grp.series.direct-decomposition-exists
+proves: grp.series.direct-decomposition-exists
+scope_review: reconciled
 references:
 - grp.order.acc-iff-maximal-condition
 - grp.series.chain-conditions
@@ -41,3 +42,13 @@ annotations:
     [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
   packaging:
   - Contradiction with an extremal choice, once for each chain condition.
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Choose a minimal or maximal direct factor among the specified normal subgroups of G.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Keep refined factors and enlarged complements inside the set of direct factors of G.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Use a nontrivial splitting of any remaining decomposable factor to contradict extremality.

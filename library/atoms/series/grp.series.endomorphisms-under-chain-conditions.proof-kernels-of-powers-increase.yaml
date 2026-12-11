@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
 - atom: grp.series.chain-conditions
   citation: '[[grp.homs.kernel-normal]], [[grp.series.chain-conditions]].'
-legacy_target: grp.series.endomorphisms-under-chain-conditions
+proves: grp.series.endomorphisms-under-chain-conditions
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.series.chain-conditions
@@ -34,3 +35,20 @@ annotations:
   - Direct; the move is [[tech.iterate-until-the-chain-stabilises]]. Part 2 is part 1 with kernels and
     images, injective and surjective, ascending and descending exchanged ([[tech.dualise-the-statement]]);
     the one thing that does not survive the exchange is normality, since images are not normal.
+requires:
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Use powers of the endomorphism as homomorphisms and preserve injectivity or surjectivity under taking
+    powers.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Place the ascending sequence of kernels among the normal subgroups of G.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Place the descending sequence of images among the subgroups of G.
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Find consecutive powers with equal kernels or equal images under the appropriate hypothesis.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Turn the computation that the first kernel is trivial into injectivity of the endomorphism.

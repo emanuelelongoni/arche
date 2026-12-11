@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.series.splicing-series
   citation: '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
     [[grp.series.jordan-holder]].'
-legacy_target: grp.series.length-additive
+proves: grp.series.length-additive
+scope_review: reconciled
 references:
 - grp.homs.third-isomorphism
 - grp.series.jordan-holder
@@ -43,3 +44,16 @@ annotations:
     [[grp.series.jordan-holder]].'
   packaging:
   - Direct, then induction on the length of a chain for the subnormal case.
+requires:
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Find a composition series through the given normal subgroup so that it splits at that term.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Identify the factors above the subgroup with a composition series of the quotient.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Use invariance under choice of composition series to compare the resulting multiplicities.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Iterate the normal-subgroup formula over each step of a subnormal chain.

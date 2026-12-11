@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.series.operator-jordan-holder
   citation: '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
     the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
-legacy_target: grp.series.chief-jordan-holder
+proves: grp.series.chief-jordan-holder
+scope_review: reconciled
 references:
 - grp.series.chief-iff-minimal-normal-factors
 - grp.series.chief-series-exists
@@ -44,3 +45,14 @@ annotations:
   packaging:
   - 'Direct: a special case of a theorem already proved. The move is [[tech.carry-over-by-analogy]], carried
     out once and for all in [[grp.series.operator-jordan-holder]].'
+requires:
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Interpret chief series as composition series with ambient conjugations as operators.
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: Use equivariant matching of factors and the bound on nontrivial factors of any operator series.
+- atom: grp.series.chief-series-exists.proof-refine-until-the-length-bound
+  capability: apply
+  reason: Reuse the longest-refinement construction with the new length bound and retain the given normal term
+    or chief factor.

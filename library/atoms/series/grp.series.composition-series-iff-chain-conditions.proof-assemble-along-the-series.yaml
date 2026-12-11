@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
 - atom: grp.series.composition-series
   citation: '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
-legacy_target: grp.series.composition-series-iff-chain-conditions
+proves: grp.series.composition-series-imply-subnormal-chain-conditions
+scope_review: reconciled
 references:
 - grp.series.chain-conditions-closure
 - grp.series.composition-series
@@ -30,3 +31,15 @@ annotations:
   - '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
   packaging:
   - 'Induction on the length of a composition series: [[tech.induct-along-a-series]] with [[tech.assemble-from-normal-subgroup-and-quotient]].'
+requires:
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Use that the only allowed proper normal term in a simple group is trivial when considering arbitrary
+    subnormal chains.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Use the first normal step and its simple quotient to set up induction on series length.
+- atom: grp.series.chain-conditions-preserved-by-quotients-and-extensions
+  capability: apply
+  reason: Combine the two conditions on subnormal chains of the first term and of the simple quotient by extension
+    closure.

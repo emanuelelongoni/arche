@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.series.normal-endomorphism-properties
   citation: '[[grp.series.endomorphism-chains-stabilise]], parts 1 and 2; [[grp.series.normal-endomorphism-properties]];
     [[grp.homs.first-isomorphism]]; [[grp.cosets.lagrange]]; [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]].'
-legacy_target: grp.series.fitting-lemma
+proves: grp.series.finite-group-fitting-direct-decomposition
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -55,3 +56,23 @@ annotations:
   packaging:
   - 'Direct, by counting: [[tech.compare-sizes-to-force-equality]], twice (a surjection of a finite set
     to itself is a bijection; a subset with $|G|$ elements is $G$).'
+requires:
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: Use equality at one image step to fix all later images and therefore make the restricted power surjective
+    on its image.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Find the quotient by the stable power's kernel as its image.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Express the whole group order as the product of the kernel and image orders.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Use trivial intersection to make the subgroup product have full order.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Know the stable image is normal so that the product is direct.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Obtain normality of the subgroup that is the kernel of the chosen power.

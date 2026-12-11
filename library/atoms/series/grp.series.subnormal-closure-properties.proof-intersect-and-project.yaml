@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
-legacy_target: grp.series.subnormal-closure-properties
+proves: grp.series.subnormal-closure-properties
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.homomorphism
@@ -43,3 +44,24 @@ annotations:
   - '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Use chains of adjacent normal inclusions to build witnessing chains and bound their lengths by the
+    source defects.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Test normality by conjugation after intersecting each term with the chosen subgroup or its parallel
+    chain term.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move conjugation through the map to preserve adjacent normal steps in image and preimage chains.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Regard each image term as a subgroup before testing normality in the previous image term.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Regard each preimage term as a subgroup before testing normality in the previous preimage term.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Specialise preservation of defect by automorphisms to conjugations.

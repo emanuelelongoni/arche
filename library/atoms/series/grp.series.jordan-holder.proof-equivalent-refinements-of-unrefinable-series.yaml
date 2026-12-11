@@ -7,6 +7,8 @@ body: |-
 
   *Idea.* The refinement theorem gives two equivalent refinements. A composition series cannot be properly refined, so its refinement only repeats terms: it has the same non-trivial factors as the composition series, padded with trivial ones. Equivalent series have the same non-trivial factors.
 
+  If $G=1$, its only composition series has length zero, so the two series agree. For $G\ne1$, both series have positive length.
+
   Let $S$ be $G = G_0 > \cdots > G_n = 1$ and $T$ be $G = H_0 > \cdots > H_m = 1$, two composition series of $G$. By the Schreier refinement theorem ([[grp.series.schreier-refinement]]) there are subnormal series $S^\ast$ refining $S$ and $T^\ast$ refining $T$ that are equivalent; let $L$ be their common length.
 
   *The factors of $S^\ast$.* $S^\ast$ is a subnormal refinement of $S$, and $S$ is a composition series, so $S$ has no proper subnormal refinement ([[grp.series.composition-iff-unrefinable]]). So $S^\ast$ is not a proper refinement: every term of $S^\ast$ is a term of $S$. By the definition of refinement ([[grp.series.refinement]]) there are positions $0 = j_0 < j_1 < \cdots < j_n = L$ with $G_i$ at position $j_i$ of $S^\ast$. Fix $i < n$ and look at the terms of $S^\ast$ at the positions from $j_i$ to $j_{i+1}$. They descend from $G_i$ to $G_{i+1}$, and each is a term of $S$ lying between $G_i$ and $G_{i+1}$. The terms of $S$ strictly decrease, so the only terms of $S$ between $G_i$ and $G_{i+1}$ are these two. So this stretch of $S^\ast$ reads $G_i, \dots, G_i, G_{i+1}, \dots, G_{i+1}$: exactly one of its steps has factor $G_i / G_{i+1}$, and all its other steps have trivial factors. Taking all $i$, the non-trivial factors of $S^\ast$ are $G_0/G_1, \dots, G_{n-1}/G_n$, each once, and the other $L - n$ factors are trivial. In the notation of [[grp.series.equivalence-ignores-trivial-factors]], $(S^\ast)^\circ = S$.
@@ -31,7 +33,8 @@ cited_uses:
 - atom: grp.series.schreier-refinement
   citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.refinement]],
     [[grp.series.equivalence-ignores-trivial-factors]].'
-legacy_target: grp.series.jordan-holder
+proves: grp.series.jordan-holder
+scope_review: reconciled
 references:
 - grp.series.composition-iff-unrefinable
 - grp.series.equivalence-ignores-trivial-factors
@@ -43,3 +46,17 @@ annotations:
     [[grp.series.equivalence-ignores-trivial-factors]].'
   packaging:
   - Direct; no induction.
+requires:
+- atom: grp.series.schreier-refinement
+  capability: apply
+  reason: Obtain equivalent subnormal refinements once both composition series have positive length.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Know that the refined composition series can only repeat its own terms.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Partition each refinement into the blocks between successive original terms and identify the original
+    factor in each block.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Delete the matched trivial factors and recover equivalent original composition series.

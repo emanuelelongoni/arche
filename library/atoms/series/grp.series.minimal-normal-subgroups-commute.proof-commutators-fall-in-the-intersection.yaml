@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.series.minimal-normal-subgroups-commute
+proves: grp.series.minimal-normal-subgroups-commute
+scope_review: reconciled
 references:
 - grp.cosets.disjoint-normals-commute
 - grp.cosets.normal-intersection-and-product
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].'
   packaging:
   - Direct, with one case ruled out by contradiction in part 2. The move is [[tech.trap-a-commutator-in-two-normal-subgroups]].
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form the normal intersection inside the minimal subgroup and the normal product of the two subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Place the same commutator in both subgroups by rewriting it as a product involving a conjugate in
+    each.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognise the product as internal direct when the normal factors have trivial intersection.

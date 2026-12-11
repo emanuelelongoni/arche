@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
 - atom: grp.products.hom-counts-determine-group
   citation: '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
-legacy_target: grp.series.cancellation-and-roots
+proves: grp.series.finite-cancellation-and-roots
+scope_review: reconciled
 references:
 - grp.products.cancellation
 - grp.products.cancellation.proof-divide-the-hom-counts
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
   packaging:
   - Direct; a citation of a proof given in the cluster on products.
+requires:
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: Factor the count of maps into a direct product as the product of the two counts.
+- atom: grp.products.hom-counts-determine-group
+  capability: apply
+  reason: Convert equality of all homomorphism counts after division or extraction of roots into a finite-group
+    isomorphism.

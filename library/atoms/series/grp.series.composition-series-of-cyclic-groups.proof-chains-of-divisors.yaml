@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.homs.simple-abelian
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
     [[grp.homs.simple-abelian]].'
-legacy_target: grp.series.composition-series-of-cyclic-groups
+proves: grp.series.composition-series-of-cyclic-groups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-of-cyclic
@@ -49,3 +50,16 @@ annotations:
     [[grp.homs.simple-abelian]].'
   packaging:
   - An explicit bijection, then a count.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Index each subgroup by its order and translate inclusion into divisibility between those orders.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Identify each factor as a cyclic quotient of its upper term.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Calculate each factor order as a ratio of successive divisor orders.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Recognise that each such cyclic factor is simple exactly when the quotient order is prime.

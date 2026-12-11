@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.series.sum-of-nilpotent-normal-endomorphisms
   citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]],
     [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
-legacy_target: grp.series.sum-of-several-normal-endomorphisms
+proves: grp.series.sum-of-several-normal-endomorphisms
+scope_review: reconciled
 references:
 - grp.series.indecomposable-normal-endomorphisms
 - grp.series.sum-of-endomorphisms
@@ -38,3 +39,13 @@ annotations:
   - '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]], [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
   packaging:
   - Induction on the number of summands, twice; inside part 2, a contradiction.
+requires:
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Combine a partial sum with the next summand once their images commute elementwise.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: apply
+  reason: Deduce that the two normal summands are nilpotent if neither is invertible.
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms
+  capability: apply
+  reason: Force their sum to be nilpotent and contradict the automorphism hypothesis.

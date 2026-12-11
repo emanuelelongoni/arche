@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
-legacy_target: grp.series.series-on-subgroups-and-quotients
+proves: grp.series.series-on-subgroups-and-quotients
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.homs.first-isomorphism
@@ -41,3 +42,33 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.cosets.dedekind-law]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Identify each adjacent normal step and the corresponding factor in the source and induced series.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Restrict each projection in the subgroup calculation and use the whole quotient projection to specialise
+    the image argument.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Deduce normality of each subgroup step and the appropriate quotient step by identifying it as a kernel.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Use the subgroup structure of image terms before testing relative normality.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Recognise each needed product as the preimage of a subgroup under a quotient projection.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Pass conjugation through the original map to show that adjacent image terms are normal.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Descend each composite map to the original factor because the next term lies in its kernel.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Rewrite the kernel intersection as the product of the next original term with the current term's
+    intersection with N.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the targets of the surjections with the quotients by the explicitly computed kernels.

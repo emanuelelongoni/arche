@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.series.minimal-normal-subgroup-exists
   citation: '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]],
     [[grp.homs.simple-group]], [[grp.cosets.centre]].'
-legacy_target: grp.series.normal-subgroups-of-products-of-simple-groups
+proves: grp.series.normal-subgroups-of-products-of-simple-groups
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.homs.simple-group
@@ -51,3 +52,18 @@ annotations:
   packaging:
   - 'Direct, by two inclusions. The move in part 1 is [[tech.commutate-to-shrink-support]]: commutating
     with an element of one factor removes every other coordinate.'
+requires:
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Localise a commutator in a single nontrivial coordinate and use unique factorisation to distinguish
+    subsets of factors.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Use triviality of the centre of each nonabelian simple factor to find an element with nontrivial
+    commutator in that coordinate.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Force a nontrivial normal intersection in one factor to contain the whole factor.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Transport minimal normal subgroups under automorphisms to show the given factors are permuted.

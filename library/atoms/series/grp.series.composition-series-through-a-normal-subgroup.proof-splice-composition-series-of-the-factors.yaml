@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
 - atom: grp.series.splicing-series
   citation: '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
-legacy_target: grp.series.composition-series-through-a-normal-subgroup
+proves: grp.series.composition-series-through-a-normal-subgroup
+scope_review: reconciled
 references:
 - grp.homs.third-isomorphism
 - grp.series.composition-series-exists
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
   packaging:
   - Direct, one factor at a time.
+requires:
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Choose a composition series for each finite factor of the given series.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Lift each such chain into its gap so that the consecutive factor groups are isomorphic to those of
+    the chosen chain.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Put any specified subnormal subgroup into a witnessing series before refining it.

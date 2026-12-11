@@ -29,7 +29,8 @@ source:
 cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]].'
-legacy_target: grp.series.sum-of-endomorphisms
+proves: grp.series.sum-of-endomorphisms
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - tech.evaluate-a-product-two-ways
@@ -39,3 +40,11 @@ annotations:
   packaging:
   - 'Direct: [[tech.evaluate-a-product-two-ways]]. The first equation of part 3 uses that $h$ is a homomorphism;
     the second does not use anything about $h$ beyond its being a map into $G$ composed on the right.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Expand images of products and move the composition over a pointwise product by the homomorphism law.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: Move conjugation through both summands to verify normality of the pointwise product when the sum
+    is defined.

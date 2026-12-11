@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.series.normal-endomorphism-properties
   citation: '[[grp.series.endomorphism-chains-stabilise]]; [[grp.series.normal-endomorphism-properties]];
     [[grp.products.internal-direct-product]]; [[grp.series.chain-conditions]].'
-legacy_target: grp.series.fitting-lemma
+proves: grp.series.fitting-lemma
+scope_review: reconciled
 references:
 - grp.products.internal-direct-product
 - grp.series.chain-conditions
@@ -48,3 +49,17 @@ annotations:
   packaging:
   - Direct. [[tech.iterate-until-the-chain-stabilises]] finds $n$; [[tech.recognise-a-product-from-inside]]
     concludes.
+requires:
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: Choose a common stable level and turn equality of the image and kernel pairs into exhaustion and
+    trivial intersection.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Know that the stable image is normal because it is the image of a normal power.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Obtain normality of the stable kernel as a kernel.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognise the splitting and use the direct product factorisations to prove uniqueness.

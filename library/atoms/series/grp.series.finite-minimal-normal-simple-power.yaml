@@ -1,0 +1,25 @@
+id: grp.series.finite-minimal-normal-simple-power
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a finite minimal normal subgroup is a direct power of a simple group).** If $N$ is a finite minimal normal subgroup of $G$, then $N\cong S^k$ for a simple group $S$ and an integer $k\ge1$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 191
+  last: 195
+references: []
+relations:
+- relation: specialises
+  target: grp.series.minimal-normal-subgroup
+  reason: Isolates the abstract direct power description in Part 1.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: interpret
+  reason: Read minimality as minimality among nontrivial subgroups normal in the ambient group.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Read what the common direct factor is required to satisfy.
+- atom: grp.products.direct-product
+  capability: interpret
+  reason: Read the conclusion as an isomorphism to a product of identical simple factors.

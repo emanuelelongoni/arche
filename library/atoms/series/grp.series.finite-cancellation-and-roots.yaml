@@ -1,0 +1,22 @@
+id: grp.series.finite-cancellation-and-roots
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (cancellation and roots for finite groups).** Let $G,H,K$ be finite groups. If $G\times H\cong G\times K$, then $H\cong K$. If $G^n\cong H^n$ as direct powers for an integer $n\ge 1$, then $G\cong H$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 272
+  last: 277
+references: []
+relations:
+- relation: specialises
+  target: grp.series.cancellation-and-roots
+  reason: Restricts both cancellation and the uniqueness of roots to finite groups, as in the final paragraph.
+requires:
+- atom: grp.products.direct-product
+  capability: interpret
+  reason: Read the direct product and its repeated application to form a direct power.
+- atom: grp.homs.isomorphic-groups
+  capability: interpret
+  reason: Read the product isomorphism hypotheses and conclusions about the factors.

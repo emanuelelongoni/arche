@@ -1,0 +1,23 @@
+id: grp.series.counting-composition-series-flags-and-shuffles
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (composition series counts for elementary abelian groups and coprime products).** Write $c(G)$ for the number of composition series of a finite group and $l(G)$ for its composition length. For a prime $p$ and $n\ge0$, $c(C_p^n)=\prod_{i=1}^{n}(p^i-1)/(p-1)$, the number of complete flags in $\mathbb F_p^n$. If $A$ and $B$ are finite of coprime orders, then $c(A\times B)=\binom{l(A)+l(B)}{l(A)}c(A)c(B)$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 221
+  last: 228
+references: []
+relations:
+- relation: specialises
+  target: grp.series.counting-composition-series
+  reason: Isolates the two explicit counts in Parts 2 and 3 for elementary abelian groups and for products
+    of coprime order.
+requires:
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Identify what the count measures and read length as the number of simple factors.
+- atom: grp.products.direct-product
+  capability: interpret
+  reason: Read the two products as products of groups with coordinatewise operations.

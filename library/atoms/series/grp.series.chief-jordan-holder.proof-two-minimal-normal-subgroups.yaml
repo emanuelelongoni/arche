@@ -74,3 +74,25 @@ annotations:
   - Strong induction on the order of $G$ ([[tech.induct-on-the-order]], [[tech.take-a-minimal-normal-subgroup]]);
     the comparison through $MN$ is [[tech.slide-across-the-diamond]].
 proves: grp.series.chief-jordan-holder-finite
+requires:
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Recognise the bottom terms as minimal normal subgroups and check each reconstructed series is chief.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pass to chief series in the quotient by a common bottom term and pull back the common prefix from
+    the quotient by the product.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify each quotient factor with the original factor in a way that carries conjugation by the quotient
+    back to ambient conjugation.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Show distinct bottom terms intersect trivially and form their normal direct product.
+- atom: x.grp.series.minimal-normal-subgroups.04.solution
+  capability: apply
+  reason: Use the chief factor in the quotient by the other bottom term and its ambient-equivariant isomorphism
+    with the chosen term.
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: Choose a chief series of the finite quotient by the product of the two bottom terms.

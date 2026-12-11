@@ -65,7 +65,8 @@ cited_uses:
     [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
     [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
     [[grp.products.internal-product-of-many]].'
-legacy_target: grp.series.characteristically-simple-group
+proves: grp.series.characteristically-simple-group
+scope_review: reconciled
 references:
 - grp.homs.simple-abelian
 - grp.products.internal-product-of-many
@@ -83,3 +84,29 @@ annotations:
   packaging:
   - '(i) $\Rightarrow$ (ii): choice of an extremal object, as in Proof A of the structure theorem. (ii)
     $\Rightarrow$ (i): direct, in two cases, with a contradiction in Case 1.'
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup and transport it by all automorphisms of the finite group.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Build a largest direct product of successively disjoint automorphic images and use their coordinate
+    structure for the converse.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Enlarge the list if any automorphic image misses the chosen product, so the maximal product is invariant.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Recognise that normal subgroups of the chosen factor are normal in the product and so the factor
+    is simple.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Express a characteristic subgroup as a subproduct in the nonabelian case, where swapping two factors
+    moves any proper nonempty subproduct.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify the common abelian simple factor as cyclic of prime order.
+- atom: grp.zoo.elementary-abelian-automorphisms
+  capability: apply
+  reason: Treat automorphisms of the elementary abelian group as invertible linear maps and move any chosen
+    nonzero vector to any other.

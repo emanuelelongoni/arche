@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
 - atom: grp.series.krull-remak-schmidt
   citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+proves: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+scope_review: reconciled
 references:
 - grp.products.internal-product-of-many
 - grp.series.indecomposable-cyclic-groups
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Identify each external product as an internal product of its coordinate subgroups.
+- atom: grp.series.indecomposable-cyclic-groups
+  capability: apply
+  reason: Recognise every nontrivial prime power cyclic factor as indecomposable.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: Match the coordinate subgroups of the two decompositions up to isomorphism.

@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
 - atom: grp.series.refinement
   citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
-legacy_target: grp.series.schreier-refinement
+proves: grp.series.schreier-refinement
+scope_review: reconciled
 references:
 - grp.series.butterfly-grid
 - grp.series.refinement
@@ -34,3 +35,15 @@ annotations:
   - '[[grp.series.butterfly-grid]], [[grp.series.refinement]].'
   packaging:
   - 'Direct: an explicit pair of refinements and an explicit bijection.'
+requires:
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: Use the two subnormal grid refinements and match isomorphic factors in transposed cells.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Use the factor-position bijection for equivalence and check that original terms remain at increasing
+    positions after deleting repetitions.
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Identify a repeated adjacent term with a trivial factor and see why deleting it leaves a subnormal
+    series.

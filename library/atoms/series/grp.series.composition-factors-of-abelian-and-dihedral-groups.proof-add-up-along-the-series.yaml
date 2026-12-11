@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
 - atom: grp.series.order-from-factors
   citation: '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
-legacy_target: grp.series.composition-factors-of-abelian-and-dihedral-groups
+proves: grp.series.composition-factors-of-abelian-and-dihedral-groups
+scope_review: reconciled
 references:
 - grp.series.abelian-composition-series
 - grp.series.length-additive
@@ -33,3 +34,19 @@ annotations:
   - '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
   packaging:
   - Direct; a telescoping sum.
+requires:
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Sum the multiplicity identities across the successive normal inclusions.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: Read off each abelian factor's multiplicities from the prime powers in its order.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Replace the product of factor orders by the order of the original group.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use the rotation subgroup to supply the common abelian-factor series in the dihedral case.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Use the normal cyclic factor and the cyclic quotient as the two abelian factors of the common series.

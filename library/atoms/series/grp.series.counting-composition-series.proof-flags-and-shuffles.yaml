@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
 - atom: grp.order.product-of-coprime-lattices
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
-legacy_target: grp.series.counting-composition-series
+proves: grp.series.counting-composition-series-flags-and-shuffles
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.order-of-gl
@@ -33,3 +34,23 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]], [[grp.order.product-of-coprime-lattices]].'
   packaging:
   - 'Direct: one orbit count and one explicit bijection.'
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Use transitivity to count flags as the index of the upper triangular stabiliser.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Substitute the order of the general linear group in the flag index formula.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Recognise that the steps of a composition series of a vector group are exactly the successive codimension-one
+    inclusions.
+- atom: grp.order.product-of-coprime-lattices
+  capability: apply
+  reason: Write every subgroup in a coprime product as a product of coordinate subgroups.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: Express each simple factor in a product series as a product of coordinate quotient groups.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: Read the length of the product series as the sum of the two coordinate lengths.

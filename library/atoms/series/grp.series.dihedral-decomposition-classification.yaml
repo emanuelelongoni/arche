@@ -1,0 +1,23 @@
+id: grp.series.dihedral-decomposition-classification
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (internal direct decompositions of dihedral groups).** For $n\ge3$, $D_n$ is decomposable exactly when $n\equiv2\pmod4$. If $n=2m$ with $m\ge3$ odd, its two unordered decompositions into nontrivial factors are $\langle r^2,s\rangle\times\langle r^m\rangle$ and $\langle r^2,sr\rangle\times\langle r^m\rangle$. In each, the first factor is isomorphic to $D_m$ and the second is the centre of order two. Both are Remak decompositions.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 295
+  last: 302
+references: []
+relations:
+- relation: specialises
+  target: grp.series.decomposition-of-dihedral-groups
+  reason: Isolates the dihedral classification and its list of decompositions from Parts 1 and 2.
+requires:
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Identify the rotation and reflection generators and the order convention for the dihedral group.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Distinguish a decomposition with two nontrivial factors from a decomposition into indecomposable
+    factors.

@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.products.retraction-gives-direct-factor
   citation: '[[grp.products.retraction-gives-direct-factor]]; [[grp.homs.conjugation-automorphism]] for
     $\gamma_{gh} = \gamma_g\gamma_h$.'
-legacy_target: grp.series.complete-normal-subgroup-is-a-direct-factor
+proves: grp.series.complete-normal-subgroup-splits-off-centraliser
+scope_review: reconciled
 references:
 - grp.homs.conjugation-automorphism
 - grp.products.retraction-gives-direct-factor
@@ -31,3 +32,12 @@ annotations:
     = \gamma_g\gamma_h$.'
   packaging:
   - Direct, by exhibiting the map.
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Compose the ambient conjugations restricted to N and use trivial centre to identify conjugating representatives
+    uniquely.
+- atom: grp.products.retraction-gives-direct-factor
+  capability: apply
+  reason: Split off N from the retraction fixing it pointwise and identify the complementary kernel with the
+    centraliser.

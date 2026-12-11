@@ -1,0 +1,52 @@
+id: grp.series.operator-composition-series-induced-by-normal-subgroup.proof-intersect-and-project
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof by intersecting with $N$ and projecting modulo $N$.**
+
+  *Idea.* Intersect each term of a $W$-composition series of $G$ with $N$, and multiply each term by $N$. Each factor of the given series survives on exactly one side, inside $N$ or in $G/N$, and the other side gets a trivial factor there. This is [[x.grp.series.composition-series.13]] and [[grp.series.length-additive.proof-cut-a-composition-series-by-n]], with each subgroup and each isomorphism checked against the operators.
+
+  Let $G = G_0 > G_1 > \cdots > G_n = 1$ be a $W$-composition series and put $A_i = N \cap G_i$ and $B_i = G_i N$.
+
+  *The $A_i$.* Each $A_i$ is a $W$-subgroup (part 1 of [[grp.series.operator-isomorphism-theorems]]) and is normal in $G_i$, because $N \trianglelefteq G$. The subgroup $A_i \le G_i$ normalises $G_{i+1}$, so part 4 gives $A_{i+1} = A_i \cap G_{i+1} \trianglelefteq A_i$ and
+
+  $$A_i / A_{i+1} \ \cong_W\ A_i G_{i+1} / G_{i+1} .$$
+
+  $A_i G_{i+1}$ is a product of two normal $W$-subgroups of $G_i$, so it is a normal $W$-subgroup of $G_i$ ([[grp.cosets.normal-intersection-and-product]] and part 1), and by part 6 its image is a normal $W$-subgroup of the $W$-simple group $G_i / G_{i+1}$. So either $A_i = A_{i+1}$, or $A_i G_{i+1} = G_i$ and $A_i/A_{i+1} \cong_W G_i/G_{i+1}$.
+
+  *The $B_i$.* Each $B_i$ is a subgroup, since $N$ is normal, and a $W$-subgroup by part 1. $B_{i+1} \trianglelefteq B_i$: elements of $G_i$ normalise $G_{i+1}$ and $N$; for $n \in N$ and $g \in G_{i+1}$, $n g n^{-1} = g \cdot (g^{-1} n g) n^{-1} \in G_{i+1} N$. The map $\psi : G_i \to B_i / B_{i+1}$, $x \mapsto x B_{i+1}$, is the inclusion followed by a quotient map, so a $W$-homomorphism. It is onto, because each element of $B_i$ is $xm$ with $x \in G_i$ and $m \in N \le B_{i+1}$. Its kernel contains $G_{i+1}$ and is a normal $W$-subgroup of $G_i$ (part 1), so its image in $G_i/G_{i+1}$ is $1$ or everything; that is, the kernel is $G_{i+1}$ or $G_i$. In the first case part 3 gives $B_i / B_{i+1} \cong_W G_i / G_{i+1}$; in the second $B_i = B_{i+1}$.
+
+  *Exactly one side is non-trivial.* If $A_i \ne A_{i+1}$, then $A_i G_{i+1} = G_i$, so $B_i = A_i G_{i+1} N = G_{i+1} N = B_{i+1}$, because $A_i \le N$. If $A_i = A_{i+1}$ and $B_i = B_{i+1}$, then by Dedekind's law ([[grp.cosets.dedekind-law]]), with $G_{i+1} \le G_i$,
+
+  $$G_i = G_i \cap G_{i+1} N = G_{i+1} (G_i \cap N) = G_{i+1} A_i = G_{i+1} A_{i+1} = G_{i+1},$$
+
+  since $A_{i+1} \le G_{i+1}$; this contradicts $G_i \ne G_{i+1}$.
+
+  *Conclusion.* $N = A_0 \ge A_1 \ge \cdots \ge A_n = 1$ is a $W$-series of $N$ whose non-trivial factors are $W$-simple. In $G/N$, the subgroups $B_i/N$ are $W$-subgroups by part 6, with $B_{i+1}/N \trianglelefteq B_i/N$ and $(B_i/N)/(B_{i+1}/N) \cong_W B_i/B_{i+1}$ by part 5 applied in $B_i$; so $G/N = B_0/N \ge \cdots \ge B_n/N = 1$ is a $W$-series whose non-trivial factors are $W$-simple. Deleting repeated terms from both ([[grp.series.equivalence-ignores-trivial-factors]], part 1, which holds for $W$-series since only terms are removed) gives $W$-composition series of $N$ and of $G/N$. Each index $i$ contributes one factor, $W$-isomorphic to $G_i/G_{i+1}$, to exactly one of the two. So the two lengths add up to $n$, and the factors of the given series are those of the two new series together. $\blacksquare$
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 277
+  last: 297
+proves: grp.series.operator-composition-series-induced-by-normal-subgroup
+scope_review: reconciled
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.normal-intersection-and-product
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.length-additive.proof-cut-a-composition-series-by-n
+- grp.series.operator-isomorphism-theorems
+- x.grp.series.composition-series.13
+requires:
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Check that the intersected and projected series remain operator series and compute their relative quotients by equivariant isomorphisms.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form the normal products in the intersection calculation before passing to the simple operator factor.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Rule out the possibility that the two steps at the same index are both trivial.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Delete repeated terms in the two induced chains and retain each indexed nontrivial factor with its multiplicity.

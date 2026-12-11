@@ -11,7 +11,7 @@ body: |-
 
   *Step 2.* Let $H < K$ with $H$ subnormal in $K$, and choose $K = L_0 \triangleright L_1 \triangleright \cdots \triangleright L_d = H$ without repetition, $d \ge 1$. By Step 1 applied $d$ times, $l(H) \le l(K) - d$. So $l(H) \le l(K) - 1$, and equality forces $d = 1$ and $K/H$ simple: that is, $H$ is normal in $K$ with simple quotient.
 
-  *Step 3.* In the chain of the theorem, each $H_{i+1}$ is subnormal in $H_i$ (part 2 of [[grp.series.subnormal-closure-properties]]), and each $H_i$ has a composition series, being finite. By Step 2 the integers $l(H_0) = l(G) > l(H_1) > \cdots > l(H_m) = 0$ decrease strictly, so $m \le l(G)$. If $m = l(G)$ each drop is exactly $1$, and by Step 2 each $H_{i+1}$ is normal in $H_i$ with simple quotient: the chain is a composition series.
+  *Step 3.* In the chain of the theorem, each $H_{i+1}$ is subnormal in $H_i$ (part 2 of [[grp.series.subnormal-closure-properties]]), and each $H_i$ has a composition series, being finite. By Step 2 the integers $l(H_0) = l(G) > l(H_1) > \cdots > l(H_m) = 0$ decrease strictly, so $m \le l(G)$. If $m = l(G)$ each drop is exactly $1$, and by Step 2 each $H_{i+1}$ is normal in $H_i$ with simple quotient: the chain is a composition series. Conversely, a composition series has length $l(G)$.
 
 
 
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
 - atom: grp.series.subnormal-closure-properties
   citation: '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
-legacy_target: grp.series.length-inequalities
+proves: grp.series.composition-length-bounds-subnormal-chains
+scope_review: reconciled
 references:
 - grp.series.length-additive
 - grp.series.operator-jordan-holder
@@ -36,3 +37,13 @@ annotations:
   packaging:
   - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for
     subgroups that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'
+requires:
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Deduce that the composition length drops along each normal inclusion by the length of the quotient.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Treat each consecutive inclusion as subnormal inside the larger term before comparing lengths.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Identify the chains that have simple quotients at every step.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $|\mathrm{cl}_G(x)| = |G|/|C_G(x)|$ and $|\mathrm{cl}_H(x)| = |H|/|C_H(x)|$, and $|G| = p|H|$. So the whole question is whether $|C_G(x)|$ is $p\,|C_H(x)|$ or $|C_H(x)|$.
 
-  Let $G$ be finite and write $C = C_G(x)$. Either some element of $C$ lies outside $H$, or $C \subseteq H$; exactly one of the two holds, and they are the hypotheses of (a) and of (b). By [[grp.actions.class-size-is-centraliser-index]] and Lagrange's theorem,
+  Let $G$ be finite and write $C = C_G(x)$. Either some element of $C$ lies outside $H$, or $C \subseteq H$; exactly one of the two holds, and they are the hypotheses of (a) and of (b). By the finite orbit–stabiliser formula for conjugation and Lagrange’s theorem,
 
   $$|\mathrm{cl}_G(x)| = \frac{|G|}{|C|} = \frac{p\,|H|}{|C|}, \qquad |\mathrm{cl}_H(x)| = \frac{|H|}{|C_H(x)|} . \qquad (\ast)$$
 
@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
-legacy_target: grp.actions.class-in-normal-subgroup-of-prime-index
+proves: grp.actions.class-in-finite-normal-subgroup-of-prime-index
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.actions.normal-subgroup-orbits-equal-size
@@ -57,3 +58,25 @@ annotations:
     In (b) the conjugation action of $G$ on its elements is cut down to the orbit $\mathrm{cl}_G(x)$ and
     then to the subgroup $H$, whose orbits there are the classes of $H$ ([[tech.act-by-conjugation-on-elements]],
     [[tech.restrict-the-action-to-a-subgroup]]).
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify each class and centraliser as an orbit and its stabiliser in the relevant group.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Express both conjugacy class sizes as the group order divided by the centraliser order.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Make the product HC of the normal subgroup and the centraliser permutable.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Make HC a subgroup containing H.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Force HC to have order |G| when it properly contains H of prime index.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Read the centraliser-to-intersection index from the size of HC.
+- atom: grp.actions.normal-subgroup-orbit-sizes
+  capability: apply
+  reason: Use equal orbit sizes to turn the ratio of conjugacy class sizes into a number of class pieces.

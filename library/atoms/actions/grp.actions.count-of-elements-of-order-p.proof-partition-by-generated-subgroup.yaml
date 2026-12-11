@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Sort the elements of order $p$ by the subgroup each one generates; every pile has $p - 1$ elements.
 
-  Let $P$ be a subgroup of order $p$ and $y \in P$ with $y \ne e$. The order of $y$ divides $|P| = p$ by Lagrange's theorem and is not $1$, so $|y| = p$; then $\langle y \rangle$ is a subgroup of $P$ with $p$ elements, so $\langle y \rangle = P$. Hence $P$ consists of $e$ and $p - 1$ elements of order $p$, each of which generates $P$.
+  Let $P$ be a subgroup of order $p$ and $y \in P$ with $y \ne e$. By [[grp.cosets.prime-order-cyclic]], $y$ generates $P$ and has order $p$. Hence $P$ consists of $e$ and $p - 1$ elements of order $p$, each of which generates $P$.
 
   Let $x$ have order $p$. Then $\langle x \rangle$ is a subgroup of order $p$ containing $x$. If $P$ is any subgroup of order $p$ containing $x$, then $x$ generates $P$ by the previous paragraph, so $P = \langle x \rangle$. So $x$ lies in exactly one subgroup of order $p$. If two different subgroups of order $p$ shared an element other than $e$, that element would have order $p$ and lie in both; so they meet only in $e$.
 
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.actions.count-of-elements-of-order-p
+proves: grp.actions.count-of-elements-of-order-p
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.generated-subgroup
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - 'Direct: a count sorted into equal piles.'
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Use that every nonidentity element of a group of order p generates it.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Use that an element of order p generates a subgroup of order p.

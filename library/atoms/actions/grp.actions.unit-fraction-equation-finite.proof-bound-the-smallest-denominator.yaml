@@ -15,13 +15,14 @@ body: |-
 
   $$q - \frac{1}{m_i} = \sum_{j \ne i} \frac{1}{m_j} ,$$
 
-  whose left side is a rational number, positive because it is a sum of $k - 1 \ge 1$ positive terms. So every solution is obtained by choosing an index $i$ ($k$ choices), a positive integer $m \le k/q$ with $q - 1/m > 0$ (finitely many choices), and a solution with $k - 1$ terms of $q - 1/m$ (finitely many, by the induction hypothesis applied to the positive rational $q - 1/m$), and then inserting $m$ in position $i$. So there are finitely many solutions. $\blacksquare$
+  whose left side is a rational number, positive because it is a sum of $k - 1 \ge 1$ positive terms. So every solution is obtained by choosing an index $i$ ($k$ choices), a positive integer $m \le k/q$ with $q - 1/m > 0$ (finitely many choices), and a solution with $k - 1$ terms of $q - 1/m$ (finitely many, by the induction hypothesis applied to the positive rational $q - 1/m$), and then inserting $m$ in position $i$. So there are finitely many solutions. For $q=1$ the tuple $(k,\ldots,k)$ is a solution, so the finitely many denominators include a largest one. $\blacksquare$
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 382
   last: 399
 cited_uses: []
-legacy_target: grp.actions.unit-fraction-equation-finite
+proves: grp.actions.unit-fraction-equation-finite
+scope_review: reconciled
 references:
 - tech.choose-an-extremal-object
 - tech.strengthen-the-statement-to-induct
@@ -31,3 +32,7 @@ annotations:
   packaging:
   - Induction on $k$, with the statement strengthened from $q = 1$ to every positive rational $q$ ([[tech.strengthen-the-statement-to-induct]]),
     and an extreme term chosen ([[tech.choose-an-extremal-object]]).
+requires:
+- atom: tech.choose-an-extremal-object
+  capability: apply
+  reason: Choose the smallest denominator so its reciprocal bounds the other terms and hence the sum.

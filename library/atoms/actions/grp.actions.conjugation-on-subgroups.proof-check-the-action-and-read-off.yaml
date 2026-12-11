@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabilisers-conjugate]],
     [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.conjugation-on-subgroups
+proves: grp.actions.conjugation-on-subgroups
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbit
@@ -53,3 +54,22 @@ annotations:
     [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Carry the identity and inverses into the conjugate of a subgroup under an inner automorphism.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Use closure of the conjugate set to recognise it as a subgroup.
+- atom: grp.actions.action
+  capability: apply
+  reason: Verify the identity and composition laws for conjugating whole subgroups.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise the normaliser as the subgroup of elements fixing H.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Transport the stabiliser formula along the orbit to compare normalisers.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use that invariance under every conjugation is normality.

@@ -1,0 +1,37 @@
+id: grp.actions.conjugation-action-properties
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  The rule $g\cdot x=gxg^{-1}$ is an action of $G$ on itself. The orbit of $x$ is its conjugacy class, its stabiliser is $C_G(x)$, and both the fixed-point set and the kernel are $Z(G)$. In particular the action is faithful exactly when the centre is trivial.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 144
+  last: 159
+references:
+- grp.actions.action
+- grp.actions.stabiliser
+- grp.actions.permutation-representation
+- grp.cosets.centraliser
+- grp.cosets.centre
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The statement asserts the two action axioms for conjugation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The formula identifies the group elements fixing one point.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action kernel consists of the elements fixing all points.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: An individual stabiliser is the subgroup commuting with one element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The fixed-point set and kernel use the elements commuting with the whole group.
+relations:
+- relation: specialises
+  target: grp.actions.conjugation-action
+  reason: This records the asserted action laws and invariants separately from the definitions and the
+    remark about inner automorphisms.

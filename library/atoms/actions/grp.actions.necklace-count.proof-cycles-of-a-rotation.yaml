@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.colouring-count]], [[grp.foundations.order-of-power]], [[grp.foundations.elements-of-order-d-in-cyclic]].'
 - atom: grp.foundations.order-of-power
   citation: '[[grp.actions.colouring-count]], [[grp.foundations.order-of-power]], [[grp.foundations.elements-of-order-d-in-cyclic]].'
-legacy_target: grp.actions.necklace-count
+proves: grp.actions.necklace-count
+scope_review: reconciled
 references:
 - grp.actions.colouring-count
 - grp.foundations.elements-of-order-d-in-cyclic
@@ -35,3 +36,22 @@ annotations:
   - '[[grp.actions.colouring-count]], [[grp.foundations.order-of-power]], [[grp.foundations.elements-of-order-d-in-cyclic]].'
   packaging:
   - 'Direct: compute each term, then regroup a sum.'
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Represent the beads and the shifts by residues under addition.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of the translating element and hence the length of each of its cycles.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Partition the beads into cosets of that cyclic subgroup, each of the same size.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: Count all the rotations of the given common order.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: Average the number of colourings fixed by rotation and group by order.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Evaluate the totients for the two divisors in the prime case.

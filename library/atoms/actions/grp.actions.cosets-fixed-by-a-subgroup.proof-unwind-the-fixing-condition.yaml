@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
 - atom: grp.cosets.index
   citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
-legacy_target: grp.actions.cosets-fixed-by-a-subgroup
+proves: grp.actions.cosets-fixed-by-a-subgroup
+scope_review: reconciled
 references:
 - grp.actions.conjugation-on-subgroups
 - grp.cosets.coset
@@ -31,3 +32,17 @@ annotations:
   - '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate the fixing equation for a coset into subgroup membership of a conjugate.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Give the conjugate subgroup the same cardinality as H and identify the normaliser as those preserving
+    H.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Make containment of the finite conjugate subgroup an equality.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Count the fixed cosets inside the normaliser by their index.

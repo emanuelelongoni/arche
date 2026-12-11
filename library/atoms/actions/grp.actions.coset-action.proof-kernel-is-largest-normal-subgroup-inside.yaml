@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
-legacy_target: grp.actions.coset-action
+proves: grp.actions.kernel-of-left-coset-action
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.cosets.core
@@ -29,3 +30,16 @@ annotations:
   - '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
   packaging:
   - 'Direct: two inclusions, the second for an arbitrary normal subgroup.'
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Use the coset action and its base stabiliser to place the kernel inside H.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Show the kernel is normal because it is the kernel of the permutation homomorphism.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugate any member of a normal subgroup lying in H and keep the result in H.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Identify the unique largest normal subgroup of G contained in H.

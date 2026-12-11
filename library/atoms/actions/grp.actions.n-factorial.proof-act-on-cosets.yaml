@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.actions.n-factorial
+proves: grp.actions.n-factorial
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.coset-action
@@ -57,3 +58,22 @@ annotations:
     [[grp.cosets.lagrange]] (in $S_n$), [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Use the coset action, the base stabiliser and transitivity of the permutation image.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: Identify the kernel with the normal core contained in H.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the core with the permutation image.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Relabel the cosets and count the resulting symmetric group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the finite image order by divisibility into the symmetric group order.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Compare the indices of N in H and G to divide n factorial by n.

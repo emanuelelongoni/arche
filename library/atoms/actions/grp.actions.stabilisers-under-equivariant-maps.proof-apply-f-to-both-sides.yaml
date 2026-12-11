@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
-legacy_target: grp.actions.stabilisers-under-equivariant-maps
+proves: grp.actions.stabilisers-under-equivariant-maps
+scope_review: reconciled
 references:
 - grp.actions.kernel-is-intersection-of-stabilisers
 - grp.actions.orbit-stabiliser-index
@@ -37,3 +38,19 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Move each group action through the map to compare fixed points, inverses and compositions.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Recognise the equivariant automorphisms as a subgroup of the symmetric group.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Replace the sizes of the two orbits by their stabiliser indices.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Compare these indices in the tower of nested stabilisers.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Use equality of all corresponding stabilisers to obtain equality of kernels.

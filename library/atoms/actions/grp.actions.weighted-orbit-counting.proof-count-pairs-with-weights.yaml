@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
     [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.actions.weighted-orbit-counting
+proves: grp.actions.weighted-orbit-counting
+scope_review: reconciled
 references:
 - grp.actions.fixing-pairs-count
 - grp.actions.orbit-stabiliser-finite-count
@@ -33,3 +34,13 @@ annotations:
     [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: a weighted count of one set in two ways.'
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Regroup the finite sum of weights by first coordinate, second coordinate and orbit.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum point contributions separately over disjoint orbits.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Replace each stabiliser order by the ratio of the acting group order to the orbit size.

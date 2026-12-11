@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.cosets.quotient-by-centre-cyclic
   citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.class-equation]], [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.actions.permutation-representation]], [[grp.actions.normal-subgroup-is-union-of-classes]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.few-classes
+proves: grp.actions.few-classes
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.actions.class-size-is-centraliser-index
@@ -68,3 +69,28 @@ annotations:
     a cyclic quotient by the centre ([[tech.rule-out-cyclic-central-quotient]]); the case $n = 6$ finds
     the kernel $M$ among the unions of classes ([[tech.build-normal-subgroups-from-classes]]) and then
     identifies $G$ by its faithful action on $K$ and its order ([[tech.identify-by-a-faithful-action-and-order]]).'
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Sum the class sizes to obtain the equation of unit fractions.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify each class as an orbit with a centraliser stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Express each class size as the group order divided by its centraliser order.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Exclude the candidate of order four with centre of index two.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Identify the groups of order two and three and the quotient of order two as cyclic.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Limit the kernel of the order-six group’s action to the possible unions of classes.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Identify the symmetric group on the three-element class with S_3 of order six.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: Verify that the identified S_3 has the three required conjugacy classes.

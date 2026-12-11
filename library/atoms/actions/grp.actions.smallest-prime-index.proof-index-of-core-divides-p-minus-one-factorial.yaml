@@ -19,7 +19,8 @@ cited_uses:
   citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
 - atom: grp.cosets.lagrange
   citation: Parts 1 and 3 of [[grp.actions.n-factorial]], [[grp.cosets.lagrange]].
-legacy_target: grp.actions.smallest-prime-index
+proves: grp.actions.smallest-prime-index
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -33,3 +34,13 @@ annotations:
   - Direct, with a contradiction inside to show $m = 1$. The techniques are [[tech.squeeze-by-coprime-divisibility]]
     (the number $m$ divides two numbers with no common prime factor), [[tech.use-the-smallest-prime-divisor]]
     and [[tech.show-normal-as-a-kernel]] ($H$ is shown to equal the kernel of the action).
+requires:
+- atom: grp.actions.coset-stabiliser-core-factorial-index
+  capability: apply
+  reason: Make the index of the core in H divide (p−1) factorial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make that index divide the order of G through the subgroup tower.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Conclude normality once H equals its core.

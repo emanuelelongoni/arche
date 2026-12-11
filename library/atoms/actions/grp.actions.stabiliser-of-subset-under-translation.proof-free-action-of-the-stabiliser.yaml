@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $K$ permutes the elements of $S$ by left multiplication, and only $e$ fixes an element; so every orbit of $K$ on $S$ has $|K|$ elements.
 
-  By part 2 of the theorem (whose proof above is two lines and uses only part 1), $K$ is finite. Let $K$ act on the set $S$ by $k \cdot s = ks$. This lands in $S$ because $kS = S$, and it is an action because it is left multiplication. The stabiliser of $s \in S$ in $K$ is $\lbrace k \in K : ks = s \rbrace = \lbrace e \rbrace$, since $ks = s$ gives $k = e$ on multiplying by $s^{-1}$ on the right. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $S$ has $|K| / 1 = |K|$ elements. The orbits partition $S$ ([[grp.actions.orbits-partition]]), so $|S|$ is $|K|$ times the number of orbits. $\blacksquare$
+  Choose $s_0\in S$. The map $k\mapsto ks_0$ sends $K$ into $S$ and is injective by right cancellation, so $K$ is finite. Let $K$ act on the set $S$ by $k \cdot s = ks$. This lands in $S$ because $kS = S$, and it is an action because it is left multiplication. The stabiliser of $s \in S$ in $K$ is $\lbrace k \in K : ks = s \rbrace = \lbrace e \rbrace$, since $ks = s$ gives $k = e$ on multiplying by $s^{-1}$ on the right. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $S$ has $|K| / 1 = |K|$ elements. The orbits partition $S$ ([[grp.actions.orbits-partition]]), so $|S|$ is $|K|$ times the number of orbits. $\blacksquare$
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 301
@@ -18,7 +18,8 @@ cited_uses:
     2 of the theorem.'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]], and part 2 of the theorem.'
-legacy_target: grp.actions.stabiliser-of-subset-under-translation
+proves: grp.actions.translation-stabiliser-size-divides-subset-size
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -28,3 +29,19 @@ annotations:
     theorem.'
   packaging:
   - 'Direct: an action with trivial stabilisers.'
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Use left translation so that K is a stabiliser and restrict its action to S.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Use that K is a subgroup and identify the stabiliser of an element of S in K as trivial.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Embed K in S by k↦ks and rule out any nonidentity element fixing s.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count each orbit of a free action of K as having |K| elements.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum those orbit sizes to obtain divisibility.

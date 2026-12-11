@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.fixing-pairs-count]], [[grp.actions.orbits-partition]].'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.fixing-pairs-count]], [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.orbit-counting
+proves: grp.actions.orbit-counting
+scope_review: reconciled
 references:
 - grp.actions.fixing-pairs-count
 - grp.actions.orbits-partition
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.actions.fixing-pairs-count]], [[grp.actions.orbits-partition]].'
   packaging:
   - 'Direct: a count of one set in two ways, with the second count sorted by orbits.'
+requires:
+- atom: grp.actions.fixing-pairs-count
+  capability: apply
+  reason: Compare the count of fixing pairs by group element and by reciprocal orbit sizes.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Sum once over each orbit by giving its members reciprocal orbit-size weights.

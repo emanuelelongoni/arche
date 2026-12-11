@@ -1,0 +1,24 @@
+id: grp.actions.translation-stabiliser-size-divides-subset-size
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  If $S$ is a finite nonempty subset of a group and $K=\{g:gS=S\}$ is its stabiliser under left translation, then $K$ is finite and $|K|$ divides $|S|$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 184
+  last: 196
+references:
+- grp.actions.subset-actions-preserve-size
+- grp.actions.stabiliser
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: read
+  reason: The subgroup is the stabiliser in the subset action by left multiplication.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The set K consists of the group elements fixing S as a point of the action.
+relations:
+- relation: specialises
+  target: grp.actions.stabiliser-of-subset-under-translation
+  reason: This isolates the divisibility proved by the action of the stabiliser on the subset.

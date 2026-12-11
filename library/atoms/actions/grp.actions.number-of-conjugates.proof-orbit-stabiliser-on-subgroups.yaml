@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
     [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.actions.number-of-conjugates
+proves: grp.actions.number-of-conjugates
+scope_review: reconciled
 references:
 - grp.actions.conjugation-on-subgroups
 - grp.actions.orbit-stabiliser-index
@@ -43,3 +44,17 @@ annotations:
     [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Identify the orbit with the conjugates, the stabiliser with the normaliser and fixed subgroups
+    with normal subgroups.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Read the number of conjugates as the normaliser index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Interpret the index as a quotient of group orders in the finite case.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Compare the normaliser index with the subgroup index in the subgroup tower.

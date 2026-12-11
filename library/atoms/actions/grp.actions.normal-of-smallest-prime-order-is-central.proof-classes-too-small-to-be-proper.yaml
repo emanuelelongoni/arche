@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.actions.normal-subgroup-is-union-of-classes
   citation: '[[grp.actions.normal-subgroup-is-union-of-classes]].'
-legacy_target: grp.actions.normal-of-smallest-prime-order-is-central
+proves: grp.actions.normal-of-smallest-prime-order-is-central
+scope_review: reconciled
 references:
 - grp.actions.normal-subgroup-is-union-of-classes
 annotations:
@@ -27,3 +28,8 @@ annotations:
   - '[[grp.actions.normal-subgroup-is-union-of-classes]].'
   packaging:
   - Contradiction, on the assumption that some class in $N$ has more than one element.
+requires:
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Use the class equation restricted to the subgroup and the bound of p on each nontrivial class
+    size.

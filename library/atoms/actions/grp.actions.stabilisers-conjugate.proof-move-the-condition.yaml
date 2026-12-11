@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.stabilisers-conjugate
+proves: grp.actions.stabilisers-conjugate
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.stabiliser
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Read membership as fixing a specified point.
+- atom: grp.actions.action
+  capability: apply
+  reason: Move the fixing equation back by the inverse of the element carrying x to its translated point.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use that a normal stabiliser is unchanged by conjugation.

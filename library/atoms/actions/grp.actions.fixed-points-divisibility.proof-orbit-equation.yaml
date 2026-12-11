@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.actions.orbit-stabiliser-bijection
   citation: '[[grp.actions.orbit-equation]], [[grp.actions.orbit-stabiliser-bijection]] (the bijection
     between cosets and orbit, for any group), [[grp.actions.orbit-representatives]].'
-legacy_target: grp.actions.fixed-points-divisibility
+proves: grp.actions.fixed-points-divisibility
+scope_review: reconciled
 references:
 - grp.actions.orbit-equation
 - grp.actions.orbit-representatives
@@ -37,3 +38,10 @@ annotations:
     cosets and orbit, for any group), [[grp.actions.orbit-representatives]].'
   packaging:
   - 'Direct: a divisibility read off a sum.'
+requires:
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Express the difference from the fixed-point count as the sum of indices of nonsingleton orbits.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Ensure those subgroup indices are finite because the orbits are finite.

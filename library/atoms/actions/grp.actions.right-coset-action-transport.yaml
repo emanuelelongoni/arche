@@ -1,0 +1,29 @@
+id: grp.actions.right-coset-action-transport
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $H\le G$. The rule $g\cdot Ha=Hag^{-1}$ defines a transitive left action on the right cosets, with stabiliser $a^{-1}Ha$ at $Ha$ and kernel $\operatorname{core}_G(H)$. The map $aH\mapsto Ha^{-1}$ is an equivariant bijection from the usual action on left cosets.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 167
+  last: 175
+references:
+- grp.cosets.coset-space
+- grp.actions.equivariant-map
+- grp.cosets.core
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Inversion exchanges the spaces of left and right cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The bijection is asserted to intertwine the two actions.
+- atom: grp.cosets.core
+  capability: read
+  reason: The kernel is identified with the core of H.
+relations:
+- relation: specialises
+  target: grp.actions.right-cosets-need-the-inverse
+  reason: This isolates the transported action and equivariant bijection from the separate criterion for
+    multiplying a representative on the left.

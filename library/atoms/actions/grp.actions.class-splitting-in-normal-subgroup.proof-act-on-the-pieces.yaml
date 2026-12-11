@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.actions.conjugacy-class]], [[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]],
     [[grp.cosets.product-is-subgroup]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.actions.class-splitting-in-normal-subgroup
+proves: grp.actions.class-splitting-in-normal-subgroup
+scope_review: reconciled
 references:
 - grp.actions.conjugacy-class
 - grp.actions.orbit-stabiliser-index
@@ -65,3 +66,28 @@ annotations:
     on its elements, and finds that its orbits there are classes of $N$ ([[tech.act-by-conjugation-on-elements]],
     [[tech.restrict-the-action-to-a-subgroup]]). The third equivalence of item 3 corrects $g$ by an element
     of $N$ so that it fixes $x$, which is the move of [[tech.frattini-argument]].
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep x and its conjugates within the normal subgroup and transport N-classes under G-conjugation.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Partition the G-class into disjoint classes under conjugation by N.
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Use conjugation as a size-preserving action on the subsets making up the partition.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Make the normal subgroup permute with the centraliser.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Recognise the resulting product of permutable subgroups as a subgroup.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Recognise the condition that two conjugations have the same value as membership in the centraliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Count the class pieces by the index of the product subgroup stabilising one piece.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Make that index divide the original index of N in the finite-index case.

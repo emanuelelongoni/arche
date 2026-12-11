@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.actions.transporter-is-coset
   citation: '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
     [[grp.actions.coset-action]].'
-legacy_target: grp.actions.transitive-is-coset-action
+proves: grp.actions.transitive-is-coset-action
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.coset-action
@@ -37,3 +38,16 @@ annotations:
     [[grp.actions.coset-action]].'
   packaging:
   - 'Direct: an explicit bijection.'
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identify equality of orbit-map values exactly with equality of point-stabiliser cosets.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the action law to check equivariance of the orbit map.
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Regard the orbit as an acted-on set under the restricted action.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Use transitivity and the stabiliser of the base coset for the converse.

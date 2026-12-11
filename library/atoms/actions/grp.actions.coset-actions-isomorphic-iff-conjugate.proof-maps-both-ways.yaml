@@ -9,7 +9,7 @@ body: |-
 
   Suppose $f \colon G/H \to G/K$ is an isomorphism. By part 3 of [[grp.actions.maps-between-coset-spaces]], $f(gH) = gaK$ for some $a$ with $a^{-1}Ha \le K$, and the inverse $f^{-1}$, which is equivariant, is $f^{-1}(gK) = gbH$ for some $b$ with $b^{-1}Kb \le H$. Then $H = f^{-1}(f(H)) = f^{-1}(aK) = abH$, so $c = ab$ lies in $H$, and $b = a^{-1}c$. Now $b^{-1}Kb \le H$ gives $K \le bHb^{-1} = a^{-1}cHc^{-1}a = a^{-1}Ha$, because $cHc^{-1} = H$ for $c \in H$. Together with $a^{-1}Ha \le K$ this gives $K = a^{-1}Ha$.
 
-  Conversely, if $K = a^{-1}Ha$ then both $a^{-1}Ha \le K$ and $(a^{-1})^{-1}K(a^{-1}) = aKa^{-1} \le H$ hold, so by the same part of [[grp.actions.maps-between-coset-spaces]] there are equivariant maps $f(gH) = gaK$ and $f'(gK) = ga^{-1}H$; they are inverse to each other, as in Proof A. $\blacksquare$
+  Conversely, if $K = a^{-1}Ha$ then both $a^{-1}Ha \le K$ and $(a^{-1})^{-1}K(a^{-1}) = aKa^{-1} \le H$ hold, so by the same part of [[grp.actions.maps-between-coset-spaces]] there are equivariant maps $f(gH) = gaK$ and $f'(gK) = ga^{-1}H$; and the two composites send $gH$ to $gaa^{-1}H=gH$ and $gK$ to $ga^{-1}aK=gK$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 370
@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.actions.stabilisers-under-equivariant-maps
   citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]]
     (part 1, that $f^{-1}$ is equivariant).'
-legacy_target: grp.actions.coset-actions-isomorphic-iff-conjugate
+proves: grp.actions.coset-actions-isomorphic-for-conjugate-subgroups
+scope_review: reconciled
 references:
 - grp.actions.maps-between-coset-spaces
 - grp.actions.stabilisers-under-equivariant-maps
@@ -31,3 +32,14 @@ annotations:
     1, that $f^{-1}$ is equivariant).'
   packaging:
   - 'Direct: two inclusions.'
+requires:
+- atom: grp.actions.maps-between-coset-spaces
+  capability: apply
+  reason: Use the classification of equivariant maps in each direction and the subgroup inclusions determined
+    by the image cosets.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Use that the inverse of a bijective equivariant map is equivariant.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Infer membership of ab in H from the equation abH = H.

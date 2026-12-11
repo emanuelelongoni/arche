@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $H$ fixes the coset $H$, so it permutes the other $n - 1$ cosets among themselves. An element of $H$ that fixes all of those fixes every coset, so the kernel of this smaller action is again $N$, and $H/N$ sits inside $S_{n-1}$.
 
-  If $n = 1$ then $H = G = N$ and there is nothing to prove; let $n \ge 2$. Let $Y$ be the set of the $n - 1$ left cosets of $H$ other than $H$ itself. For $h \in H$ the permutation $\varphi(h)$ of $G/H$ fixes the point $H$, because $hH = H$. A permutation that fixes one point maps the set of the remaining points to itself, so $\varphi(h)$ restricts to a permutation of $Y$. This gives an action of the group $H$ on $Y$, the action of $G$ restricted to $H$ and to $Y$, and so a homomorphism $\rho \colon H \to \mathrm{Sym}(Y)$. An element $h \in H$ lies in the kernel of $\rho$ exactly when it fixes every coset in $Y$; since it fixes the coset $H$ as well, that is exactly when $h$ fixes every coset, that is, when $h \in N$ by part 1. So $\ker \rho = N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $H/N$ is isomorphic to a subgroup of $\mathrm{Sym}(Y)$, which is isomorphic to $S_{n-1}$ as in the proof above. By Lagrange's theorem, $[H : N]$ divides $(n-1)!$. $\blacksquare$
+  If $n = 1$ then $H = G = N$ and there is nothing to prove; let $n \ge 2$. Let $Y$ be the set of the $n - 1$ left cosets of $H$ other than $H$ itself. For $h \in H$ the permutation $\varphi(h)$ of $G/H$ fixes the point $H$, because $hH = H$. A permutation that fixes one point maps the set of the remaining points to itself, so $\varphi(h)$ restricts to a permutation of $Y$. This gives an action of the group $H$ on $Y$, the action of $G$ restricted to $H$ and to $Y$, and so a homomorphism $\rho \colon H \to \mathrm{Sym}(Y)$. An element $h \in H$ lies in the kernel of $\rho$ exactly when it fixes every coset in $Y$; since it fixes the coset $H$ as well, that is exactly when $h$ fixes every coset, that is, when $h \in N$ by [[grp.actions.kernel-of-left-coset-action]]. So $\ker\rho=N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $H/N$ is isomorphic to a subgroup of $\mathrm{Sym}(Y)$, which has order $(n-1)!$ by [[grp.permutations.sym-depends-only-on-cardinality]]. By Lagrange's theorem, $[H : N]$ divides $(n-1)!$. $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 202
@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: Part 1 of [[grp.actions.n-factorial]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]]
     (in $S_{n-1}$).
-legacy_target: grp.actions.n-factorial
+proves: grp.actions.coset-stabiliser-core-factorial-index
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -33,3 +34,19 @@ annotations:
     $S_{n-1}$).
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Restrict the coset action to the subgroup fixing the base coset.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: Identify elements fixing all cosets as the core.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify H modulo that kernel with its permutation image.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Count the symmetric group on the n−1 remaining cosets.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show that the order of the image divides the factorial of the number of remaining cosets.

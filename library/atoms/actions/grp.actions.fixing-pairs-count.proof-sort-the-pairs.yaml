@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser-finite-count]].'
 - atom: grp.actions.stabiliser
   citation: '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.actions.fixing-pairs-count
+proves: grp.actions.fixing-pairs-count
+scope_review: reconciled
 references:
 - grp.actions.fixed-points
 - grp.actions.orbit-stabiliser-finite-count
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: one finite set counted two ways.'
+requires:
+- atom: grp.actions.fixed-points
+  capability: apply
+  reason: Recognise each row of fixing pairs with first entry g as the fixed points of g.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise each column with second entry x as the members of the stabiliser of x.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Replace the stabiliser order by the group order divided by the orbit size.

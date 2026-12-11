@@ -65,7 +65,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]],
     [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
     [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.fixed-point-congruence
+proves: grp.actions.p-group-fixed-point-count-congruence
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -87,3 +88,28 @@ relations:
 - relation: uses
   target: grp.pgroups.centre-nontrivial
   reason: Proof B needs a central subgroup of order p, and finds it inside the non-trivial centre.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a nonidentity central element in the nontrivial finite p-group.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Make the order of the central element a positive power of p.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Pass from the chosen central element to one of order p.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Give the central cyclic subgroup order p.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Give the two possible sizes of orbits of that order-p subgroup.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Count fixed points of the central subgroup modulo p.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Make the quotient act on the subgroup’s fixed points with its usual coset product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the quotient order as the next smaller power of p.

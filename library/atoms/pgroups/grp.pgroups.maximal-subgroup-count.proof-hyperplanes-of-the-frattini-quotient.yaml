@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.pgroups.maximal-subgroups
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-subgroup-count]],
     [[grp.pgroups.frattini-of-p-group]].'
-legacy_target: grp.pgroups.maximal-subgroup-count
+proves: grp.pgroups.maximal-subgroup-count
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.pgroups.elementary-abelian-subgroup-count
@@ -41,3 +42,17 @@ annotations:
     [[grp.pgroups.frattini-of-p-group]].'
   packaging:
   - 'Direct: a bijection, then a count.'
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The Frattini subgroup is contained in every maximal subgroup and the quotient is elementary
+    abelian.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The maximal subgroups have index p, so their images in the quotient are hyperplanes.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Taking the preimage reverses the passage from a maximal subgroup to its image.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The Gaussian count in codimension one gives the number of hyperplanes.

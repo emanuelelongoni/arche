@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The centre of a group is the set of elements that lie in the centraliser of every element. Part 1 says each centraliser in $G \times H$ is a product, and an intersection of products is the product of the intersections.
 
-  For any group $X$, $Z(X) = \bigcap_{x \in X} C_X(x)$, since both sides are the set of elements commuting with every $x$. By part 1, proved in Proof A by a computation that does not use part 3,
+  For any group $X$, $Z(X) = \bigcap_{x \in X} C_X(x)$, since both sides are the set of elements commuting with every $x$. Coordinatewise multiplication gives $C_{G\times H}(g,h)=C_G(g)\times C_H(h)$ because commuting with $(g,h)$ imposes the two independent coordinate conditions. Therefore
 
   $$Z(G \times H) = \bigcap_{(g, h) \in G \times H} C_G(g) \times C_H(h) .$$
 
@@ -23,7 +23,8 @@ cited_uses:
   citation: Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
 - atom: grp.products.centre-of-product
   citation: Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
-legacy_target: grp.products.centre-of-product
+proves: grp.products.product-centre-coordinatewise
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.centre
@@ -33,3 +34,14 @@ annotations:
   - Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check that a pair commutes with another exactly when each coordinate commutes with the corresponding
+    coordinate.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Identify the centraliser of a pair as the product of those two coordinate centralisers.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Intersect all the centralisers to obtain the centre.

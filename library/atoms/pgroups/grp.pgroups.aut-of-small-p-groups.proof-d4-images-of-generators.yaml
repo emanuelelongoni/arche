@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.homs.n-over-c
   citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
     [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.pgroups.aut-of-small-p-groups
+proves: grp.pgroups.aut-of-dihedral-order-eight
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.homs.determined-on-generators
@@ -55,3 +56,21 @@ annotations:
   packaging:
   - 'Direct: an upper bound from generator images, then a realisation of every candidate inside a larger
     group ([[tech.realise-inside-a-concrete-group]]).'
+requires:
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The rotation and a reflection determine the automorphism.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The copy of D4 is normal inside the dihedral group of order sixteen, enabling the conjugation
+    action.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The conjugation action has kernel equal to the centraliser of the embedded subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the conjugation kernel identifies the full automorphism group with a dihedral
+    group.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The quotient by the centre identifies the subgroup of inner automorphisms.

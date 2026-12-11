@@ -21,7 +21,7 @@ body: |-
   $$ k\,[h,k']\,k^{-1} = [h,k]^{-1}\,[h, kk'] \in [H,K] ,$$
   and the same argument shows that $k$ normalises $[H,K]$.
 
-  The normaliser $N_G([H,K])$ is a subgroup of $G$ ([[grp.cosets.normaliser]]) and contains $H$ and $K$, so it contains $\langle H \cup K \rangle$. Every generator $[h,k] = h k h^{-1} k^{-1}$ lies in $\langle H \cup K \rangle$, so $[H,K] \le \langle H \cup K \rangle$, and it is normal there.
+  Conjugations that preserve $[H,K]$ as a set still preserve it after composition or inversion. Thus its normaliser $N_G([H,K])$ ([[grp.cosets.normaliser]]) is a subgroup containing $H$ and $K$, so it contains $\langle H \cup K \rangle$. Every generator $[h,k] = h k h^{-1} k^{-1}$ lies in $\langle H \cup K \rangle$, so $[H,K] \le \langle H \cup K \rangle$, and it is normal there.
 
   (e) Let $H$ and $K$ be normal in $G$, and let $h \in H$, $k \in K$. Bracket the commutator in two ways. As $(hkh^{-1})\,k^{-1}$ it is a product of two elements of $K$, because $hkh^{-1} \in K$ by normality of $K$. As $h\,(kh^{-1}k^{-1})$ it is a product of two elements of $H$, because $kh^{-1}k^{-1} \in H$ by normality of $H$. So every generator lies in the subgroup $H \cap K$, and $[H,K] \le H \cap K$. For normality in $G$: for $g \in G$ the conjugation rule gives $g[h,k]g^{-1} = [ghg^{-1}, gkg^{-1}]$, and $ghg^{-1} \in H$, $gkg^{-1} \in K$, so this is again one of the generators. As in (d), conjugation by $g$ then carries $[H,K]$ into itself, and with $g^{-1}$ in place of $g$, onto itself.
 
@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator-identities]], [[grp.solvable.commutator-trivial-iff-commute]],
     [[grp.foundations.generated-subgroup]], [[grp.cosets.normaliser]], [[grp.cosets.normal-subgroup]],
     [[grp.cosets.centre]].'
-legacy_target: grp.solvable.commutator-subgroup-criteria
+proves: grp.solvable.commutator-subgroup-criteria
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.normal-subgroup
@@ -72,3 +73,20 @@ annotations:
   packaging:
   - Direct; each part is checked on the generators of $[H,K]$ ([[tech.check-on-generators]]). Part (e)
     is [[tech.trap-a-commutator-in-two-normal-subgroups]].
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: interpret
+  reason: Identify the generators of the mixed commutator subgroup in each clause.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Invert, conjugate and expand products of mixed commutator generators to prove the subgroup relations.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Translate trivial mixed commutators into elementwise commutation and recover the normaliser implication
+    from the exchange rule.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Pass containment and invariance checks from generators to the subgroup they generate.
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Identify membership of the centre from commutation with every group element.

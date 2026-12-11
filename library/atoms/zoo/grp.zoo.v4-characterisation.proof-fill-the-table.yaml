@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
-legacy_target: grp.zoo.v4-characterisation
+proves: grp.zoo.v4-characterisation
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.v4
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
   packaging:
   - Direct; an exhaustion of the possible values of each product.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Eliminates element orders other than one and two in the noncyclic case.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Compares the forced multiplication table with the Klein group.

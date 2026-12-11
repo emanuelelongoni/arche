@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]],
     [[grp.nilpotent.commutator-subgroup-basics]].'
-legacy_target: grp.nilpotent.lower-against-upper
+proves: grp.nilpotent.lower-against-upper
+scope_review: reconciled
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.lower-central-series
@@ -49,3 +50,17 @@ annotations:
     [[grp.nilpotent.commutator-subgroup-basics]].'
   packaging:
   - 'Induction on $i$, with the statement quantified over all $j$. Technique: [[tech.rotate-with-three-subgroups-lemma]].'
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: A lower series step is a commutator with the whole group, giving the triple commutator to be
+    bounded.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: Taking a commutator with G decreases the upper index by one.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Symmetry and monotonicity of commutator subgroups identify the two rotations inductively.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: The two bounds obtained by rotating a triple commutator imply the third bound.

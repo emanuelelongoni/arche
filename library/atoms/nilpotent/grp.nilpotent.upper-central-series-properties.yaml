@@ -1,0 +1,21 @@
+id: grp.nilpotent.upper-central-series-properties
+kind: statement
+cluster: nilpotent
+status: draft
+body: The upper central series of $G$ is defined for all indices, has normal terms, begins with $Z_0(G)=1$
+  and $Z_1(G)=Z(G)$, and is ascending. The element $x$ belongs to $Z_{i+1}(G)$ exactly when $[x,g]\in
+  Z_i(G)$ for all $g\in G$. For every $i,k\ge0$, $Z_i(G/Z_k(G))=Z_{i+k}(G)/Z_k(G)$. If $Z_k(G)=Z_{k+1}(G)$,
+  then all subsequent terms equal $Z_k(G)$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 110
+  last: 121
+references: []
+relations:
+- relation: illuminates
+  target: grp.nilpotent.upper-central-series
+  reason: These properties specify the upper central terms, their quotient behavior, and when they stabilize.
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The next term is the full preimage of the centre of the quotient by the preceding term.

@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
 - atom: grp.products.crt-congruences
   citation: '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
-legacy_target: grp.products.crt-prime-powers
+proves: grp.products.crt-prime-powers
+scope_review: reconciled
 references:
 - grp.foundations.generators-of-cyclic
 - grp.products.crt-congruences
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.products.crt-congruences]], [[grp.foundations.generators-of-cyclic]], (E1).'
   packaging:
   - 'Direct: a special case.'
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Reduce simultaneously modulo the pairwise coprime prime-power factors of n.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Use that the complementary factor gives a generator in its own coordinate.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Transport the decomposition by coordinate factors to the cyclic group.

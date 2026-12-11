@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.products.split-iff-section
   citation: '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.products.complements-are-isomorphic
+proves: grp.products.complements-are-isomorphic
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.products.semidirect-unique-factorisation
@@ -36,3 +37,16 @@ annotations:
   - '[[grp.products.split-iff-section]] or [[grp.products.semidirect-unique-factorisation]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Identify each complement with the same quotient.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use conjugation as a bijective homomorphism to transport the product and intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep N invariant under conjugation.
+- atom: grp.products.complement
+  capability: apply
+  reason: Use full product and trivial intersection and factor the conjugating element into N and H parts.

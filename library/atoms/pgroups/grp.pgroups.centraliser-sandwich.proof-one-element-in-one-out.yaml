@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
     order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
-legacy_target: grp.pgroups.centraliser-sandwich
+proves: grp.pgroups.centraliser-sandwich
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.cosets.centraliser
@@ -49,3 +50,19 @@ annotations:
     also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser is the subgroup of elements commuting with the specified element.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is the subgroup of elements commuting with all elements of the group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The strict inclusions imply proper divisibility of the finite subgroup orders.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: In order p cubed the centre already has at least p elements.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The centraliser index gives the conjugacy class size in the case of order p cubed.

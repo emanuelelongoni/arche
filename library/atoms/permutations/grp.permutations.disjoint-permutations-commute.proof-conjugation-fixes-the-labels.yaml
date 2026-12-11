@@ -9,7 +9,7 @@ body: |-
 
   By [[grp.permutations.sym-depends-only-on-cardinality]] with $Y = X$ and $f = \tau$, the permutation $\tau\sigma\tau^{-1}$ sends $\tau(x)$ to $\tau(\sigma(x))$ for every $x \in X$. Check that this equals $\sigma(\tau(x))$ for every $x$; since every point of $X$ has the form $\tau(x)$, that shows $\tau\sigma\tau^{-1} = \sigma$.
 
-  - If $x \in \operatorname{supp}(\sigma)$: $\tau$ fixes $x$, and $\tau$ fixes $\sigma(x)$, which lies in $\operatorname{supp}(\sigma)$ by the lemma in Proof A. So $\tau(\sigma(x)) = \sigma(x) = \sigma(\tau(x))$.
+  - If $x \in \operatorname{supp}(\sigma)$: $\tau$ fixes $x$, and $\tau$ fixes $\sigma(x)$, which lies in $\operatorname{supp}(\sigma)$ because $\sigma$ is injective and cannot send a moved point to a fixed point. So $\tau(\sigma(x)) = \sigma(x) = \sigma(\tau(x))$.
   - If $x \notin \operatorname{supp}(\sigma)$: then $\tau(x) \notin \operatorname{supp}(\sigma)$ either. Otherwise $\tau(x)$ would be a point moved by $\sigma$, hence fixed by $\tau$, and injectivity of $\tau$ would give $\tau(x) = x$, contradicting $x \notin \operatorname{supp}(\sigma)$. So $\sigma$ fixes both $x$ and $\tau(x)$, and $\tau(\sigma(x)) = \tau(x) = \sigma(\tau(x))$.
 
   So $\tau\sigma\tau^{-1} = \sigma$, and multiplying on the right by $\tau$ gives $\tau\sigma = \sigma\tau$. $\blacksquare$
@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.permutations.sym-depends-only-on-cardinality
   citation: '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle]], and the
     lemma that a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
-legacy_target: grp.permutations.disjoint-permutations-commute
+proves: grp.permutations.disjoint-permutations-commutation
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 - grp.permutations.disjoint-permutations-commute.proof-check-pointwise
@@ -38,3 +39,10 @@ annotations:
     a permutation maps its support to itself, proved at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]].'
   packaging:
   - Direct; a case split on the point.
+requires:
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Interpret conjugation by the second permutation as relabelling the action of the first.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use the fixed points of the second permutation on the support of the first.

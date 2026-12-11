@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   citation: '[[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
-legacy_target: grp.pgroups.counting-subgroups-containing
+proves: grp.pgroups.counting-subgroups-containing
+scope_review: reconciled
 references:
 - grp.pgroups.counting-subgroups
 - grp.pgroups.maximal-subgroups-containing-a-subgroup
@@ -34,3 +35,12 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
   packaging:
   - Induction on $n$, with a double count modulo $p$ in the step.
+requires:
+- atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
+  capability: apply
+  reason: The number of maximal subgroups containing either the fixed subgroup or an intermediate subgroup
+    is congruent to one modulo p.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Each maximal subgroup containing H is strictly smaller, so induction counts the intermediate
+    subgroups inside it.

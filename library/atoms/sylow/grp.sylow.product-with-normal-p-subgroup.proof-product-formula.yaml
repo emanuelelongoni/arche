@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.permutable-subgroups]], [[grp.foundations.generated-subgroup]],
     [[grp.cosets.product-formula]].'
-legacy_target: grp.sylow.product-with-normal-p-subgroup
+proves: grp.sylow.product-with-normal-p-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.permutable-subgroups
@@ -45,3 +46,14 @@ annotations:
     [[grp.cosets.product-formula]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Normality makes the factor subgroups permutable, so their product is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The subgroup product has the product of the orders divided by the order of the intersection,
+    a power of p.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A subgroup that contains both factors contains their product, which is already a subgroup.

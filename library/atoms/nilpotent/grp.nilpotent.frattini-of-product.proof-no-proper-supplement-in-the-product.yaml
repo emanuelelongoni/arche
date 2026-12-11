@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
 - atom: tech.project-onto-a-factor
   citation: '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
-legacy_target: grp.nilpotent.frattini-of-product
+proves: grp.nilpotent.frattini-product-lower-inclusion
+scope_review: reconciled
 references:
 - grp.nilpotent.frattini-supplement
 - tech.project-onto-a-factor
@@ -32,3 +33,12 @@ annotations:
   - '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: The coordinate subgroup cannot have a proper supplement because such a supplement would restrict
+    to a proper supplement in the factor.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Comparing coordinates in a supplement equation reduces it to the supplement equation for one
+    factor.

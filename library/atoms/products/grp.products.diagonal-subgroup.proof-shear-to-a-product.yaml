@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
 - atom: grp.homs.simple-group
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
-legacy_target: grp.products.diagonal-subgroup
+proves: grp.products.diagonal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.normal-subgroup
@@ -40,3 +41,20 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset]], [[grp.homs.simple-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply by a diagonal element to move a pair onto the second axis.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Show that the second-axis part of the overgroup is stable under every conjugation.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Verify closure under products and inverses for the pairs with equal quotient coordinates.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate the difference of the two components lying in N into equality of their cosets.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Recognise maximality of the diagonal as absence of proper nontrivial normal subgroups of a nontrivial
+    G.

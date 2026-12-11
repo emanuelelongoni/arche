@@ -1,0 +1,21 @@
+id: grp.pgroups.aut-of-dihedral-order-eight
+kind: statement
+cluster: pgroups
+status: draft
+body: The automorphism group of the dihedral group $D_4$ of order eight is isomorphic to $D_4$. Its inner
+  automorphism group is isomorphic to $V_4$ and has index two, so its outer automorphism group has order
+  two.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 214
+  last: 224
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.aut-of-small-p-groups
+  reason: This identifies the automorphism, inner automorphism, and outer automorphism groups of the dihedral
+    group of order eight.
+requires:
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The outer automorphism group is the quotient of the automorphism group by its inner subgroup.

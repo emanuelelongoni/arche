@@ -1,0 +1,21 @@
+id: grp.nilpotent.nilpotent-subgroup-subnormal-chain
+kind: statement
+cluster: nilpotent
+status: draft
+body: Let $G$ be nilpotent of class $c$ and let $H\le G$. The sequence $H=H\gamma_{c+1}(G)\trianglelefteq
+  H\gamma_c(G)\trianglelefteq\cdots\trianglelefteq H\gamma_1(G)=G$ is subnormal. In particular every subgroup
+  is subnormal through at most $c$ strict steps.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 165
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.nilpotent.subgroups-subnormal
+  reason: The lower central terms give a subnormal chain of the same length as the one made from upper
+    terms.
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The lower terms form a descending chain from the group to the identity.

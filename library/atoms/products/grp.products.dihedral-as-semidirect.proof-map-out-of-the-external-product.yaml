@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Start from $C_n \rtimes_{-1} C_2$ and send $(i, j)$ to $r^i s^j$. The one condition for this to be a homomorphism is $s r s^{-1} = r^{-1}$. It is injective by looking at where the corner $0$ goes, and then a bijection because both groups have $2n$ elements.
 
-  Write $G = \mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/2$ with $\varphi_j(i) = (-1)^j i$. The computations with labels in part 1 of Proof A give $r^n = e$, $s^2 = e$, $s \ne e$ and $s r s^{-1} = r^{-1}$; nothing else from Proof A is used. Because $r^n = e$, the rule $\alpha(i) = r^i$ is a well-defined homomorphism $\mathbb{Z}/n \to D_n$; because $s^2 = e$, the rule $\beta(j) = s^j$ is a well-defined homomorphism $\mathbb{Z}/2 \to D_n$ ([[grp.homs.homs-from-cyclic]]). The condition $(\ast)$ of the universal property of the semidirect product ([[grp.products.semidirect-universal-property]]) reads
+  Write $G = \mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/2$ with $\varphi_j(i) = (-1)^j i$. The formulas $r(x)=x+1$ and $s(x)=-x$ on $\mathbb Z/n$ give $r^n=e$, $s^2=e$ and $srs^{-1}=r^{-1}$. Since $n\ge3$, $s(1)\ne1$. Because $r^n = e$, the rule $\alpha(i) = r^i$ is a well-defined homomorphism $\mathbb{Z}/n \to D_n$; because $s^2 = e$, the rule $\beta(j) = s^j$ is a well-defined homomorphism $\mathbb{Z}/2 \to D_n$ ([[grp.homs.homs-from-cyclic]]). The condition $(\ast)$ of the universal property of the semidirect product ([[grp.products.semidirect-universal-property]]) reads
 
   $$\alpha\bigl(\varphi_j(i)\bigr) = \beta(j)\, \alpha(i)\, \beta(j)^{-1}, \qquad\text{that is,}\qquad r^{(-1)^j i} = s^j\, r^i\, s^{-j} .$$
 
@@ -17,7 +17,7 @@ body: |-
 
   *$\theta$ is surjective.* $G$ has $2n$ elements and so has $D_n$ ([[grp.zoo.dn-order]]); an injective map between finite sets of the same size is a bijection.
 
-  So $\theta$ is an isomorphism, which is part 3. It carries the subgroups $\widehat{N}$ and $\widehat{H}$ of $G$ onto $\langle r \rangle$ and $\langle s \rangle$, so by part 3 of the recognition theorem ([[grp.products.internal-semidirect-product]]) $\langle r \rangle$ is normal and $D_n = \langle r \rangle \rtimes \langle s \rangle$; the unique form $r^i s^j$ and the product rule are the coordinates and the multiplication of $G$ carried across $\theta$. That is parts 1 and 2. Part 4 is proved as in Proof A. $\blacksquare$
+  So $\theta$ is an isomorphism, which is part 3. It carries the subgroups $\widehat{N}$ and $\widehat{H}$ of $G$ onto $\langle r \rangle$ and $\langle s \rangle$, so by part 3 of the recognition theorem ([[grp.products.internal-semidirect-product]]) $\langle r \rangle$ is normal and $D_n = \langle r \rangle \rtimes \langle s \rangle$; the unique form $r^i s^j$ and the product rule are the coordinates and the multiplication of $G$ carried across $\theta$. The rotation subgroup has index two because there are two reflection coordinates. $\blacksquare$
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 358
@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.zoo.dn-order
   citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
     [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
-legacy_target: grp.products.dihedral-as-semidirect
+proves: grp.products.finite-dihedral-semidirect-coordinates
+scope_review: reconciled
 references:
 - grp.homs.homs-from-cyclic
 - grp.homs.injective-iff-trivial-kernel
@@ -51,3 +52,22 @@ annotations:
     [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
   packaging:
   - 'Direct: a homomorphism is built, then shown to be a bijection by counting.'
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: Read the identities for r and s from the labels and use the image of 0 to detect the kernel.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Build homomorphisms from the named cyclic factors using the power relations.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Extend the compatible pair of homomorphisms to the twisted product.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce injectivity from the kernel calculation.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: Count the order of the finite target and compare it with the source order.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Transport the coordinate subgroups of the external product into the internal decomposition.

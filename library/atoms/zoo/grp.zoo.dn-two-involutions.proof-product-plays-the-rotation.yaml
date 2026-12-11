@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
 - atom: grp.zoo.dn-presentation-rotation-reflection
   citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
-legacy_target: grp.zoo.dn-two-involutions
+proves: grp.zoo.dn-two-involutions
+scope_review: reconciled
 references:
 - grp.zoo.dn-normal-form
 - grp.zoo.dn-presentation-rotation-reflection
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
   packaging:
   - Direct, with one step by contradiction.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Distinguishes rotation and reflection expressions.
+- atom: grp.zoo.dihedral-generator-recognition
+  capability: apply
+  reason: Recognises the finite group from the rotation order and reflection.

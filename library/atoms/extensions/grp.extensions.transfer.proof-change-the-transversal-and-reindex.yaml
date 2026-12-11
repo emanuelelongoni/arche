@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.extensions.transfer
+proves: grp.extensions.transfer
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.cosets.coset
@@ -51,3 +52,14 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - 'Direct: two computations, each closed by reindexing a product along a permutation.'
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify the unique representative of each left coset and express replacement representatives by
+    multiplying inside H.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Use the permutation representation for the left cosets to reindex the product in each calculation.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Reorder factors and cancel conjugating terms in the abelian quotient of H.

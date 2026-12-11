@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
     (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.sylow.counting
+proves: grp.sylow.counting
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.fixed-point-congruence
@@ -49,3 +50,25 @@ annotations:
     (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The subgroup acts by left multiplication on its own left cosets.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The number of fixed cosets agrees modulo p with the full coset count.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: The number of fixed cosets, the index of S in its normaliser, is prime to p.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow subgroups are conjugates of S, so their number is the index of its stabiliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The number of distinct conjugates equals the normaliser index.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The index of S in G equals the prime-to-p part m.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The equality of indices gives both cancellation modulo p and the divisibility by m.

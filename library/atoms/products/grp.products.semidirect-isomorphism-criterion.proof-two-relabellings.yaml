@@ -21,7 +21,7 @@ body: |-
 
   This is the multiplication of $N \rtimes_{\varphi''} H$ with $\varphi''_k = \varphi'_{\beta^{-1}(k)}$, the homomorphism $\varphi' \circ \beta^{-1}$. So $g$ is an isomorphism $N \rtimes_{\varphi'} H \to N \rtimes_{\varphi''} H$.
 
-  *Compose.* $\varphi''_k = \alpha\, \varphi_{\beta^{-1}(k)}\, \alpha^{-1}$, which is $\psi_k$ by $(\mathrm{E})$ in its solved form. So $g \circ f : (n, h) \mapsto (\alpha(n), \beta(h))$ is an isomorphism $N \rtimes_\varphi H \to N \rtimes_\psi H$. $\blacksquare$
+  *Compose.* $\varphi''_k = \alpha\, \varphi_{\beta^{-1}(k)}\, \alpha^{-1}$, which is $\psi_k$ by $(\mathrm{E})$ in its solved form. So $g \circ f : (n, h) \mapsto (\alpha(n), \beta(h))$ is an isomorphism $N \rtimes_\varphi H \to N \rtimes_\psi H$. Each coordinate map sends its factor onto itself and preserves the identity, so the two standard factors map onto their counterparts. $\blacksquare$
 
 
 
@@ -40,7 +40,8 @@ cited_uses:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: '[[grp.products.semidirect-product]]; [[tech.transport-structure-along-an-isomorphism]]. The
     general statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
-legacy_target: grp.products.semidirect-isomorphism-criterion
+proves: grp.products.equivalent-actions-give-isomorphism
+scope_review: reconciled
 references:
 - grp.products.equivalent-actions
 - grp.products.semidirect-product
@@ -52,3 +53,13 @@ annotations:
     statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
   packaging:
   - Direct; two special cases composed.
+requires:
+- atom: tech.transport-structure-along-an-isomorphism
+  capability: apply
+  reason: Carry the original group law across each coordinate bijection and compose the resulting isomorphisms.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Identify each transported law with the indicated twisted multiplication.
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: Recognise the second transported action as the requested action from the compatibility equality.

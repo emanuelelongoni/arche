@@ -36,18 +36,40 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
     [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
-legacy_target: grp.permutations.order-twice-odd
 references:
 - grp.foundations.even-order-has-involution
 - grp.homs.first-isomorphism
+- grp.permutations.cayley
 - grp.permutations.cycle-type-of-a-translation
-- grp.permutations.sign
-- grp.permutations.sign-of-a-cycle
+- grp.permutations.sign-on-a-finite-set
 - grp.permutations.subgroup-half-even
-- tech.show-normal-as-a-kernel
 annotations:
   uses_note:
   - '[[grp.permutations.cycle-type-of-a-translation]], [[grp.permutations.sign-of-a-cycle]], [[grp.permutations.sign]],
     [[grp.homs.first-isomorphism]], [[grp.foundations.even-order-has-involution]].'
   packaging:
   - Direct. The normality comes from exhibiting the subgroup as a kernel ([[tech.show-normal-as-a-kernel]]).
+proves: grp.permutations.order-twice-odd
+scope_review: reconciled
+requires:
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: Obtain an odd number of even-length cycles from an element of order equal to the full power
+    of two.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Use the homomorphism into permutations afforded by the regular representation.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Compose the sign with the regular representation and use the explicit odd permutation to get
+    surjectivity.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Recognise the qualifying elements as the normal kernel of that composite.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the two-element image to give the kernel index two.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Get a suitable element of order two for the special case when the group order is twice an odd
+    integer.

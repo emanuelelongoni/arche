@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.coset-action]], [[grp.actions.cosets-fixed-by-a-subgroup]], [[grp.actions.fixed-point-congruence]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.normalisers-grow
+proves: grp.pgroups.normalisers-grow
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.cosets-fixed-by-a-subgroup
@@ -48,3 +49,18 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count modulo $p$.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The subgroup acts by left multiplication on the left cosets.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: A coset is fixed by the subgroup precisely when the conjugate inclusion condition holds, which
+    becomes equality for finite subgroups of the same size.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed cosets have cardinality congruent modulo p to the total coset count.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The ambient index is a nontrivial power of p, and the normaliser index is a positive divisor
+    of the ambient index.

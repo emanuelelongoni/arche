@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
 - atom: grp.extensions.two-cocycle
   citation: '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
-legacy_target: grp.extensions.order-kills-cohomology
+proves: grp.extensions.order-kills-cohomology
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.derivation
@@ -45,3 +46,22 @@ annotations:
   - '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Sum the derivation and cocycle identities over the last variable and reindex each left translation.
+- atom: grp.extensions.derivation
+  capability: interpret
+  reason: Identify the averaged derivation as the principal derivation of the resulting sum.
+- atom: grp.extensions.first-cohomology-from-derivations
+  capability: apply
+  reason: Use additivity of the principal derivation map before cancelling the group order.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Identify the averaged cocycle as the coboundary of the summed cochain.
+- atom: grp.extensions.normalised-cochains-compute-second-cohomology
+  capability: apply
+  reason: Use additivity of the coboundary map before cancelling the group order.
+- atom: tech.bezout-on-exponents
+  capability: apply
+  reason: Invert multiplication by the index when it is coprime to the order of the finite kernel.

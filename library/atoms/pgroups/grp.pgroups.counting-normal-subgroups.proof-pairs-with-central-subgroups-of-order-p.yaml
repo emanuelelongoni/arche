@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.omega-and-p-th-powers]],
     [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
     [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.counting-normal-subgroups
+proves: grp.pgroups.counting-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-power
@@ -73,3 +74,22 @@ annotations:
   packaging:
   - Induction on $n$, through the quotients by central subgroups of order $p$; in the step, one set counted
     in two ways, modulo $p$.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The intersection of each nontrivial normal subgroup with the centre has a nontrivial p-primary
+    component.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: There exist central subgroups of order p, the other variable in the double count.
+- atom: grp.pgroups.omega-and-p-th-powers
+  capability: apply
+  reason: The central elements killed by p form an elementary abelian subgroup containing all central
+    order-p subgroups.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: There are one modulo p lines in each nonzero elementary abelian subgroup counted.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Normal subgroups containing a fixed central subgroup of order p correspond to normal subgroups
+    in a smaller quotient.

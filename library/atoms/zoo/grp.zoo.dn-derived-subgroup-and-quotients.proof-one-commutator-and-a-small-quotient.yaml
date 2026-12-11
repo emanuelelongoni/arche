@@ -52,7 +52,8 @@ cited_uses:
   citation: (N1), (N5) of [[grp.zoo.dn]]; [[grp.zoo.dn-normal-subgroups]], [[grp.zoo.dn-centre]], [[grp.cosets.quotient-group]],
     [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.solvable.derived-subgroup]].
-legacy_target: grp.zoo.dn-derived-subgroup-and-quotients
+proves: grp.zoo.dn-derived-subgroup-and-quotients
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -69,3 +70,10 @@ annotations:
     [[grp.solvable.derived-subgroup]].
   packaging:
   - Direct; part 2 by two inclusions.
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: An abelian quotient bounds the derived subgroup from above.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The commutator of the generators supplies the reverse containment.

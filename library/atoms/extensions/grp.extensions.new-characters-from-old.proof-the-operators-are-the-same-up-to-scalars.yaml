@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.extensions.linear-representation
   citation: '[[grp.extensions.linear-representation]] (invariant subspace, irreducible); fact (T1).'
-legacy_target: grp.extensions.new-characters-from-old
+proves: grp.extensions.new-characters-from-old
+scope_review: reconciled
 references:
 - grp.extensions.linear-representation
 annotations:
@@ -25,3 +26,11 @@ annotations:
   - '[[grp.extensions.linear-representation]] (invariant subspace, irreducible); fact (T1).'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Check that composing with the quotient and multiplying by nonzero scalars preserve the action law
+    and the invariant subspaces.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Pull a multiplying scalar out of the trace to get the twisted character.

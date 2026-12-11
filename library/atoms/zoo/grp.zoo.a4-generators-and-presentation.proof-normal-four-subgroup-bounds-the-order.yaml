@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
 - atom: grp.zoo.a4-subgroup-lattice
   citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
-legacy_target: grp.zoo.a4-generators-and-presentation
+proves: grp.zoo.a4-generators-and-presentation
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.free.presentation
@@ -47,3 +48,10 @@ annotations:
   - '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
   packaging:
   - Direct; an upper bound on one side and a surjection on the other ([[tech.compare-sizes-to-force-equality]]).
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list detects generation in the concrete permutation group.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking the three relators gives the map from the presented group.

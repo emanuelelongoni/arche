@@ -13,10 +13,15 @@ source:
   first: 241
   last: 252
 cited_uses: []
-legacy_target: grp.zoo.s3-realisations
+proves: grp.zoo.gl2-f2-on-three-vectors
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - The definition of $\theta$ and its injectivity from the previous proof; linear algebra over $\mathbb{F}_2$.
   packaging:
   - 'Direct: a preimage is constructed.'
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: A basis determines its linear transformation, and taking a basis to a basis makes it invertible.

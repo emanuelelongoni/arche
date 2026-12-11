@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.s4-cycle-types]], [[grp.foundations.exponent-two-abelian]],
     [[grp.zoo.s4-subgroups-of-order-6]], [[grp.zoo.s4-sylow-subgroups]], [[grp.cosets.index-two-normal]],
     [[grp.zoo.s4-normal-series]].'
-legacy_target: grp.zoo.s4-subgroups
+proves: grp.zoo.s4-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
@@ -72,3 +73,13 @@ annotations:
     [[grp.zoo.s4-sylow-subgroups]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-normal-series]].'
   packaging:
   - 'Direct: a case split on the order.'
+requires:
+- atom: grp.zoo.s4-subgroups-of-order-6
+  capability: apply
+  reason: This classifies the order-six row.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The order-eight and order-three rows use their earlier classification.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every candidate order divides twenty-four.

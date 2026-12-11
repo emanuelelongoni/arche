@@ -9,7 +9,9 @@ body: |-
 
   *Part 1.* A group $X$ is abelian exactly when $Z(X) = X$. By part 3 of [[grp.products.centre-of-product]], $Z(G \times H) = Z(G) \times Z(H)$. For subsets $A \subseteq G$ and $B \subseteq H$, $A \times B = G \times H$ exactly when $A = G$ and $B = H$, since $G$ and $H$ are not empty. So $G \times H$ is abelian exactly when $Z(G) = G$ and $Z(H) = H$.
 
-  *Part 2.* By [[grp.products.factors-in-product]], $G \times 1$ is a subgroup of $G \times H$ isomorphic to $G$. Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so if $G \times H$ is cyclic then so is $G \times 1$, and hence $G$. The same holds for $H$. $\blacksquare$
+  *Part 2.* By [[grp.products.factors-in-product]], $G \times 1$ is a subgroup of $G \times H$ isomorphic to $G$. Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so if $G \times H$ is cyclic then so is $G \times 1$, and hence $G$. The same holds for $H$.
+
+  The product $C_2\times C_2$ has four elements, all of order at most two by [[grp.products.order-in-product]], so it is not cyclic. $\blacksquare$
 source:
   path: lessons/groups/products/01-direct-product.md
   first: 447
@@ -21,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.products.factors-in-product
   citation: '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.products.product-abelian-iff
+proves: grp.products.product-abelian-iff
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.centre-of-product
@@ -31,3 +34,19 @@ annotations:
   - '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Recognise an abelian group by its centre being the whole group.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: Replace the centre of the product by the product of the centres.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Realise each factor as an isomorphic subgroup of the product.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Infer cyclicity of each embedded factor when the whole product is cyclic.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Rule out a generator of order four in the product of two cyclic groups of order two.

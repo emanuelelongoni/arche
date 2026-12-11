@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
     [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.aut-acts-on-frattini-quotient
+proves: grp.pgroups.aut-acts-on-frattini-quotient
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.homs.characteristic-subgroup
@@ -73,3 +74,22 @@ annotations:
     [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; the divisibility is a count of a set that $K$ permutes with trivial stabilisers.
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The Frattini subgroup is characteristic and its quotient is elementary abelian.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Automorphisms of the quotient are invertible linear maps.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Any tuple lifting one basis of the Frattini quotient generates the group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism fixing the lifted tuple fixes the group.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: All orbits of the kernel on the set of lifted tuples have size equal to the kernel order.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel is the image in the invertible linear group.

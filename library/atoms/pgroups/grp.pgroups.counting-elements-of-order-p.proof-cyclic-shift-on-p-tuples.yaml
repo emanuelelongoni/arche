@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.counting-elements-of-order-p
+proves: grp.pgroups.counting-elements-of-order-p
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.cosets.lagrange
@@ -38,3 +39,12 @@ annotations:
   - '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count of fixed points of a group of order $p$.'
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Rotation by a cyclic group of order p makes the number of fixed tuples congruent to the total
+    tuple count.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each order-p subgroup contributes p minus one nonidentity elements, and two distinct such subgroups
+    have trivial intersection.

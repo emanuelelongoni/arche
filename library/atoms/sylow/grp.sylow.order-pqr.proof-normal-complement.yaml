@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.normal-sylow-of-normal-subgroup
   citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.extensions.burnside-normal-complement]],
     [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
-legacy_target: grp.sylow.order-pqr
+proves: grp.sylow.order-pqr
+scope_review: reconciled
 references:
 - grp.extensions.burnside-normal-complement
 - grp.homs.aut-of-cyclic
@@ -47,3 +48,25 @@ annotations:
     [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.sylow.conjugacy]], [[grp.sylow.counting]].'
   packaging:
   - Direct, resting on a theorem from a later cluster.
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The quotient of a Sylow p-normaliser by its centraliser embeds in its automorphism group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of the prime-order Sylow subgroup has order p-1.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: A Sylow p-subgroup central in its normaliser has a normal complement K.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The Sylow r-subgroup of K is unique because q is smaller than r.
+- atom: grp.sylow.normal-sylow-in-normal-subgroup
+  capability: apply
+  reason: The normal Sylow r-subgroup of K is normal in G.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: K contains every Sylow q-subgroup because it is normal and contains one of full q-power order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product of the subgroups of orders q and r fills K.

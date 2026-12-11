@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.permutations.normal-iff-union-of-classes
   citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]],
     [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.klein-four-in-s4]].'
-legacy_target: grp.permutations.normal-subgroups-of-s4
+proves: grp.permutations.normal-subgroups-of-s4
+scope_review: reconciled
 references:
 - grp.cosets.eg-normal-subgroups-of-s4
 - grp.permutations.eg-class-splitting-a4
@@ -47,3 +48,19 @@ annotations:
     [[grp.permutations.klein-four-in-s4]].'
   packaging:
   - 'Direct: an exhaustive list of candidates, each tested.'
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: List candidate orders by summing class sizes, keeping only divisors.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Use symmetric-group cycle type counts to obtain the sizes of the five classes.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: Use the four class sizes of A4.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Identify the candidate of order twelve with the even subgroup.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Identify the candidate of order four with the actual normal Klein four subgroup.

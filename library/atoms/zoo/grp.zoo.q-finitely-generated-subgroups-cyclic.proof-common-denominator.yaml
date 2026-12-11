@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.foundations.subgroups-of-cyclic]]; Bézout''s identity for the explicit generator.'
-legacy_target: grp.zoo.q-finitely-generated-subgroups-cyclic
+proves: grp.zoo.q-finitely-generated-subgroups-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.q-finitely-generated-subgroups-cyclic
@@ -24,3 +25,7 @@ annotations:
   - '[[grp.foundations.subgroups-of-cyclic]]; Bézout''s identity for the explicit generator.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Clearing denominators places the subgroup inside a cyclic group.

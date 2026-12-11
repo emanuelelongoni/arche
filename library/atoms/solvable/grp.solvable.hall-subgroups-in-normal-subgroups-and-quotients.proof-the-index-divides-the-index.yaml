@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
     [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
-legacy_target: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+proves: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -51,3 +52,26 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Show the product with the normal subgroup is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Identify the index of the intersection in the normal subgroup with the index of the Hall subgroup
+    in the product.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: See that both relevant indices divide the original Hall index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Retain the prime restrictions when taking orders of subgroups and quotients.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the projected Hall subgroup with the quotient by the intersection.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Keep normality of the intersection and product in the case of a normal Hall subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Keep normality after projecting the product to the quotient.

@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.foundations.lattice-of-z
   citation: '[[grp.foundations.lattice-of-z]], (E1), and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$ from
     the introduction.'
-legacy_target: grp.products.lcm-equals-product
+proves: grp.products.lcm-equals-product
+scope_review: reconciled
 references:
 - grp.foundations.lattice-of-z
 annotations:
@@ -30,3 +31,7 @@ annotations:
   packaging:
   - Induction (on the number of integers) for the description of common multiples and for one direction;
     contrapositive for the other.
+requires:
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: Express the intersection of all subgroups of multiples in terms of repeated least common multiples.

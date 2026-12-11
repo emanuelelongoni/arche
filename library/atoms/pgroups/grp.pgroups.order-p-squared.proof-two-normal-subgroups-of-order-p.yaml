@@ -57,7 +57,8 @@ cited_uses:
     [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
     (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
     count of conjugacy classes.'
-legacy_target: grp.pgroups.order-p-squared
+proves: grp.pgroups.order-p-squared
+scope_review: reconciled
 references:
 - grp.actions.smallest-prime-index
 - grp.cosets.index-two-normal
@@ -74,3 +75,18 @@ annotations:
     classes.'
   packaging:
   - A case split on the largest order of an element; each case direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If there is no element of order p squared, every nonidentity element has order p.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The two cyclic subgroups of order p have index the smallest prime divisor of the group order
+    and are normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product of two subgroups of order p with trivial intersection has order p squared.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The two normal subgroups have trivial intersection, so they commute elementwise and give an
+    abelian direct product.

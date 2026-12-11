@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.zoo.pair-diagonals-and-pairings
   citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
     (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
-legacy_target: grp.zoo.s4-quotient-by-v4
+proves: grp.zoo.s4-action-on-pairings
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -45,3 +46,7 @@ annotations:
     (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
   packaging:
   - 'Direct: a homomorphism, shown onto by two elements, and its kernel found by a count.'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the explicit action on the three pairings determines the quotient.

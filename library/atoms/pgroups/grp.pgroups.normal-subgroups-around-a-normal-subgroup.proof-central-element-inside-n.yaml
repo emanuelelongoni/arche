@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.pgroups.subgroups-of-every-order
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]],
     [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
-legacy_target: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+proves: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.correspondence
@@ -52,3 +53,21 @@ annotations:
     [[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.normal-of-order-p-central]].'
   packaging:
   - Part 1 by induction on $n$; part 2 directly; part 3 by iterating parts 1 and 2.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The designated normal subgroup contains a nontrivial central element for the first induction
+    step.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A power of that central element has order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The quotient correspondence transports normal inclusions inside and above the designated subgroup.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Normal subgroups of the quotient provide the larger normal subgroups above N.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: Adjacent normal factors in the constructed chain have order p and are central in their corresponding
+    quotients.

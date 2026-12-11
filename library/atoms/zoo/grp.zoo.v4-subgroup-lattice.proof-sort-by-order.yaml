@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
-legacy_target: grp.zoo.v4-subgroup-lattice
+proves: grp.zoo.v4-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.v4
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
   packaging:
   - Direct; case analysis on the order.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bounds all the possible subgroup sizes.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The three involutions account for every subgroup of order two.

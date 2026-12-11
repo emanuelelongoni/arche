@@ -58,7 +58,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
     and for part 4 [[grp.homs.fibres-of-homomorphism]].'
-legacy_target: grp.products.goursat
+proves: grp.products.goursat
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.normal-subgroup
@@ -72,3 +73,25 @@ annotations:
   packaging:
   - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative, then an explicit
     inverse.'
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute the projections, axis parts and pair products coordinatewise.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use conjugates of elements on each axis to make the axis part normal in its projection.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Equate first-coordinate cosets exactly when the corresponding second-coordinate cosets agree.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiply the matching cosets by multiplying their representatives.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Identify the preimage of a graph as a subgroup by the two coordinate closure conditions.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use that the correspondence of quotient groups sends the identity and inverses to their counterparts.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Count projections of a finite subgroup by summing fibres of the size of the opposite axis part.

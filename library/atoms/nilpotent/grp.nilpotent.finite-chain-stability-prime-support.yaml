@@ -1,0 +1,20 @@
+id: grp.nilpotent.finite-chain-stability-prime-support
+kind: statement
+cluster: nilpotent
+status: draft
+body: Let $G$ be finite and let $\mathcal G$ be a chain of subgroups from $G$ to the identity. Every prime
+  dividing the order of $\mathrm{St}(\mathcal G)$ divides $|G|$. Thus an automorphism stabilising the
+  chain and having order coprime to $|G|$ is the identity.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 167
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.nilpotent.stability-group-coprime
+  reason: This is the prime-support conclusion for a finite group stabilising a chain.
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: A stabilising automorphism moves elements only within the prescribed cosets of the next term.

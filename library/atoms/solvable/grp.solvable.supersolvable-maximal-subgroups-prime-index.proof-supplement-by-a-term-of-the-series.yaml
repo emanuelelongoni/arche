@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.solvable.supersolvable-chief-factors
   citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.solvable.supersolvable-maximal-subgroups-prime-index
+proves: grp.solvable.supersolvable-maximal-subgroups-prime-index
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.lagrange
@@ -48,3 +49,18 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct, after choosing an extremal index.
+requires:
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Choose a normal series with all factors of prime order.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Form the product of the maximal subgroup and the first normal term of the series not contained in
+    it.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Write the index as the order of that normal term divided by the order of its intersection with the
+    maximal subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use the prime-order factor to show the intersection is the next series term.

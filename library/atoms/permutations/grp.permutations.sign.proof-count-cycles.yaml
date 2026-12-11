@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
 - atom: grp.permutations.transposition-merges-or-splits
   citation: '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
-legacy_target: grp.permutations.sign
+proves: grp.permutations.sign
+scope_review: reconciled
 references:
 - grp.permutations.parity-reduces-to-the-identity
 - grp.permutations.transposition-merges-or-splits
@@ -44,3 +45,10 @@ relations:
   target: grp.permutations.minimal-transposition-length
   reason: Both follow the number of cycles along a product of transpositions, one step at a time; the
     least length needs the size of the change, the parity theorem only its parity.
+requires:
+- atom: grp.permutations.transposition-merges-or-splits
+  capability: apply
+  reason: Flip the parity of the number of cycles at each successive transposition.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: Obtain the other parity claims and the sign from the established factorisation parity.

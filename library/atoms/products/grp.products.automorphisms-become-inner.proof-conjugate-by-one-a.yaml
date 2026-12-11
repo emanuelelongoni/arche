@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
     [[grp.homs.characteristic-implies-normal]].'
-legacy_target: grp.products.automorphisms-become-inner
+proves: grp.products.automorphisms-become-inner
+scope_review: reconciled
 references:
 - grp.homs.characteristic-implies-normal
 - grp.homs.characteristic-subgroup
@@ -48,3 +49,20 @@ annotations:
   - 'Direct. In part 2 normality could also be tested only on $\widehat{G}$ and $\widehat{A}$, which together
     generate the holomorph ([[tech.check-on-generators]]): normalised by $\widehat{G}$ says $K$ is normal
     in $G$, normalised by $\widehat{A}$ says $K$ is carried to itself by every automorphism.'
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Interpret the action in the semidirect product as evaluation of the automorphism component on
+    G.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Use the general inverse formula to compute conjugation by a holomorph pair.
+- atom: grp.homs.characteristic-implies-normal
+  capability: apply
+  reason: Use normality in G for the inner part of each conjugate of a characteristic subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Recognise a subgroup preserved by all automorphisms as characteristic.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Identify the conjugacy classes in the first factor with the computed automorphism orbits.

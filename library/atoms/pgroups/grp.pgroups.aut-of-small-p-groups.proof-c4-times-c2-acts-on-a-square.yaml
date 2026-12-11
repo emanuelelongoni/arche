@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
 - atom: grp.zoo.d4
   citation: '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
-legacy_target: grp.pgroups.aut-of-small-p-groups
+proves: grp.pgroups.aut-of-c4-times-c2
+scope_review: reconciled
 references:
 - grp.homs.determined-on-generators
 - grp.products.internal-direct-product
@@ -36,3 +37,14 @@ annotations:
   - '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
   packaging:
   - 'Direct: bound, construct, then identify by a faithful action ([[tech.identify-by-a-faithful-action-and-order]]).'
+requires:
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The images of the two coordinate generators determine each automorphism.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The allowed generator images give a product of cyclic subgroups of the specified orders.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The eight permutations of four corners preserving the opposite pairs form the dihedral group
+    of order eight.

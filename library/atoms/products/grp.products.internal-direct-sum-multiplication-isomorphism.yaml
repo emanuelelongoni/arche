@@ -1,0 +1,24 @@
+id: grp.products.internal-direct-sum-multiplication-isomorphism
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Suppose the subgroups $(H_i)_{i\in I}$ form an internal direct sum of $G$. Then distinct members commute elementwise. Every $g\in G$ has a unique reduced expression as a finite product of nonidentity elements from distinct $H_i$, up to the order of its factors. Multiplication $\mu(f)=\prod_{i\in\operatorname{supp}f} f(i)$ defines an isomorphism $\bigoplus_iH_i\to G$ with $\mu\iota_i$ the inclusion of $H_i$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 210
+  last: 230
+references:
+- grp.products.internal-direct-sum
+- grp.products.direct-sum
+requires:
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The internal sum hypotheses and reduced expressions are defined here.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The multiplication map starts at the finite-support external product.
+relations:
+- relation: specialises
+  target: grp.products.internal-direct-sum
+  reason: This isolates implications (a)–(c) of the definition from the converse recognition criterion.

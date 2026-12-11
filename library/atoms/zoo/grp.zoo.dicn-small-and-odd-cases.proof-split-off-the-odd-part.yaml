@@ -37,7 +37,8 @@ cited_uses:
 - atom: tech.recognise-a-product-from-inside
   citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.q8]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]],
     [[grp.foundations.commuting-coprime-orders]]. Techniques: [[tech.recognise-a-product-from-inside]].'
-legacy_target: grp.zoo.dicn-small-and-odd-cases
+proves: grp.zoo.dicyclic-small-and-odd-models
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.foundations.commuting-coprime-orders
@@ -51,3 +52,10 @@ annotations:
     [[grp.foundations.commuting-coprime-orders]]. Techniques: [[tech.recognise-a-product-from-inside]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Recognises the group from its standard generators.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Splits off the odd-order cyclic subgroup.

@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.class-sizes-powers-of-p
   citation: '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.normal-meets-centre
+proves: grp.pgroups.normal-meets-centre
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.cosets.lagrange
@@ -44,3 +45,13 @@ relations:
   target: grp.pgroups.centre-nontrivial.proof-class-equation
   reason: Both write a set (N, or G) as a union of conjugacy classes of G, note that the non-central classes
     have sizes divisible by p, and read off that p divides the number of central elements in the set.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality makes N a union of conjugacy classes of the ambient group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the nontrivial subgroup N is a positive power of p.
+- atom: grp.pgroups.class-sizes-powers-of-p
+  capability: apply
+  reason: Every class inside N other than a central singleton has size divisible by p.

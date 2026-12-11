@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.dn-subgroups
   citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
     [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.zoo.dn-normal-subgroups
+proves: grp.zoo.dn-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.normal-subgroup
@@ -55,3 +56,10 @@ annotations:
     [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
   packaging:
   - Direct, by cases on whether $N$ meets the reflections and on the parity of $n$.
+requires:
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: Determines which candidate subgroups contain whole classes.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: Exhausts the possible subgroups.

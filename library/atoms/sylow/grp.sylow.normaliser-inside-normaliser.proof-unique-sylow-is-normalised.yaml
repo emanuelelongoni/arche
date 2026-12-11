@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.sylow.normaliser-inside-normaliser
+proves: grp.sylow.normaliser-inside-normaliser
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.sylow.counting
@@ -37,3 +38,16 @@ annotations:
   - '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The full q-power of the normaliser is the same as in G because its order divides the group order.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The unique Sylow q-subgroup of the normaliser has the full q-power order in both groups.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The numbers of Sylow subgroups are their normaliser indices.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The inclusion of the normalisers gives the required divisibility of their indices.

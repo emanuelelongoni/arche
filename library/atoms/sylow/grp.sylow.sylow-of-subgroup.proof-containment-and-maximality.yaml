@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
 - atom: grp.sylow.first-facts
   citation: '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
-legacy_target: grp.sylow.sylow-of-subgroup
+proves: grp.sylow.sylow-of-subgroup
+scope_review: reconciled
 references:
 - grp.sylow.containment
 - grp.sylow.first-facts
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.sylow.first-facts]] (a), [[grp.sylow.containment]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Every Sylow subgroup of the smaller subgroup lies in a Sylow subgroup of the ambient group.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Whichever ambient Sylow subgroup was chosen is conjugate to the specified one.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A Sylow subgroup of the smaller group exists and maximality makes it equal to the intersection
+    with any Sylow subgroup containing it.

@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
     [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
     [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
-legacy_target: grp.products.semidirect-isomorphism-converse
+proves: grp.products.semidirect-isomorphism-converse
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.complement
@@ -68,3 +69,26 @@ annotations:
     [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use normality, full product and trivial intersection of the coordinate factors and the projection
+    onto H.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Recognise equivalence after conjugating the isomorphism to preserve both factors.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Use the group orders as exponents killing elements of the two finite factors.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use the Bézout identity of the coprime orders to force the complement coordinate to be trivial.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Preserve the power identity through the projection and the proposed isomorphism.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Identify the order of each complement with the order of the quotient.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Recognise the complements of prime-power order as conjugate Sylow subgroups.

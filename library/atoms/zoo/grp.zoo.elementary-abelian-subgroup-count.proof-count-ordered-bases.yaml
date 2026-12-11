@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
 - atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
   citation: '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
-legacy_target: grp.zoo.elementary-abelian-subgroup-count
+proves: grp.zoo.elementary-abelian-subgroup-count
+scope_review: reconciled
 references:
 - grp.zoo.elementary-abelian
 - grp.zoo.elementary-abelian-subgroups-are-subspaces
@@ -36,3 +37,7 @@ annotations:
   - '[[grp.zoo.elementary-abelian-subgroups-are-subspaces]], [[grp.zoo.elementary-abelian]].'
   packaging:
   - Direct; one set counted two ways, the first count by successive choices.
+requires:
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: Identifies groups of order pᵏ with k-dimensional subspaces.

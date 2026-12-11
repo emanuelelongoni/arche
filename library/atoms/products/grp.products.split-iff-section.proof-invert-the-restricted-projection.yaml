@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
 - atom: grp.products.complement
   citation: '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.products.split-iff-section
+proves: grp.products.split-iff-section
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.products.complement
@@ -30,3 +31,14 @@ annotations:
   - '[[grp.products.complement]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Use that a complement meets every coset in exactly one element and use this to recognise the
+    image of a section.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Restrict the quotient homomorphism to a subgroup and recover each coset by projecting the section.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Take the inverse of the bijective restricted projection as a homomorphism.

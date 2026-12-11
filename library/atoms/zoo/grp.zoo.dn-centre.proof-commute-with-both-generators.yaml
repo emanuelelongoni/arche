@@ -25,7 +25,8 @@ cited_uses:
   citation: (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
 - atom: grp.zoo.dn
   citation: (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
-legacy_target: grp.zoo.dn-centre
+proves: grp.zoo.dn-centre
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.centre
@@ -35,3 +36,7 @@ annotations:
   - (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
   packaging:
   - Direct, by cases on the normal form.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Tests commutation with a rotation and a reflection separately.

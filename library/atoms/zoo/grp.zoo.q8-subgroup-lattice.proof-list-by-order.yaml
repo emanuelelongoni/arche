@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
-legacy_target: grp.zoo.q8-subgroup-lattice
+proves: grp.zoo.q8-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.q8-generators
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.q8-generators]], [[grp.zoo.v4]].'
   packaging:
   - 'Direct: a case split on the order.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restricts the candidate subgroup sizes.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: Identifies the unique involution and the three cyclic subgroups of order four.

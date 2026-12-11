@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.permutations.sign-is-unique
+proves: grp.permutations.sign-is-unique
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.commutators-in-sn
@@ -50,3 +51,16 @@ annotations:
   packaging:
   - 'Direct: a homomorphism is fixed by its values on a generating set, and here all the generators are
     conjugate.'
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugate every transposition to the particular one whose image is prescribed.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Cancel the conjugating values after mapping into the abelian target.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Write the input as a product of transpositions to determine its image.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Read the parity from the sign and factor the constructed homomorphism through the sign.

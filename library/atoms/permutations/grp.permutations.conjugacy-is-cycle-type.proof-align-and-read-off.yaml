@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.permutations.cycle-type
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.cycle-type]],
     [[grp.cosets.centraliser]].'
-legacy_target: grp.permutations.conjugacy-is-cycle-type
+proves: grp.permutations.conjugacy-is-cycle-type
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments
@@ -53,3 +54,13 @@ annotations:
     [[grp.cosets.centraliser]].'
   packaging:
   - Direct, in each direction; the converse is a construction.
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Use invariance under conjugation and build a conjugation from matching cycles by relabelling.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Write both permutations as disjoint cycles and pair the positions of their equal-length cycles.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Identify the quotient of two conjugators as an element commuting with the initial permutation.

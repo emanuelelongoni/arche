@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
 - atom: grp.permutations.symmetric-group
   citation: '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
-legacy_target: grp.permutations.sym-depends-only-on-cardinality
+proves: grp.permutations.sym-depends-only-on-cardinality
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.conjugation-relabels
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]], and for the count [[grp.permutations.order-of-sn]].'
   packaging:
   - 'Direct: an explicit isomorphism with an explicit inverse.'
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use the bijections and composition law of each symmetric group.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Identify the bijective homomorphism as an isomorphism.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Deduce the factorial order when the set is finite and nonempty.

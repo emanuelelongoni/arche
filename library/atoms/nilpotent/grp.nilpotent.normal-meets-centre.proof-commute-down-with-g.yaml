@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
 - atom: grp.nilpotent.nilpotent-group
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.normal-meets-centre
+proves: grp.nilpotent.normal-meets-centre
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-central-series
 - grp.nilpotent.nilpotent-group
@@ -33,3 +34,18 @@ annotations:
   packaging:
   - 'Direct: two inductions on $k$, then the last non-trivial term of a chain that ends at $\lbrace e
     \rbrace$.'
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Successive commutators lie in each successive lower term of the group, so eventually become
+    trivial.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Normality keeps all the iterated commutators inside N, and the final nontrivial term centralises
+    G.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The lower central series terminates for a nilpotent group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A nontrivial intersection with a normal subgroup of prime order equals that subgroup.

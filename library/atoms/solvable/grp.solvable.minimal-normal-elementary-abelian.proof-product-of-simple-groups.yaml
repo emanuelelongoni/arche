@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
 - atom: grp.solvable.solvable-simple-is-prime-order
   citation: '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
-legacy_target: grp.solvable.minimal-normal-elementary-abelian
+proves: grp.solvable.minimal-normal-elementary-abelian
+scope_review: reconciled
 references:
 - grp.series.abelian-or-centreless-minimal-normal
 - grp.series.minimal-normal-subgroup
@@ -33,3 +34,16 @@ annotations:
   - '[[grp.series.minimal-normal-subgroup]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
   packaging:
   - Direct, from a structure theorem.
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Express the finite minimal normal subgroup as a product of copies of a simple group.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Pass solvability to a coordinate copy of the simple group.
+- atom: grp.solvable.simple-solvable-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify the simple solvable coordinate groups as cyclic of prime order.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Read the exponent and order from the product of those cyclic groups.

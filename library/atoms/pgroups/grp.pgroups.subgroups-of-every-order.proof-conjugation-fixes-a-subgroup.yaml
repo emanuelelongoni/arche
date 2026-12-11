@@ -22,7 +22,8 @@ cited_uses:
     [[grp.actions.fixed-point-congruence]].'
 - atom: grp.pgroups.counting-subgroups
   citation: '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser]], [[grp.actions.fixed-point-congruence]].'
-legacy_target: grp.pgroups.subgroups-of-every-order
+proves: grp.pgroups.subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.actions.orbit-stabiliser-index
@@ -33,3 +34,11 @@ annotations:
   - '[[grp.pgroups.counting-subgroups]] (by Proof A), [[grp.actions.orbit-stabiliser-index]], [[grp.actions.fixed-point-congruence]].'
   packaging:
   - Direct; an existence proof by counting, with no subgroup constructed.
+requires:
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: The set of subgroups of the desired order has cardinality one modulo p.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Under conjugation the fixed subgroups are normal, and their number is congruent to the total
+    modulo p.

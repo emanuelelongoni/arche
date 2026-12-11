@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]], [[grp.products.centre-of-product]], [[grp.products.factors-in-product]],
     [[grp.cosets.centre]], [[grp.homs.simple-group]].'
-legacy_target: grp.products.normal-subgroup-meeting-factors-trivially
+proves: grp.products.normal-subgroup-meeting-factors-trivially
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.homs.simple-group
@@ -60,3 +61,24 @@ annotations:
     [[grp.cosets.centre]], [[grp.homs.simple-group]].'
   packaging:
   - Direct; part 2 by cases on the axis parts.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep commutators with arbitrary coordinate elements inside the normal subgroup.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute each commutator on the one coordinate axis where it can be nontrivial.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: Identify points central in both coordinate groups as central in the whole product.
+- atom: grp.products.goursat
+  capability: apply
+  reason: Describe a subgroup with both axis parts trivial as the graph of a quotient isomorphism, and
+    construct such graphs.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Restrict the axis parts of a normal subgroup of a simple factor to either the trivial subgroup
+    or the whole factor.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: Recognise the two coordinate factors as normal subgroups.

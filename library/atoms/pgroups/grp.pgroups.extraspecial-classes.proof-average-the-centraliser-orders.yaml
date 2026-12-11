@@ -7,8 +7,6 @@ body: |-
 
   *Idea.* The number of conjugacy classes of a finite group is the average of $|C_G(x)|$ over $x \in G$. Here a centraliser is the preimage of the subspace $\bar x^\perp$, which is a hyperplane when $\bar x \ne 0$.
 
-  This proves only the count $p^{2n} + p - 1$ of part 1, not that the classes are cosets.
-
   The classes of $G$ are the orbits of $G$ acting on itself by conjugation, and the elements fixed by $x$ in this action are those of $C_G(x)$. By the orbit-counting formula ([[grp.actions.orbit-counting]]), the number of classes is
 
   $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
@@ -25,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
 - atom: grp.pgroups.extraspecial-symplectic-form
   citation: '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
-legacy_target: grp.pgroups.extraspecial-classes
+proves: grp.pgroups.extraspecial-class-count
+scope_review: reconciled
 references:
 - grp.actions.orbit-counting
 - grp.pgroups.extraspecial-symplectic-form
@@ -34,3 +33,11 @@ annotations:
   - '[[grp.actions.orbit-counting]], [[grp.pgroups.extraspecial-symplectic-form]].'
   packaging:
   - Direct; a count of the commuting pairs.
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The number of conjugacy classes equals the average order of the centralisers.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: A noncentral vector determines a nonzero functional, whose kernel is a hyperplane lifting to
+    the corresponding centraliser.

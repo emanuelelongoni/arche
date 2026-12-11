@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.pgroups.order-p-squared
   citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
     [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.pgroups.order-p-squared-classification
+proves: grp.pgroups.order-p-squared-classification
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.cyclic-classification
@@ -47,3 +48,21 @@ annotations:
   - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - A case split on $\lvert \Omega \rvert$; distinctness by counting.
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Commutativity makes the elements killed by p a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup of elements killed by p has order p or p squared and all element orders divide
+    p squared.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A nontrivial element of order p squared has a p-th power of order p.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: An element of full group order identifies the group with the cyclic group of that order.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: An abelian group of order p squared killed by p is a two-dimensional vector space over the field
+    of p elements.

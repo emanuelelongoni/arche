@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
 - atom: grp.sylow.containment
   citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
-legacy_target: grp.sylow.normal-iff-unique
+proves: grp.sylow.normal-iff-unique
+scope_review: reconciled
 references:
 - grp.sylow.conjugacy
 - grp.sylow.containment
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The Sylow subgroups form exactly one conjugacy class of subgroups.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Any p-subgroup lies in a conjugate of the specified Sylow subgroup, so normality puts all p-subgroups
+    in that one.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugates of the specified maximal p-subgroup remain maximal p-subgroups.

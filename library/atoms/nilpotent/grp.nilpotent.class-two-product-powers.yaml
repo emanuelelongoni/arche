@@ -1,0 +1,19 @@
+id: grp.nilpotent.class-two-product-powers
+kind: statement
+cluster: nilpotent
+status: draft
+body: For a group of nilpotency class at most two, all $x,y$ in the group and every integer $n$ satisfy
+  $(xy)^n=x^n y^n [y,x]^{n(n-1)/2}$, with $[y,x]=y^{-1}x^{-1}yx$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 140
+  last: 148
+references: []
+relations:
+- relation: specialises
+  target: grp.nilpotent.class-two-identities
+  reason: This assertion concerns powers of a product in class two.
+requires:
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: read
+  reason: Class at most two is equivalent to centrality of the derived subgroup.

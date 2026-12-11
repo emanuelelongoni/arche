@@ -9,7 +9,7 @@ body: |-
 
   *Idea.* A non-trivial finite $p$-group has a non-trivial centre, so the quotient by the centre is a smaller $p$-group; it is nilpotent by induction, and nilpotency climbs back through a central subgroup with the class going up by at most one.
 
-  We prove, by strong induction on $n \ge 0$, that every group of order $p^n$ is nilpotent of class at most $n$. If $n = 0$ the group is trivial, of class $0$. Let $n \ge 1$, let $G$ have order $p^n$, and assume the claim for all orders $p^m$ with $m < n$. Since $G$ is a non-trivial finite $p$-group, its centre is non-trivial by [[grp.pgroups.centre-nontrivial]]. Finiteness is used here, and in the induction on the order itself. By Lagrange's theorem $\lvert Z(G) \rvert = p^k$ for some $k$ with $1 \le k \le n$. The quotient $G/Z(G)$ has order $p^{n-k}$ with $n - k < n$, so by the induction hypothesis it is nilpotent of class at most $n - k$. Since $Z(G)$ is central, [[grp.nilpotent.central-quotient-criterion]] (applied with $N = Z(G)$) shows that $G$ is nilpotent of class at most $n - k + 1 \le n$. $\blacksquare$
+  We prove, by strong induction on $n \ge 0$, that every group of order $p^n$ is nilpotent of class at most $n$. If $n = 0$ the group is trivial, of class $0$. Let $n \ge 1$, let $G$ have order $p^n$, and assume the claim for all orders $p^m$ with $m < n$. Since $G$ is a non-trivial finite $p$-group, its centre is non-trivial by [[grp.pgroups.centre-nontrivial]]. Finiteness is used here, and in the induction on the order itself. By Lagrange's theorem $\lvert Z(G) \rvert = p^k$ for some $k$ with $1 \le k \le n$. The quotient $G/Z(G)$ has order $p^{n-k}$ with $n - k < n$, so by the induction hypothesis it is nilpotent of class at most $n - k$. Since $Z(G)$ is central, [[grp.nilpotent.central-quotient-criterion]] (applied with $N = Z(G)$) shows that $G$ is nilpotent of class at most $n - k + 1 \le n$. For the upper series, equality of consecutive terms would make every later term equal to them. Since the series reaches $G$, every step before that is strict. Each strict inclusion increases the order by a factor at least $p$, so $|Z_i|\ge p^i$ through the class. $\blacksquare$
 source:
   path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
   first: 210
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
-legacy_target: grp.nilpotent.p-groups-nilpotent
+proves: grp.nilpotent.p-groups-nilpotent
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.nilpotent.central-quotient-criterion
@@ -34,3 +35,17 @@ annotations:
   packaging:
   - 'Strong induction on the exponent $n$ of the order. Technique: [[tech.pass-to-quotient-by-centre]],
     an instance of [[tech.induct-on-the-order]].'
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A nontrivial finite p-group has nontrivial centre, so the central quotient has strictly smaller
+    order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the quotient by the nontrivial centre is a smaller power of p.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Nilpotence of the quotient implies nilpotence of the group with class one higher at most.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: The upper series of a nilpotent group cannot stabilize before reaching the group.

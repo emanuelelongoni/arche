@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.subgroups-of-every-order
+proves: grp.pgroups.subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.foundations.order-of-power
@@ -47,3 +48,19 @@ annotations:
     [[grp.homs.correspondence]].'
   packaging:
   - Induction on $n$, the exponent of the order.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre supplies a nontrivial element for the central cyclic subgroup.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking an appropriate power gives a central generator of order p.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The central subgroup gives the smaller quotient needed for induction.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup in the quotient pulls back to a normal subgroup containing the kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The preimage order gains the factor p from the cyclic kernel.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
 - atom: grp.solvable.solvable-group
   citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
-legacy_target: grp.solvable.abelian-normal-subgroup-inside-normal
+proves: grp.solvable.abelian-normal-subgroup-from-ambient-derived-series
+scope_review: reconciled
 references:
 - grp.solvable.derived-series-functorial
 - grp.solvable.minimal-normal-elementary-abelian
@@ -31,3 +32,17 @@ annotations:
   - '[[grp.solvable.derived-series-functorial]], [[grp.solvable.solvable-group]].'
   packaging:
   - 'Direct, with an extremal choice: the largest index at which the intersection is non-trivial.'
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Choose the last point at which the descending derived series still has nontrivial intersection with
+    N.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Ensure each derived term is normal in G.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Ensure the last nontrivial intersection remains normal in G.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Infer abelianness once commutators lie in the following trivial intersection.

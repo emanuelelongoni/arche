@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-series]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.solvable.derived-series
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-series]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.solvable.closure-properties
+proves: grp.solvable.closure-properties
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.solvable.commutator
@@ -45,3 +46,16 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.solvable.derived-series]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct; facts (i) and (ii) by induction on $i$.
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Translate solvability and length bounds into vanishing of terms in the derived series.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Extend inclusion of commutators and map images of commutators to the respective derived subgroups.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Carry commutators through the initial map and the quotient map at each iteration.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Recognise that vanishing of the image of a derived subgroup puts it in the kernel of projection.

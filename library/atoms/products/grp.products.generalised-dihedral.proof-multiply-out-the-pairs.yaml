@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
     [[grp.products.semidirect-centre]].'
-legacy_target: grp.products.generalised-dihedral
+proves: grp.products.generalised-dihedral
+scope_review: reconciled
 references:
 - grp.products.semidirect-abelian-iff
 - grp.products.semidirect-centre
@@ -56,3 +57,23 @@ annotations:
   packaging:
   - 'Direct. One proof is given: each part is a computation, and no second idea was found that is more
     than the same computation rearranged.'
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compute the squares and the conjugates of the pairs using the inversion action.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Use inversion as an involutory automorphism of the abelian normal factor.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: Reduce abelianness of the group to triviality of its inversion action.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: Identify the direct product in the trivial-action case.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: Derive the central elements from the three conditions for a central pair.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Identify the conjugacy class by exhibiting its elements as conjugates and exhausting the conjugating
+    pairs.

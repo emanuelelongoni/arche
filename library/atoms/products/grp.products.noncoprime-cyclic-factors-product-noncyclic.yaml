@@ -1,0 +1,24 @@
+id: grp.products.noncoprime-cyclic-factors-product-noncyclic
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If the positive integers $m,n$ have a common prime divisor, then the additive group $\mathbb{Z}/m\times\mathbb{Z}/n$ is not cyclic.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 143
+  last: 154
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.cyclic-group
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The factors are additive groups of residues.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Cyclicity is the conclusion being ruled out.
+relations:
+- relation: specialises
+  target: grp.products.crt
+  reason: This isolates the obstruction to cyclicity for noncoprime factor orders.

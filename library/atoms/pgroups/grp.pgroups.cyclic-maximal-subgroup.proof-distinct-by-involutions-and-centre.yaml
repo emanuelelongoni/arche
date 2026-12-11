@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* An isomorphism preserves the number of involutions and the order of the centre, and the families differ in both.
 
-  This proves the words "exactly one" in the theorem; for odd $p$ there is one group and nothing to prove. For $n = 3$, $D_4$ has $5$ involutions and $Q_8$ has $1$. For $n \ge 4$, by [[grp.pgroups.two-groups-of-maximal-class-data]] the numbers of involutions of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ are
+  For $n = 3$, $D_4$ has $5$ involutions and $Q_8$ has $1$. For $n \ge 4$, by [[grp.pgroups.two-groups-of-maximal-class-data]] the numbers of involutions of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ are
 
   $$2^{n-1} + 1 \ >\ 2^{n-2} + 1 \ \ge\ 5 \ >\ 3 \ >\ 1$$
 
@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.two-groups-of-maximal-class-data
   citation: '[[grp.pgroups.two-groups-of-maximal-class-data]].'
-legacy_target: grp.pgroups.cyclic-maximal-subgroup
+proves: grp.pgroups.cyclic-index-p-families-distinct
+scope_review: reconciled
 references:
 - grp.pgroups.two-groups-of-maximal-class-data
 annotations:
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.pgroups.two-groups-of-maximal-class-data]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: Different numbers of involutions distinguish the four families of each order at least sixteen.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The two nonabelian groups of order eight have different involution counts.

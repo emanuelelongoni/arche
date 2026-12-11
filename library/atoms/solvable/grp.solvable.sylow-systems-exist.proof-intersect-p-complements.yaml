@@ -9,7 +9,7 @@ body: |-
 
   *Proof.* Let $n = |G|$ and $P$ the set of primes dividing $n$.
 
-  *A lemma on permuting subgroups.* Let $A_1, \dots, A_k$ be subgroups of $G$ that permute pairwise. Then the product set $A_1A_2 \cdots A_k$ does not depend on the order of the factors, it is a subgroup, and if the orders $|A_i|$ are pairwise coprime it has order $|A_1| \cdots |A_k|$. Indeed, products of subsets are associative, and exchanging two neighbouring factors $A_iA_j$ does not change the product set because $A_iA_j = A_jA_i$; every rearrangement is a succession of such exchanges. For the rest, induct on $k$; the case $k = 1$ is clear. The set $B = A_1 \cdots A_{k-1}$ is a subgroup by induction, and $BA_k = A_1 \cdots A_{k-1}A_k = A_kA_1 \cdots A_{k-1} = A_kB$, so $BA_k$ is a subgroup ([[grp.cosets.product-is-subgroup]]). If the orders are pairwise coprime, then $|B| = |A_1| \cdots |A_{k-1}|$ by induction, $B \cap A_k = 1$ since its order divides the coprime numbers $|B|$ and $|A_k|$, and $|BA_k| = |B||A_k|$ by the product formula ([[grp.cosets.product-formula]]).
+  *A lemma on permuting subgroups.* Let $A_1, \dots, A_k$ be subgroups of $G$ that permute pairwise. Then the product set $A_1A_2 \cdots A_k$ does not depend on the order of the factors, it is a subgroup, and if the orders $|A_i|$ are pairwise coprime it has order $|A_1| \cdots |A_k|$. Indeed, products of subsets are associative, and exchanging two neighbouring factors $A_iA_j$ does not change the product set because $A_iA_j = A_jA_i$; every rearrangement is a succession of such exchanges. For the rest, induct on $k$; the cases $k = 0$ (the empty product is $1$) and $k = 1$ are immediate. For $k\ge 2$ the set $B = A_1 \cdots A_{k-1}$ is a subgroup by induction, and $BA_k = A_1 \cdots A_{k-1}A_k = A_kA_1 \cdots A_{k-1} = A_kB$, so $BA_k$ is a subgroup ([[grp.cosets.product-is-subgroup]]). If the orders are pairwise coprime, then $|B| = |A_1| \cdots |A_{k-1}|$ by induction, $B \cap A_k = 1$ since its order divides the coprime numbers $|B|$ and $|A_k|$, and $|BA_k| = |B||A_k|$ by the product formula ([[grp.cosets.product-formula]]).
 
   *(a), from complements to Sylow systems.* Let $(H_p)$ be a complement family. For $\pi \subseteq P$ write $D_\pi = \bigcap_{p \in P \setminus \pi} H_p$; by [[grp.solvable.hall-subgroups-from-p-complements]] it is a Hall $\pi$-subgroup, of order $n_\pi$. In particular $S_q = D_{\lbrace q \rbrace}$ has order $n_q$ and is a Sylow $q$-subgroup. If $q \in \pi$, then $P \setminus \pi \subseteq P \setminus \lbrace q \rbrace$, so $S_q$, the intersection over the larger set, lies in $D_\pi$. For distinct $q, q' \in P$, the product $S_qS_{q'}$ lies in the subgroup $D_{\lbrace q, q' \rbrace}$, and has $|S_q||S_{q'}| = n_qn_{q'}$ elements because $S_q \cap S_{q'} = 1$ (coprime orders); that is the order of $D_{\lbrace q, q' \rbrace}$. So $S_qS_{q'} = D_{\lbrace q, q' \rbrace}$ is a subgroup, and therefore $S_qS_{q'} = S_{q'}S_q$ ([[grp.cosets.product-is-subgroup]]). So $(S_q)$ is a Sylow system. For $\pi \subseteq P$, the lemma shows that the product of the $S_q$ with $q \in \pi$, in any order, is a subgroup of order $\prod_{q \in \pi} n_q = n_\pi$; it lies in $D_\pi$, which has the same order, so it equals $D_\pi$.
 
@@ -69,7 +69,8 @@ cited_uses:
   citation: '[[grp.solvable.hall-subgroups-from-p-complements]], [[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]],
     [[grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients]], [[grp.solvable.schur-zassenhaus-abelian-case]],
     [[grp.sylow.p-core]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
-legacy_target: grp.solvable.sylow-systems-exist
+proves: grp.solvable.sylow-systems-exist
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -90,3 +91,42 @@ annotations:
   - Parts (a) and (b) are direct. Part (c) is a strong induction on the order, on a statement about families
     indexed by a fixed set of primes; it conjugates all members of a family at once, which Hall's theorem,
     applied to each member separately, does not give.
+requires:
+- atom: grp.solvable.sylow-system
+  capability: interpret
+  reason: Read the pairwise permutability condition and the complement family indexing.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Turn pairwise permutable products into subgroups and infer permutability when a two-factor product
+    fills its Hall subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Count products of coprime factors and compute the index of the abelian normal subgroup in the last
+    induction step.
+- atom: grp.solvable.hall-subgroups-from-p-complements
+  capability: apply
+  reason: Identify the intersections of the complement family as Hall subgroups of the specified orders.
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Recognise the products of Sylow subgroups as the required p-complements.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Supply a p-complement for each prime when the group is solvable.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Choose an elementary abelian minimal normal subgroup for simultaneous conjugacy by induction.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Keep the quotient by that subgroup solvable for the induction.
+- atom: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+  capability: apply
+  reason: Project the two complement families to the quotient without changing the types of their members.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Translate equality of conjugated subgroups in the quotient into equality of their preimages.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: Put the normal p-subgroup inside every q-complement for q different from p.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Conjugate the remaining p-complements by an element of the minimal normal subgroup.

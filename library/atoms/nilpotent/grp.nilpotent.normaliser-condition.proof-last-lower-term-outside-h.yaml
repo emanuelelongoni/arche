@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.nilpotent.nilpotent-group
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]] (for $\gamma_{c+1}
     = 1$), [[grp.cosets.normaliser]].'
-legacy_target: grp.nilpotent.normaliser-condition
+proves: grp.nilpotent.normaliser-condition
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.nilpotent.lower-central-series
@@ -35,3 +36,13 @@ annotations:
     [[grp.cosets.normaliser]].'
   packaging:
   - 'Direct, by an extremal choice: the least $i$ with $\gamma_i \le H$.'
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The descending lower series reaches the identity, which belongs to H.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The next term of the lower series contains the commutators with the last term outside H.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The commutator containment makes the last outside term normalise H.

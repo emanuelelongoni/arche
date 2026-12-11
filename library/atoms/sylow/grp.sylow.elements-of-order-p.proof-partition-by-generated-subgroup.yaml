@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]], and for Part 3 [[grp.sylow.sylow-theorems]].'
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]], and for Part 3 [[grp.sylow.sylow-theorems]].'
-legacy_target: grp.sylow.elements-of-order-p
+proves: grp.sylow.elements-of-order-p
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.prime-order-cyclic
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.prime-order-cyclic]], and for Part 3 [[grp.sylow.sylow-theorems]].'
   packaging:
   - 'Direct: a finite set partitioned into blocks of equal size.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Two distinct subgroups of prime order intersect trivially.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Every nonidentity element of a group of order p generates it.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: When p divides the group order exactly once, the Sylow subgroups have order p.

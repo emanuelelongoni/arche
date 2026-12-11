@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.series.chief-series-exists]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]],
     [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]],
     [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.solvable.supersolvable-chief-factors
+proves: grp.solvable.supersolvable-chief-factors
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-is-subgroup
@@ -67,3 +68,28 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - A cycle of implications; the main one, (a) $\Rightarrow$ (d), is direct.
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: interpret
+  reason: Read the four normal-series and chief-series formulations of supersolvability.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Choose a chief series and find one through a specified minimal normal subgroup.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Show that the factors of a normal series of prime orders are cyclic.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Keep the terms of the restricted and projected chain normal in the ambient group.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Project the corresponding section of a cyclic factor onto the chief factor.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Recognise that the section mapping onto the chief factor is a subgroup of a cyclic factor.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Make the section cyclic and find a unique subgroup of prime order in its cyclic quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift that prime-order subgroup to a normal subgroup between the terms of the chief factor.

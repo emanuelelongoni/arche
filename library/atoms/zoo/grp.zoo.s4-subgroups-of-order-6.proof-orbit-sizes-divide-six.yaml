@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.s4-cycle-types
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
     element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
-legacy_target: grp.zoo.s4-subgroups-of-order-6
+proves: grp.zoo.s4-subgroups-of-order-6
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.orbit-stabiliser-index
@@ -40,3 +41,10 @@ annotations:
   packaging:
   - 'Direct: the $3$-cycle gives an orbit of size $3$, divisibility rules out an orbit of size $4$, and
     the point left over is fixed.'
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Orbit sizes divide six, constraining the decomposition of the four points.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An element of order three forces a three-element orbit once transitivity is excluded.

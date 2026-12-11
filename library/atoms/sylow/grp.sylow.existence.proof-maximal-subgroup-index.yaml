@@ -30,7 +30,6 @@ cited_uses:
 - atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
   citation: '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
     (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser-finite-count]].'
-legacy_target: grp.sylow.existence
 references:
 - grp.actions.cauchy
 - grp.actions.fixed-point-congruence
@@ -48,3 +47,12 @@ relations:
   target: grp.sylow.maximal-has-full-order
   reason: A p-subgroup of largest order is a maximal p-subgroup, and the index factorisation, which does
     not use the existence theorem, shows that its order is p^n.
+proves: grp.sylow.existence
+scope_review: reconciled
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A maximal p-subgroup exists by finiteness of the subgroup family.
+- atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
+  capability: apply
+  reason: The independent index-factorisation proof gives the full p-power order of a maximal p-subgroup.

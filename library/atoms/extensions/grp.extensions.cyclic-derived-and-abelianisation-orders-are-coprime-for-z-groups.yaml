@@ -1,0 +1,22 @@
+id: grp.extensions.cyclic-derived-and-abelianisation-orders-are-coprime-for-z-groups
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (coprimality in a Z-group).** Let $G$ be a finite group with every Sylow subgroup cyclic. If $G'$ and $G/G'$ are cyclic, then $\gcd(|G'|,[G:G'])=1$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 171
+  last: 171
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.all-sylow-cyclic
+  reason: Extracts the coprimality step under the cyclicity assertions used by the quotient argument.
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: interpret
+  reason: Read the Z-group hypothesis as cyclicity of every Sylow subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: interpret
+  reason: Identify the two associated groups whose orders are compared.

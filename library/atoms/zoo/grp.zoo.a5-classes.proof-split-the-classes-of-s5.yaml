@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
 - atom: grp.zoo.s5-classes
   citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
-legacy_target: grp.zoo.a5-classes
+proves: grp.zoo.a5-class-sizes-by-splitting
+scope_review: reconciled
 references:
 - grp.permutations.splitting-by-centraliser
 - grp.zoo.s5-classes
@@ -26,3 +27,7 @@ annotations:
   - '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
   packaging:
   - 'Direct: three applications of a criterion.'
+requires:
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: An ambient class of even permutations splits exactly when its centraliser contains no odd permutation.

@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]].'
-legacy_target: grp.products.unique-representation-iff-trivial-intersection
+proves: grp.products.unique-representation-iff-trivial-intersection
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 annotations:
@@ -25,3 +26,10 @@ annotations:
   - '[[grp.foundations.subgroup]].'
   packaging:
   - Direct, in each direction.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Keep each quotient formed from two members of a single subgroup inside that subgroup.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiply the equality of factorisations by inverses on two sides to isolate the common element.

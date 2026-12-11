@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
 - atom: grp.zoo.q-mod-z-torsion
   citation: '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.pruefer-group-subgroups
+proves: grp.zoo.pruefer-group-subgroups
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.pruefer-group-subgroups
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.zoo.q-mod-z-torsion]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct, with two cases in Part 2; in Case 2 an element of largest order is chosen.
+requires:
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The denominator determines the cyclic layer and the order of its generator.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Multiplication by a power of p has kernel the corresponding layer and yields the asserted quotient.

@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
     [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.mersenne-order
+proves: grp.sylow.mersenne-order
+scope_review: reconciled
 references:
 - grp.sylow.counting
 - grp.sylow.elements-of-order-p
@@ -42,3 +43,17 @@ annotations:
     [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisors of 2 to the k satisfying the congruence modulo q leave the two stated possibilities.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: In the larger case the subgroups of order q account for exactly the necessary number of elements
+    outside the 2-elements.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: The remaining elements make up a unique Sylow 2-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A unique Sylow subgroup is normal, for either prime.

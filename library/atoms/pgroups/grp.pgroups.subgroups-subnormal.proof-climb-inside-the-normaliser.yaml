@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
 - atom: grp.pgroups.normalisers-grow
   citation: '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.subgroups-subnormal
+proves: grp.pgroups.subgroups-subnormal
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.correspondence
@@ -29,3 +30,14 @@ annotations:
   - '[[grp.pgroups.normalisers-grow]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
   packaging:
   - Induction on $n - k$, building the chain from the bottom.
+requires:
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: Each proper subgroup has a strictly larger normaliser in which it is normal.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The quotient of the normaliser by the subgroup contains a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling back the order-p subgroup gives the next step with the preceding subgroup normal of
+    index p.

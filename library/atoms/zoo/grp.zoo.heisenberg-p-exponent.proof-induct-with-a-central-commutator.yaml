@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].'
 - atom: grp.zoo.heisenberg-p-data-sheet
   citation: '[[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].'
-legacy_target: grp.zoo.heisenberg-p-exponent
+proves: grp.zoo.heisenberg-p-exponent
+scope_review: reconciled
 references:
 - grp.solvable.commutator
 - grp.zoo.heisenberg-p-data-sheet
@@ -41,3 +42,7 @@ relations:
   target: grp.solvable.power-of-product-with-central-commutator
   reason: Step 1 of the proof is that identity, (uv)^n = u^n v^n [v, u]^(n(n-1)/2) when [v, u] commutes
     with u and v, proved inline by the same induction.
+requires:
+- atom: grp.zoo.heisenberg-p-data-sheet
+  capability: apply
+  reason: Central commutators permit collection of the powers and yield the binomial coefficient.

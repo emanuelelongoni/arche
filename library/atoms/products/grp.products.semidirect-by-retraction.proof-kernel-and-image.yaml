@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
 - atom: grp.products.semidirect-unique-factorisation
   citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
-legacy_target: grp.products.semidirect-by-retraction
+proves: grp.products.semidirect-by-retraction
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.products.semidirect-unique-factorisation
@@ -34,3 +35,16 @@ annotations:
   - '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
   packaging:
   - Two directions, each direct.
+requires:
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Use the map onto the complement to define the idempotent endomorphism.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the prescribed kernel normal in the converse.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move an inverse through the endomorphism in the constructed product decomposition.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Recognise the image as a complement to the kernel by proving full product and trivial intersection.

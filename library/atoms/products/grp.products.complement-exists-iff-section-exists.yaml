@@ -1,0 +1,24 @@
+id: grp.products.complement-exists-iff-section-exists
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $N\trianglelefteq G$ and $\pi:G\to G/N$ be the quotient homomorphism. The image of each homomorphic section of $\pi$ is a complement of $N$, and each complement is the image of a homomorphic section. In particular $G$ splits over $N$ exactly when such a section exists.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 184
+  last: 192
+references:
+- grp.products.complement
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: A complement gives an internal factorisation of G.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: A section is a right inverse of the quotient map.
+relations:
+- relation: specialises
+  target: grp.products.split-iff-section
+  reason: This isolates existence and the prescribed image from the explicit inverse bijections.

@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
 - atom: grp.pgroups.p-group-iff-prime-power-order
   citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
-legacy_target: grp.pgroups.centre-nontrivial
+proves: grp.pgroups.centre-nontrivial
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.pgroups.p-group-iff-prime-power-order
@@ -26,3 +27,11 @@ annotations:
   - '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
   packaging:
   - 'Direct: an application of a general congruence to one action.'
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For a finite p-group action the number of fixed points agrees modulo p with the size of the
+    acted-on set.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: Nontriviality of the finite p-group makes its order divisible by p.

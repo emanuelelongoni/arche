@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.sign-of-a-cycle]],
     [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.zoo.s5-classes
+proves: grp.zoo.s5-classes
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.conjugation-relabels
@@ -51,3 +52,10 @@ annotations:
     [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - 'Direct: a case split on the seven cycle types, each counted by successive choices.'
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Disjoint cycles enumerate the types.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Each type gives one conjugacy class.

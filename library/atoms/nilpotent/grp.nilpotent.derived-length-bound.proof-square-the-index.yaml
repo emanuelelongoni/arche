@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.solvable.derived-series
   citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
     [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
-legacy_target: grp.nilpotent.derived-length-bound
+proves: grp.nilpotent.derived-length-bound
+scope_review: reconciled
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.commutators-of-series-terms
@@ -44,3 +45,16 @@ annotations:
   - 'Induction on $k$, then arithmetic. No second proof is given: the weaker inclusion $G^{(k)} \le \gamma_{k+1}$
     of [[grp.nilpotent.nilpotent-implies-solvable]] needs nothing from this lesson, and the present one
     is exactly as strong as the theorem it quotes.'
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: Taking two copies of the previous derived term gives the next derived term.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: If both derived factors lie in the same lower term, their commutator lies in its self-bracket.
+- atom: grp.nilpotent.commutators-of-series-terms
+  capability: apply
+  reason: The index of the lower term containing the self-bracket is twice the original index.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The lower series terminates at the index given by the nilpotency class.

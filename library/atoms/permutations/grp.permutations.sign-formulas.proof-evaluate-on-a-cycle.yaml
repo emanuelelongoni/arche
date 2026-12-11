@@ -11,7 +11,7 @@ body: |-
 
   $$\operatorname{sgn}(\sigma) = \prod_{r=1}^{c} (-1)^{\ell_r - 1} = (-1)^{\sum_r (\ell_r - 1)} = (-1)^{\,n - c} ,$$
 
-  because the lengths add up to $n$. The product $\prod_r (-1)^{\ell_r - 1}$ is $-1$ exactly when an odd number of its factors are $-1$, that is, when an odd number of the $\ell_r$ are even. The third formula, $\operatorname{sgn}(\sigma) = (-1)^{\mathrm{inv}(\sigma)}$, was shown in Step 3 of [[grp.permutations.sign.proof-count-inversions]], and again in [[grp.permutations.sign.proof-act-on-the-difference-product]]. $\blacksquare$
+  because the lengths add up to $n$. The product $\prod_r (-1)^{\ell_r - 1}$ is $-1$ exactly when an odd number of its factors are $-1$, that is, when an odd number of the $\ell_r$ are even. By [[grp.permutations.adjacent-length-is-inversions]], $\sigma$ has a factorisation into $\mathrm{inv}(\sigma)$ adjacent transpositions. Applying the sign homomorphism to this word gives $\operatorname{sgn}(\sigma)=(-1)^{\mathrm{inv}(\sigma)}$. $\blacksquare$
 
 
   The formula $(-1)^{n - c(\sigma)}$ also comes straight out of Proof B, without the cycles being taken one at a time.
@@ -32,16 +32,29 @@ cited_uses:
 - atom: grp.permutations.sign.proof-count-inversions
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
     (either proof), [[grp.permutations.sign.proof-count-inversions]].'
-legacy_target: grp.permutations.sign-formulas
+proves: grp.permutations.sign-formulas
+scope_review: reconciled
 references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.sign
 - grp.permutations.sign-of-a-cycle
-- grp.permutations.sign.proof-act-on-the-difference-product
-- grp.permutations.sign.proof-count-inversions
+- grp.permutations.adjacent-length-is-inversions
 annotations:
   uses_note:
   - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
     (either proof), [[grp.permutations.sign.proof-count-inversions]].'
   packaging:
   - 'Direct: split into cycles and multiply.'
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Write the permutation as its disjoint cycles with all points accounted for.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Evaluate the sign of each constituent cycle from its length.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiply the individual signs and recover the sign from any transposition word.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: Choose a word of adjacent transpositions whose length is the number of inversions.

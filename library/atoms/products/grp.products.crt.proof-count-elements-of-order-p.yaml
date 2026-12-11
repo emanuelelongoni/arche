@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.foundations.elements-of-order-d-in-cyclic
   citation: '[[grp.foundations.elements-of-order-d-in-cyclic]].'
-legacy_target: grp.products.crt
+proves: grp.products.noncoprime-cyclic-factors-product-noncyclic
+scope_review: reconciled
 references:
 - grp.foundations.elements-of-order-d-in-cyclic
 annotations:
@@ -25,3 +26,16 @@ annotations:
   - '[[grp.foundations.elements-of-order-d-in-cyclic]].'
   packaging:
   - 'Contrapositive: not (1) implies not (3).'
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Count the identity solutions to multiplication by p by divisibility of integer representatives.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Count pairs solving the two independent coordinate equations.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Identify every nonidentity solution as having the prime order p.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: Compare with only p−1 elements of order p in a cyclic group of the same size.

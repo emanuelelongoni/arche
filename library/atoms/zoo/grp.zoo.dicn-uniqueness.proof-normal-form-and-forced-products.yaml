@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
     Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
     from the two cosets of $\langle a \rangle$, not from the relations.'
-legacy_target: grp.zoo.dicn-uniqueness
+proves: grp.zoo.dicn-uniqueness
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.quotient-group
@@ -54,3 +55,7 @@ annotations:
     from the two cosets of $\langle a \rangle$, not from the relations.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Rewrites generator words and determines their products from the dicyclic relations.

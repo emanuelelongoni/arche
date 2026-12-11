@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
     [[grp.permutations.sign]].'
-legacy_target: grp.permutations.three-cycles-conjugate-in-an
+proves: grp.permutations.three-cycles-conjugate-in-an
+scope_review: reconciled
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.disjoint-permutations-commute
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
   packaging:
   - Direct, by cases on the parity of $\sigma$.
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Map the three labels of one cycle to the three labels of the other to find a conjugator.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Compose with a disjoint transposition without changing the conjugated cycle.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the extra transposition to change an odd conjugator into an even one.

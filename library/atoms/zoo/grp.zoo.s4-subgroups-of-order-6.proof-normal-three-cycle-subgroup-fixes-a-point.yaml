@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.zoo.s4-cycle-types
   citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
-legacy_target: grp.zoo.s4-subgroups-of-order-6
+proves: grp.zoo.s4-subgroups-of-order-6
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.stabilisers-conjugate
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An element of order three fixes precisely one point.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Normality of its cyclic subgroup forces the larger subgroup to preserve that fixed point.

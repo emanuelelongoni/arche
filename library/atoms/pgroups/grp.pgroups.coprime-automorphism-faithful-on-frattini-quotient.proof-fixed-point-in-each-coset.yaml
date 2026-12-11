@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
 - atom: grp.pgroups.burnside-basis
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
-legacy_target: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+proves: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.pgroups.burnside-basis
@@ -30,3 +31,16 @@ annotations:
   - '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
   packaging:
   - Contradiction, after reducing to an element of prime order.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: A prime-order automorphism of order q distinct from p fixes an element in each invariant coset
+    since its p-power size is nonzero modulo q.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Fixed points meeting every Frattini coset generate the whole group and hence the automorphism
+    is trivial.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A nonidentity automorphism of coprime order has a nonidentity power of prime order distinct
+    from p.

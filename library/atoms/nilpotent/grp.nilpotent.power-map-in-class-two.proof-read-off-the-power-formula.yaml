@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.nilpotent.class-two-identities]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.nilpotent.class-two-identities]], [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.nilpotent.power-map-in-class-two
+proves: grp.nilpotent.power-map-in-class-two
+scope_review: reconciled
 references:
 - grp.nilpotent.class-two-identities
 - grp.solvable.derived-subgroup
@@ -28,3 +29,16 @@ annotations:
   - '[[grp.nilpotent.class-two-identities]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: The correction term between the power of a product and the product of powers gives the endomorphism
+    criterion.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since its commutators are central and generate the derived subgroup, the common power condition
+    is equivalent to killing all commutators.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: When taking p-th powers is a homomorphism, the subgroup killed by p is its kernel and the set
+    of p-th powers is its image.

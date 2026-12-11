@@ -1,0 +1,27 @@
+id: grp.solvable.finite-abelian-series-and-prime-order-composition-factors
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (abelian series and prime-order composition factors in finite groups).** For a finite group $G$, the following are equivalent.
+
+  1. $G$ has an abelian series.
+  2. $G$ has a composition series whose factors all have prime order.
+  3. Every composition series of $G$ has factors of prime order.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 165
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-equivalent-definitions
+  reason: Extracts the equivalence of having an abelian series and the two composition-series conditions for
+    finite groups.
+requires:
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Identify the subnormal series with abelian factors used in the equivalence.
+- atom: grp.series.composition-series
+  capability: interpret
+  reason: Read the requirements on a composition series, in which the factor orders are specified.

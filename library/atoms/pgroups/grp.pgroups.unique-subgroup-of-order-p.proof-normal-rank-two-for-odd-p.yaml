@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* For odd $p$ a non-cyclic $p$-group contains $C_p \times C_p$, which alone has $p + 1$ subgroups of order $p$.
 
-  Let $p$ be odd and let $G$ be a group of order $p^n$, $n \ge 1$, with exactly one subgroup of order $p$. If $G$ were not cyclic, it would have a normal subgroup $N \cong C_p \times C_p$ by [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], and $N$ has $p + 1 \ge 2$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]), all of them subgroups of $G$. So $G$ is cyclic. The converse is as in Proof A. $\blacksquare$
+  Let $p$ be odd and let $G$ be a group of order $p^n$, $n \ge 1$, with exactly one subgroup of order $p$. If $G$ were not cyclic, it would have a normal subgroup $N \cong C_p \times C_p$ by [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], and $N$ has $p + 1 \ge 2$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]), all of them subgroups of $G$. So $G$ is cyclic. Conversely a nontrivial cyclic $p$-group has exactly one subgroup of order $p$ by the subgroup theorem for cyclic groups. $\blacksquare$
 source:
   path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
   first: 384
@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
 - atom: grp.pgroups.subgroups-of-order-p-squared-group
   citation: '[[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
-legacy_target: grp.pgroups.unique-subgroup-of-order-p
+proves: grp.pgroups.odd-p-unique-order-p-criterion
+scope_review: reconciled
 references:
 - grp.pgroups.odd-non-cyclic-has-normal-rank-two
 - grp.pgroups.subgroups-of-order-p-squared-group
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.pgroups.odd-non-cyclic-has-normal-rank-two
+  capability: apply
+  reason: A noncyclic group would contain an elementary abelian subgroup of rank two.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: An elementary abelian group of rank two contains more than one subgroup of order p.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A nontrivial cyclic p-group has exactly one subgroup of order p.

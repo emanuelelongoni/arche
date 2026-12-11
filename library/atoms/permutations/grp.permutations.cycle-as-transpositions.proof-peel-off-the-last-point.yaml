@@ -20,7 +20,8 @@ source:
 cited_uses:
 - atom: grp.permutations.cycle
   citation: '[[grp.permutations.cycle]].'
-legacy_target: grp.permutations.cycle-as-transpositions
+proves: grp.permutations.cycle-transposition-formulas
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 annotations:
@@ -28,3 +29,8 @@ annotations:
   - '[[grp.permutations.cycle]].'
   packaging:
   - Induction on the length $k$.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Compare the shortened cycle followed or preceded by its inserting transposition with the original
+    cycle.

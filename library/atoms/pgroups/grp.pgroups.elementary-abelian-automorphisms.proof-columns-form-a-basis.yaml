@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
     [[grp.linear.regular-action-on-bases]].'
-legacy_target: grp.pgroups.elementary-abelian-automorphisms
+proves: grp.pgroups.elementary-abelian-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.linear.order-of-gl
@@ -47,3 +48,13 @@ annotations:
     [[grp.linear.regular-action-on-bases]].'
   packaging:
   - Direct; the count is by successive choices.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Group automorphisms are exactly invertible linear maps in the canonical vector space structure.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Counting independent columns gives the order of the invertible matrix group.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: A linear map carrying one ordered basis to another is uniquely determined and invertible.

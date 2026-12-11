@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.solvable.supersolvable-sylow-tower]], [[grp.homs.correspondence]], [[grp.solvable.schur-zassenhaus]],
     [[grp.solvable.supersolvable-closure]], [[grp.series.chief-series-exists]], [[grp.solvable.supersolvable-chief-factors]],
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
-legacy_target: grp.solvable.supersolvable-subgroups-of-every-order
+proves: grp.solvable.supersolvable-subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -70,3 +71,30 @@ annotations:
     [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
   packaging:
   - Induction on $|G|$.
+requires:
+- atom: grp.solvable.supersolvable-sylow-tower
+  capability: apply
+  reason: Find a normal Sylow subgroup for the largest prime so its order can be treated separately.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Preserve supersolvability in the quotient for induction and in the lifted subgroup for constructing
+    a chief series.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the quotient subgroup of the required prime-to-p order.
+- atom: grp.solvable.schur-zassenhaus
+  capability: apply
+  reason: Produce a complement to the normal Sylow subgroup in the lift.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Choose a chief series through the normal Sylow subgroup of the lift.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Get prime-order factors below the Sylow subgroup and therefore a normal term of the desired prime
+    power order.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Multiply the chosen normal term and the complement to get a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Multiply the two coprime orders to get the required divisor.

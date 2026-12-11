@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.pgroups.frattini-of-p-group
   citation: '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.pgroups.extraspecial-symplectic-form
+proves: grp.pgroups.extraspecial-symplectic-form
+scope_review: reconciled
 references:
 - grp.pgroups.class-two-commutator-pairing
 - grp.pgroups.elementary-abelian
@@ -41,3 +42,15 @@ annotations:
   - '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct for part 1; induction on the dimension for parts 2 and 3.
+requires:
+- atom: grp.pgroups.class-two-commutator-pairing
+  capability: apply
+  reason: The commutator pairing is well defined, multiplicative and alternating, with trivial radical
+    on the central quotient.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The central quotient is a vector space and the multiplicative pairing becomes a bilinear form
+    over its field.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The central quotient is elementary abelian since the centre equals the Frattini subgroup.

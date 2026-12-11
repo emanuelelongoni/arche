@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.nilpotent.lower-centralises-upper
   citation: '[[grp.nilpotent.lower-centralises-upper]].'
-legacy_target: grp.nilpotent.grun-lemma
+proves: grp.nilpotent.grun-lemma
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-centralises-upper
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.nilpotent.lower-centralises-upper]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.lower-centralises-upper
+  capability: apply
+  reason: The second upper central term centralises the derived subgroup.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: Equality of two successive upper terms makes all later terms equal.

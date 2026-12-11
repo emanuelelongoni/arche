@@ -51,7 +51,8 @@ cited_uses:
 - atom: grp.zoo.dn-vertex-labelling
   citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
     [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
-legacy_target: grp.zoo.dn-normal-form
+proves: grp.zoo.dn-normal-form
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index-two-normal
@@ -66,3 +67,13 @@ annotations:
     [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: The rotation subgroup has half the order of the polygon group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Makes the rotation subgroup normal.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Identifies the group from its complementary reflection and rotation subgroups.

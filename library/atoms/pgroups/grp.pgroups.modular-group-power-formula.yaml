@@ -1,0 +1,20 @@
+id: grp.pgroups.modular-group-power-formula
+kind: statement
+cluster: pgroups
+status: draft
+body: Let $M_{p^n}$ have its usual pair $(x,y)$ with $yxy^{-1}=x^{1+p^{n-2}}$ and $y^p=e$, where $n\ge
+  3$ and $n\ge 4$ if $p=2$. For integers $a$ and $b\ge 0$, $(x^ay^b)^p=x^{ap}$ for odd $p$. For $p=2$
+  the formula is $(x^ay^b)^2=x^{2a+ab2^{n-2}}$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 259
+  last: 269
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.modular-group-properties
+  reason: The conclusion gives the p-th powers in the normal coordinates of the modular group.
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: read
+  reason: The pair consists of a generator of a cyclic index-p subgroup and a representative outside it.

@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.permutations.an-generated-by-3-cycles
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
     [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.unique-subgroup-of-index-two
+proves: grp.permutations.unique-subgroup-of-index-two
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
@@ -47,3 +48,16 @@ annotations:
     [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make any subgroup of index two normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Force every square into the kernel because the quotient has exponent two.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: Use the squares that are 3-cycles to put the alternating group inside the proposed subgroup.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Compare the common index two to turn containment into equality.

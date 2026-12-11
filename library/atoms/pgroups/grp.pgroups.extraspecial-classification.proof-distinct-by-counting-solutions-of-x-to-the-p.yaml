@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.extraspecial-power-form
   citation: '[[grp.pgroups.extraspecial-power-form]], the first half.'
-legacy_target: grp.pgroups.extraspecial-classification
+proves: grp.pgroups.extraspecial-models-distinct
+scope_review: reconciled
 references:
 - grp.pgroups.extraspecial-power-form
 annotations:
@@ -31,3 +32,11 @@ annotations:
   - '[[grp.pgroups.extraspecial-power-form]], the first half.'
   packaging:
   - Direct; an invariant that takes different values.
+requires:
+- atom: grp.pgroups.extraspecial-central-product-models
+  capability: apply
+  reason: The two model products have symplectic families with the stated power data.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: apply
+  reason: The power form computes the number of elements killed by p for each model, which distinguishes
+    them.

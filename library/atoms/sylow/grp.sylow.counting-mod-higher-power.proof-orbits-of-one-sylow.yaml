@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].'
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.counting-mod-higher-power
+proves: grp.sylow.counting-mod-higher-power
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.lagrange
@@ -39,3 +40,14 @@ annotations:
   - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct. No second proof with a different idea is known to the writer of this lesson.
+requires:
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: The stabiliser of a Sylow subgroup R inside S equals its intersection with R.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The orbit of R has size equal to the index of that intersection in S.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each orbit size is a power of p and is divisible by the prescribed power when its index is at
+    least that power.

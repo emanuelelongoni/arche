@@ -1,0 +1,29 @@
+id: grp.products.goursat-common-quotient
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $L\le G\times H$, with projections $A,B$ and axis parts $A_0=\{a:(a,e)\in L\}$ and $B_0=\{b:(e,b)\in L\}$. Then $A_0\trianglelefteq A$, $B_0\trianglelefteq B$, and there is a unique isomorphism $\theta:A/A_0\to B/B_0$ satisfying $\theta(aA_0)=bB_0$ for $(a,b)\in L$. Precisely those matched pairs lie in $L$. If the factors are finite then $|L|=|A||B_0|=|A_0||B|$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 173
+  last: 183
+references:
+- grp.products.direct-product
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The projections and the two axes refer to the product coordinates.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The axis parts must be normal in the corresponding projections.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The isomorphism lives on the two quotient groups.
+relations:
+- relation: specialises
+  target: grp.products.goursat
+  reason: This isolates the isomorphism extracted from a given subgroup and its finite size formula from
+    the inverse construction of all such subgroups.

@@ -1,0 +1,28 @@
+id: grp.permutations.finite-normal-subgroup-contains-coprime-order-elements
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $G$ be finite and $N\trianglelefteq G$. If the order of $x\in G$ is coprime to $[G:N]$, then $x\in N$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 170
+  last: 176
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.index
+- grp.foundations.order-of-element
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup is required to be normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: The relevant coprimality is measured by the index of the subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The other integer in the coprimality hypothesis is the order of x.
+relations:
+- relation: specialises
+  target: grp.permutations.orders-in-a-quotient
+  reason: This isolates the finite-group result proved by counting inside the product subgroup.

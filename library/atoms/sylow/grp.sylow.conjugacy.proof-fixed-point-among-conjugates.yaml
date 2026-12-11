@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
-legacy_target: grp.sylow.conjugacy
+proves: grp.sylow.conjugacy
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.sylow.existence
@@ -54,3 +55,14 @@ annotations:
     in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2
     it would fix nothing and $|\Omega| \equiv 0$, against $|\Omega| \equiv 1$ from the action of $S$.
     That is the same idea, not a second proof.'
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugates of S remain Sylow p-subgroups under the maximality definition.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: A p-subgroup fixing a Sylow subgroup under conjugation lies inside that Sylow subgroup.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Counting the fixed points of S and then of T makes both fixed-point counts congruent modulo
+    p.

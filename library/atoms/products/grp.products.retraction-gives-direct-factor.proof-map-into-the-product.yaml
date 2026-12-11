@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.products.factors-in-product
   citation: '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
     [[grp.cosets.quotient-group]].'
-legacy_target: grp.products.retraction-gives-direct-factor
+proves: grp.products.retraction-onto-normal-subgroup-product
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.products.complement
@@ -37,3 +38,17 @@ annotations:
     [[grp.cosets.quotient-group]].'
   packaging:
   - 'Direct: an explicit isomorphism.'
+requires:
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Combine the retraction and the quotient map into a homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Show the resulting homomorphism is injective by checking its kernel.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Check the second coordinate of the proposed preimage and identify the preimage of the first
+    factor.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Pull the factor decomposition of the product back along the isomorphism.

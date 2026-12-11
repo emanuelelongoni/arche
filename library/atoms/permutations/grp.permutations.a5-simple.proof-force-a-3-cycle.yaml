@@ -53,7 +53,8 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
     [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.permutations.a5-simple
+proves: grp.permutations.a5-simple
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.permutations.conjugation-relabels
@@ -68,3 +69,19 @@ annotations:
   packaging:
   - Direct, by cases on the cycle type of one element. The moves are [[tech.commutate-to-shrink-support]]
     (the element $g x g^{-1} x^{-1}$ moves three points, where $x$ moved four or five) and then [[tech.catch-one-generator-and-conjugate]].
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep the commutator with an even permutation inside the normal subgroup.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Choose the auxiliary 3-cycle as an even conjugator.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: Reduce to the three nonidentity cycle types that can occur.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Compute the conjugate of each exceptional cycle type before multiplying by its inverse.
+- atom: grp.permutations.normal-subgroup-containing-a-3-cycle
+  capability: apply
+  reason: Conclude that the normal subgroup is all of A5 after finding a 3-cycle.

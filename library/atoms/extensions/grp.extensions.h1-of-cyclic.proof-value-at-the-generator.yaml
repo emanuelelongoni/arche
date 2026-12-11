@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.extensions.h1-of-cyclic
+proves: grp.extensions.h1-of-cyclic
+scope_review: reconciled
 references:
 - grp.extensions.derivation
 - grp.homs.first-isomorphism
@@ -44,3 +45,15 @@ annotations:
   - '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; item 1 by induction on $k$.
+requires:
+- atom: grp.extensions.derivation
+  capability: interpret
+  reason: Expand the derivation identity recursively at powers of the generator and evaluate a principal derivation
+    on the generator.
+- atom: grp.extensions.first-cohomology-from-derivations
+  capability: apply
+  reason: Use pointwise addition and vanishing at the identity to make evaluation additive and force the norm
+    of the generator value to be zero.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Quotient the evaluation isomorphism by the image of the principal derivations.

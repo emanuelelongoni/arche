@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.products.aut-of-elementary-abelian
+proves: grp.products.aut-of-elementary-abelian
+scope_review: reconciled
 references:
 - grp.linear.order-of-gl
 - grp.pgroups.elementary-abelian
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
   packaging:
   - Direct; a translation into linear algebra.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Identify scalar multiplication by a residue as repeated addition on the elementary abelian group.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Count the matrices of the invertible linear maps by the general linear group order formula.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Identify the span of any initial list of vectors with the subgroup it generates.

@@ -65,7 +65,8 @@ cited_uses:
   citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
     [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
     [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.sylow.sylow-of-gl
+proves: grp.sylow.sylow-of-gl
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.linear.order-of-gl
@@ -82,3 +83,28 @@ annotations:
     [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - 'Direct: a count, then two inclusions, then an index.'
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Counting independent columns gives the displayed order of the full linear group.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The upper triangular group is the stabiliser of the standard flag.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: The unitriangular subgroup is normal in the upper triangular group.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The unitriangular group has the full p-power order and is Sylow.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A p-subgroup stabilising a flag lies in the normal Sylow subgroup of the flag stabiliser.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Every Sylow subgroup is a conjugate of the standard unitriangular group.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow subgroups equals the index of the upper triangular normaliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The same index counts complete flags, whose conjugation map is equivariant.

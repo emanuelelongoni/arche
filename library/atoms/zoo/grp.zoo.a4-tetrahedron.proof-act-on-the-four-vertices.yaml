@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
 - atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
-legacy_target: grp.zoo.a4-tetrahedron
+proves: grp.zoo.a4-tetrahedron
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit and the stabiliser of a vertex give the order of the rotation group.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: The image on the vertices has order twelve, which determines it inside S₄.

@@ -11,7 +11,7 @@ body: |-
 
   The subgroup $K$ is central. For $a$ strictly upper triangular, $e_{1n} a = 0$, since row $n$ of $a$ is zero, and $a e_{1n} = 0$, since column $1$ of $a$ is zero; so $x_{1n}(t)$ commutes with $1 + a$. By [[grp.nilpotent.central-quotient-criterion]], $U_n(R)$ is nilpotent of class at most $n - 1$.
 
-  For the reverse inequality one commutator suffices. With the identity $[x_{ij}(s), x_{jl}(t)] = x_{il}(st)$ of the first proof, the left-normed commutator $[x_{12}(1), x_{23}(1), \dots, x_{n-1,n}(1)]$ equals $x_{1n}(1)$, which is not $1$. It is a commutator of weight $n - 1$, so it lies in $\gamma_{n-1}$, and the class is at least $n - 1$. $\blacksquare$
+  For the reverse inequality one commutator suffices. For $i<j<l$, put $x_{ij}(s)=1+s e_{ij}$. Multiplying the four factors of the right-action commutator gives $[x_{ij}(s),x_{jl}(t)]=x_{il}(st)$, since $e_{ij}e_{jl}=e_{il}$ but $e_{jl}e_{ij}=0$ and multiplication by $e_{il}$ in either order gives zero for both matrix units. So the left-normed commutator $[x_{12}(1), x_{23}(1), \dots, x_{n-1,n}(1)]$ equals $x_{1n}(1)$, which is not $1$. It is a commutator of weight $n - 1$, so it lies in $\gamma_{n-1}$, and the class is at least $n - 1$. $\blacksquare$
 source:
   path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
   first: 334
@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.nilpotent.closure-properties
   citation: '[[grp.nilpotent.closure-properties]], [[grp.nilpotent.central-quotient-criterion]], [[grp.homs.first-isomorphism]],
     and the commutator identity from the first proof.'
-legacy_target: grp.nilpotent.unitriangular-nilpotent
+proves: grp.nilpotent.unitriangular-nilpotency-class
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.nilpotent.central-quotient-criterion
@@ -38,3 +39,18 @@ annotations:
     and the commutator identity from the first proof.'
   packaging:
   - 'Induction on $n$. Technique: [[tech.subdirect-embedding]].'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the two truncation maps is the central corner subgroup.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The quotient by that kernel embeds into a product of two smaller nilpotent groups and inherits
+    their class bound.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Putting the central corner back increases the class by at most one.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The nonidentity left-normed commutator of weight n minus one proves that the upper bound is
+    attained.

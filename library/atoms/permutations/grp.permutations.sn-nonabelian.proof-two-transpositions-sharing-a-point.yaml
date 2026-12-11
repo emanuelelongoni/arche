@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
 - atom: grp.permutations.sym-depends-only-on-cardinality
   citation: '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
-legacy_target: grp.permutations.sn-nonabelian
+proves: grp.permutations.sn-nonabelian
+scope_review: reconciled
 references:
 - grp.permutations.cycle
 - grp.permutations.sym-depends-only-on-cardinality
@@ -28,3 +29,14 @@ annotations:
   - '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
   packaging:
   - Direct, in two cases; the first by a witness.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use two transpositions sharing one point and evaluate their composites at that point.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Bound the size of the symmetric group when the set has at most two points.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Test commutativity using the two products and verify it directly for groups with at most two
+    elements.

@@ -17,10 +17,16 @@ source:
   first: 303
   last: 316
 cited_uses: []
-legacy_target: grp.zoo.sl2-trace-count
+proves: grp.zoo.sl2-trace-count
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Nothing beyond the field axioms.
   packaging:
   - 'Direct: a count by successive choices.'
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: A matrix counted here must have determinant one, which fixes the product of its off-diagonal
+    entries.

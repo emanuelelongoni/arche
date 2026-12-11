@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.permutations.disjoint-permutations-commute
   citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
     = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
-legacy_target: grp.permutations.centraliser-of-permutation
+proves: grp.permutations.centraliser-of-permutation
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.permutations.conjugation-relabels
@@ -47,3 +48,17 @@ annotations:
     [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - 'Direct: a description of the set, then a count by successive choices.'
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Read the renamed cycles of the conjugate, including fixed points.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Use uniqueness of the decomposition to match cycles up to rotations and permutations of equal
+    lengths.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Equate the centralising condition with equality to the conjugate.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Describe powers of the individual rotations as independent commuting products.

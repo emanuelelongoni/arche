@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.nilpotent.subgroups-subnormal
   citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.lower-central-series]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.nilpotent.no-proper-supplement-of-derived
+proves: grp.nilpotent.no-proper-supplement-of-derived
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.nilpotent.closure-properties
@@ -37,3 +38,17 @@ annotations:
     [[grp.homs.correspondence]].'
   packaging:
   - Contrapositive.
+requires:
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: A proper subgroup has a subnormal chain, whose last proper term is normal in G.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The quotient by the last proper term is a nontrivial nilpotent group.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: A nontrivial nilpotent quotient cannot equal its own derived subgroup, as the lower series would
+    stabilize at the whole quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of a proper subgroup of that quotient is still proper in G.

@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.zoo.dn-normal-form
   citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
-legacy_target: grp.zoo.dn-presentation-rotation-reflection
+proves: grp.zoo.dihedral-generator-recognition
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.lagrange
@@ -60,3 +61,10 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
   packaging:
   - Direct; part 4 by contradiction.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Provides the multiplication rule on the source dihedral group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identifies the quotient by the kernel with the generated group.

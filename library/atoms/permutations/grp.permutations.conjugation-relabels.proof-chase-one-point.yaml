@@ -13,7 +13,7 @@ body: |-
 
   If $y$ is not of the form $\sigma(a_i)$, then $\sigma^{-1}(y)$ is not one of $a_1, \dots, a_k$, so $c$ fixes it and $\sigma c \sigma^{-1}(y) = \sigma(\sigma^{-1}(y)) = y$. The points $\sigma(a_1), \dots, \sigma(a_k)$ are distinct because $\sigma$ is injective. So $\sigma c \sigma^{-1}$ sends $\sigma(a_i)$ to $\sigma(a_{i+1})$ for each $i$ and fixes every other point: it is the $k$-cycle $(\sigma(a_1)\,\dots\,\sigma(a_k))$.
 
-  *Part 2.* Conjugation by $\sigma$ respects products ([[grp.cosets.conjugation-preserves-structure]]): inserting $\sigma^{-1}\sigma = e$ between the factors,
+  *Part 2.* Conjugation by $\sigma$ respects products ([[grp.homs.conjugation-automorphism]]): inserting $\sigma^{-1}\sigma = e$ between the factors,
 
   $$\sigma c_1 c_2 \cdots c_r \sigma^{-1} = (\sigma c_1 \sigma^{-1})(\sigma c_2 \sigma^{-1}) \cdots (\sigma c_r \sigma^{-1}),$$
 
@@ -34,13 +34,23 @@ cited_uses:
   citation: '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
 - atom: grp.permutations.cycle-decomposition
   citation: '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
-legacy_target: grp.permutations.conjugation-relabels
+proves: grp.permutations.conjugation-relabels
+scope_review: reconciled
 references:
-- grp.cosets.conjugation-preserves-structure
-- grp.permutations.cycle
+- grp.homs.conjugation-automorphism
 - grp.permutations.cycle-decomposition
 annotations:
   uses_note:
   - '[[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: evaluate at every point.'
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Compare the actions on each listed point and each point outside the list.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Pass conjugation through the product of cycles.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Recognise the relabelled, still disjoint cycles as the new decomposition.

@@ -56,7 +56,8 @@ cited_uses:
     [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
     the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
     and of $g$ for a new transversal) are made here; they are the same as in Proof A.
-legacy_target: grp.extensions.transfer
+proves: grp.extensions.transfer-homomorphism-and-transversal-independence
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.cosets.coset
@@ -71,3 +72,11 @@ annotations:
     here; they are the same as in Proof A.
   packaging:
   - 'Direct: factor $V$ as $\pi \circ M$ and check that each factor is multiplicative.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Obtain the compatible permutations of the left cosets that index the nonempty entries.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Use the abelian quotient of H to make the product of monomial entries multiplicative and invariant
+    under conjugation.

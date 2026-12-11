@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.aut-acts-on-frattini-quotient
   citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+proves: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.aut-acts-on-frattini-quotient
@@ -28,3 +29,11 @@ annotations:
   - '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: Automorphisms acting trivially on the quotient form a p-group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of an element of this kernel divides its p-power order and is coprime to p, so it
+    is one.

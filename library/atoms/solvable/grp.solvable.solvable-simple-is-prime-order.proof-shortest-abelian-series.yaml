@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* In an abelian series of a simple group, the first term below $G$ is normal in $G$, so it is $1$, and the single factor is $G$ itself.
 
-  Let $G$ be simple and solvable. By [[grp.solvable.solvable-equivalent-definitions]] it has an abelian series; delete repeated terms to get $G = G_0 > G_1 > \dots > G_n = 1$, still with each term normal in the one before and abelian factors. As $G \ne 1$, $n \ge 1$. Now $G_1 \trianglelefteq G_0 = G$ and $G_1 \ne G$, so $G_1 = 1$ by simplicity. Hence $G \cong G/1 = G_0/G_1$ is abelian. An abelian simple group is cyclic of prime order, by the third paragraph of Proof A. The converse is as in Proof A. $\blacksquare$
+  Let $G$ be simple and solvable. By [[grp.solvable.derived-length-and-abelian-series]] it has an abelian series; delete repeated terms to get $G = G_0 > G_1 > \dots > G_n = 1$, still with each term normal in the one before and abelian factors. As $G \ne 1$, $n \ge 1$. Now $G_1 \trianglelefteq G_0 = G$ and $G_1 \ne G$, so $G_1 = 1$ by simplicity. Hence $G \cong G/1 = G_0/G_1$ is abelian. By [[grp.homs.simple-abelian-iff-cyclic-prime-order]], it is cyclic of prime order. Conversely, a cyclic group of prime order is simple by the same criterion and is solvable because it is abelian, so its derived subgroup is trivial ([[grp.solvable.abelian-quotient-criterion]]). $\blacksquare$
 source:
   path: lessons/groups/solvable/03-derived-series.md
   first: 292
@@ -17,12 +17,29 @@ cited_uses:
   citation: '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
 - atom: grp.solvable.solvable-equivalent-definitions
   citation: '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
-legacy_target: grp.solvable.solvable-simple-is-prime-order
+proves: grp.solvable.simple-solvable-iff-cyclic-prime-order
+scope_review: reconciled
 references:
+- grp.homs.simple-abelian-iff-cyclic-prime-order
 - grp.homs.simple-group
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.derived-length-and-abelian-series
 - grp.solvable.solvable-equivalent-definitions
 annotations:
   uses_note:
   - '[[grp.solvable.solvable-equivalent-definitions]], [[grp.homs.simple-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Choose an abelian series in the assumed simple solvable group.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Force the first proper normal term of the abelian series to be trivial.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify the nontrivial abelian simple group as cyclic of prime order and use the converse for simplicity.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Use triviality of the derived subgroup to show a cyclic group of prime order is solvable.

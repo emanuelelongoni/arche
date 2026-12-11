@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.pgroups.order-p-squared-classification
   citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]],
     [[grp.pgroups.order-p-squared-classification]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
-legacy_target: grp.pgroups.every-abelian-subgroup-cyclic
+proves: grp.pgroups.every-abelian-subgroup-cyclic
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.product-formula
@@ -53,3 +54,19 @@ annotations:
   packaging:
   - 'Direct for three implications; contradiction for (c) implies (a). The move in the last step is [[tech.multiply-by-a-normal-subgroup]].
     No second proof is offered: each implication is a few lines from the definitions.'
+requires:
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: An abelian subgroup with a unique subgroup of order p is cyclic.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: There exists a central subgroup of order p to pair with a different subgroup of order p.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A nontrivial finite p-group contains a subgroup of order p.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: A central order-p subgroup and a different order-p subgroup have product of order p squared.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: That product is elementary abelian because it has two distinct subgroups of order p.

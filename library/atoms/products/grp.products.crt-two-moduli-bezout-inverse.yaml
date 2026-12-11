@@ -1,0 +1,24 @@
+id: grp.products.crt-two-moduli-bezout-inverse
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $m,n\ge1$ with $\gcd(m,n)=1$ and choose integers $u,v$ with $um+vn=1$. The inverse of the reduction map $\mathbb{Z}/mn\to\mathbb{Z}/m\times\mathbb{Z}/n$ sends $(a\bmod m,b\bmod n)$ to $avn+bum\bmod mn$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 143
+  last: 154
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.products.direct-product
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The formula is a map on residue classes, so representatives may vary.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The inverse takes a pair of residues as input.
+relations:
+- relation: specialises
+  target: grp.products.crt
+  reason: This gives the explicit inverse for the coprime direction of the isomorphism criterion.

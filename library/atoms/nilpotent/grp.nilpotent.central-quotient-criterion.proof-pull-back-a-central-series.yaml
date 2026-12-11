@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.nilpotent.series-terms-characteristic
   citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
     [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.central-quotient-criterion
+proves: grp.nilpotent.central-quotient-criterion
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.nilpotent.central-series-definition
@@ -47,3 +48,20 @@ annotations:
     [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
   - 'Direct: an explicit central series.'
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling back a quotient central series gives a normal subgroup chain starting at the kernel.
+- atom: grp.nilpotent.central-series-central-factors
+  capability: apply
+  reason: The central-step condition lifts by testing commutators modulo the kernel.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The quotient of a nilpotent group by its centre is nilpotent.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Adjoining the central kernel adds one to the length bound for a central series.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The terminal term of the lower series maps to the terminal term of the corresponding quotient
+    series.

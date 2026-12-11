@@ -1,0 +1,25 @@
+id: grp.permutations.two-standard-generators-for-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For $n\ge2$, the permutations $(1\,2)$ and $(1\,2\,\ldots\,n)$ generate $S_n$. For $n\ge3$ and $2\le k\le n$, the permutations $(1\,k)$ and $(2\,3\,\ldots\,n)$ also generate $S_n$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 129
+  last: 139
+references:
+- grp.permutations.cycle
+- grp.foundations.generated-subgroup
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The two elements in each pair are specified in cycle notation.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The pair generates the full symmetric group in each case.
+relations:
+- relation: specialises
+  target: grp.permutations.generators-of-sn
+  reason: This isolates the two-generator statements proved by conjugating a transposition around a long
+    cycle.

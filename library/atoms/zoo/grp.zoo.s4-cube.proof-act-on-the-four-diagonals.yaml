@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
   citation: '[[grp.actions.orbit-stabiliser-finite-count]] (for the second count of $|R|$ only); linear
     algebra in $\mathbb{R}^3$.'
-legacy_target: grp.zoo.s4-cube
+proves: grp.zoo.s4-cube
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.zoo.pair-diagonals-and-pairings
@@ -39,3 +40,7 @@ annotations:
     in $\mathbb{R}^3$.'
   packaging:
   - 'Direct: a faithful action and a comparison of orders.'
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Counting rotations by an orbit and its stabiliser gives the order needed for surjectivity.

@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
 - atom: grp.permutations.cycle
   citation: '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
-legacy_target: grp.permutations.orbits-of-a-permutation
+proves: grp.permutations.orbits-of-a-permutation
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.order.equivalence-and-partition
@@ -43,3 +44,14 @@ annotations:
   - '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
   packaging:
   - Direct; the least positive exponent, with division with remainder.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Compose exponents, reverse orbit steps and reduce any exponent modulo the least positive return
+    time.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Identify the orbits as the classes of the proved equivalence relation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Read the cyclic action on a finite orbit from its ordered list of points.

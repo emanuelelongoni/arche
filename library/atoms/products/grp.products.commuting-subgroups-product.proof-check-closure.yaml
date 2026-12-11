@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
-legacy_target: grp.products.commuting-subgroups-product
+proves: grp.products.commuting-subgroups-product
+scope_review: reconciled
 references:
 - grp.foundations.join-of-subgroups
 - grp.foundations.subgroup
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show closure of HK under products and inverses and use that it contains the identity.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse factors before commuting the inverse pair into H-then-K order.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Show that HK contains H and K and is inside every subgroup containing both.

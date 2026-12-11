@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.product-formula]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.zoo.v4-characterisation
+proves: grp.zoo.v4-characterisation
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -37,3 +38,7 @@ annotations:
     [[grp.products.internal-direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Combines two complementary order-two subgroups as the two factors.

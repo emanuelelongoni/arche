@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
 - atom: grp.zoo.dn-subgroups
   citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
-legacy_target: grp.zoo.dn-normal-subgroups
+proves: grp.zoo.dn-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.normaliser
@@ -37,3 +38,10 @@ annotations:
   - '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
   packaging:
   - Direct, entry by entry through a complete list.
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: Supplies the candidate subgroups.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Tests them with the standard rotation and reflection.

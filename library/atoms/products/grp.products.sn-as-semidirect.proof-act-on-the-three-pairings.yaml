@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.homs.kernel-normal
   citation: '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
     [[grp.homs.kernel-normal]].'
-legacy_target: grp.products.sn-as-semidirect
+proves: grp.products.s4-and-a4-split-over-klein-four
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.permutation-representation
@@ -49,3 +50,22 @@ annotations:
     [[grp.homs.kernel-normal]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use the permutation representation of the action on the three pairings.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the permutations of four points and of three pairings.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Count the kernel from surjectivity and determine the symmetric and alternating quotients.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Make the pairing action kernel normal.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Identify the restriction to even permutations and its cyclic image.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use surjectivity on the stabiliser and trivial kernel intersection for the factorisation.

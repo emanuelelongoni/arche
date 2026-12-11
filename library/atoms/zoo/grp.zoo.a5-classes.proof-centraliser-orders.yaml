@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.zoo.s5-classes]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.conjugation-relabels]].'
 - atom: grp.zoo.s5-classes
   citation: '[[grp.zoo.s5-classes]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.zoo.a5-classes
+proves: grp.zoo.a5-classes
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.permutations.conjugation-relabels
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.zoo.s5-classes]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - 'Direct: three stabiliser computations, then a parity count on a coset.'
+requires:
+- atom: grp.zoo.s5-classes
+  capability: apply
+  reason: Intersect the ambient centralisers with the even permutations.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The resulting stabiliser orders give the class sizes.

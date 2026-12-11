@@ -1,0 +1,24 @@
+id: grp.products.symmetric-group-splits-over-alternating
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For $n\ge2$ and an odd involution $t\in S_n$, $S_n=A_n\rtimes\langle t\rangle$. For $n\ge3$ no complement of $A_n$ is normal in $S_n$, and $S_n$ is not isomorphic to $A_n\times C_2$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 297
+  last: 309
+references:
+- grp.permutations.alternating-group
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Odd permutations are outside the kernel of the sign.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The involution generates a complement to the normal alternating subgroup.
+relations:
+- relation: specialises
+  target: grp.products.sn-as-semidirect
+  reason: This isolates the alternating subgroup decomposition and its direct-product obstruction.

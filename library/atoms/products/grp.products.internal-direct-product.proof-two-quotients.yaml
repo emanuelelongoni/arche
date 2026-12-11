@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.products.product-commutative-associative
   citation: '[[grp.homs.second-isomorphism]], [[grp.products.direct-product]], [[grp.products.product-commutative-associative]],
     [[grp.cosets.normal-subgroup]]. It does not use [[grp.products.normal-trivial-intersection-commute]].'
-legacy_target: grp.products.internal-direct-product
+proves: grp.products.internal-direct-product-multiplication-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.second-isomorphism
@@ -53,3 +54,19 @@ relations:
 - relation: uses
   target: grp.homs.second-isomorphism
   reason: The proof identifies G/H = HK/H with K/(H ∩ K) = K.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Form the two quotient maps and read their identity cosets as membership in H and K.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Assemble the two quotient homomorphisms into a single homomorphism.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Use the constructed representative to attain any pair of cosets.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify each quotient with the other subgroup using trivial intersection and the product hypothesis.
+- atom: grp.products.product-isomorphism-swap-and-relabel
+  capability: apply
+  reason: Apply the inverse coordinate isomorphisms and swap factors to construct the inverse of multiplication.

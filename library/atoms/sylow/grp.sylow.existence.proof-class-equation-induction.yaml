@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.actions.class-equation]], [[grp.cosets.lagrange]], [[grp.cosets.centre]], [[grp.abelian.cauchy-abelian]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]]. Cauchy''s theorem for abelian groups only,
     not [[grp.actions.cauchy]].'
-legacy_target: grp.sylow.existence
+proves: grp.sylow.existence
+scope_review: reconciled
 references:
 - grp.abelian.cauchy-abelian
 - grp.actions.cauchy
@@ -78,3 +79,17 @@ relations:
   reason: Case 2 is that proof's step, a central subgroup of order p, a subgroup in the quotient, and
     its preimage; for a p-group Case 1 never arises, because every centraliser of a non-central element
     has index divisible by p.
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Either a noncentral class index is prime to p, or the centre order is divisible by p.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A centraliser of index prime to p has the same p-part and is smaller than the original group.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If the centre order is divisible by p it contains a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling the inductively found subgroup back from the central quotient gives a subgroup of the
+    desired order.

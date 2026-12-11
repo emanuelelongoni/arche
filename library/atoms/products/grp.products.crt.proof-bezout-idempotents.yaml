@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.foundations.lattice-of-z
   citation: '[[grp.foundations.lattice-of-z]] (Bezout''s identity) and part (a).'
-legacy_target: grp.products.crt
+proves: grp.products.crt-two-moduli-bezout-inverse
+scope_review: reconciled
 references:
 - grp.foundations.lattice-of-z
 annotations:
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.foundations.lattice-of-z]] (Bezout''s identity) and part (a).'
   packaging:
   - 'Direct: an explicit inverse.'
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Check the inverse formula respects the choice of each residue representative.
+- atom: tech.bezout-idempotents
+  capability: apply
+  reason: Build coefficients that are one in their own modulus and zero in the other, then combine the
+    prescribed residues.

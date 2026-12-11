@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.cyclic-group]], [[grp.zoo.z-subgroups]], [[grp.zoo.order-two-forced]].'
 - atom: grp.zoo.z-subgroups
   citation: '[[grp.foundations.cyclic-group]], [[grp.zoo.z-subgroups]], [[grp.zoo.order-two-forced]].'
-legacy_target: grp.zoo.z-automorphisms
+proves: grp.zoo.z-automorphisms
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-group
 - grp.zoo.order-two-forced
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.foundations.cyclic-group]], [[grp.zoo.z-subgroups]], [[grp.zoo.order-two-forced]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The multiples of a generator fill ℤ only for ±1.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: Identifies the resulting two automorphisms as a cyclic group.

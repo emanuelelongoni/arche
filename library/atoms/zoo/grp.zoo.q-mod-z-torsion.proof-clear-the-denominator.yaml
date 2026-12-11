@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
 - atom: grp.zoo.q-subgroup-classification
   citation: '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
-legacy_target: grp.zoo.q-mod-z-torsion
+proves: grp.zoo.q-mod-z-torsion
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.q-mod-z-torsion
@@ -31,3 +32,7 @@ annotations:
   - '[[grp.cosets.lagrange]]; [[grp.zoo.q-subgroup-classification]], Part 2, for one subgroup.'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The order of a rational class is the first positive multiple lying in the integers.

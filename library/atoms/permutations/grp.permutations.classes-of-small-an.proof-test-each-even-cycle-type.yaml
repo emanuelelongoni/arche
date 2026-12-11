@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
 - atom: grp.permutations.sign-formulas
   citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
-legacy_target: grp.permutations.classes-of-small-an
+proves: grp.permutations.classes-of-small-an
+scope_review: reconciled
 references:
 - grp.permutations.class-splitting-in-an
 - grp.permutations.count-by-cycle-type
@@ -31,3 +32,13 @@ annotations:
   - '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
   packaging:
   - 'Direct: a finite check, type by type.'
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Classify each partition of the degree by the parity of the number of its even parts.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Count each permissible type before splitting it.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: Detect the four types splitting into two equally sized classes.

@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.n-over-c
   citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
     [[grp.extensions.burnside-normal-complement]].'
-legacy_target: grp.extensions.cyclic-sylow-smallest-prime
+proves: grp.extensions.cyclic-sylow-smallest-prime
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -47,3 +48,20 @@ annotations:
     [[grp.extensions.burnside-normal-complement]].'
   packaging:
   - Direct, with one step by contradiction.
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Embed the normaliser modulo the centraliser in the cyclic Sylow subgroup's automorphism group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify the order of the automorphism group as p to the preceding power times p minus one.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Make the normaliser-to-centraliser index divide the Sylow index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show any prime dividing the index divides both p minus one and the group order, contradicting minimality
+    of p.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Produce a normal complement once the normaliser equals the centraliser.

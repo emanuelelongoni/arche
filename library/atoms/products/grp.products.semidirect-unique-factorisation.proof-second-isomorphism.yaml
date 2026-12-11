@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.products.unique-representation-iff-trivial-intersection
   citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.homs.second-isomorphism]],
     [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.products.semidirect-unique-factorisation
+proves: grp.products.semidirect-unique-factorisation
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
@@ -43,3 +44,16 @@ annotations:
     [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: apply
+  reason: Infer unique factorisation in either order from the trivial intersection.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Use the trivial intersection to identify the complement with the quotient.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate the equality hN=gN into presence of h in the coset of g.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compose the quotient map with the inverse of the isomorphism from H.

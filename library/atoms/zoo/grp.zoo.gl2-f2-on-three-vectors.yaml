@@ -1,0 +1,21 @@
+id: grp.zoo.gl2-f2-on-three-vectors
+kind: statement
+cluster: zoo
+status: draft
+body: ' Let $GL_2(\mathbb{F}_2)$ be the group of invertible $2 \times 2$ matrices over $\mathbb{F}_2$.
+  Recording each matrix by the permutation it makes of the three non-zero vectors of $\mathbb{F}_2^2$
+  is an isomorphism from $GL_2(\mathbb{F}_2)$ to the symmetric group of those three vectors, and so $GL_2(\mathbb{F}_2)
+  \cong S_3$.'
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 153
+  last: 158
+references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The action is by invertible linear maps on the nonzero vectors.
+relations:
+- relation: specialises
+  target: grp.zoo.s3-realisations
+  reason: The action is by invertible linear maps on the nonzero vectors.

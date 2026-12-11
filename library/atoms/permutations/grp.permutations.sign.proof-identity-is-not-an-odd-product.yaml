@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.permutations.parity-reduces-to-the-identity
   citation: '[[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.parity-reduces-to-the-identity]];
     otherwise only the rule for multiplying permutations.'
-legacy_target: grp.permutations.sign
+proves: grp.permutations.sign
+scope_review: reconciled
 references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.parity-reduces-to-the-identity
@@ -49,3 +50,13 @@ annotations:
   packaging:
   - Strong induction on the odd number of factors; inside the step, a contradiction reached by a descent
     on the position of $a$.
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Check the products in the rewrite directly on the points moved by their transpositions.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Swap disjoint neighbouring transpositions without changing the product.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: Deduce independence of parity and the sign homomorphism from the identity claim.

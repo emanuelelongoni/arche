@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.automorphism-group
   citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
     [[grp.homs.automorphism-group]].'
-legacy_target: grp.products.aut-of-coprime-product
+proves: grp.products.aut-of-coprime-product
+scope_review: reconciled
 references:
 - grp.foundations.lattice-of-z
 - grp.foundations.order-divides-group-order
@@ -47,3 +48,23 @@ annotations:
     [[grp.homs.automorphism-group]].'
   packaging:
   - Direct, in three parts.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute powers coordinatewise and express a pair as the product of two coordinate elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Make each coordinate order divide its group order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Identify the two coordinate subgroups by the equations at their finite factors’ group orders.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use preservation of powers to make the coordinate factors characteristic.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use Bézout exponents to recover each coordinate inside a subgroup containing the pair.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Compare composition of factorwise automorphisms with multiplication in the product of automorphism
+    groups.

@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.series.unique-decomposition-without-central-automorphisms
   citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
     for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
-legacy_target: grp.products.aut-of-power
+proves: grp.products.aut-of-power
+scope_review: reconciled
 references:
 - grp.homs.determined-on-generators
 - grp.homs.simple-group
@@ -59,3 +60,30 @@ annotations:
     for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check products and composite coordinate-relabelled maps coordinatewise.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the permutations of n coordinates.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: For a nonabelian simple factor use its trivial centre and force each nontrivial normal intersection
+    to be the whole factor.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Use the internal decomposition into normal coordinate subgroups.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Recover an automorphism from its action on the generating coordinate subgroups.
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: Identify the centreless direct factors as indecomposable under the third hypothesis.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: Keep the centre of a finite power of the centreless group trivial.
+- atom: grp.series.unique-decomposition-without-central-automorphisms
+  capability: apply
+  reason: Identify every automorphism’s image of the indecomposable coordinate factors with those same
+    factors as subgroups.

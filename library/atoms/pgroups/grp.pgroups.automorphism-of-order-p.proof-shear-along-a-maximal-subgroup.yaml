@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
-legacy_target: grp.pgroups.automorphism-of-order-p
+proves: grp.pgroups.automorphism-of-order-p-exists
+scope_review: reconciled
 references:
 - grp.pgroups.central-shear-automorphisms
 - grp.pgroups.maximal-subgroups
@@ -29,3 +30,14 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.normal-meets-centre]], [[grp.pgroups.central-shear-automorphisms]].'
   packaging:
   - Direct construction.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A maximal subgroup is normal of index p and nontrivial because the group has order at least
+    p squared.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The maximal subgroup meets the centre nontrivially and contains a central element of order p.
+- atom: grp.pgroups.central-shear-automorphisms
+  capability: apply
+  reason: The quotient map and chosen central element give a nonidentity shear of order p.

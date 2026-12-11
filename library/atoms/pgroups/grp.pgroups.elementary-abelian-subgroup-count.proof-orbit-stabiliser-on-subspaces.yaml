@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $GL_n(\mathbb{F}_p)$ permutes the subspaces of dimension $k$ transitively, so their number is the order of the group divided by the order of the stabiliser of one of them; that stabiliser is a group of block triangular matrices.
 
-  Let $G = GL_n(\mathbb{F}_p)$ act on the set $X_k$ of $k$-dimensional subspaces by $g \cdot W = g(W)$; an invertible linear map sends a subspace to a subspace of the same dimension. The action is transitive by part 3 of [[grp.pgroups.elementary-abelian-automorphisms]]. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]), $|X_k| = |G| / |G_{W_0}|$, where $W_0$ is the span of $e_1, \dots, e_k$.
+  The cases $k=0$ and $k=n$ have a unique subspace, and the product formula gives one in both cases. For $0<k<n$, let $G = GL_n(\mathbb{F}_p)$ act on the set $X_k$ of $k$-dimensional subspaces by $g \cdot W = g(W)$; an invertible linear map sends a subspace to a subspace of the same dimension. The action is transitive by part 3 of [[grp.pgroups.elementary-abelian-automorphisms]]. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]), $|X_k| = |G| / |G_{W_0}|$, where $W_0$ is the span of $e_1, \dots, e_k$.
 
   A matrix $g$ maps $W_0$ into itself exactly when $g e_j \in W_0$ for $j \le k$, that is, when its first $k$ columns are zero in rows $k + 1, \dots, n$; and then $g(W_0) = W_0$, since $g$ is one-to-one and both have $p^k$ elements. So $G_{W_0}$ consists of the invertible matrices of block form
 
@@ -21,7 +21,9 @@ body: |-
 
   So
 
-  $$|X_k| = \frac{\prod_{j=1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1) \prod_{j=1}^{n-k} (p^j - 1)} = \frac{\prod_{j=n-k+1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} . \qquad \blacksquare$$
+  $$|X_k| = \frac{\prod_{j=1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1) \prod_{j=1}^{n-k} (p^j - 1)} = \frac{\prod_{j=n-k+1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} .$$
+
+  Every factor $p^j-1$ is $-1$ modulo $p$. The numerator and denominator have the same number of factors, and the denominator is invertible modulo $p$, so this count is congruent to one. For $k=1$ the formula is $(p^n-1)/(p-1)$. $\blacksquare$
 source:
   path: lessons/groups/pgroups/06-elementary-abelian.md
   first: 317
@@ -34,7 +36,8 @@ cited_uses:
   citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
 - atom: grp.pgroups.elementary-abelian-automorphisms
   citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+proves: grp.pgroups.elementary-abelian-subgroup-count
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.order-of-gl
@@ -45,3 +48,17 @@ annotations:
     [[grp.linear.order-of-gl]].'
   packaging:
   - 'Direct: orbit and stabiliser.'
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The subgroups of the elementary abelian group are exactly the vector subspaces.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: Invertible maps act transitively on subgroups of each fixed order.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Transitivity makes the subspace count equal to the ratio of the acting group order to a stabiliser
+    order.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula for each invertible diagonal block gives the product used in the ratio.

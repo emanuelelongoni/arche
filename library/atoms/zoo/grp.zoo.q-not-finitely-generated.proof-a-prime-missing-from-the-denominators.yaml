@@ -19,7 +19,8 @@ cited_uses:
 - atom: grp.free.finitely-generated-group
   citation: '[[grp.foundations.generated-subgroup]]; [[grp.free.finitely-generated-group]] for the definition;
     the infinitude of the primes.'
-legacy_target: grp.zoo.q-not-finitely-generated
+proves: grp.zoo.q-not-finitely-generated
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.finitely-generated-group
@@ -30,3 +31,7 @@ annotations:
     the infinitude of the primes.'
   packaging:
   - 'Direct: every finitely generated subgroup is shown to be proper.'
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Integer combinations introduce no new prime denominators.

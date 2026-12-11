@@ -1,0 +1,19 @@
+id: grp.pgroups.units-two-power-involutions
+kind: statement
+cluster: pgroups
+status: draft
+body: For $m\ge 3$, the elements of $U(2^m)$ whose square is one are the four distinct residues $1$, $-1$,
+  $1+2^{m-1}$, and $-1+2^{m-1}$. Thus $U(2^m)$ has three involutions and is not cyclic.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 172
+  last: 186
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.units-mod-prime-power
+  reason: This assertion concerns the two-power units killed by squaring.
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The units modulo $2^m$ are the odd residue classes.

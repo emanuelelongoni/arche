@@ -1,0 +1,53 @@
+id: grp.extensions.cyclic-extension-lift-and-norm-formulas.proof-expand-powers-and-telescope
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the cyclic lift and norm formulas.**
+
+  *Preliminaries.* Since $t$ generates $Q$, an element fixed by $t$ is fixed by every $t^k$, by induction on $k$; so $A^Q$ is the set of elements fixed by all of $Q$. It is the kernel of the homomorphism $a \mapsto t \cdot a - a$, so a subgroup. $N$ is a sum of the homomorphisms $a \mapsto t^k \cdot a$, so a homomorphism. And $t \cdot N(a) = t \cdot a + t^2 \cdot a + \cdots + t^n \cdot a = N(a)$, since $t^n \cdot a = e \cdot a = a$ is the term $a$ moved to the end; so $N(A) \le A^Q$.
+
+  *Changing the lift.* $\pi(u^n) = t^n = e$, so $u^n = \iota(a_u)$ for one $a_u \in A$. The element $u$ commutes with $u^n$, and conjugation by $u$, a lift of $t$, sends $\iota(a_u)$ to $\iota(t \cdot a_u)$; so $t \cdot a_u = a_u$. Every other lift of $t$ is $\iota(b)\, u$ with $b \in A$, since lifts of $t$ form the coset $\iota(A)\, u$. By induction on $m \ge 1$,
+
+  $$(\iota(b)\, u)^m = \iota\big(b + t \cdot b + \cdots + t^{m-1} \cdot b\big)\, u^m :$$
+
+  for $m = 1$ both sides are $\iota(b)\, u$, and for the step multiply by $\iota(b)\, u$ on the right and use $u^m\, \iota(b) = \iota(t^m \cdot b)\, u^m$, because $u^m$ is a lift of $t^m$ and the extension acts on its kernel by conjugation ([[grp.extensions.outer-action]]). At $m = n$ this gives $a_{\iota(b) u} = a_u + N(b)$. If $\theta$ is a morphism from $E$ to $E'$, then $\theta(u)$ is a lift of $t$ in $E'$ and $\theta(u)^n = \theta(\iota(a_u)) = \iota'(a_u)$. So the coset $a_u + N(A)$ depends only on the equivalence class of $E$.
+
+  *The cocycle formula.* Let $s$ be a normalised section of $E$ and $u = s(t)$. By induction on $m$ with $1 \le m \le n$,
+
+  $$u^m = \iota\Big(\sum_{k=1}^{m-1} f_s(t^k, t)\Big)\, s(t^m) :$$
+
+  for $m = 1$ the sum is empty; for the step, multiply on the right by $u = s(t)$ and use $s(t^m)\, s(t) = \iota(f_s(t^m, t))\, s(t^{m+1})$. At $m = n$, $s(t^n) = s(e) = e$, so $a_u = \Phi(f_s)$, where $\Phi(f) = \sum_{k=1}^{n-1} f(t^k, t)$. Applied to $G_f$ with $s(x) = (0, x)$, whose factor set is $f$, this shows $\Phi(f) \in A^Q$ for every $f \in Z^2(Q, A)$. $\Phi$ is additive in $f$, so $f \mapsto \Phi(f) + N(A)$ is a homomorphism $Z^2(Q, A) \to A^Q / N(A)$, and it sends $f_s$ to the coset described above.
+
+  *Coboundaries go to $0$.* For $c \in C^1(Q, A)$, the terms $c(t^k) - c(t^{k+1})$ telescope:
+
+  $$\Phi(dc) = \sum_{k=1}^{n-1} \big(c(t^k) + t^k \cdot c(t) - c(t^{k+1})\big) = c(t) - c(t^n) + \sum_{k=1}^{n-1} t^k \cdot c(t) = N(c(t)),$$
+
+  since $c(t^n) = c(e) = 0$. So $\Phi(B^2) \subseteq N(A)$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 298
+  last: 316
+proves: grp.extensions.cyclic-extension-lift-and-norm-formulas
+scope_review: reconciled
+references:
+- grp.extensions.group-from-cocycle
+- grp.extensions.outer-action
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Recognise powers of lifts whose projection is the identity as elements of the included kernel.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Move a kernel coordinate across powers of the lift using the action of the corresponding powers of
+    t.
+- atom: grp.extensions.factor-set
+  capability: interpret
+  reason: Use factor sets to expand repeated products of section values.
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Expand the summation over a coboundary so that consecutive cochain terms telescope.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Realise every normalised cocycle as a section's factor set to show the summation always lies in the
+    fixed subgroup.

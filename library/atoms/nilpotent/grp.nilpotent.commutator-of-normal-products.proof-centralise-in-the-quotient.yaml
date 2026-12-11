@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
 - atom: grp.nilpotent.commutator-subgroup-basics
   citation: '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
-legacy_target: grp.nilpotent.commutator-of-normal-products
+proves: grp.nilpotent.commutator-of-normal-products
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.quotient-group
@@ -29,3 +30,15 @@ annotations:
   - '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
   packaging:
   - Direct, in a quotient.
+requires:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The image of a commutator subgroup in a quotient is the commutator subgroup of the images.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by the product of the known subgroups makes both factors commute with the other
+    subgroup.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Elements commuting with a subgroup form a subgroup, hence products of the images also centralise
+    it.

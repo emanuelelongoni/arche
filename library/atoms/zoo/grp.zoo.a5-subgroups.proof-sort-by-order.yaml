@@ -79,7 +79,8 @@ cited_uses:
     [[grp.foundations.exponent-two-abelian]], [[grp.actions.cauchy]], [[grp.cosets.index-two-normal]],
     [[grp.cosets.normaliser]], [[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]],
     [[grp.permutations.a4-no-subgroup-of-order-6]].'
-legacy_target: grp.zoo.a5-subgroups
+proves: grp.zoo.a5-subgroups
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.orbit-stabiliser-finite-count
@@ -102,3 +103,10 @@ annotations:
     [[grp.actions.stabilisers-conjugate]], [[grp.permutations.a4-no-subgroup-of-order-6]].'
   packaging:
   - 'Direct: a case split over the divisors of $60$.'
+requires:
+- atom: grp.zoo.a5-missing-subgroup-orders
+  capability: apply
+  reason: The exclusions leave precisely the orders treated in the enumeration.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Normaliser indices count the conjugates.

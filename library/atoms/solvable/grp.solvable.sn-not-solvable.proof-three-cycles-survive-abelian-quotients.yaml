@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof C for $S_n$: no abelian quotient can kill a 3-cycle.**
+  **Proof C for $S_n$: every 3-cycle lies in the kernel of an abelian quotient.**
 
   *Idea.* If a group $H$ of permutations contains every $3$-cycle and $H/N$ is abelian, then $N$ contains every commutator of $H$, and by the identity every $3$-cycle is one. So the $3$-cycles pass down any chain of subgroups with abelian factors, which therefore never reaches $1$.
 
@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.solvable.solvable-group
   citation: '[[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]],
     definition (b) of [[grp.solvable.solvable-group]].'
-legacy_target: grp.solvable.sn-not-solvable
+proves: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
+scope_review: reconciled
 references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.an-perfect
@@ -35,3 +36,13 @@ annotations:
     (b) of [[grp.solvable.solvable-group]].'
   packaging:
   - Induction along an arbitrary chain of subgroups with abelian factors.
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Put every commutator into the next subgroup of a chain with abelian quotients.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: Express each three-cycle as a commutator of two other three-cycles in the current subgroup.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Use persistence of the three-cycles to rule out solvability by excluding all abelian series.

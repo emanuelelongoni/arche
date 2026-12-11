@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
 - atom: grp.pgroups.non-abelian-order-p-cubed-shape
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.p-th-power-map-class-two
+proves: grp.pgroups.p-th-power-map-class-two
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.class-two-identities
@@ -34,3 +35,14 @@ annotations:
   packaging:
   - 'Direct. We know no second proof with a different idea: whatever route is taken, the work is the formula
     for $(xy)^p$.'
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The commutator and product-power identities show that p-th powers are central and that the extra
+    product term vanishes for odd p.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The centre and derived subgroup of a nonabelian group of order p cubed have order p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image in the centre has order one or p, so its order determines the kernel size.

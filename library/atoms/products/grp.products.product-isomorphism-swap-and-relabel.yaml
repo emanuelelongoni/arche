@@ -1,0 +1,24 @@
+id: grp.products.product-isomorphism-swap-and-relabel
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Swapping coordinates gives an isomorphism $G\times H\to H\times G$. A pair of isomorphisms $\lambda:G\to G_0$ and $\mu:H\to H_0$ gives the isomorphism $(g,h)\mapsto(\lambda(g),\mu(h))$ of their direct products.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 215
+  last: 224
+references:
+- grp.products.direct-product
+- grp.foundations.isomorphic-groups
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The coordinates come from the external products of the given factors.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The maps on factors and products are group isomorphisms.
+relations:
+- relation: specialises
+  target: grp.products.product-commutative-associative
+  reason: This isolates the swap and factorwise isomorphisms established by this universal-property argument.

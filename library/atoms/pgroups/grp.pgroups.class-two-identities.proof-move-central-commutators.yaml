@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.pgroups.class-two-identities
+proves: grp.pgroups.class-two-identities
+scope_review: reconciled
 references:
 - grp.solvable.commutator
 - grp.solvable.commutator-identities
@@ -59,3 +60,14 @@ annotations:
   packaging:
   - Direct computation for parts 1 to 3; part 4 by induction on $m \ge 0$, and the negative exponents
     reduced to the positive ones.
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: Expanding the commutator gives the inverse and swap formulas.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product formulas can be read with conjugations trivial on central commutators.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Induction adds the correct commutator powers, and inverse powers extend the identities to negative
+    exponents.

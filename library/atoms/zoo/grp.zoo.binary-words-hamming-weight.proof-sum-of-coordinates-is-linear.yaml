@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
 - atom: grp.zoo.elementary-abelian
   citation: '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.binary-words-hamming-weight
+proves: grp.zoo.binary-word-parity-kernel
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.elementary-abelian
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: Views binary words as vectors over the two-element field.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Computes the kernel index from the surjective parity map.

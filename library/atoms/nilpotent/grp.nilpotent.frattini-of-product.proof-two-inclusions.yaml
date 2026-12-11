@@ -26,7 +26,8 @@ cited_uses:
 - atom: tech.project-onto-a-factor
   citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
     [[tech.project-onto-a-factor]].'
-legacy_target: grp.nilpotent.frattini-of-product
+proves: grp.nilpotent.frattini-of-product
+scope_review: reconciled
 references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - grp.products.direct-product
@@ -36,3 +37,15 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique: [[tech.project-onto-a-factor]].'
   packaging:
   - Direct; two inclusions.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Projections identify the factors and their product subgroups with the corresponding subgroups
+    of the product.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A maximal subgroup of a factor lifts to a maximal subgroup of the product under projection.
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  capability: apply
+  reason: The Frattini subgroups of the two normal embedded factors lie in the Frattini subgroup of their
+    product.

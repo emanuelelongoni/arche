@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
 - atom: grp.sylow.existence
   citation: '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
-legacy_target: grp.sylow.maximal-has-full-order
+proves: grp.sylow.maximal-has-full-order
+scope_review: reconciled
 references:
 - grp.sylow.conjugacy
 - grp.sylow.conjugacy.proof-fixed-coset
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: There is at least one subgroup of full p-power order.
+- atom: grp.sylow.conjugacy.proof-fixed-coset
+  capability: apply
+  reason: The coset action puts any maximal p-subgroup inside a conjugate of the full-order subgroup,
+    so maximality makes them equal.

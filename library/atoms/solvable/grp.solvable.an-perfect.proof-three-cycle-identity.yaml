@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.sign]], [[grp.solvable.abelian-quotient-criterion]],
     [[grp.solvable.derived-subgroup-functorial]]; for the second route [[grp.permutations.conjugacy-is-cycle-type]]
     and [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.solvable.an-perfect
+proves: grp.solvable.an-perfect
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.permutations.an-generated-by-3-cycles
@@ -66,3 +67,20 @@ annotations:
     and [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Place the occurring three-cycles in A_n and identify the quotient by A_n as the order-two image of
+    the sign.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Infer that the derived subgroup of A_n is the whole group from the identity on its generators.
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Expand the commutator in the correct order before evaluating its action on each point.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Use the order-two quotient to put the derived subgroup of S_n inside A_n.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Put the derived subgroup of A_n inside the derived subgroup of S_n for the reverse inclusion.

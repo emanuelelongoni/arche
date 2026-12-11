@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
-legacy_target: grp.cosets.dedekind-law
+proves: grp.cosets.dedekind-law
+scope_review: reconciled
 references:
 - grp.cosets.product-set
 - grp.foundations.subgroup
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.foundations.subgroup]], [[grp.cosets.product-set]].'
   packaging:
   - 'Direct: two inclusions, then a symmetry.'
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Unpacks a factorisation hk of a point in the intersection.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Closure in L puts the other factor back into L.

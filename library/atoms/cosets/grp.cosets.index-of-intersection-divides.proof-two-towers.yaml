@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
 - atom: grp.cosets.index-of-intersection
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
-legacy_target: grp.cosets.index-of-intersection-divides
+proves: grp.cosets.index-of-intersection-divides
+scope_review: reconciled
 references:
 - grp.cosets.false-index-of-intersection-divides-product
 - grp.cosets.index-multiplicative
@@ -40,3 +41,10 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factors the two finite indices through HK and the intersection.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Counts cosets of K inside HK.

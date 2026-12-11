@@ -8,6 +8,8 @@ body: |-
   *Idea.* $L$ lies inside $LK = HK$, so the corollary on intermediate subgroups writes $L$ as $H(K \cap L)$; and $K \cap L$ is $K \cap H$, which $H$ absorbs.
 
   Since $L = Le \subseteq LK = HK$, and $H \le L$, [[grp.cosets.dedekind-intermediate]] gives $L = H(K \cap L)$. By hypothesis $K \cap L = K \cap H$, which is a subgroup of $H$ containing $e$. So $H(K \cap L) = H(K \cap H)$ is contained in $HH = H$ and contains $He = H$; it equals $H$. Hence $L = H$. $\blacksquare$
+
+  The same calculation works for any subset K containing the identity: K ∩ H lies in H and contains the identity, which suffices for H(K ∩ H) = H.
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 199
@@ -17,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
 - atom: grp.cosets.product-set
   citation: '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
-legacy_target: grp.cosets.dedekind-cancellation
+proves: grp.cosets.dedekind-cancellation
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-intermediate
 - grp.cosets.product-set
@@ -26,3 +29,10 @@ annotations:
   - '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
   packaging:
   - 'Direct: a chain of equalities $L = HK \cap L = H(K \cap L) = H(K \cap H) = H$.'
+requires:
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: Writes the intermediate subgroup as a product with its intersection.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Multiplication by elements inside H leaves H unchanged.

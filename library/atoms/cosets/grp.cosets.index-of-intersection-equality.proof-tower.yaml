@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
 - atom: grp.cosets.index-of-intersection
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
-legacy_target: grp.cosets.index-of-intersection-equality
+proves: grp.cosets.index-of-intersection-equality
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
   packaging:
   - Direct; a chain of equivalences.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factors the intersection index.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Identifies equality for the inner coset count with HK = G.

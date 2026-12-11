@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.cosets.coset-equality
   citation: '[[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.index-of-intersection
+proves: grp.cosets.index-of-intersection
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 annotations:
@@ -33,3 +34,7 @@ annotations:
   - '[[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: an explicit injection, then a count.'
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies precisely the distinct K-cosets represented by H.

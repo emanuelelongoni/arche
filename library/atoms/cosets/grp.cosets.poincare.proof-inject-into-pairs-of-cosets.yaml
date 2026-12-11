@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.intersection-of-cosets
   citation: '[[grp.cosets.intersection-of-cosets]].'
-legacy_target: grp.cosets.poincare
+proves: grp.cosets.poincare
+scope_review: reconciled
 references:
 - grp.cosets.intersection-of-cosets
 - grp.cosets.poincare-several-subgroups
@@ -24,3 +25,7 @@ annotations:
   - '[[grp.cosets.intersection-of-cosets]].'
   packaging:
   - 'Direct: an explicit injection.'
+requires:
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: The pair of cosets uniquely determines the coset of the intersection.

@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
 - atom: grp.foundations.inverse-of-product
   citation: '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
-legacy_target: grp.cosets.conjugate
+proves: grp.cosets.conjugacy-equivalence
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbits-partition
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
   packaging:
   - 'Direct: recognise the relation as "same orbit" of an action.'
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Conjugacy classes are the orbits of conjugation.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Identifies conjugation by a product with successive conjugations.

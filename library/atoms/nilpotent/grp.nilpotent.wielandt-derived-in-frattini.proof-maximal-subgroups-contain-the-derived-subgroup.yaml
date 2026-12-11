@@ -1,0 +1,32 @@
+id: grp.nilpotent.wielandt-derived-in-frattini.proof-maximal-subgroups-contain-the-derived-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: If $G$ is nilpotent, each maximal subgroup $M$ is normal and has prime index by [[grp.nilpotent.maximal-subgroups-normal]].
+  Thus $G/M$ is abelian, so $G'\le M$ for every maximal $M$. This gives $G'\le\Phi(G)$. Conversely, if
+  $G'\le\Phi(G)$, every maximal subgroup $M$ contains $G'$ and is the preimage of a subgroup of the abelian
+  group $G/G'$. Hence every such $M$ is normal. By [[grp.nilpotent.finite-characterisation]], $G$ is nilpotent.
+  The equivalence with abelianness of $G/\Phi(G)$ follows from the defining quotient property of $G'$.
+source:
+  path: migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.maximal-subgroups-normal
+- grp.solvable.derived-subgroup
+- grp.homs.correspondence
+- grp.nilpotent.finite-characterisation
+proves: grp.nilpotent.wielandt-derived-in-frattini
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: In a finite nilpotent group every maximal subgroup is normal of prime index.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: An abelian quotient is precisely a quotient by a normal subgroup containing the derived subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups above the derived subgroup are preimages of subgroups in the abelianisation and are
+    normal.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: Normality of all maximal subgroups implies nilpotency for finite groups.

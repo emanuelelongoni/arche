@@ -1,0 +1,31 @@
+id: grp.nilpotent.frattini-nilpotent.proof-frattini-argument-on-a-sylow-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: Put $F=\Phi(G)$, a characteristic subgroup of $G$. For each prime $p$ dividing $|F|$, choose a Sylow
+  $p$-subgroup $P$ of $F$. By [[grp.sylow.frattini-argument]], $G=F N_G(P)$. Since $F=\Phi(G)$, [[grp.nilpotent.frattini-supplement]]
+  implies $N_G(P)=G$. Thus each Sylow subgroup of $F$ is normal in $F$. The finite-group criterion in
+  [[grp.nilpotent.finite-characterisation]] gives nilpotency.
+source:
+  path: migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.frattini-subgroup-definition-characteristic
+- grp.sylow.frattini-argument
+- grp.nilpotent.frattini-supplement
+- grp.nilpotent.finite-characterisation
+proves: grp.nilpotent.frattini-nilpotent
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition-characteristic
+  capability: apply
+  reason: The Frattini subgroup is normal because it is characteristic.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: A Sylow subgroup of the normal Frattini subgroup has a normaliser that supplements the Frattini
+    subgroup.
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: The only supplement to the Frattini subgroup in a finite group is the whole group.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: Normality of each Sylow subgroup gives nilpotency of the Frattini subgroup.

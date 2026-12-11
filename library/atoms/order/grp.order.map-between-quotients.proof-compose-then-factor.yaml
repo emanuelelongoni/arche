@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.order.well-defined-map
   citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
     [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
-legacy_target: grp.order.map-between-quotients
+proves: grp.order.map-between-quotients
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.quotient-group
@@ -46,3 +47,21 @@ annotations:
   packaging:
   - 'Direct: a reduction to the theorem on maps on classes. No proof by a different idea is offered: every
     proof known to the writer checks the same condition on representatives.'
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Composing with the target quotient projection turns the asserted induced map into an ordinary
+    factorisation.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: The composite is constant on source classes exactly when f respects the two relations.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Equality of the target cosets is equivalent to membership of the image of the translating element
+    in M.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The image of a product of representatives is the product of their images.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Under normality the induced rule preserves the two quotient products.

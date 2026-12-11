@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
 - atom: grp.order.equivalence-relation
   citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
-legacy_target: grp.order.kernel-of-a-map
+proves: grp.order.kernel-of-a-map
+scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.equivalence-relation
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: The three axioms and the description of a class reduce to equality of values.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Equality of the projection's class values is equivalent to equivalence of the arguments.

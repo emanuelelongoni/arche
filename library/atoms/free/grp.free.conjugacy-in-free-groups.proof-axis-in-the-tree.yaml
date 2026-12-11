@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A cyclically reduced word $c$ is recognised in the tree by the line along which it moves vertices the least. If $g c g^{-1} = d$, then $g$ carries that line for $c$ onto the line for $d$; in particular $g$, the image of $e$, lies on the axis of $d$, and that pins $g$ down.
 
-  The "if" direction is the computation at the start of Proof A, and the case of empty words is as there. Let $c, d$ be non-empty cyclically reduced words and $g c g^{-1} = d$. For every vertex $r$, by statement 3 of [[grp.free.paths-in-the-tree]],
+  If $d=pq$, $c=qp$ and $g=d^kp$, then $gcg^{-1}=d^kp(qp)p^{-1}d^{-k}=d$. This also shows that any rotation gives a conjugate. The identity is fixed by all conjugation. Let $c, d$ be non-empty cyclically reduced words and $g c g^{-1} = d$. For every vertex $r$, by statement 3 of [[grp.free.paths-in-the-tree]],
 
   $$\operatorname{dist}(gr,\, d\, gr) = \operatorname{dist}(gr,\, g c\, r) = \operatorname{dist}(r,\, c r).$$
 
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
 - atom: grp.free.paths-in-the-tree
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
-legacy_target: grp.free.conjugacy-in-free-groups
+proves: grp.free.conjugators-between-cyclically-reduced-words
+scope_review: reconciled
 references:
 - grp.free.axis-of-a-cyclically-reduced-word
 - grp.free.cyclically-reduced-word
@@ -44,3 +45,16 @@ relations:
   target: grp.free.commuting-elements.proof-common-axis-in-the-tree
   reason: Both use that if g c g^-1 = d then left multiplication by g carries the axis of c onto the axis
     of d; for commuting elements d = c, so g preserves the axis of c.
+requires:
+- atom: grp.free.paths-in-the-tree
+  capability: apply
+  reason: Compare displacements before and after conjugation using the invariance of distance under left
+    multiplication.
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  capability: apply
+  reason: Identify and transport the minimum-displacement loci and place the conjugator on the target
+    axis.
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Ensure the rotated representative is reduced, so equality in the group is equality of these
+    words.

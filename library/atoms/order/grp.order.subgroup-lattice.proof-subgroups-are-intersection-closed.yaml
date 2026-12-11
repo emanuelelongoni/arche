@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.order.intersection-structure
   citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].
     It is the case of the family of subgroups in [[grp.order.intersection-structure]].'
-legacy_target: grp.order.subgroup-lattice
+proves: grp.order.subgroup-lattice
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.intersection-of-subgroups
@@ -41,3 +42,13 @@ annotations:
     It is the case of the family of subgroups in [[grp.order.intersection-structure]].'
   packaging:
   - Direct; the supremum is defined from above, as an intersection.
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The infimum of a nonempty family is its intersection, with the entire group the empty infimum.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The least subgroup containing the union is the join.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Having arbitrary infima implies completeness and identifies the empty join with the least subgroup.

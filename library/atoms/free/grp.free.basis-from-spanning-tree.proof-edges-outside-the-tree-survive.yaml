@@ -52,7 +52,8 @@ cited_uses:
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
     2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
-legacy_target: grp.free.basis-from-spanning-tree
+proves: grp.free.basis-from-spanning-tree
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.rank
@@ -67,3 +68,20 @@ annotations:
   packaging:
   - 'Direct. The technique is [[tech.walk-in-a-tree]] in the form used throughout this lesson: a product
     is shown not to be the identity by reading it along a walk that does not backtrack.'
+requires:
+- atom: grp.free.spanning-tree
+  capability: apply
+  reason: Use the tree walks to define the edge words, identify trivial words on tree edges and count
+    those edges.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Show that a closed walk glued through the indicated edges outside the tree reads a reduced word.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Compare reduced words and exclude a nonempty reduced label from representing the identity.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Combine generation and the absence of a word relation to obtain a free basis.
+- atom: grp.free.rank
+  capability: apply
+  reason: Interpret the size of the computed free basis as the rank.

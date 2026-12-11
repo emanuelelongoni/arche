@@ -48,3 +48,14 @@ annotations:
   packaging:
   - Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).
 proves: grp.order.modular-lattice-finite
+scope_review: reconciled
+requires:
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Permutability makes the joins of the involved subgroups their set products.
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: The first expression is contained in the second by the ordinary modular inequality.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Equal products with K and equal intersections with K imply equal finite subgroup orders.

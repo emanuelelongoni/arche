@@ -1,0 +1,25 @@
+id: grp.free.quaternion-normal-form-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The presentation $\langle a,b\mid a^4,a^2b^{-2},bab^{-1}a\rangle$ gives $Q_8$ by sending $a,b$ to its standard generators $A,B$. Its elements are written uniquely as $a^ib^j$ with $0\le i<4$ and $0\le j<2$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 210
+  last: 217
+references:
+- grp.free.presentation
+- grp.zoo.q8
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The three relators specify the candidate group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The standard quaternion generators A and B specify the claimed isomorphism.
+relations:
+- relation: specialises
+  target: grp.free.quaternion-presentation
+  reason: This isolates the first quaternion presentation and its unique normal forms from the equivalent
+    equal-squares presentation.

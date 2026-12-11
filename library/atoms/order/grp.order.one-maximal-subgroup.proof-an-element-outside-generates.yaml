@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
 - atom: grp.order.subgroups-of-cyclic-as-divisors
   citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
-legacy_target: grp.order.one-maximal-subgroup
+proves: grp.order.one-maximal-subgroup
+scope_review: reconciled
 references:
 - grp.order.finite-poset-has-maximal
 - grp.order.maximal-and-greatest
@@ -43,3 +44,13 @@ annotations:
   - '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
   packaging:
   - A cycle of four implications; the last is by contradiction.
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Any proper subgroup in the finite subgroup poset lies below a maximal one.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: In a chain a maximal element is greatest, and a greatest element is unique as a maximal element.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: For finite cyclic groups the proper maximal divisors correspond to subgroups of prime index.

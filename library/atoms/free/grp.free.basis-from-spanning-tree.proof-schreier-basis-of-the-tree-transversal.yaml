@@ -15,7 +15,7 @@ body: |-
 
   *Claim: $tx \in T$ if and only if $e \in Y$.* If $e \in Y$, statement 2 of [[grp.free.spanning-tree]] says that $t_{\omega(e)}$ is the word $tx$, or $t$ is the word $t_{\omega(e)}x^{-1}$; in both cases the element $tx$ is $t_{\omega(e)} \in T$. Conversely let $tx \in T$. If the word $t$ does not end with $x^{-1}$, the word $tx$ is reduced and is a member of $T$, so it is a tree label, and its tree walk ends with the step that reads $x$ from $u$, which is $(e, 1)$: so $e \in Y$. If $t = t'x^{-1}$ as words, the tree walk to $u$ ends with a step that reads $x^{-1}$ and goes to $u$; that step goes backwards along the edge labelled $x$ that starts at $u$, which is $e$: so $e \in Y$.
 
-  Hence the elements $g_e$ with $e \notin Y$ are exactly the Schreier generators $\gamma(t, x) \ne e$ with $t \in T$, $x \in X$. By statements 3 and 4 of [[grp.free.schreier-basis]] they are pairwise different and are a free basis of $H$; statement 2 there says that each is reduced as written. Statement 4 of the present theorem follows as in Proof A. $\blacksquare$
+  Hence the elements $g_e$ with $e \notin Y$ are exactly the Schreier generators $\gamma(t, x) \ne e$ with $t \in T$, $x \in X$. By statements 3 and 4 of [[grp.free.schreier-basis]] they are pairwise different and are a free basis of $H$; statement 2 there says that each is reduced as written. For a finite graph the spanning tree has $|V|-1$ edges, so the resulting free basis has $|E|-|V|+1$ elements. $\blacksquare$
 source:
   path: lessons/groups/free/14-schreier-index-formula.md
   first: 453
@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.free.spanning-tree
   citation: '[[grp.free.schreier-basis]]; [[grp.free.spanning-tree]], statements 2 and 4; [[grp.free.folded-graph-embeds]],
     statement 2.'
-legacy_target: grp.free.basis-from-spanning-tree
+proves: grp.free.basis-from-spanning-tree-in-complete-graphs
+scope_review: reconciled
 references:
 - grp.free.folded-graph-embeds
 - grp.free.schreier-basis
@@ -41,3 +42,21 @@ annotations:
     statement 2.'
   packaging:
   - 'Direct: a translation of the data of one theorem into the data of another.'
+requires:
+- atom: grp.free.folded-graph-embeds
+  capability: apply
+  reason: Identify the complete folded graph with the right-coset graph of its subgroup.
+- atom: grp.free.spanning-tree
+  capability: apply
+  reason: Take the tree labels as a Schreier transversal and use the orientation alternatives on tree
+    edges.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Identify the last step of a tree walk from its starting vertex and letter.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: Identify the edge elements with the Schreier generators and use their reduced forms and free-basis
+    property.
+- atom: grp.free.rank
+  capability: apply
+  reason: Identify the size of the free basis as the rank.

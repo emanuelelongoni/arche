@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.free.schreier-transversal]]; [[grp.free.schreier-basis]].'
 - atom: grp.free.schreier-transversal
   citation: '[[grp.free.schreier-transversal]]; [[grp.free.schreier-basis]].'
-legacy_target: grp.free.nielsen-schreier
+proves: grp.free.nielsen-schreier
+scope_review: reconciled
 references:
 - grp.free.schreier-basis
 - grp.free.schreier-transversal
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.free.schreier-transversal]]; [[grp.free.schreier-basis]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Replace the free group by its reduced-word model and carry the free basis back along the isomorphism.
+- atom: grp.free.shortest-schreier-transversal
+  capability: apply
+  reason: Choose a prefix-closed right transversal by the word-order construction.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: Take the explicit nonidentity Schreier generators as a free basis.

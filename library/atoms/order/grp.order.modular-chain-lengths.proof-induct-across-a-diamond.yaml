@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
 - atom: grp.order.diamond-isomorphism
   citation: '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.modular-chain-lengths
+proves: grp.order.modular-finite-maximal-chains-same-length
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.covering-and-hasse
@@ -41,3 +42,14 @@ annotations:
   - '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
   packaging:
   - Induction on the length $n$ of one maximal chain, with the statement quantified over all intervals.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: Maximality forces both endpoints and disallows extending the chain by any intermediate point.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: A finite chain is saturated exactly when consecutive elements are covering pairs.
+- atom: grp.order.diamond-isomorphism
+  capability: apply
+  reason: Two distinct covers of a common element have a join covering both, providing the common chain
+    for induction.

@@ -1,0 +1,21 @@
+id: grp.free.conjugate-generators-free-basis
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $F=\langle a,b\rangle$ be free on $a,b$. The elements $c_n=b^nab^{-n}$ for $n\in\mathbb Z$ are pairwise distinct and freely generate their subgroup of $F$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 244
+  last: 252
+references:
+- grp.free.free-group
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The freeness of the ambient group and the subgroup means that the indicated generators are free
+    bases.
+relations:
+- relation: specialises
+  target: grp.free.conjugates-free-of-infinite-rank
+  reason: This isolates the explicit free basis from the normal-closure, quotient and subfamily claims.

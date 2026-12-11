@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
     [[grp.order.eg-pentagon-and-diamond]].'
-legacy_target: grp.order.pentagon-criterion
+proves: grp.order.pentagon-criterion
+scope_review: reconciled
 references:
 - grp.order.eg-pentagon-and-diamond
 - grp.order.lattice
@@ -60,3 +61,17 @@ annotations:
     [[grp.order.eg-pentagon-and-diamond]].'
   packaging:
   - A cycle of three implications; the last by contrapositive, with the pentagon built explicitly.
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The modular identity gives cancellation for comparable candidates, and its failure provides
+    the initial strict inequality.
+- atom: grp.order.lattice
+  capability: apply
+  reason: Absorption and the meet and join identities verify the five elements and their incidences.
+- atom: grp.order.eg-pentagon-and-diamond
+  capability: apply
+  reason: The pentagon contains a comparable pair with equal meets and joins against its side element.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The five elements are a sublattice since their computed meet and join remain among the five.

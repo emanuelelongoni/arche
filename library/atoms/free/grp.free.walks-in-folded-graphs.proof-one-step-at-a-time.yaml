@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.free.reduced-words
   citation: '[[grp.free.labelled-graph]]; [[grp.free.reduced-words]] (every word reduces to its reduced
     form by deleting pairs).'
-legacy_target: grp.free.walks-in-folded-graphs
+proves: grp.free.walks-in-folded-graphs
+scope_review: reconciled
 references:
 - grp.free.labelled-graph
 - grp.free.reduced-words
@@ -39,3 +40,12 @@ annotations:
     deleting pairs).'
   packaging:
   - Direct; induction on the length of a word in statement 1.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Use the unique edge with a prescribed endpoint and label to identify walks and transport subgroup
+    elements between bases.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Cancel successive inverse pairs until the reduced representative of the group element has been
+    read.

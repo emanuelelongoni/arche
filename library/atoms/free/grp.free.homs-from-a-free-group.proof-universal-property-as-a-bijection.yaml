@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]].'
 - atom: grp.free.universal-property
   citation: '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.homs-from-a-free-group
+proves: grp.free.homs-from-a-free-group
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.reduced-words-form-a-group
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.free.universal-property]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Use extension of any assignment and the description of the image to characterise surjectivity.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Know that the free generators generate the free group so their images determine a map.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify any two extensions agreeing on the generators.

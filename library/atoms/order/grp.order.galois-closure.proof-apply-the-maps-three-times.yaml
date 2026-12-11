@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.order.poset
   citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
     dual).'
-legacy_target: grp.order.galois-closure
+proves: grp.order.galois-closed-elements-correspond
+scope_review: reconciled
 references:
 - grp.order.closure-operator
 - grp.order.galois-connection
@@ -40,3 +41,15 @@ annotations:
   - '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).'
   packaging:
   - Direct; antisymmetry for statement 2.
+requires:
+- atom: grp.order.galois-connection
+  capability: apply
+  reason: The defining comparison gives reversal and the two extensive composites, and dualising one poset
+    gives the order-preserving form.
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The composites are idempotent and order-preserving, with extensivity on the given order and
+    on the dual.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry equates the triple composites with the original maps.

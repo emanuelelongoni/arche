@@ -20,7 +20,6 @@ source:
 cited_uses:
 - atom: grp.foundations.operation
   citation: '[[grp.foundations.operation]].'
-legacy_target: grp.free.rows-closed-test
 references:
 - grp.foundations.operation
 annotations:
@@ -28,3 +27,12 @@ annotations:
   - '[[grp.foundations.operation]].'
   packaging:
   - Direct, in both directions.
+proves: grp.free.rows-closed-test
+scope_review: reconciled
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: Translate the claimed closure of rows under composition into the two bracketings of a triple.
+- atom: grp.foundations.operation
+  capability: read
+  reason: Each row is a function obtained by fixing one input of the binary operation.

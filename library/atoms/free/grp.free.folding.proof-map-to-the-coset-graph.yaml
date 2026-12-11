@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof of the theorem on folding (statements 1, 3 and 4, and Proof A of statement 2: a map to the coset graph).**
+  **Proof of the generator-wedge algorithm: a map to the coset graph.**
 
   *Idea.* The wedge maps to the coset graph of $H$, because each $h_i$ leads from $H$ back to $H$. Two edges that a fold identifies have the same image there, because the coset graph is folded. So every graph met while folding still maps to the coset graph, and its closed walks at the base read words of $H$ only.
 
@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.coset-graph]]; [[grp.free.core-graph]], statements 4 and 5; [[grp.free.walks-in-folded-graphs]];
     [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
-legacy_target: grp.free.folding
+proves: grp.free.folding-generator-wedge-computes-core
+scope_review: reconciled
 references:
 - grp.free.basis-from-spanning-tree
 - grp.free.core-graph
@@ -52,3 +53,25 @@ annotations:
     [[grp.free.basis-from-spanning-tree]]; [[grp.free.rank]].'
   packaging:
   - Direct; induction on the number of folds. The technique is [[tech.fold-a-labelled-graph]].
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Factor the labelled graph morphism through each fold and keep track of the images of the original
+    generator walks.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Map each generator walk into the coset graph and read membership for every intermediate based
+    graph.
+- atom: grp.free.core-graph
+  capability: apply
+  reason: Recognise the final folded graph as the unique core and read off its index criterion.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Use the original generator labels to show the image walks are reduced and test membership in
+    the final graph.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: Compute the free basis and rank of the final graph subgroup.
+- atom: grp.free.rank
+  capability: apply
+  reason: Use invariance of rank to rule out the list as a free basis of smaller rank.

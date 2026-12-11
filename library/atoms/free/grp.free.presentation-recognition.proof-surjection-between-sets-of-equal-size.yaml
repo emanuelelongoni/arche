@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.free.von-dyck]], [[grp.free.normal-forms-bound-order]].'
 - atom: grp.free.von-dyck
   citation: '[[grp.free.von-dyck]], [[grp.free.normal-forms-bound-order]].'
-legacy_target: grp.free.presentation-recognition
+proves: grp.free.presentation-recognition
+scope_review: reconciled
 references:
 - grp.free.normal-forms-bound-order
 - grp.free.von-dyck
@@ -30,3 +31,14 @@ annotations:
   - '[[grp.free.von-dyck]], [[grp.free.normal-forms-bound-order]].'
   packaging:
   - Direct; statement 1 compares sizes.
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Obtain the surjective homomorphism from the relator-satisfying assignment and use its value
+    on each word.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Exhaust the presented group with the stated normal forms.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Make a surjection between the finite sets injective by comparison with the upper bound.

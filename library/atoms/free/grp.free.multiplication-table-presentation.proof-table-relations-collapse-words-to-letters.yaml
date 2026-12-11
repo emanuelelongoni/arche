@@ -24,7 +24,8 @@ source:
 cited_uses:
 - atom: grp.free.presentation-is-largest-model
   citation: '[[grp.free.presentation-is-largest-model]].'
-legacy_target: grp.free.multiplication-table-presentation
+proves: grp.free.multiplication-table-presentation
+scope_review: reconciled
 references:
 - grp.free.every-group-a-quotient
 - grp.free.presentation-is-largest-model
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.free.presentation-is-largest-model]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use the table relators in the presented group and extend the table assignment to the original
+    group.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show the named elements are closed under products and inverses and contain the identity.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Conclude that the subgroup of named elements is the whole presented group.

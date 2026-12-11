@@ -15,7 +15,7 @@ body: |-
   - If $X$ is infinite and $Y$ is finite, $\lvert Y \rvert < \lvert X \rvert$.
   - If both are infinite, the surjection $f$ gives $\lvert F(Y) \rvert \le \lvert F(X) \rvert$, that is $\lvert Y \rvert \le \lvert X \rvert$ by [[grp.free.cardinality-of-free-group]].
 
-  *Statement 2.* That $\alpha_\ast$ is injective with a left inverse $\gamma$ is item 2 of [[grp.free.eg-maps-of-sets-induce-homomorphisms]]. An injective homomorphism is an isomorphism onto its image, so $F(X) \cong R$. For $g \in R$, say $g = \alpha_\ast(h)$, we get $r(g) = \alpha_\ast(\gamma(\alpha_\ast(h))) = \alpha_\ast(h) = g$.
+  *Statement 2.* Extend the map $Y\to F(X)$ sending $\alpha(x)$ to $x$ and all other symbols to $e$. The extension $\gamma$ satisfies $\gamma\alpha_\ast(x)=x$ on $X$, so $\gamma\alpha_\ast=\mathrm{id}$ and $\alpha_\ast$ is injective. An injective homomorphism is an isomorphism onto its image, so $F(X) \cong R$. For $g \in R$, say $g = \alpha_\ast(h)$, we get $r(g) = \alpha_\ast(\gamma(\alpha_\ast(h))) = \alpha_\ast(h) = g$.
 
   *Statement 3* is statements 1 and 2 for sets with $m$ and $n$ elements: an injection from a set of $m$ elements into one of $n$ elements exists when $m \le n$. $\blacksquare$
 source:
@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.free.universal-property
   citation: '[[grp.free.eg-maps-of-sets-induce-homomorphisms]], [[grp.free.homs-from-a-free-group]], [[grp.free.cardinality-of-free-group]],
     [[grp.free.universal-property]].'
-legacy_target: grp.free.maps-between-free-groups
+proves: grp.free.maps-between-free-groups
+scope_review: reconciled
 references:
 - grp.free.cardinality-of-free-group
 - grp.free.eg-maps-of-sets-induce-homomorphisms
@@ -47,3 +48,18 @@ annotations:
     [[grp.free.universal-property]].'
   packaging:
   - Direct, by cases.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend the map of symbol sets and choose the map onto the vector space of finite-support functions.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Use that images of generators generate the image and make extension of a surjective assignment
+    surjective.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Use agreement on the generators to get identity when composing the proposed injection and left
+    inverse.
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: Compare infinite ranks using the cardinalities of the two groups.

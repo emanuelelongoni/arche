@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.homs.injective-iff-trivial-kernel]],
     [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.basis-criterion
+proves: grp.free.basis-criterion
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.free-group-unique
@@ -43,3 +44,17 @@ annotations:
     [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct; a cycle of implications.
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Use the evaluation homomorphism, its image, and its uniqueness for the assignment fixing the
+    given symbols.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Translate injectivity into absence of nonempty reduced words evaluating to the identity.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Get uniqueness of extensions after transporting them through the evaluation isomorphism.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Identify any group free on the chosen set with the reduced-word free group.

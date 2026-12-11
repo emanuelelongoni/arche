@@ -25,7 +25,7 @@ body: |-
 
   *Non-abelian against non-abelian.* Only orders $8$ and $12$ have two or more non-abelian groups. At order $8$, $D_4$ has five elements of order $2$ and $Q_8$ has one. At order $12$, $A_4$, $D_6$, $\mathrm{Dic}_3$ have three, seven and one.
 
-  Every pair of different groups of one order falls under one of the three headings, so part 1 is proved. Part 2 follows from part 1 as in Proof A. $\blacksquare$
+  Every pair of different groups of one order falls under one of the three headings, so part 1 is proved. $\blacksquare$
 source:
   path: lessons/groups/classification/07-list-up-to-15.md
   first: 247
@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.classification.standard-invariants
   citation: '[[grp.classification.solutions-of-x-to-the-d-in-abelian]], [[grp.classification.eg-table-up-to-15]]
     (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
-legacy_target: grp.classification.order-statistics-complete-up-to-15
+proves: grp.classification.order-statistics-distinguish-the-models-up-to-fifteen
+scope_review: reconciled
 references:
 - grp.classification.eg-table-up-to-15
 - grp.classification.solutions-of-x-to-the-d-in-abelian
@@ -51,3 +52,12 @@ annotations:
     (the values of $s_d$ and the counts of elements of order $2$), [[grp.classification.standard-invariants]].'
   packaging:
   - Direct, by cases on whether each of the two groups is abelian.
+requires:
+- atom: grp.classification.solutions-of-x-to-the-d-in-abelian
+  capability: apply
+  reason: Use the divisibility of the number of roots of the identity to separate most nonabelian models from
+    all abelian ones of their orders.
+- atom: grp.classification.eg-table-up-to-15
+  capability: apply
+  reason: Compare the root counts of Q_8 with the abelian models and the remaining same-order pairs by their
+    element orders.

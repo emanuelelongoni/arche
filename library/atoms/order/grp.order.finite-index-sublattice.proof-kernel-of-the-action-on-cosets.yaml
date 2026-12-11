@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.order.finite-index-sublattice
+proves: grp.order.finite-index-core-factorial-bound
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.n-factorial
@@ -41,3 +42,19 @@ annotations:
   - '[[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The coset action of G has n points and a kernel contained in H.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Fixing every coset is equivalent to belonging to every conjugate of H.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the core embeds in the symmetric group on the cosets.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of that image divides n factorial.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Because the core lies in H, the index of the core is a multiple of n.

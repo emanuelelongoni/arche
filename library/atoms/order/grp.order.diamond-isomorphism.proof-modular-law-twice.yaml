@@ -25,7 +25,7 @@ body: |-
 
   $$(M \cap H)N = N(H \cap M) = NH \cap M = M ,$$
 
-  the last because $M \le HN = NH$. So the two maps are mutually inverse. Both preserve inclusion, so as in statement 1 they are lattice isomorphisms of the two intervals. For the indices when $G$ is finite: $H \cap N \le K \le H$ gives $K \cap N = H \cap N$, and likewise $K' \cap N = H \cap N$, so by the product formula ([[grp.cosets.product-formula]]) $|K'N| / |KN| = |K'| / |K|$. For infinite $G$ the index statement is proved in Proof B. $\blacksquare$
+  the last because $M \le HN = NH$. So the two maps are mutually inverse. Both preserve inclusion, so as in statement 1 they are lattice isomorphisms of the two intervals. For the indices when $G$ is finite: $H \cap N \le K \le H$ gives $K \cap N = H \cap N$, and likewise $K' \cap N = H \cap N$, so by the product formula ([[grp.cosets.product-formula]]) $|K'N| / |KN| = |K'| / |K|$. For any $G$, the map of left cosets $xK\mapsto xKN$ is onto the cosets of $KN$ in $K' N$, since each element of $K' N$ is $xn$ with $x\in K'$ and $n\in N$. It is well defined since $K\subseteq KN$. If $xKN=yKN$ with $x,y\in K'$, then $y^{-1}x\in KN\cap H=K$, so $xK=yK$. This is a bijection for arbitrary cardinalities. $\blacksquare$
 source:
   path: lessons/groups/order/12-modular-lattice.md
   first: 389
@@ -59,7 +59,8 @@ cited_uses:
   citation: '[[grp.order.modular-lattice]], [[grp.order.lattice-inequalities]], [[grp.order.order-isomorphism]],
     [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]],
     [[grp.cosets.product-formula]].'
-legacy_target: grp.order.diamond-isomorphism
+proves: grp.order.diamond-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-formula
@@ -75,3 +76,29 @@ annotations:
     [[grp.cosets.product-formula]].'
   packaging:
   - 'Direct: two maps, each composite computed.'
+requires:
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The modular law makes the successive interval translations mutually inverse.
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: Monotonicity of meet and join keeps the images in the stated intervals and preserves inclusion.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The mutually inverse order-preserving translations give an order isomorphism.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The intervals are lattices and the order isomorphism therefore preserves their lattice operations.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: A normal subgroup permutes with every subgroup, making the relevant joins set products.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The two Dedekind identities undo the translations in the subgroup setting.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The coset equality criterion proves that the interval correspondence also preserves indices
+    as cardinals.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: In a finite group it gives the index equality by cancellation of the common factor.

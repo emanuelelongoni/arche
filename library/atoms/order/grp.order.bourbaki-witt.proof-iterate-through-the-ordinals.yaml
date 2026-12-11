@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.order.supremum
   citation: (O1), (O2), (O3) as quoted; [[grp.order.supremum]].
-legacy_target: grp.order.bourbaki-witt
+proves: grp.order.bourbaki-witt
+scope_review: reconciled
 references:
 - grp.order.supremum
 annotations:
@@ -31,3 +32,10 @@ annotations:
   - (O1), (O2), (O3) as quoted; [[grp.order.supremum]].
   packaging:
   - Construction by transfinite recursion, then contradiction with Hartogs' lemma.
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: At a nonzero limit, the values already chosen form a nonempty chain and have a least upper bound.
+- atom: grp.order.supremum-unique
+  capability: apply
+  reason: A unique supremum makes the recursion rule single-valued without choice.

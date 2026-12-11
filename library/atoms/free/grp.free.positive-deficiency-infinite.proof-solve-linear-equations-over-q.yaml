@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[x.grp.free.free-group.10]], [[grp.free.q-not-finitely-generated]], [[grp.free.presentation-is-largest-model]].'
 - atom: x.grp.free.free-group.10
   citation: '[[x.grp.free.free-group.10]], [[grp.free.q-not-finitely-generated]], [[grp.free.presentation-is-largest-model]].'
-legacy_target: grp.free.positive-deficiency-infinite
+proves: grp.free.positive-deficiency-infinite
+scope_review: reconciled
 references:
 - grp.free.presentation-is-largest-model
 - grp.free.q-not-finitely-generated
@@ -39,3 +40,14 @@ annotations:
   - '[[x.grp.free.free-group.10]], [[grp.free.q-not-finitely-generated]], [[grp.free.presentation-is-largest-model]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: Express the value of every relator under a rational assignment as the corresponding integer
+    linear combination.
+- atom: grp.free.q-not-finitely-generated
+  capability: apply
+  reason: Recognise that the nonzero rational solution generates an infinite cyclic subgroup.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use the relators vanishing on the selected solution to map onto that subgroup.

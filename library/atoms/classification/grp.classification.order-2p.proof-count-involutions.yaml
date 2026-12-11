@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
     [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
-legacy_target: grp.classification.order-2p
+proves: grp.classification.order-2p
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.classification.twist-determines-the-group
@@ -57,3 +58,25 @@ annotations:
     [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
   packaging:
   - Direct, by cases on whether some element has order $2p$.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Choose an element of order p to give the subgroup of index two.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make that subgroup normal for the identification by its twist.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Rule out a second order-p subgroup because the product of two distinct such subgroups is too large.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict orders outside the order-p subgroup to two or 2p.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Use the inversion formula from the two involutions to identify the group as dihedral.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Count the unique involution in the cyclic case to distinguish it from the dihedral group.
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Read the order and inversion relation of the reflections used in the identification.

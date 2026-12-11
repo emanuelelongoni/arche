@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
 - atom: grp.order.partition
   citation: '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
-legacy_target: grp.order.equivalence-and-partition
+proves: grp.order.equivalence-and-partition
+scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.equivalence-relation
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
   packaging:
   - 'Direct: two explicit maps, each composite checked to be the identity; statement 4 by double inclusion.'
+requires:
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: The classes of an equivalence relation are equal or disjoint and two points of one class are
+    related.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: The axioms show that points sharing a block constitute an equivalence relation.
+- atom: grp.order.partition
+  capability: apply
+  reason: Every point lies in a unique block and refinement compares blocks by inclusion.

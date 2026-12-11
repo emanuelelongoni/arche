@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.actions.cauchy]], [[grp.homs.first-isomorphism]],
     [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
-legacy_target: grp.classification.twice-odd-index-two
+proves: grp.classification.twice-odd-index-two
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.index-two-normal
@@ -54,3 +55,23 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]].'
   packaging:
   - 'Direct: a homomorphism onto a group of order $2$, shown to be onto by one element.'
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Act on the group by left multiplication to obtain a permutation representation.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Turn the parity of the regular permutation into a homomorphism to the group of order two.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Choose an involution whose regular permutation consists of an odd number of transpositions.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Obtain an index-two normal subgroup as the kernel of the surjective sign homomorphism.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use the odd order of the kernel and the quotient of order two to identify the kernel with the odd-order
+    elements.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Show that every subgroup of the required order admits the quotient used in the uniqueness argument.

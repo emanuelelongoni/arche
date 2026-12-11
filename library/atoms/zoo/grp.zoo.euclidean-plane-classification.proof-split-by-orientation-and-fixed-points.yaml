@@ -1,0 +1,25 @@
+id: grp.zoo.euclidean-plane-classification.proof-split-by-orientation-and-fixed-points
+kind: proof
+cluster: zoo
+status: draft
+body: 'Write the map as x ↦ Ax+b. If det A = 1, then A is a rotation. For A=I this is a translation. Otherwise
+  I−A is invertible, so there is a unique fixed point (I−A)⁻¹b; in coordinates centred there the map is
+  a rotation. If det A = −1, use orthonormal coordinates in the +1 and −1 eigenlines of A. The map is
+  (x,y) ↦ (x+c,−y+d): reflection about y=d/2 followed by translation by c along the axis. It has fixed
+  points exactly when c=0. Orientation, fixed points and the identity exclusion separate the four cases.
+  A rotation about a point is a product of two reflections in intersecting lines through that point making
+  half its rotation angle. A translation is a product of two reflections in parallel lines perpendicular
+  to the translation and spaced at half its length. Composing that pair with the axis reflection gives
+  at most three for a glide reflection.'
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.linear.euclidean-group-decomposition
+  reason: Separate the translation and orthogonal linear parts.
+  capability: apply
+- atom: grp.linear.o2-rotations-and-reflections
+  reason: The orthogonal linear part is a rotation or a reflection.
+  capability: apply
+proves: grp.zoo.euclidean-plane-classification
+scope_review: reconciled

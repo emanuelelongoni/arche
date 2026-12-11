@@ -18,7 +18,7 @@ body: |-
 
   *No two on the list are isomorphic.* Isomorphic groups have the same order, so only the two pairs of order $4$ and of order $6$ need checking, and those were separated in the two theorems: $C_4$ has an element of order $4$ and $V_4$ does not; $C_6$ is abelian and $S_3$ is not.
 
-  *Only $S_3$ is non-abelian.* Cyclic groups are abelian, $V_4$ is a direct product of abelian groups, and $S_3$ is not abelian. $\blacksquare$
+  *Only $S_3$ is non-abelian.* Cyclic groups are abelian, $V_4$ is a direct product of abelian groups, and $S_3$ is not abelian. The action of the symmetries of a triangle on its three vertices identifies $D_3$ with $S_3$ ([[grp.homs.d3-is-s3]]). $\blacksquare$
 
 
   No proof of the whole theorem by a different idea is given here; the two ideas live in the two theorems for orders $4$ and $6$, and Exercises 5, 8 and 12 give further routes to them.
@@ -48,8 +48,10 @@ cited_uses:
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
     [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
-legacy_target: grp.classification.order-up-to-7
+proves: grp.classification.order-up-to-7
+scope_review: reconciled
 references:
+- grp.homs.d3-is-s3
 - grp.classification.order-4
 - grp.classification.order-6
 - grp.cosets.lagrange
@@ -63,3 +65,25 @@ annotations:
     [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
   packaging:
   - Direct, by cases on the order; the three claims of a classification proved one at a time.
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Classify each group of prime order in the given range.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Supply the two isomorphism types of order four and distinguish them by their element orders.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: Identify the two order-six groups and distinguish their abelianness.
+- atom: grp.zoo.cn
+  capability: interpret
+  reason: Read the standard finite cyclic examples used for existence.
+- atom: grp.zoo.v4
+  capability: interpret
+  reason: Read the Klein four group used for the noncyclic order-four example.
+- atom: grp.zoo.s3
+  capability: interpret
+  reason: Read the six-element symmetric group and its noncommutative multiplication.
+- atom: grp.homs.d3-is-s3
+  capability: apply
+  reason: Identify the symmetric group on three letters with the symmetries of a triangle.

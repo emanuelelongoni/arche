@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.free.centralisers-cyclic]]; [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.free.centralisers-cyclic
   citation: '[[grp.free.centralisers-cyclic]]; [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.free.abelian-subgroups-cyclic
+proves: grp.free.abelian-subgroups-of-free-groups-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.free.centralisers-cyclic
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.free.centralisers-cyclic]]; [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: Contain the abelian subgroup in the infinite cyclic centraliser of a nonidentity member.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Classify the nontrivial subgroups of that infinite cyclic group.

@@ -46,7 +46,8 @@ cited_uses:
   citation: The definition of a normal subgroup and of a generating set; the move of [[tech.check-on-generators]].
     The lemma is a form of [[grp.products.internal-semidirect-product]], proved here so that the lesson
     needs only the statement it uses.
-legacy_target: grp.classification.split-data-determine-group
+proves: grp.classification.split-data-determine-group
+scope_review: reconciled
 references:
 - grp.products.internal-semidirect-product
 - tech.check-on-generators
@@ -57,3 +58,14 @@ annotations:
     needs only the statement it uses.
   packaging:
   - 'Direct: an explicit map.'
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: interpret
+  reason: Read the normal factor, complementary subgroup and unique product form in each group.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Move the complement elements past the normal factors by conjugating when multiplying normal forms.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Extend equality of homomorphisms from generators of N and the intertwining identity from generators
+    of H.

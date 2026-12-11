@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.cancellation]], [[grp.products.direct-product]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.cancellation]], [[grp.products.direct-product]].'
-legacy_target: grp.classification.gnu-doubling
+proves: grp.classification.gnu-doubling
+scope_review: reconciled
 references:
 - grp.products.cancellation
 - grp.products.direct-product
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.products.cancellation]], [[grp.products.direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.cancellation
+  capability: apply
+  reason: Cancel the common finite cyclic factor from an isomorphism of direct products.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Calculate the order of each product and form the map on isomorphism classes.

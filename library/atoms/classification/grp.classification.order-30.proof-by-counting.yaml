@@ -20,7 +20,7 @@ body: |-
   | $11$ | $5$ | $3$ | $C_5 \times D_3 = C_5 \times S_3$ | $5$ |
   | $4$ | $3$ | $5$ | $C_3 \times D_5$ | $3$ |
 
-  Every involution $b$ lies outside $PQ$, so $b a b^{-1} = a^t$ with this $t$. $\blacksquare$
+  The dihedral group $D_3$ acts faithfully on its three vertices and has order $6$, so $D_3\cong S_3$. Every involution $b$ lies outside $PQ$, so $b a b^{-1} = a^t$ with this $t$. $\blacksquare$
 source:
   path: lessons/groups/classification/09-order-30.md
   first: 252
@@ -62,7 +62,8 @@ cited_uses:
   citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
     [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
     [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
-legacy_target: grp.classification.order-30
+proves: grp.classification.order-30
+scope_review: reconciled
 references:
 - grp.classification.eg-order-15
 - grp.classification.twice-odd-with-cyclic-half
@@ -86,3 +87,26 @@ relations:
   reason: Counting the elements that the Sylow subgroups for two primes would hold if neither were normal
     is how a group of order pqr is shown to have a normal Sylow subgroup; 30 = 2 x 3 x 5 is the smallest
     case.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Restrict the possible numbers of subgroups of orders three and five before counting their nonidentity
+    elements.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Form a subgroup of order fifteen once one of the two Sylow subgroups is normal.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make that subgroup normal and use the order-two quotient in the uniqueness argument.
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: Identify the subgroup of order fifteen as cyclic.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: Count the cyclic-half groups and read their centre orders and twists.
+- atom: grp.products.crt
+  capability: apply
+  reason: Compute the four twist residues from the two sign choices.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Identify the order-six dihedral factor with the symmetric group on three letters.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $30 = 2 \cdot 15$ with $15$ odd, so the theorem on order $2m$ hands over the subgroup of order $15$ at once.
 
-  By [[grp.classification.twice-odd-index-two]], $G$ has a normal subgroup $K$ of order $15$, and it is the only subgroup of order $15$. A group of order $15$ is cyclic ([[grp.classification.eg-order-15]]). The rest is the last paragraph of Proof A: [[grp.classification.twice-odd-with-cyclic-half]] with $m = 15$ gives the four twists and the four groups. $\blacksquare$
+  By [[grp.classification.twice-odd-index-two]], $G$ has a normal subgroup $K$ of order $15$, and it is the only subgroup of order $15$. A group of order $15$ is cyclic ([[grp.classification.eg-order-15]]). Apply [[grp.classification.twice-odd-with-cyclic-half]] with $m=15$. The sign pairs modulo $3$ and $5$ are $(+,+)$, $(-,-)$, $(-,+)$ and $(+,-)$, giving $t=1,14,11,4$ by the Chinese remainder theorem. The corresponding pairs $(\gcd(t-1,15),\gcd(t+1,15))$ are $(15,1),(1,15),(5,3),(3,5)$. The cyclic-half theorem then gives respectively $C_{30}$, $D_{15}$, $C_5\times D_3\cong C_5\times S_3$ and $C_3\times D_5$, with centre orders $30,1,5,3$. Here $D_3$ acts faithfully on the three vertices of a triangle and has order $6$. Every involution lies outside $K$, so each has the stated twist on a generator of $K$. $\blacksquare$
 source:
   path: lessons/groups/classification/09-order-30.md
   first: 275
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.classification.twice-odd-index-two]], [[grp.classification.eg-order-15]], [[grp.classification.twice-odd-with-cyclic-half]].'
 - atom: grp.classification.twice-odd-with-cyclic-half
   citation: '[[grp.classification.twice-odd-index-two]], [[grp.classification.eg-order-15]], [[grp.classification.twice-odd-with-cyclic-half]].'
-legacy_target: grp.classification.order-30
+proves: grp.classification.order-30
+scope_review: reconciled
 references:
 - grp.classification.eg-order-15
 - grp.classification.twice-odd-index-two
@@ -29,3 +30,19 @@ annotations:
   - '[[grp.classification.twice-odd-index-two]], [[grp.classification.eg-order-15]], [[grp.classification.twice-odd-with-cyclic-half]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: Obtain the unique normal subgroup of order fifteen without counting Sylow subgroups.
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: Identify that subgroup as cyclic.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: Specialise the classification, twist and centre formulas to the cyclic half of order fifteen.
+- atom: grp.products.crt
+  capability: apply
+  reason: Compute the four twist residues by combining signs modulo three and five.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Identify the dihedral factor of order six with the symmetric group on three letters.

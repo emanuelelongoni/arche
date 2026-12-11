@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.order.one-sided-inverses
   citation: '[[grp.order.one-sided-inverses]].'
-legacy_target: grp.order.finite-injective-iff-surjective
+proves: grp.order.finite-injective-iff-surjective
+scope_review: reconciled
 references:
 - grp.order.one-sided-inverses
 annotations:
@@ -25,3 +26,7 @@ annotations:
   - '[[grp.order.one-sided-inverses]].'
   packaging:
   - The first part by induction on the size of the sets; the second part direct, by reduction to the first.
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: A finite surjection has a right inverse and that inverse is injective.

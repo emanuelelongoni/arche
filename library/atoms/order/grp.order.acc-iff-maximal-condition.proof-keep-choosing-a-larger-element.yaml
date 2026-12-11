@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
 - atom: grp.order.poset
   citation: '[[grp.order.extremal-elements]], [[grp.order.chain-conditions]], the dual order from [[grp.order.poset]].'
-legacy_target: grp.order.acc-iff-maximal-condition
+proves: grp.order.acc-iff-maximal-condition
+scope_review: reconciled
 references:
 - grp.order.chain-conditions
 - grp.order.extremal-elements
@@ -41,3 +42,14 @@ annotations:
   - 'Both directions by contraposition; the second by a construction that never stops. That construction
     is [[tech.iterate-until-the-chain-stabilises]] run in contrapositive form: keep choosing a strictly
     larger element, and the ACC, which would stop the sequence, is what fails. The dual by [[tech.dualise-the-statement]].'
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The axioms being compared are the absence of an infinite strict chain and existence of a maximal
+    element in every nonempty subset.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: A nonmaximal element has a strictly larger element in the subset.
+- atom: grp.order.poset
+  capability: apply
+  reason: Reversing the order turns the two ascending conditions into their descending counterparts.

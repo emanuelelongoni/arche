@@ -1,0 +1,35 @@
+id: grp.pgroups.order-p-fourth-abelian-subgroup.proof-centralise-a-normal-subgroup-of-order-p-squared
+kind: proof
+cluster: pgroups
+status: draft
+body: Choose a normal subgroup $N$ of order $p^2$ by [[grp.pgroups.subgroups-of-every-order]]. By [[grp.pgroups.normal-of-order-p-squared]],
+  $C=C_G(N)$ has index $1$ or $p$. In the second case let $A=C$. In the first case $N$ is central; take
+  $A$ to be the preimage of a subgroup of order $p$ in $G/N$, using [[grp.actions.cauchy]]. In either
+  case $|A|=p^3$, $N\le Z(A)$, and $A/N$ is cyclic of order $p$. Thus $A/Z(A)$ is cyclic and $A$ is abelian
+  by [[grp.cosets.quotient-by-centre-cyclic]].
+source:
+  path: migration/source/blueprint/grp.pgroups.yaml
+references:
+- grp.pgroups.subgroups-of-every-order
+- grp.pgroups.normal-of-order-p-squared
+- grp.actions.cauchy
+- grp.homs.correspondence
+- grp.cosets.quotient-by-centre-cyclic
+proves: grp.pgroups.order-p-fourth-abelian-subgroup
+scope_review: reconciled
+requires:
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: A p-group has a normal subgroup of order p squared.
+- atom: grp.pgroups.normal-of-order-p-squared
+  capability: apply
+  reason: Its centraliser has index one or p.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: When N is central, the quotient by N has a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of the subgroup of order p has order p cubed.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by a central subgroup makes A abelian.

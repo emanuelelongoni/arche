@@ -1,0 +1,25 @@
+id: grp.free.trefoil-quotients-and-abelianisation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The group $B=\langle x,y\mid xyx=yxy\rangle$ maps onto $S_3$ by $x\mapsto(1\,2)$, $y\mapsto(2\,3)$, and onto $\mathbb Z$ by $x,y\mapsto1$. It is infinite and nonabelian, and the indicated map to $\mathbb Z$ induces an isomorphism $B/B^{\prime}\cong\mathbb Z$. In the equivalent presentation on $a=xyx$, $b=xy$, the respective assignments are $a\mapsto(1\,3)$, $b\mapsto(1\,2\,3)$ and $a\mapsto3$, $b\mapsto2$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 202
+  last: 211
+references:
+- grp.free.trefoil-presentation-isomorphism
+- grp.solvable.abelianisation
+requires:
+- atom: grp.free.trefoil-presentation-isomorphism
+  capability: read
+  reason: The descriptions on a and b are obtained from the named words in x and y.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The abelianisation is the quotient by the derived subgroup.
+relations:
+- relation: specialises
+  target: grp.free.trefoil-two-presentations
+  reason: This isolates the two quotient maps and the abelianisation from the proof of equivalence of
+    presentations.

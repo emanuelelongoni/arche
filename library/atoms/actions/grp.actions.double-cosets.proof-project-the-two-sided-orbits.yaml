@@ -1,0 +1,20 @@
+id: grp.actions.double-cosets.proof-project-the-two-sided-orbits
+kind: proof
+cluster: actions
+status: draft
+body: The identity acts trivially and applying (h₂,k₂) then (h₁,k₁) gives h₁h₂x(k₁k₂)⁻¹. As k⁻¹ runs over
+  K the orbit of x is exactly HxK. The quotient map to the coset set sends this orbit onto the H-orbit
+  of xK. Its inverse image is the union of the cosets hxK, which is exactly HxK, so the assignment is
+  bijective. Orbits of an action partition the set.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.orbits-partition
+  reason: The two-sided orbits partition G.
+  capability: apply
+- atom: grp.cosets.coset-equality
+  reason: Equality of the coset images identifies precisely the same double coset.
+  capability: apply
+proves: grp.actions.double-cosets
+scope_review: reconciled

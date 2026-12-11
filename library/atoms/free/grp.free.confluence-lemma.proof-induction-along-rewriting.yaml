@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.free.rewriting-system
   citation: '[[grp.free.rewriting-system]] and nothing else.'
-legacy_target: grp.free.confluence-lemma
+proves: grp.free.confluence-lemma
+scope_review: reconciled
 references:
 - grp.free.rewriting-system
 annotations:
@@ -30,3 +31,8 @@ annotations:
     chain from a counterexample. When the system has a measure that drops at every step, such as the length
     of a word, this is an ordinary strong induction on the measure. Exercise 9 puts the lines of the same
     argument, written as a minimal counterexample, in order.
+requires:
+- atom: grp.free.rewriting-system
+  capability: apply
+  reason: Use termination to get an irreducible descendant and local confluence to join two possible first
+    steps.

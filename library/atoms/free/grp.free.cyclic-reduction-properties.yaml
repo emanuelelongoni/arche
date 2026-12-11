@@ -1,0 +1,25 @@
+id: grp.free.cyclic-reduction-properties
+kind: statement
+cluster: free
+status: draft
+body: |-
+  A nonempty reduced word $w$ is cyclically reduced exactly when $ww$ is reduced, and exactly when all rotations of $w$ are reduced. In this case every rotation, the inverse, and their positive powers are cyclically reduced. Each reduced word $w$ has a unique factorisation $w=u c u^{-1}$ as a word with $c$ cyclically reduced, where $c$ is nonempty for $w\ne\epsilon$. For $w\ne\epsilon$, the junction in $ww$ cancels exactly the middle $u^{-1}u$ and leaves $\rho(ww)=uccu^{-1}$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 125
+  last: 138
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.reduced-words
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Cyclic reduction and rotation are specified by the end letters and consecutive blocks.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The reduced form is the result of removing inverse pairs.
+relations:
+- relation: specialises
+  target: grp.free.cyclically-reduced-word
+  reason: This isolates the cyclic-reduction and cancellation propositions from the definitions of cyclic
+    reduction and rotation.

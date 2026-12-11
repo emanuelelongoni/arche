@@ -30,7 +30,9 @@ body: |-
   - *The centre.* An element $a^i b$ does not commute with $a$, because $a^i b \cdot a = a^{i + t} b$ and $a \cdot a^i b = a^{i + 1} b$ differ. An element $a^i$ commutes with every power of $a$, and commutes with $b$ exactly when $b a^i b^{-1} = a^{it}$ equals $a^i$, that is when $m$ divides $i(t - 1)$, that is when $m / m_1$ divides $i$. There are $m_1$ such $i$ in the range $0 \le i < m$. So the centre has order $m_1$.
   - *The involutions.* No element of $\langle a \rangle$ is an involution, its order being odd. For $a^i b$, $(a^i b)^2 = a^{i + ti} = a^{i(1 + t)}$, which is $e$ exactly when $m$ divides $i(1 + t)$, that is when $m / m_2$ divides $i$. There are $m_2$ such $i$, and this count holds for $t \equiv 1$ too, where $m_2 = 1$.
 
-  If $t \not\equiv t'$ are two twists, the centres have different orders: if one of the twists is $1$, that group has centre of order $2m$ and the other of order at most $m$; if neither is, then $m_1(t) \ne m_1(t')$, since by part 2 the pair $(m_1, m/m_1)$ determines the twist. Isomorphic groups have centres of the same order ([[grp.classification.standard-invariants]]), so groups with different twists are not isomorphic. Parts 1 to 4 together give exactly $2^k$ groups. $\blacksquare$
+  If $t \not\equiv t'$ are two twists, the centres have different orders: if one of the twists is $1$, that group has centre of order $2m$ and the other of order at most $m$; if neither is, then $m_1(t) \ne m_1(t')$, since by part 2 the pair $(m_1, m/m_1)$ determines the twist. Isomorphic groups have centres of the same order ([[grp.classification.standard-invariants]]), so groups with different twists are not isomorphic. Parts 1 to 4 together give exactly $2^k$ groups.
+
+  Finally, the odd-order subgroup has order $m$ by [[grp.classification.twice-odd-index-two]], so the list includes every group of order $2m$ if every group of order $m$ is cyclic. If $H$ is a non-cyclic group of order $m$, the odd-order subgroup of $H\times C_2$ is $H\times\{e\}$. This group of order $2m$ has no cyclic subgroup of order $m$. $\blacksquare$
 
 
   In the language of [[tech.classify-actions-up-to-equivalence]]: the actions of $C_2$ on $C_m$ are the residues $t$ with $t^2 \equiv 1$, and no two of them are equivalent, since $\mathrm{Aut}(C_2)$ is trivial and $\mathrm{Aut}(C_m)$ is abelian, so conjugating by it changes no action. That alone does not show that the groups differ: equivalent actions give isomorphic groups, but inequivalent actions can give isomorphic groups too. What separates them here is that the cyclic half is defined without choices, as the set of elements of odd order (part 2 of [[grp.classification.twice-odd-index-two]]), so an isomorphism must carry the cyclic half to the cyclic half and the twist to the twist. Part 4 shows the groups differ by their centres; [[x.grp.classification.order-30.10]] proves it a second way, by carrying the twist across an isomorphism. For order $pq$ several twists do give one group ([[grp.classification.twist-up-to-generator-change]]), because there the generator of the complement can be changed.
@@ -75,7 +77,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
     [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
     [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
-legacy_target: grp.classification.twice-odd-with-cyclic-half
+proves: grp.classification.twice-odd-with-cyclic-half
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.classification.standard-invariants
@@ -97,3 +100,31 @@ annotations:
   packaging:
   - 'Direct, in the three steps of a classification: completeness (part 3, first half), existence (part
     3, second half), distinctness (part 4). Part 2 is arithmetic.'
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make the cyclic half normal and put every outside element in a single nontrivial coset.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Compute the power induced by conjugation and show its square is the identity modulo m.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: Make the cyclic subgroup of order m independent of its generator.
+- atom: grp.products.crt
+  capability: apply
+  reason: Build and distinguish the twists as a choice of sign at each prime power dividing m.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Choose an involution outside the cyclic subgroup to serve as a complement.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Find a generator of the cyclic half in the product of the proposed cyclic and dihedral factors.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Use the inversion of the rotation generator by a reflection to realise the required twist.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Identify each model and compute the orders of the centre and of the involution set from normal forms.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Use different centre orders to distinguish the twists up to group isomorphism.

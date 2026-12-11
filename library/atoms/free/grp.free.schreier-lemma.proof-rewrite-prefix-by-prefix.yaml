@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
-legacy_target: grp.free.schreier-lemma
+proves: grp.free.schreier-lemma
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -47,3 +48,14 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
   packaging:
   - Direct; a telescoping product.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Recover the representative of each prefix from its right coset and use membership in the same
+    right coset to put each factor in H.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Write each element of H as a word in the generating alphabet of G and its inverses.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Insert and then cancel consecutive transversal representatives to telescope the word.

@@ -1,0 +1,13 @@
+id: grp.cosets.normal-coprime-index-unique
+kind: statement
+cluster: cosets
+status: draft
+body: If N is a normal subgroup of a finite group G, with m=|N| coprime to [G:N], then N consists exactly
+  of the elements x satisfying xᵐ=e. In particular N is the unique subgroup of order m.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.quotient-group
+  reason: Normality makes it possible to measure the order of xN in the quotient.
+  capability: read

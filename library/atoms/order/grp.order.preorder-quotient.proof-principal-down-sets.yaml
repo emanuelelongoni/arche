@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.order.kernel-of-a-map
   citation: '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
     (the sets $D(x)$ are the principal down-sets of the preorder).'
-legacy_target: grp.order.preorder-quotient
+proves: grp.order.preorder-quotient
+scope_review: reconciled
 references:
 - grp.order.canonical-factorisation
 - grp.order.interval-and-down-set
@@ -41,3 +42,13 @@ annotations:
     (the sets $D(x)$ are the principal down-sets of the preorder).'
   packaging:
   - 'Direct: an explicit map into a poset that is already known.'
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: Principal down-sets convert comparison of elements to subset inclusion.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Equal down-sets give the equivalence relation as the kernel of a map.
+- atom: grp.order.canonical-factorisation
+  capability: apply
+  reason: Factoring by this kernel identifies the quotient classes with the family of principal down-sets.

@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.order.chain-conditions]], [[grp.order.extremal-elements]].'
 - atom: grp.order.extremal-elements
   citation: '[[grp.order.chain-conditions]], [[grp.order.extremal-elements]].'
-legacy_target: grp.order.well-founded-induction
+proves: grp.order.well-founded-induction
+scope_review: reconciled
 references:
 - grp.order.chain-conditions
 - grp.order.extremal-elements
@@ -36,3 +37,10 @@ annotations:
   packaging:
   - A minimal counterexample, which is [[tech.take-a-minimal-counterexample]] in any poset with the minimal
     condition in place of the orders of groups.
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The minimal condition applied to the failure set gives a minimal counterexample.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: A minimal member of that set has no strictly smaller counterexample.

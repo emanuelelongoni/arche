@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
-legacy_target: grp.free.coset-graph
+proves: grp.free.coset-graph-properties
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Check the incoming and outgoing edges for completeness and read group words along labelled steps.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Test equality of right cosets and translate a closed walk at a coset to a conjugate-subgroup
+    membership condition.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Identify the right-coset count as the subgroup index.

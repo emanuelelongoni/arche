@@ -1,0 +1,24 @@
+id: grp.free.dicyclic-presentation-order-and-normal-forms
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For $n\ge1$, the group $\langle a,b\mid a^{2n},a^nb^{-2},bab^{-1}a\rangle$ has order $4n$. The forms $a^ib^j$ with $0\le i<2n$ and $0\le j<2$ are unique, and $a,b$ have orders $2n,4$ respectively.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 276
+  last: 293
+references:
+- grp.free.presentation
+- grp.foundations.order-of-element
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The relators are interpreted as words equal to the identity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders of the images of both symbols are specified.
+relations:
+- relation: specialises
+  target: grp.free.dicyclic-presentation
+  reason: This isolates the order, generator orders and unique forms, which the quotient model establishes.

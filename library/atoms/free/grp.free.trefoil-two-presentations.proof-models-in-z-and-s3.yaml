@@ -53,7 +53,8 @@ cited_uses:
   citation: '[[grp.free.von-dyck]], [[grp.zoo.s3]], [[grp.free.homs-out-of-a-presentation]], [[grp.free.generator-elimination]],
     [[grp.free.cyclic-and-abelian-presentations]]. Techniques: [[tech.detect-in-a-concrete-model]], [[tech.abelianise]],
     [[tech.change-the-presentation]].'
-legacy_target: grp.free.trefoil-two-presentations
+proves: grp.free.trefoil-quotients-and-abelianisation
+scope_review: reconciled
 references:
 - grp.free.cyclic-and-abelian-presentations
 - grp.free.generator-elimination
@@ -70,3 +71,22 @@ annotations:
     [[tech.change-the-presentation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Use the relator checks to build the quotient maps to the integers and S3.
+- atom: grp.free.trefoil-presentation-isomorphism
+  capability: apply
+  reason: Translate the two quotient maps to the a,b presentation.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Recognise the adjacent transpositions in S3 as generators of the target.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Construct the abelianisation by imposing the commutator relation on the two generators.
+- atom: grp.free.defined-generator-elimination
+  capability: apply
+  reason: Remove one generator after identifying the two images in the abelianisation.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: Identify the resulting presentation on one free symbol with the integers.

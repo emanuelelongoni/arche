@@ -1,0 +1,20 @@
+id: grp.free.coset-graph-properties
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For $H\le F(X)$ the right-coset graph $\Gamma_H$ is folded, complete and connected. Reading a word $w$ from $Hg$ ends at $Hgw$, and the subgroup of the graph at $Hg$ is $g^{-1}Hg$. Its vertices number $[F(X):H]$ and its edges are indexed by pairs of a vertex and an element of $X$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 197
+  last: 205
+references:
+- grp.free.coset-graph
+requires:
+- atom: grp.free.coset-graph
+  capability: read
+  reason: The vertices, directed labelled edges and base vertex are the ones in the definition.
+relations:
+- relation: specialises
+  target: grp.free.coset-graph
+  reason: This states the properties proved about the labelled graph defined by the right cosets.

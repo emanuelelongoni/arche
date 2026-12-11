@@ -9,7 +9,7 @@ body: |-
 
   Let $A = \langle a \rangle$, of order $m$. From $b a b^{-1} = a^t$ we get $b A b^{-1} = \langle a^t \rangle \subseteq A$, and both sets have $m$ elements ($c_b$ is injective), so $b A b^{-1} = A$. Hence every power of $b$ maps $A$ onto itself by conjugation, and $\rho(b^k) = c_{b^k}|_A$ defines a map $\rho$ from $\langle b \rangle$ to the automorphism group $\mathrm{Aut}(A)$. It is a homomorphism, because $c_{xy} = c_x \circ c_y$.
 
-  An automorphism $\psi$ of $A$ sends the generator $a$ to a generator $a^u$, and $u$ is coprime to $m$ ([[grp.foundations.order-of-power]]); the rule $\psi \mapsto u \bmod m$ is an isomorphism from $\mathrm{Aut}(A)$ to $(\mathbb{Z}/m)^\times$ ([[grp.homs.aut-of-cyclic]]). Composing, $b \mapsto \rho(b) \mapsto t \bmod m$. So $t$ is a unit modulo $m$, which is the last claim of part 3 (when $\langle a \rangle$ is normal, a twist exists for every $b$, as in Proof A). If $b^n = e$, then $\rho(b)^n = \rho(b^n) = \rho(e)$ is the identity automorphism, and its image $t^n$ is $1$ in $(\mathbb{Z}/m)^\times$: $t^n \equiv 1 \pmod m$, which is part 2. $\blacksquare$
+  An automorphism $\psi$ of $A$ sends the generator $a$ to a generator $a^u$, and $u$ is coprime to $m$ ([[grp.foundations.order-of-power]]); the rule $\psi \mapsto u \bmod m$ is an isomorphism from $\mathrm{Aut}(A)$ to $(\mathbb{Z}/m)^\times$ ([[grp.homs.aut-of-cyclic]]). Composing, $b \mapsto \rho(b) \mapsto t \bmod m$. So $t$ is a unit modulo $m$, which is the last claim of part 3 (normality of $\langle a\rangle$ ensures the conjugate lies in $\langle a\rangle$, and two exponents giving the same conjugate differ by a multiple of $m$). If $b^n = e$, then $\rho(b)^n = \rho(b^n) = \rho(e)$ is the identity automorphism, and its image $t^n$ is $1$ in $(\mathbb{Z}/m)^\times$: $t^n \equiv 1 \pmod m$, which is part 2. $\blacksquare$
 source:
   path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
   first: 204
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]].'
 - atom: grp.homs.aut-of-cyclic
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.classification.twist-congruence
+proves: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.aut-of-cyclic
@@ -28,3 +29,13 @@ annotations:
   - '[[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Restrict conjugation by powers of b to the cyclic subgroup to obtain its action by automorphisms.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify that action as a homomorphism to units modulo m so a trivial power of b yields the congruence.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Show different exponent representatives for the same conjugate differ by a multiple of m.

@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.order.supremum
   citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.covering-and-hasse]],
     [[grp.order.interval-and-down-set]], [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
-legacy_target: grp.order.isomorphism-invariants
+proves: grp.order.isomorphism-invariants
+scope_review: reconciled
 references:
 - grp.order.covering-and-hasse
 - grp.order.extremal-elements
@@ -59,3 +60,24 @@ annotations:
     [[grp.order.image-and-preimage]], [[grp.order.order-isomorphism]].'
   packaging:
   - Direct; each statement is a chain of equivalences.
+requires:
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Order isomorphisms preserve and reflect comparisons and are bijective, and anti-isomorphisms
+    become isomorphisms to the dual.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The upper-bound property and leastness are expressed by the preserved comparisons.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The defining inequalities for maximal, minimal, greatest, and least elements are transported
+    both ways.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: A covering pair has no intermediate point, and the covering pairs determine the Hasse diagram.
+- atom: grp.order.interval-and-down-set
+  capability: apply
+  reason: Intervals and principal down-sets or up-sets are defined by the preserved endpoint comparisons.
+- atom: grp.order.image-and-preimage
+  capability: apply
+  reason: Injectivity sends the intersection defining an interval to the intersection of its images.

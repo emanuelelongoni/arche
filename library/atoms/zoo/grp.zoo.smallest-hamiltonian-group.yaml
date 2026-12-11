@@ -1,0 +1,13 @@
+id: grp.zoo.smallest-hamiltonian-group
+kind: statement
+cluster: zoo
+status: draft
+body: The least order of a nonabelian group in which every subgroup is normal is eight. Up to isomorphism
+  Q₈ is the unique such group of that order.
+source:
+  path: migration/source/groups/zoo/plan.yaml
+references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  reason: The condition is normality of every subgroup of the group.
+  capability: read

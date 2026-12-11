@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.free.universal-property]], [[grp.free.homs-from-a-free-group]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.free.universal-property]], [[grp.free.homs-from-a-free-group]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.free.free-group-needs-rank-generators
+proves: grp.free.free-group-needs-rank-generators
+scope_review: reconciled
 references:
 - grp.free.homs-from-a-free-group
 - grp.free.universal-property
@@ -31,3 +32,17 @@ annotations:
   - '[[grp.free.universal-property]], [[grp.free.homs-from-a-free-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Extend assignments of the free basis and use images of generators to make the desired maps surjective.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use the n independent coordinates of the product of groups of order two.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Write each word in the chosen image generators as a subset sum after reducing the exponents
+    modulo two.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify any surjective image with the quotient by its kernel.

@@ -33,7 +33,7 @@ body: |-
 
   *Cycle types.* An element of order $3$ fixing one point has type $3^2\,1$. An element $g$ of order $4$ fixes one point, and its cycles on the other six points have lengths $2$ or $4$ and are not all of length $2$; so its type is $4\,2\,1$.
 
-  *Counting the elements of order $4$.* By the last paragraph these are the $g$ with $N = g - I$ nilpotent and $N^2 \ne 0$. For such $N$ choose $v$ with $N^2v \ne 0$; then $N^2v, Nv, v$ is a basis (apply $N^2$, then $N$, to a linear relation among them), in which $N$ has the matrix $J_0$ with rows $(0, 1, 0), (0, 0, 1), (0, 0, 0)$. So these elements form one conjugacy class, that of $J = I + J_0$. A matrix commuting with $J_0$ is determined by its last column $w$, since it sends $e_3, e_2 = J_0e_3, e_1 = J_0^2e_3$ to $w, J_0w, J_0^2w$; so the matrices commuting with $J_0$ are the $8$ matrices $aI + bJ_0 + cJ_0^2$, of which the $4$ with $a = 1$ are invertible. The class of $J$ has $168/4 = 42$ elements ([[grp.actions.class-size]]). So $42$ elements have order $4$, and $98 - 42 = 56$ have order $3$. Total: $1 + 21 + 56 + 42 + 48 = 168$.
+  *Counting the elements of order $4$.* By the last paragraph these are the $g$ with $N = g - I$ nilpotent and $N^2 \ne 0$. For such $N$ choose $v$ with $N^2v \ne 0$; then $N^2v, Nv, v$ is a basis (apply $N^2$, then $N$, to a linear relation among them), in which $N$ has the matrix $J_0$ with rows $(0, 1, 0), (0, 0, 1), (0, 0, 0)$. So these elements form one conjugacy class, that of $J = I + J_0$. A matrix commuting with $J_0$ is determined by its last column $w$, since it sends $e_3, e_2 = J_0e_3, e_1 = J_0^2e_3$ to $w, J_0w, J_0^2w$; so the matrices commuting with $J_0$ are the $8$ matrices $aI + bJ_0 + cJ_0^2$, of which the $4$ with $a = 1$ are invertible. The class of $J$ has $168/4 = 42$ elements ([[grp.actions.class-size-is-centraliser-index]]). So $42$ elements have order $4$, and $98 - 42 = 56$ have order $3$. Total: $1 + 21 + 56 + 42 + 48 = 168$.
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 718
@@ -57,7 +57,7 @@ techniques:
     polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
     for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
 references:
-- grp.actions.class-size
+- grp.actions.class-size-is-centraliser-index
 - grp.actions.orbit-counting
 - grp.linear.conjugacy-of-transvections
 - grp.linear.eg-counting-transvections

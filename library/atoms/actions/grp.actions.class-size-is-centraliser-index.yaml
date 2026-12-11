@@ -17,3 +17,27 @@ source:
   first: 167
   last: 177
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Identifies the subgroup C_G(a) whose cosets are counted.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Identifies the set cl(a) being counted.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The bijection is defined on left cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The cardinal [G:C_G(a)] is the number of left cosets.
+relations:
+- relation: equivalent-to
+  target: grp.cosets.class-size-is-index
+  reason: The same theorem under another name. Both give the bijection from the left cosets of the centraliser
+    onto the class for every group, the equality of cardinals |cl(a)| = [G:C_G(a)] for every group,
+    and the formula |G| / |C_G(a)| for finite G only; the chain of equivalences stated here says that
+    the bijection stated there is well defined and injective.
+- relation: specialises
+  target: grp.actions.orbit-stabiliser-bijection
+  reason: It is the orbit–stabiliser bijection for the conjugation action of G on itself, where the orbit
+    of a is its class and the stabiliser of a is its centraliser.

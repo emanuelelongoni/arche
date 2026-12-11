@@ -11,7 +11,7 @@ body: |-
 
   *$\mathrm{Dic}_3$.* The same with $a$ and $b$: conjugation by $a$ sends $a^i b$ to $a^{i+2} b$ (as in [[grp.classification.eg-dic3-data]]), and conjugation by $b$ sends $a^k$ to $a^{-k}$ and $a^i b$ to $b a^i b b^{-1} = b a^i = a^{-i} b$. So the classes are $\lbrace e \rbrace$, $\lbrace a^3 \rbrace$, $\lbrace a, a^5 \rbrace$, $\lbrace a^2, a^4 \rbrace$, $\lbrace b, a^2 b, a^4 b \rbrace$, $\lbrace a b, a^3 b, a^5 b \rbrace$: $6$ classes.
 
-  *$A_4$.* Let $c$ be a $3$-cycle, fixing the point $k$, and let $v$ be a product of two disjoint transpositions. Conjugating $c$ by $v$ relabels its entries by $v$, so $v c v^{-1}$ is a $3$-cycle that fixes $v(k) \ne k$, and $v$ does not commute with $c$. So the centraliser $C_{A_4}(c)$ contains $\langle c \rangle$, of order $3$, and not $v$; its order is a multiple of $3$ dividing $12$ and less than $12$, and it is not $6$, because $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $C_{A_4}(c) = \langle c \rangle$, and the class of $c$ has $12 / 3 = 4$ elements ([[grp.actions.class-size]]). The eight $3$-cycles therefore make two classes of four. The three products of two disjoint transpositions make one class, since conjugation by $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$ and that to $(3\,1)(2\,4)$. With $\lbrace e \rbrace$ this gives $4$ classes. (The same arguments show that $Z(A_4)$ is trivial: no $3$-cycle commutes with every $v$, and no $v$ commutes with $(1\,2\,3)$.)
+  *$A_4$.* Let $c$ be a $3$-cycle, fixing the point $k$, and let $v$ be a product of two disjoint transpositions. Conjugating $c$ by $v$ relabels its entries by $v$, so $v c v^{-1}$ is a $3$-cycle that fixes $v(k) \ne k$, and $v$ does not commute with $c$. So the centraliser $C_{A_4}(c)$ contains $\langle c \rangle$, of order $3$, and not $v$; its order is a multiple of $3$ dividing $12$ and less than $12$, and it is not $6$, because $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $C_{A_4}(c) = \langle c \rangle$, and the class of $c$ has $12 / 3 = 4$ elements ([[grp.actions.class-size-is-centraliser-index]]). The eight $3$-cycles therefore make two classes of four. The three products of two disjoint transpositions make one class, since conjugation by $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$ and that to $(3\,1)(2\,4)$. With $\lbrace e \rbrace$ this gives $4$ classes. (The same arguments show that $Z(A_4)$ is trivial: no $3$-cycle commutes with every $v$, and no $v$ commutes with $(1\,2\,3)$.)
 
   *The involutions.* $1$, $3$, $3$, $7$, $1$, from the order statistics in [[grp.classification.order-12-five-distinct.proof-order-statistics]].
 
@@ -35,7 +35,7 @@ techniques:
   citation: '[[tech.distinguish-by-an-invariant]]; [[tech.act-by-conjugation-on-elements]] (the classes
     of $A_4$ as orbits, with centralisers as stabilisers).'
 references:
-- grp.actions.class-size
+- grp.actions.class-size-is-centraliser-index
 - grp.classification.eg-dic3-data
 - grp.classification.false-agreeing-invariants-isomorphic
 - grp.classification.order-12-five-distinct.proof-order-statistics

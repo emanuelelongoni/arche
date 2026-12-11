@@ -12,7 +12,25 @@ source:
   first: 181
   last: 186
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Identifies the subgroup C_G(x) whose cosets are counted.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Defines the conjugacy class Cl_G(x) being counted.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The bijection is defined on left cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The cardinal [G:C_G(x)] is the number of left cosets.
 relations:
+- relation: equivalent-to
+  target: grp.actions.class-size-is-centraliser-index
+  reason: The same theorem under another name, stated there with the chain of equivalences x a x⁻¹ = y
+    a y⁻¹ ⟺ y⁻¹x ∈ C ⟺ xC = yC that makes the bijection well defined and injective. The assumptions agree
+    part by part; no finiteness for the bijection and the index, finite G for the quotient of orders.
 - relation: uses
   target: grp.cosets.conjugate
   reason: The class of x is matched with the left cosets of the elements commuting with x, by g C ↦ g

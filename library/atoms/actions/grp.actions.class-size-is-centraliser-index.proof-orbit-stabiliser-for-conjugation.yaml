@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A class is an orbit and a centraliser is a stabiliser, so the orbit–stabiliser theorem says it all.
 
-  By [[grp.actions.conjugation-action]], under the conjugation action the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C = C_G(a)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) says that $xC \mapsto x \cdot a = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto the orbit, so $|\mathrm{cl}(a)| = [G : C]$; and if $G$ is finite, $|G| = |\mathrm{cl}(a)| \cdot |C|$. The bijection being well defined and injective says exactly $xC = yC \iff x a x^{-1} = y a y^{-1}$; the middle condition $y^{-1} x \in C$ is equivalent to $xC = yC$ by the criterion for equal cosets ([[grp.cosets.coset]]). $\blacksquare$
+  By [[grp.actions.conjugation-action]], under the conjugation action the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C = C_G(a)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) says that $xC \mapsto x \cdot a = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto the orbit, so $|\mathrm{cl}(a)| = [G : C]$, the number of left cosets of $C$ ([[grp.cosets.index]]); and if $G$ is finite, $|G| = |\mathrm{cl}(a)| \cdot |C|$ ([[grp.actions.orbit-stabiliser-finite-count]]), so $|\mathrm{cl}(a)| = |G| / |C|$ divides $|G|$. The bijection being well defined and injective says exactly $xC = yC \iff x a x^{-1} = y a y^{-1}$; the middle condition $y^{-1} x \in C$ is equivalent to $xC = yC$ by the criterion for equal cosets ([[grp.cosets.coset-equality]]). $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 245
@@ -15,16 +15,34 @@ source:
 cited_uses:
 - atom: grp.actions.conjugation-action
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
-- atom: grp.actions.orbit-stabiliser
+- atom: grp.actions.orbit-stabiliser-bijection
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
 - atom: grp.cosets.coset
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
-legacy_target: grp.actions.class-size-is-centraliser-index
+proves: grp.actions.class-size-is-centraliser-index
+requires:
+- atom: grp.actions.conjugation-action
+  capability: apply
+  reason: Under conjugation the orbit of a is its class and the stabiliser of a is its centraliser.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Gives the bijection from the left cosets of the centraliser onto the class.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turns equality of the cosets xC and yC into the condition y⁻¹x ∈ C.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of the centraliser is by definition its index.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For finite G it gives |G| = |cl(a)| |C|, hence the quotient formula and the divisibility.
+scope_review: reconciled
 references:
 - grp.actions.conjugation-action
 - grp.actions.orbit-stabiliser-bijection
-- grp.actions.orbit-stabiliser-index
-- grp.cosets.coset
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.coset-equality
+- grp.cosets.index
 annotations:
   uses_note:
   - '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.coset]].'

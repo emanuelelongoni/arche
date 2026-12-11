@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Let $G$ act on itself by conjugation; the class of $x$ is an orbit and $C_G(x)$ is the stabiliser of $x$.
 
-  The rule $g \cdot y = g y g^{-1}$ is an action of $G$ on the set $G$ ([[grp.actions.action]]): $e \cdot y = y$, and $(gh) \cdot y = g h y h^{-1} g^{-1} = g \cdot (h \cdot y)$, using $(gh)^{-1} = h^{-1} g^{-1}$. The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x)$. The stabiliser of $x$ is $\lbrace g : g x g^{-1} = x \rbrace = C_G(x)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) gives a bijection $g C_G(x) \mapsto g \cdot x = g x g^{-1}$ from the left cosets of $C_G(x)$ to $\operatorname{Cl}_G(x)$, with both statements as consequences. $\blacksquare$
+  The rule $g \cdot y = g y g^{-1}$ is an action of $G$ on the set $G$ ([[grp.actions.action]]): $e \cdot y = y$, and $(gh) \cdot y = g h y h^{-1} g^{-1} = g \cdot (h \cdot y)$, using $(gh)^{-1} = h^{-1} g^{-1}$. The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x)$. The stabiliser of $x$ is $\lbrace g : g x g^{-1} = x \rbrace = C_G(x)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) gives a bijection $g C_G(x) \mapsto g \cdot x = g x g^{-1}$ from the left cosets of $C_G(x)$ to $\operatorname{Cl}_G(x)$. Counting the cosets gives statement 1, since their number is the index ([[grp.cosets.index]]). If $G$ is finite, $|G| = |\operatorname{Cl}_G(x)| \cdot |C_G(x)|$ ([[grp.actions.orbit-stabiliser-finite-count]]), which is statement 2. $\blacksquare$
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 309
@@ -17,10 +17,26 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.actions.orbit-stabiliser-bijection
   citation: '[[grp.actions.action]], [[grp.actions.orbit-stabiliser-bijection]].'
-legacy_target: grp.cosets.class-size-is-index
+proves: grp.cosets.class-size-is-index
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Conjugation is checked to be an action of G on the set G.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Gives the bijection from the left cosets of the stabiliser, here the centraliser, onto the orbit, here the class.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of the centraliser is by definition its index.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For finite G it gives |G| = |Cl(x)| |C_G(x)|, hence statement 2.
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbit-stabiliser-bijection
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.index
 annotations:
   uses_note:
   - '[[grp.actions.action]], [[grp.actions.orbit-stabiliser-bijection]].'

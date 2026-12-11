@@ -40,7 +40,21 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.centraliser]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], and for
     statement 2 [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.class-size-is-index
+proves: grp.cosets.class-size-is-index
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of x is a subgroup, and g x g⁻¹ = x says exactly that g lies in it.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two left cosets gC and hC are equal exactly when h⁻¹g ∈ C.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of the centraliser is by definition its index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For finite G the index is |G| / |C|, a divisor of |G|; used for statement 2 only.
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.coset-equality

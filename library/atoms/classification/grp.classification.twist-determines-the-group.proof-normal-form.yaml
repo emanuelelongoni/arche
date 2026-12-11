@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
-legacy_target: grp.classification.twist-determines-the-group
+proves: grp.classification.twist-determines-the-group
+scope_review: reconciled
 references:
 - grp.classification.twist-congruence
 - grp.cosets.product-formula
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.classification.twist-congruence]].'
   packaging:
   - Direct; part 3 is an explicit isomorphism.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Count the products of the two cyclic subgroups using their trivial intersection.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Rewrite the conjugate of a power of the normal generator so the product of normal forms is explicit.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Reduce the exponents in the product modulo the corresponding generator orders.

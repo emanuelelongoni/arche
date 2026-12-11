@@ -5,9 +5,12 @@ status: draft
 body: |-
   **Proof A of the theorem on non-abelian groups: read it off the tree.**
 
-  *Idea.* A non-abelian group of order 8 can only land in the branch $m = 4$, $t = 3$ of Proof A, and that branch proves each clause. This is the idea of Proof A, not a new one.
+  Let $G$ be nonabelian of order eight. The largest element order is four: by Lagrange the options are two, four and eight, and the first and last force abelianness by [[grp.classification.largest-order-dichotomy]].
 
-  Let $G$ be non-abelian of order $8$. A group of exponent $2$ is abelian ([[grp.foundations.exponent-two-abelian]]) and a cyclic group is abelian, so the largest order of an element is neither $2$ nor $8$; it is $4$, and $G$ has elements of order $4$. Let $a$ be any of them. Step 1 of Proof A applies to $A = \langle a \rangle$ (its argument uses only that $a$ has order $4 = |G|/2$, not that $4$ is the largest order): $A$ is normal of index $2$, and every $b \notin A$ has $b a b^{-1} = a^t$ for one $t \in \lbrace 1, 3 \rbrace$, the same for all such $b$, with $t = 1$ only if $G$ is abelian. So $t = 3$: this is part 1. Part 2 is the computation $(a^i b)^2 = b^2$ of the branch $t = 3$, together with step 2. Part 3 is the naming step that closes that branch. $\blacksquare$
+  Let $a$ be any element of order four and $A=\langle a\rangle$. By the index-two case of the same theorem, $A$ is normal and $b^2\in A$ for $b\notin A$. Conjugation by $b$ restricts to an automorphism of $A$, which either fixes $a$ or inverts it ([[grp.homs.aut-of-cyclic]]). If it fixed $a$, then $a$ and $b$ would commute and generate the abelian group $G=A\cup Ab$. Thus $bab^{-1}=a^{-1}$ for every such $b$.
+
+  Each element outside $A$ has order two or four, so its square is $e$ or the unique involution $a^2$ in $A$. For any $i$, $(a^ib)^2=a^i(b a^i b^{-1})b^2=b^2$, which makes the square constant on $Ab$. The identification of the two cases now follows from [[grp.classification.dihedral-or-quaternion-from-index-two-relations]]. $\blacksquare$
+
 source:
   path: lessons/groups/classification/03-order-8.md
   first: 225
@@ -17,8 +20,12 @@ cited_uses:
   citation: '[[grp.classification.order-8.proof-largest-element-order]], [[grp.foundations.exponent-two-abelian]].'
 - atom: grp.foundations.exponent-two-abelian
   citation: '[[grp.classification.order-8.proof-largest-element-order]], [[grp.foundations.exponent-two-abelian]].'
-legacy_target: grp.classification.nonabelian-order-8
+proves: grp.classification.nonabelian-order-8
+scope_review: reconciled
 references:
+- grp.classification.dihedral-or-quaternion-from-index-two-relations
+- grp.classification.largest-order-dichotomy
+- grp.homs.aut-of-cyclic
 - grp.classification.order-8.proof-largest-element-order
 - grp.foundations.exponent-two-abelian
 annotations:
@@ -26,3 +33,19 @@ annotations:
   - '[[grp.classification.order-8.proof-largest-element-order]], [[grp.foundations.exponent-two-abelian]].'
   packaging:
   - Direct; a reading of one branch of Proof A.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict the largest element order of the nonabelian group to a divisor of eight.
+- atom: grp.classification.largest-order-dichotomy
+  capability: apply
+  reason: Exclude the cyclic and exponent-two cases and obtain a normal cyclic subgroup of index two.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Reduce the action of an outside element on the subgroup of order four to the identity or inversion.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Force a nontrivial square of an outside element to equal the unique involution in the cyclic subgroup.
+- atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
+  capability: apply
+  reason: Identify the group from the inversion relation and the common square of the outside coset.

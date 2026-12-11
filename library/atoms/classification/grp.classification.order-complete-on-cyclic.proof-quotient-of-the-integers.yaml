@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.classification.order-complete-on-cyclic
+proves: grp.classification.cyclic-group-standard-quotient
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.homs.first-isomorphism
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: reduction to a standard model.'
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Compute the kernel of the integer exponent map from the order of the generator.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the cyclic group with the quotient of the integers by that kernel.

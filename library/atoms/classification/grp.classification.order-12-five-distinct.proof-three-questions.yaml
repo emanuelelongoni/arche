@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.permutations.a4-no-subgroup-of-order-6
   citation: '[[grp.classification.standard-invariants]], [[grp.classification.eg-a4-not-d6]], [[grp.permutations.a4-no-subgroup-of-order-6]],
     [[grp.classification.dic3-two-presentations]].'
-legacy_target: grp.classification.order-12-five-distinct
+proves: grp.classification.five-order-twelve-models-are-pairwise-nonisomorphic
+scope_review: reconciled
 references:
 - grp.classification.dic3-two-presentations
 - grp.classification.eg-a4-not-d6
@@ -50,3 +51,27 @@ relations:
   target: grp.classification.eg-a4-not-d6
   reason: The last question, whether there is a subgroup of order 6, is answered for A_4 and D_6 by that
     example.
+requires:
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Distinguish the models by abelianness, the existence of an element of order four and that of a subgroup
+    of order six.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Find an element of order four by cubing a generator of C_12.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Exclude order four in the product C_6 times C_2 using the possible orders in the coordinates.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: Exclude elements of order four in A_4 from its permutation cycle types.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Recognise that reflections have order two, rotations have order dividing six and the rotation subgroup
+    has order six.
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: Find the specified element of order four and noncommuting generators in the dicyclic group.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Separate A_4 from D_6 using the absence of an order-six subgroup.

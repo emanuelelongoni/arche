@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
     [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
-legacy_target: grp.classification.order-2p
+proves: grp.classification.order-2p
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.classification.twist-congruence
@@ -55,3 +56,25 @@ annotations:
     [[grp.classification.twist-determines-the-group]], [[grp.foundations.commuting-coprime-orders]], [[grp.zoo.dn]].'
   packaging:
   - Direct, by cases on the twist.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find elements of orders two and p to furnish the two generators.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make the cyclic subgroup of order p normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use the coprime orders to show the two cyclic subgroups meet trivially.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Restrict the conjugation exponent to a root of the equation t squared equals one in the prime field.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Obtain an element of full order when the two generators commute.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: Identify the nontrivial twist case with the dihedral group by its normal forms.
+- atom: grp.zoo.dn
+  capability: interpret
+  reason: Read the dihedral rotation and reflection orders and the inversion relation.

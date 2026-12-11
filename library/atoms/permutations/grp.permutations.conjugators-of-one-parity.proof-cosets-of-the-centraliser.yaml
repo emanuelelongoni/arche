@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.sign]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
     [[grp.permutations.centraliser-of-n-cycle]].'
-legacy_target: grp.permutations.conjugators-of-one-parity
+proves: grp.permutations.conjugators-of-one-parity
+scope_review: reconciled
 references:
 - grp.permutations.centraliser-of-n-cycle
 - grp.permutations.conjugacy-is-cycle-type
@@ -43,3 +44,17 @@ annotations:
     [[grp.permutations.centraliser-of-n-cycle]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Compute the parities of inverse and composite conjugators and of products with a centralising
+    element.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Identify all conjugators from the given element as the coset of its centraliser.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Check the odd conjugation between a 3-cycle in S3 and its inverse.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: Show that no odd element of S3 centralises that 3-cycle.

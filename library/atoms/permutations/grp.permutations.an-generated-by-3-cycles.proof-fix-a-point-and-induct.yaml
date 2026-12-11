@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]],
     [[grp.permutations.sign-of-a-cycle]].'
-legacy_target: grp.permutations.an-generated-by-3-cycles
+proves: grp.permutations.an-generated-by-3-cycles
+scope_review: reconciled
 references:
 - grp.permutations.inversions
 - grp.permutations.sign
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.permutations.inversions]], [[grp.permutations.sign-of-a-cycle]].'
   packaging:
   - Induction on $n$.
+requires:
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Use an even 3-cycle to bring the last point back to its original position.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Check that restricting to the initial points removes no inversions.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Conclude that the restriction is even because its number of inversions is unchanged.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Recognise the trivial base cases and the even group in each degree.

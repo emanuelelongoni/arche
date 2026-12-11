@@ -11,7 +11,7 @@ body: |-
 
   $$\operatorname{sgn}(\pi\sigma\pi^{-1}) = \operatorname{sgn}(\pi)\operatorname{sgn}(\sigma)\operatorname{sgn}(\pi)^{-1} = \operatorname{sgn}(\sigma) .$$
 
-  All $k$-cycles in $S_n$ have the same cycle type, so they are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]), and all have the sign of $\gamma = (1\,2\,\cdots\,k)$. The row of $\gamma$ is $2\ 3\ \cdots\ k\ 1\ \,k{+}1\ \cdots\ n$. Its inversions are the pairs of positions $(i, k)$ with $i < k$, since $\gamma(i) = i + 1 > 1 = \gamma(k)$. There are no others: the entries in positions $1, \dots, k - 1$ increase; the entries in positions $k + 1, \dots, n$ increase and are larger than every earlier entry; and the entry $1$ in position $k$ is smaller than every later one. So $\mathrm{inv}(\gamma) = k - 1$, and by Proof C or Proof D of [[grp.permutations.sign]], $\operatorname{sgn}(\gamma) = (-1)^{\mathrm{inv}(\gamma)} = (-1)^{k-1}$. $\blacksquare$
+  All $k$-cycles in $S_n$ have the same cycle type, so they are conjugate ([[grp.permutations.conjugacy-is-cycle-type]]), and all have the sign of $\gamma = (1\,2\,\cdots\,k)$. The row of $\gamma$ is $2\ 3\ \cdots\ k\ 1\ \,k{+}1\ \cdots\ n$. Its inversions are the pairs of positions $(i, k)$ with $i < k$, since $\gamma(i) = i + 1 > 1 = \gamma(k)$. There are no others: the entries in positions $1, \dots, k - 1$ increase; the entries in positions $k + 1, \dots, n$ increase and are larger than every earlier entry; and the entry $1$ in position $k$ is smaller than every later one. So $\mathrm{inv}(\gamma) = k - 1$, and [[grp.permutations.adjacent-length-is-inversions]] gives a factorisation of that length into adjacent transpositions. Applying the sign homomorphism, $\operatorname{sgn}(\gamma) = (-1)^{\mathrm{inv}(\gamma)} = (-1)^{k-1}$. $\blacksquare$
 
 
   The first proof uses a factorisation and the second a count. The second shows, from conjugation invariance alone, that the sign depends only on the cycle type, so that one representative of each type is enough; it still needs a formula, $\operatorname{sgn} = (-1)^{\mathrm{inv}}$, to evaluate that representative. The first two formulas of [[grp.permutations.sign-formulas]] then follow from multiplicativity, one cycle at a time; the third, $(-1)^{\mathrm{inv}}$, comes from Proof C or Proof D, not from the cycles.
@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.permutations.sign.proof-count-inversions
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.sign.proof-count-inversions]]
     (for $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
-legacy_target: grp.permutations.sign-of-a-cycle
+proves: grp.permutations.sign-of-a-cycle
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.sign
@@ -41,3 +42,16 @@ annotations:
     $\operatorname{sgn} = (-1)^{\mathrm{inv}}$), [[grp.permutations.sign]].'
   packaging:
   - 'Direct: reduce to one representative of a conjugacy class.'
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Reduce the sign calculation to the standard cycle of the same length.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the homomorphism into an abelian group to see that conjugate permutations have equal signs.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Count the pairs out of order in the standard cycle.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: Choose an adjacent-transposition factorisation of the same length as the inversion count.

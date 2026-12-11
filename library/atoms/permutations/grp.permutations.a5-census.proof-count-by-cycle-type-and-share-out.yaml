@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.permutations.eg-alternating-a5-by-type]], [[grp.permutations.order-from-cycle-type]],
     [[grp.cosets.prime-order-cyclic]], [[grp.permutations.klein-four-in-s4]], [[grp.permutations.conjugation-relabels]],
     [[grp.foundations.exponent-two-abelian]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.a5-census
+proves: grp.permutations.a5-census
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.prime-order-cyclic
@@ -66,3 +67,27 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count, then a sharing out. The move is [[tech.count-elements-by-order]].'
+requires:
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: Use the even cycle types and their sizes, adding the two classes of five-cycles.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Turn those cycle types into their four element orders.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Partition the elements of order three and five by the unique cyclic subgroup each generates.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Obtain a Klein four subgroup on the complement of each point.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: Use commutativity of a subgroup whose nonidentity elements all have order two.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Use commutation with a double transposition to make every element of the subgroup fix its unique
+    fixed point.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict subgroup and element orders and show the intersections of the different-order subgroups
+    are trivial.

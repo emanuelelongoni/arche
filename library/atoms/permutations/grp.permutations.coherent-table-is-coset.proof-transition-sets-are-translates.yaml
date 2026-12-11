@@ -9,7 +9,7 @@ body: |-
 
   Let $R = \lbrace r_1, \dots, r_n \rbrace$. By definition $A_i = \lbrace r_j r_i^{-1} : 1 \le j \le n \rbrace = R\, r_i^{-1}$.
 
-  *(a) implies (b).* Let $A$ be the common transition set. It contains $\pi_{11} = r_1 r_1^{-1}$, the identity. Let $a, b \in A$. Since $b \in A = A_1$, $b = r_l r_1^{-1}$ for some $l$. Since $a \in A = A_l$, $a = r_j r_l^{-1}$ for some $j$. Then $ab = r_j r_l^{-1} r_l r_1^{-1} = r_j r_1^{-1} \in A_1 = A$. A non-empty finite subset of a group closed under products is a subgroup ([[grp.foundations.subgroup]]), so $A_1$ is a subgroup.
+  *(a) implies (b).* Let $A$ be the common transition set. It contains $\pi_{11} = r_1 r_1^{-1}$, the identity. Let $a, b \in A$. Since $b \in A = A_1$, $b = r_l r_1^{-1}$ for some $l$. Since $a \in A = A_l$, $a = r_j r_l^{-1}$ for some $j$. Then $ab = r_j r_l^{-1} r_l r_1^{-1} = r_j r_1^{-1} \in A_1 = A$. A non-empty finite subset of a group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]), so $A_1$ is a subgroup.
 
   *(b) implies (d).* Suppose $A_i = H$ is a subgroup. Then $R = A_i r_i = H r_i$. As $r_1 \in R$, $r_1 = h_1 r_i$ for some $h_1 \in H$, so $H r_1 = H h_1 r_i = H r_i = R$, using $H h_1 = H$.
 
@@ -33,13 +33,33 @@ cited_uses:
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
 - atom: grp.permutations.order-of-sn
   citation: '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
-legacy_target: grp.permutations.coherent-table-is-coset
+proves: grp.permutations.coherent-table-is-coset
+scope_review: reconciled
 references:
+- grp.permutations.coherent-table
+- grp.foundations.finite-subgroup-test
+- grp.cosets.coset-equality
 - grp.cosets.lagrange
-- grp.foundations.subgroup
-- grp.permutations.order-of-sn
+- grp.permutations.sym-depends-only-on-cardinality
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup]], [[grp.cosets.lagrange]], [[grp.permutations.order-of-sn]].'
   packaging:
   - A cycle of implications.
+requires:
+- atom: grp.permutations.coherent-table
+  capability: apply
+  reason: Start with the definition of a transition as the composition of one arrangement with the inverse
+    of another.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Turn closure under products and nonemptiness of the common finite set into the subgroup property.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Replace the coset represented by one row by that represented by the reference row.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Conclude divisibility by the size of the full symmetric group.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Evaluate the size of the symmetric group on the underlying set.

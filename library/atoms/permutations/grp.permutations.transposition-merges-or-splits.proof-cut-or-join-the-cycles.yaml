@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.permutations.disjoint-permutations-commute
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
     [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.permutations.transposition-merges-or-splits
+proves: grp.permutations.transposition-merges-or-splits
+scope_review: reconciled
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.cycle-decomposition
@@ -38,3 +39,14 @@ annotations:
   - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Direct; two cases.
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Isolate the one or two cycles containing the moved points and read their replacement in the
+    product.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Trace the arrows changed by first applying the transposition.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Transfer the cycle count from right multiplication to its conjugate under the transposition.

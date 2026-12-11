@@ -13,7 +13,7 @@ body: |-
 
   *$\rho$ is injective.* $\rho(g)(e) = g^{-1}$, so $\rho(g) = \rho(h)$ gives $g^{-1} = h^{-1}$ and $g = h$.
 
-  So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism.
+  So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and relabelling a finite $G$ by $1,\dots,n$ gives the corresponding subgroup of $S_n$. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 217
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
-legacy_target: grp.permutations.cayley
+proves: grp.permutations.cayley
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.homs.homomorphism
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Use the right-translation-by-inverse formula to check the order of composition.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use the reversed order of factors when inverting a product and the bijectivity of inversion.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Transport the regular image to the symmetric group on n named labels.

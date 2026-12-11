@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
-legacy_target: grp.permutations.sign-of-a-cycle
+proves: grp.permutations.sign-of-a-cycle
+scope_review: reconciled
 references:
 - grp.permutations.cycle-as-transpositions
 - grp.permutations.even-and-odd
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.cycle-transposition-formulas
+  capability: apply
+  reason: Express each cycle as a product of one fewer transposition than its length.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use the parity of that factorisation and assign sign one to the identity.

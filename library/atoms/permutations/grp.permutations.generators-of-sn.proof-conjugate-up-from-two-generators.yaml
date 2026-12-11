@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]], and parts
     (ii) and (iii), by any of Proofs A, B and D.'
-legacy_target: grp.permutations.generators-of-sn
+proves: grp.permutations.two-standard-generators-for-sn
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.permutations.conjugation-relabels
@@ -35,3 +36,14 @@ annotations:
     and (iii), by any of Proofs A, B and D.'
   packaging:
   - Direct; reach a set already known to generate.
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Follow the powers of the long cycle from the points being transposed.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Obtain the generating transpositions by relabelling one transposition along the long cycle.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Conclude generation when the resulting conjugates contain one of the known transposition generating
+    sets.

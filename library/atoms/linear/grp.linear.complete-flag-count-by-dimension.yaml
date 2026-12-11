@@ -1,0 +1,19 @@
+id: grp.linear.complete-flag-count-by-dimension
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For $n\ge1$, the number of complete flags in $\mathbb F_q^n$ is $\prod_{i=1}^{n}(q^i-1)/(q-1)$, where the factor for $i$ is $1+q+\cdots+q^{i-1}$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 204
+  last: 205
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.flag-action
+  reason: This keeps the count of complete flags independently of their identification with a coset action.
+requires:
+- atom: grp.order.basis-exists
+  capability: interpret
+  reason: Read flags as chains of subspaces indexed by their dimensions.

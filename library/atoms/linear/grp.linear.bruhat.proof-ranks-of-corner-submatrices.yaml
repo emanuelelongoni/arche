@@ -11,7 +11,7 @@ body: |-
 
   *The ranks of a permutation matrix.* The block of $P_w$ in rows $i, \dots, n$ and columns $1, \dots, j$ contains a $1$ in place $(w(k), k)$ for each $k \le j$ with $w(k) \ge i$, and zeros elsewhere. These ones lie in different rows and different columns, so the rank of the block is their number: $r_{P_w}(i, j) = |\lbrace k \le j : w(k) \ge i \rbrace|$.
 
-  *Reading off $w$.* Let $g \in BP_wB$. By the two steps, $r_g(i, j) - r_g(i, j-1)$ is $1$ if $w(j) \ge i$ and $0$ otherwise. So the largest $i$ for which the difference is positive is $w(j)$. This expresses $w$ through numbers that depend only on $g$; so $g$ lies in $BP_wB$ for only one $w$, and the double cosets $BP_wB$, $w \in S_n$, are pairwise different, hence pairwise disjoint. With the first half this proves statement 1.
+  *Reading off $w$.* Let $g \in BP_wB$. By the two steps, $r_g(i, j) - r_g(i, j-1)$ is $1$ if $w(j) \ge i$ and $0$ otherwise. So the largest $i$ for which the difference is positive is $w(j)$. This expresses $w$ through numbers that depend only on $g$; so $g$ lies in $BP_wB$ for only one $w$, and the double cosets $BP_wB$, $w \in S_n$, are pairwise different, hence pairwise disjoint. By [[grp.linear.triangular-reduction-to-permutation]] the cells already cover the group, so this gives the disjoint partition.
 
   If $g$ and $h$ lie in the same double coset they have the same ranks by the first step. Conversely, if $r_g = r_h$ then the formula gives the same $w$ for both, and both lie in $BP_wB$ by the first half. This proves statement 2. $\blacksquare$
 source:
@@ -23,12 +23,24 @@ cited_uses:
   citation: '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
 - atom: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
   citation: '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
-legacy_target: grp.linear.bruhat
+proves: grp.linear.bruhat-corner-ranks-determine-cells
+scope_review: reconciled
 references:
 - grp.cosets.double-coset
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+- grp.linear.triangular-reduction-to-permutation
 annotations:
   uses_note:
   - '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
   packaging:
   - 'Direct: an invariant of the double coset, computed on a representative.'
+requires:
+- atom: grp.linear.triangular-reduction-to-permutation
+  capability: apply
+  reason: Ensure each invertible matrix lies in at least one of the proposed double cosets.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Ensure the two triangular corner blocks multiplying a submatrix are invertible.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: Count the distinct nonzero rows and columns in each corner of a permutation matrix.

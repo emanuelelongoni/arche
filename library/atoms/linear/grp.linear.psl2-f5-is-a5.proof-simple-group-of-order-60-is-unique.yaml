@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
 - atom: grp.sylow.simple-of-order-60
   citation: '[[grp.linear.psl-simple]], [[grp.sylow.simple-of-order-60]].'
-legacy_target: grp.linear.psl2-f5-is-a5
+proves: grp.linear.psl2-f5-isomorphic-to-a5
+scope_review: reconciled
 references:
 - grp.linear.psl-simple
 - grp.sylow.simple-of-order-60
@@ -31,3 +32,13 @@ relations:
 - relation: specialises
   target: grp.sylow.simple-of-order-60
   reason: The proof is that theorem applied to the simple group PSL_2(F_5).
+requires:
+- atom: grp.linear.psl2-f5-f7-simple
+  capability: apply
+  reason: Establish simplicity for the projective group over the field of five elements.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: Determine its order to be sixty.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: Identify it as the alternating group on five letters from order and simplicity.

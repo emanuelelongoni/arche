@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.linear.elementary-matrix-relations]] (part 1), [[grp.linear.transvection-properties]]
     (part 3), [[grp.foundations.generated-subgroup]]; the determinant of a triangular and of a block diagonal
     matrix.'
-legacy_target: grp.linear.transvections-generate
+proves: grp.linear.transvections-generate
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.linear.elementary-matrix-relations
@@ -53,3 +54,20 @@ annotations:
     matrix.'
   packaging:
   - Induction on $n$; inside each step a direct construction.
+requires:
+- atom: grp.linear.transvection
+  capability: interpret
+  reason: Read an elementary matrix as a single coordinate addition, expressed as a row or column addition
+    by multiplying on the appropriate side.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Keep the determinant fixed and read the determinant of the smaller block during the induction.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Replace inverses of elementary factors with elementary factors when solving for the given matrix.
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Place every transvection inside the special linear group to conclude the second generation claim.
+- atom: grp.foundations.generated-subgroup
+  capability: interpret
+  reason: Interpret the product decompositions as the two generation claims.

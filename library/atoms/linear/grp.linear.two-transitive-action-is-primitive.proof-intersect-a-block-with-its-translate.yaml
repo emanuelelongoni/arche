@@ -1,0 +1,17 @@
+id: grp.linear.two-transitive-action-is-primitive.proof-intersect-a-block-with-its-translate
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  Let a group $G$ act $2$-transitively on a set $X$ with at least two points, and let $B$ be a block with at least two points, say $x \ne y$ in $B$. Let $z \in X$, $z \ne x$. By $2$-transitivity some $g \in G$ has $g \cdot x = x$ and $g \cdot y = z$. Then $x \in gB \cap B$, so $gB = B$ by the definition of a block, and $z = g \cdot y \in B$. So $B = X$. The only blocks are therefore the one-point sets and $X$, and the action, which is transitive because it is $2$-transitive, is primitive.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 242
+  last: 242
+references: []
+proves: grp.linear.two-transitive-action-is-primitive
+scope_review: reconciled
+requires:
+- atom: grp.actions.action
+  capability: interpret
+  reason: Read the translate of a block in the proof that a subset containing two points contains every point.

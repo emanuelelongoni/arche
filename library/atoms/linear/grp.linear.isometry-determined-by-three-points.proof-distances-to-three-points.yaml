@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
 - atom: grp.linear.right-angle-by-distance
   citation: '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
-legacy_target: grp.linear.isometry-determined-by-three-points
+proves: grp.linear.isometry-determined-by-three-points
+scope_review: reconciled
 references:
 - grp.linear.plane-isometry
 - grp.linear.right-angle-by-distance
@@ -38,3 +39,11 @@ annotations:
   - '[[grp.linear.plane-isometry]], [[grp.linear.right-angle-by-distance]].'
   packaging:
   - Contradiction in Steps 1 and 3; direct otherwise.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: interpret
+  reason: Identify each pair of distances preserved by the same map.
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: Compute the equation of the locus equidistant from two given points and show the three reference
+    points cannot lie on it.

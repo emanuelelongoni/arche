@@ -1,0 +1,30 @@
+id: grp.linear.determinant-laws
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $A,B\in M_n(F)$ with $n\ge1$. Define
+  $$\det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                    \prod_{j=1}^n a_{\sigma(j),j}.$$
+  Here the signs are viewed as elements of $F$. This determinant has the following properties.
+
+  - It is linear in each column and vanishes when two columns coincide. Also $\det I=1$ and $\det A^T=\det A$, so the same linearity and vanishing properties hold for rows.
+  - $\det(AB)=\det A\det B$, and $A$ is invertible exactly when $\det A\ne0$.
+  - If $A$ is block upper or lower triangular with square diagonal blocks $A_1,\dots,A_k$, then $\det A=\prod_{i=1}^k\det A_i$. For a triangular matrix this is the product of its diagonal entries.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 129
+  last: 132
+references: []
+annotations:
+  provenance:
+  - This supplies the elementary determinant facts assumed in the original treatments of the general linear
+    group, the special linear group and triangular matrices.
+relations:
+- relation: specialises
+  target: grp.linear.general-linear-group
+  reason: This develops the determinant criterion for invertibility stated in the general linear group definition.
+requires:
+- atom: grp.permutations.sign
+  capability: interpret
+  reason: Read the permutation signs in the alternating sum defining the determinant.

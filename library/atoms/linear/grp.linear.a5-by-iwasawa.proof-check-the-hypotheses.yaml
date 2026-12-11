@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Each of the four hypotheses of the criterion is a short computation with cycle types. Conjugation relabels the points of a cycle ([[grp.permutations.conjugation-relabels]]): $\sigma(a\,b)(c\,d)\sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$.
 
-  *Statement 1.* Let $a \ne b$ and $c \ne d$ in $X$. Some $\sigma \in S_5$ has $\sigma(a) = c$ and $\sigma(b) = d$. If $\sigma$ is odd, replace it by $\sigma\tau$, where $\tau$ is the transposition of two of the three points other than $a$ and $b$; then $\sigma\tau$ is even and still sends $a$ to $c$ and $b$ to $d$. So $A_5$ is $2$-transitive, and the action is primitive by statement 3 of [[grp.linear.normal-subgroups-of-primitive-groups]]. A permutation that fixes every point is $e$, so $K = \lbrace e \rbrace$.
+  *Statement 1.* Let $a \ne b$ and $c \ne d$ in $X$. Some $\sigma \in S_5$ has $\sigma(a) = c$ and $\sigma(b) = d$. If $\sigma$ is odd, replace it by $\sigma\tau$, where $\tau$ is the transposition of two of the three points other than $a$ and $b$; then $\sigma\tau$ is even and still sends $a$ to $c$ and $b$ to $d$. So $A_5$ is $2$-transitive, and the action is primitive by [[grp.linear.two-transitive-action-is-primitive]]. A permutation that fixes every point is $e$, so $K = \lbrace e \rbrace$.
 
   *Statement 2.* An even permutation fixing $5$ is an even permutation of $\lbrace 1, 2, 3, 4 \rbrace$, so the stabiliser is $A_4$. Each of the three non-identity elements of $V$ has square $e$, and the product of two of them, in either order, is the third; for instance $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$. So $V$ is an abelian subgroup. If $\sigma$ permutes $\lbrace 1, 2, 3, 4 \rbrace$, then $\sigma(a\,b)(c\,d)\sigma^{-1}$ is again a product of two disjoint transpositions on $\lbrace 1, 2, 3, 4 \rbrace$, and $V$ contains all three of those. So $V$ is normal in $A_4$.
 
@@ -41,10 +41,12 @@ cited_uses:
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.linear.iwasawa]], [[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.permutations.conjugation-relabels]],
     [[grp.permutations.an-generated-by-3-cycles]].'
-legacy_target: grp.linear.a5-by-iwasawa
+proves: grp.linear.a5-by-iwasawa
+scope_review: reconciled
 references:
 - grp.linear.iwasawa
 - grp.linear.normal-subgroups-of-primitive-groups
+- grp.linear.two-transitive-action-is-primitive
 - grp.permutations.a5-simple
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.conjugation-relabels
@@ -59,3 +61,23 @@ annotations:
   - 'Direct. Techniques: [[tech.iwasawa-criterion]], [[tech.reach-a-known-generating-set]] (statement
     3), [[tech.write-generators-as-commutators]] (statement 4). For two proofs of the same theorem by
     other ideas, counting class sizes and catching a $3$-cycle, see [[grp.permutations.a5-simple]].'
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Adjust the parity of a permutation of five points while preserving its values on two specified points.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: Obtain primitivity from the action on ordered pairs.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Identify conjugates of the four-group and of a double transposition from their moved points.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Generate the alternating group after expressing each three-cycle as a product of two double transpositions.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Put all double transpositions in the derived subgroup from one explicit commutator and its conjugates.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: Apply the criterion to the perfect group acting faithfully and primitively with an abelian normal
+    subgroup in a stabiliser.

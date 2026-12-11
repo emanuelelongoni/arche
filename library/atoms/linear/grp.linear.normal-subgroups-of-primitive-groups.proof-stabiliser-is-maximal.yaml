@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.linear.primitive-iff-maximal-stabiliser
   citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
     [[grp.actions.permutation-representation]].'
-legacy_target: grp.linear.normal-subgroups-of-primitive-groups
+proves: grp.linear.normal-primitive-action-dichotomy
+scope_review: reconciled
 references:
 - grp.actions.permutation-representation
 - grp.actions.stabilisers-conjugate
@@ -42,3 +43,13 @@ annotations:
     [[grp.actions.permutation-representation]].'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Use primitivity to make the point stabiliser maximal.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Make the product with the normal subgroup a subgroup above the stabiliser.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Use normality to put the normal subgroup in all point stabilisers when it is in one.

@@ -1,0 +1,21 @@
+id: grp.linear.heisenberg-power-formula
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity. For every $k\ge0$ and $(a,b,c)\in H(R)$,
+  $$(a,b,c)^k=(ka,kb,kc+\tbinom{k}{2}ab).$$
+  The coefficient $\binom{k}{2}$ is taken in $\mathbb Z$ before its action on $R$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 195
+  last: 200
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.heisenberg-over-prime-fields
+  reason: This isolates the general power formula from its specialisations over prime fields.
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: interpret
+  reason: Read the coordinates of a Heisenberg element and the multiplication of triples.

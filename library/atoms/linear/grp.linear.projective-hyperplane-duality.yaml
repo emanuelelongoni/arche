@@ -1,0 +1,19 @@
+id: grp.linear.projective-hyperplane-duality
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Every hyperplane of $F^n$ is the kernel of a nonzero row $f$, unique up to nonzero scalar. The bijection $\delta$ from hyperplanes to points of projective space defined by $\delta(\ker f)=\langle f^T\rangle$ satisfies $\delta(gH)=g^{-T}\delta(H)$ for every invertible $g$, where $g^{-T}=(g^{-1})^T$. The map $g\mapsto g^{-T}$ is an involutive automorphism of $GL_n(F)$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 200
+  last: 205
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.points-and-hyperplanes
+  reason: This isolates the inverse-transpose bijection from the further results on fixed sets and action isomorphism.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read matrices as invertible linear maps on the vector space, and rows as linear forms on it.

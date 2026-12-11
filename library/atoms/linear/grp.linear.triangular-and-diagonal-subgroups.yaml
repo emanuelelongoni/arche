@@ -1,0 +1,24 @@
+id: grp.linear.triangular-and-diagonal-subgroups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $n\ge1$. The invertible upper triangular, invertible lower triangular, upper unitriangular and invertible diagonal matrices form subgroups $B_n(F)$, $B_n^-(F)$, $U_n(F)$ and $T_n(F)$ of $GL_n(F)$. Their containments include $U_n(F)\le B_n(F)$ and $T_n(F)=B_n(F)\cap B_n^-(F)$.
+
+  For the standard flag $V_j=\langle e_1,\dots,e_j\rangle$ with $V_0=0$, a matrix $A$ is upper triangular exactly when $AV_j\subseteq V_j$ for every $j$, and upper unitriangular exactly when $(A-I)V_j\subseteq V_{j-1}$ for every $j\ge1$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 156
+  last: 163
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.triangular-and-diagonal-groups
+  reason: This proves the subgroup and flag claims attached to the definitions of the four matrix groups.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: interpret
+  reason: Read the definitions of the matrix sets and the standard flag.
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read the invertible matrices as invertible linear maps under composition.

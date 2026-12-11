@@ -1,0 +1,23 @@
+id: grp.linear.gl3-f2-acts-on-eight-sylow-subgroups
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The groups $GL_3(\mathbb F_2)$ and $PSL_2(\mathbb F_7)$ have order $168$. The eight subgroups of order $7$ of $GL_3(\mathbb F_2)$ can be labelled by $P^1(\mathbb F_7)$ so that conjugation by the matrices $T,M,W$ of the Fano model acts as $z\mapsto z+1$, $z\mapsto 2z$, and $z\mapsto-1/z$, respectively. This conjugation action is an isomorphism onto $PSL_2(\mathbb F_7)$ in its action on the line.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 252
+  last: 259
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f7-is-gl3-f2
+  reason: This keeps the realisation of the order-one-hundred-sixty-eight isomorphism by conjugation on the
+    eight subgroups of order seven.
+requires:
+- atom: grp.zoo.psl2-f7-fano-model
+  capability: interpret
+  reason: Identify the three displayed matrices used for this representation.
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the values of the matching Möbius transformations at all points of the line.

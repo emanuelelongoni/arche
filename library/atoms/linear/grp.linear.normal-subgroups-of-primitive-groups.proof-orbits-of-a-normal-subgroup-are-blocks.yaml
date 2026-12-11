@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.permutations.primitive-group
   citation: '[[grp.actions.orbits-partition]], [[grp.permutations.block]], [[grp.permutations.primitive-group]];
     normality of $N$ in the form $gN = Ng$.'
-legacy_target: grp.linear.normal-subgroups-of-primitive-groups
+proves: grp.linear.normal-subgroup-orbits-in-primitive-actions
+scope_review: reconciled
 references:
 - grp.actions.orbits-partition
 - grp.permutations.block
@@ -40,3 +41,10 @@ annotations:
     normality of $N$ in the form $gN = Ng$.'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Show the translate of a normal subgroup orbit is equal to it or disjoint from it.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: Make the orbit a block and force it to be either the whole set or a singleton.

@@ -1,0 +1,30 @@
+id: grp.linear.unitriangular-central-series-bounds
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $U=U_n(F)$ with $n\ge1$. For its superdiagonal filtration $U_{n,k}$,
+  $$[U_{n,i},U_{n,j}]\le U_{n,i+j}\quad(i,j\ge1),\qquad
+  \gamma_k(U)\le U_{n,k}\quad(k\ge1),\qquad
+  U_{n,n-r}\le Z_r(U)\quad(0\le r\le n-1).$$
+  The group $U$ is nilpotent of class exactly $n-1$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 173
+  last: 181
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.unitriangular-group
+  reason: This keeps the forward commutator containment, the two central series bounds and the exact nilpotency
+    class.
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: interpret
+  reason: Read the levels of the group by the vanishing superdiagonals.
+- atom: grp.nilpotent.lower-central-series
+  capability: interpret
+  reason: Read the recursive definition of the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: interpret
+  reason: Read the upper central series through commutator containment.

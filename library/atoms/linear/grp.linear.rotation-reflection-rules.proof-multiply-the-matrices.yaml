@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.linear.o2-rotations-and-reflections
   citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
     the addition formulas.'
-legacy_target: grp.linear.rotation-reflection-rules
+proves: grp.linear.rotation-reflection-rules
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.subgroup
@@ -41,3 +42,13 @@ annotations:
     the addition formulas.'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Use the two forms and their inverses to prove the group consequences of the three product identities.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Use multiplicativity to make the determinant a homomorphism with the rotation kernel.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Use closure and inverses to place the rotations as a subgroup of the isometries fixing the origin.

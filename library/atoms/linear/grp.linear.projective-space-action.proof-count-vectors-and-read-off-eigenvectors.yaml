@@ -7,13 +7,13 @@ body: |-
 
   *Idea.* Each statement is a statement about subspaces of $F^n$ read off from linear algebra: a point is a line through $0$, a fixed point is a line spanned by an eigenvector, and over $\mathbb{F}_q$ points are counted by counting non-zero vectors and dividing by $q - 1$.
 
-  *Statement 1.* If $\langle u \rangle \ne \langle v \rangle$ then $u, v$ are independent, so $\langle u, v \rangle$ has dimension $2$ and contains both points; a two-dimensional subspace containing both contains $\langle u, v \rangle$ and has the same dimension, so equals it. If $n = 3$ and $U \ne W$ are lines, then $U + W$ contains $U$ properly, so it has dimension $3$, and $\dim(U \cap W) = 2 + 2 - 3 = 1$: one point. An invertible matrix carries a subspace to a subspace of the same dimension, so lines go to lines and hyperplanes to hyperplanes. If $x \subseteq W$ then $gx \subseteq gW$; applying $g^{-1}$ gives the converse. So if points lie on a line $W$ their images lie on the line $gW$, and if the images lie on a line $W'$ the points lie on the line $g^{-1}W'$.
+  *Statement 1.* If $\langle u \rangle \ne \langle v \rangle$ then $u, v$ are independent, so $\langle u, v \rangle$ has dimension $2$ and contains both points; a two-dimensional subspace containing both contains $\langle u, v \rangle$ and has the same dimension, so equals it. If $n = 3$ and $U \ne W$ are lines, then $U + W$ contains $U$ properly, so it has dimension $3$. The surjective sum map $U\oplus W\to U+W$ has kernel $\{(x,-x):x\in U\cap W\}$, so rank–nullity gives $\dim(U\cap W)=2+2-3=1$. An invertible matrix carries a subspace to a subspace of the same dimension, so lines go to lines and hyperplanes to hyperplanes. If $x \subseteq W$ then $gx \subseteq gW$; applying $g^{-1}$ gives the converse. So if points lie on a line $W$ their images lie on the line $gW$, and if the images lie on a line $W'$ the points lie on the line $g^{-1}W'$.
 
   *Statement 2.* That only scalar matrices fix every point, and that $PGL_n(F)$ therefore acts faithfully, is [[grp.linear.kernel-on-lines]]. The restriction of a faithful action to the subgroup $PSL_n(F) = \pi(SL_n(F))$ is faithful. The elements of $SL_n(F)$ fixing every point are the scalar matrices in $SL_n(F)$, which form $Z(SL_n(F)) = \lbrace aI : a^n = 1 \rbrace$ by statement 2 of [[grp.linear.centre-of-gl]].
 
   *Statement 3.* $g \cdot \langle v \rangle = \langle v \rangle$ means $gv \in \langle v \rangle$, that is $gv = \lambda v$ for some $\lambda \in F$; and $\lambda \ne 0$ because $g$ is invertible and $v \ne 0$. So the fixed points are the points $\langle v \rangle$ with $v \in E_\lambda(g)$ for some $\lambda \in F^\ast$. If $v \ne 0$ lies in $E_\lambda(g)$ and in $E_\mu(g)$ then $\lambda v = gv = \mu v$, so $\lambda = \mu$.
 
-  *Statement 4.* A $k$-dimensional subspace of $\mathbb{F}_q^n$ has $q^k - 1$ non-zero vectors; each of its points contains $q - 1$ of them, and different points share none. That gives $(q^k - 1)/(q - 1)$ points; take $k = n$ for the whole space and $k = 2$ for a line. The number of lines is the number of two-dimensional subspaces, given by [[grp.linear.counting-subspaces]] with $k = 2$. By statement 1 of [[grp.linear.points-and-hyperplanes]] (whose proof does not use the present statement) the hyperplanes are in bijection with the points. Fix a point $x$. Each of the other $N - 1 = (q^n - q)/(q - 1)$ points lies on exactly one line through $x$, by statement 1, and each line through $x$ contains $q$ points other than $x$; so there are $(q^n - q)/(q(q - 1)) = (q^{n-1} - 1)/(q - 1)$ lines through $x$. The count of fixed points is statement 3 together with the count of points of each $E_\lambda(g)$. $\blacksquare$
+  *Statement 4.* A $k$-dimensional subspace of $\mathbb{F}_q^n$ has $q^k - 1$ non-zero vectors; each of its points contains $q - 1$ of them, and different points share none. That gives $(q^k - 1)/(q - 1)$ points; take $k = n$ for the whole space and $k = 2$ for a line. The number of lines is the number of two-dimensional subspaces, given by [[grp.linear.counting-subspaces]] with $k = 2$. By [[grp.linear.projective-hyperplane-duality]] the hyperplanes are in bijection with the points. Fix a point $x$. Each of the other $N - 1 = (q^n - q)/(q - 1)$ points lies on exactly one line through $x$, by statement 1, and each line through $x$ contains $q$ points other than $x$; so there are $(q^n - q)/(q(q - 1)) = (q^{n-1} - 1)/(q - 1)$ lines through $x$. The count of fixed points is statement 3 together with the count of points of each $E_\lambda(g)$. $\blacksquare$
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 217
@@ -31,15 +31,37 @@ cited_uses:
 - atom: grp.linear.psl-inside-pgl
   citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]], [[grp.linear.counting-subspaces]],
     [[grp.linear.psl-inside-pgl]].'
-legacy_target: grp.linear.projective-space-action
+proves: grp.linear.projective-space-incidence-and-counts
+scope_review: reconciled
 references:
 - grp.linear.centre-of-gl
 - grp.linear.counting-subspaces
 - grp.linear.kernel-on-lines
 - grp.linear.points-and-hyperplanes
+- grp.linear.projective-hyperplane-duality
 - grp.linear.psl-inside-pgl
 annotations:
   uses_note:
   - '[[grp.linear.kernel-on-lines]], [[grp.linear.centre-of-gl]], [[grp.linear.counting-subspaces]], [[grp.linear.psl-inside-pgl]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compute the dimension of the intersection of two projective lines in dimension three by the sum map
+    on their vector subspaces.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: Identify the scalar kernel and use the induced faithful action of the projective general linear group.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Read which scalar matrices belong to the special linear group.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: Restrict the projective general linear action to the embedded projective special linear group.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: Evaluate the finite-field formula for the number of two-dimensional subspaces.
+- atom: grp.linear.projective-hyperplane-duality
+  capability: apply
+  reason: Use the independent bijection between hyperplanes and points to compare their numbers.

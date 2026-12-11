@@ -1,0 +1,23 @@
+id: grp.linear.iwasawa-normal-subgroup-conclusion
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $G$ act primitively on $X$ with $|X|\ge2$ and kernel $K$. Let $A$ be an abelian normal subgroup of a point stabiliser $G_x$ whose conjugates by $G$ generate $G$. Every normal subgroup $N$ of $G$ satisfies either $N\le K$, or $G=NA$ and $G'\le N$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 234
+  last: 242
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.iwasawa
+  reason: This keeps the normal subgroup statement of Iwasawa's criterion without its separate perfect-group
+    conclusion.
+requires:
+- atom: grp.linear.normal-primitive-action-dichotomy
+  capability: interpret
+  reason: Read primitivity and its action kernel in the hypotheses.
+- atom: grp.solvable.derived-subgroup
+  capability: interpret
+  reason: Read the derived subgroup in the normal subgroup conclusion.

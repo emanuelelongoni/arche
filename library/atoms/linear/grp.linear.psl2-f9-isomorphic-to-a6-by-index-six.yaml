@@ -1,0 +1,23 @@
+id: grp.linear.psl2-f9-isomorphic-to-a6-by-index-six
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  $PSL_2(\mathbb F_9)$ has a subgroup isomorphic to $A_5$ of index $6$. Its action on the six left cosets of this subgroup identifies $PSL_2(\mathbb F_9)$ with the alternating group $A_6$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 266
+  last: 266
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f9-is-a6
+  reason: This keeps the degree-six representation obtained from the index-six icosahedral subgroup, without
+    a claim about the ten splittings.
+requires:
+- atom: grp.actions.coset-action
+  capability: interpret
+  reason: Read the permutation action on the left cosets of a subgroup.
+- atom: grp.linear.projective-groups
+  capability: interpret
+  reason: Read the projective special linear group as the scalar quotient in degree two.

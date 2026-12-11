@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.permutations.normal-subgroups-of-sn
   citation: '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
     [[grp.permutations.normal-subgroups-of-sn]].'
-legacy_target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+proves: grp.linear.s6-outer-automorphism-moves-stabiliser
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.linear.pgl2-sharply-three-transitive
@@ -42,3 +43,16 @@ annotations:
     [[grp.permutations.normal-subgroups-of-sn]].'
   packaging:
   - Statements 1 and 2 direct; the last step by contradiction.
+requires:
+- atom: grp.linear.psl2-f5-is-a5
+  capability: apply
+  reason: Identify the projective general linear group at five with the symmetric group of degree five.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The embedded subgroup acts transitively on the six projective points.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Realise the subgroup as the stabiliser of its identity coset.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: Every nontrivial normal subgroup of the symmetric group of degree six is too large to lie in the subgroup of order 120.

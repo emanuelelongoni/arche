@@ -11,7 +11,7 @@ body: |-
 
   *Step 2: the stabiliser $S$ of $\langle e_1 \rangle$ in $SL_n(F)$ moves every other point to $\langle e_2 \rangle$.* Let $\langle v \rangle \ne \langle e_1 \rangle$ and write $v = (v_1, v')$ with $v'$ the column of the last $n - 1$ coordinates; $v' \ne 0$, since otherwise $v \in \langle e_1 \rangle$. Use the block notation of [[grp.linear.point-stabiliser-structure]]. First bring $v'$ to a multiple $c\,e'_1$ of the first basis vector of $F^{n-1}$, with $c \ne 0$. If $n = 2$, $v' = (c)$ already. If $n \ge 3$, Step 1 in $F^{n-1}$ gives $A \in SL_{n-1}(F)$ with $Av' = c\,e'_1$, and the block matrix with $a = 1$, $u = 0$ and this $A$ lies in $S$ and sends $v$ to $(v_1, c, 0, \dots, 0)$. Next, the matrix $q_u$ with $u = (-v_1/c, 0, \dots, 0)$ lies in $S$ and sends $(v_1, c, 0, \dots, 0)$ to $(v_1 - v_1, c, 0, \dots, 0) = c\,e_2$. So some $s \in S$ has $s \cdot \langle v \rangle = \langle e_2 \rangle$.
 
-  *Step 3.* Let $(x_1, x_2)$ be an ordered pair of distinct points. By Step 1 some $h \in SL_n(F)$ has $h \cdot x_1 = \langle e_1 \rangle$; then $h \cdot x_2 \ne \langle e_1 \rangle$, and by Step 2 some $s \in S$ has $sh \cdot x_2 = \langle e_2 \rangle$, while $sh \cdot x_1 = s \cdot \langle e_1 \rangle = \langle e_1 \rangle$. So $g_1 = sh$ carries $(x_1, x_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$. Likewise some $g_2 \in SL_n(F)$ carries $(y_1, y_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$, and $g_2^{-1} g_1$ carries $(x_1, x_2)$ to $(y_1, y_2)$. $\blacksquare$
+  *Step 3.* Let $(x_1, x_2)$ be an ordered pair of distinct points. By Step 1 some $h \in SL_n(F)$ has $h \cdot x_1 = \langle e_1 \rangle$; then $h \cdot x_2 \ne \langle e_1 \rangle$, and by Step 2 some $s \in S$ has $sh \cdot x_2 = \langle e_2 \rangle$, while $sh \cdot x_1 = s \cdot \langle e_1 \rangle = \langle e_1 \rangle$. So $g_1 = sh$ carries $(x_1, x_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$. Likewise some $g_2 \in SL_n(F)$ carries $(y_1, y_2)$ to $(\langle e_1 \rangle, \langle e_2 \rangle)$, and $g_2^{-1} g_1$ carries $(x_1, x_2)$ to $(y_1,y_2)$. The larger linear group and both projective groups have the same transitivity because their actions include those of the special linear matrices. By [[grp.linear.two-transitive-action-is-primitive]], all four actions are primitive.
 source:
   path: lessons/groups/linear/07-projective-space.md
   first: 247
@@ -23,9 +23,11 @@ cited_uses:
 - atom: grp.permutations.k-transitive-by-stabilisers
   citation: '[[grp.linear.point-stabiliser-structure]] (statement 1, for the shape of the matrices of
     $S$), [[grp.permutations.k-transitive-by-stabilisers]] (Step 3 is its case $k = 2$, proved inline).'
-legacy_target: grp.linear.sl-two-transitive-on-points
+proves: grp.linear.sl-two-transitive-on-points
+scope_review: reconciled
 references:
 - grp.linear.point-stabiliser-structure
+- grp.linear.two-transitive-action-is-primitive
 - grp.permutations.k-transitive-by-stabilisers
 annotations:
   uses_note:
@@ -33,3 +35,14 @@ annotations:
     (Step 3 is its case $k = 2$, proved inline).'
   packaging:
   - Direct; Step 2 calls Step 1 in dimension $n - 1$.
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Keep each elementary coordinate operation in the special linear group.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Use the lower-right block and the subgroup of row additions to move the remaining point inside the
+    stabiliser.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: Conclude primitivity for the four groups once two-transitivity is established.

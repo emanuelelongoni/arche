@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.linear.unipotent-matrix
   citation: '[[grp.linear.unipotent-matrix]], [[grp.foundations.order-of-element]]; the binomial theorem
     for commuting matrices.'
-legacy_target: grp.linear.orders-of-unipotent-matrices
+proves: grp.linear.orders-of-unipotent-matrices
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.linear.unipotent-matrix
@@ -44,3 +45,10 @@ annotations:
     matrices.'
   packaging:
   - Direct, with an induction on $k$ in part 1; part 3 by contradiction.
+requires:
+- atom: grp.linear.unipotent-matrix
+  capability: apply
+  reason: Use the dimension bound on the nilpotent part and the fact that unitriangular matrices are unipotent.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Convert the first vanishing prime-power matrix power into the order of the matrix.

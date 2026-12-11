@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
     2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
     degree $2$ over a field has at most two roots.'
-legacy_target: grp.linear.sl-perfect
+proves: grp.linear.sl-perfect
+scope_review: reconciled
 references:
 - grp.linear.elementary-matrix-relations
 - grp.linear.false-sl2-always-perfect
@@ -52,3 +53,26 @@ annotations:
     over a field has at most two roots.'
   packaging:
   - Direct, by cases on $n$ and on the size of $F$.
+requires:
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Reduce containment in a derived subgroup to the elementary transvection generators.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Use commutators in three indices or with a diagonal matrix to construct every required generator.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Check that the rescaling matrix in the two-dimensional special linear argument has determinant one.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Make the derived subgroup of the general linear group land in the kernel of the determinant.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Use the minimality of the derived subgroup among normal subgroups with abelian quotient.
+- atom: grp.linear.false-sl2-always-perfect
+  capability: apply
+  reason: Use the explicit exceptional derived subgroups of indices two and three.
+- atom: grp.linear.false-derived-subgroup-of-gl2-f2.witness
+  capability: apply
+  reason: Identify the remaining general linear exception using the coincidence of the two matrix groups over
+    the field of two elements.

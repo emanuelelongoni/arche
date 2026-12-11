@@ -1,0 +1,22 @@
+id: grp.linear.rotation-and-reflection-composition-identities
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  For rotations $\mathrm{Rot}$ and reflections $\mathrm{Ref}$ in the plane with centre or line through the origin,
+  $$\mathrm{Rot}(a)\mathrm{Rot}(b)=\mathrm{Rot}(a+b),\qquad
+  \mathrm{Ref}(p)\mathrm{Ref}(q)=\mathrm{Rot}(2(p-q)),\qquad
+  \mathrm{Ref}(p)\mathrm{Rot}(t)\mathrm{Ref}(p)=\mathrm{Rot}(-t).$$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 142
+  last: 145
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.rotation-reflection-rules
+  reason: This keeps the three composition identities proved with complex coordinates.
+requires:
+- atom: grp.linear.plane-isometry
+  capability: interpret
+  reason: Read rotations and reflections as the displayed real linear maps of the Euclidean plane.

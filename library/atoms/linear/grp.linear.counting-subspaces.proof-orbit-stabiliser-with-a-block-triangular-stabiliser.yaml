@@ -19,7 +19,9 @@ body: |-
 
   By [[grp.actions.orbit-stabiliser-finite-count]] the number of $k$-dimensional subspaces is $|G| / |G_{V_k}|$, which is the last expression in the statement. To see that it equals the product, write each order in the second form of [[grp.linear.order-of-gl]]. The powers of $q$ cancel, because $\tfrac{k(k-1)}{2} + \tfrac{(n-k)(n-k-1)}{2} + k(n-k) = \tfrac{n(n-1)}{2}$, and what is left is
 
-  $$\frac{\prod_{i=1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1) \prod_{i=1}^{n-k} (q^i - 1)} = \frac{\prod_{i=n-k+1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1)} = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1} . \qquad \blacksquare$$
+  $$\frac{\prod_{i=1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1) \prod_{i=1}^{n-k} (q^i - 1)} = \frac{\prod_{i=n-k+1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1)} = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1} . $$
+
+  Factoring $q^i$ out of each of the numerator and denominator factors in $N_q(n,k)/N_q(k,k)$ gives the same product. At $k=1$ it is $(q^n-1)/(q-1)$. $\blacksquare$
 source:
   path: lessons/groups/linear/02-order-of-gl.md
   first: 287
@@ -34,7 +36,8 @@ cited_uses:
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.regular-action-on-bases]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]],
     and the determinant of a block triangular matrix.'
-legacy_target: grp.linear.counting-subspaces
+proves: grp.linear.counting-subspaces
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.order-of-gl
@@ -45,3 +48,19 @@ annotations:
     and the determinant of a block triangular matrix.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Use transitivity on subspaces to reduce the count to one orbit.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Test invertibility of a block triangular matrix by its two diagonal blocks.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Divide the group order by the stabiliser order to count subspaces.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Expand the general linear group orders and compare the resulting expression with both product formulas.
+- atom: grp.linear.count-independent-tuples
+  capability: apply
+  reason: Identify the quotient of the two independent-tuple counts with the same product.

@@ -1,0 +1,24 @@
+id: grp.linear.normal-primitive-action-dichotomy
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $G$ act primitively on $X$ with $|X|\ge2$ and kernel $K$. Every normal subgroup $N$ of $G$ is contained in $K$ or acts transitively on $X$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 221
+  last: 221
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.normal-subgroups-of-primitive-groups
+  reason: This isolates the dichotomy for primitive actions without the separate formula for normal subgroup
+    orbits.
+requires:
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: interpret
+  reason: Read the definition of a primitive action and its allowed blocks.
+- atom: grp.actions.stabiliser
+  capability: interpret
+  reason: Read the kernel as the subgroup that fixes every point, and the stabiliser as the subgroup fixing
+    one point.

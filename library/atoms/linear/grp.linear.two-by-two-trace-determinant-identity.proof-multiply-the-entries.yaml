@@ -1,0 +1,20 @@
+id: grp.linear.two-by-two-trace-determinant-identity.proof-multiply-the-entries
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  Write the rows of $A$ as $(a,b)$ and $(c,d)$. The diagonal entries of $A^2$ are $a^2+bc$ and $cb+d^2$, and the off-diagonal entries are $(a+d)b$ and $(a+d)c$. Hence $A^2-(a+d)A$ is diagonal with both diagonal entries $bc-ad$, so adding $\det A\,I$ gives zero.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 397
+  last: 399
+references: []
+proves: grp.linear.two-by-two-trace-determinant-identity
+scope_review: reconciled
+annotations:
+  provenance:
+  - New entrywise proof of the identity cited in the source.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: interpret
+  reason: Read matrix multiplication as composition of the coordinate maps.

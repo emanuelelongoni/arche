@@ -1,0 +1,27 @@
+id: grp.linear.psl2-f7-acts-on-quotient-of-subset-space
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  Let $\Omega=P^1(\mathbb F_7)$, $R=\{1,2,4\}$, and $B_j=\{\infty\}\cup(R+j)$ for $j\in\mathbb F_7$. The sixteen subsets consisting of $\varnothing$, $\Omega$, the $B_j$ and their complements form a $PSL_2(\mathbb F_7)$-invariant vector space $\mathcal C$ under symmetric difference. The induced action on $U=\mathcal C/\{\varnothing,\Omega\}$ gives an isomorphism $PSL_2(\mathbb F_7)\to GL(U)\cong GL_3(\mathbb F_2)$ of groups of order $168$. In the basis given by the classes of $B_0,B_1,B_2$, the images of $z\mapsto z+1$ and $z\mapsto-1/z$ are
+  $$
+  \begin{pmatrix}0&0&1\\1&0&0\\0&1&1\end{pmatrix},\qquad
+  \begin{pmatrix}1&1&0\\0&1&0\\0&1&1\end{pmatrix}.
+  $$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 252
+  last: 263
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.psl2-f7-is-gl3-f2
+  reason: This keeps the representation obtained from the subset space and the two generator matrices computed
+    in its basis.
+requires:
+- atom: grp.linear.projective-line-action
+  capability: interpret
+  reason: Read the maps acting on subsets of the eight points of the projective line.
+- atom: grp.order.basis-exists
+  capability: interpret
+  reason: Read a chosen basis and its coordinates in the quotient of a vector subspace.

@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.linear.regular-action-on-bases
   citation: '[[grp.linear.borel-subgroup]], [[grp.linear.regular-action-on-bases]], [[grp.actions.stabilisers-conjugate]],
     [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.linear.flag-action
+proves: grp.linear.flag-action
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
@@ -53,3 +54,22 @@ annotations:
     [[grp.actions.transitive-is-coset-action]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Use a basis adapted to the flag as the columns of the desired invertible matrix.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Rescale one column to fix the determinant without changing the flag.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: Identify the stabiliser of the standard flag and compute its order.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugate that stabiliser to get the stabiliser of every other flag.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Identify the flags with the cosets of the stabiliser as sets with a group action.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Divide the general linear group order by the Borel order to evaluate the index.

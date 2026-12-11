@@ -72,7 +72,8 @@ cited_uses:
 - atom: grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
   citation: '[[grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]] (the six relations), [[grp.linear.psl-simple]],
     [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
-legacy_target: grp.linear.psl2-f7-is-gl3-f2
+proves: grp.linear.gl3-f2-acts-on-eight-sylow-subgroups
+scope_review: reconciled
 references:
 - grp.linear.psl-simple
 - grp.linear.psl2-two-transitive
@@ -86,3 +87,25 @@ annotations:
     [[grp.sylow.simple-168-first-facts]], [[grp.sylow.conjugacy]], [[grp.linear.psl2-two-transitive]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Use the equality of general and projective special linear groups over the field of two elements to
+    get a simple source group.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: Compare the orders of the source and target groups.
+- atom: grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+  capability: apply
+  reason: Use the six checked relations on the three specific matrices without assuming the isomorphism.
+- atom: grp.sylow.simple-168-first-facts
+  capability: apply
+  reason: Get the number and normaliser order of the Sylow seven-subgroups and exclude the proper index of
+    the generated subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Show the eight labelled subgroups form all Sylow seven-subgroups once their orbit is confirmed.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: Identify the three resulting permutations of the line as elements of the special linear projective
+    group by their determinants.

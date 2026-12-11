@@ -1,0 +1,23 @@
+id: grp.linear.linear-over-f3-different-from-symmetric-models
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  The group $SL_2(\mathbb F_3)$ has exactly one element of order $2$, namely $-I$, whereas $S_4$ has nine. Thus they are not isomorphic. The matrix $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ has order $8$ in $GL_2(\mathbb F_3)$, and $S_4\times C_2$ contains no element of order $8$. Thus those two groups are not isomorphic either.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 275
+  last: 280
+references: []
+relations:
+- relation: specialises
+  target: grp.linear.sl2-f3-structure
+  reason: This records the invariant comparisons in the proof without the separate quaternion decomposition
+    or projective quotient identifications.
+requires:
+- atom: grp.linear.special-linear-group
+  capability: interpret
+  reason: Read the special linear group as the determinant-one subgroup.
+- atom: grp.permutations.order-from-cycle-type
+  capability: interpret
+  reason: Read orders of permutations and compare groups by orders of their elements.

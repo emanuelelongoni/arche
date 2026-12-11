@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]];
     from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
     A = I$ is invertible.'
-legacy_target: grp.linear.o2-rotations-and-reflections
+proves: grp.linear.o2-rotations-and-reflections
+scope_review: reconciled
 references:
 - grp.linear.isometry-determined-by-three-points
 - grp.linear.right-angle-by-distance
@@ -43,3 +44,13 @@ annotations:
     A = I$ is invertible.'
   packaging:
   - Direct, with a split into two cases by the sign of $s(e_2)$ relative to $u_2$.
+requires:
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: Show the images of the two standard basis vectors are perpendicular unit vectors.
+- atom: grp.linear.isometry-determined-by-three-points
+  capability: apply
+  reason: Identify a given isometry with the rotation or reflection agreeing at the origin and the basis points.
+- atom: grp.linear.positive-definite-inner-product
+  capability: apply
+  reason: Use the dot products of the columns to verify that the two proposed types of matrices are isometries.

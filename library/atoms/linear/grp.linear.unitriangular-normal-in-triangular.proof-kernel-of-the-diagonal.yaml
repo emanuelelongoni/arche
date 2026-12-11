@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.products.internal-semidirect-product
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.internal-semidirect-product]];
     the determinant of a triangular matrix.'
-legacy_target: grp.linear.unitriangular-normal-in-triangular
+proves: grp.linear.triangular-group-splits-over-diagonal
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.homomorphism
@@ -43,3 +44,19 @@ annotations:
     the determinant of a triangular matrix.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: interpret
+  reason: Identify the three subgroups used in the diagonal map and its splitting.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Show that the diagonal entries of an invertible upper triangular matrix are all nonzero.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Deduce normality of the unitriangular group as the diagonal kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the full product of multiplicative groups.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Deduce the internal product from the normal kernel, disjoint section and factorisation.

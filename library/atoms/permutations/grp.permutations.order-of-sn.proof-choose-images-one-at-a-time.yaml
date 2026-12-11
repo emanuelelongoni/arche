@@ -25,3 +25,8 @@ annotations:
   packaging:
   - 'Direct: a count by successive choices.'
 proves: grp.permutations.order-of-sn
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Identify permutations with bijections, so successive images must be distinct
+    and any complete list works.

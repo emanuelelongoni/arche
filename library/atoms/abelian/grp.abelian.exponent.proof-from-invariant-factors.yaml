@@ -38,3 +38,8 @@ annotations:
   packaging:
   - Direct.
 proves: grp.abelian.exponent-finite
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Use the divisibility chain in a cyclic decomposition to identify a common
+    exponent attained in the last factor.

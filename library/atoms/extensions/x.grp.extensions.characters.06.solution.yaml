@@ -7,7 +7,7 @@ body: |-
 
   This solution uses fact 1 of [[grp.extensions.character-table-facts]]: the number of irreducible characters is the number of conjugacy classes. (Exercise 14 proves that fact.)
 
-  Let $G$ have exactly two irreducible characters, and let $n = |G|$. Then $G$ has exactly two conjugacy classes. One is $\lbrace e \rbrace$, so the other is $G \setminus \lbrace e \rbrace$, with $n - 1$ elements, and $n \ge 2$. The size of a conjugacy class is the index of a centraliser, so it divides $n$ ([[grp.actions.class-size-is-centraliser-index]]). Hence $n - 1$ divides $n$, and therefore divides $n - (n - 1) = 1$. So $n = 2$.
+  Let $G$ have exactly two irreducible characters, and let $n = |G|$. Then $G$ has exactly two conjugacy classes. One is $\lbrace e \rbrace$, so the other is $G \setminus \lbrace e \rbrace$, with $n - 1$ elements, and $n \ge 2$. The size of a conjugacy class is the index of a centraliser, so it divides $n$ ([[grp.actions.class-size-finite-order]]). Hence $n - 1$ divides $n$, and therefore divides $n - (n - 1) = 1$. So $n = 2$.
 
   Conversely the group of order $2$ has two irreducible characters, the trivial one and the one with value $-1$ at the generator.
 source:
@@ -20,7 +20,7 @@ techniques:
   citation: '[[tech.orbit-sizes-divide-the-order]].'
 references:
 - grp.actions.class-equation
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.extensions.character-table-facts
 - grp.pgroups.centre-nontrivial
 - tech.orbit-sizes-divide-the-order

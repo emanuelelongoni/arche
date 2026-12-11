@@ -9,7 +9,7 @@ body: |-
 
   First, $Z(G)$ is trivial. Its order divides $21$. It is not $21$, since $G$ is not abelian. It is not $3$ or $7$: then $G/Z(G)$ would have prime order $7$ or $3$, hence be cyclic, and $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $Z(G) = \lbrace e \rbrace$, and $\lbrace e \rbrace$ is the only class of size $1$.
 
-  Every other class has size $[G : C_G(x)]$ ([[grp.actions.class-size-is-centraliser-index]]), a divisor of $21$ greater than $1$. It is not $21$, because the class of $e$ is separate. So each other class has size $3$ or $7$, and if there are $a$ classes of size $3$ and $b$ of size $7$, then $1 + 3a + 7b = 21$, that is, $3a + 7b = 20$. Trying $b = 0, 1, 2$: $3a = 20$, $13$, $6$, and only $b = 2$, $a = 2$ works ($b \ge 3$ is too large). So the class equation is $21 = 1 + 3 + 3 + 7 + 7$, with $5$ classes.
+  Every other class has size $[G : C_G(x)]$ ([[grp.actions.class-size-finite-order]]), a divisor of $21$ greater than $1$. It is not $21$, because the class of $e$ is separate. So each other class has size $3$ or $7$, and if there are $a$ classes of size $3$ and $b$ of size $7$, then $1 + 3a + 7b = 21$, that is, $3a + 7b = 20$. Trying $b = 0, 1, 2$: $3a = 20$, $13$, $6$, and only $b = 2$, $a = 2$ works ($b \ge 3$ is too large). So the class equation is $21 = 1 + 3 + 3 + 7 + 7$, with $5$ classes.
 
   Such a group exists: the maps $x \mapsto ux + v$ of $\mathbb{Z}/7$ with $u \in \lbrace 1, 2, 4 \rbrace$ and $v \in \mathbb{Z}/7$ ([[grp.zoo.c7-c3]]).
 source:
@@ -22,7 +22,7 @@ techniques:
   citation: '[[tech.orbit-sizes-divide-the-order]].'
 references:
 - grp.actions.class-equation
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.few-classes
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.centre-nontrivial

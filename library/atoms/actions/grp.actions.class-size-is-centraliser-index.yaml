@@ -11,12 +11,13 @@ body: |-
 
   $$|\mathrm{cl}(a)| = [G : C_G(a)] .$$
 
-  If $G$ is finite, $|\mathrm{cl}(a)| = |G| / |C_G(a)|$, which divides $|G|$. Nothing is assumed about $G$ for the first two statements: for an infinite group they hold as statements about sets and cardinals.
+  The class is finite exactly when $C_G(a)$ has finite index in $G$. For the quotient-of-orders formula when $G$ is finite, see [[grp.actions.class-size-finite-order]].
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 167
   last: 177
-references: []
+references:
+- grp.actions.class-size-finite-order
 requires:
 - atom: grp.cosets.centraliser
   capability: read
@@ -34,9 +35,8 @@ relations:
 - relation: equivalent-to
   target: grp.cosets.class-size-is-index
   reason: The same theorem under another name. Both give the bijection from the left cosets of the centraliser
-    onto the class for every group, the equality of cardinals |cl(a)| = [G:C_G(a)] for every group,
-    and the formula |G| / |C_G(a)| for finite G only; the chain of equivalences stated here says that
-    the bijection stated there is well defined and injective.
+    onto the class, the equality of cardinals |cl(a)| = [G:C_G(a)], and the finite-index criterion.
+    The chain of equivalences makes explicit why the same rule is well defined and injective.
 - relation: specialises
   target: grp.actions.orbit-stabiliser-bijection
   reason: It is the orbit–stabiliser bijection for the conjugation action of G on itself, where the orbit
@@ -44,6 +44,6 @@ relations:
 lean:
   path: lean/Arche/Lessons/Cosets/ClassSize.lean
   declaration: Arche.Lessons.Cosets.ClassSize.classSizeByOrbitStabiliser
-  scope: Formalises the orbit–stabiliser construction, its formula on representatives and the equivalences
-    for equal conjugates and equal cosets. The cardinal and finite-index equivalences hold for every group,
-    and the quotient-of-orders and divisibility formulas assume a finite group.
+  scope: Formalises the orbit–stabiliser construction, the formula on representatives and the equivalences
+    for equal conjugates and equal cosets. The cardinal equality and the finite-index criterion
+    hold for every group.

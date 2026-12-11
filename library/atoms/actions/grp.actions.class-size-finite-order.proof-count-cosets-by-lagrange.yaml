@@ -1,0 +1,29 @@
+id: grp.actions.class-size-finite-order.proof-count-cosets-by-lagrange
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  In a finite group $G$, the class of $a$ has $[G:C_G(a)]$ elements by [[grp.actions.class-size-is-centraliser-index]]. Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G| = [G:C_G(a)]\,|C_G(a)|$, so $|G| = |\mathrm{cl}(a)|\,|C_G(a)|$. Divide by $|C_G(a)|$, which is positive because the centraliser contains the identity. The product identity also shows that $|\mathrm{cl}(a)|$ divides $|G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 266
+  last: 266
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: 'If $G$ is finite, Lagrange''s theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$.'
+proves: grp.actions.class-size-finite-order
+scope_review: reconciled
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.lagrange
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: Identifies the cardinality of the class with the index of its centraliser.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Counts G as the index times the order of the centraliser.
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange
+  scope: Deduces the finite group product, quotient and divisibility from the direct coset bijection and Lagrange's formula.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (a) $3$, $4$ and $5$. (b) $60 = 1 + 15 + 20 + 12 + 12$. (c) As stated.
 
-  (a) First find the centralisers in $S_5$. By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the class of $(1\,2\,3)$ in $S_5$ is the set of $3$-cycles, of which there are $\binom{5}{3} \times 2 = 20$; the class of $(1\,2)(3\,4)$ has $15$ elements (choose the fixed point in $5$ ways, then split the other four into two pairs in $3$ ways); the class of $(1\,2\,3\,4\,5)$ is the set of $5$-cycles, of which there are $4! = 24$. So the centralisers in $S_5$ have orders $120/20 = 6$, $120/15 = 8$ and $120/24 = 5$ ([[grp.actions.class-size-is-centraliser-index]]). For each $x \in A_5$, $C_{A_5}(x) = C_{S_5}(x) \cap A_5$, the even elements of $C_{S_5}(x)$.
+  (a) First find the centralisers in $S_5$. By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the class of $(1\,2\,3)$ in $S_5$ is the set of $3$-cycles, of which there are $\binom{5}{3} \times 2 = 20$; the class of $(1\,2)(3\,4)$ has $15$ elements (choose the fixed point in $5$ ways, then split the other four into two pairs in $3$ ways); the class of $(1\,2\,3\,4\,5)$ is the set of $5$-cycles, of which there are $4! = 24$. So the centralisers in $S_5$ have orders $120/20 = 6$, $120/15 = 8$ and $120/24 = 5$ ([[grp.actions.class-size-finite-order]]). For each $x \in A_5$, $C_{A_5}(x) = C_{S_5}(x) \cap A_5$, the even elements of $C_{S_5}(x)$.
 
   - $x = (1\,2\,3)$. The six elements $(1\,2\,3)^i (4\,5)^j$, $0 \le i \le 2$, $0 \le j \le 1$, are distinct and commute with $x$ (the factors are powers of $x$ or disjoint from it), so they are the whole centraliser in $S_5$. The even ones are those with $j = 0$: $e, (1\,2\,3), (1\,3\,2)$. Order $3$.
   - $x = (1\,2)(3\,4)$. The centraliser in $S_5$ has order $8$ and contains the odd permutation $(1\,2)$. The even elements of a subgroup containing an odd permutation form a subgroup of index $2$ in it (the kernel of the sign map restricted to it), so there are $4$ ([[grp.permutations.sign]]). The four even permutations $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ commute with $x$, because they form the abelian group $V_4$, which contains $x$; so they are the four. Order $4$.
@@ -29,7 +29,7 @@ techniques:
 - atom: tech.build-normal-subgroups-from-classes
   citation: '[[tech.build-normal-subgroups-from-classes]].'
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.normal-subgroup-is-union-of-classes
 - grp.permutations.a5-simple
 - grp.permutations.class-splitting-in-an

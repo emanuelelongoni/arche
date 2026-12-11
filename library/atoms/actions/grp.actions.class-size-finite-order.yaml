@@ -1,0 +1,37 @@
+id: grp.actions.class-size-finite-order
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Corollary (class size in a finite group).** Let $G$ be a finite group and $a \in G$. Write $\mathrm{cl}(a)$ for the conjugacy class of $a$ and $C_G(a)$ for its centraliser. Then
+
+  $$|G| = |\mathrm{cl}(a)|\,|C_G(a)| \qquad\text{and}\qquad
+  |\mathrm{cl}(a)| = [G:C_G(a)] = \frac{|G|}{|C_G(a)|}.$$
+
+  In particular $|\mathrm{cl}(a)|$ divides $|G|$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 176
+  last: 176
+references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The class of a is the set whose size occurs in both formulas.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup C_G(a) appears through its order and its index in G.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index in the middle equality counts the left cosets of C_G(a).
+relations:
+- relation: specialises
+  target: grp.actions.class-size-is-centraliser-index
+  reason: For finite G the cardinal equality is an equality of natural numbers and the centraliser index is the quotient of orders.
+- relation: specialises
+  target: grp.cosets.class-size-is-index
+  reason: For finite G the size given by the coset bijection is the quotient of the group order by the centraliser order.
+lean:
+  path: lean/Arche/Lessons/Cosets/ClassSize.lean
+  declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange
+  scope: For finite G, proves the centraliser index equality, product identity, quotient formula and divisibility.

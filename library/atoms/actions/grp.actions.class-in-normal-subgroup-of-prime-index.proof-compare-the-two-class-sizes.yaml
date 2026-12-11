@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* $|\mathrm{cl}_G(x)| = |G|/|C_G(x)|$ and $|\mathrm{cl}_H(x)| = |H|/|C_H(x)|$, and $|G| = p|H|$. So the whole question is whether $|C_G(x)|$ is $p\,|C_H(x)|$ or $|C_H(x)|$.
 
-  Let $G$ be finite and write $C = C_G(x)$. Either some element of $C$ lies outside $H$, or $C \subseteq H$; exactly one of the two holds, and they are the hypotheses of (a) and of (b). By the finite orbit–stabiliser formula for conjugation and Lagrange’s theorem,
+  Let $G$ be finite and write $C = C_G(x)$. Either some element of $C$ lies outside $H$, or $C \subseteq H$; exactly one of the two holds, and they are the hypotheses of (a) and of (b). Apply [[grp.actions.class-size-finite-order]] in $G$ and $H$. Since $[G:H]=p$, Lagrange’s theorem gives $|G|=p\,|H|$. Thus
 
   $$|\mathrm{cl}_G(x)| = \frac{|G|}{|C|} = \frac{p\,|H|}{|C|}, \qquad |\mathrm{cl}_H(x)| = \frac{|H|}{|C_H(x)|} . \qquad (\ast)$$
 
@@ -40,7 +40,7 @@ cited_uses:
 proves: grp.actions.class-in-finite-normal-subgroup-of-prime-index
 scope_review: reconciled
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.normal-subgroup-orbits-equal-size
 - grp.cosets.lagrange
 - grp.cosets.permutable-subgroups

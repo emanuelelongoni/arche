@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (a) $24 = 1 + 3 + 6 + 6 + 8$. The classes are those of $e$, of $(1\,2)(3\,4)$, of $(1\,2)$, of $(1\,2\,3\,4)$ and of $(1\,2\,3)$, with centralisers of orders $24, 8, 4, 4, 3$. (b) $\lbrace e \rbrace$, $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, $A_4$ and $S_4$.
 
-  (a) Two permutations are conjugate in $S_4$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so there is one class for each cycle type. Counting: products of two disjoint transpositions, $3$ (the ways to split four points into two pairs); transpositions, $\binom{4}{2} = 6$; $4$-cycles, $3! = 6$ (fix the entry $1$ first and order the other three); $3$-cycles, $4 \times 2 = 8$ (choose the fixed point, then one of two cyclic orders). With $e$ that is $1 + 3 + 6 + 6 + 8 = 24$. The centre is $\lbrace e \rbrace$, the only class of size $1$. The centraliser orders are $24$ divided by the class sizes ([[grp.actions.class-size-is-centraliser-index]]).
+  (a) Two permutations are conjugate in $S_4$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so there is one class for each cycle type. Counting: products of two disjoint transpositions, $3$ (the ways to split four points into two pairs); transpositions, $\binom{4}{2} = 6$; $4$-cycles, $3! = 6$ (fix the entry $1$ first and order the other three); $3$-cycles, $4 \times 2 = 8$ (choose the fixed point, then one of two cyclic orders). With $e$ that is $1 + 3 + 6 + 6 + 8 = 24$. The centre is $\lbrace e \rbrace$, the only class of size $1$. The centraliser orders are $24$ divided by the class sizes ([[grp.actions.class-size-finite-order]]).
 
   (b) A normal subgroup is a union of classes including $\lbrace e \rbrace$ ([[grp.actions.normal-subgroup-is-union-of-classes]]), and its order divides $24$ ([[grp.cosets.lagrange]]). The sums $1 + $ (a sub-collection of $3, 6, 6, 8$) are
 
@@ -23,7 +23,7 @@ techniques:
 - atom: tech.build-normal-subgroups-from-classes
   citation: '[[tech.build-normal-subgroups-from-classes]].'
 references:
-- grp.actions.class-size-is-centraliser-index
+- grp.actions.class-size-finite-order
 - grp.actions.normal-subgroup-is-union-of-classes
 - grp.cosets.lagrange
 - grp.permutations.conjugacy-is-cycle-type

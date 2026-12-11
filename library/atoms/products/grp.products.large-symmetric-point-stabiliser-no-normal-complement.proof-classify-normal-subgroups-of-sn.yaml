@@ -1,0 +1,28 @@
+id: grp.products.large-symmetric-point-stabiliser-no-normal-complement.proof-classify-normal-subgroups-of-sn
+kind: proof
+cluster: products
+status: draft
+body: A point stabiliser has index n, so a normal complement would have order n. For
+  n ≥ 5 the only normal subgroups are the identity, the alternating group and the
+  full symmetric group. Their orders are 1, n!/2 and n!. Since (n−1)! ≥ 24, all three
+  differ from n.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 528
+  last: 543
+proves: grp.products.large-symmetric-point-stabiliser-no-normal-complement
+scope_review: reconciled
+references:
+- grp.products.finite-product-set-two-of-three
+- grp.permutations.normal-subgroups-of-sn
+- grp.permutations.order-of-sn
+requires:
+- atom: grp.products.finite-product-set-two-of-three
+  capability: apply
+  reason: A complement must have order equal to the index of the stabiliser.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: List the only three candidates for the normal complement.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Compare their orders with the index of a point stabiliser.

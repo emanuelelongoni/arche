@@ -52,11 +52,38 @@ references:
 - grp.zoo.a4-normal-subgroups
 - grp.zoo.q8-subgroup-lattice
 annotations:
-  prerequisite_gap:
-  - The proof for S_n in degree at least five requires simplicity of A_n. The prerequisite grp.permutations.an-simple is pending.
   uses_note:
   - '[[grp.series.indecomposability-criteria]]; [[grp.permutations.normal-subgroups-of-s4]]; [[grp.permutations.an-simple]]
     (planned, not yet written as a unit); [[grp.permutations.centre-of-sn]]; [[grp.zoo.q8-subgroup-lattice]];
     [[grp.zoo.a4-normal-subgroups]].'
   packaging:
   - Direct, case by case.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Embed a normal subgroup with trivial intersection into the quotient of order
+    two.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity forces every normal subgroup of the alternating group in degree
+    at least five to be trivial or the whole group.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Exclude a normal subgroup of order two since its nonidentity element would
+    be central.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: Identify the normal Klein four subgroup contained in every nontrivial normal
+    subgroup of the symmetric group of degree four.
+- atom: grp.series.indecomposability-criteria
+  capability: apply
+  reason: A common nontrivial subgroup of all nontrivial normal subgroups rules out
+    a direct decomposition.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Read the least nontrivial normal subgroup from the complete list in degree
+    four.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The central involution belongs to every nontrivial subgroup of the quaternion
+    group.

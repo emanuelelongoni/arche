@@ -39,11 +39,24 @@ references:
 - grp.permutations.an-simple
 - grp.permutations.centre-of-sn
 annotations:
-  prerequisite_gap:
-  - Uses simplicity of A_n in degree at least five to constrain the intersection with any maximal normal subgroup.
-  - The prerequisite grp.permutations.an-simple is pending.
   uses_note:
   - '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
     [[grp.homs.maximal-normal-subgroup]].'
   packaging:
   - Case analysis on $M \cap A_n$; the second case is ruled out by contradiction.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Normality of the alternating group ensures its intersection with the proposed
+    maximal subgroup is normal.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Identify the first descent in a composition series by its simple quotient.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity forces every normal subgroup of the alternating group in degree
+    at least five to be trivial or the whole group.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Exclude a normal subgroup of order two since its nonidentity element would
+    be central.

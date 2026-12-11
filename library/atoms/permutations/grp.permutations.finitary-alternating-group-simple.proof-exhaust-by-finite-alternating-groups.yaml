@@ -2,37 +2,80 @@ id: grp.permutations.finitary-alternating-group-simple.proof-exhaust-by-finite-a
 kind: proof
 cluster: permutations
 status: draft
-body: |-
-  **Proof that $\operatorname{FAlt}(X)$ is simple for infinite $X$: exhaust by finite alternating groups.**
+body: '**Proof that $\operatorname{FAlt}(X)$ is simple for infinite $X$: exhaust by finite alternating
+  groups.**
 
-  *Idea.* Two elements of $\operatorname{FAlt}(X)$ move only finitely many points between them, so both lie in the alternating group $\operatorname{Alt}_Y$ of one finite set $Y$. If $Y$ has at least five points, $\operatorname{Alt}_Y$ is simple, and a normal subgroup that contains one non-identity element of it contains all of it.
 
-  Notation is that of [[grp.permutations.finitary-alternating-group]]: $\operatorname{Alt}_Y$ is the set of even permutations of $X$ with support in the finite set $Y$.
+  *Idea.* Two elements of $\operatorname{FAlt}(X)$ move only finitely many points between them, so both
+  lie in the alternating group $\operatorname{Alt}_Y$ of one finite set $Y$. If $Y$ has at least five
+  points, $\operatorname{Alt}_Y$ is simple, and a normal subgroup that contains one non-identity element
+  of it contains all of it.
 
-  *The group is infinite, so not trivial.* Since $X$ is infinite, choose two points $a \ne b$ and infinitely many further points $c_1, c_2, \dots$, all different. The $3$-cycles $(a \, b \, c_i)$ are even finitary permutations ([[grp.permutations.finitary-sign]], part 4), and they are different for different $i$, because $(a \, b \, c_i)$ maps $b$ to $c_i$. So $\operatorname{FAlt}(X)$ is infinite.
 
-  *Set-up.* Let $N$ be a normal subgroup of $\operatorname{FAlt}(X)$ with $N \ne \lbrace e \rbrace$, and fix $x \in N$ with $x \ne e$. Let $y \in \operatorname{FAlt}(X)$ be arbitrary. The aim is $y \in N$.
+  Notation is that of [[grp.permutations.finitary-alternating-group]]: $\operatorname{Alt}_Y$ is the set
+  of even permutations of $X$ with support in the finite set $Y$.
+
+
+  *Infinitude.* Fix two distinct points a,b. As c ranges over their infinite complement, the three-cycles
+  (a b c) are even, have finite support, and have distinct values at b. Thus the group is infinite.
+
+
+  *Set-up.* Let $N$ be a normal subgroup of $\operatorname{FAlt}(X)$ with $N \ne \lbrace e \rbrace$, and
+  fix $x \in N$ with $x \ne e$. Let $y \in \operatorname{FAlt}(X)$ be arbitrary. The aim is $y \in N$.
+
 
   *Step 1: the choice of the finite set.* Choose a finite set $Y \subseteq X$ with
 
-  $$\operatorname{supp}(x) \cup \operatorname{supp}(y) \subseteq Y \qquad \text{and} \qquad |Y| \ge 5 .$$
 
-  This is possible: $\operatorname{supp}(x) \cup \operatorname{supp}(y)$ is finite, and if it has fewer than five points, add points of $X$ outside it until there are five. Here $X$ must have at least five points, which holds because $X$ is infinite.
-
-  Each of the three conditions on $Y$ is used once below. $Y \supseteq \operatorname{supp}(x)$ puts $x$ in $\operatorname{Alt}_Y$. $Y \supseteq \operatorname{supp}(y)$ puts $y$ in $\operatorname{Alt}_Y$. $|Y| \ge 5$ makes $\operatorname{Alt}_Y$ simple. The set $Y$ depends on $y$. No single finite $Y$ serves for every $y$, because $\operatorname{Alt}_Y$ is finite and $\operatorname{FAlt}(X)$ is not.
-
-  *Step 2: $N \cap \operatorname{Alt}_Y$ is a non-trivial normal subgroup of $\operatorname{Alt}_Y$.* It is a subgroup, as an intersection of two subgroups. Let $h \in \operatorname{Alt}_Y$ and $u \in N \cap \operatorname{Alt}_Y$. Then $h u h^{-1} \in N$, because $h \in \operatorname{FAlt}(X)$ and $N$ is normal in $\operatorname{FAlt}(X)$; and $h u h^{-1} \in \operatorname{Alt}_Y$, because $\operatorname{Alt}_Y$ is a subgroup containing $h$ and $u$. So $N \cap \operatorname{Alt}_Y$ is normal in $\operatorname{Alt}_Y$. It contains $x$: $x \in N$, $x$ is even, and $\operatorname{supp}(x) \subseteq Y$. Since $x \ne e$, it is not trivial.
-
-  *Step 3: $\operatorname{Alt}_Y$ is simple.* Let $m = |Y| \ge 5$. Then $\operatorname{Alt}_Y \cong A_m$ ([[grp.permutations.finitary-sign]], part 5), and $A_m$ is simple ([[grp.permutations.an-simple]]). An isomorphism carries normal subgroups to normal subgroups, so $\operatorname{Alt}_Y$ is simple ([[grp.homs.simple-group]]).
-
-  *Step 4: conclusion.* By Steps 2 and 3, $N \cap \operatorname{Alt}_Y = \operatorname{Alt}_Y$. Since $y \in \operatorname{Alt}_Y$, $y \in N$.
-
-  As $y$ was arbitrary, $N = \operatorname{FAlt}(X)$. So the only normal subgroups of the non-trivial group $\operatorname{FAlt}(X)$ are $\lbrace e \rbrace$ and $\operatorname{FAlt}(X)$: it is simple. $\blacksquare$
+  $$\operatorname{supp}(x) \cup \operatorname{supp}(y) \subseteq Y \qquad \text{and} \qquad |Y| \ge 5
+  .$$
 
 
-  *Where infinitude is used.* In two places. In the first paragraph, to find infinitely many different elements. In Step 1, to enlarge the union of the two supports to a set of five points; this needs only $|X| \ge 5$. Steps 2 to 4 hold for any set $X$. So for a finite $X$ with at least five points the proof still runs, with $Y = X$ allowed for every $y$, and it reduces to the finite theorem, on which it rests.
+  This is possible: $\operatorname{supp}(x) \cup \operatorname{supp}(y)$ is finite, and if it has fewer
+  than five points, add points of $X$ outside it until there are five. Here $X$ must have at least five
+  points, which holds because $X$ is infinite.
 
-  *Why five points and not fewer.* Take $x = (1\,2)(3\,4)$ and $y = (1\,2\,3)$. The union of the supports is $Y_0 = \lbrace 1, 2, 3, 4 \rbrace$, and $\operatorname{Alt}_{Y_0} \cong A_4$ is not simple: its normal subgroup $V$ contains $x$ and not $y$ ([[grp.permutations.a4-not-simple]]). So $Y_0$ does not capture $y$. With a fifth point, $Y = \lbrace 1, \dots, 5 \rbrace$, the group $\operatorname{Alt}_Y \cong A_5$ is simple and the argument goes through.
+
+  Each of the three conditions on $Y$ is used once below. $Y \supseteq \operatorname{supp}(x)$ puts $x$
+  in $\operatorname{Alt}_Y$. $Y \supseteq \operatorname{supp}(y)$ puts $y$ in $\operatorname{Alt}_Y$.
+  $|Y| \ge 5$ makes $\operatorname{Alt}_Y$ simple. The set $Y$ depends on $y$. No single finite $Y$ serves
+  for every $y$, because $\operatorname{Alt}_Y$ is finite and $\operatorname{FAlt}(X)$ is not.
+
+
+  *Step 2: $N \cap \operatorname{Alt}_Y$ is a non-trivial normal subgroup of $\operatorname{Alt}_Y$.*
+  It is a subgroup, as an intersection of two subgroups. Let $h \in \operatorname{Alt}_Y$ and $u \in N
+  \cap \operatorname{Alt}_Y$. Then $h u h^{-1} \in N$, because $h \in \operatorname{FAlt}(X)$ and $N$
+  is normal in $\operatorname{FAlt}(X)$; and $h u h^{-1} \in \operatorname{Alt}_Y$, because $\operatorname{Alt}_Y$
+  is a subgroup containing $h$ and $u$. So $N \cap \operatorname{Alt}_Y$ is normal in $\operatorname{Alt}_Y$.
+  It contains $x$: $x \in N$, $x$ is even, and $\operatorname{supp}(x) \subseteq Y$. Since $x \ne e$,
+  it is not trivial.
+
+
+  *Step 3: $\operatorname{Alt}_Y$ is simple.* Let $m = |Y| \ge 5$. Then $\operatorname{Alt}_Y \cong A_m$
+  ([[grp.permutations.finitary-sign]], part 5), and $A_m$ is simple ([[grp.permutations.an-simple]]).
+  An isomorphism carries normal subgroups to normal subgroups, so $\operatorname{Alt}_Y$ is simple ([[grp.homs.simple-group]]).
+
+
+  *Step 4: conclusion.* By Steps 2 and 3, $N \cap \operatorname{Alt}_Y = \operatorname{Alt}_Y$. Since
+  $y \in \operatorname{Alt}_Y$, $y \in N$.
+
+
+  As $y$ was arbitrary, $N = \operatorname{FAlt}(X)$. So the only normal subgroups of the non-trivial
+  group $\operatorname{FAlt}(X)$ are $\lbrace e \rbrace$ and $\operatorname{FAlt}(X)$: it is simple. $\blacksquare$
+
+
+
+  *Where infinitude is used.* In two places. In the first paragraph, to find infinitely many different
+  elements. In Step 1, to enlarge the union of the two supports to a set of five points; this needs only
+  $|X| \ge 5$. Steps 2 to 4 hold for any set $X$. So for a finite $X$ with at least five points the proof
+  still runs, with $Y = X$ allowed for every $y$, and it reduces to the finite theorem, on which it rests.
+
+
+  *Why five points and not fewer.* Take $x = (1\,2)(3\,4)$ and $y = (1\,2\,3)$. The union of the supports
+  is $Y_0 = \lbrace 1, 2, 3, 4 \rbrace$, and $\operatorname{Alt}_{Y_0} \cong A_4$ is not simple: its normal
+  subgroup $V$ contains $x$ and not $y$ ([[grp.permutations.a4-not-simple]]). So $Y_0$ does not capture
+  $y$. With a fifth point, $Y = \lbrace 1, \dots, 5 \rbrace$, the group $\operatorname{Alt}_Y \cong A_5$
+  is simple and the argument goes through.'
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 580

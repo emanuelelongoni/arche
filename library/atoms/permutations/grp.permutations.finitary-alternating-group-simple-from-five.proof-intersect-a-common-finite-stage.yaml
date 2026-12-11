@@ -1,0 +1,24 @@
+id: grp.permutations.finitary-alternating-group-simple-from-five.proof-intersect-a-common-finite-stage
+kind: proof
+cluster: permutations
+status: draft
+body: A three-cycle gives a nonidentity member. Let a nontrivial normal subgroup N contain a nonidentity
+  permutation x, and let y be any even finitary permutation. Take the union of their finite supports and
+  five chosen points. On that finite set the even permutations form a simple alternating group A embedded
+  by extension by the identity. The intersection N∩A is normal in A and contains x, so it equals A. In
+  particular y belongs to N. Thus N is the whole group.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references: []
+requires:
+- atom: grp.permutations.finitary-alternating-group
+  capability: apply
+  reason: The two elements can be viewed in the alternating group on one finite set.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity of the finite stage of degree at least five forces the nontrivial normal intersection
+    to be the entire stage.
+proves: grp.permutations.finitary-alternating-group-simple-from-five
+scope_review: reconciled

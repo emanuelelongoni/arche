@@ -10,3 +10,14 @@ source:
   last: 102
 references:
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Finite and infinite order specify respectively whether a least positive identity exponent exists.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The criterion ranges over arbitrary integer exponents, including negative values.
+relations:
+- relation: illuminates
+  target: grp.foundations.order-of-element
+  reason: It identifies all identity exponents from the least positive one, or from the absence of one.

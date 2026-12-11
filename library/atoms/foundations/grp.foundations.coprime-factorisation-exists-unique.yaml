@@ -1,0 +1,28 @@
+id: grp.foundations.coprime-factorisation-exists-unique
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $g$ have order $mn$, where $m,n\ge1$ and $\gcd(m,n)=1$. There is exactly one ordered pair of commuting elements $x,y$ of orders $m,n$ with $g=xy$. Both belong to $\langle g\rangle$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 159
+  last: 169
+references:
+- grp.foundations.order-of-element
+- grp.foundations.powers-form-a-subgroup
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The uniqueness quantifier ranges over ordered commuting pairs.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The factor orders are specified separately.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The identified factors are powers of the element whose order is mn.
+relations:
+- relation: specialises
+  target: grp.foundations.coprime-factorisation
+  reason: This gives existence and uniqueness of the two factors, with membership in the cyclic subgroup,
+    before identifying the Bézout exponents.

@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.foundations.totient
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]], [[grp.foundations.totient]],
     [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
-legacy_target: grp.foundations.generators-of-cyclic
+proves: grp.foundations.generators-of-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.generating-set
 - grp.foundations.order-of-cyclic-group
@@ -49,3 +50,20 @@ annotations:
     [[grp.foundations.generating-set]]; for part 2 [[grp.foundations.order-of-power-infinite]] and [[grp.foundations.powers-of-a-power]].'
   packaging:
   - Direct; a chain of equivalences, then a count. The two parts are proved separately.
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the generators in a finite cyclic group as the elements whose order equals the group
+    order.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of every power from the exponent’s gcd with the group order.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Count the permitted representatives coprime to the group order.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: Classify the powers that generate the same subgroup as an infinite-order element.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: Identify the generating singletons with the individual generators.

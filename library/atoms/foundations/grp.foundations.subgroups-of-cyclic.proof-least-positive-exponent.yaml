@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
     [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
     with remainder.'
-legacy_target: grp.foundations.subgroups-of-cyclic
+proves: grp.foundations.subgroups-of-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.order-of-cyclic-group
@@ -63,3 +64,22 @@ annotations:
     with remainder.'
   packaging:
   - Direct; the key step is a contradiction with the least choice of $m$.
+requires:
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Place every power of the least positive member inside the subgroup and use that these powers
+    form a subgroup.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Turn division with remainder into a product of an arbitrary subgroup member and a power of the
+    chosen generator.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of the chosen generator and of the proposed subgroup of prescribed order.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Read subgroup size from the order of its generator.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Identify the unique subgroup of a given divisor order with the solutions of the corresponding
+    power equation.

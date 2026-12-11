@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.foundations.subgroups-of-z
   citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.generated-by-commuting]], [[grp.foundations.subgroup-tests]],
     [[grp.foundations.subgroups-of-z]].'
-legacy_target: grp.foundations.q-not-finitely-generated
+proves: grp.foundations.q-not-finitely-generated
+scope_review: reconciled
 references:
 - grp.foundations.generated-by-commuting
 - grp.foundations.generated-subgroup
@@ -50,3 +51,16 @@ annotations:
     [[grp.foundations.subgroups-of-z]].'
   packaging:
   - Part 1 direct; part 2 by contradiction.
+requires:
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Write the generated subgroup of rationals as integer linear combinations of its chosen generators.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Verify that the integer numerators at a fixed denominator form a subgroup under subtraction.
+- atom: grp.foundations.subgroups-of-z-classification
+  capability: apply
+  reason: Identify the numerator subgroup with the multiples of a single integer.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Express a rational cyclic subgroup as all integer multiples of its generator.

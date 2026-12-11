@@ -10,3 +10,15 @@ source:
   last: 147
 references:
 - grp.foundations.involution
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The premise asks for an element whose order is exactly two.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Evenness is a property of the cardinality of the finite group.
+relations:
+- relation: specialises
+  target: grp.foundations.even-order-has-involution
+  reason: This singles out the direction from the presence of an involution to the parity of the group
+    order.

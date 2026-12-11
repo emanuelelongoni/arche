@@ -11,7 +11,7 @@ body: |-
 
   $$g^k \text{ generates } G \iff g^1 = g^{ku} \text{ for some integer } u . \qquad (\ast)$$
 
-  *Finite order.* Let $|g| = n$. By part 1 of [[grp.foundations.distinct-powers]], $g^1 = g^{ku}$ if and only if $n$ divides $ku - 1$, that is, $ku + nv = 1$ for some integer $v$. Integers $u, v$ with $ku + nv = 1$ exist if and only if $\gcd(k, n) = 1$: if they exist, every common divisor of $k$ and $n$ divides $ku + nv = 1$; if $\gcd(k, n) = 1$, Bézout's identity for integers supplies them. So $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$, and then $(g^k)^u = g$ for the $u$ found. Part 1 of [[grp.foundations.distinct-powers]] also says that $e, g, \dots, g^{n-1}$ are $n$ different elements and that every power of $g$ is one of them, so the generators are listed once each by the exponents $0 \le k \le n - 1$ coprime to $n$, and there are $\varphi(n)$ of them by count 1 of [[grp.foundations.totient]]. The statement about one-element generating sets follows as in Proof A.
+  *Finite order.* Let $|g| = n$. By part 1 of [[grp.foundations.distinct-powers]], $g^1 = g^{ku}$ if and only if $n$ divides $ku - 1$, that is, $ku + nv = 1$ for some integer $v$. Integers $u, v$ with $ku + nv = 1$ exist if and only if $\gcd(k, n) = 1$: if they exist, every common divisor of $k$ and $n$ divides $ku + nv = 1$; if $\gcd(k, n) = 1$, Bézout's identity for integers supplies them. So $g^k$ generates $G$ if and only if $\gcd(k, n) = 1$, and then $(g^k)^u = g$ for the $u$ found. Part 1 of [[grp.foundations.distinct-powers]] also says that $e, g, \dots, g^{n-1}$ are $n$ different elements and that every power of $g$ is one of them, so the generators are listed once each by the exponents $0 \le k \le n - 1$ coprime to $n$, and there are $\varphi(n)$ of them by count 1 of [[grp.foundations.totient]]. An element generates exactly when its singleton does, so the count also applies to singleton generating sets.
 
   *Infinite order.* By part 2 of [[grp.foundations.distinct-powers]], $g^1 = g^{ku}$ if and only if $ku = 1$. The only integers with $ku = 1$ are $k = u = 1$ and $k = u = -1$. So by $(\ast)$ the generators are $g$ and $g^{-1}$, and they differ because $g$ has infinite order. $\blacksquare$
 source:
@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.totient
   citation: '[[grp.foundations.generated-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.totient]], and Bézout''s identity for integers.'
-legacy_target: grp.foundations.generators-of-cyclic
+proves: grp.foundations.generators-of-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.generated-subgroup
@@ -43,3 +44,20 @@ annotations:
     [[grp.foundations.totient]], and Bézout''s identity for integers.'
   packaging:
   - Direct; one criterion $(\ast)$, then two cases of arithmetic.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use minimality to recognise a power as a generator exactly when its subgroup contains the original
+    generator.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine the nested powers into the product ku of the two integer exponents.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Turn equality of powers into congruence in the finite case and equality in the infinite case.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Count the exponents coprime to the finite order.
+- atom: grp.foundations.generating-set
+  capability: apply
+  reason: Match the generators with the corresponding singleton sets.

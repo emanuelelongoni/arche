@@ -10,3 +10,12 @@ source:
   last: 228
 references:
 - grp.foundations.subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The subgroups inherit the additive operation of the integers.
+relations:
+- relation: specialises
+  target: grp.foundations.subgroups-of-z
+  reason: The classification for an arbitrary subgroup is separated from checking which sets of multiples
+    are themselves subgroups.

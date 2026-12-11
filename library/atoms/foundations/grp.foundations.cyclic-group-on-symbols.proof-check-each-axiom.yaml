@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
 - atom: grp.foundations.integer-powers
   citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
-legacy_target: grp.foundations.cyclic-group-on-symbols
+proves: grp.foundations.cyclic-group-on-symbols
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.integer-powers
@@ -42,3 +43,10 @@ annotations:
   - '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
   packaging:
   - Direct; parts 2 and 4 are inductions on $k \ge 0$, with negative $k$ reduced to positive.
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Verify associativity, the identity and the inverse rule for each symbol multiplication.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use positive recursion and inverse powers to match actual group powers to symbol labels.

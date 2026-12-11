@@ -10,3 +10,15 @@ source:
   last: 126
 references:
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The formula compares the finite order of g with the order of its power.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The exponent k may be negative or zero.
+relations:
+- relation: specialises
+  target: grp.foundations.order-of-power
+  reason: The finite-order hypothesis selects the gcd formula from the statement that also treats infinite
+    order.

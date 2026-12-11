@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A subgroup of order $d$ is cyclic, so all its elements satisfy $x^d = e$. The whole group has only $\gcd(d, n)$ such elements, at most $d$. A set of $d$ elements inside a set of at most $d$ elements fills it.
 
-  Let $g$ have order $n$, write $S_d = \lbrace x \in G : x^d = e \rbrace$ for each $d \ge 1$, and take part 1 as proved.
+  Let $g$ have order $n$, write $S_d = \lbrace x \in G : x^d = e \rbrace$ for each $d \ge 1$, and use [[grp.foundations.subgroups-of-cyclic-are-cyclic]] to obtain a generator for each subgroup.
 
   *Every subgroup is trapped.* Let $H \le G$ and $d = |H|$. By part 1, $H = \langle h \rangle$ for some $h$, and $|h| = |H| = d$ ([[grp.foundations.order-of-cyclic-group]]). Each element of $H$ is $h^i$ for some $i$, and $(h^i)^d = (h^d)^i = e$ by the laws of exponents. So $H \subseteq S_d$.
 
@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.roots-of-identity-among-powers
   citation: Part 1 (by Proof A or Proof B), [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.roots-of-identity-among-powers]].
-legacy_target: grp.foundations.subgroups-of-cyclic
+proves: grp.foundations.finite-cyclic-subgroups-by-order
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.order-of-cyclic-group
@@ -44,3 +45,19 @@ relations:
   target: grp.foundations.cyclic-by-counting
   reason: Both turn the bound 'x^d = e has at most d solutions' into a statement about subgroups; Proof
     C uses it to show a subgroup of order d is unique, the counting criterion to show the group is cyclic.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Choose a single generator for an arbitrary subgroup of the finite cyclic group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the size of the subgroup with the order of its generator.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Show that every power of the subgroup generator satisfies the required identity equation.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Count and describe the solutions in the whole cyclic group.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Identify the subgroup with the common solution set by comparing their sizes.

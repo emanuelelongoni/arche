@@ -10,3 +10,15 @@ source:
   last: 149
 references:
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Cyclic subgroups of powers denote all their integer powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The greatest common divisor is formed with the finite order n of g.
+relations:
+- relation: specialises
+  target: grp.foundations.powers-of-a-power
+  reason: This takes the subgroup equality and cardinality from part 1, which supplies the other comparisons
+    in that theorem.

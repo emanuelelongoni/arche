@@ -1,0 +1,23 @@
+id: grp.foundations.order-of-commuting-product-bounds
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $a,b$ be commuting elements of finite orders $m,n$. Put $L=\operatorname{lcm}(m,n)$ and $d=\gcd(m,n)$. Then $ab$ has finite order, and $L/d$ divides $|ab|$ while $|ab|$ divides $L$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 147
+  last: 158
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The multiplication relation is an explicit hypothesis.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The bounds compare the order of the product with the gcd and lcm of the factor orders.
+relations:
+- relation: specialises
+  target: grp.foundations.order-of-commuting-product
+  reason: These are the bounds using only the two factor orders, before the refinement using common powers.

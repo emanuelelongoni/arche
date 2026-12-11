@@ -15,7 +15,7 @@ body: |-
   - If $g, h \in C$ then $(gh)x = g(hx) = g(xh) = (gx)h = (xg)h = x(gh)$, using associativity, $hx = xh$ and $gx = xg$. So $gh \in C$.
   - If $g \in C$, multiply both sides of $gx = xg$ by $g^{-1}$ on the left and on the right: $g^{-1}(gx)g^{-1} = g^{-1}(xg)g^{-1}$, which simplifies to $x g^{-1} = g^{-1} x$. So $g^{-1} \in C$.
 
-  By hypothesis $S \subseteq C$. By part 1, $\langle S \rangle \le C$: every element of $\langle S \rangle$ commutes with $x$.
+  These checks make $C$ a subgroup by [[grp.foundations.subgroup-tests]]. By hypothesis $S\subseteq C$. By part 1, $\langle S \rangle \le C$: every element of $\langle S \rangle$ commutes with $x$.
 
   *Part 3.* Let $t \in T$. Every element of $S$ commutes with $t$, so by part 2 every element of $\langle S \rangle$ commutes with $t$. Now fix $y \in \langle S \rangle$. We have just shown that $y$ commutes with every $t \in T$; by part 2, applied to $y$ and the set $T$, $y$ commutes with every element of $\langle T \rangle$. The last sentence is the case $T = \lbrace x \rbrace$ with $\langle S \rangle = G$. $\blacksquare$
 source:
@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
 - atom: grp.foundations.subgroup-tests
   citation: '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
-legacy_target: grp.foundations.check-on-generators
+proves: grp.foundations.check-on-generators
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.subgroup-tests
@@ -36,3 +37,11 @@ annotations:
   - '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Put the generated subgroup inside every subgroup containing the generators.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Verify that the elements commuting with a fixed x form a subgroup by checking the identity,
+    products and inverses.

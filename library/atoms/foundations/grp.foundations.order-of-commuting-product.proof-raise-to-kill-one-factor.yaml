@@ -7,11 +7,11 @@ body: |-
 
   *Idea.* The same computation as Proof B above. Without coprimality, "$m$ divides $kn$" no longer gives "$m$ divides $k$", only "$m / d$ divides $k$".
 
-  Here $a, b$ commute, $|a| = m$, $|b| = n$, $L = \operatorname{lcm}(m, n)$ and $d = \gcd(m, n)$; there is no hypothesis on $d$. The identity $(\ast)$ still holds, since it needs only $ab = ba$.
+  Here $a, b$ commute, $|a| = m$, $|b| = n$, $L = \operatorname{lcm}(m, n)$ and $d = \gcd(m, n)$; there is no hypothesis on $d$. The commuting product law gives $(ab)^j=a^j b^j$ for every integer $j$.
 
-  *Part 1.* Both $m$ and $n$ divide $L$, so $a^L = e$ and $b^L = e$, and $(ab)^L = a^L b^L = e$ by $(\ast)$. So $ab$ has finite order, and its order divides $L$ ([[grp.foundations.order-of-element]]).
+  *Part 1.* Both $m$ and $n$ divide $L$, so $a^L = e$ and $b^L = e$, and $(ab)^L=a^L b^L=e$. So $ab$ has finite order, and its order divides $L$ ([[grp.foundations.order-of-element]]).
 
-  *Part 2.* Write $m = d m_1$ and $n = d n_1$. Then $\gcd(m_1, n_1) = 1$: if a prime $p$ divided both, $dp$ would be a common divisor of $m$ and $n$ larger than $d$. Let $k$ be an integer with $(ab)^k = e$. As in Proof B above, $e = (ab)^{kn} = a^{kn} b^{kn} = a^{kn}$, so $m$ divides $kn$, that is, $d m_1$ divides $k d n_1$. Cancelling $d$, $m_1$ divides $k n_1$, and by Euclid's lemma $m_1$ divides $k$. By symmetry $n_1$ divides $k$. Since $\gcd(m_1, n_1) = 1$, the product $m_1 n_1$ divides $k$. Now $m_1 n_1 = mn / d^2 = L / d$, because $mn = dL$. Taking $k = |ab|$: $L/d$ divides $|ab|$. $\blacksquare$
+  *Part 2.* Write $m = d m_1$ and $n = d n_1$. Then $\gcd(m_1, n_1) = 1$: if a prime $p$ divided both, $dp$ would be a common divisor of $m$ and $n$ larger than $d$. Let $k$ be an integer with $(ab)^k = e$. Raising the identity $(ab)^k=e$ to the power $n$ gives $e=(ab)^{kn} = a^{kn} b^{kn} = a^{kn}$, so $m$ divides $kn$, that is, $d m_1$ divides $k d n_1$. Cancelling $d$, $m_1$ divides $k n_1$, and by Euclid's lemma $m_1$ divides $k$. By symmetry $n_1$ divides $k$. Since $\gcd(m_1, n_1) = 1$, the product $m_1 n_1$ divides $k$. Now $m_1 n_1 = mn / d^2 = L / d$, because $mn = dL$. Taking $k = |ab|$: $L/d$ divides $|ab|$. $\blacksquare$
 source:
   path: lessons/groups/foundations/13-coprime-orders.md
   first: 282
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
     Euclid''s lemma, the fact that coprime divisors multiply, and $\gcd(m, n) \operatorname{lcm}(m, n)
     = mn$.'
-legacy_target: grp.foundations.order-of-commuting-product
+proves: grp.foundations.order-of-commuting-product-bounds
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.laws-of-exponents
@@ -41,3 +42,10 @@ annotations:
     = mn$.'
   packaging:
   - Direct. This proof does not reach parts 3 and 4.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Split powers of the commuting product and cancel one factor by raising to its order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Read the resulting identity powers as divisibility constraints on k and bound the order by L.

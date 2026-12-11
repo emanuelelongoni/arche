@@ -1,0 +1,28 @@
+id: grp.foundations.isomorphism-preserves-element-orders
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  If $f:G\to H$ is a group isomorphism, then $x$ and $f(x)$ have the same finite order or both have infinite order. For each fixed finite order, and for infinite order, $f$ restricts to a bijection of elements of that order.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 148
+  last: 157
+references:
+- grp.foundations.isomorphic-groups
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The map between the groups is a bijection preserving products.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The preserved value is the finite or infinite order of an element.
+relations:
+- relation: specialises
+  target: grp.foundations.isomorphism-preserves-order
+  reason: This isolates part 2 about element orders from preservation of products, powers and cyclicity.
+- relation: equivalent-to
+  target: grp.homs.isomorphism-preserves-element-orders
+  reason: Both statements match finite and infinite element orders under a bijection, which also restricts
+    to each order class.

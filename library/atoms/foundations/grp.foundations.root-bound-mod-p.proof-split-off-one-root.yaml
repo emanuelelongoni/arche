@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.foundations.eg-residues-under-addition
   citation: Arithmetic of residue classes ([[grp.foundations.eg-residues-under-addition]]) and Euclid's
     lemma for a prime.
-legacy_target: grp.foundations.root-bound-mod-p
+proves: grp.foundations.root-bound-mod-p
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - tech.polynomial-root-bound
@@ -43,3 +44,7 @@ annotations:
     for a prime.
   packaging:
   - Induction on the degree. The technique that the rest of the lesson builds on it is [[tech.polynomial-root-bound]].
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Interpret equality and multiplication of classes modulo p when counting roots as residue classes.

@@ -11,3 +11,15 @@ source:
 references:
 - grp.foundations.subgroup
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The conclusion uses the inherited group structure on H.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis requires a finite order in the ambient group for each member.
+relations:
+- relation: generalises
+  target: grp.foundations.finite-subgroup-test
+  reason: For a multiplicatively closed finite nonempty subset every element has finite order, so the
+    broader hypothesis covers the finite test.

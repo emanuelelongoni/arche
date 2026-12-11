@@ -11,7 +11,7 @@ body: |-
 
   Now let $n \ge 5$ and let $N$ be a normal subgroup of $S_n$.
 
-  *The intersection step.* The intersection $N \cap A_n$ of two normal subgroups of $S_n$ is a normal subgroup of $S_n$ ([[grp.cosets.normal-intersection-and-product]]). It is contained in $A_n$, and it is normal in $A_n$, because conjugation by an element of $A_n$ is in particular conjugation by an element of $S_n$. Since $A_n$ is simple ([[grp.permutations.an-simple]]), $N \cap A_n = A_n$ or $N \cap A_n = \lbrace e \rbrace$.
+  *The intersection step.* The intersection $N \cap A_n$ is a subgroup of $A_n$. Conjugation by an element of $A_n$ preserves both $N$, by its normality in $S_n$, and $A_n$, by subgroup closure. Thus $N \cap A_n$ is normal in $A_n$ ([[grp.cosets.normal-subgroup]]). Since $A_n$ is simple ([[grp.permutations.an-simple]]), $N \cap A_n = A_n$ or $N \cap A_n = \lbrace e \rbrace$.
 
   *Case $N \cap A_n = A_n$.* Then $A_n \le N \le S_n$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|N|$ is a multiple of $|A_n| = n!/2$ and a divisor of $n!$, so $|N|$ is $n!/2$ or $n!$. Hence $N = A_n$ or $N = S_n$.
 
@@ -19,10 +19,10 @@ body: |-
 
   *The trivial-centre step.* Suppose $|N| = 2$, say $N = \lbrace e, t \rbrace$ with $t \ne e$. For every $g \in S_n$ the element $g t g^{-1}$ lies in $N$, because $N$ is normal, and it is not $e$, because $t \ne e$. So $g t g^{-1} = t$ for every $g$: $t$ commutes with every element of $S_n$ and lies in $Z(S_n)$. But $Z(S_n) = \lbrace e \rbrace$ for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). This contradiction shows $|N| = 1$, so $N = \lbrace e \rbrace$.
 
-  In every case $N$ is one of $\lbrace e \rbrace$, $A_n$, $S_n$. $\blacksquare$
+  In every case $N$ is one of $\lbrace e \rbrace$, $A_n$, $S_n$. Their orders and inclusions give the strict chain and show that $A_n$ is the only maximal normal subgroup. Since $A_n$ is simple, the chain $S_n>A_n>1$ is the only composition series. For any homomorphism out of $S_n$, the first isomorphism theorem [[grp.homs.first-isomorphism]] identifies its image with the quotient by its kernel. The three possible kernels have indices $n!$, $2$ and $1$, giving the stated image orders. $\blacksquare$
 
 
-  *Where $n \ge 5$ is used.* Only in the intersection step, through the simplicity of $A_n$. The two cases after it, and the trivial-centre step, are valid for every $n \ge 3$. For $n = 4$ the intersection step has a third outcome, $N \cap A_4 = V$, and that outcome occurs: $N = V$ ([[grp.permutations.false-normal-subgroups-of-sn-for-all-n]]).
+  *The degree bound in the classification.* The intersection step uses simplicity of $A_n$. The index-two argument and the trivial-centre argument apply whenever $n\ge3$. For $n = 4$ the intersection step has a third outcome, $N \cap A_4 = V$, and that outcome occurs: $N = V$ ([[grp.permutations.false-normal-subgroups-of-sn-for-all-n]]).
 
   *The same two steps elsewhere.* The proof that $S_n > A_n > 1$ is the only composition series of $S_n$ runs the intersection step and the trivial-centre step for a maximal normal subgroup only ([[grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre]]). Here they are run for an arbitrary normal subgroup, which gives the whole list. The other proof there starts from this list ([[grp.series.composition-factors-of-symmetric-groups.proof-normal-subgroups-of-sn]]).
 source:
@@ -37,9 +37,9 @@ requires:
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: A_n is the kernel of the sign, normal of index 2 and order n!/2 in S_n.
-- atom: grp.cosets.normal-intersection-and-product
+- atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: The intersection of two normal subgroups of S_n is normal in S_n.
+  reason: Conjugation by any element of A_n preserves its intersection with N, and conjugation by S_n preserves N.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: A subgroup between A_n and S_n has order n!/2 or n!.
@@ -49,10 +49,17 @@ requires:
 - atom: grp.permutations.centre-of-sn
   capability: apply
   reason: The centre of S_n is trivial for n at least 3, which excludes a normal subgroup of order 2.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Restrict the sign homomorphism to N in the case where its intersection with A_n is trivial.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Turn the three possible kernels into the three image orders.
 scope_review: reconciled
 references:
 - grp.cosets.lagrange
-- grp.cosets.normal-intersection-and-product
+- grp.cosets.normal-subgroup
+- grp.homs.first-isomorphism
 - grp.homs.injective-iff-trivial-kernel
 - grp.permutations.alternating-group
 - grp.permutations.an-simple
@@ -86,3 +93,11 @@ steps:
   output: N has one element.
   after:
   - at-most-two
+- id: image-orders
+  inputs:
+  - The three possible normal subgroups
+  - The first isomorphism theorem
+  output: A homomorphism out of Sₙ has image of order n!, 2 or 1.
+  after:
+  - contains-an
+  - central

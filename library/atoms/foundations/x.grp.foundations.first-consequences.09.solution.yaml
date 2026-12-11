@@ -7,7 +7,7 @@ body: |-
 
   (a) Let $M$ be the set of all maps $\mathbb{N} \to \mathbb{N}$, where $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$. Composition of maps is associative and the identity map is an identity, so $M$ is a monoid. Let $s(n) = n + 1$, and let $t(n) = n - 1$ for $n \ge 1$ and $t(0) = 0$. Then $t(s(n)) = t(n + 1) = n$ for every $n$, so $t \circ s$ is the identity map: $t$ is a left inverse of $s$. If $u$ were a right inverse, $s(u(0))$ would equal $0$; but every value of $s$ is at least $1$. So $s$ has no right inverse.
 
-  No finite monoid would do. If $ba = e$ in a finite monoid, then $ax = ay$ implies $x = bax = bay = y$, so $x \mapsto ax$ is injective, hence onto, so $ac = e$ for some $c$, and then $c = b$ by the remark after [[grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways]].
+  No finite monoid would do. If $ba = e$ in a finite monoid, then $ax = ay$ implies $x = bax = bay = y$, so $x \mapsto ax$ is injective, hence onto, so $ac = e$ for some $c$, and then $c = b$ by the left–right inverse argument in [[grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways]].
 
   (b) Let $M$ be a monoid with identity $e$ in which every element has a right inverse. Then $e$ is in particular a right identity ($xe = x$ for all $x$), and every element has a right inverse with respect to it. By the right-hand version of [[grp.foundations.one-sided-axioms]], $M$ is a group. So no such monoid exists, finite or infinite.
 source:
@@ -23,7 +23,7 @@ techniques:
     directly.'
 references:
 - grp.foundations.finite-cancellative-monoid
-- grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways
+- grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
 - grp.foundations.one-sided-axioms
 - tech.compare-sizes-to-force-equality
 annotations:

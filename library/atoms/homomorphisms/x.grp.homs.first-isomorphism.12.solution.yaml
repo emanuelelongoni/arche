@@ -3,7 +3,7 @@ kind: solution
 cluster: homomorphisms
 status: draft
 body: |-
-  (a) Let $\pi : G \to G/N$ be the projection and let $\pi_K : K \to G/N$ be its restriction to $K$, which is a homomorphism. By [[grp.homs.order-of-image]] applied to $\pi_K$, the order of its image divides $\lvert K \rvert$ and divides $\lvert G/N \rvert = [G : N]$. These are coprime, so the image has one element: $\pi(k) = N$ for every $k \in K$. That says $k \in \ker \pi = N$ for every $k \in K$. $\blacksquare$
+  (a) Let $\pi : G \to G/N$ be the projection and let $\pi_K : K \to G/N$ be its restriction to $K$, which is a homomorphism. By [[grp.homs.order-of-image-finite-domain]], [[grp.homs.order-of-image-finite-codomain]] applied to $\pi_K$, the order of its image divides $\lvert K \rvert$ and divides $\lvert G/N \rvert = [G : N]$. These are coprime, so the image has one element: $\pi(k) = N$ for every $k \in K$. That says $k \in \ker \pi = N$ for every $k \in K$. $\blacksquare$
 
   (b) Let $K$ be a subgroup of order $\lvert N \rvert$. Its order is coprime to $[G : N]$, so $K \subseteq N$ by (a). Two finite sets of the same size, one inside the other, are equal. So $K = N$. $\blacksquare$
 source:
@@ -20,7 +20,8 @@ techniques:
     in (b).'
 references:
 - grp.cosets.unique-subgroup-of-its-order-normal
-- grp.homs.order-of-image
+- grp.homs.order-of-image-finite-domain
+- grp.homs.order-of-image-finite-codomain
 - grp.homs.second-isomorphism
 - grp.solvable.schur-zassenhaus
 - tech.compare-sizes-to-force-equality

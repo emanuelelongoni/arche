@@ -25,3 +25,10 @@ relations:
   target: grp.order.normal-subgroup-lattice
   reason: Parts 1, 3 and 4 say that the normal subgroups form a complete sublattice of the lattice of
     subgroups, the case of the inner automorphisms in that theorem.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertions concern intersections and products of normal subgroups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The product is taken as the set of products inside the ambient group.

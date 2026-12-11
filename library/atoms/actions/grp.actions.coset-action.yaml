@@ -24,3 +24,10 @@ relations:
   target: grp.permutations.cayley
   reason: For H the trivial subgroup, G/H is the set G and the core is trivial, so the action is a faithful
     action of G on itself, which is Cayley's theorem.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The construction specifies a group action on a set.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Its points are the left cosets of a fixed subgroup.

@@ -36,3 +36,10 @@ relations:
   reason: Both identify the automorphisms of the cyclic group of order n with the units modulo n; the
     zoo states it for Z/n with multiplication maps, this lesson for an abstract C_n = <a> with power maps,
     and the two are carried into each other by the isomorphism Z/n -> C_n, k -> a^k.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The image of a generator specifies a self-homomorphism of the cyclic group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem classifies the invertible self-homomorphisms.

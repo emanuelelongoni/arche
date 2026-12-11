@@ -26,6 +26,13 @@ details:
   - tech.act-by-conjugation-on-elements
   - tech.compare-sizes-to-force-equality
   from: lesson.grp.pgroups.order-p-squared
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: read
+  reason: Places the centraliser of a noncentral element strictly between the centre and the whole group.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Turns subgroup containment into the divisibility constraints used in the squeeze.
 references: []
 relations:
 - relation: catalogue-instance

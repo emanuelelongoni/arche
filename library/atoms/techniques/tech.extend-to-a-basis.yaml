@@ -22,6 +22,13 @@ details:
   near:
   - tech.act-on-lines
   - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Identifies invertible linear maps by carrying one basis to another.
+- atom: grp.order.basis-exists
+  capability: read
+  reason: Guarantees that the independent vectors representing the given configuration extend to a full basis.
 references: []
 relations:
 - relation: catalogue-instance

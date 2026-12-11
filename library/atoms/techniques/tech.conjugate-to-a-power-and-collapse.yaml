@@ -17,6 +17,13 @@ details:
   - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
   near:
   - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: read
+  reason: Explains why iterating conjugation takes successive powers of the multiplier.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Turns the collapsed equality into a divisibility constraint on the order.
 references: []
 relations:
 - relation: catalogue-instance

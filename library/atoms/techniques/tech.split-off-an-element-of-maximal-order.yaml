@@ -22,6 +22,13 @@ details:
   - tech.split-with-a-section
   - tech.split-cases-by-largest-element-order
   - tech.compute-order-as-lcm
+requires:
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: Specifies the complement and trivial intersection needed to extract the chosen cyclic factor.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: Identifies the abelian p-primary setting in which the chosen order is a power of one prime.
 references: []
 relations:
 - relation: catalogue-instance

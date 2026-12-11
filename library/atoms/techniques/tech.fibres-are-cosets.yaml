@@ -24,6 +24,13 @@ details:
   - tech.partition-and-compare-sizes
   - tech.identify-a-quotient-by-a-surjection
   - tech.compute-order-by-orbit-and-stabiliser
+requires:
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Translates equality of values into membership in the distinguished subgroup.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: Explains what the fibres classify before specialising to a homomorphism or an orbit map.
 references: []
 relations:
 - relation: catalogue-instance

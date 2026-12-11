@@ -17,6 +17,13 @@ details:
   - grp.order.eg-adjoint-pairs-of-subgroups
   near:
   - tech.test-against-the-bound
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Lets a comparison against an upper bound across an adjunction be moved to the other poset.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: Explains why the upper bounds determine a join.
 references: []
 relations:
 - relation: catalogue-instance

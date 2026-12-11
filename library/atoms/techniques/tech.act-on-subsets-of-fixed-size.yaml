@@ -22,6 +22,13 @@ details:
   - tech.count-fixed-points-mod-p
   - tech.orbit-sizes-divide-the-order
   - tech.let-the-group-act
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Relates an orbit of subsets to the index and order of its stabiliser.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Supports the divisibility count for the translation stabiliser acting on a chosen subset.
 references: []
 relations:
 - relation: catalogue-instance

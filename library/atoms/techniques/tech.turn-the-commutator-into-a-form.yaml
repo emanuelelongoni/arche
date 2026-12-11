@@ -29,6 +29,13 @@ details:
   from: lesson.grp.pgroups.extraspecial
   note: The blueprint of grp.nilpotent names tech.bilinear-commutator and tech.symplectic-form-on-a-quotient
     for the same move; one registry entry could serve both clusters.
+requires:
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: read
+  reason: Explains why passing to cosets modulo the centre gives a well-defined pairing.
+- atom: grp.nilpotent.alternating-pairing
+  capability: read
+  reason: Gives the bilinearity and alternating law needed to use orthogonality.
 references: []
 relations:
 - relation: catalogue-instance

@@ -25,6 +25,13 @@ details:
   - tech.act-by-conjugation-on-elements
   note: Named in the blueprint of grp.products for the lesson on the holomorph; not in the registry. The
     double cosets of grp.cosets.double-coset are orbits of the same two-sided action.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Provides the action laws needed for the two translations and their product action.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Identifies the subgroup whose diagonal gives the kernel of the combined action.
 references: []
 relations:
 - relation: catalogue-instance

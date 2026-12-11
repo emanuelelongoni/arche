@@ -20,6 +20,16 @@ details:
   - tech.evaluate-a-product-two-ways
   note: The blueprint of grp.foundations names this technique; it is in neither the registry nor any proposals
     file. Lesson 05 does not tag it until it is registered.
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Allows a product expressed as an unparenthesised word to be regrouped.
+- atom: grp.foundations.cancellation-left
+  capability: read
+  reason: Justifies deleting a common first factor from the two sides.
+- atom: grp.foundations.cancellation-right
+  capability: read
+  reason: Justifies deleting a common last factor from the two sides.
 references: []
 relations:
 - relation: catalogue-instance

@@ -23,6 +23,13 @@ details:
   - tech.count-elements-until-no-room
   - tech.climb-by-normalisers
   - tech.choose-an-extremal-object
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Defines the ambient group chosen to study the intersection.
+- atom: grp.pgroups.normalisers-grow
+  capability: read
+  reason: Provides the strict growth of a proper intersection inside each of the two Sylow subgroups.
 references: []
 relations:
 - relation: catalogue-instance

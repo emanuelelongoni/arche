@@ -4,6 +4,13 @@ cluster: techniques
 status: draft
 body: Given one solution h to g·x = y, apply h⁻¹ to reduce to a stabiliser. Recover the full solution
   set by left translating the stabiliser by h. Reversibility is essential.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Explains why applying the inverse of the known solution cancels its action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Identifies the solutions of the corrected equation as the stabiliser of the input point.
 references:
 - grp.actions.transporter-is-coset
 source:

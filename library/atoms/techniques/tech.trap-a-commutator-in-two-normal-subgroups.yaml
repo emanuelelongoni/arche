@@ -23,6 +23,13 @@ details:
   - tech.translate-into-commutator-language
   - tech.recognise-a-product-from-inside
   - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Justifies containment of the conjugated factors used to put the commutator in each subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: read
+  reason: Explains why forcing the commutator into a trivial intersection forces the elements to commute.
 references: []
 relations:
 - relation: catalogue-instance

@@ -21,6 +21,13 @@ details:
   - tech.reduce-to-the-identity-by-generators
   - tech.change-the-presentation
   - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Connects generators and relations in the abelian case to the rows of an integer matrix.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Explains which subgroup of the free abelian group is being divided out.
 references: []
 relations:
 - relation: catalogue-instance

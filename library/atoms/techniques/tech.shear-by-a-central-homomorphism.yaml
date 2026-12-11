@@ -27,6 +27,13 @@ details:
   from: lesson.grp.pgroups.automorphisms
   note: The cluster grp.nilpotent uses the same displacement for stability groups of two steps and for
     central automorphisms; one registry entry could serve both.
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Explains why the central correction factor can move across other factors in a product.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Connects the correction being trivial on the central subgroup to the invertibility of the shear.
 references: []
 relations:
 - relation: catalogue-instance

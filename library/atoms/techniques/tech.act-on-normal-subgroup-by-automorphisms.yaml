@@ -27,6 +27,16 @@ details:
   - tech.take-a-self-centralising-normal-subgroup
   - tech.use-the-smallest-prime-divisor
   - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Specifies which conjugations preserve the subgroup and hence can act on it.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Provides the target group in which the conjugation restrictions are composed.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Identifies conjugations that are the identity on the whole subgroup.
 references: []
 relations:
 - relation: catalogue-instance

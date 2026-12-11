@@ -2,17 +2,25 @@ id: tech.control-fusion-in-the-normaliser
 kind: technique
 cluster: techniques
 status: draft
-body: When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the normaliser
-  or centraliser of one of them and conjugate one to the other there, so that the conjugating element
-  can be taken in N_G(P).
+body: |-
+  Let $P$ be a Sylow subgroup and let $g$ conjugate one subset of $Z(P)$ to another subset $B$ of $Z(P)$.
+  Both $P$ and $gPg^{-1}$ are Sylow subgroups of the pointwise centraliser $C_G(B)$. Conjugate the latter
+  back to $P$ within that centraliser. Composing with $g$ gives an element of $N_G(P)$ with the same
+  effect on the original subset. This applies to every subset of an abelian $P$.
+
+  For a nonabelian Sylow subgroup, centrality of the subsets matters. Two elements of a Sylow $2$-subgroup
+  of $S_4$ are conjugate in $S_4$ and fail to be conjugate in its normaliser in
+  [[x.grp.extensions.burnside-normal-complement.10.solution]].
 source:
   path: lessons/groups/extensions/proposals.yaml
 details:
   id: tech.control-fusion-in-the-normaliser
   name: Control fusion in the normaliser
-  move: When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the
-    normaliser or centraliser of one of them and conjugate one to the other there, so that the conjugating
-    element can be taken in N_G(P).
+  move: |-
+    Let $P$ be a Sylow subgroup and let $g$ conjugate one subset of $Z(P)$ to another subset $B$ of
+    $Z(P)$. Both $P$ and $gPg^{-1}$ are Sylow subgroups of the pointwise centraliser $C_G(B)$. Conjugate
+    the latter back to $P$ within that centraliser. Composing with $g$ gives an element of $N_G(P)$ with
+    the same effect on the original subset. This applies to every subset of an abelian $P$.
   instances:
   - grp.extensions.burnside-fusion
   - grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p
@@ -20,7 +28,15 @@ details:
   near:
   - tech.frattini-argument
   - tech.normalise-a-sylow-intersection
-references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Explains which conjugating elements keep the Sylow subgroup fixed.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Allows the pair of Sylow subgroups to be conjugated inside the specified subgroup.
+references:
+- x.grp.extensions.burnside-normal-complement.10.solution
 relations:
 - relation: catalogue-instance
   target: grp.extensions.burnside-fusion

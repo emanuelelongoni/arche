@@ -25,6 +25,13 @@ details:
   - tech.transport-structure-along-an-isomorphism
   note: The blueprint of grp.foundations names this technique for lesson cyclic-groups (see the note below);
     lesson 14 is the first to tag it, for discrete logarithms mod p.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Provides a single generator whose powers represent the elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Identifies the modulus of the exponent in the finite cyclic case.
 references: []
 relations:
 - relation: catalogue-instance

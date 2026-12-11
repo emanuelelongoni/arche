@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
 - atom: grp.order.pentagon-criterion
   citation: '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.modular-chain-lengths
+proves: grp.order.modular-chain-length-bound
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - grp.order.pentagon-criterion
@@ -32,3 +33,17 @@ annotations:
   - '[[grp.order.pentagon-criterion]] (statement 2), [[grp.order.chains-and-antichains]].'
   packaging:
   - Induction on $n$; the conclusion about maximal chains by applying the bound in both directions.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: A larger chain would yield a finite chain with more elements than the derived bound.
+- atom: grp.order.lattice-inequalities
+  capability: apply
+  reason: Joining with the first cover sends the chain to a nondescending chain in the smaller interval.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: Cancellation in a modular lattice ensures at most one collapse when taking these joins.
+- atom: grp.order.modular-finite-maximal-chains-same-length
+  capability: apply
+  reason: The preliminary saturation argument identifies a finite maximal chain with a chain of covers
+    from endpoint to endpoint.

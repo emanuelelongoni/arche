@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
-legacy_target: grp.order.finite-poset-has-maximal
+proves: grp.order.finite-poset-has-maximal
+scope_review: reconciled
 references:
 - grp.order.extremal-elements
 - grp.order.poset
@@ -35,3 +36,10 @@ annotations:
   packaging:
   - 'Direct: a construction that is shown to terminate. It makes at most $n - 1$ choices, so no choice
     principle is needed.'
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: If the current element is not maximal, there is an element strictly above it.
+- atom: grp.order.poset
+  capability: apply
+  reason: Transitivity and antisymmetry force the strict chain to use distinct elements.

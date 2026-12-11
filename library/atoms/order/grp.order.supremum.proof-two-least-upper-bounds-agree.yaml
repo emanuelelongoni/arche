@@ -27,3 +27,11 @@ annotations:
   packaging:
   - Direct.
 proves: grp.order.supremum-unique
+scope_review: reconciled
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Each supremum is an upper bound lying below every upper bound.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry identifies the two least upper bounds.

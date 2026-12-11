@@ -9,7 +9,7 @@ body: |-
 
   *Status.* An outline only in that it quotes Hartogs' lemma, in the form: (O3') for every set $X$ there is a well-ordered set $W$ such that no map $W \to X$ is injective. That is (O3) of Proof B of [[grp.order.bourbaki-witt]], with $W = h(X)$ ordered as an ordinal, and it is a theorem of ZF. Everything else is proved here.
 
-  *The proof.* By the round of implications ([[grp.order.zorn-equivalents]], the step W ⇒ AC), it is enough to show that every set $X$ has a well-ordering. If $X$ is empty, the empty order is one. Otherwise take $W$ as in (O3'). It is non-empty, since the empty map into $X$ is injective. Let $X' = X \times \lbrace 0 \rbrace$ and $W' = W \times \lbrace 1 \rbrace$, disjoint copies of $X$ and $W$, and give $W'$ the order of $W$. By hypothesis the non-empty set $Y = X' \cup W'$ carries a group structure; write its operation as juxtaposition.
+  *The proof.* It suffices to well-order every set $X$. For any family of nonempty sets, well-ordering its union then gives a choice function by selecting the least element of each member. If $X$ is empty, the empty order is one. Otherwise take $W$ as in (O3'). It is non-empty, since the empty map into $X$ is injective. Let $X' = X \times \lbrace 0 \rbrace$ and $W' = W \times \lbrace 1 \rbrace$, disjoint copies of $X$ and $W$, and give $W'$ the order of $W$. By hypothesis the non-empty set $Y = X' \cup W'$ carries a group structure; write its operation as juxtaposition.
 
   Let $x \in X'$. The map $W' \to Y$, $w \mapsto xw$, is injective, since $xw = xw'$ gives $w = w'$ on multiplying on the left by $x^{-1}$. Its values cannot all lie in $X'$: otherwise the composite $w \mapsto (w, 1) \mapsto x(w, 1) \mapsto z$, where $x(w, 1) = (z, 0)$, would be an injective map $W \to X$, which does not exist. So the set of $w \in W'$ with $xw \in W'$ is non-empty. Let $w_x$ be its least element, and $v_x = x w_x \in W'$. Then $x = v_x w_x^{-1}$, so $x$ is determined by the pair $(w_x, v_x)$: the map $x \mapsto (w_x, v_x)$ from $X'$ to $W' \times W'$ is injective, and it is defined by a rule, with no choice.
 
@@ -27,7 +27,8 @@ cited_uses:
   citation: (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
 - atom: grp.order.zorn-equivalents
   citation: (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
-legacy_target: grp.order.every-set-a-group
+proves: grp.order.group-structures-imply-choice
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.order.bourbaki-witt
@@ -38,3 +39,11 @@ annotations:
   - (O3'); [[grp.order.zorn-equivalents]] (the step W ⇒ AC); [[grp.order.chain-conditions]]; [[grp.foundations.group]].
   packaging:
   - 'Direct: an explicit injection into a well-ordered set.'
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Left cancellation identifies a point from its product by a known element of the well-ordered
+    portion.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: A well-order gives a least witness for each point and the lexicographic product inherits a well-order.

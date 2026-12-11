@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.order.zorn-for-set-families]], [[grp.order.union-of-chain-of-subgroups]], [[grp.order.finite-poset-has-maximal]],
     [[grp.order.maximal-and-greatest]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-subgroup]],
     [[grp.homs.correspondence]], [[grp.homs.simple-group]].'
-legacy_target: grp.order.maximal-normal-subgroup-exists
+proves: grp.order.maximal-normal-subgroup-exists
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
@@ -70,3 +71,26 @@ annotations:
   packaging:
   - 'Direct. Techniques: [[tech.take-a-maximal-object-by-zorn]], [[tech.finitely-many-elements-lie-in-one-member]],
     and [[tech.lift-from-a-quotient]] for simplicity of $G/M$.'
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The union of a chain of normal subgroups is normal.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: The finitely many chain members holding the generators have a maximal element.
+- atom: grp.order.maximal-and-greatest
+  capability: apply
+  reason: The maximal member of a finite chain contains all the other selected members.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A member containing all the generators would be G, contradicting properness.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: The proper normal subgroups containing N form a family closed under chain unions.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by M is a group and its quotient map is onto.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup of the quotient pulls back to one between M and G, hence must be trivial or
+    the entire quotient.

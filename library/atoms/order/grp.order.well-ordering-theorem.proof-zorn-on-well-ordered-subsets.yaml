@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
 - atom: grp.order.zorn
   citation: '[[grp.order.zorn]], [[grp.order.chain-conditions]], [[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.well-ordering-theorem
+proves: grp.order.well-ordering-theorem
+scope_review: reconciled
 references:
 - grp.order.chain-conditions
 - grp.order.chains-and-antichains
@@ -50,3 +51,11 @@ annotations:
   packaging:
   - 'Direct, with Zorn''s lemma, and a contradiction at the end. The condition "initial segment" is what
     keeps the union well-ordered: without it the argument breaks at the fourth point ([[grp.order.false-union-of-well-orders]]).'
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: The end-extension partial order is nonempty and every chain of initial segments has an upper
+    bound.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: A well-ordering provides a least element of the intersection with any relevant initial segment.

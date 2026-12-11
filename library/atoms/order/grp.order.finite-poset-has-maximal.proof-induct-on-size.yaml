@@ -15,7 +15,7 @@ body: |-
 
   *Case $m' < z$ fails.* Then $m'$ is maximal in $P$. An element strictly above $m'$ in $P$ is either in $P'$, which the maximality of $m'$ in $P'$ rules out, or is $z$, which the case rules out. So $m = m'$ works.
 
-  In both cases there is a maximal element of $P$ above $x$. The consequences follow from the theorem as in Proof A. $\blacksquare$
+  In both cases there is a maximal element of $P$ above $x$. For nonempty $P$ this gives a maximal element starting from any $x$, and the dual gives a minimal element. If the maximal element $m$ is unique, the maximal element above each $x$ must be $m$, so $m$ is greatest. $\blacksquare$
 source:
   path: lessons/groups/order/04-poset.md
   first: 245
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
 - atom: grp.order.poset
   citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
-legacy_target: grp.order.finite-poset-has-maximal
+proves: grp.order.finite-poset-has-maximal
+scope_review: reconciled
 references:
 - grp.order.extremal-elements
 - grp.order.poset
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
   packaging:
   - Induction on the number of elements, with a case split in the step.
+requires:
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Among the retained elements, no point lies above the inductively chosen maximal element.
+- atom: grp.order.poset
+  capability: apply
+  reason: Transitivity compares a retained point above the removed point with the inductive maximal element.

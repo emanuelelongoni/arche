@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.order.chains-and-antichains
   citation: '[[grp.order.chains-and-antichains]].'
-legacy_target: grp.order.height-and-levels
+proves: grp.order.height-and-levels
+scope_review: reconciled
 references:
 - grp.order.chains-and-antichains
 - tech.choose-an-extremal-object
@@ -32,3 +33,8 @@ annotations:
   - 'Direct; statement 3 by counting. Statements 1 and 2 use [[tech.choose-an-extremal-object]]: statement
     1 takes a longest chain ending at $x$ and extends it, and statement 2 takes a longest chain of $P$
     and shows $h(c_k) = k$, since otherwise a longer chain of $P$ could be built.'
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: Appending a larger point enlarges a chain, and an antichain contains at most one element of
+    a chain.

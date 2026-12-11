@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.order.maps-induced-on-subgroups]], statement 2.'
 - atom: grp.order.maps-induced-on-subgroups
   citation: '[[grp.homs.correspondence]], [[grp.order.maps-induced-on-subgroups]], statement 2.'
-legacy_target: grp.order.subgroups-of-cyclic-as-divisors
+proves: grp.order.finite-cyclic-subgroups-as-divisors
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.homs.first-isomorphism
@@ -31,3 +32,17 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.order.maps-induced-on-subgroups]], statement 2.'
   packaging:
   - Direct; a composite of two order-reversing bijections and one order isomorphism.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A cyclic group of order n is the quotient of the integers by nZ.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Taking preimages identifies its subgroups with the integer subgroups containing nZ, preserving
+    inclusion.
+- atom: grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order
+  capability: apply
+  reason: Part 2 supplies the order-reversing divisibility description of the integer subgroups.
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Transporting a subgroup under a group isomorphism preserves its order and inclusion.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
 - atom: grp.order.intersection-structure
   citation: '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
-legacy_target: grp.order.convex-sets
+proves: grp.order.convex-sets
+scope_review: reconciled
 references:
 - grp.order.algebraic-closure-operator
 - grp.order.intersection-structure
@@ -36,3 +37,11 @@ annotations:
   - '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
   packaging:
   - Direct; induction on the number of points.
+requires:
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: Preservation of convexity by intersections makes the hull the least closed superset.
+- atom: grp.order.algebraic-closure-operator
+  capability: apply
+  reason: Closure under rules with two premises gives an algebraic closure, also visible from the finite
+    combinations.

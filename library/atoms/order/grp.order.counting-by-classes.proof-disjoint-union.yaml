@@ -18,7 +18,8 @@ source:
 cited_uses:
 - atom: grp.order.equivalence-and-partition
   citation: '[[grp.order.equivalence-and-partition]].'
-legacy_target: grp.order.counting-by-classes
+proves: grp.order.counting-by-classes
+scope_review: reconciled
 references:
 - grp.order.equivalence-and-partition
 annotations:
@@ -26,3 +27,7 @@ annotations:
   - '[[grp.order.equivalence-and-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Equivalence classes partition the set, so counting within blocks counts each point once.

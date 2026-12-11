@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
 - atom: grp.order.subgroup-lattice
   citation: '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
-legacy_target: grp.order.join-of-subgroups
+proves: grp.order.join-of-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.order.subgroup-lattice
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.order.subgroup-lattice]] (Proof B), [[grp.cosets.product-formula]].'
   packaging:
   - Statement 3 by induction on the length of the word; the rest direct.
+requires:
+- atom: grp.order.subgroup-lattice.proof-build-the-join-from-words
+  capability: apply
+  reason: The join is the set of all finite products of elements of the family.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: When HK is the join, its cardinality is the product of orders divided by the intersection order.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality forces the multiplication order of the two subgroups to be interchangeable.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Two elements in a union of a directed family already lie in a common subgroup.

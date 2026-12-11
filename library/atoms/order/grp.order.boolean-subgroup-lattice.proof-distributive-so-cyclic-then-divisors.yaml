@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof A of the theorem on lattices of subsets.**
 
-  *Idea.* A lattice of subsets is distributive, so the group is cyclic; the lattice of a cyclic group is a product of chains, one for each prime, and it has the size of a lattice of subsets only when every chain has two elements.
+  *Idea.* A lattice of subsets is distributive, so the group is cyclic; the lattice of a cyclic group is a product of chains, one for each prime, and matching the number of atoms and the number of elements forces each factor chain to have two elements.
 
   *If.* Let $G$ be cyclic of squarefree order $n = p_1 \cdots p_k$. The map $H \mapsto |H|$ is an order isomorphism $\operatorname{Sub}(G) \to D(n)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]), and $d \mapsto \lbrace p_i : p_i \mid d \rbrace$ is an order isomorphism $D(n) \to \mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$ ([[grp.order.eg-subsets-as-squarefree-divisors]]). Their composite is the map of the statement.
 
@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.order.subgroups-of-cyclic-as-divisors
   citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
     [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
-legacy_target: grp.order.boolean-subgroup-lattice
+proves: grp.order.boolean-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.order.distributive-lattice
 - grp.order.eg-subsets-as-squarefree-divisors
@@ -43,3 +44,20 @@ annotations:
     [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
   packaging:
   - Direct, in both directions.
+requires:
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: A power-set lattice is distributive.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Order isomorphism preserves meets, joins, and the covering relation defining atoms.
+- atom: grp.order.ore-locally-cyclic-finite-only-if
+  capability: apply
+  reason: A finite group whose subgroup lattice is distributive is cyclic.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The subgroup poset of a cyclic group identifies with divisors ordered by divisibility.
+- atom: grp.order.eg-subsets-as-squarefree-divisors
+  capability: apply
+  reason: The atom and cardinality counts force the prime exponents to be one, and the order isomorphism
+    sends a divisor to its set of primes.

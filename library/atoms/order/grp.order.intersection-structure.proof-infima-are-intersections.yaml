@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
 - atom: grp.order.eg-power-set-lattice
   citation: '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
-legacy_target: grp.order.intersection-structure
+proves: grp.order.intersection-structure
+scope_review: reconciled
 references:
 - grp.order.complete-lattice
 - grp.order.eg-power-set-lattice
@@ -30,3 +31,8 @@ annotations:
   - '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Existence of all infima gives a complete lattice and expresses its suprema as infima of upper
+    bounds.

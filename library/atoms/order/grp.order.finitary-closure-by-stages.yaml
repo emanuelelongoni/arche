@@ -1,0 +1,16 @@
+id: grp.order.finitary-closure-by-stages
+kind: statement
+cluster: order
+status: draft
+body: Let $c$ be the closure on a set $X$ under finitary rules $\mathcal R$, so $\mathcal R(B)$ consists
+  of conclusions whose premises lie in $B$. For $A\subseteq X$ set $A_0=A$ and $A_{n+1}=A_n\cup\mathcal
+  R(A_n)$. Then $c(A)=\bigcup_{n\ge0} A_n$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 196
+  last: 215
+references: []
+relations:
+- relation: specialises
+  target: grp.order.generated-from-below
+  reason: This states the increasing-stage formula for closure under finitary rules.

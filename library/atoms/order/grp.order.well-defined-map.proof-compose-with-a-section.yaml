@@ -15,7 +15,7 @@ body: |-
 
   *Uniqueness, and independence of the choice.* If $\bar f \circ \pi = \bar f' \circ \pi$ then $\bar f(C) = \bar f'(C)$ for every class $C$, since each $C$ is $\pi(x)$ for some $x$: a surjection can be cancelled on the right. In particular, if $s'$ is another right inverse of $\pi$ then $f \circ s$ and $f \circ s'$ both satisfy the equation, so they are equal. Directly: $s(C)$ and $s'(C)$ both lie in $C$, so they are related, and $f$ takes the same value at both.
 
-  The image and the criterion for injectivity are read off from $\bar f([x]) = f(x)$ exactly as in the last two paragraphs of Proof A. $\blacksquare$
+  Because every output is $\bar f([x])=f(x)$ for some $x$, the image is $f(X)$. Injectivity means that $f(x)=f(y)$ implies $[x]=[y]$, equivalently $x\sim y$. Constancy on classes gives the reverse implication, so injectivity holds exactly when $\sim$ is the kernel of $f$. $\blacksquare$
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 185
@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.order.transversal
   citation: '[[grp.order.one-sided-inverses]], [[grp.order.quotient-set]], [[grp.order.transversal]],
     and for an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
-legacy_target: grp.order.well-defined-map
+proves: grp.order.well-defined-map
+scope_review: reconciled
 references:
 - grp.order.choice-formulations
 - grp.order.one-sided-inverses
@@ -45,3 +46,16 @@ annotations:
     an arbitrary $X$ the axiom of choice ([[grp.order.choice-formulations]]).'
   packaging:
   - 'Direct: a construction, then a check that it does not depend on the choices made.'
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: A surjective projection has a right inverse under the stated choice principle.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: The representatives form a choice of one element from each class.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Every class is in the projection's image, so agreement on representatives proves uniqueness.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Equality of outputs is compared with equivalence of representatives to characterise injectivity.

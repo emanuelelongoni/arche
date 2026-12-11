@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.solvable.supersolvable-closure
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
     the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
-legacy_target: grp.solvable.p-groups-supersolvable
+proves: grp.solvable.p-groups-supersolvable
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.correspondence
@@ -37,3 +38,16 @@ annotations:
     is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
   packaging:
   - Induction on $n$.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a nonidentity element in the centre of the finite p-group.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Take a power of that element of order p to get a normal cyclic subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the order of the quotient and verify the lifted factors have order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the inductively found normal chain and preserve normality in the original group.

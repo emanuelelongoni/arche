@@ -68,7 +68,8 @@ cited_uses:
   citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
     [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
     [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
-legacy_target: grp.solvable.hall-existence
+proves: grp.solvable.hall-existence
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -91,3 +92,33 @@ annotations:
     on whether the normaliser of a Sylow subgroup is all of $G$. The induction hypothesis is applied to
     groups that are neither quotients of $G$ by $M$ nor preimages of subgroups of $G/M$: to $N_G(Q)$ and
     to $G/Q$.'
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Track the orders of Hall subgroups through the induction in smaller quotients and subgroups.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Find elementary abelian minimal normal subgroups of G and of the relevant quotient.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Retain solvability in each smaller group to which the induction is applied.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Form products with the normal p-subgroup and with the chosen preimage of a minimal normal subgroup
+    of the quotient.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the Sylow subgroup fills the preimage together with the normal p-subgroup, and compute the orders
+    of the two traces in that preimage.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift Hall subgroups and conjugacy equations from smaller quotients.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose the Sylow subgroup in the normal preimage to feed into the Frattini argument.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: Write G as the product of the normal p-subgroup and the normaliser of the chosen Sylow subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Align the Sylow traces before invoking induction in a normaliser or quotient.

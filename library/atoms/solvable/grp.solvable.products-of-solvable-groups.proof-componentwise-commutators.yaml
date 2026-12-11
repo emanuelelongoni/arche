@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
 - atom: grp.solvable.closure-properties
   citation: '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
-legacy_target: grp.solvable.products-of-solvable-groups
+proves: grp.solvable.products-of-solvable-groups
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 - grp.products.direct-product
@@ -35,3 +36,18 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.homs.second-isomorphism]], [[grp.solvable.closure-properties]].'
   packaging:
   - Direct; induction on $i$ in part 1.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Calculate commutators coordinatewise and express all coordinate generators as commutators in the
+    product.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Translate the derived length into the first index at which every coordinate derived subgroup has
+    vanished.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient of the internal product by the normal factor as a quotient of the first factor.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Bound the length of the quotient and the extension by solvability of the given factors.

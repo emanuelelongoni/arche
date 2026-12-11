@@ -71,7 +71,8 @@ cited_uses:
     [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.cosets.coprime-indices]],
     [[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]], [[grp.sylow.existence]] (Step
     4), [[grp.sylow.p-core]].'
-legacy_target: grp.solvable.hall-converse
+proves: grp.solvable.hall-converse
+scope_review: reconciled
 references:
 - grp.cosets.coprime-indices
 - grp.cosets.index-multiplicative
@@ -90,3 +91,32 @@ annotations:
     4), [[grp.sylow.p-core]].'
   packaging:
   - Minimal counterexample (equivalently, strong induction on $|G|$), ending in a contradiction with simplicity.
+requires:
+- atom: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+  capability: apply
+  reason: Pass the p-complement hypothesis to a proper normal subgroup and its quotient.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Force a minimal counterexample to be simple by the extension property.
+- atom: grp.solvable.burnside-paqb
+  capability: apply
+  reason: Exclude the orders with at most two prime divisors, so a third prime can be chosen.
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Compute the index of the intersection of two distinct p-complements.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Obtain the index of that intersection in the first complement and recognise an inherited p-complement.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Find a minimal normal p-subgroup in the solvable first complement.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a Sylow subgroup inside the intersection that remains Sylow in the first complement.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: Place the minimal normal p-subgroup inside that intersection.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the two complements multiply to the full group, confining all conjugates of the minimal normal
+    subgroup to the second complement.

@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
-legacy_target: grp.solvable.maximal-subgroup-complements-minimal-normal
+proves: grp.solvable.maximal-subgroup-complements-minimal-normal
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -34,3 +35,17 @@ annotations:
   - '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Use normality of N to make the product a subgroup and hence equal to the full group by maximality.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Recognise that the intersection is normal in G after checking its invariance under conjugation by
+    both factors.
+- atom: grp.series.minimal-normal-subgroup
+  capability: interpret
+  reason: Use minimal normality of N to force its proper normal intersection to be trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compute the index of the complement from the order of N and the trivial intersection.

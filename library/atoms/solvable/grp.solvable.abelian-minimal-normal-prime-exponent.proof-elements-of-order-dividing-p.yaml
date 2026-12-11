@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.solvable.abelian-minimal-normal-prime-exponent
+proves: grp.solvable.abelian-minimal-normal-prime-exponent
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.pgroups.elementary-abelian
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Produce an element of prime order by taking a suitable power of a nonidentity element.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Pass invariance of the p-torsion subgroup in A to normality in G.
+- atom: grp.series.minimal-normal-subgroup
+  capability: interpret
+  reason: Use minimal normality to identify the nontrivial p-torsion subgroup with all of A.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: Get the order of the finite elementary abelian group from its dimension.

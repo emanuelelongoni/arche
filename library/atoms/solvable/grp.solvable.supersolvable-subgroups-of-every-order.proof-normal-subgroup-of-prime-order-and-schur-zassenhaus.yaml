@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.solvable.supersolvable-closure
   citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
     [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
-legacy_target: grp.solvable.supersolvable-subgroups-of-every-order
+proves: grp.solvable.supersolvable-subgroups-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.homs.correspondence
@@ -45,3 +46,22 @@ annotations:
     [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
   packaging:
   - Induction on $|G|$, in two cases.
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup of the nontrivial finite group.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Make the minimal normal subgroup have prime order.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Keep supersolvability in the quotient so that the induction produces a subgroup of the required order.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the quotient subgroup to a subgroup containing the prime-order kernel.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Split off the kernel inside the lift when its order is coprime to the desired order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Read the order of the resulting complement from the order of the lift.

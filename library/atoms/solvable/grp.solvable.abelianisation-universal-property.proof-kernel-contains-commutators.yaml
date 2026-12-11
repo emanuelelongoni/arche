@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.solvable.commutator
   citation: '[[grp.solvable.commutator]], [[grp.homs.quotient-universal-property]], [[grp.solvable.abelian-quotient-criterion]]
     (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
-legacy_target: grp.solvable.abelianisation-universal-property
+proves: grp.solvable.abelianisation-universal-property
+scope_review: reconciled
 references:
 - grp.homs.quotient-universal-property
 - grp.solvable.abelian-quotient-criterion
@@ -35,3 +36,16 @@ annotations:
     (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Carry commutators through the homomorphism and kill them in its abelian target.
+- atom: grp.solvable.derived-subgroup
+  capability: interpret
+  reason: Recognise the generators of the subgroup that must be in the kernel.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Use normality of the derived subgroup so the abelianisation exists.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor through the quotient once the kernel contains the derived subgroup.

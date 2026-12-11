@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
 - atom: grp.solvable.commutator-trivial-iff-commute
   citation: '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
-legacy_target: grp.solvable.normal-subgroup-without-commutators-central
+proves: grp.solvable.normal-subgroup-without-commutators-central
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.normal-subgroup
@@ -33,3 +34,13 @@ annotations:
   packaging:
   - Direct. Part 1 is also part (e) of [[grp.solvable.commutator-subgroup-criteria]] with $H = N$ and
     $K = G$, read on one generator.
+requires:
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Write the commutator as the product of a member of the normal subgroup and a conjugate of its inverse.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep the conjugated inverse inside the normal subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Deduce that every member of the subgroup commutes with every member of the ambient group.

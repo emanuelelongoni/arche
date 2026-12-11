@@ -1,0 +1,22 @@
+id: grp.solvable.derived-length-and-abelian-series
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (derived length and abelian series).** For any group $G$, the derived series reaches $1$ in finitely many steps if and only if $G$ has a finite subnormal series from $G$ to $1$ with abelian factors, if and only if it has such a series with all terms normal in $G$. When these conditions hold, the derived length equals the minimum length of an abelian series. The derived series truncated at its first trivial term has that length.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 163
+  last: 169
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-equivalent-definitions
+  reason: Extracts the equivalence and minimum length over abelian series for arbitrary groups.
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Identify the derived length as the first trivial term of the derived series.
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Read the condition of a subnormal series with abelian factors.

@@ -1,0 +1,23 @@
+id: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (nonsolvability of the symmetric and alternating groups in degree at least five).** For every integer $n\ge 5$, neither $S_n$ nor $A_n$ is solvable.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 169
+  last: 169
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.sn-not-solvable
+  reason: Extracts the large-degree nonsolvability assertions from the first sentence.
+requires:
+- atom: grp.permutations.sign
+  capability: interpret
+  reason: Identify the alternating group as the even permutations in the symmetric group.
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Read nonsolvability as the absence of an abelian series or the failure of the derived series to reach
+    the identity.

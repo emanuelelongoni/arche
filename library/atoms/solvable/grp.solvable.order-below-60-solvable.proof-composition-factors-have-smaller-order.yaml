@@ -42,3 +42,22 @@ annotations:
   packaging:
   - Direct.
 proves: grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Obtain a composition series for the finite group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show every composition factor has order dividing the original order and hence less than 60.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Exclude a nonabelian simple composition factor of that order.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify all the abelian simple factors as cyclic of prime order.
+- atom: grp.solvable.finite-abelian-series-and-prime-order-composition-factors
+  capability: apply
+  reason: Recognise the resulting composition series as an abelian series.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Infer solvability from that series.

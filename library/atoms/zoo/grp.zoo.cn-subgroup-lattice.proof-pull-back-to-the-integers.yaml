@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
-legacy_target: grp.zoo.cn-subgroup-lattice
+proves: grp.zoo.cyclic-subgroup-divisor-correspondence
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.zoo.z-subgroups
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
   packaging:
   - 'Direct: a known classification transported through a bijection.'
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulls subgroups of the residue group back to subgroups containing nℤ.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Determines inclusion of those integer subgroups by divisibility.

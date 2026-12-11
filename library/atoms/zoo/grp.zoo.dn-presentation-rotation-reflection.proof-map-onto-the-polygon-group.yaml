@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order
   citation: '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1
     from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
-legacy_target: grp.zoo.dn-presentation-rotation-reflection
+proves: grp.zoo.dihedral-presentation-and-images
+scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.free.von-dyck
@@ -42,3 +43,10 @@ annotations:
   - '[[grp.free.presentation]], [[grp.free.von-dyck]], [[grp.zoo.dn-normal-form]], and part 1 from [[grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order]].'
   packaging:
   - 'Direct: an upper bound and a lower bound that meet.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The relations give the homomorphism from the presented group.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form bounds its order above and the polygon model attains the bound.

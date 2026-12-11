@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
 - atom: tech.rule-out-a-complement-by-element-orders
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
-legacy_target: grp.zoo.dicn-small-and-odd-cases
+proves: grp.zoo.dicyclic-even-subgroups-intersect
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.zoo.dicn-element-orders
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: There is only one involution.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Both even-order subgroups must contain that same involution.

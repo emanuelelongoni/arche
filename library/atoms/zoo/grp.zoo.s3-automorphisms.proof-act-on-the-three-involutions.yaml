@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
     (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
     relabelling rule).'
-legacy_target: grp.zoo.s3-automorphisms
+proves: grp.zoo.s3-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.permutations.conjugacy-is-cycle-type
@@ -48,3 +49,10 @@ annotations:
     relabelling rule).'
   packaging:
   - 'Direct: an injective homomorphism shown surjective on a subgroup.'
+requires:
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism fixing the three transpositions fixes the group they generate.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Inner automorphisms realise six permutations because the centre is trivial.

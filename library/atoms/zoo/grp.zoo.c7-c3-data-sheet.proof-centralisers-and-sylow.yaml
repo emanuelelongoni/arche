@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.sylow.counting
   citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.c7-c3-data-sheet
+proves: grp.zoo.nonabelian-order-21-numerical-data
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.lagrange
@@ -55,3 +56,10 @@ annotations:
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; a case analysis by element order.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The Sylow congruences give the unique order-seven subgroup and seven order-three subgroups.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A nontrivial centre would force this group to be abelian.

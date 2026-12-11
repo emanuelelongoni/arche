@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.zoo.v4-characterisation]], [[grp.zoo.v4]], [[grp.permutations.cycle-decomposition]].'
 - atom: grp.zoo.v4-characterisation
   citation: '[[grp.zoo.v4-characterisation]], [[grp.zoo.v4]], [[grp.permutations.cycle-decomposition]].'
-legacy_target: grp.zoo.v4-realisations
+proves: grp.zoo.v4-realisations
+scope_review: reconciled
 references:
 - grp.permutations.cycle-decomposition
 - grp.zoo.pair-rectangle-and-units-mod-8
@@ -45,3 +46,7 @@ annotations:
   - '[[grp.zoo.v4-characterisation]], [[grp.zoo.v4]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - Direct; one criterion applied to five cases.
+requires:
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Each concrete group has order four with all nonidentity elements of order two.

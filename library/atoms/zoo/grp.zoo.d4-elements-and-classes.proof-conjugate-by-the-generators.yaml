@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
 - atom: grp.zoo.d4
   citation: '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.d4-elements-and-classes
+proves: grp.zoo.d4-elements-and-classes
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.d4
@@ -34,3 +35,7 @@ annotations:
   - '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; closure under generators.
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Uses the generator relations to compute element orders and conjugates.

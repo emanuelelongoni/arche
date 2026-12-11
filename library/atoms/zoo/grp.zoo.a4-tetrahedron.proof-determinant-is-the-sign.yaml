@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]], and that the transpositions
     generate $S_4$ ([[grp.permutations.generators-of-sn]]).'
-legacy_target: grp.zoo.a4-tetrahedron
+proves: grp.zoo.a4-tetrahedron
+scope_review: reconciled
 references:
 - grp.permutations.alternating-group
 - grp.permutations.generators-of-sn
@@ -40,3 +41,7 @@ annotations:
     $S_4$ ([[grp.permutations.generators-of-sn]]).'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The determinant of a symmetry agrees with permutation sign after checking transpositions.

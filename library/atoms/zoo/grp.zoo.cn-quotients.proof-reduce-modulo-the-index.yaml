@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.cn-quotients
+proves: grp.zoo.finite-cyclic-quotient-by-reduction
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.z-subgroups
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.zoo.zn-is-a-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: a quotient identified through a surjection.'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identifies the reduction quotient with its image.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Recognises the kernel of reduction modulo the index.

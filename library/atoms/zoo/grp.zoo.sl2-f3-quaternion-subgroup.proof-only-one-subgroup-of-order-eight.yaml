@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.sl2-f3-data-sheet
   citation: '[[grp.sylow.existence]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.sylow.normal-iff-unique]],
     [[grp.zoo.q8-generators]].'
-legacy_target: grp.zoo.sl2-f3-quaternion-subgroup
+proves: grp.zoo.sl2-f3-unique-quaternion-sylow
+scope_review: reconciled
 references:
 - grp.sylow.existence
 - grp.sylow.normal-iff-unique
@@ -39,3 +40,10 @@ annotations:
     [[grp.zoo.q8-generators]].'
   packaging:
   - Direct; one short case split by contradiction.
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A subgroup of order eight must exist and must exhaust the eight eligible elements.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The generators satisfy the quaternion presentation, identifying the subgroup.

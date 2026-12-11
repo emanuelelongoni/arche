@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.zoo.s3-subgroup-lattice
   citation: Proof B of [[grp.zoo.s3-subgroup-lattice]] (the product of two different transpositions).
-legacy_target: grp.zoo.s3-product-of-reflection-subgroups
+proves: grp.zoo.s3-product-of-reflection-subgroups
+scope_review: reconciled
 references:
 - grp.zoo.s3-subgroup-lattice
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - Proof B of [[grp.zoo.s3-subgroup-lattice]] (the product of two different transpositions).
   packaging:
   - 'Direct: an explicit product outside the set.'
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Compares the two possible products of distinct transpositions.

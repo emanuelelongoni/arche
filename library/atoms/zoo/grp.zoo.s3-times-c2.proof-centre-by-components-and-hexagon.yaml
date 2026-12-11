@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.zoo.s3-classes-and-centre
   citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.zoo.s3-times-c2
+proves: grp.zoo.s3-times-c2
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.product-formula
@@ -48,3 +49,10 @@ annotations:
     [[grp.products.internal-direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Splits the hexagon group into the triangle group and a central involution.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: Gives the centre of the S₃ factor.

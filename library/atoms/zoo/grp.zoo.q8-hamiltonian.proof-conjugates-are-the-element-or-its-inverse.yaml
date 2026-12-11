@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.zoo.q8-multiplication
   citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.zoo.q8-hamiltonian
+proves: grp.zoo.q8-hamiltonian
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.zoo.q8-multiplication
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.zoo.q8-multiplication]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - 'Direct: an elementwise statement, then a one-line consequence for subgroups.'
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Conjugation takes each element to itself or its inverse.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Closure under all conjugates tests normality.

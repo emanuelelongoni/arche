@@ -42,7 +42,8 @@ cited_uses:
 - atom: tech.count-elements-by-order
   citation: '[[grp.zoo.dicn-uniqueness]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.centre]],
     [[grp.cosets.quotient-group]], [[grp.zoo.dn]]. Techniques: [[tech.count-elements-by-order]], [[tech.check-on-generators]].'
-legacy_target: grp.zoo.dicn-element-orders
+proves: grp.zoo.dicn-element-orders
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.quotient-group
@@ -57,3 +58,10 @@ annotations:
     [[grp.zoo.dn]]. Techniques: [[tech.count-elements-by-order]], [[tech.check-on-generators]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Squares each element outside the distinguished cyclic subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identifies the generators in the central quotient.

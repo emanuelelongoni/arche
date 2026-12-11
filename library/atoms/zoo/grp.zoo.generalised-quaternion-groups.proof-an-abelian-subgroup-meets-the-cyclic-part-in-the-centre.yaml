@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.foundations.subgroups-of-cyclic]]. Techniques: [[tech.count-elements-by-order]].'
 - atom: tech.count-elements-by-order
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.foundations.subgroups-of-cyclic]]. Techniques: [[tech.count-elements-by-order]].'
-legacy_target: grp.zoo.generalised-quaternion-groups
+proves: grp.zoo.generalised-quaternion-groups
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.dicn-element-orders
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.zoo.dicn-element-orders]], [[grp.foundations.subgroups-of-cyclic]]. Techniques: [[tech.count-elements-by-order]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: Controls the centre and the elements outside the cyclic part.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Classifies subgroups contained in the cyclic part.

@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser-index]] and [[grp.actions.class-equation]] (the size of a
     class is the index of a centraliser); the relations $a^3 = e$ and $b a b^{-1} = a^{-1}$ and the normal
     form $a^i b^j$ from [[grp.zoo.s3]].'
-legacy_target: grp.zoo.s3-classes-and-centre
+proves: grp.zoo.s3-classes-and-trivial-centre
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.actions.orbit-stabiliser-index
@@ -47,3 +48,10 @@ annotations:
     from [[grp.zoo.s3]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The index of each centraliser gives the class size.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The permutation model identifies the centralisers of the generators.

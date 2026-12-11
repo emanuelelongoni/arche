@@ -56,7 +56,8 @@ cited_uses:
   citation: '[[grp.zoo.a5-normal-subgroups]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.zoo.s5-classes]],
     [[grp.cosets.index-two-normal]], [[grp.solvable.derived-subgroup]], [[grp.actions.orbit-stabiliser]],
     [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.zoo.s5-normal-subgroups-and-subgroups
+proves: grp.zoo.s5-normal-subgroups-and-subgroups
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.cosets.index-two-normal
@@ -74,3 +75,10 @@ annotations:
     [[grp.sylow.counting]], [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Direct; part 1 is a case split on $N \cap A_5$.
+requires:
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: Intersecting a normal subgroup with the simple index-two subgroup leaves only two possibilities.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Sylow counts control the order-five subgroup inside each subgroup of order twenty.

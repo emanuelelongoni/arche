@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.zoo.v4
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.index-two-subgroup-contains-squares]],
     [[grp.zoo.v4]].'
-legacy_target: grp.zoo.a4-subgroup-lattice
+proves: grp.zoo.a4-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.a4-elements-and-classes
@@ -54,3 +55,10 @@ relations:
 - relation: same-idea-as
   target: grp.zoo.a4-unique-subgroup-of-order-12-in-s4.proof-squares-of-four-cycles
   reason: Both proofs push a subgroup of index 2 to contain every square and then count the squares.
+requires:
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: All three-cycles are squares; already they rule out a subgroup of index two.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The only possible subgroup orders divide twelve.

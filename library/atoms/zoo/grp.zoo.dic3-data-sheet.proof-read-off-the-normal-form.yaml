@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
     [[tech.count-elements-by-order]].'
-legacy_target: grp.zoo.dic3-data-sheet
+proves: grp.zoo.dic3-data-sheet
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.a4
@@ -75,3 +76,10 @@ annotations:
     [[tech.count-elements-by-order]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dicn-classes
+  capability: apply
+  reason: Specialises the dicyclic conjugacy classes to order twelve.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: Computes the orders and centre of the concrete group.

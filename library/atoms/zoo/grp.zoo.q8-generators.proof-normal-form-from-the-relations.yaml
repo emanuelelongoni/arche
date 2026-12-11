@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
 - atom: grp.zoo.q8-multiplication
   citation: '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
-legacy_target: grp.zoo.q8-generators
+proves: grp.zoo.q8-generators
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.free.presentation
@@ -44,3 +45,7 @@ annotations:
   - '[[grp.zoo.q8-multiplication]], [[grp.cosets.lagrange]], [[grp.free.presentation]].'
   packaging:
   - Direct. Step 1 is an induction on word length; Step 3 compares sizes.
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Compares the presented normal forms to eight distinct matrix elements.

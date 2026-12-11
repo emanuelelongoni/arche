@@ -31,7 +31,8 @@ cited_uses:
 - atom: tech.detect-in-a-concrete-model
   citation: 'Matrix multiplication, [[grp.foundations.order-of-element]], [[grp.foundations.finite-subgroup-test]].
     Techniques: [[tech.detect-in-a-concrete-model]].'
-legacy_target: grp.zoo.dicn-matrix-model
+proves: grp.zoo.dicn-matrix-model
+scope_review: reconciled
 references:
 - grp.foundations.finite-subgroup-test
 - grp.foundations.order-of-element
@@ -43,3 +44,7 @@ annotations:
     Techniques: [[tech.detect-in-a-concrete-model]].'
   packaging:
   - Direct construction.
+requires:
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The two finite matrix families form a subgroup after checking closure.

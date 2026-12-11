@@ -67,7 +67,8 @@ cited_uses:
 - atom: grp.zoo.two-by-two-normal-form
   citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser-finite-count]],
     [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.psl2-f7-classes-and-simplicity
+proves: grp.zoo.psl2-f7-classes-and-simplicity
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.actions.orbit-stabiliser-finite-count
@@ -82,3 +83,13 @@ annotations:
     [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct; the last step by elimination of cases.
+requires:
+- atom: grp.zoo.sl2-trace-count
+  capability: apply
+  reason: Trace frequencies supply the matrix counts.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Centralisers identify the individual classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A normal union of classes must have order dividing 168.

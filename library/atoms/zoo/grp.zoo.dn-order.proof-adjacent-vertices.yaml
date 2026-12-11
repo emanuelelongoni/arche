@@ -27,7 +27,8 @@ cited_uses:
   citation: (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
 - atom: grp.zoo.euclidean-plane
   citation: (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
-legacy_target: grp.zoo.dn-order
+proves: grp.zoo.dn-order
+scope_review: reconciled
 references:
 - grp.zoo.dn
 - grp.zoo.euclidean-plane
@@ -36,3 +37,7 @@ annotations:
   - (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
   packaging:
   - Direct, with an induction on the label $x$ in Step 2.
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Describes the isometries of the labelled regular polygon.

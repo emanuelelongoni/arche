@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.zoo.q-subgroup-invariants
   citation: '[[grp.zoo.q-subgroup-invariants]]; the subgroup test [[grp.foundations.subgroup]]; unique
     factorisation in $\mathbb{Z}$.'
-legacy_target: grp.zoo.q-subgroup-classification
+proves: grp.zoo.q-subgroup-classification
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.zoo.q-subgroup-classification
@@ -42,3 +43,7 @@ annotations:
     in $\mathbb{Z}$.'
   packaging:
   - 'Direct: two maps are shown to be mutually inverse.'
+requires:
+- atom: grp.zoo.q-subgroup-invariants
+  capability: apply
+  reason: After rescaling, the denominator exponents reconstruct every element of the subgroup.

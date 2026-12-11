@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
 - atom: grp.zoo.q-subgroup-classification
   citation: '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
-legacy_target: grp.zoo.pruefer-group-subgroups
+proves: grp.zoo.pruefer-proper-subgroups-are-layers
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.zoo.pruefer-group-subgroups
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.zoo.q-subgroup-classification]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.q-subgroup-classification
+  capability: apply
+  reason: The preimage containing the integers is determined by its allowed denominator exponents.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of the quotient correspond to these preimages.

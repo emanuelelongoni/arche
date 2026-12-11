@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
 - atom: grp.zoo.dicn-small-and-odd-cases
   citation: '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
-legacy_target: grp.zoo.dic3-power-formula
+proves: grp.zoo.dic3-power-formula
+scope_review: reconciled
 references:
 - grp.zoo.dic3
 - grp.zoo.dicn-element-orders
@@ -41,3 +42,7 @@ annotations:
   - '[[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-small-and-odd-cases]].'
   packaging:
   - Induction on the exponent $m$, with an inner induction on $j$ for (2).
+requires:
+- atom: grp.zoo.dic3
+  capability: apply
+  reason: The order-twelve group relations give the inductive multiplication rule.

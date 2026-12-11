@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.solvable.derived-subgroup]],
     [[grp.cosets.index-two-normal]].'
-legacy_target: grp.zoo.s3-classes-and-centre
+proves: grp.zoo.s3-classes-and-centre
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.cosets.index-two-normal
@@ -45,3 +46,10 @@ annotations:
     [[grp.cosets.index-two-normal]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Enumerates classes by cycle structure.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The sign quotient and a nontrivial commutator identify the derived subgroup.

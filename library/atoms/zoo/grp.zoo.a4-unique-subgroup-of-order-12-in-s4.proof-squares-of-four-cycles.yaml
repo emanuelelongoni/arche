@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.zoo.index-two-subgroup-contains-squares
   citation: '[[grp.zoo.index-two-subgroup-contains-squares]].'
-legacy_target: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+proves: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+scope_review: reconciled
 references:
 - grp.zoo.index-two-subgroup-contains-squares
 - tech.compare-sizes-to-force-equality
@@ -28,3 +29,7 @@ annotations:
   - '[[grp.zoo.index-two-subgroup-contains-squares]].'
   packaging:
   - Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).
+requires:
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: The squares force every three-cycle and every double transposition into the subgroup.

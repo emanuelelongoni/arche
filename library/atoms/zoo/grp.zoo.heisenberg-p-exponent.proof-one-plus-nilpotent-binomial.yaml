@@ -25,7 +25,8 @@ cited_uses:
   citation: The binomial theorem for two commuting matrices; [[grp.zoo.heisenberg-p]], [[grp.zoo.d4-realisations]].
 - atom: grp.zoo.heisenberg-p
   citation: The binomial theorem for two commuting matrices; [[grp.zoo.heisenberg-p]], [[grp.zoo.d4-realisations]].
-legacy_target: grp.zoo.heisenberg-p-exponent
+proves: grp.zoo.heisenberg-p-exponent
+scope_review: reconciled
 references:
 - grp.zoo.d4-realisations
 - grp.zoo.heisenberg-p
@@ -34,3 +35,10 @@ annotations:
   - The binomial theorem for two commuting matrices; [[grp.zoo.heisenberg-p]], [[grp.zoo.d4-realisations]].
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: The cube of the strictly upper triangular part vanishes, truncating the binomial expansion.
+- atom: grp.zoo.d4-realisations
+  capability: apply
+  reason: The binary matrix group identifies the exceptional case.

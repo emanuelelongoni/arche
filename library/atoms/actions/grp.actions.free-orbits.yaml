@@ -1,0 +1,16 @@
+id: grp.actions.free-orbits
+kind: statement
+cluster: actions
+status: draft
+body: For a finite group G acting freely on a finite set X, every orbit has |G| elements and |G| divides
+  |X|. This includes the empty set.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.free-action
+  reason: Freeness describes which group elements can fix a point.
+  capability: read
+- atom: grp.actions.orbit
+  reason: The assertion counts the points reachable from a given point.
+  capability: read

@@ -1,0 +1,19 @@
+id: grp.cosets.normalising-product.proof-move-the-normalised-factor
+kind: proof
+cluster: cosets
+status: draft
+body: For every k in K, kHk⁻¹=H gives kH=Hk. Taking unions gives KH=HK. The product contains the identity,
+  its square lies in H(KH)K=HK, and its inverse set is KH=HK. Thus it is a subgroup. Conjugation by each
+  factor preserves H, so conjugation by every hk preserves H.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.foundations.subgroup-tests
+  reason: Identity, multiplication and inverses suffice to recognise the subgroup.
+  capability: apply
+- atom: grp.cosets.normaliser
+  reason: Move elements of K across H by conjugation.
+  capability: apply
+proves: grp.cosets.normalising-product
+scope_review: reconciled

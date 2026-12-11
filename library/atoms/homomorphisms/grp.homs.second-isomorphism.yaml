@@ -34,3 +34,10 @@ relations:
   target: grp.order.diamond-isomorphism
   reason: Proof B of statement 2 composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem
     on each side, and gets the bijection K ↦ KN between [H ∩ N, H] and [N, HN].
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The isomorphism identifies two quotients.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: One numerator is the product of two subgroups.

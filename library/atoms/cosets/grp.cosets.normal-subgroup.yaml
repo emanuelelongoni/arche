@@ -36,3 +36,10 @@ relations:
   target: grp.cosets.conjugate-subgroup
   reason: A subgroup is normal when it equals every one of its conjugates; the proof that one-sided containment
     for all g suffices conjugates the inclusion for g^{-1} by g.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The equivalent criteria compare left and right cosets.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conjugation criterion requires recognising a subgroup and its conjugate.

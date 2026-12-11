@@ -2,30 +2,55 @@ id: grp.extensions.maschke.proof-average-an-inner-product
 kind: proof
 cluster: extensions
 status: draft
-body: |-
-  **Proof B of Maschke's theorem, for $F = \mathbb{R}$ or $F = \mathbb{C}$: average an inner product.**
+body: '**Proof B of Maschke''s theorem, for $F = \mathbb{R}$ or $F = \mathbb{C}$: average an inner product.**
 
-  *Idea.* If the group preserves an inner product, the perpendicular of an invariant subspace is invariant. An arbitrary inner product need not be preserved; the sum of its translates under the group is.
 
-  This proof needs $F = \mathbb{R}$ or $\mathbb{C}$, where inner products exist. Recall from linear algebra: an *inner product* on $V$ is a function $\langle u, v \rangle$ with values in $F$ that is linear in $u$, satisfies $\langle v, u \rangle = \overline{\langle u, v \rangle}$ (the bar is complex conjugation, which does nothing on $\mathbb{R}$), and has $\langle v, v \rangle > 0$ for all $v \ne 0$. Two facts are used: a finite-dimensional space has an inner product (choose a basis and declare it orthonormal), and for a subspace $W$ of a finite-dimensional inner product space, $V = W \oplus W^\perp$, where $W^\perp = \lbrace u : \langle u, w \rangle = 0 \text{ for all } w \in W \rbrace$.
+  *Idea.* If the group preserves an inner product, the perpendicular of an invariant subspace is invariant.
+  An arbitrary inner product need not be preserved; the sum of its translates under the group is.
+
+
+  This proof needs $F = \mathbb{R}$ or $\mathbb{C}$, where inner products exist. Recall from linear algebra:
+  an *inner product* on $V$ is a function $\langle u, v \rangle$ with values in $F$ that is linear in
+  $u$, satisfies $\langle v, u \rangle = \overline{\langle u, v \rangle}$ (the bar is complex conjugation,
+  which does nothing on $\mathbb{R}$), and has $\langle v, v \rangle > 0$ for all $v \ne 0$. Two facts
+  are used: a finite-dimensional space has an inner product (choose a basis and declare it orthonormal),
+  and for a subspace $W$ of a finite-dimensional inner product space, $V = W \oplus W^\perp$, where $W^\perp
+  = \lbrace u : \langle u, w \rangle = 0 \text{ for all } w \in W \rbrace$.
+
 
   *Step 1: the sum.* Let $\langle\ ,\ \rangle_0$ be any inner product on $V$, and define
 
+
   $$\langle u, v \rangle = \sum_{g \in G} \langle \rho(g)u, \rho(g)v \rangle_0 .$$
 
-  *Step 2: it is an inner product.* Each term is linear in $u$ and has the conjugate symmetry, because $\rho(g)$ is linear and $\langle\ ,\ \rangle_0$ has these properties; a finite sum of such functions has them too. For $v \ne 0$ each $\rho(g)v \ne 0$, since $\rho(g)$ is invertible, so every term of $\langle v, v \rangle$ is a positive real number, and so is the sum.
+
+  *Step 2: it is an inner product.* Each term is linear in $u$ and has the conjugate symmetry, because
+  $\rho(g)$ is linear and $\langle\ ,\ \rangle_0$ has these properties; a finite sum of such functions
+  has them too. For $v \ne 0$ each $\rho(g)v \ne 0$, since $\rho(g)$ is invertible, so every term of $\langle
+  v, v \rangle$ is a positive real number, and so is the sum.
+
 
   *Step 3: the group preserves it.* For $h \in G$,
 
-  $$\langle \rho(h)u, \rho(h)v \rangle = \sum_{g \in G} \langle \rho(gh)u, \rho(gh)v \rangle_0 = \sum_{k \in G} \langle \rho(k)u, \rho(k)v \rangle_0 = \langle u, v \rangle ,$$
+
+  $$\langle \rho(h)u, \rho(h)v \rangle = \sum_{g \in G} \langle \rho(gh)u, \rho(gh)v \rangle_0 = \sum_{k
+  \in G} \langle \rho(k)u, \rho(k)v \rangle_0 = \langle u, v \rangle ,$$
+
 
   replacing the index $g$ by $k = gh$, since $g \mapsto gh$ is a bijection of $G$.
 
-  *Step 4: the perpendicular is an invariant complement.* Let $U = W^\perp$, taken for the inner product $\langle\ ,\ \rangle$. Then $V = W \oplus U$ by the fact quoted. Let $u \in U$, $h \in G$ and $w \in W$. Applying Step 3 to the vectors $\rho(h)u$ and $w$ with the element $h^{-1}$,
 
-  $$\langle \rho(h)u, w \rangle = \langle \rho(h^{-1})\rho(h)u,\ \rho(h^{-1})w \rangle = \langle u, \rho(h^{-1})w \rangle = 0 ,$$
+  *Step 4: the perpendicular is an invariant complement.* Let $U = W^\perp$, taken for the inner product
+  $\langle\ ,\ \rangle$. Then $V = W \oplus U$ by the fact quoted. Let $u \in U$, $h \in G$ and $w \in
+  W$. Applying Step 3 to the vectors $\rho(h)u$ and $w$ with the element $h^{-1}$,
 
-  because $\rho(h^{-1})w \in W$, as $W$ is invariant, and $u \in W^\perp$. So $\rho(h)u \in U$, and $U$ is invariant. $\blacksquare$
+
+  $$\langle \rho(h)u, w \rangle = \langle \rho(h^{-1})\rho(h)u,\ \rho(h^{-1})w \rangle = \langle u, \rho(h^{-1})w
+  \rangle = 0 ,$$
+
+
+  because $\rho(h^{-1})w \in W$, as $W$ is invariant, and $u \in W^\perp$. So $\rho(h)u \in U$, and $U$
+  is invariant. $\blacksquare$'
 source:
   path: lessons/groups/extensions/10-representations-and-maschke.md
   first: 239
@@ -45,11 +70,16 @@ references:
 - grp.extensions.linear-representation
 - tech.average-over-the-group
 annotations:
-  prerequisite_gap:
-  - The argument averages an inner product and takes the perpendicular of the invariant subspace. Inner products and the finite-dimensional orthogonal decomposition theorem have no corresponding atoms in the catalogue.
   uses_note:
   - '[[grp.extensions.linear-representation]]; from linear algebra, the existence of an inner product
     and the decomposition $V = W \oplus W^\perp$ in finite dimension. Technique: [[tech.average-over-the-group]],
     without the division.'
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.inner-product-from-basis
+  capability: apply
+  reason: Choose the initial positive-definite form before averaging.
+- atom: grp.linear.orthogonal-complement-decomposition
+  capability: apply
+  reason: Take the perpendicular complement for the averaged invariant form.

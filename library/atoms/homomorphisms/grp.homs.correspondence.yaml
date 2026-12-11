@@ -43,3 +43,10 @@ relations:
   reason: 'The correspondence preserves normality and indices, and an arbitrary isomorphism of subgroup
     lattices need not: Sub(S_3) and Sub(C_3 x C_3) are isomorphic lattices, and a non-normal subgroup
     of order 2 goes to a normal subgroup of order 3.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem matches subgroups of a quotient with subgroups above its denominator.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The two directions use image and inverse image under the quotient projection.

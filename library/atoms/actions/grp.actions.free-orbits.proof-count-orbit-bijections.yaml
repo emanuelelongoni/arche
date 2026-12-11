@@ -1,0 +1,19 @@
+id: grp.actions.free-orbits.proof-count-orbit-bijections
+kind: proof
+cluster: actions
+status: draft
+body: For x in X the map g ↦ gx is onto its orbit by definition. If gx=hx then h⁻¹g fixes x, so g=h by
+  freeness. Thus every orbit has |G| elements. The orbits partition X, so |X| is |G| times the number
+  of orbits, also when X is empty.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.orbits-partition
+  reason: Sum over the disjoint orbits.
+  capability: apply
+- atom: grp.actions.free-action
+  reason: Trivial stabilisers make each orbit map injective.
+  capability: apply
+proves: grp.actions.free-orbits
+scope_review: reconciled

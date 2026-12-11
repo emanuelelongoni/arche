@@ -9,7 +9,7 @@ body: |-
 
   *1.* By statement 2 of [[grp.linear.permutation-matrices-and-inversions]], an invertible matrix $c$ lies in $P_wBP_w^{-1}$ if and only if the matrix with entries $A_{ab} = c_{w(a)w(b)}$ is upper triangular, that is, if and only if $c_{kl} = 0$ whenever $w^{-1}(k) > w^{-1}(l)$. So $c$ lies in $B \cap P_wBP_w^{-1}$ if and only if $c$ is invertible, $c_{kl} = 0$ for $k > l$, and $c_{kl} = 0$ for those $k < l$ with $w^{-1}(k) > w^{-1}(l)$. Diagonal matrices satisfy all of these conditions.
 
-  *2.* An upper triangular matrix is invertible exactly when its diagonal entries are non-zero. So an element of $B \cap P_wBP_w^{-1}$ is given by $n$ non-zero diagonal entries and by arbitrary entries in the places $(k, l)$, $k < l$, that are not inversions of $w^{-1}$. There are $N_0 - \ell(w^{-1}) = N_0 - \ell(w)$ such places. So $|B \cap P_wBP_w^{-1}| = (q-1)^n q^{N_0 - \ell(w)}$, and by [[grp.cosets.double-coset-size]] and $|B| = (q-1)^n q^{N_0}$,
+  *2.* An upper triangular matrix is invertible exactly when its diagonal entries are non-zero. So an element of $B \cap P_wBP_w^{-1}$ is given by $n$ non-zero diagonal entries and by arbitrary entries in the places $(k, l)$, $k < l$, that are not inversions of $w^{-1}$. There are $N_0 - \ell(w^{-1}) = N_0 - \ell(w)$ such places. So $|B \cap P_wBP_w^{-1}| = (q-1)^n q^{N_0 - \ell(w)}$, and by [[grp.actions.orbits-on-cosets-are-double-cosets]] and $|B| = (q-1)^n q^{N_0}$,
 
   $$|BP_wB| = \frac{|B|^2}{|B \cap P_wBP_w^{-1}|} = |B| \cdot \frac{(q-1)^n q^{N_0}}{(q-1)^n q^{N_0 - \ell(w)}} = q^{\ell(w)}\,|B|.$$
 
@@ -19,31 +19,31 @@ source:
   first: 523
   last: 538
 cited_uses:
-- atom: grp.cosets.double-coset-size
-  citation: '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
-    [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
 - atom: grp.linear.borel-subgroup
-  citation: '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
-    [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
+  citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
 - atom: grp.linear.bruhat
-  citation: '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
-    [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
+  citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
 - atom: grp.linear.flag-action
-  citation: '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
-    [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
+  citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
 - atom: grp.linear.permutation-matrices-and-inversions
-  citation: '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
-    [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
+  citation: '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]],
+    [[grp.linear.borel-subgroup]], [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
 legacy_target: grp.linear.bruhat-cell-size
 references:
-- grp.cosets.double-coset-size
+- grp.actions.orbits-on-cosets-are-double-cosets
 - grp.linear.borel-subgroup
 - grp.linear.bruhat
 - grp.linear.flag-action
 - grp.linear.permutation-matrices-and-inversions
 annotations:
   uses_note:
-  - '[[grp.cosets.double-coset-size]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
+  - '[[grp.actions.orbits-on-cosets-are-double-cosets]], [[grp.linear.permutation-matrices-and-inversions]], [[grp.linear.borel-subgroup]],
     [[grp.linear.bruhat]], [[grp.linear.flag-action]].'
   packaging:
   - Direct.

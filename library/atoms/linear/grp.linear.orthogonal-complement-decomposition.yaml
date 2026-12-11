@@ -1,0 +1,13 @@
+id: grp.linear.orthogonal-complement-decomposition
+kind: statement
+cluster: linear
+status: draft
+source:
+  path: migration/source/groups/extensions/plan.yaml
+body: For any subspace W of a finite-dimensional real or complex positive-definite inner product space
+  V, every v decomposes uniquely as w+u with w in W and u in W⊥.
+references: []
+requires:
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: The summands use orthogonality for a positive-definite inner product.

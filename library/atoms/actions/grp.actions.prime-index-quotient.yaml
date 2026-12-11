@@ -1,0 +1,13 @@
+id: grp.actions.prime-index-quotient
+kind: statement
+cluster: actions
+status: draft
+body: Let H have prime index p in G and let N be its core. The coset action identifies G/N with a transitive
+  subgroup of Sₚ of order p times a divisor of (p−1)!. The order equals p exactly when H is normal.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.n-factorial
+  reason: The core and the quotient are those of the coset action.
+  capability: read

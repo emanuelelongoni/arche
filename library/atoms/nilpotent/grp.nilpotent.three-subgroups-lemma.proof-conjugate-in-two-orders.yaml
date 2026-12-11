@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
 - atom: grp.solvable.commutator
   citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
-legacy_target: grp.nilpotent.three-subgroups-lemma
+proves: grp.nilpotent.three-subgroups-lemma
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.nilpotent.commutator-subgroup-basics
@@ -42,3 +43,14 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
   packaging:
   - 'Direct: one element computed in two ways. Technique: [[tech.evaluate-a-product-two-ways]].'
+requires:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The commutator vanishing conditions say that each indicated pair of subgroups centralises the
+    other in the quotient.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Commuting with the specified generators yields commuting with the whole commutator subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Passing to the quotient by N reduces the containment statements to commutator vanishing.

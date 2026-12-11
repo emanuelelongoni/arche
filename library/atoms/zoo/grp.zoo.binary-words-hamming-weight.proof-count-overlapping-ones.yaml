@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.binary-words-hamming-weight
+proves: grp.zoo.binary-words-hamming-weight
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.direct-product
@@ -48,3 +49,10 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; parts 4 and 5 are corollaries of part 3.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Combines XOR in each coordinate into a group operation.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identifies the quotient by even words.

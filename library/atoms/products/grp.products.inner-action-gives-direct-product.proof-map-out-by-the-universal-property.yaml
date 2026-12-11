@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
 - atom: tech.define-on-generators-and-check-relations
   citation: '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
-legacy_target: grp.products.inner-action-gives-direct-product
+proves: grp.products.lifted-inner-action-direct-product
+scope_review: reconciled
 references:
 - grp.products.complements-and-crossed-homomorphisms
 - grp.products.crossed-homomorphism
@@ -41,3 +42,13 @@ annotations:
   - '[[grp.products.semidirect-universal-property]], [[grp.products.direct-product]]; [[tech.define-on-generators-and-check-relations]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check both proposed factor maps and their conjugation relation coordinatewise.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Extend the compatible pair of factor homomorphisms to the required map.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Pull the factor decomposition back along the explicit isomorphism to identify the normal complement.

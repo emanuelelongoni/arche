@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-generators]], [[grp.homs.automorphism-group]], [[grp.zoo.order-two-forced]],
     [[grp.zoo.v4]].'
-legacy_target: grp.zoo.cn-automorphisms
+proves: grp.zoo.cn-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.zoo.cn-generators
@@ -55,3 +56,10 @@ annotations:
     [[grp.zoo.v4]].'
   packaging:
   - Direct; part 1 bounds the candidates and part 2 tests them.
+requires:
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: The allowable images of a generator are exactly the unit residues.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Composition of two generator-image maps supplies the group law.

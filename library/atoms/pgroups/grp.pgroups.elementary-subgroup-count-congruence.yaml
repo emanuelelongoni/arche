@@ -1,0 +1,19 @@
+id: grp.pgroups.elementary-subgroup-count-congruence
+kind: statement
+cluster: pgroups
+status: draft
+body: For a prime $p$ and $0\le k\le n$, the number of subgroups of order $p^k$ in $C_p^n$ is congruent
+  to one modulo $p$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 163
+  last: 169
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.elementary-abelian-subgroup-count
+  reason: This assertion concerns the congruence of the subgroup counts.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Subgroups of the elementary abelian group are vector subspaces.

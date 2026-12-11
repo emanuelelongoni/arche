@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.sl2-f3-quaternion-subgroup
   citation: '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
     [[grp.zoo.sl2-f3-quaternion-subgroup]].'
-legacy_target: grp.zoo.gl2-f3-acts-on-four-lines
+proves: grp.zoo.gl2-f3-acts-on-four-lines
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
@@ -39,3 +40,10 @@ annotations:
     [[grp.zoo.sl2-f3-quaternion-subgroup]].'
   packaging:
   - 'Direct: compute the kernel, compare sizes.'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Factoring out the scalar kernel identifies the permutation image.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: The image of the normal quaternion subgroup is the unique normal subgroup of order four.

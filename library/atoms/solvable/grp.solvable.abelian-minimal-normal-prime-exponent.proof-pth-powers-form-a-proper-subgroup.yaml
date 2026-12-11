@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.solvable.abelian-minimal-normal-prime-exponent
+proves: grp.solvable.abelian-minimal-normal-prime-exponent
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.elementary-abelian
@@ -31,3 +32,22 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Obtain an element of order p in the kernel of the power map.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Recognise that the p-th power map on an abelian group is a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Compute the order of the power image to show that it is a proper subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use conjugation invariance of the power image to verify that it is normal.
+- atom: grp.series.minimal-normal-subgroup
+  capability: interpret
+  reason: Use minimal normality to force a proper normal subgroup inside A to be trivial.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: Get the order of the finite elementary abelian group from its dimension.

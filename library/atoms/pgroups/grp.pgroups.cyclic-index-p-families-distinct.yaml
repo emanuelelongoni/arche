@@ -1,0 +1,20 @@
+id: grp.pgroups.cyclic-index-p-families-distinct
+kind: statement
+cluster: pgroups
+status: draft
+body: The two groups $D_4$ and $Q_8$ of order eight are nonisomorphic. For every $n\ge 4$, the dihedral,
+  generalised quaternion, semidihedral, and modular groups of order $2^n$ are pairwise nonisomorphic.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 226
+  last: 243
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: This assertion gives distinctness of the nonabelian models for powers of two.
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The named families use the cyclic subgroup and outside element with the corresponding extension
+    data.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
 - atom: grp.zoo.dn-two-involutions
   citation: '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.zoo.dn-minimal-generating-sets
+proves: grp.zoo.dn-minimal-generating-sets
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.zoo.dn-normal-form
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The product of two reflections is the rotation determined by their exponent difference.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Tests when that rotation generates the rotation subgroup.

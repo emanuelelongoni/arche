@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
 - atom: grp.zoo.q8-subgroup-lattice
   citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
-legacy_target: grp.zoo.q8-hamiltonian
+proves: grp.zoo.q8-hamiltonian
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.index-two-normal
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
   packaging:
   - 'Direct: a case check over the list of subgroups.'
+requires:
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup list separates the central and index-two cases.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: All the index-two entries are normal.

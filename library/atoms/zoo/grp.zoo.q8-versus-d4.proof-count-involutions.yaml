@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.q8-subgroup-lattice
   citation: '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]],
     [[grp.zoo.d4]].'
-legacy_target: grp.zoo.q8-versus-d4
+proves: grp.zoo.q8-versus-d4
+scope_review: reconciled
 references:
 - grp.zoo.d4
 - grp.zoo.q8-classes-and-centre
@@ -38,3 +39,10 @@ annotations:
   - '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.d4]].'
   packaging:
   - 'Contradiction in one line: an isomorphism would match five elements with one.'
+requires:
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Counts involutions in the square group.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: There is only one element generating a subgroup of order two in Q₈.

@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.products.product-universal-property
   citation: '[[grp.products.product-universal-property]].'
-legacy_target: grp.products.product-commutative-associative
+proves: grp.products.product-isomorphism-swap-and-relabel
+scope_review: reconciled
 references:
 - grp.products.product-universal-property
 annotations:
@@ -25,3 +26,10 @@ annotations:
   - '[[grp.products.product-universal-property]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Reorder or compose the component maps and build the unique homomorphism with those components.
+- atom: grp.products.product-unique-with-projections
+  capability: apply
+  reason: Obtain the isomorphism by showing the relabelled products satisfy the same universal property.

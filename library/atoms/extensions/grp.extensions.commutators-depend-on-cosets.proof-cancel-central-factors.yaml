@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
 - atom: grp.solvable.commutator
   citation: '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
-legacy_target: grp.extensions.commutators-depend-on-cosets
+proves: grp.extensions.commutators-depend-on-cosets
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.solvable.commutator
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centre
+  capability: interpret
+  reason: Use that factors from the centre commute with every group element in the two products.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Express equality of two cosets by multiplying the representative by an element of the centre.
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Expand the commutator to move the central factors next to their inverses before counting pairs.

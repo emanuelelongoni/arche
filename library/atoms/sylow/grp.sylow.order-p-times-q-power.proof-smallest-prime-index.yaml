@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.order-p-times-q-power
+proves: grp.sylow.order-p-times-q-power
+scope_review: reconciled
 references:
 - grp.actions.smallest-prime-index
 - grp.cosets.lagrange
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.sylow.existence]], [[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A Sylow q-subgroup has order q^k and therefore index p.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: A subgroup of the smallest prime index is normal.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow subgroup is unique.

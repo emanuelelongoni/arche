@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
 - atom: grp.zoo.s3-classes-and-centre
   citation: '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
-legacy_target: grp.zoo.s3-automorphisms
+proves: grp.zoo.s3-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.zoo.s3
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.zoo.s3]] (normal form $a^i b^j$), [[grp.zoo.s3-classes-and-centre]], [[grp.homs.inner-automorphisms]].'
   packaging:
   - 'Direct: an upper bound met by a lower bound.'
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The kernel of conjugation is the centre.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: Triviality of the centre supplies six distinct inner automorphisms.

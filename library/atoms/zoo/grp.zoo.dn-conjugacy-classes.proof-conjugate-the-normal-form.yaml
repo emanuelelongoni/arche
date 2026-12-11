@@ -31,7 +31,8 @@ cited_uses:
   citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]]; Proof 1 of [[grp.zoo.dn-centre]].
 - atom: grp.zoo.dn-centre
   citation: (N2), (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]]; Proof 1 of [[grp.zoo.dn-centre]].
-legacy_target: grp.zoo.dn-conjugacy-classes
+proves: grp.zoo.dn-conjugacy-classes
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.zoo.dn
@@ -41,3 +42,7 @@ annotations:
   - (N2), (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser-finite-count]]; Proof 1 of [[grp.zoo.dn-centre]].
   packaging:
   - Direct computation, then a count.
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Computes conjugation by both possible types of normal forms.

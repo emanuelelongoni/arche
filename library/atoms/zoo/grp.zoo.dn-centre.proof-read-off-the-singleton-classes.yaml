@@ -19,7 +19,8 @@ cited_uses:
 - atom: grp.zoo.dn-conjugacy-classes
   citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union
     of the classes of size $1$).'
-legacy_target: grp.zoo.dn-centre
+proves: grp.zoo.dihedral-centre-polygon-case
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.zoo.dn-conjugacy-classes
@@ -29,3 +30,7 @@ annotations:
     classes of size $1$).'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: Singleton conjugacy classes give the central elements for n ≥ 3.

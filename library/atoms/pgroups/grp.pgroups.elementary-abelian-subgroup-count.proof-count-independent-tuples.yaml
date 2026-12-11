@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.elementary-abelian-automorphisms
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+proves: grp.pgroups.elementary-abelian-subgroup-count
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.elementary-abelian
@@ -37,3 +38,11 @@ annotations:
   - '[[grp.pgroups.elementary-abelian]], [[grp.pgroups.elementary-abelian-automorphisms]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count in two ways.'
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Subgroups are subspaces, and an independent tuple spans a unique subspace.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: The number of ordered bases of each k-dimensional subspace is the order of the corresponding
+    invertible matrix group.

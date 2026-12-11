@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.a5-classes
   citation: '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.a5-normal-subgroups
+proves: grp.zoo.a5-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-union-of-classes
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.zoo.a5-classes]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - 'Direct: an exhaustive check of sixteen sums.'
+requires:
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: A normal subgroup is a union of the five classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Its size must divide sixty, eliminating the intermediate sums.

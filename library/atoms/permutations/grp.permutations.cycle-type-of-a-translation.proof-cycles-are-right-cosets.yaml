@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
     [[grp.permutations.sign]].'
-legacy_target: grp.permutations.cycle-type-of-a-translation
+proves: grp.permutations.cycle-type-of-a-translation
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.lagrange
@@ -47,3 +48,19 @@ annotations:
     [[grp.permutations.sign]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Compute the left and right iterates as multiplication by the appropriate power.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Use the first positive identity exponent of g to establish the common cycle length.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Count the cosets of the generated subgroup to find the number of cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Determine the sign of each cycle from its length.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Multiply the individual signs on the finite underlying group.

@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.zoo.a4-normal-subgroups
   citation: '[[grp.zoo.a4-normal-subgroups]], [[grp.solvable.derived-subgroup]], [[grp.cosets.product-formula]],
     [[grp.products.internal-semidirect-product]].'
-legacy_target: grp.zoo.a4-derived-subgroup-and-quotient
+proves: grp.zoo.a4-derived-subgroup-and-quotient
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.products.internal-semidirect-product
@@ -44,3 +45,10 @@ annotations:
     [[grp.products.internal-semidirect-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The quotient is abelian and the list of normal subgroups identifies its commutator kernel.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The cyclic complement acts on the normal four-group by conjugation.

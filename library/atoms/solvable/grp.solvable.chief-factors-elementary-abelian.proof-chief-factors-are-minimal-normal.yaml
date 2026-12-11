@@ -11,7 +11,7 @@ body: |-
 
   (2 implies 3.) A finite group has a chief series ([[grp.series.chief-series-exists]]): start from $G > 1$ and insert normal subgroups of $G$ while that is possible; it stops because each insertion lengthens a chain of subgroups of the finite group $G$. By (2) its factors are elementary abelian, in particular abelian.
 
-  (3 implies 1.) Each term of a chief series is normal in $G$, so it is normal in the term before it. A chief series with abelian factors is therefore an abelian series, and $G$ is solvable ([[grp.solvable.solvable-group]]). $\blacksquare$
+  (3 implies 1.) Each term of a chief series is normal in $G$, so it is normal in the term before it. A chief series with abelian factors is therefore an abelian series, and $G$ is solvable ([[grp.solvable.solvable-group]]). Finally, by [[grp.solvable.minimal-normal-irreducible-action]], the quotient $G/G_{i+1}$ acts irreducibly on its minimal normal subgroup $G_i/G_{i+1}$. The conjugation action of $G$ is the pullback along the surjective quotient map, so it has the same invariant subspaces. $\blacksquare$
 source:
   path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
   first: 263
@@ -35,13 +35,15 @@ cited_uses:
 - atom: grp.solvable.solvable-group
   citation: '[[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-series-exists]],
     [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
-legacy_target: grp.solvable.chief-factors-elementary-abelian
+proves: grp.solvable.chief-factors-elementary-abelian
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.series.chief-iff-minimal-normal-factors
 - grp.series.chief-series-exists
 - grp.solvable.closure-properties
 - grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.minimal-normal-irreducible-action
 - grp.solvable.solvable-group
 annotations:
   uses_note:
@@ -49,3 +51,25 @@ annotations:
     [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.solvable-group]].'
   packaging:
   - A cycle of three implications.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift and compare the normal subgroups of G modulo the lower term of a chief factor.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Identify a chief factor as minimal normal in the quotient by its lower term.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Verify the quotient remains solvable.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Deduce the chief factor is elementary abelian.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Obtain an actual chief series when all chief factors are known to be elementary abelian.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Infer solvability from a chief series with abelian factors.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: Apply the conjugation result on a minimal normal subgroup of the quotient to get irreducibility.

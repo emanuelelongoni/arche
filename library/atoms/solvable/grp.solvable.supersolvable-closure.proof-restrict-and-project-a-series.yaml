@@ -58,7 +58,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
     [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
     [[grp.solvable.solvable-equivalent-definitions]].'
-legacy_target: grp.solvable.supersolvable-closure
+proves: grp.solvable.supersolvable-closure
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.correspondence
@@ -75,3 +76,29 @@ annotations:
     [[grp.solvable.solvable-equivalent-definitions]].'
   packaging:
   - Direct, part by part; part 3 by induction on the number of factors.
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: interpret
+  reason: Check that the constructed chains have cyclic factors and every term is normal in the ambient group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify factors of the intersected chain as subgroups of the original cyclic factors and identify
+    factors of a product chain by projection.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Retain cyclicity for the factors of the intersected chain.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Recognise factors of the image chain as quotient images of cyclic groups.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute conjugation and projection coordinatewise to assemble the chain in the product.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift normal terms of the quotient chain into the original group.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify factors of the lifted chain with cyclic factors in the quotient.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Infer solvability from a normal series with abelian factors.

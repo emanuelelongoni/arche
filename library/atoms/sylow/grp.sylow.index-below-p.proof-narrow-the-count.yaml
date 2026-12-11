@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.sylow.forced-means-normal
   citation: '[[grp.sylow.forced-means-normal]].'
-legacy_target: grp.sylow.index-below-p
+proves: grp.sylow.index-below-p
+scope_review: reconciled
 references:
 - grp.sylow.forced-means-normal
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.sylow.forced-means-normal]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: The bound on the prime-to-p factor leaves only one eligible count, so the Sylow subgroup is
+    unique and normal.

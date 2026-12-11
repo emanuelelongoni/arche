@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.heisenberg-p-data-sheet
+proves: grp.zoo.heisenberg-p-data-sheet
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.solvable.commutator
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The commutator formula detects central elements and gives the derived group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Projection to the two noncorner coordinates identifies the quotient.

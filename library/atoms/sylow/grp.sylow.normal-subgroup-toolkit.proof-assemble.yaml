@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.homs.kernel-normal]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.forced-means-normal]],
     [[grp.actions.coset-action]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.normal-subgroup-toolkit
+proves: grp.sylow.normal-subgroup-toolkit
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.smallest-prime-index
@@ -55,3 +56,22 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, tool by tool.
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The elements fixing every point are the kernel of the action and form a normal subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness of a Sylow subgroup yields normality.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: Forced orders give a unique Sylow subgroup at the specified prime.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on k left cosets gives a representation with the core as its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the core embeds in the symmetric group on those cosets.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Combining divisibility by the group order and by p! proves normality at the smallest prime index.

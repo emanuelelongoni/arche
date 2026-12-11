@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
 - atom: grp.homs.inner-automorphisms
   citation: '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.nilpotent.central-automorphisms
+proves: grp.nilpotent.central-automorphism-properties
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.inner-automorphisms
@@ -39,3 +40,14 @@ annotations:
   - '[[grp.homs.inner-automorphisms]], [[grp.homs.automorphism-group]].'
   packaging:
   - 'Direct: a chain of equivalences, then an explicit inverse on the image.'
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Two conjugations agree precisely when the conjugating elements differ by a central element.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Conjugating an inner automorphism by an automorphism replaces its defining element by that element's
+    image.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Displacement homomorphisms to the centre factor through the abelianisation.

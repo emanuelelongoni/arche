@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* The kernel of reduction $\mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$ is $\operatorname{lcm}(m, n)\mathbb{Z}$, so its image has $\operatorname{lcm}(m, n)$ elements; that is all of the product exactly when the lcm is $mn$.
 
-  Part (a) is proved at the start of Proof A. Let $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, $\pi(k) = (k \bmod m,\ k \bmod n)$. It is a homomorphism, for the same reason as $\theta$. Its kernel is the set of integers divisible by both $m$ and $n$, which is $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ with $l = \operatorname{lcm}(m, n)$ ([[grp.foundations.lattice-of-z]]). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image $\pi(\mathbb{Z})$ is isomorphic to $\mathbb{Z}/l$, so it has exactly $l$ elements. Since $\pi(k) = \theta(k \bmod mn)$, the image of $\theta$ is the image of $\pi$.
+  Changing a representative of a class modulo $mn$ changes it by a multiple of both moduli. Reduction is therefore well defined and preserves addition. Let $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, $\pi(k) = (k \bmod m,\ k \bmod n)$. It is a homomorphism, for the same reason as $\theta$. Its kernel is the set of integers divisible by both $m$ and $n$, which is $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ with $l = \operatorname{lcm}(m, n)$ ([[grp.foundations.lattice-of-z-gcd-and-lcm]]). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image $\pi(\mathbb{Z})$ is isomorphic to $\mathbb{Z}/l$, so it has exactly $l$ elements. Since $\pi(k) = \theta(k \bmod mn)$, the image of $\theta$ is the image of $\pi$.
 
-  So $\theta$ is surjective exactly when $l = mn$, that is when $\gcd(m, n) = mn / l = 1$. Both groups have $mn$ elements, so $\theta$ is bijective exactly when it is surjective. Hence (1) and (2) are equivalent. $\blacksquare$
+  So $\theta$ is surjective exactly when $l = mn$, that is when $\gcd(m, n) = mn / l = 1$. Both groups have $mn$ elements, so $\theta$ is bijective exactly when it is surjective. The reduction homomorphism is therefore an isomorphism exactly when $m$ and $n$ are coprime. $\blacksquare$
 source:
   path: lessons/groups/products/03-crt.md
   first: 228
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
-legacy_target: grp.products.crt
+proves: grp.products.crt-two-moduli-isomorphism-criterion
+scope_review: reconciled
 references:
 - grp.foundations.lattice-of-z
 - grp.homs.first-isomorphism
@@ -31,3 +32,16 @@ annotations:
   - '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct; both directions at once.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use the addition and equality of residue classes to form the reduction homomorphisms.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: Compute the intersection of the subgroups of multiples of the two moduli.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image of the integer reduction with the quotient by that intersection.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Compare the image of size lcm(m,n) with the codomain of size mn.

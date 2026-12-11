@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
-legacy_target: grp.permutations.embeds-in-alternating-and-linear-groups
+proves: grp.permutations.finite-group-embeds-in-alternating-of-double-degree
+scope_review: reconciled
 references:
 - grp.permutations.cayley
 - grp.permutations.sign
@@ -26,3 +27,14 @@ annotations:
   - '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Embed the given group in the symmetric group on n points.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Use the relabelling invariance and multiplicativity of sign to see that two copies of one permutation
+    give an even permutation.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Recognise the resulting even permutations as elements of the alternating subgroup.

@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.solvable.abelian-quotient-criterion
   citation: '[[grp.extensions.burnside-normal-complement]], [[grp.solvable.abelian-quotient-criterion]],
     [[grp.homs.n-over-c]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
-legacy_target: grp.extensions.cyclic-sylow-in-or-out-of-derived
+proves: grp.extensions.cyclic-sylow-in-or-out-of-derived
+scope_review: reconciled
 references:
 - grp.extensions.burnside-normal-complement
 - grp.extensions.coprime-automorphism-of-cyclic-p-group
@@ -44,3 +45,23 @@ annotations:
     [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].'
   packaging:
   - Two cases.
+requires:
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: Find a normal complement when the normaliser centralises P.
+- atom: grp.extensions.normal-p-complement-structure-and-uniqueness
+  capability: apply
+  reason: Identify the quotient as cyclic and read its kernel's trivial intersection with P.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Put the derived subgroup inside the normal complement when the quotient is abelian.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Obtain an automorphism of P outside the kernel of the normaliser action.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Make the order of the automorphism divide the Sylow index and hence be prime to p.
+- atom: grp.extensions.coprime-automorphism-of-cyclic-p-group
+  capability: apply
+  reason: Express every member of P as a commutator by surjectivity of the displacement map when the automorphism
+    is nontrivial.

@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.foundations.lattice-of-z]], [[grp.foundations.order-of-power]], [[grp.products.internal-product-of-many]]
     (for the name only).'
-legacy_target: grp.products.cyclic-coprime-splitting
+proves: grp.products.cyclic-coprime-splitting
+scope_review: reconciled
 references:
 - grp.foundations.coprime-factorisation
 - grp.foundations.lattice-of-z
@@ -53,3 +54,31 @@ annotations:
     (for the name only).'
   packaging:
   - 'Direct: an injective homomorphism between groups of equal order, and then its inverse.'
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Use Bézout’s identity successively to express one as a linear combination of the complementary
+    factors.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of each chosen power from the exponent dividing the original order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Ensure that two exponents naming the same source element give the same tuple.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Add exponents to check the homomorphism and use the linear combination to recover the original
+    element.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Use the computed trivial kernel to make the auxiliary homomorphism injective.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Upgrade injection to bijection since each group has d elements.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Conclude that the cyclic group is the internal product of the subgroups from the multiplication
+    isomorphism.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identify each cyclic group by its order.

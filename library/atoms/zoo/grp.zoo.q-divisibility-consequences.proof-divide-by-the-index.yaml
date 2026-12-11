@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.zoo.q-divisibility-consequences
+proves: grp.zoo.q-divisibility-consequences
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -36,3 +37,7 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a finite quotient annihilates every element of that quotient.

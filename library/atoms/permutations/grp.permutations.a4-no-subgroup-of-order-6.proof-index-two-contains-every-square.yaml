@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A subgroup of index $2$ contains every square. In $A_4$ every $3$-cycle is a square, and there are eight $3$-cycles, which do not fit in six places.
 
-  Suppose $H \le A_4$ and $|H| = 6$. Then $[A_4 : H] = 12/6 = 2$, so $H$ is normal ([[grp.cosets.index-two-normal]]) and the quotient $A_4 / H$ has order $2$. In a group of order $2$ the square of every element is the identity, so for every $g \in A_4$ we have $(gH)^2 = g^2 H = H$, that is, $g^2 \in H$ ([[grp.cosets.index-two-contains-squares]]).
+  Suppose $H \le A_4$ and $|H| = 6$. Then $[A_4 : H] = 12/6 = 2$, so $H$ is normal ([[grp.cosets.index-two-normal]]) and the quotient $A_4 / H$ has order $2$. In a group of order $2$ the square of every element is the identity, so for every $g \in A_4$ we have $(gH)^2 = g^2 H = H$, that is, $g^2\in H$.
 
   Let $a, b, c$ be distinct. Squaring the $3$-cycle $(a\,c\,b)$ moves each entry two places along it: $a \mapsto b$, $b \mapsto c$ and $c \mapsto a$. So $(a\,b\,c) = (a\,c\,b)^2$, and $(a\,c\,b)$ is a $3$-cycle, hence even, hence in $A_4$. So every $3$-cycle is the square of an element of $A_4$ and lies in $H$. There are eight $3$-cycles in $A_4$, and with $e$ they give nine elements of $H$. That contradicts $|H| = 6$. $\blacksquare$
 source:
@@ -21,11 +21,14 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+proves: grp.permutations.a4-no-subgroup-of-order-6
+scope_review: reconciled
 references:
-- grp.cosets.index-two-contains-squares
+- grp.permutations.alternating-group
 - grp.cosets.index-two-normal
 - grp.cosets.quotient-group
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.count-by-cycle-type
 annotations:
   uses_note:
   - '[[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]], [[grp.cosets.quotient-group]].'
@@ -35,3 +38,19 @@ relations:
 - relation: uses
   target: grp.cosets.index-two-contains-squares
   reason: The proof puts every 3-cycle, a square in A_4, into a subgroup of index 2.
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Get A4 of order twelve and use its even permutations to identify the relevant 3-cycles.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make the hypothesised subgroup normal so there is a quotient group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use the exponent of the quotient of order two to force every square into the subgroup.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Make the inverse of each 3-cycle an even square root.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Count the eight 3-cycles that cannot all fit into six elements.

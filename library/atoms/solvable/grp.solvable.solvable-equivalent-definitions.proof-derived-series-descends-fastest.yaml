@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
 - atom: grp.solvable.derived-series-functorial
   citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
-legacy_target: grp.solvable.solvable-equivalent-definitions
+proves: grp.solvable.derived-length-and-abelian-series
+scope_review: reconciled
 references:
 - grp.solvable.derived-series-descends-fastest
 - grp.solvable.derived-series-functorial
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
   packaging:
   - A cycle of implications.
+requires:
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Show that each derived series term is normal in the ambient group.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Recognise the quotient of each term by its derived subgroup as abelian.
+- atom: grp.solvable.derived-series-descends-fastest
+  capability: apply
+  reason: Show that the derived series reaches the trivial group at least as early as any given abelian series.

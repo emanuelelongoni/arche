@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.sylow-theorems]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.no-room-for-a-second-sylow
+proves: grp.sylow.no-room-for-a-second-sylow
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.sylow.normal-iff-unique
@@ -35,3 +36,13 @@ annotations:
   packaging:
   - 'Direct: an inclusion between two finite sets, and a bound on the larger, force equality. The move
     is [[tech.compare-sizes-to-force-equality]].'
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Each Sylow p-subgroup has the full p-power order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: All its elements have orders dividing that prime power.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Identifying each Sylow subgroup with the same set gives normality.

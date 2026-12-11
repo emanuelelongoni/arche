@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.products.factors-in-product
+proves: grp.products.coordinate-factor-quotients
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
   packaging:
   - 'Direct: the cosets are computed and an explicit isomorphism written down.'
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute the left and right cosets as the sets with one coordinate fixed.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Recognise that agreement of corresponding left and right cosets gives normality.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiply the cosets by multiplying their representative coordinates.

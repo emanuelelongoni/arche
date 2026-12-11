@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
-legacy_target: grp.pgroups.p-group-iff-prime-power-order
+proves: grp.pgroups.p-group-iff-prime-power-order
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
   packaging:
   - Direct for the first direction; contradiction for the second.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If the group order is a power of p, the order of every cyclic subgroup divides that power.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Any prime dividing the finite group order must occur as an element order.

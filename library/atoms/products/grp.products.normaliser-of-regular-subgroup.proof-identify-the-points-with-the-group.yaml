@@ -47,7 +47,8 @@ cited_uses:
   citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
     [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
     part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
-legacy_target: grp.products.normaliser-of-regular-subgroup
+proves: grp.products.normaliser-of-regular-subgroup
+scope_review: reconciled
 references:
 - grp.actions.regular-action
 - grp.actions.regular-is-the-group-itself
@@ -62,3 +63,22 @@ annotations:
     part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
   packaging:
   - Direct, by transport of structure.
+requires:
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Identify each point with its unique translating group element relative to the chosen base point.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Transport the semidirect product normaliser and its identity stabiliser to the original action.
+- atom: grp.products.translation-centralisers
+  capability: apply
+  reason: Transport the centraliser of the left regular subgroup back to the original action.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use conjugation to give the isomorphism of conjugate regular subgroups.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: Count the conjugates of the regular subgroup by its normaliser index.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Compute this index in the finite symmetric group.

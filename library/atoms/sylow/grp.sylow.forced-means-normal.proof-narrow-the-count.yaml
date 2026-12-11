@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
-legacy_target: grp.sylow.forced-means-normal
+proves: grp.sylow.forced-means-normal
+scope_review: reconciled
 references:
 - grp.sylow.counting
 - grp.sylow.normal-iff-unique
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow subgroups is one of the eligible divisors in the forced order criterion.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique Sylow subgroup is normal and contains every p-subgroup.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Every subgroup of full p-power order is Sylow.

@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.permutations.power-of-a-cycle
   citation: '[[grp.permutations.disjoint-permutations-commute]], part 1 of [[grp.permutations.power-of-a-cycle]],
     [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
-legacy_target: grp.permutations.order-from-cycle-type
+proves: grp.permutations.order-from-cycle-type
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.permutations.disjoint-permutations-commute
@@ -37,3 +38,10 @@ annotations:
     [[grp.foundations.order-of-element]] (the order is the least positive exponent giving $e$).'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: Power the disjoint cycles separately and recognise an identity power on each support by divisibility.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Identify the least positive common exponent as the order.

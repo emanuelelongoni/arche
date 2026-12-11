@@ -1,0 +1,19 @@
+id: grp.pgroups.elementary-abelian-complement-exists
+kind: statement
+cluster: pgroups
+status: draft
+body: Every subgroup $W$ of a finite elementary abelian $p$-group $E$ has a complement, a subgroup $U$
+  with $W\cap U=\{0\}$ and $E=W+U$. In particular $E$ is the internal direct product of $W$ and $U$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 170
+  last: 177
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.elementary-abelian-complements
+  reason: The first conclusion asserts that every subgroup is a direct factor.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: An elementary abelian group is abelian and multiplication by p is zero.

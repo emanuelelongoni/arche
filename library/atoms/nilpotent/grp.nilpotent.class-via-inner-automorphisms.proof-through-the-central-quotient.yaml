@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.nilpotent.class-via-inner-automorphisms
+proves: grp.nilpotent.class-via-inner-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.nilpotent.central-quotient-criterion
@@ -43,3 +44,13 @@ annotations:
     [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; two implications.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The inner automorphism group is isomorphic to the quotient of G by its centre.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Passing to the central quotient lowers the class by one in the nontrivial case and detects nilpotence.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The central quotient is abelian exactly when the derived subgroup lies in the centre.

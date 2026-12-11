@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.extensions.outer-action]], [[grp.extensions.factor-set]], [[grp.extensions.order-kills-cohomology]],
     [[grp.extensions.split-iff-complement]], [[grp.extensions.complements-and-h1]], [[grp.cosets.lagrange]],
     [[grp.cosets.product-formula]].'
-legacy_target: grp.extensions.schur-zassenhaus-abelian-kernel
+proves: grp.extensions.schur-zassenhaus-abelian-kernel
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -67,3 +68,30 @@ annotations:
   packaging:
   - 'Direct and constructive: the complement is $\lbrace \iota(-c''(x))\, s(x) \rbrace$, and the conjugating
     element is $\iota(a'')$.'
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Identify the subgroup and its quotient as the ends of the extension to which cohomology is applied.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Regard the abelian normal subgroup as a module for the quotient action defined by conjugation.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Compute the cocycle of a section and change it by the cochain whose coboundary cancels that cocycle.
+- atom: grp.extensions.order-kills-cohomology
+  capability: apply
+  reason: Use invertibility of multiplication by the quotient order to write every cocycle as a coboundary
+    and every derivation as principal.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Use the corrected homomorphic section to obtain a complement and choose the section associated to
+    an existing complement.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: Conjugate one complement into another using the kernel element witnessing a principal derivation.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Use coprimality to force a subgroup of the prescribed order to meet the kernel trivially.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Conclude that the product of those two disjoint subgroups fills G.

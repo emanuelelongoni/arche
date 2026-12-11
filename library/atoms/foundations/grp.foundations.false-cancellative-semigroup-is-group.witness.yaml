@@ -1,0 +1,17 @@
+id: grp.foundations.false-cancellative-semigroup-is-group.witness
+kind: witness
+cluster: foundations
+status: draft
+body: Positive integers under addition form a nonempty associative semigroup. Adding the same integer
+  on either side is injective. An identity would satisfy 1 + e = 1, forcing e = 0, outside the semigroup.
+  Hence it is not a group.
+source:
+  path: migration/source/blueprint/grp.foundations.yaml
+  first: 183
+  last: 183
+references: []
+refutes: grp.foundations.false-cancellative-semigroup-is-group
+requires:
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: Testing an identity at the element 1 forces the only possible candidate to be zero.

@@ -1,0 +1,22 @@
+id: grp.extensions.transfer-homomorphism-and-transversal-independence
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (transversal independence and multiplicativity of transfer).** Let $H$ have finite index $n$ in $G$. Choose left coset representatives $t_1,\ldots,t_n$. For $g\in G$ write $gt_i=t_{g(i)}h_i$ with $h_i\in H$, where $g(i)$ is determined by the action on the left cosets. Then $V(g)=h_1\cdots h_nH'$ is independent of the representatives and their numbering, and $V:G\to H/H'$ is a homomorphism.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 127
+  last: 135
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.transfer
+  reason: Extracts the independence and homomorphism assertions in parts 2 and 3 of the transfer theorem.
+requires:
+- atom: grp.actions.coset-action
+  capability: interpret
+  reason: Identify the permutation of the left cosets used to define the factors.
+- atom: grp.solvable.derived-subgroup
+  capability: interpret
+  reason: Read the quotient $H/H'$ in which the factors are multiplied.

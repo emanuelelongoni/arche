@@ -9,7 +9,7 @@ body: |-
 
   Write $C_p$ additively as $\mathbb{F}_p$. Let $f : G \to \mathbb{F}_p$ be a homomorphism. Its image is a subgroup of $\mathbb{F}_p$, and $G/\ker f$ is isomorphic to it, so $G/\ker f$ is elementary abelian and $\Phi(G) \le \ker f$ by part 3 of [[grp.pgroups.frattini-of-p-group]]. So $f$ factors through $V$: $f = \bar f \circ \pi$ for a unique homomorphism $\bar f : V \to \mathbb{F}_p$ ([[grp.homs.quotient-universal-property]]), and $\bar f$ is linear by part 3 of [[grp.pgroups.elementary-abelian]]. Conversely every linear map $V \to \mathbb{F}_p$ composed with $\pi$ is a homomorphism $G \to \mathbb{F}_p$. So the homomorphisms $G \to \mathbb{F}_p$ correspond one to one to the linear maps $V \to \mathbb{F}_p$. A linear map is fixed by its values on a basis of $V$, which can be chosen freely, so there are $p^d$ of them. A homomorphism to $\mathbb{F}_p$ is surjective exactly when it is not zero, since the only subgroups of $\mathbb{F}_p$ are $\lbrace 0 \rbrace$ and $\mathbb{F}_p$. So there are $p^d - 1$ surjections $G \to \mathbb{F}_p$.
 
-  By [[grp.pgroups.homomorphism-onto-c-p]], the maximal subgroups of $G$ are exactly the kernels of these surjections. Sort the surjections by kernel. Fix a maximal subgroup $M$ and one surjection $f$ with kernel $M$. For each automorphism $\alpha$ of $\mathbb{F}_p$, $\alpha \circ f$ is a surjection with kernel $M$, and different $\alpha$ give different maps because $f$ is onto. Conversely let $f'$ be a surjection with kernel $M$. By [[grp.homs.first-isomorphism]], $f$ and $f'$ induce isomorphisms $\tilde f, \tilde f' : G/M \to \mathbb{F}_p$, and $\alpha = \tilde f' \circ \tilde f^{-1}$ is an automorphism of $\mathbb{F}_p$ with $f' = \alpha \circ f$. So exactly $|\mathrm{Aut}(C_p)| = p - 1$ surjections have kernel $M$ ([[grp.homs.aut-of-cyclic]]). The $p^d - 1$ surjections fall into classes of $p - 1$, one class for each maximal subgroup, so there are $(p^d - 1)/(p - 1)$ maximal subgroups. $\blacksquare$
+  The maximal subgroups are exactly the kernels of these surjections, because each maximal subgroup is normal of index $p$, and any kernel of index $p$ is maximal. The kernel of a form on $V$ is a hyperplane, and every hyperplane is the kernel of a nonzero form by projection onto its one-dimensional quotient. Thus $M\mapsto M/\Phi(G)$ is the correspondence with hyperplanes, inverse to preimage. Sort the surjections by kernel. Fix a maximal subgroup $M$ and one surjection $f$ with kernel $M$. For each automorphism $\alpha$ of $\mathbb{F}_p$, $\alpha \circ f$ is a surjection with kernel $M$, and different $\alpha$ give different maps because $f$ is onto. Conversely let $f'$ be a surjection with kernel $M$. By [[grp.homs.first-isomorphism]], $f$ and $f'$ induce isomorphisms $\tilde f, \tilde f' : G/M \to \mathbb{F}_p$, and $\alpha = \tilde f' \circ \tilde f^{-1}$ is an automorphism of $\mathbb{F}_p$ with $f' = \alpha \circ f$. So exactly $|\mathrm{Aut}(C_p)| = p - 1$ surjections have kernel $M$ ([[grp.homs.aut-of-cyclic]]). The $p^d - 1$ surjections fall into classes of $p - 1$, one class for each maximal subgroup, so there are $(p^d - 1)/(p - 1)$ maximal subgroups. $\blacksquare$
 source:
   path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
   first: 304
@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.pgroups.homomorphism-onto-c-p
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
     [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
-legacy_target: grp.pgroups.maximal-subgroup-count
+proves: grp.pgroups.maximal-subgroup-count
+scope_review: reconciled
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.first-isomorphism
@@ -47,3 +48,24 @@ annotations:
     [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
   packaging:
   - 'Direct: a finite set (the surjections) split into classes of equal size.'
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Every homomorphism into the additive group of the field of p elements kills the Frattini subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Maps out of the Frattini quotient are linear forms, and nonzero forms have hyperplane kernels.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Killing the Frattini subgroup gives a unique form on the quotient.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The maximal subgroups are exactly the normal subgroups of index p and hence the kernels of the
+    surjections.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Two surjections with the same kernel induce isomorphisms from the same quotient to the field's
+    additive group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: There are p minus one automorphisms of the additive group of the field of p elements.

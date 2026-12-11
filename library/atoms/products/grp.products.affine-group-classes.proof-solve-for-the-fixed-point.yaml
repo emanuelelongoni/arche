@@ -19,7 +19,7 @@ body: |-
 
   *Part 3.* For $F = \mathbb{F}_q$ there are $q - 1$ translations other than the identity, and for each of the $q - 2$ values $a \ne 0, 1$ there are $q$ maps with multiplier $a$, one for each $b$. That gives $1 + 1 + (q - 2) = q$ classes of the stated sizes. (For $q = 2$ the classes are the identity and the one other element.)
 
-  *Part 4.* Let $a \ne 1$. By part 2, $f_{a,b}$ is conjugate to $f_{a,0}$, and conjugate elements have the same order. By the composition rule $f_{a,0}^k = f_{a^k, 0}$, which is the identity exactly when $a^k = 1$. So the order of $f_{a,b}$ is the order of $a$. For a translation, $t_b^k = t_{kb}$, and for $b \ne 0$ the element $kb = (k \cdot 1)\, b$ is $0$ exactly when $k \cdot 1 = 0$ in $F$: for $k \ge 1$ that happens exactly when the characteristic is a prime $p$ dividing $k$. $\blacksquare$
+  *Part 4.* Let $a \ne 1$. By part 2, $f_{a,b}$ is conjugate to $f_{a,0}$, and conjugate elements have the same order. By the composition rule $f_{a,0}^k = f_{a^k, 0}$, which is the identity exactly when $a^k = 1$. So the order of $f_{a,b}$ is the order of $a$. For a translation, $t_b^k = t_{kb}$, and for $b \ne 0$ the element $kb = (k \cdot 1)\, b$ is $0$ exactly when $k \cdot 1 = 0$ in $F$: for $k\ge1$ this happens in characteristic $p>0$ exactly when $p\mid k$, and it never happens in characteristic zero. $\blacksquare$
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 408
@@ -27,7 +27,8 @@ source:
 cited_uses:
 - atom: grp.products.affine-group
   citation: '[[grp.products.affine-group]].'
-legacy_target: grp.products.affine-group-classes
+proves: grp.products.affine-group-classes
+scope_review: reconciled
 references:
 - grp.products.affine-group
 annotations:
@@ -35,3 +36,16 @@ annotations:
   - '[[grp.products.affine-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: Use the affine map formula, multiplier homomorphism, and explicit formula for conjugation.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport conjugation through the multiplier homomorphism to a commutative group.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Describe each conjugacy class by the complete orbit of conjugating maps.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Replace the order calculation by the order of a representative with translation term zero.

@@ -1,0 +1,28 @@
+id: grp.products.lifted-inner-action-direct-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $t:H\to N$ be a homomorphism and let $H$ act on $N$ by $\varphi_h(n)=t(h)nt(h)^{-1}$. Then $(n,h)\mapsto(nt(h),h)$ is an isomorphism $N\rtimes_\varphi H\to N\times H$. The subgroup $\{(t(h)^{-1},h):h\in H\}$ is a normal complement of the standard copy of $N$ and commutes elementwise with it.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 218
+  last: 232
+references:
+- grp.products.semidirect-product
+- grp.products.direct-product
+- grp.products.complement
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The domain is the semidirect product for this inner action.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target has the ordinary coordinatewise multiplication.
+- atom: grp.products.complement
+  capability: read
+  reason: The stated subgroup supplies an internal decomposition with the normal factor.
+relations:
+- relation: specialises
+  target: grp.products.inner-action-gives-direct-product
+  reason: This isolates the explicit isomorphism and complement for a supplied homomorphic lift.

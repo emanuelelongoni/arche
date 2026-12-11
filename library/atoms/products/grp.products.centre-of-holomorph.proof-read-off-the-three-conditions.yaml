@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
 - atom: grp.products.semidirect-centre
   citation: '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
-legacy_target: grp.products.centre-of-holomorph
+proves: grp.products.centre-of-holomorph
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.products.semidirect-centre
@@ -28,3 +29,16 @@ annotations:
   - '[[grp.products.semidirect-centre]], [[grp.cosets.centre]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show the common fixed-point set is a subgroup by using the quotient-of-elements test.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move products and inverses through the automorphisms in that subgroup test.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use the inner automorphisms to prove that the common fixed points are central.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: Characterise central pairs using the three conditions for a semidirect-product centre.

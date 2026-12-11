@@ -75,7 +75,8 @@ cited_uses:
   citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
     [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
     [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.gl2-f3-data-sheet
+proves: grp.zoo.gl2-f3-data-sheet
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.permutations.a4-no-subgroup-of-order-6
@@ -93,3 +94,10 @@ annotations:
     [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct, case by case.
+requires:
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: Trace and determinant classify nonscalar conjugacy classes.
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  capability: apply
+  reason: The four-line action controls subgroups containing the scalar kernel.

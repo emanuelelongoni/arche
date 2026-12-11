@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
 - atom: grp.permutations.sign-is-unique
   citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
-legacy_target: grp.permutations.unique-subgroup-of-index-two
+proves: grp.permutations.unique-subgroup-of-index-two
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.sign-is-unique
@@ -26,3 +27,14 @@ annotations:
   - '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Ensure the index-two subgroup is the kernel of a quotient homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Form the two-element quotient and identify its kernel.
+- atom: grp.permutations.sign-is-unique
+  capability: apply
+  reason: Identify the surjective quotient homomorphism with the sign, hence its kernel with the alternating
+    group.

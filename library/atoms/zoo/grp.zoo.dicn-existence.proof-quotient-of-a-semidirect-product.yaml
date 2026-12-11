@@ -50,7 +50,8 @@ cited_uses:
 - atom: tech.work-in-a-quotient
   citation: '[[grp.products.semidirect-product]], [[grp.cosets.centre]], [[grp.cosets.quotient-group]],
     [[grp.zoo.v4]]. Techniques: [[tech.build-a-semidirect-product]], [[tech.check-on-generators]], [[tech.work-in-a-quotient]].'
-legacy_target: grp.zoo.dicn-existence
+proves: grp.zoo.dicn-existence
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.quotient-group
@@ -65,3 +66,10 @@ annotations:
     Techniques: [[tech.build-a-semidirect-product]], [[tech.check-on-generators]], [[tech.work-in-a-quotient]].'
   packaging:
   - Direct construction.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Constructs the group before dividing out the central involution.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Passes the generator relations to the quotient.

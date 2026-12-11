@@ -1,0 +1,20 @@
+id: grp.permutations.cycle-transposition-formulas
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For distinct points $a_1,\ldots,a_k$ with $k\ge2$, $(a_1\,\dots\,a_k)=(a_1\,a_k)\cdots(a_1\,a_2)=(a_1\,a_2)(a_2\,a_3)\cdots(a_{k-1}\,a_k)$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 122
+  last: 128
+references:
+- grp.permutations.cycle
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The parentheses denote cycles and transpositions composed from right to left.
+relations:
+- relation: specialises
+  target: grp.permutations.cycle-as-transpositions
+  reason: This isolates the two factorisations of a single cycle from their application to every permutation.

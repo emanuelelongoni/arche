@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]],
     [[grp.products.direct-product]].'
-legacy_target: grp.products.semidirect-direct-iff-trivial-action
+proves: grp.products.semidirect-direct-iff-trivial-action
+scope_review: reconciled
 references:
 - grp.products.direct-product
 - grp.products.normal-trivial-intersection-commute
@@ -42,3 +43,16 @@ annotations:
   - '[[grp.products.semidirect-structure]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
   packaging:
   - A cycle of implications, with (1) ⇔ (2) separately.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compare the coordinatewise multiplication with the twisted multiplication.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Test equality of multiplications and commute the standard factors under a trivial action.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the normal first factor, trivial intersection, unique factorisation and conjugation formula.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Deduce elementwise commutation from normality of both standard factors.

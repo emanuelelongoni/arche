@@ -1,0 +1,28 @@
+id: grp.products.finite-internal-product-multiplication-isomorphism
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $H_1,\ldots,H_n$ be independent normal subgroups generating $G$, with $n\ge1$. Then $(h_1,\ldots,h_n)\mapsto h_1\cdots h_n$ is an isomorphism from their external direct product to $G$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 193
+  last: 203
+references:
+- grp.products.direct-product
+- grp.products.independent-family
+- grp.cosets.normal-subgroup
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The source uses coordinatewise multiplication.
+- atom: grp.products.independent-family
+  capability: read
+  reason: Each subgroup meets the join of the others trivially.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each factor is a normal subgroup of G.
+relations:
+- relation: specialises
+  target: grp.products.internal-product-of-many
+  reason: This isolates the implication from an internal decomposition to a multiplication isomorphism.

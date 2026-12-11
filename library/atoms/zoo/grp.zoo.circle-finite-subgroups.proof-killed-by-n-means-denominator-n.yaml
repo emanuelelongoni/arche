@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.zoo.roots-of-unity-cyclic
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]],
     [[grp.zoo.circle]].'
-legacy_target: grp.zoo.circle-finite-subgroups
+proves: grp.zoo.circle-finite-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.circle
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.q-mod-z-torsion]], [[grp.zoo.roots-of-unity-cyclic]], [[grp.zoo.circle]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.circle-exponential-isomorphism
+  capability: apply
+  reason: Transport the denominator calculation from the reals modulo integers to the circle.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every element of a subgroup of order n is killed by n.

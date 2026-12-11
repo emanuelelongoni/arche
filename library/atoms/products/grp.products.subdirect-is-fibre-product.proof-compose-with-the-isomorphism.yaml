@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.products.goursat]], [[grp.products.fibre-product]].'
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]], [[grp.products.fibre-product]].'
-legacy_target: grp.products.subdirect-is-fibre-product
+proves: grp.products.subdirect-is-fibre-product
+scope_review: reconciled
 references:
 - grp.products.fibre-product
 - grp.products.goursat
@@ -30,3 +31,16 @@ annotations:
   - '[[grp.products.goursat]], [[grp.products.fibre-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.subdirect-product
+  capability: apply
+  reason: Use surjectivity of both coordinate projections.
+- atom: grp.products.goursat-common-quotient
+  capability: apply
+  reason: Describe the subgroup as matched pairs in the two quotient groups.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Make the maps to the common quotient into surjective homomorphisms.
+- atom: grp.products.fibre-product
+  capability: apply
+  reason: Use the converse that pairs of quotient surjections define subdirect products.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.quotient-by-centre-cyclic
   citation: '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.pgroups.centre-index-at-least-p-squared
+proves: grp.pgroups.centre-index-at-least-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.cosets.quotient-by-centre-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Contradiction, then a case split.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The centre index is a power of p, and if it is p then the quotient is cyclic.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is a normal subgroup so the quotient exists.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre forces the whole group to be abelian.

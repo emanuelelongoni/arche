@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
-legacy_target: grp.products.coprime-normal-subgroups
+proves: grp.products.coprime-normal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Make the intersection order divide the two coprime subgroup orders.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compute the size of the product set once the intersection is trivial.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Identify the product set with G because it is a subset of the same finite size.

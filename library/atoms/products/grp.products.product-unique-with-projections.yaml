@@ -1,0 +1,25 @@
+id: grp.products.product-unique-with-projections
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If a group $P$ with homomorphisms $q_1:P\to G$ and $q_2:P\to H$ has the universal mapping property into a product, then $x\mapsto(q_1(x),q_2(x))$ is the unique isomorphism $P\to G\times H$ compatible with both projections.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 190
+  last: 198
+references:
+- grp.products.maps-into-product
+- grp.foundations.isomorphic-groups
+requires:
+- atom: grp.products.maps-into-product
+  capability: read
+  reason: The premise asks for the same existence and uniqueness property as the ordinary product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion identifies the two underlying groups by a specified isomorphism.
+relations:
+- relation: specialises
+  target: grp.products.product-universal-property
+  reason: This isolates uniqueness of the product with its projections from the construction of each map
+    into the ordinary product.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
 - atom: grp.pgroups.burnside-basis
   citation: '[[grp.pgroups.burnside-basis]], [[grp.actions.fixed-point-congruence]], [[grp.actions.cauchy]].'
-legacy_target: grp.nilpotent.action-on-frattini-quotient
+proves: grp.nilpotent.frattini-action-prime-support
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.fixed-point-congruence
@@ -38,3 +39,18 @@ relations:
     q and take a fixed point in each coset; the coprime proof then spreads the fixed point over its coset,
     while the Frattini proof lets the subgroup of fixed points map onto P/Phi(P) and concludes with the
     Burnside basis theorem.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: A prime-order automorphism of order distinct from p fixes an element in each Frattini coset
+    of p-power size.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: The fixed-point subgroup meeting every Frattini coset generates the entire group and equals
+    it.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Excluding prime orders distinct from p proves the kernel is a p-group.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: An automorphism of nontrivial coprime order has a power of prime order distinct from p.

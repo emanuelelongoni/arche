@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
     [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
     (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
-legacy_target: grp.sylow.sylow-of-gl
+proves: grp.sylow.sylow-of-gl
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 - grp.actions.orbit-stabiliser-finite-count
@@ -81,3 +82,23 @@ relations:
     is conjugate into U; that statement says the same for a finite p-subgroup of GL_n(F) over any field
     F of characteristic p, so these steps are its case F = F_q, with the fixed vector found by the same
     fixed-point congruence.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: A p-group of matrices fixes a nonzero vector by counting fixed vectors modulo p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The action on the quotient by the fixed line has image of prime-power order, permitting induction.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: A matrix stabilises the standard flag precisely when it is upper triangular.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The number of flags times the size of their common stabiliser gives the group order.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: The diagonal homomorphism has kernel U and image of order prime to p, so every p-subgroup of
+    B lies in U.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The displayed group order identifies U as a Sylow subgroup after its free entries are counted.

@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.zoo.zn-is-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.lagrange]],
     division with remainder.'
-legacy_target: grp.zoo.cn-subgroup-lattice
+proves: grp.zoo.cn-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-element
@@ -41,3 +42,10 @@ annotations:
     with remainder.'
   packaging:
   - Direct; the step $s = 0$ is by minimality of $m$.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Counts the powers of the least positive representative.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: Uses the concrete residue operation to classify the subgroups.

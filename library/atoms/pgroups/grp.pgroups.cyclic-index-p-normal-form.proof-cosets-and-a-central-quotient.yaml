@@ -59,7 +59,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.pgroups.maximal-subgroups]] (the one place where the order must be a power of $p$),
     [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.pgroups.cyclic-index-p-normal-form
+proves: grp.pgroups.cyclic-index-p-normal-form
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.aut-of-cyclic
@@ -73,3 +74,22 @@ annotations:
   - 'Direct; part 5 by induction on $j$. Part 4 is a construction: the semidirect product $S$ handles
     the action, and the central quotient handles $y^p = x^s$, so associativity never has to be checked
     by hand.'
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A cyclic subgroup of index p is normal and has quotient of order p.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Multiplication by a unit modulo the cyclic order is an automorphism, so admissible actions define
+    the extension.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: An extension with an auxiliary larger cyclic factor lets the desired power relation be imposed
+    by a central quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Taking the central quotient identifies the auxiliary p-th power with the prescribed element
+    of the cyclic subgroup.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Induction on powers gives the multiplication formula and the identities in the normal coordinates.

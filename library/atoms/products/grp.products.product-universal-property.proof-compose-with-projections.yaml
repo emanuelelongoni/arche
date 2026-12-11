@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
-legacy_target: grp.products.product-universal-property
+proves: grp.products.maps-into-product
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.products.direct-product
@@ -37,3 +38,10 @@ annotations:
   packaging:
   - 'Direct: an explicit construction, then uniqueness from the fact that a pair is determined by its
     entries.'
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Use the coordinatewise multiplication to compare products before and after projection.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Verify preservation of products for the pair of component maps.

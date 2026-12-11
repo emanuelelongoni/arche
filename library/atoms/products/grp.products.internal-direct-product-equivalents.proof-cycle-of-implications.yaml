@@ -9,7 +9,7 @@ body: |-
 
   *(a) ⇒ (b).* $H$ and $K$ commute elementwise by [[grp.products.normal-trivial-intersection-commute]]. Every element of $G = HK$ is some product $hk$, and in one way only by [[grp.products.unique-representation-iff-trivial-intersection]], since $H \cap K = \lbrace e \rbrace$.
 
-  *(b) ⇒ (c).* The map $\mu$ is a homomorphism because $H$ and $K$ commute, by the computation in Proof A of [[grp.products.internal-direct-product]]: $\mu(h, k)\mu(h', k') = hkh'k' = hh'kk' = \mu(hh', kk')$. "Every element is $hk$" says that $\mu$ is surjective, and "in exactly one way" says it is injective.
+  *(b) ⇒ (c).* The map $\mu$ is a homomorphism because $H$ and $K$ commute, by the coordinate calculation $\mu(h, k)\mu(h', k') = hkh'k' = hh'kk' = \mu(hh', kk')$. "Every element is $hk$" says that $\mu$ is surjective, and "in exactly one way" says it is injective.
 
   *(c) ⇒ (a).* $\mu$ is surjective, so $HK = G$. If $x \in H \cap K$ then $\mu(x, e) = x = \mu(e, x)$, so $(x, e) = (e, x)$ by injectivity, and $x = e$. For normality of $H$: let $g \in G$ and $h_0 \in H$; write $g = hk$. Since $\mu$ is a homomorphism and $(e, k)(h_0, e) = (h_0, e)(e, k)$ in $H \times K$, we get $k h_0 = h_0 k$. So $g h_0 g^{-1} = h k h_0 k^{-1} h^{-1} = h h_0 h^{-1}$, which lies in $H$. The same argument with the roles exchanged shows that $K$ is normal. $\blacksquare$
 
@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.products.unique-representation-iff-trivial-intersection
   citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.unique-representation-iff-trivial-intersection]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.products.internal-direct-product-equivalents
+proves: grp.products.internal-direct-product-equivalents
+scope_review: reconciled
 references:
 - grp.products.internal-direct-product
 - grp.products.normal-trivial-intersection-commute
@@ -39,3 +40,17 @@ annotations:
     [[grp.products.internal-direct-product]].'
   packaging:
   - A cycle of three direct implications.
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Pass from normal factors meeting trivially to elementwise commutation.
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: apply
+  reason: Use trivial intersection to make each factorisation unique.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compare coordinate products to verify the homomorphism and recover commutation of the two embedded
+    factors.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Show that conjugating by a product of the two factors preserves each one.

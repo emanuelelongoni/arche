@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
     [[grp.zoo.dn]], [[grp.free.von-dyck]].'
-legacy_target: grp.classification.order-2p
+proves: grp.classification.order-2p
+scope_review: reconciled
 references:
 - grp.classification.order-2p
 - grp.free.von-dyck
@@ -53,3 +54,20 @@ annotations:
     [[grp.free.von-dyck]].'
   packaging:
   - Direct; a special case of the classification.
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The classification with the smaller prime two gives the cyclic group and a unique nonabelian
+    group.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The dihedral group of this order is nonabelian, so it is the second isomorphism class.
+- atom: grp.sylow.order-pq-relation
+  capability: apply
+  reason: The residue giving conjugation by an involution has order two in the nonabelian case.
+- atom: grp.sylow.order-pq-presentation
+  capability: apply
+  reason: The presentation for the inversion multiplier has order 2q, as does its dihedral image.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The rotation and reflection satisfying the relations give a map from the presented group.

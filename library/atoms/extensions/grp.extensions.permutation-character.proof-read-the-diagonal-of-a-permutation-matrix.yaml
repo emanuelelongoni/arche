@@ -11,7 +11,7 @@ body: |-
 
   *Part 2.* For $v = \sum_x a_x e_x$ we have $\rho(g)v = \sum_x a_x e_{g \cdot x}$, in which the coefficient of $e_{g \cdot x}$ is $a_x$. So $\rho(g)v = v$ exactly when $a_{g \cdot x} = a_x$ for all $x$. Hence $v$ is fixed by all of $G$ exactly when $a_y = a_x$ whenever $y$ is in the orbit of $x$. The vectors $\sum_{x \in O} e_x$, one for each orbit $O$, are therefore a basis of $(\mathbb{C}^X)^G$: they are fixed, they are linearly independent because the orbits are disjoint, and a fixed vector is the combination of them with the constant values of its coefficients. So $\dim(\mathbb{C}^X)^G$ is the number of orbits, and the displayed formula is [[grp.extensions.fixed-space-dimension]] for this representation.
 
-  *Part 3.* The line $L$ is spanned by $\sum_x e_x$, which is fixed by part 2. The coefficients of $\rho(g)v$ are those of $v$ in another order, so their sum is the same; hence $S$ is invariant. A vector in $L \cap S$ has all coefficients equal to some $a$ with $|X| \cdot a = 0$, so $a = 0$, because $|X| \ne 0$ in $\mathbb{C}$. And $S$ is the kernel of the linear map $v \mapsto \sum_x a_x$ from $\mathbb{C}^X$ onto $\mathbb{C}$, so $\dim S = |X| - 1$ (the dimension of the kernel of a linear map is the dimension of the space less that of the image). So $\dim L + \dim S = |X|$ and $L \cap S = 0$, which gives $\mathbb{C}^X = L \oplus S$. Every element of $G$ fixes $L$ pointwise, so $\chi_L = 1_G$, and $\pi = 1_G + \chi_S$ by property 4 of [[grp.extensions.character]].
+  *Part 3.* The line $L$ is spanned by $\sum_x e_x$, which is fixed by part 2. The coefficients of $\rho(g)v$ are those of $v$ in another order, so their sum is the same; hence $S$ is invariant. A vector in $L \cap S$ has all coefficients equal to some $a$ with $|X| \cdot a = 0$, so $a = 0$, because $|X| \ne 0$ in $\mathbb{C}$. Subtracting $\bigl(\sum_x a_x\bigr)/|X|$ from each coordinate of $v=\sum_x a_xe_x$ leaves a vector of $S$. This writes $v$ as a sum of a vector of $L$ and a vector of $S$. Since their intersection is zero, $\mathbb{C}^X=L\oplus S$. Every element of $G$ fixes $L$ pointwise, so $\chi_L = 1_G$, and $\pi = 1_G + \chi_S$ by property 4 of [[grp.extensions.character]].
 
   *Part 4.* For $h \in G$ and $g \in G$, $hg = g$ only if $h = e$. So a non-identity element fixes no point of $X = G$, and the identity fixes all $|G|$ points; part 1 gives the values of $\chi_{\mathrm{reg}}$. By part 1 of [[grp.extensions.character-determines-representation]] the multiplicity of $X_i$ in $\mathbb{C}[G]$ is
 
@@ -43,7 +43,8 @@ cited_uses:
   citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
     [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
     [[tech.take-inner-products-with-the-irreducible-characters]].'
-legacy_target: grp.extensions.permutation-character
+proves: grp.extensions.permutation-character
+scope_review: reconciled
 references:
 - grp.extensions.character
 - grp.extensions.character-determines-representation
@@ -57,3 +58,18 @@ annotations:
     [[tech.take-inner-products-with-the-irreducible-characters]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: Read the permutation action on basis vectors and its specialisation to the regular action.
+- atom: grp.extensions.fixed-space-dimension
+  capability: apply
+  reason: Identify the average number of fixed points with the dimension of the space of vectors constant on
+    orbits.
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: Subtract the trivial character for the coordinate-sum-zero summand and read degrees at the identity.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Compute regular multiplicities as inner products and expand the regular character in irreducible
+    characters.

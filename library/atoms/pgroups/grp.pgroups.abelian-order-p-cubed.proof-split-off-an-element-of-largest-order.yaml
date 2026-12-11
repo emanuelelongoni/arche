@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.products.internal-direct-product]].'
-legacy_target: grp.pgroups.abelian-order-p-cubed
+proves: grp.pgroups.abelian-order-p-cubed
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -45,3 +46,16 @@ annotations:
     [[grp.products.internal-direct-product]].'
   packaging:
   - A case split on the exponent; direct in each case.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The largest element order is p, p squared or p cubed and determines the case.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Inside a cyclic factor of order p squared, the elements killed by p are exactly its p-th powers.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The case where every element is killed by p is elementary abelian of rank three.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: A corrected element of order p outside the cyclic subgroup supplies its direct complement.

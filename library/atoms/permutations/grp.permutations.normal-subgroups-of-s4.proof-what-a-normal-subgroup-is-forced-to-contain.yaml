@@ -54,7 +54,8 @@ cited_uses:
   citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugation-relabels]],
     [[grp.permutations.generators-of-sn]], [[grp.permutations.an-generated-by-3-cycles]], [[grp.permutations.eg-class-splitting-a4]],
     [[grp.permutations.alternating-group]], [[grp.permutations.klein-four-in-s4]], [[grp.cosets.lagrange]].'
-legacy_target: grp.permutations.normal-subgroups-of-s4
+proves: grp.permutations.normal-subgroups-of-s4
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.permutations.alternating-group
@@ -71,3 +72,25 @@ annotations:
     [[grp.permutations.klein-four-in-s4]], [[grp.cosets.lagrange]].'
   packaging:
   - Cases on the element types present.
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: Include the whole class of every element lying in a normal subgroup.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Identify symmetric-group classes of transpositions, 4-cycles, 3-cycles and double transpositions.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Force the entire symmetric group from containment of its transpositions.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: Force the entire alternating group from containment of its 3-cycles.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: Use the split pairs of 3-cycle classes and the single double-transposition class in A4.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Recognise the remaining four-element candidate as a normal subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Conclude a subgroup containing A4 and one odd element has order twenty-four.

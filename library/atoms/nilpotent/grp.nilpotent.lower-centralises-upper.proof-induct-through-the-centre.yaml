@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
     (C1) to (C4).'
-legacy_target: grp.nilpotent.lower-centralises-upper
+proves: grp.nilpotent.lower-centralises-upper
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-central-series
 - grp.nilpotent.series-terms-characteristic
@@ -44,3 +45,14 @@ annotations:
   packaging:
   - Induction on $i$, with a statement about all groups, so that the hypothesis can be used for $G$ and
     for $G/Z(G)$ in the same step.
+requires:
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The lower series passes to the quotient by the centre, allowing induction there.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: An upper term in the quotient by the centre corresponds to the next upper term in the group.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Generators of the next lower term are commutators of elements of the preceding lower term and
+    the group.

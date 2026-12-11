@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.extensions.maschke
   citation: '[[grp.extensions.maschke]].'
-legacy_target: grp.extensions.complete-reducibility
+proves: grp.extensions.complete-reducibility
+scope_review: reconciled
 references:
 - grp.extensions.maschke
 annotations:
@@ -23,3 +24,11 @@ annotations:
   - '[[grp.extensions.maschke]].'
   packaging:
   - Strong induction on the dimension.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read the invariant summands, their restrictions and the dimensions of their direct sum.
+- atom: grp.extensions.maschke
+  capability: apply
+  reason: Split off a proper invariant subspace with an invariant complement so that induction can be applied
+    on both dimensions.

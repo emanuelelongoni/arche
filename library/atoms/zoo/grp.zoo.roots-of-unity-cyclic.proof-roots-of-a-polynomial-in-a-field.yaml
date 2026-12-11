@@ -18,7 +18,8 @@ cited_uses:
 - atom: grp.abelian.finite-subgroup-of-field-cyclic
   citation: '[[grp.abelian.finite-subgroup-of-field-cyclic]]; that $\mathbb{C}$ is algebraically closed;
     that a repeated root of a polynomial is a root of its derivative.'
-legacy_target: grp.zoo.roots-of-unity-cyclic
+proves: grp.zoo.complex-nth-roots-form-cyclic-group
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.zoo.roots-of-unity-cyclic
@@ -28,3 +29,7 @@ annotations:
     a repeated root of a polynomial is a root of its derivative.'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The roots form a finite subgroup of the multiplicative group of a field and hence are cyclic.

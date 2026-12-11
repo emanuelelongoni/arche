@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
     [[grp.cosets.quotient-group]].'
-legacy_target: grp.sylow.normaliser-p-elements
+proves: grp.sylow.normaliser-p-elements
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -45,3 +46,17 @@ annotations:
     [[grp.cosets.quotient-group]].'
   packaging:
   - Part 3 by contradiction; part 1 direct, by two divisibilities.
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The normaliser makes S normal, so quotienting by S is available.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If the quotient normaliser by S has order divisible by p, it has a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of that subgroup would be a strictly larger p-subgroup containing S.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of a p-subgroup in that quotient has prime-power order dividing an order prime to
+    p, so it is trivial.

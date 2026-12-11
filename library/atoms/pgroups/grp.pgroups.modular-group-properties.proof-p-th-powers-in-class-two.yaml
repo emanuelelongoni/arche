@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
     [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.pgroups.modular-group-properties
+proves: grp.pgroups.modular-group-properties
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.pgroups.class-two-identities
@@ -47,3 +48,17 @@ annotations:
     [[grp.foundations.order-of-power]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The normal form identifies the cyclic subgroup, the central powers and the derived subgroup.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The class-two power formula computes the correction from the central commutator of order p.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of the p-th power determines the order of the element when that power is nontrivial.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The elements killed by p form the product of two commuting cyclic groups of order p with trivial
+    intersection.

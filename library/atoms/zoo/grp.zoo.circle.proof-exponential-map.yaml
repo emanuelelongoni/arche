@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]]; the four facts about the complex exponential.'
-legacy_target: grp.zoo.circle
+proves: grp.zoo.circle-exponential-isomorphism
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.circle
@@ -24,3 +25,7 @@ annotations:
   - '[[grp.homs.first-isomorphism]]; the four facts about the complex exponential.'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The exponential homomorphism has kernel the integers and image the whole circle.

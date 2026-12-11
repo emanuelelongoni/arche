@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.extensions.burnside-normal-complement
+proves: grp.extensions.burnside-normal-complement
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.burnside-fusion
@@ -47,3 +48,22 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Use multiplicativity of transfer into the abelian Sylow subgroup.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: Write each factor of a transfer value on P as an element of P conjugate to a power of its argument.
+- atom: grp.extensions.burnside-fusion
+  capability: apply
+  reason: Replace those conjugations by elements of the normaliser, which centralise P by hypothesis.
+- atom: tech.bezout-on-exponents
+  capability: apply
+  reason: Invert the Sylow-index power map on P so the transfer is onto.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Show the kernel has order prime to p with quotient isomorphic to the Sylow subgroup.
+- atom: grp.extensions.normal-p-complement
+  capability: interpret
+  reason: Recognise the kernel as the asserted normal p-complement.

@@ -1,0 +1,19 @@
+id: grp.pgroups.frattini-automorphism-kernel-bound
+kind: statement
+cluster: pgroups
+status: draft
+body: Let $G$ be a finite $p$-group of order $p^n$ and let $d$ be the least number of generators of $G$.
+  Then the subgroup of automorphisms inducing the identity on $G/\Phi(G)$ has order dividing $p^{d(n-d)}$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 157
+  last: 173
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.aut-acts-on-frattini-quotient
+  reason: The assertion bounds the size of the kernel of the action on the Frattini quotient.
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: read
+  reason: The Frattini subgroup is characteristic, so automorphisms induce maps on its quotient.

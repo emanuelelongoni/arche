@@ -11,7 +11,7 @@ body: |-
 
   For $\sigma \in S_n$, the left coset $\sigma K$ is the set of permutations $\tau$ with $\tau(n) = \sigma(n)$: indeed $\tau \in \sigma K$ if and only if $\sigma^{-1}\tau \in K$, if and only if $\sigma^{-1}(\tau(n)) = n$, if and only if $\tau(n) = \sigma(n)$. For each point $j$, $H$ contains an element $h_j$ with $h_j(n) = j$: take $h_n = e$, $h_1 = (1\,n)$ and $h_j = (1\,j)(1\,n)$ for $2 \le j \le n - 1$, which sends $n$ to $1$ and then $1$ to $j$. Now let $\sigma \in S_n$ and $j = \sigma(n)$. Then $h_j \in \sigma K$, so $\sigma K = h_j K$, since two left cosets with a common element are equal ([[grp.cosets.coset]]). Every element of $h_j K$ is a product of $h_j \in H$ and an element of $K \subseteq H$, so $h_j K \subseteq H$. Hence $\sigma = \sigma e \in \sigma K \subseteq H$. So $H = S_n$.
 
-  *Part (i)* follows, since its set contains the set (ii). *Part (iii)* follows from (ii) by the relabelling $s_k (1\,k) s_k = (1\;\,k{+}1)$ of Proof A, which builds every $(1\,k)$ from the adjacent transpositions. $\blacksquare$
+  *Part (i)* follows, since its set contains the set (ii). *Part (iii)* follows from (ii) by the relabelling $s_k (1\,k) s_k = (1\;\,k{+}1)$ for $k\ge2$. Starting with $s_1=(1\,2)$, this builds every $(1\,k)$ from the adjacent transpositions. $\blacksquare$
 source:
   path: lessons/groups/permutations/04-generators-of-sn.md
   first: 236
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
 - atom: grp.permutations.conjugation-relabels
   citation: '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
-legacy_target: grp.permutations.generators-of-sn
+proves: grp.permutations.standard-transpositions-generate-sn
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.foundations.generated-subgroup
@@ -33,3 +34,15 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.foundations.generated-subgroup]]; for part (iii) also [[grp.permutations.conjugation-relabels]].'
   packaging:
   - Induction on $n$, through the stabiliser of the point $n$.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Recognise each left coset by the image of the specified point and use its representative to
+    recover the whole coset.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Choose the transpositions whose products reach every point from n and restrict the generators
+    fixing n.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Obtain the transpositions with a common point from the adjacent transpositions by conjugation.

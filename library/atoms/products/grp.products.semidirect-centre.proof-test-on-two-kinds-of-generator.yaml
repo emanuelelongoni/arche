@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
 - atom: grp.products.semidirect-structure
   citation: '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
-legacy_target: grp.products.semidirect-centre
+proves: grp.products.semidirect-centre
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.products.semidirect-structure
@@ -32,3 +33,16 @@ annotations:
   - '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Infer centrality by commuting with the two sets of standard generators.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the pair factorisation to see that the two embedded factors generate the whole group.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compare both multiplication orders against the elements of each embedded factor.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Express centrality in H as commuting with all second coordinates.

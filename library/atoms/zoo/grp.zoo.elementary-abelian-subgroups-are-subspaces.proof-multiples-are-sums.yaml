@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
 - atom: grp.zoo.elementary-abelian
   citation: '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.zoo.elementary-abelian-subgroups-are-subspaces
+proves: grp.zoo.elementary-abelian-subgroups-are-subspaces
+scope_review: reconciled
 references:
 - grp.pgroups.elementary-abelian
 - grp.zoo.elementary-abelian
@@ -28,3 +29,7 @@ annotations:
   - '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: Every scalar multiple is a repeated sum in the underlying group.

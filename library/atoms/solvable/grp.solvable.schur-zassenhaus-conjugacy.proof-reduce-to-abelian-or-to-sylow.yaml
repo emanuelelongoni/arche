@@ -82,7 +82,8 @@ cited_uses:
     [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
     [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
     [[grp.sylow.conjugacy]].'
-legacy_target: grp.solvable.schur-zassenhaus-conjugacy
+proves: grp.solvable.schur-zassenhaus-conjugacy
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-formula
@@ -106,3 +107,40 @@ annotations:
     uses Sylow''s theorems; part (b) never uses the abelian case and works with a Sylow subgroup of a
     minimal normal subgroup of $G/N$ instead. Part (b) uses nothing beyond Sylow''s conjugacy theorem
     and the fact that a minimal normal subgroup of a solvable group has prime power order.'
+requires:
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Recognise complements in each smaller group by order and preserve the complement property after conjugation.
+- atom: grp.solvable.derived-series-fully-invariant
+  capability: apply
+  reason: Make the last nontrivial derived term characteristic in a solvable kernel.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make that characteristic derived term normal in the full group.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Retain solvability in the normal Hall kernel or quotient after passing to smaller groups.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Compute the intersections when mapping complements to quotients and restricting to a normaliser.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift equality of conjugates modulo the appropriate normal subgroup back to the full group.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compute the relevant complement orders in the quotient and the order of each trace.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Conjugate complements in the abelian kernel case and in the common lift in part (a).
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup of the nontrivial solvable quotient in part (b).
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Give that minimal normal subgroup prime power order.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Align the Sylow traces of the two complements on the corresponding normal preimage.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify the quotient by the normal Hall subgroup in the second smaller quotient as solvable.

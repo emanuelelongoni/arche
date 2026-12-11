@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.sylow.normal-core-of-a-sylow
   citation: '[[grp.sylow.normal-core-of-a-sylow]].'
-legacy_target: grp.sylow.prime-power-factorial-test
+proves: grp.sylow.prime-power-factorial-test
+scope_review: reconciled
 references:
 - grp.sylow.normal-core-of-a-sylow
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.sylow.normal-core-of-a-sylow]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.normal-core-of-a-sylow
+  capability: apply
+  reason: The factorial valuation bound gives a nontrivial normal p-subgroup inside a proper Sylow subgroup.

@@ -1,0 +1,22 @@
+id: grp.solvable.derived-series-fully-invariant
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (invariance of the derived series).** For every group $G$ and $i\ge 0$, every endomorphism of $G$ maps $G^{(i)}$ into itself, and every automorphism maps it onto itself. In particular $G^{(i)}$ is characteristic and normal in $G$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 135
+  last: 135
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.derived-series-functorial
+  reason: Extracts the invariance and normality claims in part 3.
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Identify each term by iterating the derived subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Interpret the invariance under automorphisms as characteristicity.

@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.permutations.splitting-by-centraliser
   citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]],
     [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
-legacy_target: grp.permutations.class-splitting-in-an
+proves: grp.permutations.class-splitting-in-an
+scope_review: reconciled
 references:
 - grp.permutations.centraliser-distinct-cycle-lengths
 - grp.permutations.conjugation-relabels
@@ -56,3 +57,22 @@ annotations:
     [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]], [[grp.permutations.centraliser-distinct-cycle-lengths]].'
   packaging:
   - Direct, by cases on the cycle type.
+requires:
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: Determine whether each class splits by checking for an odd element of its centraliser.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Recognise that an even-length cycle has odd sign.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Count the sign of the permutation swapping paired entries in two odd cycles.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Show that swapping two equal-length cycles leaves the product fixed under conjugation.
+- atom: grp.permutations.disjoint-permutations-commutation
+  capability: apply
+  reason: Commute disjoint cycles when checking the candidate centralising elements.
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: Use the all-even centraliser and its order in the case of distinct odd lengths.

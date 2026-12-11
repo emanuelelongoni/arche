@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.characteristic-subgroup
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]],
     [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.solvable.normal-hall-subgroup-unique
+proves: grp.solvable.normal-hall-subgroup-unique
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.quotient-group
@@ -43,3 +44,16 @@ annotations:
   packaging:
   - 'Direct. Part 2 can also be proved without elements: $|KN/N| = |K|/|K \cap N|$ divides both $|K|$
     and $m$, so $KN = N$. That is the same squeeze, applied to a subgroup instead of an element.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Project a proposed element satisfying the power equation to the quotient by N.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Deduce that the order of the projected element divides n.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the order of the projected element and the orders of elements of candidate subgroups by divisibility.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Recognise that uniqueness of a subgroup of its order implies invariance under all automorphisms.

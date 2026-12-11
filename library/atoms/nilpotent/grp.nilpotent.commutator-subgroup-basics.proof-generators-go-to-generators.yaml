@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.solvable.commutator]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normaliser]].'
 - atom: grp.solvable.commutator
   citation: '[[grp.solvable.commutator]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normaliser]].'
-legacy_target: grp.nilpotent.commutator-subgroup-basics
+proves: grp.nilpotent.commutator-subgroup-basics
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.foundations.generated-subgroup
@@ -43,3 +44,11 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.foundations.generated-subgroup]], [[grp.cosets.normaliser]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Maps preserving the generators preserve their subgroup, and monotonicity follows by inclusion
+    of generating sets.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Containment in the normaliser gives invariance under conjugation by the relevant subgroup.

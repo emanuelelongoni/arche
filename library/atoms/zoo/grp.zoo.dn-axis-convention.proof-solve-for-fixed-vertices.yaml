@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
 - atom: grp.zoo.dn-vertex-labelling
   citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
-legacy_target: grp.zoo.dn-axis-convention
+proves: grp.zoo.dn-axis-convention
+scope_review: reconciled
 references:
 - grp.zoo.dn-normal-form
 - grp.zoo.dn-presentation-rotation-reflection
@@ -37,3 +38,7 @@ annotations:
   - '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-normal-form]], [[grp.zoo.dn-presentation-rotation-reflection]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: Shows exactly which labelled vertices are fixed by a reflection.

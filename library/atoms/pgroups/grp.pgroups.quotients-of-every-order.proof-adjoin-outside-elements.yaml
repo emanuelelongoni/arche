@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]] and nothing else.'
-legacy_target: grp.pgroups.quotients-of-every-order
+proves: grp.pgroups.generator-bound-by-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.cosets.lagrange]] and nothing else.'
   packaging:
   - Direct; a process that must stop.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Adjoining an element outside the current subgroup makes the generated subgroup strictly larger.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: At each step the order grows by a nontrivial power of p, so at most n steps are possible.

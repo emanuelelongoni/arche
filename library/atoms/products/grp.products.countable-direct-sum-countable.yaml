@@ -1,0 +1,20 @@
+id: grp.products.countable-direct-sum-countable
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Assuming countable choice, the direct sum of a countably infinite family of countable groups is countable.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 231
+  last: 238
+references:
+- grp.products.direct-sum
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Every member is supported on only finitely many indices.
+relations:
+- relation: specialises
+  target: grp.products.cardinality-of-products
+  reason: This is the finite-support cardinality result, which only needs countable factors.

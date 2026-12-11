@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
 - atom: grp.sylow.existence
   citation: '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
-legacy_target: grp.sylow.prime-power-subgroups
+proves: grp.sylow.prime-power-subgroups
+scope_review: reconciled
 references:
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.existence
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.sylow.existence]], [[grp.pgroups.subgroups-of-every-order]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: A subgroup of the full p-power order exists.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Each group of prime-power order has subgroups of all dividing prime-power orders.

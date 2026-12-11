@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.zoo.order-two-forced
+proves: grp.zoo.order-two-forced
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-element
@@ -26,3 +27,7 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Forces the order of the nonidentity element to be two.

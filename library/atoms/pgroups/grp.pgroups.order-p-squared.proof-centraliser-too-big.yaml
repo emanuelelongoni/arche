@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
-legacy_target: grp.pgroups.order-p-squared
+proves: grp.pgroups.order-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.centraliser-sandwich
@@ -34,3 +35,14 @@ relations:
   target: grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
   reason: Both place C_G(x) strictly between Z(G) and G for x outside the centre and find no room for
     it.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre of the group has order at least p.
+- atom: grp.pgroups.centraliser-sandwich
+  capability: apply
+  reason: A noncentral element would give two strict subgroup inclusions above the centre.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each strict inclusion multiplies the size by a nontrivial power of p, exceeding the available
+    total group order.

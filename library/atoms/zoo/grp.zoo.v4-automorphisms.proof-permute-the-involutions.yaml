@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
 - atom: grp.zoo.v4
   citation: '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.zoo.v4-automorphisms
+proves: grp.zoo.v4-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.zoo.v4
@@ -32,3 +33,7 @@ annotations:
   - '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
   packaging:
   - 'Direct: an explicit isomorphism, injective and surjective checked separately.'
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The product of two distinct nonidentity elements is the remaining one.

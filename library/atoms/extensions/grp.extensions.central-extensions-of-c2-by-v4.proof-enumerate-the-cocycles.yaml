@@ -16,7 +16,7 @@ body: |-
 
   *The coboundaries.* A normalised $1$-cochain $c$ is fixed by $c(a), c(b), c(a + b)$, so there are $8$, and $d$ is a homomorphism from them to the cocycles. Its kernel is the set of $c$ with $c(x) + c(y) = c(x + y)$, the homomorphisms $\mathbb{F}_2^2 \to \mathbb{F}_2$, of which there are $4$ (one for each choice of $c(a), c(b)$). So there are $8/4 = 2$ coboundaries. The cochain with $c(a) = c(b) = 0$ and $c(a + b) = 1$ is not a homomorphism, and $dc(a, b) = dc(b, a) = 1$, $dc(a, a) = dc(b, b) = 0$: so $dc = x_1 y_2 + x_2 y_1$. The coboundaries are $0$ and $x_1 y_2 + x_2 y_1$, and $H^2$ has $16/2 = 8$ elements.
 
-  *The diagonal.* For a bilinear $b$ let $D(b)(x) = b(x, x) = m_{11} x_1 + (m_{12} + m_{21}) x_1 x_2 + m_{22} x_2$. Then $D$ is additive, it maps the $16$ bilinear maps onto the $8$ quadratic forms (coefficients $(\alpha, \beta, \gamma) = (m_{11}, m_{22}, m_{12} + m_{21})$), and its kernel, $m_{11} = m_{22} = 0$ and $m_{12} = m_{21}$, is exactly the set of coboundaries. So $D$ induces a bijection, indeed an isomorphism of groups, from $H^2(\mathbb{F}_2^2, \mathbb{F}_2)$ onto the quadratic forms under addition. For the extension $G_b$ of a bilinear cocycle, the lift $(0, x)$ has square $(b(x, x), 0)$, so $q_{G_b} = D(b)$; every central extension is equivalent to one of these, and equivalent extensions have the same squares of lifts. This is item 3. The polar form of $D(b)$ is $b(x, y) + b(y, x)$, which is $c_E$ by item 4 of [[grp.extensions.commutator-pairing]]: that is item 1, once squares of lifts are known not to depend on the lift (the first paragraph of Proof A). Item 2 is the count of coefficients, and item 4 follows from items 1 and 3 by the last paragraph of Proof A. $\blacksquare$
+  *The diagonal.* For a bilinear $b$ let $D(b)(x) = b(x, x) = m_{11} x_1 + (m_{12} + m_{21}) x_1 x_2 + m_{22} x_2$. Then $D$ is additive, it maps the $16$ bilinear maps onto the $8$ quadratic forms (coefficients $(\alpha, \beta, \gamma) = (m_{11}, m_{22}, m_{12} + m_{21})$), and its kernel, $m_{11} = m_{22} = 0$ and $m_{12} = m_{21}$, is exactly the set of coboundaries. So $D$ induces a bijection, indeed an isomorphism of groups, from $H^2(\mathbb{F}_2^2, \mathbb{F}_2)$ onto the quadratic forms under addition. For the extension $G_b$ of a bilinear cocycle, the lift $(0, x)$ has square $(b(x, x), 0)$, so $q_{G_b} = D(b)$; every central extension is equivalent to one of these, and equivalent extensions have the same squares of lifts. This is item 3. The polar form of $D(b)$ is $b(x, y) + b(y, x)$, which is $c_E$ by item 4 of [[grp.extensions.commutator-pairing]]: that is item 1, once squares of lifts are known not to depend on the lift ([[grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions]]). Item 2 is the count of coefficients. The same classification by squares gives item 4, including the middle group for each form. $\blacksquare$
 source:
   path: lessons/groups/extensions/04-central-extensions.md
   first: 362
@@ -34,8 +34,10 @@ cited_uses:
 - atom: grp.extensions.two-cocycle
   citation: '[[grp.extensions.two-cocycle]], [[grp.extensions.factor-set]], [[grp.extensions.group-from-cocycle]],
     [[grp.extensions.commutator-pairing]].'
-legacy_target: grp.extensions.central-extensions-of-c2-by-v4
+proves: grp.extensions.central-extensions-of-c2-by-v4
+scope_review: reconciled
 references:
+- grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
 - grp.extensions.commutator-pairing
 - grp.extensions.factor-set
 - grp.extensions.group-from-cocycle
@@ -46,3 +48,24 @@ annotations:
     [[grp.extensions.commutator-pairing]].'
   packaging:
   - 'Direct: solve the linear system, then compute a quotient.'
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: interpret
+  reason: Use the normalisation and cocycle equations to constrain the nine entries and the coboundary formula
+    to count the quotient.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Count coboundaries through the kernel of d and descend the diagonal map modulo those coboundaries.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: Compute squares of lifts from the diagonal values of a bilinear cocycle.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Represent every central extension class by a cocycle with the trivial action.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: Identify the polarisation of the diagonal as the skew part of the cocycle.
+- atom: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+  capability: apply
+  reason: Use well-definedness of squares of lifts and the group classification from the square values to complete
+    the enumeration.

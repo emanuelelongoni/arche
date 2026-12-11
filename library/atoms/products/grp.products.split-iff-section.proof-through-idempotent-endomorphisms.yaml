@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
 - atom: grp.products.semidirect-by-retraction
   citation: '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
-legacy_target: grp.products.split-iff-section
+proves: grp.products.complement-exists-iff-section-exists
+scope_review: reconciled
 references:
 - grp.homs.quotient-universal-property
 - grp.products.semidirect-by-retraction
@@ -28,3 +29,13 @@ annotations:
   - '[[grp.products.semidirect-by-retraction]], [[grp.homs.quotient-universal-property]].'
   packaging:
   - Direct, by translation into an equivalent criterion.
+requires:
+- atom: grp.products.semidirect-by-retraction
+  capability: apply
+  reason: Pass between complements and idempotent endomorphisms of the corresponding kernel and image.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor the idempotent endomorphism through the quotient because its kernel contains N.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Use surjectivity of the quotient map, its kernel and its coset formula.

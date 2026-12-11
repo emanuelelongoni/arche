@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
     [[grp.foundations.order-of-element]].'
-legacy_target: grp.zoo.cn-generators
+proves: grp.zoo.cn-generators
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.zoo.cn-subgroup-lattice
@@ -44,3 +45,10 @@ annotations:
     [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Bézout expresses the gcd as an integer combination.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: Identifies the unique subgroup of each possible order.

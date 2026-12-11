@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.pgroups.maximal-subgroups
   citation: '[[grp.pgroups.maximal-subgroups]].'
-legacy_target: grp.pgroups.subgroups-subnormal
+proves: grp.pgroups.subgroups-subnormal
+scope_review: reconciled
 references:
 - grp.pgroups.maximal-subgroups
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups]].'
   packaging:
   - Strong induction on $n$, building the chain from the top.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A given proper subgroup lies in a normal maximal subgroup of index p, where induction gives
+    the shorter chain.

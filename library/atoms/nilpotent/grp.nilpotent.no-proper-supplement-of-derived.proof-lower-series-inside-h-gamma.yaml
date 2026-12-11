@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
 - atom: grp.nilpotent.nilpotent-group
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.no-proper-supplement-of-derived
+proves: grp.nilpotent.no-proper-supplement-of-derived
+scope_review: reconciled
 references:
 - grp.nilpotent.lower-central-series
 - grp.nilpotent.nilpotent-group
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
   - Induction on $i$ along the lower central series.
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Modulo the next term, the current lower term is central and contributes no commutators.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Iterating to the end of the lower series yields the subgroup H alone.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Images of commutator subgroups can be computed in the quotient to place the derived subgroup
+    inside the next product.

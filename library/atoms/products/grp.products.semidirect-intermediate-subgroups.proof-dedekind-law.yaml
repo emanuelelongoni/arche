@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
     [[grp.cosets.quotient-group]].'
-legacy_target: grp.products.semidirect-intermediate-subgroups
+proves: grp.products.semidirect-intermediate-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.normal-subgroup
@@ -46,3 +47,20 @@ annotations:
   - '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersect each relevant product set with an intermediate subgroup or one of the factors.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Show the requisite normal-factor product sets are subgroups and identify HM/M with H modulo
+    the trivial intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Check conjugation in G and its quotient to track normality.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Compute the conjugation, product and intersection of the quotient subgroups.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Recognise both decompositions from normality, full product and trivial intersection.

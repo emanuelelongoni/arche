@@ -34,7 +34,8 @@ cited_uses:
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
 - atom: grp.pgroups.elementary-abelian
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+proves: grp.pgroups.elementary-subgroup-count-congruence
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.elementary-abelian
@@ -43,3 +44,10 @@ annotations:
   - '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
   packaging:
   - A count in two ways gives a recursion; then induction on $n - k$.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The subgroup count equals the count of subspaces of the corresponding dimension.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The last-coordinate map on a subspace outside the hyperplane has a kernel of codimension one.

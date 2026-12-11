@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
 - atom: grp.products.semidirect-product-is-a-group
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
-legacy_target: grp.products.semidirect-inverse-and-powers
+proves: grp.products.semidirect-inverse-and-powers
+scope_review: reconciled
 references:
 - grp.products.semidirect-product
 - grp.products.semidirect-product-is-a-group
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
   packaging:
   - Induction on $k$.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Multiply the induction formula by one new pair to gain the next twisted factor.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Compare the general inverse formula with the pair of inverses.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Pass inverses through the action to recognise when an element is fixed.

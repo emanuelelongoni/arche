@@ -1,0 +1,19 @@
+id: grp.pgroups.odd-p-group-cyclic-maximal
+kind: statement
+cluster: pgroups
+status: draft
+body: Let $p$ be odd and $G$ a nonabelian group of order $p^n$ with a cyclic subgroup of index $p$. Then
+  $n\ge 3$ and $G$ is isomorphic to the modular group $M_{p^n}$ with data $(r,s)=(1+p^{n-2},0)$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 226
+  last: 243
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: This assertion describes the odd-prime case of the cyclic maximal subgroup classification.
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: read
+  reason: The extension data record the conjugating action and p-th power of the outside element.

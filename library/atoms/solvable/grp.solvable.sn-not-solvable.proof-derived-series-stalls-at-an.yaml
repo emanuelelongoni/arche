@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
   citation: '[[grp.solvable.an-perfect]], [[grp.solvable.eg-derived-series-of-s4]], [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]],
     [[grp.solvable.closure-properties]].'
-legacy_target: grp.solvable.sn-not-solvable
+proves: grp.solvable.sn-not-solvable
+scope_review: reconciled
 references:
 - grp.solvable.an-perfect
 - grp.solvable.closure-properties
@@ -39,3 +40,19 @@ annotations:
     [[grp.solvable.closure-properties]].'
   packaging:
   - Direct computation; induction on $k$.
+requires:
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: Compute the first derived subgroup of S_n and the persistence of A_n in all later terms.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Read the derived lengths in the low-degree cases and nonsolvability when no term reaches the identity.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: Identify the derived subgroup of S_3 with the cyclic group A_3.
+- atom: grp.solvable.eg-derived-series-of-s4
+  capability: apply
+  reason: Read the derived length of S_4 from its explicitly computed derived series.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Extend small-degree solvability to every subgroup.

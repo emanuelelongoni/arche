@@ -85,7 +85,8 @@ cited_uses:
     [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
     [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
     [[grp.pgroups.p-th-power-map-class-two]]).'
-legacy_target: grp.pgroups.non-abelian-order-p-cubed-odd
+proves: grp.pgroups.non-abelian-order-p-cubed-odd
+scope_review: reconciled
 references:
 - grp.cosets.fermat-euler
 - grp.homs.aut-of-cyclic
@@ -110,3 +111,31 @@ relations:
   target: grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
   reason: Both take a cyclic subgroup of index p, write the action of an outside element on it as x ->
     x^r, cut r down by r^p = 1, and then adjust the outside element to make its p-th power small.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Maximal subgroups have order p squared and are normal, so they can be used as kernels for the
+    quotient argument.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: A maximal subgroup is cyclic or elementary abelian of rank two.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The action on an elementary abelian maximal subgroup is linear.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: All maximal subgroups contain the central subgroup of order p, and the commutators lie in it.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The action on a cyclic maximal subgroup is specified by a unit modulo p squared.
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: In odd characteristic the p-th power map is a homomorphism, allowing an outside generator to
+    be adjusted by an inner power.
+- atom: grp.pgroups.heisenberg-recognition
+  capability: apply
+  reason: In the exponent-p case the chosen noncommuting generators give the Heisenberg model.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: apply
+  reason: The adjusted order-p generator acts by the normalized exponent and gives the semidirect product
+    model.

@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
     [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
-legacy_target: grp.pgroups.omega-and-p-th-powers
+proves: grp.pgroups.omega-and-p-th-powers
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.characteristic-subgroup
@@ -55,3 +56,17 @@ annotations:
     [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Taking p-th powers is a homomorphism in an abelian group, so its kernel and image are subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Automorphisms preserve powers, so both kernel and image are characteristic.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the kernel is the image, so their sizes determine the size of the original group.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The power map is componentwise, and each cyclic prime-power factor contributes p elements to
+    its kernel.

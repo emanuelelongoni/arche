@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]],
     [[grp.products.product-abelian-iff]].'
-legacy_target: grp.products.semidirect-abelian-iff
+proves: grp.products.semidirect-abelian-iff
+scope_review: reconciled
 references:
 - grp.products.product-abelian-iff
 - grp.products.semidirect-direct-iff-trivial-action
@@ -32,3 +33,14 @@ annotations:
   - '[[grp.products.semidirect-structure]], [[grp.products.semidirect-direct-iff-trivial-action]], [[grp.products.product-abelian-iff]].'
   packaging:
   - Direct, both directions.
+requires:
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: View both factors as subgroups of the assumed abelian group.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: Recover triviality of the action from commuting factors and replace the semidirect product by
+    the direct product in the converse.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: Infer that the direct product of the abelian factors is abelian.

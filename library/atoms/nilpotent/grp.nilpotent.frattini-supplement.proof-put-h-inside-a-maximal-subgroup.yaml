@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
     [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
     part 2.'
-legacy_target: grp.nilpotent.frattini-supplement
+proves: grp.nilpotent.frattini-supplement
+scope_review: reconciled
 references:
 - grp.cosets.product-is-subgroup
 - grp.nilpotent.frattini-subgroup-definition
@@ -45,3 +46,11 @@ annotations:
     in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
   packaging:
   - Part 1 by contradiction; part 2 by a contrapositive and a direct step.
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Every maximal subgroup contains the Frattini subgroup.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: A normal subgroup together with any subgroup has a product subgroup, so escaping a maximal subgroup
+    forces that product to be all of G.

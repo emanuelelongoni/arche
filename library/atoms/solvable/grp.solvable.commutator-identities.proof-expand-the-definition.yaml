@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
-legacy_target: grp.solvable.commutator-identities
+proves: grp.solvable.commutator-identities
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.homs.homomorphism
@@ -43,3 +44,16 @@ annotations:
   - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Expand the commutators with the stated order of factors and their inverses.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Reverse the order when taking inverses and cancel adjacent inverse pairs in the product rules.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Carry product and inverse factors through a homomorphism in the sixth identity.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Recover the exchange relation in the second identity.

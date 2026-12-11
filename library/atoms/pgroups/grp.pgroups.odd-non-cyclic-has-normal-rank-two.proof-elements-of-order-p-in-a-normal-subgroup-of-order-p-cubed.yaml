@@ -72,7 +72,8 @@ cited_uses:
     [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
     [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
     [[grp.cosets.product-formula]].'
-legacy_target: grp.pgroups.odd-non-cyclic-has-normal-rank-two
+proves: grp.pgroups.odd-non-cyclic-has-normal-rank-two
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.product-formula
@@ -95,3 +96,29 @@ annotations:
   packaging:
   - Strong induction on the order, through a central quotient ([[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]]);
     the step from $E$ to $K$ is [[tech.pass-through-a-characteristic-subgroup]].
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre has a nontrivial element of order p for the first quotient.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A prime divisor of a finite group order gives an element of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup of rank two in the quotient pulls back to a normal group of order p cubed.
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: A noncyclic abelian p-group must have more than one subgroup of order p.
+- atom: grp.pgroups.omega-of-order-p-cubed
+  capability: apply
+  reason: In the odd nonabelian case, the elements killed by p form a subgroup of order at least p squared.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The elements killed by p are characterised intrinsically and hence their subgroup is normal
+    in the ambient group.
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+  capability: apply
+  reason: A normal subgroup of order at least p squared contains a normal subgroup of order p squared.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The normal order-p-squared subgroup killed by p has rank two.

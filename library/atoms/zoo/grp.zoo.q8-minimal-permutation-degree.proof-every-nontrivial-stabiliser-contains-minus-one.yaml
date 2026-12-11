@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.cayley]].'
 - atom: grp.zoo.q8-subgroup-lattice
   citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.cayley]].'
-legacy_target: grp.zoo.q8-minimal-permutation-degree
+proves: grp.zoo.q8-minimal-permutation-degree
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.permutations.cayley
@@ -34,3 +35,13 @@ annotations:
   - '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.permutations.cayley]].'
   packaging:
   - Contradiction, then a count.
+requires:
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Every nontrivial point stabiliser contains the central involution.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A trivial stabiliser requires an orbit of size eight.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The regular action achieves the bound.

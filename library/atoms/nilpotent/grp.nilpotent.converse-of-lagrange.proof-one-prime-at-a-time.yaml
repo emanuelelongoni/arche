@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
     [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
-legacy_target: grp.nilpotent.converse-of-lagrange
+proves: grp.nilpotent.converse-of-lagrange
+scope_review: reconciled
 references:
 - grp.nilpotent.finite-characterisation
 - grp.nilpotent.subgroups-split-over-primes
@@ -43,3 +44,15 @@ annotations:
     [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: The finite nilpotent group is a product of its Sylow subgroups, and normality of all Sylow subgroups
+    gives the converse.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Each Sylow factor contains a normal subgroup of the desired prime-power order.
+- atom: grp.nilpotent.subgroups-split-over-primes
+  capability: apply
+  reason: Multiplying the chosen subgroups across the factors gives a subgroup of the required order,
+    normal because each prime component is normal in its factor.

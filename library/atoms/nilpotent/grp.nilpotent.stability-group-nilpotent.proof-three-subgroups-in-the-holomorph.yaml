@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* In the semidirect product of $G$ by $A = \mathrm{St}(\mathcal{G})$, the element $g^{-1} a^{-1}(g)$ is the commutator $[g, a]$, so the hypothesis reads $[G_i, A] \le G_{i+1}$. The three subgroups lemma then pushes $G_i$ down $j$ steps under $\gamma_j(A)$, and $\gamma_n(A)$ fixes everything.
 
-  Write $A = \mathrm{St}(\mathcal{G})$, a group by [[grp.nilpotent.stability-group]], and let $\Gamma = G \rtimes A$ be the semidirect product for the action of $A$ on $G$ ([[grp.products.semidirect-product]]). In $\Gamma$, $G$ is a normal subgroup, $A$ is a subgroup, $\Gamma = GA$, and conjugation by $\alpha \in A$ acts on $G$ as $\alpha$: $\alpha g \alpha^{-1} = \alpha(g)$. So for $g \in G$ and $\alpha \in A$,
+  If $n=0$, then $G=1$ and the stability group is trivial. For $n\ge1$, write $A=\mathrm{St}(\mathcal{G})$, a group by [[grp.nilpotent.stability-group]], and let $\Gamma = G \rtimes A$ be the semidirect product for the action of $A$ on $G$ ([[grp.products.semidirect-product]]). In $\Gamma$, $G$ is a normal subgroup, $A$ is a subgroup, $\Gamma = GA$, and conjugation by $\alpha \in A$ acts on $G$ as $\alpha$: $\alpha g \alpha^{-1} = \alpha(g)$. So for $g \in G$ and $\alpha \in A$,
 
   $$[g, \alpha] = g^{-1} \cdot \alpha^{-1} g \alpha = g^{-1} \alpha^{-1}(g) .$$
 
@@ -56,7 +56,8 @@ cited_uses:
 - atom: grp.products.semidirect-product
   citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
     [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
-legacy_target: grp.nilpotent.stability-group-nilpotent
+proves: grp.nilpotent.stability-group-nilpotent
+scope_review: reconciled
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.lower-central-series
@@ -78,3 +79,23 @@ relations:
   reason: Both prove an inclusion [G_i, gamma_j] <= G_{i+j} by induction on j, with one application of
     the three subgroups lemma per step; here the chain of G and the lower central series of the automorphism
     group take the places of two copies of the lower central series.
+requires:
+- atom: grp.nilpotent.stability-group-properties
+  capability: apply
+  reason: Stability preserves each term and moves its elements by the next term.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The semidirect product realizes stabilising automorphisms as a subgroup acting by conjugation.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: Rotating a triple commutator in the semidirect product propagates the depth bound along the
+    lower series of the stability group.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Symmetry of subgroup commutators places the rotated conclusion in the desired order.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The recursive commutator terms of the stability group eventually act trivially.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The final trivial lower term gives the class bound.

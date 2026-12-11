@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
 - atom: grp.solvable.p-complement
   citation: '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
-legacy_target: grp.solvable.hall-subgroups-from-p-complements
+proves: grp.solvable.hall-subgroups-from-p-complements
+scope_review: reconciled
 references:
 - grp.cosets.coprime-indices
 - grp.cosets.poincare
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.solvable.p-complement]], [[grp.cosets.coprime-indices]].'
   packaging:
   - Induction on the number of subgroups intersected.
+requires:
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Identify the indices of the p-complements and recognise the final Hall subgroup by its order.
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Multiply the indices after adjoining one more prime to the set of complements being intersected.

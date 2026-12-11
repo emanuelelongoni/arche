@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.sylow.index-below-p
   citation: '[[grp.sylow.index-below-p]].'
-legacy_target: grp.sylow.order-p-times-q-power
+proves: grp.sylow.order-p-times-q-power
+scope_review: reconciled
 references:
 - grp.sylow.index-below-p
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.sylow.index-below-p]].'
   packaging:
   - Direct; a special case.
+requires:
+- atom: grp.sylow.index-below-p
+  capability: apply
+  reason: The prime-to-q part of the group order is p, below q.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The expanded arithmetic uses divisibility by p and the congruence modulo q.

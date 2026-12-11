@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.extensions.linear-representation
   citation: '[[grp.extensions.linear-representation]].'
-legacy_target: grp.extensions.kernel-and-image-invariant
+proves: grp.extensions.kernel-and-image-invariant
+scope_review: reconciled
 references:
 - grp.extensions.linear-representation
 annotations:
@@ -27,3 +28,8 @@ annotations:
   - '[[grp.extensions.linear-representation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: interpret
+  reason: Read the intertwining identity and invariance to move the kernel, image, inverse and scalar correction
+    through the action.

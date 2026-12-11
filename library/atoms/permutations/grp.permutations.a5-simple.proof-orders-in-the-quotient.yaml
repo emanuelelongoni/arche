@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.permutations.orders-in-a-quotient
   citation: '[[grp.permutations.orders-in-a-quotient]], part 1 of [[grp.permutations.a5-census]], [[grp.cosets.lagrange]],
     [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.permutations.a5-simple
+proves: grp.permutations.a5-simple
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
@@ -60,3 +61,20 @@ annotations:
   packaging:
   - Direct, by cases on which of the primes $3$ and $5$ divide the index. The move is [[tech.catch-elements-of-coprime-order]],
     with the counts supplied by [[tech.count-elements-by-order]].
+requires:
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: Force all elements of order p into the subgroup when p does not divide its index.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: Use the multiplicities of elements of orders two, three and five to rule out candidate orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Relate the index and the subgroup order and restrict the possible orders dividing sixty.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Force the sole nonidentity element of a proposed normal subgroup of order two to be fixed by
+    all conjugation.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Use the even 3-cycle that moves the image of the specified point to contradict that fixedness.

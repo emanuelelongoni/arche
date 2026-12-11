@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
 - atom: grp.permutations.order-of-sn
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
-legacy_target: grp.permutations.count-by-cycle-type
+proves: grp.permutations.count-by-cycle-type
+scope_review: reconciled
 references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.order-of-sn
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-of-sn]].'
   packaging:
   - 'Direct: a count of one set (the fillings) in two ways.'
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the label fillings and orders of cycles in equal-length slots by factorials.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Use unique disjoint cycles to characterise exactly which fillings give one permutation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Use that a cycle is specified by its consecutive entries once the first entry has been chosen.

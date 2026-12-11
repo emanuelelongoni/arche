@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-product]] (the product rule), [[grp.products.semidirect-structure]]
     (parts 1, 2, 3 and 5).'
-legacy_target: grp.products.semidirect-isomorphism-criterion
+proves: grp.products.semidirect-isomorphism-criterion
+scope_review: reconciled
 references:
 - grp.products.semidirect-product
 - grp.products.semidirect-structure
@@ -43,3 +44,17 @@ annotations:
     1, 2, 3 and 5).'
   packaging:
   - Direct, in both parts.
+requires:
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: Use the displayed compatibility to move the first-factor automorphism past the twist.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compute the products on both sides of the proposed coordinate map.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Restrict to the two factors, use unique factorisation, and recover the compatibility from conjugation
+    by the complement.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport the conjugation identity under the proposed isomorphism in the converse.

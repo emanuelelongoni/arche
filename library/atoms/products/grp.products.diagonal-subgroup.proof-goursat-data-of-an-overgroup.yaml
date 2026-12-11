@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]].'
-legacy_target: grp.products.diagonal-subgroup
+proves: grp.products.diagonal-overgroups-correspondence
+scope_review: reconciled
 references:
 - grp.products.goursat
 annotations:
@@ -23,3 +24,12 @@ annotations:
   - '[[grp.products.goursat]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: Use the diagonal pairs to force full projections, equal axis parts and the identity as the quotient
+    isomorphism.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Replace equality of cosets with membership of their representative difference in the common
+    axis part.

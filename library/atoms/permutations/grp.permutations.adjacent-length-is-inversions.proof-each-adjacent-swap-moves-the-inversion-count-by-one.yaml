@@ -22,10 +22,18 @@ source:
   first: 346
   last: 363
 cited_uses: []
-legacy_target: grp.permutations.adjacent-length-is-inversions
+proves: grp.permutations.adjacent-length-is-inversions
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Only the definition of the product of two permutations; the lemma is proved here.
   packaging:
   - A lower bound by an invariant that moves by one at each step, matched by a greedy procedure.
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Count out-of-order pairs before and after each adjacent swap.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Read right multiplication by a transposition as swapping two entries of the one-line notation.

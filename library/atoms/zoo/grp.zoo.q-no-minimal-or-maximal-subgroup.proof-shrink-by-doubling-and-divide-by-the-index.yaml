@@ -21,7 +21,8 @@ cited_uses:
 - atom: grp.homs.correspondence
   citation: '[[grp.homs.correspondence]], [[grp.cosets.quotient-group]]. Exercise 16 gives a second argument
     for Part 2 that names a subgroup strictly between $H$ and $\mathbb{Q}$.'
-legacy_target: grp.zoo.q-no-minimal-or-maximal-subgroup
+proves: grp.zoo.q-no-minimal-or-maximal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.correspondence
@@ -33,3 +34,7 @@ annotations:
     Part 2 that names a subgroup strictly between $H$ and $\mathbb{Q}$.'
   packaging:
   - Part 1 direct; Part 2 by contradiction.
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A maximal subgroup gives a quotient with no proper nontrivial subgroup.

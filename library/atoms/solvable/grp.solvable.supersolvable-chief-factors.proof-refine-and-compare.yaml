@@ -13,7 +13,7 @@ body: |-
 
   *(c) $\Rightarrow$ (d).* Any two chief series of $G$ have the same factors up to isomorphism and order ([[grp.series.chief-jordan-holder]]). If one has all its factors of prime order, so has every other.
 
-  *(d) $\Rightarrow$ (a).* $G$ has a chief series ([[grp.series.chief-series-exists]]); its factors have prime order, so they are cyclic. The "in particular" follows as at the end of Proof A. $\blacksquare$
+  *(d) $\Rightarrow$ (a).* $G$ has a chief series ([[grp.series.chief-series-exists]]); its factors have prime order, so they are cyclic. For a minimal normal subgroup $N$, refine $G\ge N>1$ to a chief series. The step from $N$ to $1$ survives, so $N$ has prime order. $\blacksquare$
 
 
   *Comparing the two proofs.* Proof B is shorter, but it leans on the Jordan–Hölder theorem for chief series, and the step (c) $\Rightarrow$ (d) is where all the work of that theorem is spent. Proof A needs no comparison of series: it shows directly that every chief factor is a section of one factor of any given normal series, which is a small case of the Schreier refinement theorem ([[grp.series.schreier-refinement]]) proved by hand, and it explains *why* the answer is a prime: a cyclic minimal normal subgroup has only one subgroup of each prime order, and that subgroup is normal. Proof B's step (b) $\Rightarrow$ (c) is what Proof A of the tower theorem reuses, to see that a reordered series is still a chief series. Both proofs use the same fact about cyclic groups, that a subgroup is determined by its order; in Proof A it makes a subgroup of a chief factor normal, in Proof B it makes a subgroup of a cyclic factor normal.
@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.series.chief-series-exists
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
     [[grp.series.chief-series-exists]].'
-legacy_target: grp.solvable.supersolvable-chief-factors
+proves: grp.solvable.supersolvable-chief-factors
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -48,3 +49,22 @@ annotations:
   packaging:
   - A cycle of implications; (a) $\Rightarrow$ (b) by repeated insertion, which stops because the number
     of non-trivial factors is bounded.
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: interpret
+  reason: Read the four normal-series and chief-series formulations of supersolvability.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Choose each inserted subgroup by uniqueness of the appropriate order inside a cyclic factor.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Bound the length of refinements and show that a prime factor admits no further insertion.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Pass the prime-order property from one chief series to all the others by factor matching.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Choose a chief series and get one through a minimal normal subgroup for the final consequence.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Turn prime-order factors into cyclic factors.

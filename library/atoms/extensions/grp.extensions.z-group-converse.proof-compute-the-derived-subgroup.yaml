@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.free.metacyclic-by-generators]], [[grp.solvable.abelian-quotient-criterion]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.homs.characteristic-in-normal]], [[grp.sylow.conjugacy]], [[grp.extensions.all-sylow-cyclic]],
     [[grp.extensions.schur-zassenhaus-abelian-kernel]].'
-legacy_target: grp.extensions.z-group-converse
+proves: grp.extensions.z-group-converse
+scope_review: reconciled
 references:
 - grp.extensions.all-sylow-cyclic
 - grp.extensions.schur-zassenhaus-abelian-kernel
@@ -67,3 +68,27 @@ annotations:
     [[grp.extensions.schur-zassenhaus-abelian-kernel]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: Obtain the order, generators and unique normal forms in the presented group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Choose Sylow subgroups of prime power order inside the cyclic factors and preserve the displacement
+    subgroup under automorphisms.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make the displacement subgroup inside the cyclic kernel normal in the full group.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Identify the derived subgroup with the displacement subgroup when quotienting by the displacement
+    makes the generators commute.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Conclude cyclicity of every Sylow subgroup from a cyclic one of each prime-power order.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: Obtain the necessary cyclicity and coprimality conditions for every Z-group.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Split off the cyclic quotient in the converse from cyclic derived subgroup and abelianisation.

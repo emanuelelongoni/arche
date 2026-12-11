@@ -70,7 +70,8 @@ cited_uses:
   citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.actions.cauchy]], [[grp.sylow.conjugacy]],
     [[grp.cosets.lagrange]], [[grp.sylow.order-30]], [[grp.sylow.order-12]], [[grp.sylow.normal-iff-unique]],
     [[grp.homs.characteristic-subgroup]], [[grp.sylow.order-pq-structure]], [[grp.homs.correspondence]].'
-legacy_target: grp.sylow.order-60-several-sylow-5
+proves: grp.sylow.order-60-several-sylow-5
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -91,3 +92,36 @@ annotations:
   packaging:
   - Contradiction, with a case split on whether $5$ divides $|N|$; Steps 2 and 3 reduce the second case
     to the first, Step 2 by passing to a smaller normal subgroup and Step 3 by lifting from a quotient.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The possible Sylow 5-counts at order sixty are one and six, with similar arithmetic for orders
+    twenty and ten.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Six subgroups of order five account for twenty-four distinct elements of order five.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A normal subgroup of order divisible by five contains a Sylow 5-subgroup of G.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Normality then gives every conjugate Sylow 5-subgroup and at least twenty-five elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a proper normal subgroup must be one of the eligible divisors of sixty.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: A group of order thirty has exactly one subgroup of order five.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: A normal subgroup of order twelve would have a normal Sylow subgroup of order three or four.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: The latter normal Sylow subgroup is normal in the ambient group.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: A quotient of order fifteen has a normal subgroup of order five.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of a normal subgroup of order five in the quotient would be a prohibited proper
+    normal subgroup divisible by five.

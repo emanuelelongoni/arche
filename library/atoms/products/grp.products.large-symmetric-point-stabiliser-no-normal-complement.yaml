@@ -1,0 +1,24 @@
+id: grp.products.large-symmetric-point-stabiliser-no-normal-complement
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For $n\ge5$, the stabiliser of a point in $S_n$ has no normal complement.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 323
+  last: 333
+references:
+- grp.permutations.symmetric-group
+- grp.products.complement
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The stabiliser consists of the permutations fixing the chosen point.
+- atom: grp.products.complement
+  capability: read
+  reason: A normal complement would produce a trivial intersection and fill the group with the stabiliser.
+relations:
+- relation: specialises
+  target: grp.products.point-stabiliser-normal-complement
+  reason: This isolates the nonexistence conclusion in the range of the second argument.

@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
 - atom: grp.zoo.sl2-f3-data-sheet
   citation: '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
-legacy_target: grp.zoo.sl2-f3-not-s4
+proves: grp.zoo.sl2-f3-not-s4
+scope_review: reconciled
 references:
 - grp.zoo.eg-a4-as-psl2-f3
 - grp.zoo.s4-cycle-types
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
   packaging:
   - 'Direct: an invariant that differs.'
+requires:
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The special linear group has a unique involution.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The symmetric group has nine involutions.

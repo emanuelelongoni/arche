@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.solvable.derived-series
   citation: '[[grp.solvable.derived-series]], [[grp.solvable.closure-properties]] (facts (i) and (ii)
     of Proof A), [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.solvable.solvable-residual
+proves: grp.solvable.solvable-residual
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.solvable.closure-properties
@@ -39,3 +40,11 @@ annotations:
     A), [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Direct; part 1 is a descending chain of finite subgroups that must stop.
+requires:
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Read the descending chain whose eventual constant term is the residual.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Compare derived series of subgroups, carry terms to quotient images and recognise characteristicity
+    of the stable term.

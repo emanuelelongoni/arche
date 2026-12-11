@@ -5,8 +5,6 @@ status: draft
 body: |-
   **Proof B of the nilpotency criterion and the class in Consequence 1: peel off the centre.**
 
-  *What it proves.* That $D_n$ is nilpotent if and only if $n$ is a power of $2$, and that $D_{2^k}$ has class $k$, which is maximal for $k \ge 2$. The formula for $\gamma_i(D_n)$ in Consequence 1, the general formula for $\gamma_i(G)$ and Consequence 2 are proved by Proof A alone.
-
   *Idea.* The centre of $D_n$ is trivial when $n$ is odd and is $\langle r^{n/2} \rangle$ when $n$ is even, and the quotient by it is $D_{n/2}$. So climbing the upper series of $D_n$ halves $n$ at each step, until $n$ becomes $2$ (nilpotent) or odd (stuck).
 
   *The centre.* Let $n \ge 3$. A rotation $r^j$ commutes with $s$ exactly when $r^{-j} = s^{-1} r^j s = r^j$, that is when $n$ divides $2j$. A reflection $r^j s$ never commutes with $r$: $r^{-1}(r^j s) r = r^{j-1}(s r s^{-1}) s = r^{j-2} s$, which differs from $r^j s$ because $r^2 \neq e$. So $Z(D_n) = 1$ for $n$ odd and $Z(D_n) = \langle r^{n/2} \rangle$, of order $2$, for $n$ even.
@@ -23,7 +21,8 @@ cited_uses:
   citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.zoo.dn]].'
 - atom: grp.zoo.dn
   citation: '[[grp.nilpotent.central-quotient-criterion]], [[grp.zoo.dn]].'
-legacy_target: grp.nilpotent.dihedral-nilpotent
+proves: grp.nilpotent.dihedral-nilpotence-and-class
+scope_review: reconciled
 references:
 - grp.nilpotent.central-quotient-criterion
 - grp.zoo.dn
@@ -33,3 +32,14 @@ annotations:
   - '[[grp.nilpotent.central-quotient-criterion]], [[grp.zoo.dn]].'
   packaging:
   - 'Induction on $n$, along the upper series. Technique: [[tech.pass-to-quotient-by-centre]].'
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The defining rotation and reflection relations give the centre and identify the quotient by
+    central half-turns.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: A group with trivial centre has upper series constantly trivial.
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: Quotienting by the centre lowers the class by one and detects nilpotence.

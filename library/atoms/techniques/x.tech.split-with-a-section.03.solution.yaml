@@ -5,7 +5,7 @@ status: draft
 body: |-
   *How the choice could be made.* Steps 1 to 3 set up the move, and step 5 draws its conclusion. Step 4 is the check, and the check must be made in the group that the lifts live in.
 
-  **Answer.** Step 4. The relations must hold in $U(16)$, not modulo $8$. In $U(16)$, $3^2 = 9 \ne 1$, while the other lift does satisfy its relation, $7^2 = 49 = 3 \cdot 16 + 1$. The other steps are correct: in step 1 reduction modulo $8$ respects products and is onto, since $1, 3, 5, 7$ are units modulo $16$ that reduce to themselves, and its kernel is the units $\equiv 1 \pmod 8$; in step 2, $3^2 \equiv 7^2 \equiv 1 \pmod 8$ and $3 \cdot 7 = 21 \equiv 5$, so $\langle 3 \rangle \langle 7 \rangle = \lbrace 1, 3, 7, 5 \rbrace$ and the product of the two subgroups of order $2$ is direct, $U(8)$ being abelian. Nor can the lift be repaired: the lifts of $3 \in U(8)$ are $3$ and $11$, and $11^2 = 121 = 7 \cdot 16 + 9$, so both square to $9$. So no homomorphic section exists and $K$ has no complement. Indeed the conclusion is false: $3$ has order $4$ in $U(16)$ ($3, 9, 27 \equiv 11, 33 \equiv 1$), so $U(16) \cong C_4 \times C_2$, with $C_2 = \langle 15 \rangle$ ([[grp.zoo.units-mod-power-of-two]]), and $C_2^3$ has no element of order $4$.
+  **Answer.** Step 4. The relations must hold in $U(16)$, not modulo $8$. In $U(16)$, $3^2 = 9 \ne 1$, while the other lift does satisfy its relation, $7^2 = 49 = 3 \cdot 16 + 1$. The other steps are correct: in step 1 reduction modulo $8$ respects products and is onto, since $1, 3, 5, 7$ are units modulo $16$ that reduce to themselves, and its kernel is the units $\equiv 1 \pmod 8$; in step 2, $3^2 \equiv 7^2 \equiv 1 \pmod 8$ and $3 \cdot 7 = 21 \equiv 5$, so $\langle 3 \rangle \langle 7 \rangle = \lbrace 1, 3, 7, 5 \rbrace$ and the product of the two subgroups of order $2$ is direct, $U(8)$ being abelian. Nor can the lift be repaired: the lifts of $3 \in U(8)$ are $3$ and $11$, and $11^2 = 121 = 7 \cdot 16 + 9$, so both square to $9$. So no homomorphic section exists and $K$ has no complement. Indeed the conclusion is false: $3$ has order $4$ in $U(16)$ ($3, 9, 27 \equiv 11, 33 \equiv 1$), so $U(16) \cong C_4 \times C_2$, with $C_2 = \langle 15 \rangle$ ([[grp.homs.units-mod-power-of-two]]), and $C_2^3$ has no element of order $4$.
 source:
   path: lessons/techniques/split-with-a-section.md
   first: 261
@@ -20,7 +20,7 @@ techniques:
     group; [[tech.rule-out-a-complement-by-element-orders]] to see that no lift of $3$ works.'
 references:
 - grp.pgroups.false-units-mod-2-power-cyclic
-- grp.zoo.units-mod-power-of-two
+- grp.homs.units-mod-power-of-two
 - tech.rule-out-a-complement-by-element-orders
 - tech.split-with-a-section
 - x.grp.extensions.split-extensions.07

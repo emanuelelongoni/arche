@@ -1,0 +1,28 @@
+id: grp.products.crt-two-moduli-isomorphism-criterion
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For positive $m,n$, reduction in the two coordinates is a well-defined homomorphism $\mathbb{Z}/mn\to\mathbb{Z}/m\times\mathbb{Z}/n$. It is an isomorphism if and only if $\gcd(m,n)=1$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 143
+  last: 154
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.products.direct-product
+- grp.homs.homomorphism
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: All three groups are additive groups of residues.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target adds the two coordinates independently.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map is first asserted to be a group homomorphism.
+relations:
+- relation: specialises
+  target: grp.products.crt
+  reason: This isolates the criterion for the reduction map itself from the separate statement about cyclicity.

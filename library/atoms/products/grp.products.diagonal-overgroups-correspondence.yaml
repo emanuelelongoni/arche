@@ -1,0 +1,29 @@
+id: grp.products.diagonal-overgroups-correspondence
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $\Delta=\{(g,g):g\in G\}\le G\times G$. For $N\trianglelefteq G$, put $L_N=\{(g,h):gN=hN\}$. The map $N\mapsto L_N$ is an inclusion-preserving bijection whose inverse $L\mapsto\{h:(e,h)\in L\}$ also preserves inclusion, between normal subgroups of $G$ and subgroups of $G\times G$ containing $\Delta$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 206
+  last: 214
+references:
+- grp.products.direct-product
+- grp.cosets.normal-subgroup
+- grp.cosets.coset-equality
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The containing subgroups sit in the direct product with two identical factors.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The domain consists of the normal subgroups of G.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: The condition defining the corresponding subgroup is equality of two cosets.
+relations:
+- relation: specialises
+  target: grp.products.diagonal-subgroup
+  reason: This isolates the correspondence from the normality and maximality criteria for the diagonal
+    itself.

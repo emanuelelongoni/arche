@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.index-below-p
+proves: grp.sylow.index-below-p
+scope_review: reconciled
 references:
 - grp.sylow.normal-core-of-a-sylow
 - grp.sylow.normal-iff-unique
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.sylow.normal-core-of-a-sylow]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.normal-core-of-a-sylow
+  capability: apply
+  reason: The factorial has no factor p, so the core has the same order as the Sylow subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Normality of this Sylow subgroup gives uniqueness.

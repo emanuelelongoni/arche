@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]], [[grp.actions.cauchy]], [[grp.foundations.order-of-power]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.abelian-unique-subgroup-of-order-p
+proves: grp.pgroups.abelian-unique-subgroup-of-order-p
+scope_review: reconciled
 references:
 - grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
 - grp.actions.cauchy
@@ -49,3 +50,14 @@ relations:
   target: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
   reason: Both show that the p-th power map has a kernel of order p, apply induction to its image and
     take a p-th root of a generator of the image.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every nonidentity element killed by p generates a subgroup of order p.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The p-th power of a lift of a generator of the image has order equal to the lift order divided
+    by p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The order of the p-th power image is the original group order divided by p.

@@ -50,7 +50,8 @@ cited_uses:
   citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.homs.aut-of-cyclic]], [[grp.homs.first-isomorphism]],
     [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.solvable.abelian-quotient-criterion]],
     [[grp.solvable.commutator-trivial-iff-commute]].'
-legacy_target: grp.solvable.supersolvable-derived-subgroup
+proves: grp.solvable.supersolvable-derived-subgroup
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.subgroups-of-cyclic
@@ -66,3 +67,29 @@ annotations:
     [[grp.solvable.commutator-trivial-iff-commute]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Identify each chief factor of the supersolvable group as cyclic of prime order.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify the automorphism group of a cyclic group of prime order with the units of the prime field.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Recognise the multiplicative group of the prime field as cyclic.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the centraliser of a chief factor with the conjugation image.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Deduce that the conjugation image is cyclic of order dividing p minus one.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Put the full derived subgroup inside the kernel of the action because the image is abelian.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Show each intersection with the derived subgroup is normal in G.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Read the images of the intersection terms as central after their commutators vanish in the successive
+    quotients.

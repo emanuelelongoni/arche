@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.permutations.generators-of-sn]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]].'
 - atom: grp.permutations.sign-of-a-cycle
   citation: '[[grp.permutations.generators-of-sn]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]].'
-legacy_target: grp.permutations.an-generated-by-3-cycles
+proves: grp.permutations.three-cycles-generate-an
+scope_review: reconciled
 references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign
@@ -41,3 +42,16 @@ annotations:
   - '[[grp.permutations.generators-of-sn]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]].'
   packaging:
   - Direct, by cases.
+requires:
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Use that each 3-cycle belongs to the alternating group.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Write the even permutation as a product of transpositions.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Pair the transpositions because the length of the chosen word is even.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Compute the possible paired products as the identity, one 3-cycle or two 3-cycles.

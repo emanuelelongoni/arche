@@ -49,7 +49,8 @@ cited_uses:
 - atom: tech.change-the-generator
   citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
     1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
-legacy_target: grp.products.semidirect-cyclic-acting-group
+proves: grp.products.semidirect-cyclic-acting-group
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.homs.aut-of-cyclic
@@ -63,3 +64,22 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
   packaging:
   - Direct. The lemma is proved prime by prime.
+requires:
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: Use the action compatibility to conjugate the two images and to compare the actions on a generator.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Characterise the exponents generating the finite cyclic image.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Turn the exponent coprime to the order of H into an automorphism of H.
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: Restrict the infinite cyclic generator changes to identity and inversion.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Extend equality of the two homomorphisms from the cyclic generator to all of H.
+- atom: grp.products.equivalent-actions-give-isomorphism
+  capability: apply
+  reason: Use the finite cyclic generator change for the specified isomorphism.

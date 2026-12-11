@@ -29,11 +29,11 @@ body: |-
 
   $$\delta(nS, S) = \prod_x n\, S_x\, S_x^{-1} = n^m .$$
 
-  Now take two classes $[S]$ and $[R]$. Then $\delta(nR, S) = \delta(nR, R)\, \delta(R,S) = n^m\, \delta(R,S)$, so $n[R] = [S]$ exactly when $n^m = \delta(R,S)^{-1} = \delta(S,R)$. **Since $\gcd(m, |N|) = 1$, the map $n \mapsto n^m$ is a bijection of $N$ (Step 0 of Proof A); this is the line at which coprimality is used.** So for any two classes there is exactly one $n \in N$ carrying the first to the second: $N$ is transitive on $\Omega$, and the stabiliser in $N$ of every class is $1$. In particular $|\Omega| = |N|$.
+  Now take two classes $[S]$ and $[R]$. Then $\delta(nR, S) = \delta(nR, R)\, \delta(R,S) = n^m\, \delta(R,S)$, so $n[R] = [S]$ exactly when $n^m = \delta(R,S)^{-1} = \delta(S,R)$. Since $\gcd(m, |N|)=1$, choose integers $a,b$ with $am+b|N|=1$. Lagrange’s theorem gives $n^{|N|}=e$ for every $n\in N$, so raising to the $a$-th power inverts the $m$-th power map. So for any two classes there is exactly one $n \in N$ carrying the first to the second: $N$ is transitive on $\Omega$, and the stabiliser in $N$ of every class is $1$. In particular $|\Omega| = |N|$.
 
   *Existence.* Fix $\omega \in \Omega$ and let $G_\omega$ be its stabiliser. For $g \in G$, the class $g\omega$ is $n\omega$ for some $n \in N$, since $N$ is transitive; then $n^{-1}g \in G_\omega$ and $g = n (n^{-1} g) \in N G_\omega$. So $G = N G_\omega$. And $N \cap G_\omega$ is the stabiliser of $\omega$ in $N$, which is $1$. So $G_\omega$ is a complement of $N$, for every $\omega \in \Omega$.
 
-  *Conjugacy.* Let $H$ be a complement of $N$. Then $H$ is a transversal (shown in Step 8 of Proof A), and $hH = H$ for $h \in H$, so $H$ fixes the class $[H]$: $H \le G_{[H]}$. By the existence paragraph $G_{[H]}$ is a complement, so it has order $m = |H|$ (lemma on complements by order), and $H = G_{[H]}$. Now let $K$ be another complement. Since $N$ is transitive on $\Omega$, $[K] = n[H]$ for some $n \in N$, and stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]):
+  *Conjugacy.* Let $H$ be a complement of $N$. Since $G=NH$, every coset of $N$ meets $H$. Two elements of $H$ in the same coset differ by an element of $N\cap H=1$, so $H$ is a transversal. Left multiplication by any $h\in H$ preserves $H$, so $H$ fixes the class $[H]$: $H \le G_{[H]}$. By the existence paragraph $G_{[H]}$ is a complement, so it has order $m = |H|$ (lemma on complements by order), and $H = G_{[H]}$. Now let $K$ be another complement. Since $N$ is transitive on $\Omega$, $[K] = n[H]$ for some $n \in N$, and stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]):
 
   $$K = G_{[K]} = G_{n[H]} = n\, G_{[H]}\, n^{-1} = n H n^{-1} . \qquad \blacksquare$$
 source:
@@ -56,7 +56,8 @@ cited_uses:
 - atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
   citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]], [[grp.cosets.lagrange]]
     (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
-legacy_target: grp.solvable.schur-zassenhaus-abelian-case
+proves: grp.solvable.schur-zassenhaus-abelian-case
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.stabilisers-conjugate
@@ -69,3 +70,26 @@ annotations:
     (through Step 0 of Proof A), [[grp.solvable.complement-of-normal-hall-subgroup-by-order]].'
   packaging:
   - 'Direct: an action is built, and both halves of the theorem are read off from it.'
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Use coset representatives to compare transversals, and show that a complement meets every coset exactly
+    once.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Raise every element of N to the order of N when constructing the inverse power map.
+- atom: grp.actions.action
+  capability: apply
+  reason: Turn left translation on transversals into an action on equivalence classes.
+- atom: tech.bezout-on-exponents
+  capability: apply
+  reason: Invert the quotient-order power map on N to make the action of N on the classes regular.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise the subgroup fixing one class and use triviality of its intersection with N.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Compare the orders of a complement and the class stabiliser containing it to identify them.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugate the two stabilisers by a member of N moving one class to the other.

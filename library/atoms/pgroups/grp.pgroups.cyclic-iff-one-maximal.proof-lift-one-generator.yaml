@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
 - atom: grp.pgroups.maximal-subgroup-count
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
-legacy_target: grp.pgroups.cyclic-iff-one-maximal
+proves: grp.pgroups.cyclic-iff-one-maximal
+scope_review: reconciled
 references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.frattini-of-p-group
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.burnside-basis]].'
   packaging:
   - A cycle of implications, (a) to (e) to (b) to (c) to (a), with (c) and (d) equivalent.
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: A single nonzero spanning vector in the Frattini quotient lifts to a generator of G.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The Frattini quotient is elementary abelian and is a quotient of the abelianisation.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The number of maximal subgroups is at most one precisely when the Frattini quotient has dimension
+    at most one.

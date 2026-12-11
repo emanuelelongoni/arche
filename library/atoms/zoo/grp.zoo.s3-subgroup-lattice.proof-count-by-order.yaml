@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.permutations.conjugacy-is-cycle-type]].'
 - atom: grp.permutations.conjugacy-is-cycle-type
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.permutations.conjugacy-is-cycle-type]].'
-legacy_target: grp.zoo.s3-subgroup-lattice
+proves: grp.zoo.s3-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
@@ -37,3 +38,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.index-two-normal]], [[grp.permutations.conjugacy-is-cycle-type]].'
   packaging:
   - 'Direct: a case split on the order.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Limits subgroup orders to divisors of six.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Identifies how conjugation permutes the candidate subgroups.

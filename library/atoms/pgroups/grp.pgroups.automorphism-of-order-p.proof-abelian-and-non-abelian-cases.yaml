@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.pgroups.centre-index-at-least-p-squared
   citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
     [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
-legacy_target: grp.pgroups.automorphism-of-order-p
+proves: grp.pgroups.automorphism-of-order-p
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.homs.aut-of-cyclic
@@ -45,3 +46,19 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
   packaging:
   - Three cases.
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The group of inner automorphisms is the quotient by the centre.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: In the nonabelian case the order of that quotient is divisible by p squared.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: Inner automorphisms act trivially on the abelian Frattini quotient.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: In the cyclic case a suitable unit modulo the group order gives an automorphism of order p.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Two cyclic factors of a noncyclic abelian p-group permit a nontrivial shear of order p.

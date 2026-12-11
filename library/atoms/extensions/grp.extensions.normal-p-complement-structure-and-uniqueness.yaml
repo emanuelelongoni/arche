@@ -1,0 +1,22 @@
+id: grp.extensions.normal-p-complement-structure-and-uniqueness
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (properties of a normal $p$-complement).** Let $|G|=p^am$ with $p\nmid m$. A normal $p$-complement $K$ has order $m$. For each Sylow $p$-subgroup $P$, one has $K\cap P=1$ and $KP=G$, so $G$ is their internal semidirect product and $G/K\cong P$. The elements of order prime to $p$ in $G$ are exactly $K$. Thus a normal $p$-complement is unique when it exists and is characteristic. It exists as $G$ when $p\nmid |G|$, and as $1$ when $G$ is a $p$-group.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 149
+  last: 155
+references: []
+relations:
+- relation: specialises
+  target: grp.extensions.normal-p-complement
+  reason: Extracts the exact order, splitting and uniqueness results proved next to the definition.
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: interpret
+  reason: Read the prime-to-p condition on the normal subgroup and the condition on its quotient.
+- atom: grp.products.internal-semidirect-product
+  capability: interpret
+  reason: Read the splitting of the normal complement and any Sylow p-subgroup.

@@ -85,7 +85,8 @@ cited_uses:
   citation: '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.sl2-trace-count]], [[grp.actions.orbit-stabiliser]],
     [[grp.actions.class-equation]], [[grp.actions.cauchy]], [[grp.cosets.normal-union-of-classes]], [[grp.zoo.sl2-f3-quaternion-subgroup]],
     [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.sl2-f3-data-sheet
+proves: grp.zoo.sl2-f3-data-sheet
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.class-equation
@@ -106,3 +107,13 @@ annotations:
     [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct, case by case.
+requires:
+- atom: grp.zoo.sl2-trace-count
+  capability: apply
+  reason: Counting matrices with each trace supplies the element counts.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: The centralisers determine the class sizes.
+- atom: grp.zoo.sl2-f3-no-subgroup-of-order-12
+  capability: apply
+  reason: The subgroup classification uses the exclusion of index two.

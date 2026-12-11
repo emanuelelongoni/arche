@@ -1,0 +1,21 @@
+id: grp.permutations.cycle-power-length-and-count
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  If $c$ is a $k$-cycle and $m$ is an integer, then on the $k$ points of $c$ the permutation $c^m$ has $\gcd(k,m)$ cycles, each of length $k/\gcd(k,m)$. Count fixed points as cycles of length one.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 95
+  last: 103
+references:
+- grp.permutations.cycle
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The calculation concerns the points listed by one cycle.
+relations:
+- relation: specialises
+  target: grp.permutations.power-of-a-cycle
+  reason: This isolates the number and length of the cycles from their explicit entries and the formula
+    for powers of a general permutation.

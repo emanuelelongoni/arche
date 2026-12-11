@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.pgroups.order-p-squared-classification
   citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]], [[grp.homs.n-over-c]],
     [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.normal-of-order-p-squared
+proves: grp.pgroups.normal-of-order-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.aut-of-cyclic
@@ -46,3 +47,17 @@ annotations:
     [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, with two cases.
+requires:
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: A subgroup of order p squared has one of the two known abelian forms.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation embeds the quotient by the centraliser into the automorphism group of the normal
+    subgroup.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of the cyclic option has order p times p minus one.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conjugation image has order a power of p dividing the size of the automorphism group.

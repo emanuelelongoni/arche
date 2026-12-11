@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
 - atom: grp.sylow.maximal-has-full-order
   citation: '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
-legacy_target: grp.sylow.sylow-of-dihedral
+proves: grp.sylow.dihedral-sylow-two-enumeration
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.sylow.first-facts
@@ -31,3 +32,20 @@ annotations:
   - '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
   packaging:
   - 'Direct: a partition into equal pieces.'
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The rotations form a subgroup of index two and the other elements are the reflections.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Each Sylow 2-subgroup has order 2 to the power a+1.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The intersection of the Sylow subgroup with the rotations has index at most two.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The intersection is the unique subgroup of the required order in the rotations.
+- atom: grp.sylow.sylow-of-dihedral.proof-conjugate-by-rotations
+  capability: apply
+  reason: The closure calculation in Part 2 verifies directly that each listed candidate is a subgroup
+    of full 2-power order.

@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.nilpotent.upper-central-series
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$),
     [[grp.cosets.normaliser]].'
-legacy_target: grp.nilpotent.normaliser-condition
+proves: grp.nilpotent.normaliser-condition
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.nilpotent.nilpotent-group
@@ -38,3 +39,14 @@ annotations:
   - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]] (for $Z_c = G$), [[grp.cosets.normaliser]].'
   packaging:
   - 'Direct, by an extremal choice: the largest $i$ with $Z_i \le H$.'
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The upper series of a nilpotent group reaches the whole group, so some term lies outside H.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: Commutators with the first term not contained in H lie in the preceding term, which is contained
+    in H.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Containment of the commutator subgroup in H gives normalisation of H.

@@ -1,0 +1,28 @@
+id: grp.products.complete-holomorph-internal-direct-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $G$ have trivial centre and every automorphism inner. In $\operatorname{Hol}(G)$ the standard copy $\widehat G$ and its centraliser $C_{\operatorname{Hol}(G)}(\widehat G)$ are direct factors, each isomorphic to $G$. In the permutation representation of the holomorph these are the groups of left and right translations.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 317
+  last: 324
+references:
+- grp.products.holomorph
+- grp.cosets.centraliser
+- grp.products.direct-factor
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The standard copy of G is the normal factor in the semidirect product defining the holomorph.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second factor is specified by commuting with the first.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The two subgroups form an internal direct product.
+relations:
+- relation: specialises
+  target: grp.products.holomorph-of-complete-group
+  reason: This records the internal decomposition established by splitting off the complete normal subgroup.

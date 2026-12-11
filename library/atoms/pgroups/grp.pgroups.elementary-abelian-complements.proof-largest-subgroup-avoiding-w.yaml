@@ -18,7 +18,8 @@ source:
 cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.products.internal-direct-product]].'
-legacy_target: grp.pgroups.elementary-abelian-complements
+proves: grp.pgroups.elementary-abelian-complement-exists
+scope_review: reconciled
 references:
 - grp.pgroups.eg-c4-times-c2-not-elementary
 - grp.products.internal-direct-product
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.products.internal-direct-product]].'
   packaging:
   - Extremal choice and contradiction.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Subgroups with trivial intersection and covering sum give an internal direct product.

@@ -55,7 +55,8 @@ cited_uses:
 - atom: grp.zoo.a5-missing-subgroup-orders
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.zoo.a5-missing-subgroup-orders]], [[grp.homs.injective-iff-trivial-kernel]],
     and the facts of geometry (G1) to (G3).'
-legacy_target: grp.zoo.a5-icosahedron
+proves: grp.zoo.a5-icosahedron
+scope_review: reconciled
 references:
 - grp.actions.dodecahedron-is-a5
 - grp.actions.orbit-stabiliser-finite-count
@@ -69,3 +70,10 @@ annotations:
   packaging:
   - 'Direct: a count by orbit and stabiliser, a sorting by axes, and a faithful action whose image is
     identified by its order.'
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A face orbit and its cyclic stabiliser count the rotations.
+- atom: grp.zoo.a5-missing-subgroup-orders
+  capability: apply
+  reason: The possible intersection with A₅ cannot have order thirty.

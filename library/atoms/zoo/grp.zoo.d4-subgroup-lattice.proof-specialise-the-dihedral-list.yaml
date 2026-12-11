@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
 - atom: grp.zoo.dn
   citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
-legacy_target: grp.zoo.d4-subgroup-lattice
+proves: grp.zoo.d4-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.d4
@@ -43,3 +44,7 @@ annotations:
   packaging:
   - Direct; a classification by an invariant ($H \cap C$) and a choice of one more generator, from which
     normality and inclusions are read off.
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: Uses the rotation intersection and the possible extra reflection to exhaust the subgroups.

@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.series.chief-iff-minimal-normal-factors
   citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
     [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
-legacy_target: grp.series.chief-factor-centraliser-properties
+proves: grp.series.chief-factor-centraliser-properties
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.centre-characteristic
@@ -57,3 +58,27 @@ annotations:
   - Direct. Part 1 is [[tech.act-on-normal-subgroup-by-automorphisms]] applied to the normal subgroup
     $H/K$ of $G/K$; part 2 is [[tech.pass-through-a-characteristic-subgroup]]; part 4 is [[tech.transport-structure-along-an-isomorphism]].
     One idea; no second proof is given.
+requires:
+- atom: grp.series.chief-series
+  capability: interpret
+  reason: Use the definition of the action of G on a quotient factor and its centraliser.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Identify the kernel of that action as the normal subgroup centralising the whole factor.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the group modulo the centraliser with the image of its action in the automorphism group.
+- atom: grp.homs.centre-is-characteristic
+  capability: apply
+  reason: Use preservation of the centre of the factor by each automorphism of it.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make the factor centre normal in the ambient quotient so minimality forces the dichotomy.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Interpret a chief factor as a minimal normal subgroup of the ambient quotient in the centre and trivial-action
+    arguments.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Infer prime-order cyclicity from there being just the trivial and full subgroups when the action
+    is trivial.

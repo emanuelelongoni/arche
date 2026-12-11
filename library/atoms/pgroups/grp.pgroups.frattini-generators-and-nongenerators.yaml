@@ -1,0 +1,20 @@
+id: grp.pgroups.frattini-generators-and-nongenerators
+kind: statement
+cluster: pgroups
+status: draft
+body: Let $G$ be a finite group and let $\Phi(G)$ be the intersection of its maximal subgroups. A subset
+  $S\subseteq G$ generates $G$ precisely when its image generates $G/\Phi(G)$. An element $x\in G$ belongs
+  to $\Phi(G)$ precisely when every generating set of the form $X\cup\{x\}$ has $X$ generating $G$.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 187
+  last: 196
+references: []
+relations:
+- relation: illuminates
+  target: grp.pgroups.burnside-basis
+  reason: These generation and non-generator statements hold for arbitrary finite groups.
+requires:
+- atom: grp.nilpotent.frattini-subgroup
+  capability: read
+  reason: The Frattini subgroup is the intersection of the maximal subgroups.

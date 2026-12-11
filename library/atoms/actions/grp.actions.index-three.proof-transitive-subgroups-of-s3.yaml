@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.actions.n-factorial]] (part 2 and its proof), [[grp.cosets.index-multiplicative]],
     [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]].'
-legacy_target: grp.actions.index-three
+proves: grp.actions.index-three
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.index-multiplicative
@@ -46,3 +47,21 @@ annotations:
   - Direct, after ruling out one of two cases. The techniques are [[tech.act-on-cosets]], [[tech.show-normal-as-a-kernel]]
     and [[tech.lift-from-a-quotient]] (the subgroup $A_3$ of the image $S_3 \cong G/N$ is pulled back
     to $G$).
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Produce the coset homomorphism with kernel equal to the core and order of its image a multiple
+    of three dividing six.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: If the image had order three then the core would have index one in H.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient with the full symmetric image and compute the index of the sign-composite
+    kernel.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Produce an onto homomorphism to the group with two signs.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Give the kernel of the sign composite normality.

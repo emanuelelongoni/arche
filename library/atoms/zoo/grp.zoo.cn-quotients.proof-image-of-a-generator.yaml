@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.cyclic-classification
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.zoo.cn-quotients
+proves: grp.zoo.cn-quotients
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identifies the cyclic quotient by its order.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Expresses a coset of a power as a power of the generator coset.

@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.abelian.free-abelian-universal-property]], [[grp.abelian.subgroups-of-n-generated]]
     or [[grp.abelian.subgroups-of-free-abelian]] (that $H$ is finitely generated), [[grp.abelian.smith-normal-form]],
     [[grp.abelian.quotient-from-the-diagonal]].'
-legacy_target: grp.abelian.aligned-bases
+proves: grp.abelian.aligned-bases
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-universal-property
 - grp.abelian.quotient-from-the-diagonal
@@ -48,3 +49,14 @@ annotations:
     (that $H$ is finitely generated), [[grp.abelian.smith-normal-form]], [[grp.abelian.quotient-from-the-diagonal]].'
   packaging:
   - Direct, from the Smith normal form.
+requires:
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: The subgroup has finitely many generators to put in the rows of an integer matrix.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: Unimodular row and column transformations produce a diagonal whose entries divide the next.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The transformed relation matrix gives the aligned integer basis and the multiples generating
+    the subgroup.

@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.centre]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.cosets.centre]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.cosets.cyclic-over-central
+proves: grp.cosets.cyclic-over-central
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.normal-subgroup
@@ -41,3 +42,13 @@ annotations:
   packaging:
   - Direct. The computation of part 2 is the computation of Proof A of the main theorem; it is the same
     idea, not a second one.
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Centrality makes the subgroup normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Lifts a power of the quotient generator to a power times a central element.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Writes words using the central generators and one additional element.

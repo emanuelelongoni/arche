@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Work inside $\mathrm{Sym}(G)$. A central element of the normaliser $N$ of $L$ commutes with $L$, so it is a right translation; commuting with the automorphisms as well pins down which.
 
-  *Proof.* Since $\Theta$ is an isomorphism from $\operatorname{Hol}(G)$ onto $N = L\operatorname{Aut}(G)$, it is enough to find $Z(N)$. Let $\sigma \in Z(N)$. Then $\sigma$ commutes with every element of $L$, so $\sigma = \rho(h)$ for some $h \in G$ ([[grp.products.centraliser-of-regular-representation]], part 1). For each $a \in \operatorname{Aut}(G)$, $\rho(h) = a\rho(h)a^{-1} = \rho(a(h))$ by part 1 of [[grp.products.holomorph-as-normaliser]], and $\rho$ is injective, so $a(h) = h$. So $h \in F$. As in Proof A, $F$ is a subgroup of $Z(G)$; hence $\rho(h) = \lambda(h^{-1})$ and $h^{-1} \in F$. So $\sigma = \lambda(g)$ with $g = h^{-1} \in F$, which is $\Theta(g, \mathrm{id})$.
+  *Proof.* Since $\Theta$ is an isomorphism from $\operatorname{Hol}(G)$ onto $N = L\operatorname{Aut}(G)$, it is enough to find $Z(N)$. Let $\sigma \in Z(N)$. Then $\sigma$ commutes with every element of $L$, so $\sigma = \rho(h)$ for some $h \in G$ ([[grp.products.translation-centralisers]]). For each $a \in \operatorname{Aut}(G)$, $\rho(h) = a\rho(h)a^{-1} = \rho(a(h))$ by part 1 of [[grp.products.holomorph-as-normaliser]], and $\rho$ is injective, so $a(h) = h$. So $h \in F$. Automorphisms preserve products, inverses and the identity, so their common fixed points form a subgroup. Inner automorphisms are among them, so $F\le Z(G)$. Hence $\rho(h) = \lambda(h^{-1})$ and $h^{-1} \in F$. So $\sigma = \lambda(g)$ with $g = h^{-1} \in F$, which is $\Theta(g, \mathrm{id})$.
 
   Conversely let $g \in F$. Then $\lambda(g)$ commutes with every $\lambda(x)$, because $g$ is central, and with every automorphism $a$, because $a\lambda(g)a^{-1} = \lambda(a(g)) = \lambda(g)$. Every element of $N$ is a product of a translation and an automorphism, so $\lambda(g) \in Z(N)$. $\blacksquare$
 source:
@@ -19,12 +19,27 @@ cited_uses:
   citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]].'
 - atom: grp.products.holomorph-as-normaliser
   citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]].'
-legacy_target: grp.products.centre-of-holomorph
+proves: grp.products.centre-of-holomorph
+scope_review: reconciled
 references:
-- grp.products.centraliser-of-regular-representation
 - grp.products.holomorph-as-normaliser
+- grp.products.translation-centralisers
+- grp.homs.conjugation-automorphism
 annotations:
   uses_note:
   - '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Identify the holomorph as a group of permutations and move automorphisms past translations.
+- atom: grp.products.translation-centralisers
+  capability: apply
+  reason: Restrict a permutation centralising the left translations to a right translation.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Check the common fixed points form a subgroup so they are closed under inverse.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Use that common fixed points are fixed by every conjugation, hence are central.

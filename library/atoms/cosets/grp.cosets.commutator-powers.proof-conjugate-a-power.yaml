@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.cosets.commutator-powers
+proves: grp.cosets.commutator-powers
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.foundations.laws-of-exponents
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugating a power gives the corresponding power of the conjugate.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Rewrites commuting powers for arbitrary integer exponents.

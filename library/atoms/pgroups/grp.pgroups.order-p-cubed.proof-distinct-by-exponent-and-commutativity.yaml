@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
   citation: '[[grp.pgroups.order-p-cubed-models]], [[grp.pgroups.abelian-order-p-cubed]], [[grp.pgroups.non-abelian-order-p-cubed-odd]],
     [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
-legacy_target: grp.pgroups.order-p-cubed
+proves: grp.pgroups.order-p-cubed
+scope_review: reconciled
 references:
 - grp.pgroups.abelian-order-p-cubed
 - grp.pgroups.non-abelian-order-p-cubed-odd
@@ -45,3 +46,17 @@ annotations:
     [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], [[grp.pgroups.order-p-cubed-invariants]].'
   packaging:
   - Three claims, each direct.
+requires:
+- atom: grp.pgroups.abelian-order-p-cubed
+  capability: apply
+  reason: The abelian groups of order p cubed are the three possible cyclic decompositions.
+- atom: grp.pgroups.non-abelian-order-p-cubed-odd
+  capability: apply
+  reason: There are two nonabelian models when p is odd.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: At p equal to two, the two nonabelian cases are dihedral and quaternion.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: apply
+  reason: Each listed model exists, and their exponents, commutativity and involution numbers distinguish
+    them.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
 - atom: grp.pgroups.class-sizes-powers-of-p
   citation: '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
-legacy_target: grp.pgroups.class-number-congruence
+proves: grp.pgroups.class-number-congruence
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.pgroups.centre-index-at-least-p-squared
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.actions.class-equation]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.pgroups.centre-index-at-least-p-squared]].'
   packaging:
   - 'Direct: the class equation read modulo $p - 1$, then a bound.'
+requires:
+- atom: grp.pgroups.class-sizes-powers-of-p
+  capability: apply
+  reason: Every class contributes one modulo p minus one, and noncentral classes contain at least p elements.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: The bound on the centre size bounds the number of singleton classes in a nonabelian group.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The sum of all the class sizes is the group order.

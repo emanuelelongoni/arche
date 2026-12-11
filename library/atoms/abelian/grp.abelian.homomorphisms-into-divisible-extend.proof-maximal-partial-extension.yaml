@@ -40,7 +40,8 @@ cited_uses:
   citation: 'For part 1: Zorn''s lemma, [[grp.order.zorn]], which lies outside the dependencies of this
     cluster; [[grp.order.union-of-chain-of-subgroups]]; [[grp.abelian.extend-by-one-element]]; the definition
     [[grp.abelian.divisible-group]]. Part 2 uses only the definition.'
-legacy_target: grp.abelian.homomorphisms-into-divisible-extend
+proves: grp.abelian.homomorphisms-into-divisible-extend
+scope_review: reconciled
 references:
 - grp.abelian.divisible-group
 - grp.abelian.extend-by-one-element
@@ -56,3 +57,17 @@ annotations:
   packaging:
   - 'Part 1: a maximal element by Zorn''s lemma, then contradiction with maximality. Part 2: direct. The
     techniques are [[tech.take-a-maximal-object-by-zorn]] and [[tech.extend-a-homomorphism-one-element-at-a-time]].'
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Divisibility solves the equation required for extending across one new element.
+- atom: grp.abelian.extend-by-one-element
+  capability: apply
+  reason: A solution of that equation gives a well-defined homomorphism on a larger subgroup.
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The union of domains in a chain of consistent extensions is a subgroup carrying their union
+    map.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Every chain of compatible extensions has an upper bound, so a maximal extension exists.

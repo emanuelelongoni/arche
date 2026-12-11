@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
 - atom: grp.cosets.poincare
   citation: '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
-legacy_target: grp.cosets.index-of-intersection-equality
+proves: grp.cosets.index-of-intersection-equality
+scope_review: reconciled
 references:
 - grp.cosets.intersection-of-cosets
 - grp.cosets.poincare
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Tests whether a pair of cosets admits a simultaneous representative.
+- atom: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+  capability: apply
+  reason: Provides the injection whose surjectivity detects equality.

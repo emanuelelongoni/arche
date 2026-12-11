@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.complement-of-index-two-is-one-class
+proves: grp.actions.complement-of-index-two-is-one-class
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.cosets.index-two-normal
@@ -45,3 +46,19 @@ annotations:
     H = \lbrace e \rbrace$, so the orbit of $a$ under $H$ has $|H|$ elements ([[tech.act-by-conjugation-on-elements]],
     [[tech.restrict-the-action-to-a-subgroup]]). Step 3 is an inclusion between finite sets of equal size
     ([[tech.compare-sizes-to-force-equality]]).'
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Make H normal so the conjugates of elements outside H remain outside it.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Compare equality of two conjugations with membership in the centraliser.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Fill the complement with the same number of distinct conjugates.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Identify the centraliser of an outside element as its stabiliser under conjugation.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Make the size of the centraliser two when the complement is a single class.

@@ -1,0 +1,19 @@
+id: grp.cosets.finite-subgroup-product-cardinality
+kind: statement
+cluster: cosets
+status: draft
+body: For finite subgroups H,K of any group, |HK| = |H| |K| / |H ∩ K|. In particular |HK| = |H| |K| if
+  their intersection is trivial.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 110
+  last: 119
+references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The set HK may fail to be a subgroup.
+relations:
+- relation: specialises
+  target: grp.cosets.product-formula
+  reason: This gives the finite cardinal formula alone.

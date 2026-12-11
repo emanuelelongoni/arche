@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.abelian.size-of-killed-subgroup
+proves: grp.abelian.size-of-killed-subgroup
+scope_review: reconciled
 references:
 - grp.abelian.power-and-torsion-subgroups
 - grp.foundations.order-of-element
@@ -41,3 +42,14 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-product-of-many]].'
   packaging:
   - 'Direct: compute in one factor, then multiply.'
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The order of the power subgroup is the ambient order divided by the size of its kernel.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: In a cyclic factor of order N, a power of its generator is killed by n exactly when N divides
+    the product of its exponent and n.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Each killed element or power is assembled uniquely from its independently chosen components.

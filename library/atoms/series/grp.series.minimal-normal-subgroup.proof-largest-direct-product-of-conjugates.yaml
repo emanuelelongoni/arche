@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.series.minimal-normal-subgroups-commute
   citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
     [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
-legacy_target: grp.series.minimal-normal-subgroup
+proves: grp.series.minimal-normal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.products.internal-product-of-many
@@ -54,3 +55,19 @@ annotations:
   packaging:
   - Choice of an extremal object (a longest independent list), with a contradiction in Step 3. The move
     is [[tech.maximal-direct-product-of-conjugates]].
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup of N and retain minimal normality in N under all ambient conjugations.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Build each candidate product of normal subgroups of N and keep it normal in N.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Recognise the successively disjoint list as a direct product and bound its length from its order.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: A conjugate outside the product would meet it trivially and lengthen the maximal list.
+- atom: grp.series.direct-factors-and-normality
+  capability: apply
+  reason: Show that any normal subgroup of the chosen direct factor is normal in N, so the factor is simple.

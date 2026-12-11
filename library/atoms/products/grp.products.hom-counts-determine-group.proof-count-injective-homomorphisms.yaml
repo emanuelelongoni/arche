@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.hom-counts-determine-group
+proves: grp.products.hom-counts-determine-group
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
@@ -38,3 +39,16 @@ annotations:
   - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Strong induction on $|L|$, then a comparison of sizes.
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Partition homomorphisms by their normal kernels.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify a homomorphism of given kernel with the injective map out of the corresponding quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Ensure every quotient by a nontrivial kernel has strictly smaller order for induction.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Use the two injections of finite groups to make either one bijective.

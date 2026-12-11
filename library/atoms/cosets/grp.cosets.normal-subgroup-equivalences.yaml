@@ -1,0 +1,37 @@
+id: grp.cosets.normal-subgroup-equivalences
+kind: statement
+cluster: cosets
+status: draft
+body: 'For a subgroup H of G, the following seven conditions are equivalent.
+
+
+  1. $g H g^{-1} = H$ for every $g \in G$.
+
+  2. $g H g^{-1} \subseteq H$ for every $g \in G$; that is, $g h g^{-1} \in H$ for all $g \in G$ and $h
+  \in H$.
+
+  3. $gH = Hg$ for every $g \in G$.
+
+  4. Every left coset of $H$ is a right coset of $H$; and, equivalently, every right coset of $H$ is a
+  left coset of $H$.
+
+  5. $H$ is a union of conjugacy classes of $G$: with each of its elements it contains the whole class
+  of that element.
+
+  6. For all $a, b \in G$: $ab \in H$ if and only if $ba \in H$.
+
+  7. The set product of any two left cosets of $H$ is a left coset of $H$. (When this holds, $(aH)(bH)
+  = abH$ for all $a, b \in G$.)'
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 151
+  last: 165
+references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Provides the terminology used in the assertion.
+relations:
+- relation: illuminates
+  target: grp.cosets.normal-subgroup
+  reason: Isolates the mathematical assertion accompanying the definition.

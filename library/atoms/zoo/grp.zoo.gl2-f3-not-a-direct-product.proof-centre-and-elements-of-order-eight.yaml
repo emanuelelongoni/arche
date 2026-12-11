@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.zoo.sl2-f3-data-sheet
   citation: '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]],
     [[grp.zoo.gl2-f3-acts-on-four-lines]].'
-legacy_target: grp.zoo.gl2-f3-not-a-direct-product
+proves: grp.zoo.gl2-f3-not-a-direct-product
+scope_review: reconciled
 references:
 - grp.products.direct-product
 - grp.zoo.gl2-f3-acts-on-four-lines
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]], [[grp.zoo.gl2-f3-acts-on-four-lines]].'
   packaging:
   - 'Direct: invariants that differ.'
+requires:
+- atom: grp.zoo.gl2-f3-data-sheet
+  capability: apply
+  reason: The centre and the element orders give invariants preserved by isomorphism.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The comparison direct product has different centre or element orders.

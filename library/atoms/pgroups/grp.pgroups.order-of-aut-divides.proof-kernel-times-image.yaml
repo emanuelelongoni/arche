@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.pgroups.elementary-abelian-automorphisms
   citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.order-of-aut-divides
+proves: grp.pgroups.automorphism-order-divisibility
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.linear.order-of-gl
@@ -34,3 +35,14 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct. It proves the divisibility only, not parts 1 and 3.
+requires:
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: The kernel order divides the specified power of p and the image is a subgroup of the general
+    linear group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image order divides the order of the general linear group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The automorphism group order is the product of the quotient action kernel and image orders.

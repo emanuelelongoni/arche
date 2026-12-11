@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.transversal
   citation: '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.series.order-from-factors
+proves: grp.series.order-from-factors
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.cosets.transversal
@@ -34,3 +35,15 @@ annotations:
   - '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
   packaging:
   - An explicit bijection; injectivity by induction on $n$.
+requires:
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: Choose unique representatives at each subgroup inclusion and peel them off from the left to get the
+    normal form.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify equal cosets from a common element when proving uniqueness of the first representative.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Read each quotient's cardinality as the relevant index to recover the order formula for a subnormal
+    series.

@@ -1,0 +1,25 @@
+id: grp.foundations.torsion-subgroup-test
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $H$ be a nonempty subset of a group $G$. Suppose $H$ is closed under multiplication and each element of $H$ has finite order in $G$. Then $H$ is a subgroup of $G$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 190
+  last: 194
+references:
+- grp.foundations.subgroup
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The conclusion uses the inherited group structure on H.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis requires a finite order in the ambient group for each member.
+relations:
+- relation: generalises
+  target: grp.foundations.finite-subgroup-test
+  reason: For a multiplicatively closed finite nonempty subset every element has finite order, so the
+    broader hypothesis covers the finite test.

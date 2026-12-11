@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.free.finitely-generated-group
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
     [[grp.free.finitely-generated-group]].'
-legacy_target: grp.cosets.quotient-inherits
+proves: grp.cosets.quotient-inherits
+scope_review: reconciled
 references:
 - grp.cosets.order-in-quotient
 - grp.cosets.quotient-group
@@ -43,3 +44,13 @@ annotations:
     [[grp.free.finitely-generated-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Transfers word evaluations to the quotient.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Controls orders of cosets.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Expresses all cosets by words in the images of generators.

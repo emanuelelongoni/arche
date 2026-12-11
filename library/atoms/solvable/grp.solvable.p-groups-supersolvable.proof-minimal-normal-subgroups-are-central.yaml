@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
 - atom: grp.solvable.supersolvable-chief-factors
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
-legacy_target: grp.solvable.p-groups-supersolvable
+proves: grp.solvable.p-groups-supersolvable
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.nilpotent.chief-factors-central
@@ -34,3 +35,19 @@ annotations:
   - '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
   packaging:
   - Direct, factor by factor.
+requires:
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Regard each chief factor as a minimal normal subgroup of a quotient p-group.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: Find a nontrivial central intersection in that minimal normal subgroup.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Find an element of order p within the central intersection.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Obtain the asserted normal prime-order series from the prime-order property of all chief factors.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Determine the number of order-p factors by multiplying their orders.

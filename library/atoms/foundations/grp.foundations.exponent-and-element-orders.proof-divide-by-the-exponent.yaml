@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
     the fact that a common multiple is a multiple of the least common multiple.'
-legacy_target: grp.foundations.exponent-and-element-orders
+proves: grp.foundations.exponent-and-element-orders
+scope_review: reconciled
 references:
 - grp.foundations.finite-group-is-torsion
 - grp.foundations.order-divides-group-order
@@ -42,3 +43,16 @@ annotations:
   - 'Direct. Part 1 is [[tech.take-least-exponent-and-divide]], the same argument that proves the criterion
     for the order of one element. Only one proof is given: proving part 2 first and reading part 1 off
     the properties of the least common multiple would be the same idea in a different order.'
+requires:
+- atom: grp.foundations.exponent-of-group
+  capability: recognise
+  reason: Use the least positive exponent that gives the identity for every element.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Subtract a multiple of that exponent to turn an arbitrary universal exponent into its remainder.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Replace the condition on an individual element’s powers by divisibility by its order.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Give the size of a finite group as a common multiple of its element orders.

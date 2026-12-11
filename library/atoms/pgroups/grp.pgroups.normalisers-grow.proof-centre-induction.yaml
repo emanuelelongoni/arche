@@ -45,7 +45,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.normalisers-grow
+proves: grp.pgroups.normalisers-grow
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.lagrange
@@ -59,3 +60,23 @@ annotations:
     [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Central elements normalise every subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product of H with the centre is a subgroup strictly bigger than H if the centre is not contained
+    in H.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A nontrivial centre gives a smaller quotient if it is contained in H.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by the centre is available because the centre is normal.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling back a normalising coset of the image of H gives an element normalising H.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The strict normaliser index is a nontrivial power of p.

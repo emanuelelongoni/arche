@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
 - atom: grp.zoo.elementary-abelian
   citation: '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
-legacy_target: grp.zoo.elementary-abelian-automorphisms
+proves: grp.zoo.elementary-abelian-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.linear.order-of-gl
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.homs.automorphism-group]], [[grp.zoo.elementary-abelian]], [[grp.linear.order-of-gl]].'
   packaging:
   - Direct; induction on $m$ inside.
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: Scalar multiplication over the prime field is repeated addition.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Counts the invertible linear maps by ordered bases.

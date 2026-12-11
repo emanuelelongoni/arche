@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.dedekind-law
   citation: '[[grp.cosets.dedekind-law]].'
-legacy_target: grp.cosets.dedekind-intermediate
+proves: grp.cosets.dedekind-intermediate
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.cosets.dedekind-law]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersecting a factorisation with L yields the required product.

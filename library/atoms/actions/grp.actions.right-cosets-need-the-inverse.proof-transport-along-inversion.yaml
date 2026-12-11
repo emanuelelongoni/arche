@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Inverting every element of a left coset gives a right coset. Any action can be carried along a bijection; carrying the action on left cosets along inversion produces a rule on right cosets, which is then an action with no axioms to check, and computing it gives $Hag^{-1}$.
 
-  For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. Then $(aH)^{-1} = \lbrace h^{-1}a^{-1} : h \in H \rbrace = Ha^{-1}$, because $h \mapsto h^{-1}$ is a bijection of $H$. So $\iota(S) = S^{-1}$ maps $G/H$ to $H \backslash G$; it is defined on sets, so no well-definedness question arises; and applying it twice gives the identity, so it is a bijection with $\iota^{-1}(Hb) = b^{-1}H$. Given any action of $G$ on a set $X$ and a bijection $\iota \colon X \to Y$, the rule $g \cdot y = \iota(g \cdot \iota^{-1}(y))$ is an action on $Y$: $e$ acts as $\iota \circ \mathrm{id} \circ \iota^{-1}$, and $g$ followed by $k$ is $\iota \circ \rho(k) \circ \iota^{-1} \circ \iota \circ \rho(g) \circ \iota^{-1} = \iota \circ \rho(kg) \circ \iota^{-1}$, where $\rho$ is the permutation representation of the action on $X$. By construction $\iota$ is then equivariant. Computing the transported rule: $g \cdot Ha = \iota(g \cdot a^{-1}H) = \iota(ga^{-1}H) = H(ga^{-1})^{-1} = Hag^{-1}$. That gives parts 1 and 2 at once, and the stabilisers and the kernel are carried across by [[grp.actions.stabilisers-under-equivariant-maps]]: the stabiliser of $Ha = \iota(a^{-1}H)$ is the stabiliser of $a^{-1}H$, which is $a^{-1}Ha$ by [[grp.actions.coset-action]]. $\blacksquare$
+  For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. Then $(aH)^{-1} = \lbrace h^{-1}a^{-1} : h \in H \rbrace = Ha^{-1}$, because $h \mapsto h^{-1}$ is a bijection of $H$. So $\iota(S) = S^{-1}$ maps $G/H$ to $H \backslash G$; it is defined on sets, so no well-definedness question arises; and applying it twice gives the identity, so it is a bijection with $\iota^{-1}(Hb) = b^{-1}H$. Given any action of $G$ on a set $X$ and a bijection $\iota \colon X \to Y$, the rule $g \cdot y = \iota(g \cdot \iota^{-1}(y))$ is an action on $Y$: $e$ acts as $\iota \circ \mathrm{id} \circ \iota^{-1}$, and $g$ followed by $k$ is $\iota \circ \rho(k) \circ \iota^{-1} \circ \iota \circ \rho(g) \circ \iota^{-1} = \iota \circ \rho(kg) \circ \iota^{-1}$, where $\rho$ is the permutation representation of the action on $X$. By construction $\iota$ is then equivariant. Computing the transported rule: $g \cdot Ha = \iota(g \cdot a^{-1}H) = \iota(ga^{-1}H) = H(ga^{-1})^{-1} = Hag^{-1}$. That gives parts 1 and 2 at once, and the stabilisers and the kernel are carried across by [[grp.actions.stabilisers-under-equivariant-maps]]: the stabiliser of $Ha = \iota(a^{-1}H)$ is the stabiliser of $a^{-1}H$, which is $a^{-1}Ha$ by [[grp.actions.left-coset-action-transitive]]. Its kernel equals the kernel of the action on left cosets, which is the core by [[grp.actions.kernel-of-left-coset-action]]. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 302
@@ -19,13 +19,28 @@ cited_uses:
   citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.actions.stabilisers-under-equivariant-maps]].'
 - atom: grp.actions.stabilisers-under-equivariant-maps
   citation: '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.actions.stabilisers-under-equivariant-maps]].'
-legacy_target: grp.actions.right-cosets-need-the-inverse
+proves: grp.actions.right-coset-action-transport
+scope_review: reconciled
 references:
-- grp.actions.action
-- grp.actions.coset-action
+- grp.foundations.inverse-of-product
+- grp.actions.left-coset-action-transitive
+- grp.actions.kernel-of-left-coset-action
 - grp.actions.stabilisers-under-equivariant-maps
 annotations:
   uses_note:
   - '[[grp.actions.coset-action]], [[grp.actions.action]], [[grp.actions.stabilisers-under-equivariant-maps]].'
   packaging:
   - 'Direct: transport of structure.'
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Compute the inverse of a product of an element and a coset representative.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Transport the transitive left-coset action and use its stabiliser formula.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: Read the original kernel as the core of H.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Preserve stabilisers and kernel when the action is carried across inversion.

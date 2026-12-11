@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
 - atom: grp.series.chain-conditions
   citation: '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
-legacy_target: grp.series.max-iff-subgroups-finitely-generated
+proves: grp.series.max-forces-subgroups-finitely-generated
+scope_review: reconciled
 references:
 - grp.order.acc-iff-maximal-condition
 - grp.series.chain-conditions
@@ -27,3 +28,11 @@ annotations:
   - '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
   packaging:
   - 'Contradiction from a maximal member: [[tech.choose-an-extremal-object]].'
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Use the maximal-member form of Max to choose a maximal finitely generated subgroup inside the given
+    subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Enlarge the chosen subgroup by one missing element while preserving finite generation.

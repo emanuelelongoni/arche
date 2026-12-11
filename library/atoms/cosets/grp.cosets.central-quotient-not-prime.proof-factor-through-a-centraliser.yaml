@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
 - atom: grp.cosets.index-multiplicative
   citation: '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.cosets.central-quotient-not-prime
+proves: grp.cosets.centre-index-not-prime
+scope_review: reconciled
 references:
 - grp.cosets.centraliser-sandwich
 - grp.cosets.index-multiplicative
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.cosets.centraliser-sandwich]], [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct. This is the solution of [[x.grp.cosets.centre-and-centralisers.14]], restated as a proof unit.
+requires:
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: An element outside the centre supplies a strict intermediate centraliser.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factors a putative prime index into two integers greater than one.

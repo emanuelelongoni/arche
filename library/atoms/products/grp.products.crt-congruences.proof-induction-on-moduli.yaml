@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.products.crt
   citation: '[[grp.products.crt]], (E1).'
-legacy_target: grp.products.crt-congruences
+proves: grp.products.crt-congruences
+scope_review: reconciled
 references:
 - grp.products.crt
 annotations:
@@ -25,3 +26,12 @@ annotations:
   - '[[grp.products.crt]], (E1).'
   packaging:
   - Induction on $r$.
+requires:
+- atom: grp.products.crt-two-moduli-isomorphism-criterion
+  capability: apply
+  reason: Combine the single congruence for the first r−1 moduli with the last one using the two-modulus
+    isomorphism.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Read solutions as one residue class modulo the product and interpret the reduction map as a
+    homomorphism.

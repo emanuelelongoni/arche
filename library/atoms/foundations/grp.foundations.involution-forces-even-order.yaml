@@ -1,0 +1,24 @@
+id: grp.foundations.involution-forces-even-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  If a finite group $G$ contains an involution, its order $|G|$ is even.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 139
+  last: 147
+references:
+- grp.foundations.involution
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The premise asks for an element whose order is exactly two.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Evenness is a property of the cardinality of the finite group.
+relations:
+- relation: specialises
+  target: grp.foundations.even-order-has-involution
+  reason: This singles out the direction from the presence of an involution to the parity of the group
+    order.

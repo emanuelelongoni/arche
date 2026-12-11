@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.products.semidirect-unique-factorisation
   citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
     [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
-legacy_target: grp.products.sn-as-semidirect
+proves: grp.products.symmetric-group-splits-over-alternating
+scope_review: reconciled
 references:
 - grp.permutations.alternating-group
 - grp.permutations.centre-of-sn
@@ -43,3 +44,21 @@ annotations:
     [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
   packaging:
   - Part 1 direct; part 2 by contradiction.
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Use the kernel and index of the sign to determine normality and the size of the alternating
+    factor.
+- atom: grp.products.finite-product-set-two-of-three
+  capability: apply
+  reason: Combine trivial intersection with the order identity to obtain the decomposition.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Give any complement the same order as the quotient by the alternating subgroup.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: Rule out normality of a complement and abstract splitting as a direct product using centrelessness.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Observe that the proposed direct product has a nonidentity central element and centre is invariant
+    under isomorphism.

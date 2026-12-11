@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.abelian.character-extension
   citation: '[[grp.abelian.character-extension]] (parts 3 and 4).'
-legacy_target: grp.abelian.double-dual
+proves: grp.abelian.double-dual
+scope_review: reconciled
 references:
 - grp.abelian.character-extension
 annotations:
@@ -23,3 +24,11 @@ annotations:
   - '[[grp.abelian.character-extension]] (parts 3 and 4).'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: The character group law is pointwise, making evaluation a character and the evaluation map a
+    homomorphism.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Characters separate points and the group, dual and double dual all have equal order.

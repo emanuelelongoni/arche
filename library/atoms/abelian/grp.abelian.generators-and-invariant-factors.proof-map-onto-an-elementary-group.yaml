@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
 - atom: grp.abelian.size-of-killed-subgroup
   citation: '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
-legacy_target: grp.abelian.generators-and-invariant-factors
+proves: grp.abelian.generators-and-invariant-factors
+scope_review: reconciled
 references:
 - grp.abelian.eg-bound-attained
 - grp.abelian.invariant-factors
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.abelian.invariant-factors]], [[grp.abelian.eg-bound-attained]], [[grp.abelian.size-of-killed-subgroup]].'
   packaging:
   - 'Two inequalities. The lower bound is direct: a surjection onto a group known to need $r$ generators.'
+requires:
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The invariant factors form a divisor chain and its prime exponents recover the elementary divisors.
+- atom: grp.abelian.eg-bound-attained
+  capability: apply
+  reason: The elementary abelian quotient of rank r requires r generators.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: Each invariant factor divisible by p contributes exactly p to the p-torsion size.

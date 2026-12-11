@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
     [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
-legacy_target: grp.actions.smallest-prime-index
+proves: grp.actions.smallest-prime-index
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.n-factorial
@@ -54,3 +55,22 @@ annotations:
   packaging:
   - Direct, with a contradiction inside to show each orbit has one element. The techniques are [[tech.restrict-the-action-to-a-subgroup]]
     and [[tech.use-the-smallest-prime-divisor]].
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Restrict the action to H, which fixes the base coset.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Place every other H-orbit in the remaining p−1 cosets.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Show every orbit size divides the finite order of H.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Pass divisibility of orbit sizes from |H| to |G|.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Translate fixing each coset into a conjugation condition on H.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Recognise that the resulting closure under conjugation makes H normal.

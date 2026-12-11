@@ -9,7 +9,7 @@ body: |-
 
   *Proof.* Let $n = |g|$, which is finite by [[grp.foundations.finite-group-is-torsion]]. For $x \in G$ let $C(x) = \lbrace g^i x : i \in \mathbb{Z} \rbrace$, the *cycle* of $x$.
 
-  *Each cycle has exactly $n$ elements.* For integers $i, j$, cancelling $x$ on the right ([[grp.foundations.cancellation]]) shows that $g^i x = g^j x$ if and only if $g^i = g^j$, which by [[grp.foundations.distinct-powers]] holds if and only if $n$ divides $i - j$. So $x, gx, \dots, g^{n-1} x$ are $n$ different elements, and every $g^i x$ equals $g^r x$ where $r$ is the remainder of $i$ on division by $n$. Hence $C(x) = \lbrace x, gx, \dots, g^{n-1} x \rbrace$ has exactly $n$ elements. Also $x = g^0 x \in C(x)$.
+  *Each cycle has exactly $n$ elements.* For integers $i, j$, cancelling $x$ on the right ([[grp.foundations.cancellation-right]]) shows that $g^i x = g^j x$ if and only if $g^i = g^j$, which by [[grp.foundations.distinct-powers]] holds if and only if $n$ divides $i - j$. So $x, gx, \dots, g^{n-1} x$ are $n$ different elements, and every $g^i x$ equals $g^r x$ where $r$ is the remainder of $i$ on division by $n$. Hence $C(x) = \lbrace x, gx, \dots, g^{n-1} x \rbrace$ has exactly $n$ elements. Also $x = g^0 x \in C(x)$.
 
   *Two cycles that meet are equal.* Suppose $C(x)$ and $C(y)$ have an element in common, $g^i x = g^j y$. Multiplying on the left by $g^{-j}$ gives $y = g^{i-j} x$. Then every element of $C(y)$ is $g^l y = g^{l + i - j} x \in C(x)$, so $C(y) \subseteq C(x)$. By the same argument with $x$ and $y$ exchanged, using $x = g^{j-i} y$, $C(x) \subseteq C(y)$.
 
@@ -31,14 +31,13 @@ cited_uses:
 - atom: grp.foundations.finite-group-is-torsion
   citation: '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
     `grp.foundations.laws-of-exponents`.'
-legacy_target: grp.foundations.order-divides-group-order
+proves: grp.foundations.order-divides-group-order
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.distinct-powers
-- grp.foundations.eg-cycles-of-left-multiplication-in-s3
-- grp.foundations.eg-translation-by-8-modulo-12
 - grp.foundations.finite-group-is-torsion
-- grp.foundations.translations-are-bijections
+- grp.foundations.cancellation-right
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
 annotations:
   uses_note:
   - '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
@@ -50,3 +49,16 @@ relations:
   target: grp.cosets.lagrange
   reason: The cycles {x, gx, ..., g^(n-1)x} of the proof are the right cosets of the subgroup of powers
     of g; the proof is Lagrange's argument for that one subgroup, without the word coset.
+requires:
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Guarantee that the length n of each cycle is finite.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Reduce equal translated powers to equal powers of g.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Use the n distinct powers to count each cycle exactly.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Translate a common element back to show that each of the two cycles is contained in the other.

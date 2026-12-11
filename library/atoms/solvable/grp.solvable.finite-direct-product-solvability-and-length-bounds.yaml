@@ -1,0 +1,27 @@
+id: grp.solvable.finite-direct-product-solvability-and-length-bounds
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (derived length bounds for a finite direct product).** Let $n\ge 1$ and let $G_1,\ldots,G_n$ be solvable groups. Their direct product $P$ is solvable and satisfies
+  $$\max_{1\le j\le n}\operatorname{dl}(G_j)\le\operatorname{dl}(P)\le\sum_{j=1}^n\operatorname{dl}(G_j).$$
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 141
+  last: 141
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.products-of-solvable-groups
+  reason: Retains the finite direct product in part 1 and weakens its length formula to the bounds proved by
+    induction over extensions.
+requires:
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Read the solvability hypotheses on the factors.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Read the length bounds for the product.
+- atom: grp.products.direct-product
+  capability: interpret
+  reason: Read the finite direct product of the given factors.

@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
     [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
-legacy_target: grp.abelian.dual-group
+proves: grp.abelian.dual-group
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.abelian.dual-of-cyclic
@@ -49,3 +50,22 @@ annotations:
     [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
   packaging:
   - Direct; an isomorphism assembled from pieces.
+requires:
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: Every finite abelian group is an internal product of cyclic factors.
+- atom: grp.abelian.dual-of-product
+  capability: apply
+  reason: The dual of the product is the product of the duals.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: The dual of a cyclic factor is cyclic of the same order.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Matching cyclic orders make the original factors and dual factors isomorphic.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The internal factorisation identifies G with the external product of its factors.
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Being killed by n in the dual is equivalent to being trivial on the subgroup of n-th powers.

@@ -27,7 +27,7 @@ body: |-
 
   *Part 2.* By part 1, $\mu$ is a bijection, so $n = |A_{p_1}| \cdots |A_{p_m}|$. Each $|A_{p_i}|$ is a power of $p_i$ by part 2 of [[grp.abelian.primary-component]]. By unique factorisation of $n$, $|A_{p_i}| = p_i^{e_i}$.
 
-  *Part 4.* Let $A$ be abelian with every element of finite order, and let $a \in A$ have order $k = r_1^{f_1} \cdots r_s^{f_s}$, with distinct primes $r_j$ and $f_j \ge 1$. The computation above, with $k$ in place of $n$ and $k_j = k / r_j^{f_j}$ in place of $q_j$, uses only $a^k = e$; it writes $a = a^{d_1 k_1} \cdots a^{d_s k_s}$ with $\sum_j d_j k_j = 1$ and $a^{d_j k_j} \in A_{r_j}$. For uniqueness, suppose $b_1 \cdots b_t = e$ with $b_j \in A_{s_j}$ for distinct primes $s_j$. Put $N = |b_1| \cdots |b_t|$ and $N_j = N / |b_j|$. For $i \ne j$, $|b_i|$ divides $N_j$, so the argument above gives $b_j^{N_j} = e$; the order of $b_j$ is a power of $s_j$ and is prime to $N_j$, so $b_j = e$. Now if an element has two such expressions, $\prod_p a_p = \prod_p a_p'$, with only finitely many factors different from $e$, then $\prod_p a_p a_p'^{-1} = e$ with $a_p a_p'^{-1} \in A_p$, a subgroup; by what was just shown every $a_p a_p'^{-1} = e$, so $a_p = a_p'$ for every $p$. This is part 4. $\blacksquare$
+  *Part 4.* Let $A$ be abelian with every element of finite order. The identity has the empty decomposition. For $a \ne e$, write its order as $k = r_1^{f_1} \cdots r_s^{f_s}$, with distinct primes $r_j$ and $f_j \ge 1$. The computation above, with $k$ in place of $n$ and $k_j = k / r_j^{f_j}$ in place of $q_j$, uses only $a^k = e$; it writes $a = a^{d_1 k_1} \cdots a^{d_s k_s}$ with $\sum_j d_j k_j = 1$ and $a^{d_j k_j} \in A_{r_j}$. For uniqueness, suppose $b_1 \cdots b_t = e$ with $b_j \in A_{s_j}$ for distinct primes $s_j$. Put $N = |b_1| \cdots |b_t|$ and $N_j = N / |b_j|$. For $i \ne j$, $|b_i|$ divides $N_j$, so the argument above gives $b_j^{N_j} = e$; the order of $b_j$ is a power of $s_j$ and is prime to $N_j$, so $b_j = e$. Now if an element has two such expressions, $\prod_p a_p = \prod_p a_p'$, with only finitely many factors different from $e$, then $\prod_p a_p a_p'^{-1} = e$ with $a_p a_p'^{-1} \in A_p$, a subgroup; by what was just shown every $a_p a_p'^{-1} = e$, so $a_p = a_p'$ for every $p$. This is part 4. $\blacksquare$
 source:
   path: lessons/groups/abelian/04-primary-decomposition.md
   first: 223
@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.order-of-element]], [[grp.abelian.primary-component]];
     for part 2 also unique factorisation of integers.'
-legacy_target: grp.abelian.primary-decomposition
+proves: grp.abelian.primary-decomposition
+scope_review: reconciled
 references:
 - grp.abelian.primary-component
 - grp.cosets.lagrange
@@ -53,3 +54,19 @@ annotations:
     for part 2 also unique factorisation of integers.'
   packaging:
   - Direct; existence and uniqueness separately.
+requires:
+- atom: grp.abelian.primary-component-properties
+  capability: apply
+  reason: Each primary component equals the relevant group of killed elements and has prime-power order.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The integer combinations of the q_i form a subgroup of the integers and contain one.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order criterion identifies which prime-power component contains a given power.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Raising a product to a suitable power isolates a single component.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders of the elements of a finite group divide its order.

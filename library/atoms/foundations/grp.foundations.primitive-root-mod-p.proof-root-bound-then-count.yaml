@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The solutions of $x^d = 1$ in $U$ are roots mod $p$ of a polynomial of degree $d$, so there are at most $d$ of them. That is the hypothesis of the counting criterion.
 
-  Let $d \ge 1$. An element $x \in U$ with $x^d = 1$ is a class mod $p$ with $x^d - 1 \equiv 0$, so by [[grp.foundations.root-bound-mod-p]] there are at most $d$ such elements. So $U$ is a finite group satisfying condition 3 of [[grp.foundations.cyclic-by-counting]], and it is cyclic. Its order is $p - 1$. $\blacksquare$
+  Let $p$ be prime and $U=(\mathbb{Z}/p)^\times$. By [[grp.foundations.units-mod-n-form-a-group]], the elements of $U$ are the $p-1$ nonzero residue classes. Let $d\ge1$. An element $x\in U$ with $x^d = 1$ is a class mod $p$ with $x^d - 1 \equiv 0$, so by [[grp.foundations.root-bound-mod-p]] there are at most $d$ such elements. So $U$ is a finite group satisfying condition 3 of [[grp.foundations.cyclic-by-counting]], and it is cyclic. Its order is $p - 1$. $\blacksquare$
 source:
   path: lessons/groups/foundations/14-cyclic-by-counting.md
   first: 339
@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.root-bound-mod-p]], [[grp.foundations.cyclic-by-counting]], [[grp.foundations.units-mod-n-form-a-group]].'
 - atom: grp.foundations.units-mod-n-form-a-group
   citation: '[[grp.foundations.root-bound-mod-p]], [[grp.foundations.cyclic-by-counting]], [[grp.foundations.units-mod-n-form-a-group]].'
-legacy_target: grp.foundations.primitive-root-mod-p
+proves: grp.foundations.units-mod-prime-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.root-bound-mod-p
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.foundations.root-bound-mod-p]], [[grp.foundations.cyclic-by-counting]], [[grp.foundations.units-mod-n-form-a-group]].'
   packaging:
   - 'Direct: the hypotheses of a criterion are checked. Technique: [[tech.polynomial-root-bound]].'
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify the multiplicative group of nonzero residues mod p and count its p−1 elements.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: Bound the number of roots of X to the power d minus one by d.
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: Use the identity-root bounds for every positive exponent to conclude cyclicity.

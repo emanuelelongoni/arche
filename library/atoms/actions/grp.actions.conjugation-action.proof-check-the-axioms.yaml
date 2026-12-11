@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
 - atom: grp.actions.stabiliser
   citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
-legacy_target: grp.actions.conjugation-action
+proves: grp.actions.conjugation-action-properties
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbit
@@ -41,3 +42,25 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Expand the inverse of gh in the composite conjugation law.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the two action axioms on the set of group elements.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: List the conjugates as the orbit of the chosen point.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Turn the fixing equation into the condition that two elements commute.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Recognise the subgroup of elements commuting with the point as its centraliser.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Recognise the elements commuting with the whole group as the centre.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use the criterion for faithfulness in terms of the action kernel.

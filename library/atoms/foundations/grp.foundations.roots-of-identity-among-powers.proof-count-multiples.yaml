@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]],
     (C) and (E).'
-legacy_target: grp.foundations.roots-of-identity-among-powers
+proves: grp.foundations.roots-of-identity-among-powers
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.order-of-element
@@ -39,3 +40,16 @@ annotations:
     (C) and (E).'
   packaging:
   - 'Direct: the solution set is computed as a set of exponents.'
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Represent each power once by an exponent between 0 and n−1.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiply exponents in the equation for the mth power of gʲ.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Read the identity equation as a divisibility condition on the combined exponent.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of the generating power as d.

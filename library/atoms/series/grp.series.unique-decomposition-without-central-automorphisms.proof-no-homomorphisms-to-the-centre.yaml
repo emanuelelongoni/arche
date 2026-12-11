@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
     [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
     [[grp.products.direct-factor-quotient]].'
-legacy_target: grp.series.unique-decomposition-without-central-automorphisms
+proves: grp.series.unique-remak-decomposition-without-homs-to-centre
+scope_review: reconciled
 references:
 - grp.products.direct-factor-quotient
 - grp.series.central-automorphism
@@ -56,3 +57,23 @@ annotations:
     [[grp.products.direct-factor-quotient]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: Express the central automorphism as the identity plus a centre-valued map and verify the sufficient
+    vanishing hypotheses.
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: Find Remak decompositions of the whole group and each nontrivial complementary factor.
+- atom: grp.series.exchange-property
+  capability: apply
+  reason: Reindex both decompositions so that their matching is induced by the projections.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: Produce a central automorphism carrying one Remak decomposition to the other.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Pass the chain conditions to the direct complement.
+- atom: grp.series.direct-factors-compose
+  capability: apply
+  reason: Combine the indecomposable factor and the decomposition of its complement.

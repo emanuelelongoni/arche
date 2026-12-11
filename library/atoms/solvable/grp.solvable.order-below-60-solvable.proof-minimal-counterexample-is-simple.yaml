@@ -27,3 +27,14 @@ annotations:
   - Minimal counterexample. It is the reduction lemma for $S = \lbrace 1, \dots, 59 \rbrace$, with the
     induction written as a least counterexample.
 proves: grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Verify that a proper nontrivial normal subgroup and its quotient both have smaller order than the
+    counterexample.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Exclude any proper nontrivial normal subgroup using the extension property.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Exclude the remaining nonabelian simple counterexample.

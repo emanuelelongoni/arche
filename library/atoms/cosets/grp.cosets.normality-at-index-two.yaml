@@ -1,0 +1,21 @@
+id: grp.cosets.normality-at-index-two
+kind: statement
+cluster: cosets
+status: draft
+body: Any subgroup of index two in a group is normal.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 152
+  last: 157
+references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Counts the two left cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is the conclusion.
+relations:
+- relation: specialises
+  target: grp.cosets.index-two-normal
+  reason: The kernel argument isolates normality from the accompanying description of both complements.

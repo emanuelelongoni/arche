@@ -66,7 +66,8 @@ cited_uses:
   citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.p-groups-nilpotent]],
     [[grp.nilpotent.central-modulo-n]], [[grp.homs.n-over-c]], [[grp.homs.correspondence]], [[grp.cosets.centraliser]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.nilpotent.abelian-normal-self-centralising
+proves: grp.nilpotent.abelian-normal-self-centralising
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.lagrange
@@ -84,3 +85,32 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Part 1 by contradiction with the maximality of $A$; part 3 by a count.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centraliser of a normal subgroup is normal and every element in it commutes with the given
+    subgroup.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The quotient by the normal subgroup A is nilpotent.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A larger centraliser would give a nontrivial normal subgroup of the quotient that meets its
+    centre.
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: A central coset in the quotient gives a generator extending A to a normal abelian subgroup.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation identifies G modulo the centraliser of A with a subgroup of its automorphism group.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The finite p-group quotients used to construct the normal chain inside A are nilpotent.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A central subgroup of order p in each successive quotient lifts to the next normal subgroup
+    in A.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A nonidentity central coset of prime-power order gives a central coset of order p by taking
+    a power.

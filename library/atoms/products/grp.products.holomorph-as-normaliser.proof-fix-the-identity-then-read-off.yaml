@@ -59,7 +59,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
     (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
     [[grp.products.semidirect-decomposition]].'
-legacy_target: grp.products.holomorph-as-normaliser
+proves: grp.products.holomorph-as-normaliser
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.homs.injective-iff-trivial-kernel
@@ -75,3 +76,31 @@ annotations:
     [[grp.products.semidirect-decomposition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Interpret the holomorph and its two factors using the given action and the regular translations.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Extend the inclusion of the automorphism group and the left regular representation using the
+    conjugation compatibility rule.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Use the left regular representation as an injective homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Evaluate at the identity to prove that the affine permutation representation has trivial kernel.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Correct a normalising permutation by a left translation and use that the normalised subgroup
+    is normal inside its normaliser.
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: Switch left and right translations by conjugating by inversion.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move inverses and identities through automorphisms when computing conjugates of translations.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use full product and trivial intersection with the normal translation subgroup to obtain each
+    internal decomposition.

@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
     [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
-legacy_target: grp.pgroups.central-shear-automorphisms
+proves: grp.pgroups.central-shear-automorphisms
+scope_review: reconciled
 references:
 - grp.pgroups.aut-acts-on-frattini-quotient
 - grp.pgroups.elementary-abelian
@@ -54,3 +55,20 @@ annotations:
     [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
   packaging:
   - Direct computation ([[tech.shear-by-a-central-homomorphism]]).
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Every homomorphism to an elementary abelian group kills the Frattini subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Linear forms on the Frattini quotient of dimension d give p to the d homomorphisms.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: A shear based at an element of the Frattini subgroup induces the identity on the quotient.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: A nontrivial Frattini subgroup contains a nontrivial central element, from which a power of
+    order p is obtained.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The injective homomorphism from the forms realizes the indicated subgroup among the automorphisms.

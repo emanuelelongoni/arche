@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`, Bézout''s identity.'
-legacy_target: grp.foundations.order-of-power
+proves: grp.foundations.order-of-power
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`, Bézout''s identity.'
   packaging:
   - 'Direct: the set of exponents of $g^k$ is computed outright.'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine the two nested powers into the product of their integer exponents.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Decide when the combined exponent kills a finite- or infinite-order element.

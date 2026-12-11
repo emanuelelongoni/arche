@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
 - atom: grp.nilpotent.subgroups-subnormal
   citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
-legacy_target: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+proves: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.lagrange
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
   packaging:
   - Induction down the chain.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The product of the successive finite indices equals the index of the given subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: At each normal step, the order of the quotient kills the image of the element.
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: In a nilpotent group every subgroup has a subnormal chain.

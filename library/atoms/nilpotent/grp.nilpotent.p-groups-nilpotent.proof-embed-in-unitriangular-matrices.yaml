@@ -5,8 +5,6 @@ status: draft
 body: |-
   **Proof C that finite $p$-groups are nilpotent, with class at most $p^n - 1$: embed the group in unitriangular matrices over $\mathbb{F}_p$.**
 
-  *What it proves.* Only that $G$ is nilpotent, with class at most $p^n - 1$. The bound $n$ on the class is proved by Proofs A and B, and the strict increase of the upper series by Proof B alone.
-
   *Idea.* Let $G$ permute a basis of a vector space over $\mathbb{F}_p$ by left multiplication. This makes $G$ a $p$-subgroup of $GL_N(\mathbb{F}_p)$, which can be conjugated into the Sylow subgroup of unitriangular matrices; that group is nilpotent, and so is every subgroup of it.
 
   Let $G$ have order $N = p^n$. Let $V$ be the vector space over $\mathbb{F}_p$ with a basis $(e_h)_{h \in G}$ indexed by the elements of $G$, so $\dim V = N$. For $g \in G$ let $P_g$ be the linear map with $P_g e_h = e_{gh}$. It permutes the basis, so it is invertible, and $P_g P_{g'} e_h = P_g e_{g'h} = e_{gg'h} = P_{gg'} e_h$, so $g \mapsto P_g$ is a homomorphism $G \to GL(V)$. It is injective, because $P_g e_e = e_g$, which equals $e_e$ only when $g = e$. This is Cayley's embedding of $G$ in the permutations of its elements ([[grp.permutations.cayley]]), followed by the passage from a permutation to its permutation matrix. Ordering $G$ identifies $GL(V)$ with $GL_N(\mathbb{F}_p)$, and the image $P(G)$ is a subgroup of order $p^n$.
@@ -35,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.sylow-of-gl
   citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
     [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
-legacy_target: grp.nilpotent.p-groups-nilpotent
+proves: grp.nilpotent.finite-p-group-unitriangular-class-bound
+scope_review: reconciled
 references:
 - grp.nilpotent.closure-properties
 - grp.nilpotent.unitriangular-nilpotent
@@ -55,3 +54,23 @@ relations:
   target: grp.nilpotent.unitriangular-nilpotent
   reason: Proof C embeds G in the group of unitriangular matrices of size |G| over F_p and borrows its
     nilpotency.
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The left regular action is faithful and supplies the permutation embedding used for linearisation.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The upper unitriangular matrices form a Sylow p-subgroup of the general linear group over the
+    prime field.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The image of the given p-group lies in a Sylow p-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: That Sylow p-subgroup is conjugate to the upper unitriangular one.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: The upper unitriangular group of dimension p to the n has class one less than that dimension.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The embedded subgroup is nilpotent of no greater class than the containing unitriangular group.

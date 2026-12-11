@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
 - atom: grp.cosets.product-set
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
-legacy_target: grp.cosets.dedekind-law
+proves: grp.cosets.dedekind-law-for-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -40,3 +41,10 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
   packaging:
   - 'Direct: describe both sides as unions of the same pieces.'
+requires:
+- atom: grp.cosets.right-cosets-partition
+  capability: apply
+  reason: Decomposes the invariant intersection into entire right cosets.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Absorbs an H factor into the right coset and reverses factors on inversion.

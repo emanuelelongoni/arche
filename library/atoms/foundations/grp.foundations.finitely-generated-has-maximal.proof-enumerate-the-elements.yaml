@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.foundations.union-of-chain
   citation: '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.foundations.finitely-generated-has-maximal
+proves: grp.foundations.finitely-generated-has-maximal
+scope_review: reconciled
 references:
 - grp.foundations.countable-generation
 - grp.foundations.generated-subgroup
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - A construction by recursion along a list; properness by contradiction.
+requires:
+- atom: grp.foundations.countable-generation
+  capability: apply
+  reason: List the elements of the finitely generated group.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Adjoin one element at a time and use generator minimality to rule out the union being all of
+    G.
+- atom: grp.foundations.union-of-chain
+  capability: apply
+  reason: Use the increasing union as a subgroup containing all accepted elements.

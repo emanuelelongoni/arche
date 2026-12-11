@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.products.order-in-product]].'
 - atom: grp.products.order-in-product
   citation: '[[grp.cosets.lagrange]], [[grp.products.order-in-product]].'
-legacy_target: grp.products.subgroups-of-cp-squared
+proves: grp.products.subgroups-of-cp-squared
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.order-in-product
@@ -26,3 +27,13 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.products.order-in-product]].'
   packaging:
   - 'Direct: a count in two ways.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Restrict the possible subgroup orders to one, p and p squared.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Check that every nonidentity element of the product has order p.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Count p−1 generators in each subgroup of order p.

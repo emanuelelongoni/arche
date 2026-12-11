@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.normality-is-relative
+proves: grp.cosets.normality-is-relative
+scope_review: reconciled
 references:
 - grp.cosets.false-normality-transitive
 - grp.cosets.normal-subgroup
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct; part 2 by contraposition.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Restricting the acting elements preserves conjugation invariance.
+- atom: grp.cosets.false-normality-transitive.witness
+  capability: apply
+  reason: Supplies the counterexample to extension up a normal chain.

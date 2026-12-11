@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.pgroups.cyclic-index-p-normal-form
   citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
     [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.pgroups.two-groups-of-maximal-class-data
+proves: grp.pgroups.two-groups-of-maximal-class-data
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
@@ -45,3 +46,14 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct, one family at a time.
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The normal form and its power, centre, and commutator formulas compute the invariants from the
+    two parameters.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of each indicated power of the cyclic generator gives the orders of the derived subgroups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic subgroup has a unique involution, counted separately from the outside involutions.

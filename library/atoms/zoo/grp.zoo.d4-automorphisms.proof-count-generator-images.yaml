@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.zoo.d4-recognition
   citation: '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-elements-and-classes]], [[grp.homs.inner-automorphisms]],
     [[grp.zoo.d4-quotient-by-centre]].'
-legacy_target: grp.zoo.d4-automorphisms
+proves: grp.zoo.d4-automorphisms
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.zoo.d4-elements-and-classes
@@ -48,3 +49,10 @@ annotations:
     [[grp.zoo.d4-quotient-by-centre]].'
   packaging:
   - 'Direct: an upper bound by counting candidates, met by checking each.'
+requires:
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: The allowable generator images extend to automorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Relates inner automorphisms to the central quotient.

@@ -23,7 +23,8 @@ cited_uses:
 - atom: grp.zoo.s3-classes-and-centre
   citation: '[[grp.cosets.lagrange]], [[grp.zoo.s3-classes-and-centre]] (whose Proof A does not use this
     theorem).'
-legacy_target: grp.zoo.s3-subgroup-lattice
+proves: grp.zoo.s3-subgroup-lattice
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.zoo.s3-classes-and-centre
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.zoo.s3-classes-and-centre]] (whose Proof A does not use this theorem).'
   packaging:
   - 'Direct: case analysis on which kinds of element a proper subgroup holds.'
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Distinct transpositions generate all six permutations.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: Uses unions of classes to test normality.

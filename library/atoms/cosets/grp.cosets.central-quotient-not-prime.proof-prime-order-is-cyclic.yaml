@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.prime-order-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.central-quotient-not-prime
+proves: grp.cosets.central-quotient-not-prime
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.lagrange
@@ -45,3 +46,13 @@ annotations:
     [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
   packaging:
   - Part 1 by contradiction; parts 2 and 3 by elimination of cases.
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of prime order would be cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic central quotient forces the group to be abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Constrains orders in the quotient of order four and in groups of order pq.

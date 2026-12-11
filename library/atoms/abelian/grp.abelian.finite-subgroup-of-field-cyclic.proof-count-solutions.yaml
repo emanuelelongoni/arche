@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.foundations.cyclic-by-counting
   citation: '[[grp.foundations.cyclic-by-counting]] and the bound on the number of roots.'
-legacy_target: grp.abelian.finite-subgroup-of-field-cyclic
+proves: grp.abelian.finite-subgroup-of-field-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-by-counting
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.foundations.cyclic-by-counting]] and the bound on the number of roots.'
   packaging:
   - 'Direct: the hypotheses of a criterion are checked.'
+requires:
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: The theorem characterises cyclicity using the number of solutions of every positive power equation.
+- atom: tech.polynomial-root-bound
+  capability: apply
+  reason: The root bound gives at most d solutions of the d-th power equation in the field.

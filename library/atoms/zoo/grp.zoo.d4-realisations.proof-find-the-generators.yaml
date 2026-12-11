@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.zoo.d4-recognition
   citation: '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-fixes-the-centre-of-the-square]], [[grp.sylow.conjugacy]],
     [[grp.products.semidirect-product]].'
-legacy_target: grp.zoo.d4-realisations
+proves: grp.zoo.d4-realisations
+scope_review: reconciled
 references:
 - grp.products.semidirect-product
 - grp.sylow.conjugacy
@@ -40,3 +41,7 @@ annotations:
     [[grp.products.semidirect-product]].'
   packaging:
   - Direct, four times.
+requires:
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: Tests the generator relations in each proposed realisation.

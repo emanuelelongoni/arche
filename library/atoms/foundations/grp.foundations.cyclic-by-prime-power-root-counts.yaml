@@ -1,0 +1,27 @@
+id: grp.foundations.cyclic-by-prime-power-root-counts
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $G$ have finite order $n$. For every prime $p$ dividing $n$, let $q$ be the largest power of $p$ dividing $n$. Suppose that $x^{n/p}=e$ has at most $n/p$ solutions in $G$ and $x^q=e$ has at most $q$ solutions in $G$, for every such $p$. Then $G$ is cyclic.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 153
+  last: 162
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The exponents in the hypotheses are determined by the finite group order n.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The two bounds count solutions of the specified identity power equations.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion says a single element generates the group.
+relations:
+- relation: illuminates
+  target: grp.foundations.cyclic-by-counting
+  reason: The bounds at n/p and the full prime powers suffice for the cyclicity implication in the counting
+    criterion.

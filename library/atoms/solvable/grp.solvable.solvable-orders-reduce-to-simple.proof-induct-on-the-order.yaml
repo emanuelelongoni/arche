@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.solvable.solvable-simple-is-prime-order
   citation: '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
     [[grp.homs.simple-group]].'
-legacy_target: grp.solvable.solvable-orders-reduce-to-simple
+proves: grp.solvable.solvable-orders-reduce-to-simple
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.simple-group
@@ -41,3 +42,16 @@ annotations:
   - The first implication by contraposition; the second by strong induction on the order. The same induction
     is often written as a minimal counterexample (a non-solvable group of least order in $S$ must be simple);
     that is the same idea in other packaging.
+requires:
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: Exclude solvability of a nonabelian simple group in the forward implication.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Identify when the absence of a proper nontrivial normal subgroup makes the group simple.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Keep the smaller normal subgroup and quotient orders inside the divisor-closed set.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Use the extension property to finish the induction on order.

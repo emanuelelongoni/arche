@@ -12,7 +12,7 @@ body: |-
   - $r^2 = (1\,3)(2\,4)$ sends each diagonal to itself and sends the side $12$ to the side $34$, which is in the same pair. $F(r^2) = (1, 1)$.
   - $rs = (1\,2)(3\,4)$ (apply $s$ first) sends the diagonal $13$ to $24$ and sends the side $12$ to itself. $F(rs) = (-1, 1)$.
 
-  (b) A symmetry of the square permutes the two diagonals, and the symmetry $gh$ exchanges them exactly when one of $g$, $h$ does and the other does not. That is the statement $\delta(gh) = \delta(g)\delta(h)$. The same holds for $\mu$ and the two pairs of sides. A map into a direct product whose two components are homomorphisms is a homomorphism, so $F$ is one. By (a) the four values $(1,1)$, $(-1,-1)$, $(1,-1)$, $(-1,1)$ are all taken, so $F$ is surjective. By [[grp.homs.order-of-image]] the kernel has $8/4 = 2$ elements; it contains $e$ and, by (a), $r^2$. So $\ker F = \lbrace e, r^2 \rbrace$.
+  (b) A symmetry of the square permutes the two diagonals, and the symmetry $gh$ exchanges them exactly when one of $g$, $h$ does and the other does not. That is the statement $\delta(gh) = \delta(g)\delta(h)$. The same holds for $\mu$ and the two pairs of sides. A map into a direct product whose two components are homomorphisms is a homomorphism, so $F$ is one. By (a) the four values $(1,1)$, $(-1,-1)$, $(1,-1)$, $(-1,1)$ are all taken, so $F$ is surjective. By [[grp.homs.order-of-image-finite-domain]] the kernel has $8/4 = 2$ elements; it contains $e$ and, by (a), $r^2$. So $\ker F = \lbrace e, r^2 \rbrace$.
 
   (c) The centre of $D_4$ is $\lbrace e, r^2 \rbrace$ ([[grp.zoo.d4]]), which is the kernel of $F$. By [[grp.homs.first-isomorphism]], $D_4/Z(D_4) \cong \lbrace 1, -1 \rbrace \times \lbrace 1, -1 \rbrace$, a group of order $4$ in which every square is the identity: the Klein four-group $V_4$.
 source:
@@ -29,7 +29,7 @@ references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.first-isomorphism
 - grp.homs.inner-automorphisms
-- grp.homs.order-of-image
+- grp.homs.order-of-image-finite-domain
 - grp.products.subdirect-product
 - grp.zoo.d4
 - tech.identify-a-quotient-by-a-surjection

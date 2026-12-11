@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
-legacy_target: grp.actions.right-cosets-need-the-inverse
+proves: grp.actions.right-cosets-need-the-inverse
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.kernel-is-intersection-of-stabilisers
@@ -36,3 +37,23 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
   packaging:
   - Direct; part 3 is two implications, the second by specialising to $a = h$, $b = e$.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Compare left and right cosets by subgroup membership to prove well-definedness and the normality
+    criterion.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse factors when composing the right-coset action and when checking equivariance of inversion.
+- atom: grp.actions.action
+  capability: apply
+  reason: Verify the group action laws on right cosets.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Obtain the kernel from the intersection of the right-coset stabilisers.
+- atom: grp.cosets.core
+  capability: apply
+  reason: Recognise that intersection as the subgroup core.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Identify conjugation closure and coincidence of left and right cosets in the normal case.

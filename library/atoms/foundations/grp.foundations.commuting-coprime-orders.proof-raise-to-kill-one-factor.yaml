@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Raising $(ab)^k = e$ to the power $n$ kills the factor $b$ and leaves $a^{kn} = e$. So $m$ divides $kn$, and, being coprime to $n$, divides $k$.
 
-  Let $k$ be an integer with $(ab)^k = e$. Then, by [[grp.foundations.laws-of-exponents]] and $(\ast)$,
+  By [[grp.foundations.laws-of-exponents]], $(ab)^j=a^j b^j$ for all integers $j$, since $a$ and $b$ commute. In particular $(ab)^{mn}=e$, so $|ab|$ is finite and divides $mn$. Now let $k$ satisfy $(ab)^k=e$. Then
 
   $$e = \left( (ab)^k \right)^n = (ab)^{kn} = a^{kn}\, b^{kn} = a^{kn} \, (b^n)^k = a^{kn} .$$
 
@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
     Euclid''s lemma and the fact that coprime divisors multiply.'
-legacy_target: grp.foundations.commuting-coprime-orders
+proves: grp.foundations.commuting-coprime-product-order
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.laws-of-exponents
@@ -37,3 +38,12 @@ annotations:
     Euclid''s lemma and the fact that coprime divisors multiply.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Raise the commuting product to mn and then split and iterate the powers to remove one factor
+    at a time.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Use the two remaining identity equations to see that both factor orders divide the original
+    exponent.

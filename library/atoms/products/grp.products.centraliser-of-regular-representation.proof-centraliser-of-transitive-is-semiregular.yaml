@@ -9,7 +9,7 @@ body: |-
 
   *Lemma.* Let $T \le \mathrm{Sym}(X)$ be transitive and let $\sigma \in \mathrm{Sym}(X)$ commute with every element of $T$. If $\sigma(x) = x$ for some $x \in X$, then $\sigma$ is the identity. Indeed, any $y \in X$ is $t(x)$ for some $t \in T$, and then $\sigma(y) = \sigma(t(x)) = t(\sigma(x)) = t(x) = y$.
 
-  *Proof of part 1.* $L$ is transitive on $G$: $\lambda(hg^{-1})$ carries $g$ to $h$. The elements of $R$ commute with those of $L$, by associativity as in Proof A. Let $\sigma$ commute with every element of $L$ and put $k = \sigma(e)$. The right translation $\rho(k^{-1})$ also sends $e$ to $k$. So $\rho(k^{-1})^{-1}\sigma$ commutes with every element of $L$ and fixes $e$. By the lemma it is the identity, so $\sigma = \rho(k^{-1}) \in R$.
+  *Proof of part 1.* $L$ is transitive on $G$: $\lambda(hg^{-1})$ carries $g$ to $h$. The elements of $R$ commute with those of $L$, because $\lambda(g)\rho(h)(x)=gx h^{-1}=\rho(h)\lambda(g)(x)$. Let $\sigma$ commute with every element of $L$ and put $k = \sigma(e)$. The right translation $\rho(k^{-1})$ also sends $e$ to $k$. So $\rho(k^{-1})^{-1}\sigma$ commutes with every element of $L$ and fixes $e$. By the lemma it is the identity, so $\sigma = \rho(k^{-1}) \in R$.
 
   For the centraliser of $R$, exchange the roles: $R$ is transitive, since $\rho(h^{-1}g)$ carries $g$ to $h$, and $\lambda(k)$ sends $e$ to $k$; so a permutation $\sigma$ commuting with $R$ equals $\lambda(\sigma(e))$. $\blacksquare$
 
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
 - atom: grp.permutations.regular-representation
   citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
-legacy_target: grp.products.centraliser-of-regular-representation
+proves: grp.products.translation-centralisers
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.permutations.regular-representation
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]].'
   packaging:
   - Direct; a lemma about transitive groups, then one application on each side.
+requires:
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Use transitivity to transport a fixed point to every point under the commuting action.
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Match the value of a commuting permutation at the identity with a regular translation.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Correct a commuting permutation by another member of the centraliser.

@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
 - atom: grp.nilpotent.class-via-inner-automorphisms
   citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
-legacy_target: grp.nilpotent.dedekind-groups
+proves: grp.nilpotent.dedekind-groups
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.nilpotent.class-via-inner-automorphisms
@@ -31,3 +32,14 @@ annotations:
   - '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
   packaging:
   - 'Direct. Nothing is assumed finite: $x$ may have infinite order, and $m$, $k$ are then unique.'
+requires:
+- atom: grp.cosets.dedekind-group
+  capability: apply
+  reason: Normality of each cyclic subgroup makes every inner automorphism send each element to a power
+    of itself.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Composing the conjugations gives the inner automorphism group.
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: An abelian inner automorphism group implies nilpotency class at most two.

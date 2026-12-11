@@ -1,0 +1,22 @@
+id: grp.series.max-forces-subgroups-finitely-generated
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (Max forces all subgroups to be finitely generated).** If a group satisfies the ascending chain condition on all subgroups, then every subgroup is finitely generated.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 201
+  last: 201
+references: []
+relations:
+- relation: specialises
+  target: grp.series.max-iff-subgroups-finitely-generated
+  reason: Isolates the implication from the ascending chain condition to finite generation of every subgroup.
+requires:
+- atom: grp.series.chain-conditions
+  capability: interpret
+  reason: Read Max as the ascending chain condition on all subgroups.
+- atom: grp.free.finitely-generated-group
+  capability: interpret
+  reason: Recognise that finite generation is demanded of each subgroup separately.

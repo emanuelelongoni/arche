@@ -17,7 +17,7 @@ body: |-
 
   *Step 4: $x + H$ is divisible by every $n$ in $\Pi/H$.* Let $n \ge 1$. Let $s = (x_1, \dots, x_{n-1}, 0, 0, \dots) \in \Sigma$. For $j \ge n$ the integer $n$ divides $j!$, so $x_j = \varepsilon_j \, j!$ is a multiple of $n$; define $y \in \Pi$ by $y_j = 0$ for $j < n$ and $y_j = x_j/n$ for $j \ge n$. Then $x = s + ny$, and $s \in \Sigma \subseteq H$. So $x + H = n(y + H)$.
 
-  *Step 5: the contradiction.* By Step 3, $x + H \ne 0$ in $\Pi/H$; by Step 4 it is divisible by every $n \ge 1$ in $\Pi/H$. The isomorphism of Step 2 carries it to an element of $K$ that is not $0$ and is divisible by every $n \ge 1$ in $K$. But $K$ is free abelian, hence a direct sum of cyclic groups, and part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] says that such an element does not exist. So $\Pi$ has no basis. $\blacksquare$
+  *Step 5: the contradiction.* By Step 3, $x + H \ne 0$ in $\Pi/H$; by Step 4 it is divisible by every $n \ge 1$ in $\Pi/H$. The isomorphism of Step 2 carries it to an element of $K$ that is not $0$ and is divisible by every $n \ge 1$ in $K$. But $K$ is free abelian, hence a direct sum of cyclic groups, and part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] says that such an element does not exist. So $\Pi$ has no basis. It is torsion-free because each integer coordinate is torsion-free. A torsion-free direct sum of cyclic groups is free abelian by [[grp.abelian.properties-of-sums-of-cyclics]], so $\Pi$ cannot have a cyclic decomposition. $\blacksquare$
 source:
   path: lessons/groups/abelian/12-not-sums-of-cyclics.md
   first: 380
@@ -41,7 +41,8 @@ cited_uses:
     that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
     of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
     differ), so no choice is needed for it.'
-legacy_target: grp.abelian.baer-specker
+proves: grp.abelian.baer-specker-product-nonfree
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-group
 - grp.abelian.properties-of-sums-of-cyclics
@@ -55,3 +56,12 @@ annotations:
     differ), so no choice is needed for it.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The hypothetical basis has finite coordinate supports, allowing the finitely supported sequences
+    to lie in the subgroup on a countable subbasis.
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: The quotient by that subbasis would be free abelian, where a nonzero element divisible by every
+    integer cannot occur.

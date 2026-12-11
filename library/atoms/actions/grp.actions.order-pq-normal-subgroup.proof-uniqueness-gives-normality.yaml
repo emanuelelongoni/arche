@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Prove uniqueness first, by counting; then every conjugate of the subgroup is a subgroup of the same order, so it is the subgroup itself.
 
-  Cauchy's theorem gives a subgroup $Q$ of order $q$, and the uniqueness paragraph of Proof A shows that $Q$ is the only subgroup of order $q$; that paragraph does not use normality. For $g \in G$, the conjugate $g Q g^{-1}$ is a subgroup, and $x \mapsto g x g^{-1}$ is a bijection from $Q$ to it, so it has order $q$. By uniqueness $g Q g^{-1} = Q$ for every $g \in G$, so $Q$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+  Cauchy's theorem gives a subgroup $Q$ of order $q$. If $Q'$ were a distinct subgroup of order $q$, their intersection would have order $1$ by Lagrange’s theorem and the equal sizes of $Q$ and $Q'$. The product formula would then give $|QQ'|=q^2>pq=|G|$, an impossibility. Thus $Q$ is unique. For $g \in G$, the conjugate $g Q g^{-1}$ is a subgroup, and $x \mapsto g x g^{-1}$ is a bijection from $Q$ to it, so it has order $q$. By uniqueness $g Q g^{-1} = Q$ for every $g \in G$, so $Q$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
 
 
   Proof B does not use [[grp.actions.smallest-prime-index]], and it shows more: a subgroup that is the only one of its order is carried to itself by every automorphism, not only by conjugations. Proof A shows normality without uniqueness, and so would apply to any subgroup of index $p$, unique or not.
@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.product-formula
   citation: '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.order-pq-normal-subgroup
+proves: grp.actions.order-pq-normal-subgroup
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.smallest-prime-index
@@ -36,3 +37,20 @@ annotations:
   - '[[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, after the contradiction for uniqueness.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Obtain a subgroup of order q.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A nontrivial intersection of distinct subgroups of prime order q would have order q and force
+    them to coincide.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Rule out two distinct order-q subgroups by the size of their product set.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Treat each conjugate as another subgroup of the same order.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Infer normality from invariance under all conjugations.

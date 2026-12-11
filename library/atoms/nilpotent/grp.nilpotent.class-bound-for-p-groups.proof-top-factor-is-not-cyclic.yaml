@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.nilpotent.p-groups-nilpotent
   citation: '[[grp.nilpotent.p-groups-nilpotent]] (with the strict increase of Proof B), [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.homs.third-isomorphism]].'
-legacy_target: grp.nilpotent.class-bound-for-p-groups
+proves: grp.nilpotent.class-bound-for-p-groups
+scope_review: reconciled
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.third-isomorphism
@@ -49,3 +50,18 @@ relations:
   target: grp.pgroups.centre-index-at-least-p-squared
   reason: Both apply the fact that a non-trivial cyclic quotient by the centre is impossible; the class
     bound applies it to G/Z_(c-2) instead of to G.
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The upper series increases strictly while its terms are proper, contributing a factor of p at
+    each step.
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: The last factor is the quotient by the centre of the group obtained by dividing out the previous
+    upper term.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A central quotient of an actual nonabelian group cannot be cyclic.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Successive quotients identify the top factor with the relevant quotient by the centre.

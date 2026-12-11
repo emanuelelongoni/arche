@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p
   citation: '[[grp.cosets.lagrange]]; for part 1, the count of $\Omega$ in [[grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p]].
     Part 3 does not use the classification.'
-legacy_target: grp.pgroups.subgroups-of-order-p-squared-group
+proves: grp.pgroups.subgroups-of-order-p-squared-group
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p
@@ -35,3 +36,11 @@ annotations:
     Part 3 does not use the classification.'
   packaging:
   - A count; part 3 by contradiction.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A group of order p squared has no other sizes of subgroups, and distinct subgroups of order
+    p intersect trivially.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The two types have order-p elements counted by the solutions to the p-th power equation.

@@ -25,7 +25,7 @@ body: |-
 
   is an abelian series of $G$ of length $m + k$.
 
-  *Derived lengths.* Take the old series to be derived series, of lengths $\operatorname{dl}(G)$ in parts 1 and 2 and $\operatorname{dl}(G/N)$ and $\operatorname{dl}(N)$ in part 3. The new series have lengths $\operatorname{dl}(G)$, $\operatorname{dl}(G)$ and $\operatorname{dl}(G/N) + \operatorname{dl}(N)$, and by (F2) of the introduction a group with an abelian series of length $n$ has derived length at most $n$. $\blacksquare$
+  *Derived lengths.* Take the old series to be derived series, of lengths $\operatorname{dl}(G)$ in parts 1 and 2 and $\operatorname{dl}(G/N)$ and $\operatorname{dl}(N)$ in part 3. The new series have lengths $\operatorname{dl}(G)$, $\operatorname{dl}(G)$ and $\operatorname{dl}(G/N) + \operatorname{dl}(N)$, and by [[grp.solvable.derived-length-and-abelian-series]] a group with an abelian series of length $n$ has derived length at most $n$. $\blacksquare$
 source:
   path: lessons/groups/solvable/04-closure-properties.md
   first: 198
@@ -46,16 +46,34 @@ cited_uses:
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
     [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
-legacy_target: grp.solvable.closure-properties
+proves: grp.solvable.closure-properties
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.homs.quotient-universal-property
 - grp.homs.second-isomorphism
 - grp.homs.third-isomorphism
 - grp.series.subnormal-subgroup
+- grp.solvable.derived-length-and-abelian-series
 annotations:
   uses_note:
   - '[[grp.homs.second-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.correspondence]],
     [[grp.homs.third-isomorphism]], [[grp.series.subnormal-subgroup]], and (F2) for the derived lengths.'
   packaging:
   - 'Direct: an explicit series is built in each part.'
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the factors of the intersected series as subgroups of the original abelian factors.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Project each abelian factor onto the corresponding factor of the image series.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the series in the quotient and preserve normality of successive terms.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Recognise each lifted factor as the given abelian factor in the quotient.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Convert the resulting abelian series lengths into the claimed bounds on derived length.

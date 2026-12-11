@@ -9,7 +9,7 @@ body: |-
 
   Induction on the number $m$ of distinct primes dividing $|A|$. If $m = 0$, $A$ is trivial and there is nothing to prove. If $m = 1$, every element of $A$ has order dividing $n = p_1^{e_1}$ by Lagrange's theorem, so $A = A_{p_1}$, of order $p_1^{e_1}$.
 
-  Let $m \ge 2$ and write $p = p_1$, $e = e_1$, $q = q_1$. Every element satisfies $a^{p^e q} = a^n = e$, and $p^e$, $q$ are coprime. By [[grp.abelian.coprime-splitting]], applied with $p^e$ and $q$ in place of the two coprime integers named $m$ and $n$ in that theorem (here $m$ and $n$ keep their meaning in the present theorem), $A$ is the internal direct product of $A[p^e]$ and $B = A[q]$, of orders $p^e$ and $q$. Here $A[p^e] = A_p$ by [[grp.abelian.primary-component]].
+  Let $m \ge 2$ and write $p = p_1$, $e = e_1$, $q = q_1$. Every element satisfies $a^{p^e q} = a^n = e$, and $p^e$, $q$ are coprime. By [[grp.abelian.coprime-splitting-finite]], applied with $p^e$ and $q$ in place of the two coprime integers named $m$ and $n$ in that theorem (here $m$ and $n$ keep their meaning in the present theorem), $A$ is the internal direct product of $A[p^e]$ and $B = A[q]$, of orders $p^e$ and $q$. Here $A[p^e] = A_p$ by [[grp.abelian.primary-component]].
 
   $B$ is abelian of order $q = p_2^{e_2} \cdots p_m^{e_m}$, with $m - 1$ distinct primes, so by the induction hypothesis $B$ is the internal direct product of $B_{p_2}, \dots, B_{p_m}$ with $|B_{p_i}| = p_i^{e_i}$. Now $B_{p_i} = A_{p_i}$ for $i \ge 2$: the inclusion $B_{p_i} \subseteq A_{p_i}$ holds because $B \subseteq A$, and if $a \in A_{p_i}$ then its order is a power of $p_i$ dividing $n$, so it divides $p_i^{e_i}$, which divides $q$; so $a \in A[q] = B$ and $a \in B_{p_i}$.
 
@@ -25,8 +25,10 @@ cited_uses:
   citation: '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.primary-decomposition
+proves: grp.abelian.primary-decomposition-finite-product
+scope_review: reconciled
 references:
+- grp.abelian.coprime-splitting-finite
 - grp.abelian.coprime-splitting
 - grp.abelian.primary-component
 - grp.cosets.lagrange
@@ -35,3 +37,14 @@ annotations:
   - '[[grp.abelian.coprime-splitting]], [[grp.abelian.primary-component]], [[grp.cosets.lagrange]].'
   packaging:
   - Induction on the number of distinct primes dividing $|A|$.
+requires:
+- atom: grp.abelian.coprime-splitting-finite
+  capability: apply
+  reason: The theorem separates the first primary subgroup and a complement of the remaining order.
+- atom: grp.abelian.primary-component-properties
+  capability: apply
+  reason: The factor killed by the exact prime power is the corresponding primary component.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The orders of the elements divide the group order and hence the relevant prime-power part for
+    primary elements.

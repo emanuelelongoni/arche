@@ -5,9 +5,9 @@ status: draft
 body: |-
   **Proof of the rules for inverses.**
 
-  *Idea.* By [[grp.foundations.identity-and-inverse-unique]], to show that $c$ is the inverse of $d$ it is enough to check $cd = e$. So guess the inverse and check it.
+  *Idea.* By [[grp.foundations.identity-and-inverse-unique-left-inverse]], to show that $c$ is the inverse of $d$ it is enough to check $cd = e$. So guess the inverse and check it.
 
-  *$(a^{-1})^{-1} = a$.* We have $a \, a^{-1} = e$. So $a$ is a left inverse of $a^{-1}$, and by statement 2 of [[grp.foundations.identity-and-inverse-unique]] it is the inverse of $a^{-1}$.
+  *$(a^{-1})^{-1} = a$.* We have $a \, a^{-1} = e$. So $a$ is a left inverse of $a^{-1}$, and by the same left-inverse criterion it is the inverse of $a^{-1}$.
 
   *$(ab)^{-1} = b^{-1} a^{-1}$.* Using associativity to regroup,
 
@@ -26,12 +26,22 @@ cited_uses:
 - atom: grp.foundations.identity-and-inverse-unique
   citation: '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may
     be written without brackets (`grp.foundations.generalised-associativity`).'
-legacy_target: grp.foundations.inverse-of-product
+proves: grp.foundations.inverse-of-product
+scope_review: reconciled
 references:
-- grp.foundations.identity-and-inverse-unique
+- grp.foundations.identity-and-inverse-unique-left-inverse
+- grp.foundations.generalised-associativity
 annotations:
   uses_note:
   - '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written
     without brackets (`grp.foundations.generalised-associativity`).'
   packaging:
   - Direct for two factors; induction on the number of factors.
+requires:
+- atom: grp.foundations.identity-and-inverse-unique-left-inverse
+  capability: apply
+  reason: Identify a candidate inverse once its product on the left equals the identity.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Regroup the candidate product to cancel the middle inverse pair and pass from two factors to
+    any finite list.

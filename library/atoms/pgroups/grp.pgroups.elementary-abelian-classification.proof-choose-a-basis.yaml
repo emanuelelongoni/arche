@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.zoo.elementary-abelian]].'
 - atom: grp.zoo.elementary-abelian
   citation: '[[grp.pgroups.elementary-abelian]], [[grp.zoo.elementary-abelian]].'
-legacy_target: grp.pgroups.elementary-abelian-classification
+proves: grp.pgroups.elementary-abelian-classification
+scope_review: reconciled
 references:
 - grp.pgroups.elementary-abelian
 - grp.zoo.elementary-abelian
@@ -30,3 +31,7 @@ annotations:
   - '[[grp.pgroups.elementary-abelian]], [[grp.zoo.elementary-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: An elementary abelian group has a canonical vector space structure over the field of p elements.

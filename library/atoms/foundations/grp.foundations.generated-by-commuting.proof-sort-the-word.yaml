@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
     [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.foundations.generated-by-commuting
+proves: grp.foundations.generated-by-commuting
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.generalised-associativity
@@ -44,3 +45,17 @@ annotations:
   packaging:
   - Direct; the claim that adjacent swaps reach every rearrangement is an induction on the length of the
     sequence.
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Use pairwise commutation of generators to swap letters with either sign.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Isolate a neighbouring pair and swap it without changing the product of the whole word.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine every block of equal generators into one integer power.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Express generated elements as words and verify each proposed normal-form product belongs to
+    the subgroup.

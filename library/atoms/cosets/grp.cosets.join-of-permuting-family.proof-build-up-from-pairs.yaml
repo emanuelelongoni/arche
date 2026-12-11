@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]],
     [[grp.foundations.join-of-subgroups]].'
-legacy_target: grp.cosets.join-of-permuting-family
+proves: grp.cosets.join-of-permuting-family
+scope_review: reconciled
 references:
 - grp.cosets.product-is-subgroup
 - grp.cosets.product-set
@@ -48,3 +49,13 @@ annotations:
   - '[[grp.cosets.product-set]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.subgroup]], [[grp.foundations.join-of-subgroups]].'
   packaging:
   - Induction on the number of factors.
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Identifies each successive product with the binary join.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Regroups permuting factors.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Recognises the least subgroup containing the family.

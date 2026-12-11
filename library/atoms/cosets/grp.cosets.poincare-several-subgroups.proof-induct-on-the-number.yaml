@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.poincare
   citation: '[[grp.cosets.poincare]].'
-legacy_target: grp.cosets.poincare-several-subgroups
+proves: grp.cosets.finite-intersection-index-bound
+scope_review: reconciled
 references:
 - grp.cosets.poincare
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.cosets.poincare]].'
   packaging:
   - Induction on the number $r$ of subgroups.
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: Adds one finite-index subgroup at a time to the intersection bound.

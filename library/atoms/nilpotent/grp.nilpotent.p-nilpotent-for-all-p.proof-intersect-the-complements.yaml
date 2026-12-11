@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
     [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
-legacy_target: grp.nilpotent.p-nilpotent-for-all-p
+proves: grp.nilpotent.p-nilpotent-for-all-p
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -51,3 +52,19 @@ annotations:
     [[grp.nilpotent.finite-characterisation]].'
   packaging:
   - A cycle of three implications, each direct.
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: Normality of each Sylow subgroup is equivalent to nilpotence in the finite case.
+- atom: grp.nilpotent.subgroups-split-over-primes
+  capability: apply
+  reason: In the nilpotent group, the prime-element and complementary sets are products of designated
+    Sylow factors.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup consisting of elements of one prime-power order can have no different prime divisor
+    in its order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The set of all elements of the chosen prime-power order contains every Sylow subgroup for that
+    prime and hence gives the unique normal one.

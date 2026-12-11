@@ -1,0 +1,26 @@
+id: grp.foundations.order-divides-abelian-group-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $G$ be a finite abelian group and $g\in G$. Then $g^{|G|}=e$ and the order of $g$ divides $|G|$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 168
+  last: 172
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The finite group is assumed commutative.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The exponent and divisor bound use the number of group elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem compares a cyclic element order with the order of the group.
+relations:
+- relation: specialises
+  target: grp.foundations.order-divides-group-order
+  reason: The same divisibility and identity-power conclusions are restricted to finite abelian groups.

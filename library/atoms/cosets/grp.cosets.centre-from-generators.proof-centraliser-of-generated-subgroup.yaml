@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.cosets.centraliser
   citation: '[[grp.cosets.centraliser]].'
-legacy_target: grp.cosets.centre-from-generators
+proves: grp.cosets.centre-from-generators
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 annotations:
@@ -25,3 +26,7 @@ annotations:
   - '[[grp.cosets.centraliser]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Centralising a subset is equivalent to centralising the subgroup it generates.

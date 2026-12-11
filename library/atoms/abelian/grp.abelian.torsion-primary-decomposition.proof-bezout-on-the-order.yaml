@@ -48,7 +48,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.abelian.primary-component]], [[grp.abelian.divisible-closure]],
     [[grp.abelian.torsion-subgroup]]. Not Zorn''s lemma, nor any form of choice. The same argument, multiplicatively:
     [[grp.abelian.primary-decomposition.proof-bezout-idempotents]].'
-legacy_target: grp.abelian.torsion-primary-decomposition
+proves: grp.abelian.torsion-primary-decomposition
+scope_review: reconciled
 references:
 - grp.abelian.divisible-closure
 - grp.abelian.primary-component
@@ -63,3 +64,17 @@ annotations:
     [[grp.abelian.primary-decomposition.proof-bezout-idempotents]].'
   packaging:
   - Direct. The technique is [[tech.bezout-on-exponents]].
+requires:
+- atom: grp.abelian.primary-component-properties
+  capability: apply
+  reason: The elements of p-power order form a subgroup for each p.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Powers killing an element isolate its primary components according to their respective orders.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: A sum is divisible precisely when each summand is divisible, and a primary group need only be
+    divisible by its own prime.
+- atom: grp.abelian.torsion-subgroup-properties
+  capability: apply
+  reason: Torsion elements form a subgroup in which roots of torsion elements still have finite order.

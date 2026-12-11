@@ -1,0 +1,25 @@
+id: grp.products.equivalent-actions-give-isomorphism
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $\varphi,\psi:H\to\operatorname{Aut}(N)$ be actions. If $\alpha\in\operatorname{Aut}(N)$ and $\beta\in\operatorname{Aut}(H)$ satisfy $\psi_{\beta(h)}=\alpha\varphi_h\alpha^{-1}$ for every $h\in H$, then $(n,h)\mapsto(\alpha(n),\beta(h))$ is an isomorphism $N\rtimes_\varphi H\to N\rtimes_\psi H$ sending standard factors to standard factors.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 185
+  last: 199
+references:
+- grp.products.equivalent-actions
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The displayed compatibility makes the two actions equivalent.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The isomorphism acts separately on the two coordinates.
+relations:
+- relation: specialises
+  target: grp.products.semidirect-isomorphism-criterion
+  reason: This isolates the construction of the isomorphism from recovery of the two automorphisms in
+    the converse.

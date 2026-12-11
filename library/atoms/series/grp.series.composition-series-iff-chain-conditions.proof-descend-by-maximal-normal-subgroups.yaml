@@ -52,7 +52,8 @@ cited_uses:
 - atom: grp.series.subnormal-closure-properties
   citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
     [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
-legacy_target: grp.series.composition-series-iff-chain-conditions
+proves: grp.series.composition-series-iff-chain-conditions
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.series.chain-conditions
@@ -72,3 +73,25 @@ annotations:
   - The series are built by a descent with one choice at each step, stopped by the descending condition
     ([[tech.iterate-until-the-chain-stabilises]], [[tech.take-a-maximal-normal-subgroup]]). The bounds
     are direct.
+requires:
+- atom: grp.series.chain-conditions
+  capability: apply
+  reason: Choose a maximal next term by the ascending condition and force the strict descent to stop by the
+    descending condition.
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Use transitivity to keep all candidates subnormal in G and restrict subnormality between comparable
+    subnormal subgroups when extending a chain to a series.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Turn each relative maximal normal step into a simple composition factor.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Recognise the chain of ambient maximal normal steps as a chief series.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Use composition length to bound a repetition-free series containing the given chain of subnormal
+    subgroups.
+- atom: grp.series.chief-jordan-holder
+  capability: apply
+  reason: Use chief length to bound the normal series obtained from a prescribed normal chain.

@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.foundations.order-of-element]], [[grp.abelian.power-and-torsion-subgroups]], [[grp.cosets.lagrange]],
     [[grp.homs.first-isomorphism]]; optionally, for $(\ast)$ only, [[grp.abelian.cauchy-abelian]].'
-legacy_target: grp.abelian.primary-component
+proves: grp.abelian.primary-component-properties
+scope_review: reconciled
 references:
 - grp.abelian.cauchy-abelian
 - grp.abelian.converse-of-lagrange
@@ -58,3 +59,21 @@ annotations:
     [[grp.homs.first-isomorphism]]; optionally, for $(\ast)$ only, [[grp.abelian.cauchy-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An element has p-power order exactly when it is killed by some p-power.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The subgroups killed by successive powers form the ascending union defining the component.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of each element divides the group order, and the index formula gives the order of
+    the quotient by the kernel.
+- atom: grp.abelian.product-of-cyclics-covers
+  capability: apply
+  reason: Multiplication defines a surjection from the product of the cyclic subgroups of the elements
+    in the component.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The order of the component divides the order of that product because it is a quotient.

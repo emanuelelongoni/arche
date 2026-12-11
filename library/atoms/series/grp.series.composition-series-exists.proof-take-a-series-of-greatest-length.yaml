@@ -33,3 +33,10 @@ annotations:
   packaging:
   - An extremal choice; contradiction.
 proves: grp.series.composition-series-exists
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Multiply adjacent finite indices and bound each strict index below by two to bound the lengths.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Turn maximal length among repetition-free subnormal series into a composition series.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The order of $g^k$ depends only on $\gcd(n, k)$, so the exponents giving order $d$ are those with $\gcd(n, k) = n/d$; writing $k = r(n/d)$ turns this into $\gcd(r, d) = 1$.
 
-  Part 1 is proved as in Proof A. For part 2, let $d$ divide $n$, put $m = n/d$, so $n = dm$, and let $0 \le k \le n - 1$. By [[grp.foundations.order-of-power]],
+  Every element is a power and the order formula gives a divisor of $n$. For part 2, let $d$ divide $n$, put $m = n/d$, so $n = dm$, and let $0 \le k \le n - 1$. By [[grp.foundations.order-of-power]],
 
   $$|g^k| = d \iff \frac{n}{\gcd(n, k)} = d \iff \gcd(n, k) = m .$$
 
@@ -17,7 +17,7 @@ body: |-
 
   because multiplying two integers by the positive integer $m$ multiplies their greatest common divisor by $m$. So $\gcd(n, k) = m$ if and only if $\gcd(d, r) = 1$. This proves part 2.
 
-  For part 3, part 2 gives a bijection $r \mapsto rm$ from the integers $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$ onto the exponents $k$ in $0, \dots, n - 1$ with $|g^k| = d$. The first set has $\varphi(d)$ elements by count 1 of [[grp.foundations.totient]], and the exponents in $0, \dots, n - 1$ name the elements of $G$ once each ([[grp.foundations.distinct-powers]], part 1). So $G$ has exactly $\varphi(d)$ elements of order $d$. Each of them is $g^{rm} = (g^{m})^r$, a power of $g^{n/d}$, so all of them lie in $\langle g^{n/d} \rangle$. That this is the only subgroup of order $d$ is quoted from [[grp.foundations.subgroups-of-cyclic]] and is not needed for the count. $\blacksquare$
+  For part 3, part 2 gives a bijection $r \mapsto rm$ from the integers $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$ onto the exponents $k$ in $0, \dots, n - 1$ with $|g^k| = d$. The first set has $\varphi(d)$ elements by count 1 of [[grp.foundations.totient]], and the exponents in $0, \dots, n - 1$ name the elements of $G$ once each ([[grp.foundations.distinct-powers]], part 1). So $G$ has exactly $\varphi(d)$ elements of order $d$. $\blacksquare$
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 207
@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.totient]], [[grp.foundations.distinct-powers]],
     [[grp.foundations.subgroups-of-cyclic]] for the uniqueness clause, and the arithmetic of greatest
     common divisors.'
-legacy_target: grp.foundations.elements-of-order-d-in-cyclic
+proves: grp.foundations.elements-of-order-d-in-cyclic-count
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.order-of-power
@@ -52,3 +53,13 @@ annotations:
     common divisors.'
   packaging:
   - Direct; an equation in the exponent, solved.
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Turn the order equation into a gcd equation and show that every order divides n.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Count the integers r coprime to d.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Use unique representative exponents to convert the count of integers into a count of elements.

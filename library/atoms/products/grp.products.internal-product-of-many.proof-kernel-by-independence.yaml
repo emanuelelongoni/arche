@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
 - atom: grp.products.normal-trivial-intersection-commute
   citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
-legacy_target: grp.products.internal-product-of-many
+proves: grp.products.finite-internal-product-multiplication-isomorphism
+scope_review: reconciled
 references:
 - grp.products.independent-products-nontrivial
 - grp.products.normal-trivial-intersection-commute
@@ -32,3 +33,19 @@ annotations:
   - '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.independent-family
+  capability: apply
+  reason: Deduce trivial intersection of distinct factors from their stronger independence condition.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Commute distinct factors so the multiplication map preserves products.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Regroup the factors around each commuting swap.
+- atom: grp.products.independent-products-nontrivial
+  capability: apply
+  reason: Exclude nonidentity factors in an element of the kernel.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use that every factor lies in the image and together they generate G.

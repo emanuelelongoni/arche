@@ -1,0 +1,23 @@
+id: grp.foundations.conjugation-preserves-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $G$ be a group and $x,g\in G$. The conjugate $xgx^{-1}$ and $g$ have equal finite orders or both have infinite order.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 132
+  last: 138
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion includes both finite order and the absence of a positive identity exponent.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conjugate uses multiplication and the inverse of x.
+relations:
+- relation: specialises
+  target: grp.foundations.order-of-conjugate
+  reason: This selects the order equality for conjugation from the bundled power and order conclusions.

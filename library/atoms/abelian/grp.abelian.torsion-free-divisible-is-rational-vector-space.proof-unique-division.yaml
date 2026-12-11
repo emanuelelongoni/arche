@@ -36,7 +36,8 @@ cited_uses:
   citation: The definitions; [[grp.abelian.torsion-subgroup]] for "torsion-free". Parts 1 to 3 use neither
     Zorn's lemma nor any choice. Part 4 assumes a basis is given; that one exists is [[grp.order.basis-exists]],
     which is proved by Zorn's lemma.
-legacy_target: grp.abelian.torsion-free-divisible-is-rational-vector-space
+proves: grp.abelian.torsion-free-divisible-is-rational-vector-space
+scope_review: reconciled
 references:
 - grp.abelian.torsion-subgroup
 - grp.order.basis-exists
@@ -47,3 +48,14 @@ annotations:
     which is proved by Zorn's lemma.
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Every positive-integer multiplication map is surjective.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: In a torsion-free group every positive-integer multiplication map is injective.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A rational vector-space basis provides the direct-sum expression with each basis vector spanning
+    one copy of the rationals.

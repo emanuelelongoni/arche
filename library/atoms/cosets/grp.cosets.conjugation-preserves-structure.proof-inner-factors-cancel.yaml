@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
     [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
-legacy_target: grp.cosets.conjugation-preserves-structure
+proves: grp.cosets.conjugation-preserves-structure
+scope_review: reconciled
 references:
 - grp.cosets.set-product
 - grp.foundations.group
@@ -55,3 +56,13 @@ annotations:
     [[grp.foundations.order-of-element]], [[grp.cosets.set-product]].'
   packaging:
   - Direct; induction on $k \ge 0$ in part 3.
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Expands inverses of conjugates and composites.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Treats powers with negative and zero exponent.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Recovers order from the exponents giving the identity.

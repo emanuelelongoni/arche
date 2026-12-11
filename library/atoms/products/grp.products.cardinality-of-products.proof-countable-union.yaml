@@ -20,7 +20,8 @@ source:
 cited_uses:
 - atom: grp.products.direct-sum
   citation: '[[grp.products.direct-sum]].'
-legacy_target: grp.products.cardinality-of-products
+proves: grp.products.countable-direct-sum-countable
+scope_review: reconciled
 references:
 - grp.products.direct-sum
 annotations:
@@ -28,3 +29,8 @@ annotations:
   - '[[grp.products.direct-sum]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: Cover all families by subsets supported on finite initial segments, each parametrised by those
+    finite coordinates.

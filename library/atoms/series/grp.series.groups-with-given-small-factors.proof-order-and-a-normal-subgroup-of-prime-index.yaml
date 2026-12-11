@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.sylow.order-pq
   citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
     [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
-legacy_target: grp.series.groups-with-given-small-factors
+proves: grp.series.groups-with-given-small-factors
+scope_review: reconciled
 references:
 - grp.classification.order-12
 - grp.homs.simple-abelian
@@ -43,3 +44,23 @@ annotations:
     [[grp.classification.order-12]].'
   packaging:
   - Direct; a reduction to a classification by order.
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Obtain the group orders pq and twelve from the listed factors, and identify the factor orders in
+    the reverse direction.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Use the normal subgroup of order q and the classification of groups of order pq.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Recognise each prime-order factor as cyclic and simple.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Exclude any nonabelian simple factors in a group of order twelve.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Deduce that the remaining simple factors have prime orders.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: List the five isomorphism types once the order is known.

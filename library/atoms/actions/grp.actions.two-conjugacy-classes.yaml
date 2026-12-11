@@ -1,0 +1,24 @@
+id: grp.actions.two-conjugacy-classes
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  A finite group has exactly two conjugacy classes if and only if its order is two.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 189
+  last: 196
+references:
+- grp.actions.conjugacy-class-properties
+- grp.foundations.order-of-group
+requires:
+- atom: grp.actions.conjugacy-class-properties
+  capability: read
+  reason: The claimed cardinality counts classes of the group’s conjugacy relation.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The conclusion concerns the size of the whole finite group.
+relations:
+- relation: specialises
+  target: grp.actions.few-classes
+  reason: This isolates the case of two classes from the separate classifications for one and three classes.

@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
 - atom: grp.zoo.a4-subgroup-lattice
   citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
-legacy_target: grp.zoo.a4-normal-subgroups
+proves: grp.zoo.a4-normal-subgroups
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.zoo.a4-elements-and-classes
@@ -36,3 +37,7 @@ annotations:
   - '[[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-elements-and-classes]], [[grp.actions.stabilisers-conjugate]].'
   packaging:
   - Direct; case by case.
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The ten listed subgroups exhaust the candidates for conjugation invariance.

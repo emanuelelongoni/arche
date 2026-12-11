@@ -35,7 +35,8 @@ source:
 cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.subgroup]].'
-legacy_target: grp.zoo.q8-multiplication
+proves: grp.zoo.q8-multiplication
+scope_review: reconciled
 references:
 - grp.foundations.subgroup
 annotations:
@@ -43,3 +44,7 @@ annotations:
   - '[[grp.foundations.subgroup]].'
   packaging:
   - 'Direct: computation, then a sign rule that reduces 64 products to 9.'
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Tests closure and inverses after direct matrix multiplication.

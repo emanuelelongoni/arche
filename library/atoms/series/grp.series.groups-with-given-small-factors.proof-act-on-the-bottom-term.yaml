@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.series.order-from-factors
   citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
     [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
-legacy_target: grp.series.groups-with-given-small-factors
+proves: grp.series.groups-with-composition-factors-of-two-distinct-prime-orders
+scope_review: reconciled
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.quotient-by-centre-cyclic
@@ -55,3 +56,41 @@ annotations:
     [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
   packaging:
   - Direct, by cases on the order of the bottom term.
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Recover the order pq from the two simple cyclic factors.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Embed the quotient by the centraliser of the bottom term into its automorphism group.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify the action on the prime-order subgroup with units and read the action order from the corresponding
+    exponent.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Infer that the whole group is abelian if the bottom subgroup of order p is central.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: Use the order of the quotient image to force the needed prime divisor of a representative's order.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Extract elements of prime order to obtain commuting generators or a complementary subgroup.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: Combine generators of the two prime-order subgroups in the abelian case to obtain an element of order
+    pq.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Recognise the normal subgroup and its trivial-intersection complement as internal factors.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Use cyclicity of the unit group modulo q to compare and choose actions of order p.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Use uniqueness of the order-p subgroup of the units to normalise the conjugation action by changing
+    the complement generator.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Construct the nonabelian group with the chosen action and read its factors from the distinguished
+    subgroup and quotient.

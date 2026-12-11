@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.solvable.solvable-simple-is-prime-order
   citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.cosets.lagrange]], [[grp.pgroups.centre-nontrivial]],
     [[grp.solvable.solvable-simple-is-prime-order]], definition (b) of [[grp.solvable.solvable-group]].'
-legacy_target: grp.solvable.p-groups-solvable
+proves: grp.solvable.p-groups-solvable
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.centre-nontrivial
@@ -41,3 +42,22 @@ annotations:
     [[grp.solvable.solvable-simple-is-prime-order]], definition (b) of [[grp.solvable.solvable-group]].'
   packaging:
   - Direct; a construction in $n$ steps.
+requires:
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Choose a normal subgroup of index p at each stage of the descending chain.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Show each factor of the constructed chain is cyclic and hence abelian.
+- atom: grp.solvable.derived-length-and-abelian-series
+  capability: apply
+  reason: Deduce solvability from the resulting abelian series.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Show any composition factor has order dividing the original prime power.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Force a nontrivial simple p-group to coincide with its centre.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify the possible order of an abelian simple composition factor.

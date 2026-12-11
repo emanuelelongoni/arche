@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.series.two-maximal-normal-subgroups]], [[grp.homs.maximal-normal-subgroup]], [[x.grp.series.composition-series.13]]
     (only that a normal subgroup of a group with a composition series has one), [[grp.series.composition-series]],
     [[grp.series.refinement]] (the definition of equivalence, used with its transitivity).'
-legacy_target: grp.series.jordan-holder
+proves: grp.series.jordan-holder
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 - grp.series.composition-series
@@ -78,3 +79,17 @@ relations:
   reason: Both compare two series that differ at their first step (two maximal normal subgroups at the
     top, two minimal normal subgroups at the bottom) by passing through the intersection or the product
     of the two.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Identify the second terms as maximal normal subgroups because the two leading factors are simple.
+- atom: grp.series.two-maximal-normal-subgroups
+  capability: apply
+  reason: Compare the two pairs of top factors after inserting the intersection.
+- atom: x.grp.series.composition-series.13.solution
+  capability: apply
+  reason: Obtain a composition series on the common intersection from the given series in the first maximal
+    normal subgroup.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Match equivalent tails and compose the resulting bijections of factors.

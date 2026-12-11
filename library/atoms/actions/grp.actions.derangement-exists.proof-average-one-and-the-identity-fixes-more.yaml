@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
 - atom: grp.actions.transitive-action
   citation: '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
-legacy_target: grp.actions.derangement-exists
+proves: grp.actions.derangement-exists
+scope_review: reconciled
 references:
 - grp.actions.orbit-counting
 - grp.actions.transitive-action
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.actions.orbit-counting]], [[grp.actions.transitive-action]].'
   packaging:
   - Contradiction; equivalently, an element below the average.
+requires:
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Ensure X is finite because it is a single orbit of the finite acting group.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Use the average fixed-point count of one in the transitive action.

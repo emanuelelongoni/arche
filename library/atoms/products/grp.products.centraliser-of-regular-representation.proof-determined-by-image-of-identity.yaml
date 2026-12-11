@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.holomorph-as-normaliser
   citation: '[[grp.permutations.regular-representation]], [[grp.cosets.centraliser]], [[grp.cosets.centre]],
     part 2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
-legacy_target: grp.products.centraliser-of-regular-representation
+proves: grp.products.centraliser-of-regular-representation
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.centre
@@ -45,3 +46,18 @@ annotations:
     2 of [[grp.products.holomorph-as-normaliser]] (for part 3 only).'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Use both formulas for regular translations and the conjugation automorphisms.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Identify a permutation commuting with the whole regular subgroup by evaluating the commuting
+    equation at the identity.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Interpret a translation that is simultaneously on both sides as coming from a central element.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Carry the centraliser calculation back along the injective permutation representation of the
+    holomorph.

@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.totient
   citation: '[[grp.foundations.totient]], Euclid''s lemma, the binomial theorem for $(1 - 1)^t$; not the
     totient identity.'
-legacy_target: grp.foundations.totient-multiplicative
+proves: grp.foundations.totient-multiplicative
+scope_review: reconciled
 references:
 - grp.foundations.totient
 annotations:
@@ -37,3 +38,7 @@ annotations:
     identity.'
   packaging:
   - Direct; inclusion and exclusion, then two corollaries.
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Recognise that the alternating sum counts exactly the integers coprime to n.

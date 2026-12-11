@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]].'
-legacy_target: grp.solvable.commutator-trivial-iff-commute
+proves: grp.solvable.commutator-trivial-iff-commute
+scope_review: reconciled
 references:
 - grp.foundations.group
 annotations:
@@ -25,3 +26,10 @@ annotations:
   - '[[grp.foundations.group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.solvable.commutator
+  capability: interpret
+  reason: Expand the commutator in the prescribed order before cancelling the adjacent inverse pairs.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use associativity and inverses to cancel the final factor and recover the commutation criterion.

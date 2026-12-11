@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.products.semidirect-universal-property
   citation: '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
     [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
-legacy_target: grp.products.internal-semidirect-product
+proves: grp.products.internal-semidirect-multiplication-isomorphism
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.conjugation-automorphism
@@ -41,3 +42,17 @@ annotations:
     [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use full product for surjectivity and trivial intersection for the kernel computation.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation to the normal factor to get the given action.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Extend the inclusions of the two factors to a homomorphism because they satisfy the conjugation
+    compatibility rule.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce that the multiplication homomorphism is injective.

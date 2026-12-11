@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.series.order-from-factors
   citation: '[[grp.homs.simple-abelian]], [[grp.series.composition-series-exists]], [[grp.series.order-from-factors]]
     (the downward induction is its proof, written out for a group not yet known to be finite).'
-legacy_target: grp.series.abelian-composition-series
+proves: grp.series.abelian-composition-series
+scope_review: reconciled
 references:
 - grp.homs.simple-abelian
 - grp.series.arithmetic-from-jordan-holder
@@ -39,3 +40,16 @@ annotations:
     (the downward induction is its proof, written out for a group not yet known to be finite).'
   packaging:
   - Direct; induction down the series.
+requires:
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: Supply a composition series when the abelian group is finite.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Identify every simple abelian factor as cyclic of prime order.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Partition each term into cosets of the next to pass finiteness and multiply orders upward.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Use the size of the next term as the common size of the cosets at each step.

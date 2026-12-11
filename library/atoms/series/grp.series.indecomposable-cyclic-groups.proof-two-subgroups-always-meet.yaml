@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.zoo.z-subgroups
   citation: '[[grp.series.indecomposability-criteria]]; [[grp.foundations.subgroups-of-cyclic]]; [[grp.products.cyclic-coprime-splitting]];
     [[grp.zoo.z-subgroups]]; [[grp.abelian.subgroups-of-prufer]].'
-legacy_target: grp.series.indecomposable-cyclic-groups
+proves: grp.series.indecomposable-cyclic-groups
+scope_review: reconciled
 references:
 - grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
 - grp.abelian.subgroups-of-prufer
@@ -60,3 +61,21 @@ annotations:
   - Direct. The mathematics offers one idea here. Part 3 for $\mathbb{Q}$ is also the first step of [[grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands]],
     and part 3 of [[grp.abelian.subgroups-of-prufer]] already states that a Prüfer group is not a direct
     sum of two non-zero subgroups.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Find the unique order-p subgroup in every nontrivial subgroup of cyclic prime-power order and distinguish
+    prime-power factors in a decomposition.
+- atom: grp.products.cyclic-coprime-splitting
+  capability: apply
+  reason: Split cyclic groups of composite coprime factors and build the prime-power decomposition.
+- atom: grp.series.indecomposability-criteria
+  capability: apply
+  reason: Use a common nonidentity element of any two nontrivial subgroups in the abelian examples.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Express two nonzero integer subgroups by positive generators so their product as integers furnishes
+    a common multiple.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Find the first nontrivial layer inside every nontrivial subgroup of a Prüfer group.

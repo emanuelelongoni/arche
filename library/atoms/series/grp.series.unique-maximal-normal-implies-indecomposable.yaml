@@ -1,0 +1,23 @@
+id: grp.series.unique-maximal-normal-implies-indecomposable
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a finite group with a unique maximal normal subgroup is indecomposable).** If a finite group has exactly one maximal normal subgroup, no two proper normal subgroups multiply to the whole group. In particular it is indecomposable.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 249
+  last: 257
+references: []
+relations:
+- relation: specialises
+  target: grp.series.indecomposability-criteria
+  reason: Isolates the finite criterion in Part 3 and states the stronger conclusion its argument gives for
+    normal products.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: interpret
+  reason: Read uniqueness among proper normal subgroups maximal by inclusion.
+- atom: grp.series.indecomposable-group
+  capability: interpret
+  reason: Recognise that a decomposition requires two proper normal factors multiplying to the whole group.

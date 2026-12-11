@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of part 3: read it off the structure theorem.**
+  **Proof that a finitely generated torsion-free abelian group is free, using its cyclic decomposition.**
 
   *Idea.* A product $\mathbb{Z}^s \times C_{d_1} \times \cdots \times C_{d_r}$ with some $d_i > 1$ has a non-zero element of finite order.
 
@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.abelian.finitely-generated-structure
   citation: '[[grp.abelian.finitely-generated-structure]] (Proof A).'
-legacy_target: grp.abelian.torsion-subgroup
+proves: grp.abelian.finitely-generated-torsion-free-is-free
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-structure
 annotations:
@@ -23,3 +24,11 @@ annotations:
   - '[[grp.abelian.finitely-generated-structure]] (Proof A).'
   packaging:
   - Contradiction, on top of the structure theorem.
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: The diagonalisation proof gives a cyclic and free decomposition without assuming that finitely
+    generated torsion-free groups are free.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A nontrivial finite cyclic factor would give an element of finite order in the original group.

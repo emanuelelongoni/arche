@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.homs.simple-abelian
   citation: '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.series.composition-series-of-cyclic-groups
+proves: grp.series.cyclic-composition-series-count
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.simple-abelian
@@ -30,3 +31,12 @@ annotations:
   - '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Strong induction on $n$.
+requires:
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Force a prime index for the first step of a composition series and recognise every prime-index step
+    as simple.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Use the unique cyclic subgroup at each prime index to turn the first choice into the recurrence over
+    prime divisors.

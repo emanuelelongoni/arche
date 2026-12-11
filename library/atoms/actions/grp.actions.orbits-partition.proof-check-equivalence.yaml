@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.actions.action
   citation: '[[grp.actions.action]].'
-legacy_target: grp.actions.orbits-partition
+proves: grp.actions.orbits-partition
+scope_review: reconciled
 references:
 - grp.actions.action
 annotations:
@@ -29,3 +30,11 @@ annotations:
   - '[[grp.actions.action]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the identity, an inverse move and a composite move to verify the three properties of the
+    orbit relation.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Use that the equivalence classes partition the underlying set.

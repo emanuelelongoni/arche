@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.class-bound-for-p-groups]], [[grp.nilpotent.central-series]],
     [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
-legacy_target: grp.nilpotent.maximal-class-series
+proves: grp.nilpotent.maximal-class-series
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.nilpotent.central-series
@@ -59,3 +60,26 @@ annotations:
     [[grp.pgroups.normal-meets-centre]], [[grp.nilpotent.series-terms-characteristic]], [[grp.homs.correspondence]].'
   packaging:
   - 'Statements 1 to 3: direct counts. Statement 4: induction on $n$, through $G/Z(G)$. Technique: [[tech.pass-to-quotient-by-centre]].'
+requires:
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The upper series increases strictly until it reaches the group, with each step having prime-power
+    index.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: The final upper factor takes at least two powers of p, forcing all preceding indices to equal
+    p.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: The containment relation between the two series and their matching sizes identifies the corresponding
+    terms.
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: The lower series passes to the quotient by the centre, where induction handles normal subgroups
+    of larger index.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: A nontrivial normal subgroup meets the centre of order p, so it contains that centre.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A normal subgroup containing the centre corresponds to one in the quotient.

@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.set-product-laws
+proves: grp.cosets.set-product-laws
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.foundations.inverse-of-product
@@ -37,3 +38,13 @@ annotations:
   - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct; each identity of sets is shown by comparing elements.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Specifies multiplication and inversion of subsets.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverses the two factors inside each inverse.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Gives closure used in absorption.

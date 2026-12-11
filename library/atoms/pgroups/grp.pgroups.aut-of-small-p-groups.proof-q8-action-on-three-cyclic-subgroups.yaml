@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.zoo.s4
   citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
     [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
-legacy_target: grp.pgroups.aut-of-small-p-groups
+proves: grp.pgroups.aut-of-quaternion-order-eight
+scope_review: reconciled
 references:
 - grp.homs.determined-on-generators
 - grp.homs.first-isomorphism
@@ -63,3 +64,21 @@ annotations:
   packaging:
   - 'Direct: count by generator images, then two actions ([[tech.rewrite-to-a-normal-form]] in Step 1,
     [[tech.identify-by-a-faithful-action-and-order]] in Steps 3 to 5).'
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The possible images of two quaternion generators of distinct cyclic subgroups satisfy the defining
+    relations.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The two quaternion generator images determine the automorphism.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The centre quotient identifies the Klein four subgroup of inner automorphisms.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The action on cyclic subgroups of order four identifies the quotient by the inner automorphism
+    group with the symmetric group on three objects.
+- atom: grp.zoo.s4
+  capability: apply
+  reason: A faithful action on four objects and the order twenty-four identify the full automorphism group.

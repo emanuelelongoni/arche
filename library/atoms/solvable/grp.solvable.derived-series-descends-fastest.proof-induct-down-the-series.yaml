@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.solvable.derived-subgroup
   citation: '[[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-series-functorial]]
     (Part 2, for $i = 1$ only).'
-legacy_target: grp.solvable.derived-series-descends-fastest
+proves: grp.solvable.derived-series-descends-fastest
+scope_review: reconciled
 references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.derived-series-functorial
@@ -40,3 +41,10 @@ annotations:
     (Part 2, for $i = 1$ only).'
   packaging:
   - Induction on $i$, down the series.
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Force the derived subgroup of a series term to lie inside the next term because the quotient is abelian.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Preserve containment of the terms when taking the next derived subgroup.

@@ -23,7 +23,8 @@ cited_uses:
 - atom: grp.foundations.word-in-a-set
   citation: '[[grp.foundations.word-in-a-set]], [[grp.foundations.generated-subgroup]] (part 2); unique
     factorisation of positive integers.'
-legacy_target: grp.foundations.countable-generation
+proves: grp.foundations.countable-generation
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.word-in-a-set
@@ -33,3 +34,11 @@ annotations:
     of positive integers.'
   packaging:
   - 'Direct: an injection into the positive integers.'
+requires:
+- atom: grp.foundations.word-in-a-set
+  capability: apply
+  reason: Encode each signed letter by a positive integer and encode a word by its finite sequence of
+    letter codes.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use the surjection from all finite words onto their values in the generated subgroup.

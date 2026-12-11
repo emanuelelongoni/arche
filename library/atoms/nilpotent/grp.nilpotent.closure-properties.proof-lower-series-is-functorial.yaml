@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.nilpotent.series-terms-characteristic
   citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.series-of-products]],
     [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.nilpotent.closure-properties
+proves: grp.nilpotent.closure-properties
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.nilpotent.lower-central-series
@@ -49,3 +50,19 @@ annotations:
     [[grp.nilpotent.nilpotent-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; part 1 by induction on the index $i$, part 3 by induction on the number of factors.
+requires:
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: Subgroup inclusions send lower terms into lower terms, while quotient maps send them onto lower
+    terms.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: The lower term of a finite product is trivial exactly when the corresponding terms of all factors
+    are trivial.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: The class is the first index at which the lower series reaches the identity, with the offset
+    by one.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Every homomorphic image is a quotient by the kernel.

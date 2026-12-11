@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.homs.maximal-normal-subgroup
   citation: '[[grp.homs.maximal-normal-subgroup]], part 2.'
-legacy_target: grp.series.indecomposability-criteria
+proves: grp.series.unique-maximal-normal-implies-indecomposable
+scope_review: reconciled
 references:
 - grp.homs.maximal-normal-subgroup
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - '[[grp.homs.maximal-normal-subgroup]], part 2.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Place both proper normal subgroups within the only maximal normal subgroup of the finite group.
+- atom: grp.products.internal-direct-product
+  capability: interpret
+  reason: Recognise that both factors of a nontrivial product decomposition would be proper normal subgroups.

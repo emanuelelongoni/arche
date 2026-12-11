@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Obtain the separation of points from a decomposition of $G$ into cyclic groups instead of from the extension theorem; the count is then made in the same way.
 
-  $\mathrm{ev}$ is a homomorphism, as in Proof A. By part 2 of [[grp.abelian.p-group-product-of-cyclics]], $G$ is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$, with $Z_l = \langle u_l \rangle$ of order $n_l$. Let $g \ne e$. Every element of $G$ is a product of one element from each $Z_l$ ([[grp.products.internal-product-of-many]]), so $g = u_1^{k_1} \cdots u_s^{k_s}$ for some integers $k_l$ with $0 \le k_l < n_l$; some $k_l \ne 0$, since otherwise $g = e$. Only this existence is used, not the uniqueness of the expression. By [[grp.abelian.dual-of-cyclic]], $Z_l$ has a character $\lambda$ with $\lambda(u_l) = \zeta_{n_l}$, so $\lambda(u_l^{k_l}) = \zeta_{n_l}^{k_l} \ne 1$, since $\zeta_{n_l}$ has order $n_l$ by (R) and $0 < k_l < n_l$. By [[grp.abelian.dual-of-product]], with $\lambda$ on $Z_l$ and the trivial character on every other factor, the character $\chi(z_1 \cdots z_s) = \lambda(z_l)$ ($z_j \in Z_j$) is defined on $G$, and $\chi(g) = \lambda(u_l^{k_l}) \ne 1$. So $\mathrm{ev}_g$ is not trivial, and $\mathrm{ev}$ is injective. The same decomposition gives $|\widehat{G}| = |G|$ (as at the start of Proof B of [[grp.abelian.character-extension]]); $\widehat{G}$ is again a finite abelian group, so $|\widehat{\widehat{G}}| = |\widehat{G}| = |G|$, and $\mathrm{ev}$ is bijective. $\blacksquare$
+  For each $g$, evaluation at $g$ respects the pointwise product of characters, so $\mathrm{ev}_g$ is a character. Since $\chi(gh)=\chi(g)\chi(h)$, the map $g\mapsto\mathrm{ev}_g$ is a homomorphism. By part 2 of [[grp.abelian.p-group-product-of-cyclics]], $G$ is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$, with $Z_l = \langle u_l \rangle$ of order $n_l$. Let $g \ne e$. Every element of $G$ is a product of one element from each $Z_l$ ([[grp.products.internal-product-of-many]]), so $g = u_1^{k_1} \cdots u_s^{k_s}$ for some integers $k_l$ with $0 \le k_l < n_l$; some $k_l \ne 0$, since otherwise $g = e$. Only this existence is used, not the uniqueness of the expression. By [[grp.abelian.dual-of-cyclic]], $Z_l$ has a character $\lambda$ with $\lambda(u_l) = \zeta_{n_l}$, so $\lambda(u_l^{k_l}) = \zeta_{n_l}^{k_l} \ne 1$, since $\zeta_{n_l}$ has order $n_l$ by (R) and $0 < k_l < n_l$. By [[grp.abelian.dual-of-product]], with $\lambda$ on $Z_l$ and the trivial character on every other factor, the character $\chi(z_1 \cdots z_s) = \lambda(z_l)$ ($z_j \in Z_j$) is defined on $G$, and $\chi(g) = \lambda(u_l^{k_l}) \ne 1$. So $\mathrm{ev}_g$ is not trivial, and $\mathrm{ev}$ is injective. By the product formula for the dual and the cyclic-factor sizes, $|\widehat{G}| = \prod_l|\widehat{Z_l}| = \prod_l|Z_l|=|G|$; $\widehat{G}$ is again a finite abelian group, so $|\widehat{\widehat{G}}| = |\widehat{G}| = |G|$, and $\mathrm{ev}$ is bijective. $\blacksquare$
 source:
   path: lessons/groups/abelian/08-characters.md
   first: 462
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.abelian.p-group-product-of-cyclics]] (part 2), [[grp.products.internal-product-of-many]]
     (existence of the expression only), [[grp.abelian.dual-of-cyclic]], [[grp.abelian.dual-of-product]]
     (in its explicit form for $s$ factors), (R).'
-legacy_target: grp.abelian.double-dual
+proves: grp.abelian.double-dual
+scope_review: reconciled
 references:
 - grp.abelian.character-extension
 - grp.abelian.dual-of-cyclic
@@ -43,3 +44,21 @@ annotations:
     form for $s$ factors), (R).'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Pointwise multiplication makes evaluation a character and the evaluation map a homomorphism.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The group decomposes into cyclic factors, allowing a nonidentity component to be detected separately.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: The detecting character on the nontrivial cyclic factor sends its generator to a primitive root
+    of unity.
+- atom: grp.abelian.dual-of-product
+  capability: apply
+  reason: Combining a character on one factor with trivial characters on the others gives a character
+    of the whole group and counts its dual.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The factorisation gives a product expression for every element.

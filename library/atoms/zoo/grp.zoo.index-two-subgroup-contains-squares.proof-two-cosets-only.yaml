@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.coset
   citation: '[[grp.cosets.coset]].'
-legacy_target: grp.zoo.index-two-subgroup-contains-squares
+proves: grp.zoo.index-two-subgroup-contains-squares
+scope_review: reconciled
 references:
 - grp.cosets.coset
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.cosets.coset]].'
   packaging:
   - Cases; the second case by contradiction.
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: If the square stays in the nontrivial left coset, cancellation puts its representative in the
+    subgroup.

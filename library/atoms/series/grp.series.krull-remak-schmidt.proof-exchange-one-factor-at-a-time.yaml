@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
 - atom: grp.series.exchange-property
   citation: '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
-legacy_target: grp.series.krull-remak-schmidt
+proves: grp.series.krull-remak-schmidt
+scope_review: reconciled
 references:
 - grp.series.direct-decomposition-exists
 - grp.series.exchange-property
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.series.exchange-property]], [[grp.series.direct-decomposition-exists]].'
   packaging:
   - Direct; the work is in the exchange property.
+requires:
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: Obtain an initial Remak decomposition from Max-n for the nontrivial group.
+- atom: grp.series.exchange-property
+  capability: apply
+  reason: Match two Remak decompositions factor by factor via the projection isomorphisms.

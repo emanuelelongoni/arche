@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1), [[grp.abelian.power-and-torsion-subgroups]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.abelian.rank-well-defined
+proves: grp.abelian.rank-well-defined
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-universal-property
 - grp.abelian.power-and-torsion-subgroups
@@ -46,3 +47,13 @@ annotations:
     [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: an invariant is computed in two ways. [[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]].'
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: A basis identifies the group with the direct sum of integer coordinates.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The subgroup 2F consists of the coordinatewise doubles.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Reducing the coordinates modulo two identifies the quotient with the binary coordinate group.

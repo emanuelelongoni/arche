@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]] for the first inclusion and for the primes not dividing $|A|$; for
     the primes of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
-legacy_target: grp.abelian.primary-decomposition-unique
+proves: grp.abelian.primary-decomposition-unique
+scope_review: reconciled
 references:
 - grp.abelian.false-cyclic-decomposition-unique
 - grp.abelian.primary-component
@@ -38,3 +39,17 @@ annotations:
     of a finite group, [[grp.abelian.primary-decomposition]] (part 2).'
   packaging:
   - Direct, elementwise.
+requires:
+- atom: grp.abelian.primary-component
+  capability: apply
+  reason: Each canonical primary subgroup is defined by a condition on individual element orders.
+- atom: grp.abelian.primary-decomposition-finite-product
+  capability: apply
+  reason: For finite groups, the canonical component for a prime divisor of the group order is nontrivial.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A finite group has trivial primary component at every prime outside its order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A primary factor of order a power of another prime is trivial if it is killed by the chosen
+    prime power.

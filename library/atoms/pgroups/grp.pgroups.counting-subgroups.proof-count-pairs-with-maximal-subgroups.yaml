@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
-legacy_target: grp.pgroups.counting-subgroups
+proves: grp.pgroups.counting-subgroups
+scope_review: reconciled
 references:
 - grp.pgroups.eg-double-count-in-d4
 - grp.pgroups.maximal-subgroup-count
@@ -44,3 +45,14 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
   packaging:
   - Induction on $n$; in the step, one set counted in two ways, modulo $p$.
+requires:
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The number of maximal subgroups is congruent to one modulo p.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Each maximal subgroup has order smaller than the original group, allowing induction there.
+- atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
+  capability: apply
+  reason: The number of maximal subgroups containing a subgroup of the selected order is congruent to
+    one modulo p.

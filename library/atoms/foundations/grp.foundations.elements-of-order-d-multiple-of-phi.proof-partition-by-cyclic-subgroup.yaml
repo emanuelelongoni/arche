@@ -24,7 +24,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]].'
 - atom: grp.foundations.order-of-cyclic-group
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]].'
-legacy_target: grp.foundations.elements-of-order-d-multiple-of-phi
+proves: grp.foundations.elements-of-order-d-multiple-of-phi
+scope_review: reconciled
 references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.order-of-cyclic-group
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.foundations.order-of-cyclic-group]], [[grp.foundations.generators-of-cyclic]].'
   packaging:
   - 'Direct: a finite set split into fibres of equal size ([[tech.partition-and-compare-sizes]], [[tech.count-elements-by-order]]).'
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the size of each cyclic subgroup with the order of any generator.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Count each fibre by the number of generators of its order-d cyclic subgroup.

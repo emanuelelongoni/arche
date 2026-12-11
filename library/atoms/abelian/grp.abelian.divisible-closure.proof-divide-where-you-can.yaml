@@ -40,7 +40,8 @@ cited_uses:
     and [[grp.cosets.lagrange]]. Part 2 makes one choice for each non-zero coordinate; for an element
     of a direct product with infinitely many non-zero coordinates that is an appeal to the axiom of choice.
     Not Zorn''s lemma.'
-legacy_target: grp.abelian.divisible-closure
+proves: grp.abelian.divisible-closure
+scope_review: reconciled
 references:
 - grp.abelian.divisible-group
 - grp.abelian.finitely-generated-structure
@@ -52,3 +53,13 @@ annotations:
     many non-zero coordinates that is an appeal to the axiom of choice. Not Zorn''s lemma.'
   packaging:
   - Direct; part 5 by cases on the rank.
+requires:
+- atom: grp.abelian.divisibility-prime-criterion
+  capability: apply
+  reason: For a primary group it suffices to show surjectivity of multiplication by each prime.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Any nontrivial cyclic summand gives a nontrivial quotient failing divisibility.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Multiplication by the order of a nonzero finite group has zero image.

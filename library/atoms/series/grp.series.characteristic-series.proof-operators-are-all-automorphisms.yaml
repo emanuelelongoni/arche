@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.series.special-cases-of-operators
   citation: '[[grp.series.operator-jordan-holder]]; [[grp.series.special-cases-of-operators]]; [[grp.series.characteristically-simple-group]];
     [[grp.series.chief-jordan-holder]].'
-legacy_target: grp.series.characteristic-series
+proves: grp.series.characteristic-series
+scope_review: reconciled
 references:
 - grp.series.characteristically-simple-group
 - grp.series.chief-jordan-holder
@@ -48,3 +49,24 @@ annotations:
     turns the operator theorems into statements about characteristic subgroups, as the choice $W = \operatorname{Inn}(G)$
     turned them into statements about chief series. The only step special to this case is part 3, where
     an automorphism of $G$ is pushed down to a factor.'
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: Identify characteristic subgroups as the subgroups invariant under all automorphisms of the ambient
+    group.
+- atom: grp.series.operator-composition-series
+  capability: interpret
+  reason: Translate the impossibility of inserting a characteristic subgroup into operator simplicity of a
+    factor.
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: Match factors of two characteristic series by isomorphisms respecting all operators.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Use invariance under the induced automorphism on a factor to recover invariance of its lift.
+- atom: grp.series.characteristically-simple-group
+  capability: apply
+  reason: Decompose each characteristic factor into isomorphic simple factors.
+- atom: grp.series.finite-normal-series-refine-to-chief-series
+  capability: apply
+  reason: Refine a characteristic series to a chief series and analyse when both lengths agree.

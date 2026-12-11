@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
 - atom: grp.actions.necklace-count
   citation: '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
-legacy_target: grp.actions.bracelet-count
+proves: grp.actions.bracelet-count
+scope_review: reconciled
 references:
 - grp.actions.colouring-count
 - grp.actions.eg-dihedral-on-vertices
@@ -41,3 +42,16 @@ annotations:
   - '[[grp.actions.colouring-count]], [[grp.actions.necklace-count]], [[grp.actions.eg-dihedral-on-vertices]].'
   packaging:
   - Direct; a case split on the parity of $n$.
+requires:
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: Convert fixed colourings of the rotations and reflections into the sum over their cycle counts.
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: Recognise the rotation part of the sum as n times the necklace count.
+- atom: grp.actions.eg-dihedral-on-vertices
+  capability: apply
+  reason: Write each reflection as i↦a−i modulo n and count its fixed beads by parity.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use invertibility of two modulo odd n to get one fixed bead from each reflection.

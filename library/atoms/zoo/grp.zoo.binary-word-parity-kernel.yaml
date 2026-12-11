@@ -1,0 +1,20 @@
+id: grp.zoo.binary-word-parity-kernel
+kind: statement
+cluster: zoo
+status: draft
+body: For n ≥ 1 the sum of the bits modulo two defines a surjective homomorphism from the XOR group of
+  length-n binary words to C₂. Its kernel is the subgroup of even-weight words, of order 2ⁿ⁻¹ and index
+  two.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 196
+  last: 210
+references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The words form an additive vector space over the two-element field.
+relations:
+- relation: specialises
+  target: grp.zoo.binary-words-hamming-weight
+  reason: The words form an additive vector space over the two-element field.

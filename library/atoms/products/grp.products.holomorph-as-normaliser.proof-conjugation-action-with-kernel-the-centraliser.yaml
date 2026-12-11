@@ -7,15 +7,15 @@ body: |-
 
   *Idea.* The normaliser $N$ of $L$ acts on $L$ by conjugation, with kernel the centraliser of $L$, which is $R$. The automorphisms of $G$ already produce every automorphism of $L$ in this way. So every element of $N$ is an automorphism of $G$ times a right translation.
 
-  *Proof.* Parts 1 and 2 are proved as in Proof A, and so is the inclusion $LA \subseteq N$, where $A = \operatorname{Aut}(G)$. Let $\sigma \in N$. By [[grp.homs.n-over-c]], conjugation by $\sigma$ is an automorphism $\gamma_\sigma$ of $L$, and $\sigma \mapsto \gamma_\sigma$ is a homomorphism $N \to \operatorname{Aut}(L)$ whose kernel is the centraliser of $L$ in $N$. Since $\lambda : G \to L$ is an isomorphism, $a = \lambda^{-1} \gamma_\sigma \lambda$ is an automorphism of $G$, and by its definition
+  *Proof.* Write $A=\operatorname{Aut}(G)$. Every $a\in A$ satisfies $a\lambda(g)a^{-1}(x)=a(g)x$, so $A$ normalises $L$ and $LA\subseteq N$. Let $\sigma \in N$. By [[grp.homs.n-over-c]], conjugation by $\sigma$ is an automorphism $\gamma_\sigma$ of $L$, and $\sigma \mapsto \gamma_\sigma$ is a homomorphism $N \to \operatorname{Aut}(L)$ whose kernel is the centraliser of $L$ in $N$. Since $\lambda : G \to L$ is an isomorphism, $a = \lambda^{-1} \gamma_\sigma \lambda$ is an automorphism of $G$, and by its definition
 
   $$\sigma\,\lambda(g)\,\sigma^{-1} = \lambda\bigl(a(g)\bigr) \qquad\text{for all } g \in G .$$
 
-  By part 1 the permutation $a \in A \subseteq N$ conjugates $\lambda(g)$ to the same element $\lambda(a(g))$. So $a^{-1}\sigma$ commutes with every element of $L$. By part 1 of [[grp.products.centraliser-of-regular-representation]], $a^{-1}\sigma = \rho(h)$ for some $h \in G$. By part 3 of the same theorem and part 1 of this one,
+  By the displayed computation the permutation $a \in A \subseteq N$ conjugates $\lambda(g)$ to the same element $\lambda(a(g))$. So $a^{-1}\sigma$ commutes with every element of $L$. By [[grp.permutations.regular-representations-centralise]], $a^{-1}\sigma = \rho(h)$ for some $h \in G$. The formula $\rho(h)(x)=xh^{-1}$ gives $\rho(h)=\lambda(h^{-1})c_h$, where $c_h(x)=hxh^{-1}$. Hence
 
   $$\sigma = a\,\rho(h) = a\,\lambda(h^{-1})\,c_h = \lambda\bigl(a(h^{-1})\bigr)\; a\, c_h \in LA .$$
 
-  So $N \subseteq LA$, and $N = LA$. The rest of part 3 follows as in Proof A. $\blacksquare$
+  So $N \subseteq LA$, and $N = LA$. The subgroup $L$ is normal in $N$, and $L\cap A$ is trivial because $\lambda(g)(e)=g$ while every automorphism fixes $e$. Thus $N=L\rtimes A$. The equality $\lambda(g)a(e)=g$ shows that its stabiliser of $e$ is $A$. $\blacksquare$
 source:
   path: lessons/groups/products/11-holomorph.md
   first: 383
@@ -30,14 +30,31 @@ cited_uses:
 - atom: grp.products.centraliser-of-regular-representation
   citation: '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]]
     (neither of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
-legacy_target: grp.products.holomorph-as-normaliser
+proves: grp.products.normaliser-of-left-translations
+scope_review: reconciled
 references:
 - grp.homs.n-over-c
-- grp.permutations.cayley
-- grp.products.centraliser-of-regular-representation
+- grp.permutations.regular-representations-centralise
+- grp.products.semidirect-decomposition
 annotations:
   uses_note:
   - '[[grp.homs.n-over-c]], parts 1 and 3 of [[grp.products.centraliser-of-regular-representation]] (neither
     of whose proofs uses the present theorem), [[grp.permutations.cayley]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Compute the conjugation of the regular permutations by a given automorphism of G.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: View conjugation by a normalising permutation as an automorphism of the left regular subgroup.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Transfer the automorphism of the left regular subgroup back to G.
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: Identify the centraliser of the left regular subgroup as the right regular subgroup.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use normality and trivial intersection to turn the product decomposition into a semidirect one.

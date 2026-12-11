@@ -41,7 +41,8 @@ cited_uses:
   citation: '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite
     groups Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
     in general.'
-legacy_target: grp.nilpotent.frattini-subgroup
+proves: grp.nilpotent.frattini-subgroup
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.foundations.maximal-subgroup
@@ -55,3 +56,15 @@ annotations:
     in general.'
   packaging:
   - Two contrapositives.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The generating set augmented by the chosen element has subgroup equal to G.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: A subgroup maximal among the subgroups omitting the chosen element is maximal in G once adjoining
+    the element generates G.
+- atom: grp.order.zorn
+  capability: apply
+  reason: The union of a chain of subgroups omitting the chosen element is still a subgroup omitting it,
+    yielding a maximal such subgroup.

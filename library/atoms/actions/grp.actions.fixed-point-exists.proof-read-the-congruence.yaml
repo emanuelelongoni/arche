@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
   citation: '[[grp.actions.fixed-point-congruence]].'
-legacy_target: grp.actions.fixed-point-exists
+proves: grp.actions.fixed-point-exists
+scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.actions.fixed-point-congruence]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Compare the nonnegative fixed-point count with the remainder of the acted-on set size modulo
+    p.

@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.pgroups.p-th-power-map-class-two
   citation: '[[grp.pgroups.p-th-power-map-class-two]], [[grp.pgroups.centraliser-sandwich]], [[grp.homs.first-isomorphism]],
     [[grp.pgroups.order-p-squared-classification]].'
-legacy_target: grp.pgroups.omega-of-order-p-cubed
+proves: grp.pgroups.omega-of-order-p-cubed
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.pgroups.centraliser-sandwich
@@ -39,3 +40,13 @@ annotations:
     [[grp.pgroups.order-p-squared-classification]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: For odd p, taking p-th powers is a homomorphism into the centre of order p.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image order determines the index of the subgroup of elements killed by p.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: A kernel of order p squared with all elements killed by p is elementary abelian of rank two.

@@ -15,7 +15,7 @@ body: |-
 
   In the first case $r'$ is a subword of $r$, so it is reduced. In the second case the only pair of neighbours in $y\,r$ that is not already in $r$ is $y$ followed by the first letter of $r$, which is not $y^{-1}$; so $y\,r$ is reduced. Hence $\sigma_y(r) \in R$.
 
-  *A letter and its inverse act inversely.* Let $r \in R$. If $r = y^{-1} r'$, then $\sigma_y(r) = r'$, and $r'$ does not begin with $y$, because $y^{-1} y$ would then be a subword of the reduced word $r$; so $\sigma_{y^{-1}}(r') = y^{-1} r' = r$, as the letter that $\sigma_{y^{-1}}$ cancels is $(y^{-1})^{-1} = y$. If $r$ does not begin with $y^{-1}$, then $\sigma_y(r) = y\, r$, which begins with $y = (y^{-1})^{-1}$, so $\sigma_{y^{-1}}(y\, r) = r$. So $\sigma_{y^{-1}} \circ \sigma_y$ is the identity of $R$. This holds for every letter, so also with $y^{-1}$ in place of $y$: $\sigma_y \circ \sigma_{y^{-1}}$ is the identity. Thus each $\sigma_y$ is a permutation of $R$ with inverse $\sigma_{y^{-1}}$, an element of the symmetric group of $R$ ([[grp.foundations.symmetric-group-of-set]]).
+  *A letter and its inverse act inversely.* Let $r \in R$. If $r = y^{-1} r'$, then $\sigma_y(r) = r'$, and $r'$ does not begin with $y$, because $y^{-1} y$ would then be a subword of the reduced word $r$; so $\sigma_{y^{-1}}(r') = y^{-1} r' = r$, as the letter that $\sigma_{y^{-1}}$ cancels is $(y^{-1})^{-1} = y$. If $r$ does not begin with $y^{-1}$, then $\sigma_y(r) = y\, r$, which begins with $y = (y^{-1})^{-1}$, so $\sigma_{y^{-1}}(y\, r) = r$. So $\sigma_{y^{-1}} \circ \sigma_y$ is the identity of $R$. This holds for every letter, so also with $y^{-1}$ in place of $y$: $\sigma_y \circ \sigma_{y^{-1}}$ is the identity. Thus each $\sigma_y$ is a permutation of $R$ with inverse $\sigma_{y^{-1}}$, an element of the symmetric group of $R$ ([[grp.permutations.symmetric-group]]).
 
   *Words.* For $w = y_1 \cdots y_n$ put $\sigma_w = \sigma_{y_1} \circ \sigma_{y_2} \circ \cdots \circ \sigma_{y_n}$, and $\sigma_\epsilon = \mathrm{id}_R$. Then $\sigma_{uv} = \sigma_u \circ \sigma_v$ for all words $u, v$, since both sides are the composite of the maps of the letters of $u$ followed by those of $v$, in order. If $w \to w'$ is a removal step, $w = p\, y\, y^{-1} q$ and $w' = pq$, then
 
@@ -36,35 +36,35 @@ source:
   last: 256
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
-- atom: grp.foundations.symmetric-group-of-set
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
 - atom: grp.free.elementary-reduction
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
 - atom: grp.free.free-group
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
 - atom: grp.free.reduction-order
-  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+  citation: '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
 legacy_target: grp.free.reduced-words
 references:
 - grp.actions.action
-- grp.foundations.symmetric-group-of-set
+- grp.permutations.symmetric-group
 - grp.free.elementary-reduction
 - grp.free.free-group
 - grp.free.reduction-order
 annotations:
   uses_note:
-  - '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+  - '[[grp.permutations.symmetric-group]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
     the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
     the free group of [[grp.free.free-group]] is available.'
   packaging:

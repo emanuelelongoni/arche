@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The order of an element is the number of its powers. $f$ carries the powers of $x$ bijectively onto the powers of $f(x)$, so the two numbers agree.
 
-  Parts 1 and 4 are proved in Proof A without part 2. By part 4, $f(\langle x \rangle) = \langle f(x) \rangle$, so $f$ restricted to $\langle x \rangle$ is a map onto $\langle f(x) \rangle$; it is injective because $f$ is. So $\langle x \rangle$ and $\langle f(x) \rangle$ are in bijection: both finite with the same number of elements, or both infinite. By part 3 of [[grp.foundations.powers-form-a-subgroup]], $|x| = |\langle x \rangle|$ and $|f(x)| = |\langle f(x) \rangle|$, the number of elements when finite. Hence $|x| = |f(x)|$. The count of elements of each order follows as in Proof A. $\blacksquare$
+  By [[grp.homs.hom-preserves-structure]], $f(x^k)=f(x)^k$ for every integer $k$. Thus $f(\langle x \rangle) = \langle f(x) \rangle$, so $f$ restricted to $\langle x \rangle$ is a map onto $\langle f(x) \rangle$; it is injective because $f$ is. So $\langle x \rangle$ and $\langle f(x) \rangle$ are in bijection: both finite with the same number of elements, or both infinite. By part 3 of [[grp.foundations.powers-form-a-subgroup]], $|x| = |\langle x \rangle|$ and $|f(x)| = |\langle f(x) \rangle|$, the number of elements when finite. Hence $|x| = |f(x)|$. For every given order, finite or infinite, this equality and the bijectivity of $f$ give a bijection between the elements of that order. $\blacksquare$
 source:
   path: lessons/groups/foundations/10-cyclic-groups.md
   first: 238
@@ -17,12 +17,26 @@ cited_uses:
   citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
 - atom: grp.foundations.powers-form-a-subgroup
   citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
-legacy_target: grp.foundations.isomorphism-preserves-order
+proves: grp.foundations.isomorphism-preserves-element-orders
+scope_review: reconciled
 references:
-- grp.foundations.isomorphism-preserves-order
+- grp.homs.hom-preserves-structure
 - grp.foundations.powers-form-a-subgroup
+- grp.foundations.isomorphic-groups
 annotations:
   uses_note:
   - Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Map each integer power of x to the same power of f(x), so the restriction to cyclic subgroups
+    is onto.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Read the order of each element from the size of its cyclic subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Use injectivity on the cyclic subgroups and use surjectivity to match all the elements of a
+    given order.

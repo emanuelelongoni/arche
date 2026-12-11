@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`,
     `grp.foundations.inverse-of-product`.'
-legacy_target: grp.foundations.order-of-conjugate
+proves: grp.foundations.order-of-conjugate
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
@@ -35,3 +36,17 @@ annotations:
     `grp.foundations.inverse-of-product`.'
   packaging:
   - Direct; part 1 by induction on $k \ge 0$, then the negative case.
+requires:
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use the positive power recursion for conjugation and express negative powers through inverses.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reverse the three factors when inverting the conjugated positive power.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Convert the inverse of an integer power into the power with negated exponent.
+- atom: grp.foundations.order-of-element
+  capability: recognise
+  reason: Compare the least positive identity exponents, with absence of any positive exponent representing
+    infinite order.

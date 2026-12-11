@@ -11,7 +11,7 @@ body: |-
 
   *Only if.* If $P \times G_m$ is cyclic, then $P$ and $G_m$ are cyclic by part 2 of [[grp.products.product-abelian-iff]], so $P \cong \mathbb{Z}/N$ and $G_m \cong \mathbb{Z}/n_m$, and $\mathbb{Z}/N \times \mathbb{Z}/n_m$ is cyclic. By Theorem 1, (3) implies (1), $\gcd(N, n_m) = 1$, so $\gcd(n_i, n_m) = 1$ for every $i < m$, since $n_i$ divides $N$. By the induction hypothesis applied to the cyclic group $P$, the groups $G_1, \dots, G_{m-1}$ are cyclic with pairwise coprime orders.
 
-  *If.* By the induction hypothesis $P$ is cyclic of order $N$. Each $n_i$ with $i < m$ is coprime to $n_m$, so $N$ is coprime to $n_m$ by (E1). Then $P \times G_m \cong \mathbb{Z}/N \times \mathbb{Z}/n_m$, which is cyclic by Theorem 1, (1) implies (3). $\blacksquare$
+  *If.* By the induction hypothesis $P$ is cyclic of order $N$. Each $n_i$ with $i < m$ is coprime to $n_m$, so $N$ is coprime to $n_m$ by (E1). Then $P \times G_m \cong \mathbb{Z}/N \times \mathbb{Z}/n_m$, which is cyclic by Theorem 1, (1) implies (3). A cyclic group of the resulting order is isomorphic to $C_{n_1\cdots n_m}$ by [[grp.foundations.cyclic-classification]]. $\blacksquare$
 source:
   path: lessons/groups/products/03-crt.md
   first: 329
@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.products.product-commutative-associative
   citation: '[[grp.products.crt]], [[grp.products.product-abelian-iff]], [[grp.products.product-commutative-associative]],
     [[grp.foundations.cyclic-classification]], (E1).'
-legacy_target: grp.products.product-of-cyclics-cyclic-iff
+proves: grp.products.product-of-cyclics-cyclic-iff
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.products.crt
@@ -41,3 +42,17 @@ annotations:
     [[grp.foundations.cyclic-classification]], (E1).'
   packaging:
   - Induction on the number of factors.
+requires:
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Regroup the first m−1 factors as a single factor and transport the resulting isomorphisms.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: Use the implication that both factors of a cyclic product are cyclic.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identify cyclic factors and the resulting cyclic group with the residue groups of the corresponding
+    orders.
+- atom: grp.products.crt
+  capability: apply
+  reason: Determine cyclicity for two residue factors by coprimality.

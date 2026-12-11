@@ -16,7 +16,8 @@ cited_uses:
 - atom: grp.actions.orbit-stabiliser-finite-count
   citation: '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the
     list of five types from step 1 of Proof A.'
-legacy_target: grp.zoo.s4-cycle-types
+proves: grp.zoo.s4-cycle-type-class-sizes
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 annotations:
@@ -25,3 +26,7 @@ annotations:
     five types from step 1 of Proof A.'
   packaging:
   - 'Direct: four class sizes read off as indices of known stabilisers, and a count that leaves no room.'
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The stabiliser of a representative under conjugation gives the size of its class.

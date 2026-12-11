@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.coset-equality
+proves: grp.cosets.coset-equality
+scope_review: reconciled
 references:
 - grp.cosets.set-product-laws
 - grp.foundations.subgroup
@@ -34,3 +35,7 @@ annotations:
   - '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct; a cycle of implications.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: A subgroup absorbs multiplication by each of its members on either side.

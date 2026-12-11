@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
 - atom: grp.series.minimal-normal-subgroup-exists
   citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
-legacy_target: grp.series.chief-series-exists
+proves: grp.series.finite-normal-series-refine-to-chief-series
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.series.chief-iff-minimal-normal-factors
@@ -42,3 +43,15 @@ annotations:
   - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.correspondence]], [[grp.series.chief-iff-minimal-normal-factors]].'
   packaging:
   - Strong induction on the order of $G$ ([[tech.induct-on-the-order]], through [[tech.take-a-minimal-normal-subgroup]]).
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Choose a minimal normal subgroup of the ambient group inside the last nontrivial term.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Carry the chain into the smaller quotient, pull back its chief refinement and preserve the absence
+    of intermediate ambient normal subgroups.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Verify the pulled-back series is chief by checking its adjacent normal intervals, including the final
+    minimal step.

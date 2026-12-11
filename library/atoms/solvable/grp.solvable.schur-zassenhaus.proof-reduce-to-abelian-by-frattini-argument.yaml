@@ -66,7 +66,8 @@ cited_uses:
   citation: '[[grp.solvable.complement-of-normal-hall-subgroup-by-order]], [[grp.solvable.schur-zassenhaus-abelian-case]],
     [[grp.sylow.existence]], [[grp.sylow.frattini-argument]], [[grp.homs.second-isomorphism]], [[grp.pgroups.centre-nontrivial]],
     [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.products.internal-semidirect-product]].'
-legacy_target: grp.solvable.schur-zassenhaus
+proves: grp.solvable.schur-zassenhaus
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.homs.correspondence
@@ -88,3 +89,35 @@ annotations:
     (a least group in which some normal Hall subgroup has no complement must have every Sylow subgroup
     of $N$ normal in $G$, and then $Z(P)$ gives a contradiction); that is the same idea, not a second
     proof.
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a nontrivial Sylow subgroup of the normal Hall subgroup.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: Factor the group as the normal subgroup times the chosen Sylow normaliser.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient of the normaliser by its intersection with N as the original quotient.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: Recognise the sought complement by its order and preserve this order through the smaller subgroups.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a nontrivial abelian normal subgroup inside the Sylow subgroup if it is normal.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Recognise that the Sylow centre is characteristic in the Sylow subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make the characteristic centre of the normal Sylow subgroup normal in the full group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift a complement modulo the centre to a subgroup containing that centre.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Split off the centre from the lifted subgroup to obtain a complement of the full required order.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Identify the full group as the internal semidirect product with the complement isomorphic to the
+    quotient.

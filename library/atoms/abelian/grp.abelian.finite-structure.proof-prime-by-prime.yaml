@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.abelian.type-of-p-group-unique
   citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
     [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
-legacy_target: grp.abelian.finite-structure
+proves: grp.abelian.finite-structure
+scope_review: reconciled
 references:
 - grp.abelian.p-group-product-of-cyclics
 - grp.abelian.primary-component
@@ -50,3 +51,20 @@ annotations:
     [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
   packaging:
   - Direct, one prime at a time.
+requires:
+- atom: grp.abelian.primary-decomposition-finite-product
+  capability: apply
+  reason: The finite group is the internal direct product of its primary subgroups.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: Each primary subgroup decomposes into cyclic subgroups of prime-power order.
+- atom: grp.abelian.primary-decomposition-unique-finite
+  capability: apply
+  reason: Grouping any primary cyclic decomposition by primes recovers the same primary subgroups.
+- atom: grp.abelian.type-of-p-group-unique
+  capability: apply
+  reason: Inside each primary component its killed-subgroup sizes determine the number of cyclic factors
+    of each order.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The killed-subgroup count for the whole group ignores factors whose orders are coprime to p.

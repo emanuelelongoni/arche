@@ -1,0 +1,23 @@
+id: grp.cosets.normaliser-universal-property.proof-conjugators
+kind: proof
+cluster: cosets
+status: draft
+body: The identity fixes H. If x and y fix H by conjugation, then (xy)H(xy)⁻¹ = x(yHy⁻¹)x⁻¹ = H. Conjugating
+  xHx⁻¹ = H by x⁻¹ shows that x⁻¹ also fixes H. Hence N_G(H) is a subgroup. For h in H, conjugation by
+  h and its inverse preserve H by closure, so H is contained in N_G(H). For H ≤ K ≤ G, normality in K
+  says precisely that every k in K fixes H, which is the inclusion K ≤ N_G(H). Taking K equal to the normaliser
+  proves maximality. Taking K = G gives the last equivalence.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 270
+  last: 293
+references: []
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Composition and inversion of conjugations give subgroup closure.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality tests all conjugators in the chosen ambient subgroup.
+proves: grp.cosets.normaliser-universal-property
+scope_review: reconciled

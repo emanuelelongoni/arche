@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.closure-properties]].'
 - atom: grp.solvable.closure-properties
   citation: '[[grp.homs.first-isomorphism]], [[grp.solvable.closure-properties]].'
-legacy_target: grp.solvable.products-of-solvable-groups
+proves: grp.solvable.finite-direct-product-solvability-and-length-bounds
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.solvable.closure-properties
@@ -26,3 +27,14 @@ annotations:
   - '[[grp.homs.first-isomorphism]], [[grp.solvable.closure-properties]].'
   packaging:
   - Induction on the number of factors.
+requires:
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: Project onto the last coordinate to express a product as an extension of a smaller product.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the kernel of that projection with the final group.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Bound the derived length above by iterating the extension bound and below by the derived lengths
+    of the embedded factors.

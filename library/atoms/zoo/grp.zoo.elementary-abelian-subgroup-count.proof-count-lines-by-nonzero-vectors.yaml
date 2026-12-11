@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]].'
-legacy_target: grp.zoo.elementary-abelian-subgroup-count
+proves: grp.zoo.elementary-abelian-line-count
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 annotations:
@@ -29,3 +30,7 @@ annotations:
   - '[[grp.cosets.lagrange]].'
   packaging:
   - Direct; a count of a set split into equal pieces.
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: Nonzero vectors generate order-p subgroups and each line has p−1 nonzero vectors.

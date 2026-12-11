@@ -19,7 +19,7 @@ body: |-
 
   (c) **Answer: $30$ conjugates.** $K$ is the stabiliser of $\mathcal{L}_0$, of order $168$, and through a bijection $\beta$ as in (a) it acts on $X$ as $GL_3(\mathbb{F}_2)$ acts on the points of the Fano plane. Consider the action of $K$ on the $35$ three-element subsets of $X$. The seven lines form one orbit, since $GL_3(\mathbb{F}_2)$ is transitive on lines. The other $28$ subsets are the non-collinear ones, and they form one orbit, because $GL_3(\mathbb{F}_2)$ is transitive on non-collinear ordered triples ([[grp.linear.collinear-triples]]). So the only set of seven $3$-element subsets that $K$ carries to itself is $\mathcal{L}_0$: such a set is a union of orbits, and the orbits have sizes $7$ and $28$.
 
-  Let $\sigma \in S_7$ normalise $K$. For $k \in K$, $k\sigma(\mathcal{L}_0) = \sigma(\sigma^{-1}k\sigma)(\mathcal{L}_0) = \sigma(\mathcal{L}_0)$, because $\sigma^{-1}k\sigma \in K$. So $K$ carries the set $\sigma(\mathcal{L}_0)$ of seven $3$-element subsets to itself, hence $\sigma(\mathcal{L}_0) = \mathcal{L}_0$ and $\sigma \in K$. So $N_{S_7}(K) = K$, and the number of conjugates of $K$ is $[S_7 : K] = 30$ ([[grp.cosets.normaliser]]): one for each plane structure.
+  Let $\sigma \in S_7$ normalise $K$. For $k \in K$, $k\sigma(\mathcal{L}_0) = \sigma(\sigma^{-1}k\sigma)(\mathcal{L}_0) = \sigma(\mathcal{L}_0)$, because $\sigma^{-1}k\sigma \in K$. So $K$ carries the set $\sigma(\mathcal{L}_0)$ of seven $3$-element subsets to itself, hence $\sigma(\mathcal{L}_0) = \mathcal{L}_0$ and $\sigma \in K$. So $N_{S_7}(K) = K$, and the number of conjugates of $K$ is $[S_7 : K] = 30$ ([[grp.cosets.conjugates-of-subgroup-count]]): one for each plane structure.
 
   Since every collineation is an even permutation (Exercise 10), $K \le A_7$, and the same count inside $A_7$ gives orbits of $2520/168 = 15$ plane structures: the $30$ plane structures fall into two orbits of $15$ under $A_7$, and $A_7$ has two conjugacy classes of subgroups of this kind, of $15$ subgroups each.
 source:
@@ -41,6 +41,7 @@ techniques:
     [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
     normalising $K$ must fix what $K$ alone fixes).'
 references:
+- grp.cosets.conjugates-of-subgroup-count
 - grp.actions.orbit-stabiliser-finite-count
 - grp.cosets.normaliser
 - grp.linear.collinear-triples

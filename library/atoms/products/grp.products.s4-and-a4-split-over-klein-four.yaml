@@ -1,0 +1,25 @@
+id: grp.products.s4-and-a4-split-over-klein-four
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $V$ be the normal Klein four subgroup of $S_4$ containing all three double transpositions and let $P$ fix the point $4$. Then $S_4=V\rtimes P$ and $S_4/V\cong S_3$, while $A_4=V\rtimes\langle(1\,2\,3)\rangle$ and $A_4/V\cong C_3$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 297
+  last: 309
+references:
+- grp.permutations.klein-four-in-s4
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: This specifies the subgroup V of both S4 and A4.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The products express normal-factor and complement decompositions.
+relations:
+- relation: specialises
+  target: grp.products.sn-as-semidirect
+  reason: This isolates the two decompositions and quotient identifications that use the normal Klein
+    four subgroup.

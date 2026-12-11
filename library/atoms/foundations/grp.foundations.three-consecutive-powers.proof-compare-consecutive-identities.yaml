@@ -11,7 +11,7 @@ body: |-
 
   $$(ab)^{n+1} = (ab)^n (ab) = a^n b^n a b .$$
 
-  By the law at $n + 1$ and the laws of exponents, $(ab)^{n+1} = a^{n+1} b^{n+1} = a^n a b^n b$. So $a^n b^n a b = a^n a b^n b$. Cancelling $a^n$ on the left and $b$ on the right ([[grp.foundations.cancellation]]) gives
+  By the law at $n + 1$ and the laws of exponents, $(ab)^{n+1} = a^{n+1} b^{n+1} = a^n a b^n b$. So $a^n b^n a b = a^n a b^n b$. Cancelling $a^n$ on the left and $b$ on the right ([[grp.foundations.cancellation-left]] and [[grp.foundations.cancellation-right]]) gives
 
   $$b^n a = a b^n . \qquad (1)$$
 
@@ -36,13 +36,24 @@ cited_uses:
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.three-consecutive-powers
+proves: grp.foundations.three-consecutive-powers
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
-- grp.foundations.false-two-consecutive-powers
 - grp.foundations.laws-of-exponents
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
 annotations:
   uses_note:
   - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.cancellation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Expand each next power and write b to the power n+1 as bⁿb.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Remove the initial common powers of a or b from the expanded equalities.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Remove the final b when comparing the expansion at consecutive exponents.

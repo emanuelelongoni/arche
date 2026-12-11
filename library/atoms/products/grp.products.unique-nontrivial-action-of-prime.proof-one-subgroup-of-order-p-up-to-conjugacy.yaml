@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
     [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
     [[grp.sylow.conjugacy]].'
-legacy_target: grp.products.unique-nontrivial-action-of-prime
+proves: grp.products.unique-nontrivial-action-of-prime
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -61,3 +62,29 @@ annotations:
     [[grp.sylow.conjugacy]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Force the kernel of a nontrivial homomorphism from the prime-order group to be trivial.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Choose a generator of each subgroup of order p.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Prescribe the image of the cyclic generator to get each such subgroup as an action image.
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Compare equivalence classes of actions through conjugacy of their cyclic images.
+- atom: grp.products.equivalent-actions-give-isomorphism
+  capability: apply
+  reason: Associate the same product isomorphism type to equivalent actions.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Make the order-p subgroup of a cyclic group unique if it exists.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Embed each subgroup of order p into a Sylow subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Move any chosen Sylow subgroup by conjugation so that the two small subgroups lie in the same
+    cyclic Sylow subgroup.

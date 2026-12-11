@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Under the hypothesis, $(ab)^2$ and $a^2 b^2$ are both $e$; by the square law the pair commutes.
 
-  Let $a, b \in G$. The hypothesis, applied to the three elements $ab$, $a$ and $b$, gives $(ab)^2 = e$ and $a^2 = b^2 = e$. So $abab = e = aabb$. Cancelling $a$ on the left and $b$ on the right gives $ba = ab$ ([[grp.foundations.square-law-abelian]]). As $a$ and $b$ were arbitrary, $G$ is abelian. $\blacksquare$
+  Let $a, b \in G$. The hypothesis, applied to the three elements $ab$, $a$ and $b$, gives $(ab)^2 = e$ and $a^2 = b^2 = e$. So $(ab)^2=a^2b^2$, which gives $ab=ba$ by [[grp.foundations.square-law-abelian]]. As $a$ and $b$ were arbitrary, $G$ is abelian. $\blacksquare$
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 284
@@ -17,12 +17,16 @@ cited_uses:
   citation: '[[grp.foundations.square-law-abelian]], [[grp.foundations.cancellation]].'
 - atom: grp.foundations.square-law-abelian
   citation: '[[grp.foundations.square-law-abelian]], [[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.exponent-two-abelian
+proves: grp.foundations.exponent-two-abelian
+scope_review: reconciled
 references:
-- grp.foundations.cancellation
 - grp.foundations.square-law-abelian
 annotations:
   uses_note:
   - '[[grp.foundations.square-law-abelian]], [[grp.foundations.cancellation]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.square-law-abelian
+  capability: apply
+  reason: Infer that a and b commute once the squares of ab and the two factors all equal the identity.

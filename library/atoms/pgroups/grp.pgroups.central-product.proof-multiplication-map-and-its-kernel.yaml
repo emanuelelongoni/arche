@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.pgroups.central-product
+proves: grp.pgroups.central-product-factor-properties
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.centre-of-product
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The identified subgroup of pairs lies in the centre of the external product and hence is normal.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The two factor embeddings commute and their images generate the quotient.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The internal multiplication map has the diagonal kernel and realises the external central product.

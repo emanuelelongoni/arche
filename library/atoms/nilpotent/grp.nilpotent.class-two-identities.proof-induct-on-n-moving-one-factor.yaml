@@ -31,7 +31,8 @@ source:
 cited_uses:
 - atom: grp.solvable.commutator
   citation: (C1), (C2), (C4) of [[grp.solvable.commutator]]; the hypothesis $G' \le Z(G)$.
-legacy_target: grp.nilpotent.class-two-identities
+proves: grp.nilpotent.class-two-identities
+scope_review: reconciled
 references:
 - grp.solvable.commutator
 annotations:
@@ -39,3 +40,10 @@ annotations:
   - (C1), (C2), (C4) of [[grp.solvable.commutator]]; the hypothesis $G' \le Z(G)$.
   packaging:
   - Direct for part 1; induction on $n$ for $n \ge 0$ in parts 2 and 3, then inversion for $n < 0$.
+requires:
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: The derived subgroup is central when the nilpotency class is at most two.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Repeated multiplication and inversion give the positive and negative integer power identities.

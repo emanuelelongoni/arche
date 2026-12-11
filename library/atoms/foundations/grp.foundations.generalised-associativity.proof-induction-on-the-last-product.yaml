@@ -25,7 +25,8 @@ source:
 cited_uses:
 - atom: grp.foundations.semigroup
   citation: '[[grp.foundations.semigroup]] (the associative law, once in each step of the lemma).'
-legacy_target: grp.foundations.generalised-associativity
+proves: grp.foundations.generalised-associativity
+scope_review: reconciled
 references:
 - grp.foundations.semigroup
 annotations:
@@ -36,3 +37,7 @@ annotations:
     each bracketing equals one fixed bracketing, is equivalent to "any two bracketings agree", since $L(a_1,
     \dots, a_n)$ is itself a bracketing. It is not stronger; what the choice of a fixed bracketing gives
     the induction is a definite value for each half, which the lemma then joins.'
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: Reassociate the last factor in the induction that joins two left-normed products.

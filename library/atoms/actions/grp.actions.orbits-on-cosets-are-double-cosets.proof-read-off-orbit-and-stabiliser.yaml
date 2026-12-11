@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.orbits-on-cosets-are-double-cosets
+proves: grp.actions.orbits-on-cosets-are-double-cosets
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.orbit-stabiliser-index
@@ -45,3 +46,22 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Restrict the action to H and intersect the ambient stabiliser with H.
+- atom: grp.cosets.cosets-characterised
+  capability: apply
+  reason: Recover each orbit from its union because two intersecting left cosets coincide.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Compute the number of constituent cosets by the index of their stabiliser in H.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Each K-coset in the orbit contributes |K| elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Compute the stabiliser index in finite H by dividing its order by the stabiliser order.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Partition the full coset space so summing the orbit indices gives the index of K.

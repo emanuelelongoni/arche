@@ -1,0 +1,19 @@
+id: grp.cosets.product-set-basic-identities
+kind: statement
+cluster: cosets
+status: draft
+body: For subsets S,T,U of a group, (ST)U = S(TU) and (ST)⁻¹ = T⁻¹S⁻¹. For every subgroup H, HH = H and
+  H⁻¹ = H.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 98
+  last: 106
+references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Defines products and inverses of subsets.
+relations:
+- relation: specialises
+  target: grp.cosets.set-product-laws
+  reason: These are the associativity, inverse-of-product and subgroup identities from the larger list.

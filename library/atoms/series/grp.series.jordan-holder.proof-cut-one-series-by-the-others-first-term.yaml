@@ -34,7 +34,8 @@ cited_uses:
     law), [[grp.series.equivalence-ignores-trivial-factors]] (part 1, deleting repeated terms), [[grp.series.refinement]]
     (the definition of equivalence). That $G/N$ is simple comes from $T$ being a composition series; the
     proof does not need the name "maximal normal subgroup".'
-legacy_target: grp.series.jordan-holder
+proves: grp.series.jordan-holder
+scope_review: reconciled
 references:
 - grp.series.equivalence-ignores-trivial-factors
 - grp.series.refinement
@@ -47,3 +48,15 @@ annotations:
     proof does not need the name "maximal normal subgroup".'
   packaging:
   - Strong induction on the length of $S$, as in Proof B.
+requires:
+- atom: x.grp.series.composition-series.13.solution
+  capability: apply
+  reason: Split the factors of the first series into the two induced composition series on the normal subgroup
+    and its quotient.
+- atom: grp.homs.simple-group
+  capability: interpret
+  reason: Use simplicity of the quotient by the other first term to ensure its induced series has just one
+    nontrivial factor.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Extend the inductive match of factors inside the normal subgroup by the single factor outside it.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.series.order-from-factors
+proves: grp.series.order-from-factors
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.quotient-group
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
   packaging:
   - Induction on the number of steps $n$.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Extend the product of indices by one inclusion and track when the two factors remain finite.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identify the order of each quotient factor with the corresponding index.

@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.pgroups.extraspecial-symplectic-form
   citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
     [[grp.homs.correspondence]].'
-legacy_target: grp.pgroups.extraspecial-classes
+proves: grp.pgroups.extraspecial-classes
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.homs.first-isomorphism
@@ -45,3 +46,16 @@ annotations:
     [[grp.homs.correspondence]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Taking a commutator with a fixed element is a homomorphism whose kernel is the centraliser.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A nontrivial commutator homomorphism to a group of order p gives a centraliser of index p.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The nondegenerate alternating form describes centralisers of subgroups by orthogonal complements.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups containing the centre correspond to subspaces of the central quotient.

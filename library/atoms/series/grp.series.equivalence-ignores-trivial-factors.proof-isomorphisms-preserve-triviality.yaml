@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
-legacy_target: grp.series.equivalence-ignores-trivial-factors
+proves: grp.series.equivalence-ignores-trivial-factors
+scope_review: reconciled
 references:
 - grp.series.refinement
 - grp.series.subnormal-subgroup
@@ -32,3 +33,11 @@ annotations:
   - '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Use adjacent normality and equality of consecutive terms to identify the factors that survive compression
+    of repeated blocks.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Restrict the matching of factors to nontrivial positions or extend it by a bijection of trivial positions.

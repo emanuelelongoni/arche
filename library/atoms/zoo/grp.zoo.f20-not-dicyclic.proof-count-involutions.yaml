@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
 - atom: grp.zoo.f20-data-sheet
   citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
-legacy_target: grp.zoo.f20-not-dicyclic
+proves: grp.zoo.f20-dic5-involutions-distinguish
+scope_review: reconciled
 references:
 - grp.zoo.dicn-small-and-odd-cases
 - grp.zoo.f20-data-sheet
@@ -27,3 +28,10 @@ annotations:
   - '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
   packaging:
   - Contradiction, by an invariant.
+requires:
+- atom: grp.zoo.f20-data-sheet
+  capability: apply
+  reason: The five affine maps with multiplier minus one are all the involutions.
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: The cyclic and complementary generator relations determine the orders of the dicyclic elements.

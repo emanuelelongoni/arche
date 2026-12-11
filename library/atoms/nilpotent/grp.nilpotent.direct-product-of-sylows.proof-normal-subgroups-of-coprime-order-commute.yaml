@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.products.normal-trivial-intersection-commute
   citation: '[[grp.cosets.lagrange]], [[grp.products.normal-trivial-intersection-commute]], [[grp.cosets.normal-intersection-and-product]],
     [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.nilpotent.direct-product-of-sylows
+proves: grp.nilpotent.direct-product-of-sylows
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.normal-intersection-and-product
@@ -51,3 +52,18 @@ annotations:
     [[grp.cosets.product-formula]], [[grp.products.internal-product-of-many]].'
   packaging:
   - Direct; an induction on the number of primes, then a count.
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Distinct normal Sylow subgroups intersect trivially and therefore centralise each other.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Each partial product of normal Sylow subgroups is a normal subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of each partial product is the product of its factor orders because the next factor
+    has coprime order.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The commuting factors generate the group with trivial intersection at each stage, giving an
+    internal direct product.

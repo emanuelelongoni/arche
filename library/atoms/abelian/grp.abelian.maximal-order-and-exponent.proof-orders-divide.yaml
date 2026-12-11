@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.maximal-order-and-exponent
+proves: grp.abelian.maximal-order-and-exponent
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-of-element
@@ -34,3 +35,16 @@ annotations:
   - '[[grp.foundations.order-of-element]]; for statement 3, [[grp.cosets.lagrange]].'
   packaging:
   - Direct, statement by statement; statements 2 and 4 are proved as cycles of implications.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An element with finite order is killed by exactly the multiples of that order.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The cyclic subgroup on g has as many elements as the order of g.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of each cyclic subgroup divides the order of the finite group.
+- atom: grp.abelian.exponent-of-a-group
+  capability: apply
+  reason: The least positive common exponent is the least common multiple of the element orders.

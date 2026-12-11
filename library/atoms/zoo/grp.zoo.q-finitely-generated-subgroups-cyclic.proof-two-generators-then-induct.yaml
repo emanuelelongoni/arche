@@ -21,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.foundations.generated-subgroup
   citation: Bézout's identity; [[grp.foundations.generated-subgroup]].
-legacy_target: grp.zoo.q-finitely-generated-subgroups-cyclic
+proves: grp.zoo.q-finitely-generated-cyclic-by-pairwise-gcd
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.zoo.q-finitely-generated-subgroups-cyclic
@@ -30,3 +31,7 @@ annotations:
   - Bézout's identity; [[grp.foundations.generated-subgroup]].
   packaging:
   - Induction on the number of generators.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Combining the first generators into a single generator reduces the induction step to two rationals.

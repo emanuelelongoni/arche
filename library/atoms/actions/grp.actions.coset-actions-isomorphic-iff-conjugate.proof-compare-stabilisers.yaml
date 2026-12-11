@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.cosets.coset
   citation: '[[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]], [[grp.actions.transitive-is-coset-action]],
     [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
-legacy_target: grp.actions.coset-actions-isomorphic-iff-conjugate
+proves: grp.actions.coset-actions-isomorphic-iff-conjugate
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.stabilisers-conjugate
@@ -47,3 +48,23 @@ annotations:
     [[grp.actions.stabilisers-conjugate]], [[grp.cosets.coset]].'
   packaging:
   - Direct; part 1 is two implications.
+requires:
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Preserve the stabiliser under a coset-space isomorphism and use that action isomorphism is an
+    equivalence relation.
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Identify the stabilisers of the base coset and its image.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Verify that the proposed conjugation-induced map is well defined.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Represent an arbitrary transitive action by the cosets of a point stabiliser.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Compare stabilisers at other points in the same orbits.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Match the number of points of a coset action with its subgroup index.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.centre-index-at-least-p-squared
+proves: grp.pgroups.centre-index-at-least-p-squared
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.lagrange
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: An element outside the centre belongs to its centraliser, which contains the centre and misses
+    an element failing to commute with it.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index factors through the centraliser into two nontrivial powers of p.

@@ -15,7 +15,7 @@ body: |-
 
   Let $K = G_S = \lbrace g \in G : gS = S \rbrace$. By [[grp.actions.orbit-stabiliser-finite-count]], $p^k m = |G| = |G \cdot S| \cdot |K|$. The exponent of $p$ in the factorisation of the right side is the sum of its exponents in the two factors, and it is $0$ in $|G \cdot S|$; so $p^k$ divides $|K|$. On the other hand $|K|$ divides $|S| = p^k$, by statement 3 of [[grp.actions.stabiliser-of-subset-under-translation]]. Hence $|K| = p^k \ge p \ge 2$.
 
-  Choose $g \in K$ with $g \ne e$. Its order divides $|K| = p^k$ by Lagrange's theorem, so $|g| = p^j$ with $1 \le j \le k$. By [[grp.foundations.order-of-power]], $g^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p^j / p^{j-1} = p$. $\blacksquare$
+  Choose $g \in K$ with $g \ne e$. Its order divides $|K| = p^k$ by Lagrange's theorem, so $|g| = p^j$ with $1 \le j \le k$. By [[grp.foundations.order-of-power]], $g^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) =p^j/p^{j-1}=p$. That element generates a subgroup of order $p$. $\blacksquare$
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 242
@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
     [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.actions.cauchy
+proves: grp.actions.cauchy
+scope_review: reconciled
 references:
 - grp.actions.action-on-subsets
 - grp.actions.lucas-congruence
@@ -70,3 +71,28 @@ relations:
   target: grp.actions.lucas-congruence
   reason: The number of subsets of size p^k of a group of order p^k m is congruent to m modulo p, so some
     orbit under translation has size prime to p.
+requires:
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Restrict left translation to the subsets of size the full power of p in the group order.
+- atom: grp.actions.lucas-congruence
+  capability: apply
+  reason: Show that the number of such subsets is prime to p.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Find an orbit of size prime to p because their sum is prime to p.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Force the full prime power to divide the stabiliser order.
+- atom: grp.actions.translation-stabiliser-size-divides-subset-size
+  capability: apply
+  reason: Make that stabiliser order divide the subset size, so it equals the full prime power.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Make the order of a chosen nonidentity element of the stabiliser a power of p.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Take a power of that element of order p.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Give its generated subgroup order p.

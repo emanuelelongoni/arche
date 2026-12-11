@@ -13,7 +13,7 @@ body: |-
 
   *Part 1.* Let $|g| = n$. By $(\ast)$ and the criterion of [[grp.foundations.order-of-element]], $g^i = g^j$ if and only if $n$ divides $i - j$. Two of the integers $0, 1, \dots, n-1$ differ by a number strictly between $-n$ and $n$, which is a multiple of $n$ only if it is $0$; so $e, g, \dots, g^{n-1}$ are $n$ different elements. If $k = qn + r$ with $0 \le r < n$, then $n$ divides $k - r$, so $g^k = g^r$. So these $n$ elements are all the powers of $g$.
 
-  *Part 2.* Let $|g|$ be infinite. By $(\ast)$ and the criterion, $g^i = g^j$ forces $i - j = 0$. $\blacksquare$
+  *Part 2.* Let $|g|$ be infinite. By $(\ast)$ and the criterion, $g^i = g^j$ forces $i - j = 0$. Thus the number of powers is $|g|$ in both cases. $\blacksquare$
 source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 168
@@ -21,11 +21,20 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`.'
-legacy_target: grp.foundations.distinct-powers
+proves: grp.foundations.distinct-powers
+scope_review: reconciled
 references:
+- grp.foundations.laws-of-exponents
 - grp.foundations.order-of-element
 annotations:
   uses_note:
   - '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiply by the inverse of one power to turn equality of powers into an exponent equation.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Use the exponent criterion to decide when the difference exponent yields the identity.

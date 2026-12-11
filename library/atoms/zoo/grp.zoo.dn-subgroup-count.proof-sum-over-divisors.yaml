@@ -18,7 +18,8 @@ source:
 cited_uses:
 - atom: grp.zoo.dn-subgroups
   citation: '[[grp.zoo.dn-subgroups]].'
-legacy_target: grp.zoo.dn-subgroup-count
+proves: grp.zoo.dn-subgroup-count
+scope_review: reconciled
 references:
 - grp.zoo.dn-subgroups
 annotations:
@@ -26,3 +27,7 @@ annotations:
   - '[[grp.zoo.dn-subgroups]].'
   packaging:
   - Direct count.
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: Provides the divisor-indexed list to sum.

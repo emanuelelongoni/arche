@@ -53,7 +53,8 @@ cited_uses:
 - atom: grp.series.refinement
   citation: '[[grp.homs.butterfly]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.dedekind-law]],
     [[grp.series.refinement]], [[grp.series.perspective-factors]].'
-legacy_target: grp.series.butterfly-grid
+proves: grp.series.butterfly-grid
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-is-subgroup
@@ -66,3 +67,24 @@ annotations:
     [[grp.series.perspective-factors]].'
   packaging:
   - Direct, one cell at a time.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Read the two adjacent normal inclusions in each cell as the two given normal inclusions required
+    by the butterfly.
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Identify all the products in each cell as subgroups and certify the normality of each denominator.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: Match each pair of cell factors with the common body quotient.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Compute the intersection of one wing denominator with the body subgroup to verify perspectivity.
+- atom: grp.series.perspective-factors
+  capability: apply
+  reason: Use the product and intersection identities to identify each wing factor as perspective to the common
+    body factor.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Verify the positions of the original terms in the two listed grids.

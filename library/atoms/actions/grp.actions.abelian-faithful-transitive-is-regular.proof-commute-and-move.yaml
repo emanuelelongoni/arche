@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
 - atom: grp.actions.regular-criteria
   citation: '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
-legacy_target: grp.actions.abelian-faithful-transitive-is-regular
+proves: grp.actions.abelian-faithful-transitive-is-regular
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.regular-criteria
@@ -30,3 +31,16 @@ annotations:
   - '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the action law to move a point by a product in either order.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commute the element fixing the first point past the element moving that point elsewhere.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use faithfulness to make an element fixing every point equal to the identity.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Obtain equality of the group and acted-on set sizes in the finite case.

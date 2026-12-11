@@ -38,7 +38,8 @@ cited_uses:
   citation: '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
 - atom: grp.actions.eg-cube-rotations
   citation: '[[grp.actions.eg-cube-rotations]], [[grp.actions.colouring-count]].'
-legacy_target: grp.actions.cube-colourings
+proves: grp.actions.cube-colourings
+scope_review: reconciled
 references:
 - grp.actions.colouring-count
 - grp.actions.eg-cube-rotations
@@ -48,3 +49,11 @@ annotations:
   packaging:
   - 'Direct: $24$ rotations are found, shown to be all of the group by counting, and sorted into five
     kinds.'
+requires:
+- atom: grp.actions.eg-cube-rotations
+  capability: apply
+  reason: Identify the cube’s signed-coordinate rotations and their action on vertices, face centres and
+    edge midpoints.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: Average the monomials with exponents given by the verified cycle counts on each set of features.

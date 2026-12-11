@@ -1,0 +1,19 @@
+id: grp.abelian.prime-product-torsion-nonsummand
+kind: statement
+cluster: abelian
+status: draft
+body: For $P=\prod_{p\text{ prime}} \mathbb{Z}/p\mathbb{Z}$, the torsion subgroup of $P$ is not a direct
+  summand of $P$. Equivalently, no homomorphism from $P$ to its torsion subgroup restricts to its identity.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 179
+  last: 189
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.torsion-need-not-split
+  reason: The nonsplitting claim concerns the torsion subgroup of the product over all primes.
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The torsion subgroup consists of the elements killed by some positive integer.

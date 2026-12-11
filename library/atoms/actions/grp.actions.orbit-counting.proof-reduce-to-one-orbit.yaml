@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser]].'
 - atom: grp.actions.orbit-stabiliser-finite-count
   citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
-legacy_target: grp.actions.orbit-counting
+proves: grp.actions.orbit-counting
+scope_review: reconciled
 references:
 - grp.actions.decomposition-into-transitive-actions
 - grp.actions.orbit-stabiliser-finite-count
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: reduction to the transitive case, which is a count in two ways.'
+requires:
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Restrict the original action to each orbit and separate each fixing count there.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Compute equal stabiliser orders inside each transitive orbit.

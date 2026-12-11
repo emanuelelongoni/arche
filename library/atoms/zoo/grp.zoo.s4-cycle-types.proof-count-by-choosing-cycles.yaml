@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]],
     [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
-legacy_target: grp.zoo.s4-cycle-types
+proves: grp.zoo.s4-cycle-types
+scope_review: reconciled
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.cycle-as-transpositions
@@ -53,3 +54,10 @@ annotations:
     [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.sign]].'
   packaging:
   - 'Direct: a case split on the five cycle types, each counted by successive choices.'
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Disjoint cycles enumerate the types and give their orders.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Each type gives a single conjugacy class.

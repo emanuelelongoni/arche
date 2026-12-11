@@ -23,25 +23,38 @@ source:
 cited_uses:
 - atom: grp.actions.action
   citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
-    and, through it, [[grp.actions.orbit-stabiliser]].'
-- atom: grp.actions.orbit-stabiliser
-  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
-    and, through it, [[grp.actions.orbit-stabiliser]].'
-- atom: grp.actions.stabilisers-conjugate
-  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
-    and, through it, [[grp.actions.orbit-stabiliser]].'
+    and, through it, [[grp.actions.transitive-orbit-stabiliser]].'
 - atom: grp.actions.transitive-orbit-stabiliser
   citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
-    and, through it, [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.actions.regular-criteria
+    and, through it, [[grp.actions.transitive-orbit-stabiliser]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.transitive-orbit-stabiliser]].'
+proves: grp.actions.regular-criteria
+scope_review: reconciled
 references:
 - grp.actions.action
-- grp.actions.orbit-stabiliser
-- grp.actions.stabilisers-conjugate
 - grp.actions.transitive-orbit-stabiliser
+- grp.actions.stabilisers-conjugate
 annotations:
   uses_note:
   - '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
-    and, through it, [[grp.actions.orbit-stabiliser]].'
+    and, through it, [[grp.actions.transitive-orbit-stabiliser]].'
   packaging:
   - Direct; part 2 is a cycle of implications.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Apply h inverse to the equality of the two images of x.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Identify freeness with all point stabilisers being trivial.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Extend triviality of a stabiliser to every point in its transitive orbit.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Use the finite size formula to compare the size of X and the group size.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Combine freeness with transitivity to recognise regularity.

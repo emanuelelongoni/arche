@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.solvable.commutator
   citation: '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutators-of-series-terms]],
     [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.nilpotent.lower-factors-from-generators
+proves: grp.nilpotent.lower-factors-from-generators
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.nilpotent.commutators-of-series-terms
@@ -51,3 +52,16 @@ annotations:
   - 'Direct for part 1; induction on $i$ for part 2. Techniques: [[tech.expand-a-commutator-of-products]],
     [[tech.check-on-generators]]. No second proof is given; the writer knows none that does not pass through
     the same multiplicativity.'
+requires:
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: The lower factors are central in the appropriate quotient, and their commutators give the next
+    lower factor.
+- atom: grp.nilpotent.commutators-of-series-terms
+  capability: apply
+  reason: The stronger commutator estimate makes changing representatives leave the induced bilinear commutator
+    unchanged.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Multilinearity and generation of the preceding factors reduce the spanning set to iterated brackets
+    of the original generators.

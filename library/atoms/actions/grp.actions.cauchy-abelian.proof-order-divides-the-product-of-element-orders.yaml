@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.actions.cauchy-abelian
+proves: grp.actions.cauchy-abelian
+scope_review: reconciled
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -41,3 +42,16 @@ annotations:
     [[grp.foundations.order-of-power]].'
   packaging:
   - Direct, with an induction on the number of factors.
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify each cyclic subgroup’s order with the order of its chosen element.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Use that commuting subgroup factors form a subgroup under their product.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Make each successive subgroup product’s order divide the product of the two subgroup orders.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Take an order-p power of an element whose order is divisible by p.

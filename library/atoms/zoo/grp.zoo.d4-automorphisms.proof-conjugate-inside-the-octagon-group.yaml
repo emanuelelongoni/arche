@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.zoo.dn
   citation: '[[grp.zoo.dn]], [[grp.zoo.d4-recognition]], [[grp.cosets.index-two-normal]], [[grp.homs.first-isomorphism]],
     and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
-legacy_target: grp.zoo.d4-automorphisms
+proves: grp.zoo.square-automorphism-group-dihedral
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.homs.first-isomorphism
@@ -47,3 +48,10 @@ annotations:
     and the upper bound from [[grp.zoo.d4-automorphisms.proof-count-generator-images]].'
   packaging:
   - 'Direct: a homomorphism whose image is counted.'
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identifies the image of octagon conjugation by its kernel.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: Recognises the resulting order-eight automorphism group.

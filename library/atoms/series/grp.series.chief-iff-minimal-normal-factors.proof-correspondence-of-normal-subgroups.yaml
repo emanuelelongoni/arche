@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.series.special-cases-of-operators]].'
 - atom: grp.series.special-cases-of-operators
   citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.series.special-cases-of-operators]].'
-legacy_target: grp.series.chief-iff-minimal-normal-factors
+proves: grp.series.chief-iff-minimal-normal-factors
+scope_review: reconciled
 references:
 - grp.homs.correspondence
 - grp.series.refinement
@@ -37,3 +38,16 @@ annotations:
   packaging:
   - Direct; each equivalence is proved through the contrapositive of both directions or by unwinding definitions.
     The move in part 1 is [[tech.lift-from-a-quotient]].
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Match normal subgroups above K with normal subgroups of the quotient and preserve strict inclusion.
+- atom: grp.series.chief-series
+  capability: interpret
+  reason: Read the absence of an intermediate ambient normal subgroup as the chief factor condition.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Identify a proper normal refinement with an insertion between consecutive terms.
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: Identify the chains with no ambient normal insertion as composition series for the conjugation operators.

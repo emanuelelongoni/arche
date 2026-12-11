@@ -1,0 +1,25 @@
+id: grp.series.finite-group-fitting-direct-decomposition
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (the finite direct product conclusion of Fitting's lemma).** If $G$ is finite and $f$ is a normal endomorphism of $G$, the images of its powers eventually stabilise. For any $n\ge0$ such that $\operatorname{im}f^n=\operatorname{im}f^{n+1}$, the group $G$ is the internal direct product $\operatorname{im}f^n\times\ker f^n$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 181
+  last: 185
+references: []
+relations:
+- relation: specialises
+  target: grp.series.fitting-lemma
+  reason: Isolates the finite direct product assertion in Part 1.
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: interpret
+  reason: Read the map as an endomorphism commuting with inner automorphisms.
+- atom: grp.homs.homomorphism
+  capability: interpret
+  reason: Identify the image and kernel of the chosen iterate.
+- atom: grp.products.internal-direct-product
+  capability: interpret
+  reason: Read the stable image and its corresponding kernel as subgroups giving an internal direct product.

@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.order-of-cyclic-group
   citation: '[[grp.foundations.order-of-cyclic-group]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.order-of-element-divides
+proves: grp.cosets.order-of-element-divides
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.order-divides-group-order
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.foundations.order-of-cyclic-group]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identifies the cyclic subgroup size with the element order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Makes that subgroup size divide the ambient order.

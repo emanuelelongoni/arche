@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
 - atom: grp.foundations.totient-sum
   citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
-legacy_target: grp.foundations.cyclic-by-order-counts
+proves: grp.foundations.cyclic-by-order-counts
+scope_review: reconciled
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-cyclic-group
@@ -38,3 +39,16 @@ annotations:
   packaging:
   - 'Direct. The technique is [[tech.squeeze-a-sum]]: termwise inequalities between two sums with equal
     totals are all equalities.'
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Partition a finite group’s elements by the divisors of its order.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Identify the total of the termwise upper bounds with the group’s size.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Use that the count of integers coprime to n is positive.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Use the element with order equal to the group order to generate the group.

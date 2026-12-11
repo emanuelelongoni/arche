@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.centre-nontrivial]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.minimal-normal-order-p
+proves: grp.pgroups.minimal-normal-order-p
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.subgroups-of-cyclic
@@ -43,3 +44,16 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Direct, in three parts.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: Every nontrivial normal subgroup has a nontrivial intersection with the centre.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Taking a power of a nontrivial central element gives a central element of order p.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of prime order has no proper nontrivial subgroup.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic centre contains a unique subgroup of order p.

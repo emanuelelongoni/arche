@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
 - atom: grp.products.left-and-right-translations
   citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
-legacy_target: grp.products.holomorph-of-complete-group
+proves: grp.products.holomorph-of-complete-group
+scope_review: reconciled
 references:
 - grp.products.holomorph-as-normaliser
 - grp.products.internal-direct-product
@@ -33,3 +34,17 @@ annotations:
   - '[[grp.products.holomorph-as-normaliser]], [[grp.products.left-and-right-translations]], [[grp.products.internal-direct-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Identify both the permutation representation and the translation–automorphism product.
+- atom: grp.products.left-and-right-translations
+  capability: apply
+  reason: Use that all automorphisms are inner for surjectivity and centrelessness to eliminate the diagonal
+    kernel.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Carry the coordinate-factor decomposition across the established isomorphism.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Compose with the inverse holomorph representation to get the second explicit isomorphism.

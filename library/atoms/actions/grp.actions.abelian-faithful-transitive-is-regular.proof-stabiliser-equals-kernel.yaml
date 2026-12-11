@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.actions.transitive-orbit-stabiliser
   citation: '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
     [[grp.actions.regular-criteria]].'
-legacy_target: grp.actions.abelian-faithful-transitive-is-regular
+proves: grp.actions.abelian-faithful-transitive-is-regular
+scope_review: reconciled
 references:
 - grp.actions.kernel-is-intersection-of-stabilisers
 - grp.actions.regular-criteria
@@ -37,3 +38,19 @@ annotations:
     [[grp.actions.regular-criteria]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Express the kernel as the intersection of all point stabilisers.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Identify all stabilisers as conjugates of the chosen one.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Use commutativity to simplify conjugation to the identity on the stabiliser.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use faithfulness to conclude that the action kernel is trivial.
+- atom: grp.actions.regular-criteria
+  capability: apply
+  reason: Infer regularity from one trivial stabiliser and obtain the finite size equality.

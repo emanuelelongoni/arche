@@ -1,0 +1,23 @@
+id: grp.solvable.triangular-matrices-derived-length-at-most-size
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (linear bound for the derived length of the triangular group).** For a field $F$ and $n\ge 1$, the invertible upper triangular matrices form a solvable subgroup $B_n(F)$ of $GL_n(F)$ of derived length at most $n$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 118
+  last: 120
+references: []
+relations:
+- relation: specialises
+  target: grp.solvable.triangular-matrices-solvable
+  reason: Retains the group and solvability claims with the bound established by removing the last row and
+    column.
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: interpret
+  reason: Recognise the invertible upper triangular matrices and the notation for their ambient linear group.
+- atom: grp.solvable.derived-series
+  capability: interpret
+  reason: Read the derived length bound.

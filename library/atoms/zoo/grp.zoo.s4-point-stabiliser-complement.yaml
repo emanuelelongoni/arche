@@ -1,0 +1,20 @@
+id: grp.zoo.s4-point-stabiliser-complement
+kind: statement
+cluster: zoo
+status: draft
+body: Let V consist of the identity and the three double transpositions in S₄. Each point stabiliser is
+  a complement to V, and the natural map from the stabiliser to S₄/V is an isomorphism. In particular
+  S₄/V is isomorphic to S₃.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 201
+  last: 207
+references: []
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The projection is restricted to permutations fixing one of the four points.
+relations:
+- relation: specialises
+  target: grp.zoo.s4-quotient-by-v4
+  reason: The projection is restricted to permutations fixing one of the four points.

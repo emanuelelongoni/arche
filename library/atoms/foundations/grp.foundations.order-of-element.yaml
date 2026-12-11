@@ -3,11 +3,11 @@ kind: definition
 cluster: foundations
 status: draft
 body: |-
-  **Definition and proposition (order of an element).** Let $g \in G$. An integer $k$ with $g^k = e$ is an *exponent* of $g$; the integer $0$ is always one. If $g$ has a positive exponent, the *order* of $g$, written $|g|$, is the least positive exponent of $g$. If $g$ has no positive exponent, $g$ has *infinite order*, written $|g| = \infty$.
+  **Definition (order of an element).** Let $g \in G$. An integer $k$ with $g^k = e$ is an *exponent* of $g$; the integer $0$ is always one. If $g$ has a positive exponent, the *order* of $g$, written $|g|$, is the least positive exponent of $g$. If $g$ has no positive exponent, $g$ has *infinite order*, written $|g| = \infty$.
 
   The word is used here for one element. The *exponent of a group*, which appears in the "Where else" notes of Exercises 13 and 14, is a different notion: the least positive integer $m$ with $x^m = e$ for every $x$ in the group, when there is one. Throughout this lesson, "exponent" without "of a group" means an exponent of one element. The bars $|\cdot|$ are used only for the order of an element and the number of elements of a set; absolute values and moduli of numbers are written in words.
 
-  *Criterion.* If $|g| = n$ is finite, then for every integer $k$
+  *Exponent divisibility criterion ([[grp.foundations.exponent-divisibility-criterion]]).* If $|g| = n$ is finite, then for every integer $k$
 
   $$g^k = e \iff n \text{ divides } k .$$
 
@@ -16,7 +16,8 @@ source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 92
   last: 102
-references: []
+references:
+- grp.foundations.exponent-divisibility-criterion
 relations:
 - relation: uses
   target: grp.foundations.powers-in-a-monoid

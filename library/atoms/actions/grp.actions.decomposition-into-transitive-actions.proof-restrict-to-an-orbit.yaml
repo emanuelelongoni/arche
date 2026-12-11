@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
 - atom: grp.actions.orbits-partition
   citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.decomposition-into-transitive-actions
+proves: grp.actions.decomposition-into-transitive-actions
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbit
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Restrict the action laws to each orbit and verify them componentwise in the disjoint-union converse.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Use that each point belongs to exactly one orbit.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Recognise the restricted actions as transitive because any two points in one orbit are connected
+    by a group element.

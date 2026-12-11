@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
-legacy_target: grp.actions.prime-power-order-by-elements
+proves: grp.actions.prime-power-order-by-elements
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -28,3 +29,10 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
   packaging:
   - Two directions, each direct.
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Show that every order in a finite p-group is a divisor of a power of p.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of each prime order dividing the finite group order.

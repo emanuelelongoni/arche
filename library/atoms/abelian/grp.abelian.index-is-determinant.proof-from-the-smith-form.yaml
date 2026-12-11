@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.abelian.smith-normal-form-unique
   citation: '[[grp.abelian.smith-normal-form]], [[grp.abelian.smith-normal-form-unique]], [[grp.abelian.quotient-from-the-diagonal]],
     and that the determinant is multiplicative.'
-legacy_target: grp.abelian.index-is-determinant
+proves: grp.abelian.index-is-determinant
+scope_review: reconciled
 references:
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form
@@ -37,3 +38,15 @@ annotations:
     and that the determinant is multiplicative.'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: The form gives a diagonal with as many nonzero entries as the rational rank.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The quotient is infinite precisely when a free coordinate survives, and otherwise its size is
+    the product of the diagonal entries.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The product of all the nonzero diagonal entries at full column rank equals the gcd of the maximal
+    minors.

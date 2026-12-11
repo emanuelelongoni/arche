@@ -30,7 +30,8 @@ cited_uses:
   citation: '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.series.splicing-series
+proves: grp.series.splicing-series
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.correspondence
@@ -40,3 +41,24 @@ annotations:
   - '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Read the two chains as adjacent normal inclusions and test whether every resulting term is normal
+    in the whole group.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Match each term above N with its quotient and recover it as the inverse image of that quotient subgroup.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Use surjectivity of the projections and the identity coset as kernel to compute each lifted step.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify each factor above N with the corresponding factor in the quotient series.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Deduce normality of lifted terms from their presentation as kernels, both locally and in the whole
+    group.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Carry normality to the images under the restricted projection when reversing the construction.

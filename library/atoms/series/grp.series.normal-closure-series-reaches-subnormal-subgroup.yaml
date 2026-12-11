@@ -1,0 +1,22 @@
+id: grp.series.normal-closure-series-reaches-subnormal-subgroup
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Proposition (a subnormal subgroup is reached by the normal closure series).** Let $H\le G$. Put $N_0=G$ and let $N_{i+1}$ be the normal closure of $H$ in $N_i$. If there is a chain $H=H_d\trianglelefteq H_{d-1}\trianglelefteq\cdots\trianglelefteq H_0=G$, then $N_d=H$.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 143
+  last: 152
+references: []
+relations:
+- relation: specialises
+  target: grp.series.normal-closure-series
+  reason: Isolates the implication from a subnormal chain of length d to equality in the d-th normal closure step.
+requires:
+- atom: grp.cosets.normal-closure
+  capability: interpret
+  reason: Read each step as the normal closure of H in the previous subgroup.
+- atom: grp.series.subnormal-subgroup
+  capability: interpret
+  reason: Distinguish the relative normality at each step from normality in G.

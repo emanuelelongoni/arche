@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: (R), [[grp.abelian.character]], [[grp.abelian.character-extension]] (part 3 only), [[grp.homs.homomorphism]],
     [[grp.cosets.lagrange]].
-legacy_target: grp.abelian.orthogonality-relations
+proves: grp.abelian.orthogonality-relations
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.abelian.character-extension
@@ -43,3 +44,19 @@ annotations:
     [[grp.cosets.lagrange]].
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: Complex conjugation of a character value equals its inverse.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: The dual has the same number of elements as G, making the character table square.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every element of the image of a character is killed by the image order.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Counting the source sum by fibres gives equal multiplicities for all elements of the image.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The image of order m consists of all m-th roots of unity, whose values form a geometric series.

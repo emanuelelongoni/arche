@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-element]], [[grp.foundations.pairwise-coprime-orders-product]],
     [[grp.foundations.coprime-factorisation]]; Bézout''s identity and the fact that pairwise coprime divisors
     multiply.'
-legacy_target: grp.foundations.primary-factorisation-of-element
+proves: grp.foundations.primary-factorisation-of-element
+scope_review: reconciled
 references:
 - grp.foundations.coprime-factorisation
 - grp.foundations.order-of-element
@@ -55,3 +56,20 @@ annotations:
   - Existence direct; uniqueness by induction on the number $r$ of factors. Splitting an element into
     its parts of prime power order is the move of [[tech.argue-one-prime-at-a-time]], made on one element
     instead of on a whole abelian group.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Add the proposed exponents when multiplying powers and identify an exponent congruent to one
+    with the original element.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Convert divisibility of the sum of exponents minus one into an identity power.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Read the order of each proposed factor from its exponent’s gcd with N.
+- atom: grp.foundations.pairwise-coprime-orders-product
+  capability: apply
+  reason: Compute the order of the product of all but the first factor.
+- atom: grp.foundations.coprime-factorisation-exists-unique
+  capability: apply
+  reason: Identify the first factor and the product of the remaining factors in any competing decomposition.

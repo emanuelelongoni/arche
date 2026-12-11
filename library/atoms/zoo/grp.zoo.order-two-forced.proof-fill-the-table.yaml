@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
 - atom: grp.zoo.zn-is-a-group
   citation: '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
-legacy_target: grp.zoo.order-two-forced
+proves: grp.zoo.order-two-forced
+scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.zoo.zn-is-a-group
@@ -28,3 +29,7 @@ annotations:
   - '[[grp.foundations.group]], [[grp.zoo.zn-is-a-group]].'
   packaging:
   - Contradiction for $a^2 \ne a$; direct for the rest.
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Rules out the nonidentity element as its own square.

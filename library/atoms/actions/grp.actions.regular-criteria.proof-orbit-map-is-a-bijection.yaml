@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.actions.transporter-is-coset
   citation: '[[grp.actions.transporter-is-coset]] and the definition of an orbit; not [[grp.actions.stabilisers-conjugate]],
     not the orbit–stabiliser count and not Lagrange''s theorem.'
-legacy_target: grp.actions.regular-criteria
+proves: grp.actions.regular-criteria
+scope_review: reconciled
 references:
 - grp.actions.stabilisers-conjugate
 - grp.actions.transporter-is-coset
@@ -37,3 +38,19 @@ annotations:
     not the orbit–stabiliser count and not Lagrange''s theorem.'
   packaging:
   - 'Direct: properties of one map.'
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identify each nonempty fibre of the orbit map as a coset of the stabiliser.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the action law to express g fixing h·x as equality of the images of gh and h.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Recognise freeness from all the stabiliser fibres being singletons.
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Combine the resulting freeness with the assumed transitivity.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Turn a surjection between equal-sized finite sets into a bijection.

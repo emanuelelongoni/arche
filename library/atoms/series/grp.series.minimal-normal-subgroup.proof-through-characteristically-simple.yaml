@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.series.minimal-normal-is-characteristically-simple]], [[grp.series.characteristically-simple-group]].'
 - atom: grp.series.minimal-normal-is-characteristically-simple
   citation: '[[grp.series.minimal-normal-is-characteristically-simple]], [[grp.series.characteristically-simple-group]].'
-legacy_target: grp.series.minimal-normal-subgroup
+proves: grp.series.finite-minimal-normal-simple-power
+scope_review: reconciled
 references:
 - grp.series.abelian-or-centreless-minimal-normal
 - grp.series.characteristically-simple-group
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.series.minimal-normal-is-characteristically-simple]], [[grp.series.characteristically-simple-group]].'
   packaging:
   - Direct, from a structure theorem.
+requires:
+- atom: grp.series.minimal-normal-is-characteristically-simple
+  capability: apply
+  reason: Apply characteristicity inside a normal subgroup to make the finite minimal normal subgroup characteristically
+    simple.
+- atom: grp.series.characteristically-simple-group
+  capability: apply
+  reason: Use the finite classification to write the group as a product of isomorphic simple factors.

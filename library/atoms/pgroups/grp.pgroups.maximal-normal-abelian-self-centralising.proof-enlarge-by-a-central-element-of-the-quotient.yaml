@@ -48,7 +48,8 @@ cited_uses:
 - atom: grp.pgroups.normal-meets-centre
   citation: '[[grp.pgroups.normal-meets-centre]] (for statement 1 only), [[grp.cosets.quotient-group]],
     [[grp.homs.correspondence]], [[grp.homs.n-over-c]].'
-legacy_target: grp.pgroups.maximal-normal-abelian-self-centralising
+proves: grp.pgroups.maximal-normal-abelian-self-centralising
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.homs.correspondence
@@ -62,3 +63,19 @@ annotations:
     [[grp.homs.n-over-c]].'
   packaging:
   - 'Statement 1 by contradiction: an extremal choice that could be improved otherwise. The rest direct.'
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Every element of the centraliser of A commutes with every member of A.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by A tests whether conjugates of a lift differ by an element of A.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The image of the centraliser of a normal subgroup is normal in the quotient.
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: The nontrivial image of the centraliser contains a nonidentity element central in the quotient.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Once the centraliser equals A, conjugation embeds G modulo A into its automorphism group.

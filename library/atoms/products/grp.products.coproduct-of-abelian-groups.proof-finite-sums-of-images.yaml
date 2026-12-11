@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.products.homs-from-sum-commuting-images]], [[grp.products.infinite-direct-product]].'
 - atom: grp.products.infinite-direct-product
   citation: '[[grp.products.homs-from-sum-commuting-images]], [[grp.products.infinite-direct-product]].'
-legacy_target: grp.products.coproduct-of-abelian-groups
+proves: grp.products.coproduct-of-abelian-groups
+scope_review: reconciled
 references:
 - grp.products.homs-from-sum-commuting-images
 - grp.products.infinite-direct-product
@@ -31,3 +32,12 @@ annotations:
   packaging:
   - Direct. The direct computation in brackets is the same idea as the general theorem with the commuting
     given by $B$ being abelian; it is one proof, not two.
+requires:
+- atom: grp.products.homs-from-sum-commuting-images
+  capability: apply
+  reason: Apply the existence and uniqueness theorem to the inclusions followed by the specified maps
+    into B.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Use commutativity of B both for the theorem on commuting images and for pointwise addition of
+    homomorphisms.

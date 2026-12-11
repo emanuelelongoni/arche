@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The centraliser of $a$ meets $H$ only in $e$, so it cannot be bigger than the index of $H$, which is $2$. Then the class of $a$ is at least half the group.
 
-  Let $G$ be finite, assume (i), fix $a \notin H$ and put $C = C_G(a)$. Step 1 of Proof A gives $C \cap H = \lbrace e \rbrace$. The product formula ([[grp.cosets.product-formula]]) gives $|CH| = |C|\,|H|/|C \cap H| = |C|\,|H|$, and $CH \subseteq G$, so $|C|\,|H| \le |G| = 2|H|$ and $|C| \le 2$. Hence $|\mathrm{cl}_G(a)| = |G|/|C| \ge |G|/2 = |G \setminus H|$. By Part 1, $\mathrm{cl}_G(a) \subseteq G \setminus H$; a subset at least as large as the finite set containing it is that set. So $\mathrm{cl}_G(a) = G \setminus H$. $\blacksquare$
+  Let $G$ be finite, assume (i), fix $a \notin H$ and put $C = C_G(a)$. Any nonidentity $h\in C\cap H$ would commute with $a$ and force $a\in C_G(h)\subseteq H$. Hence $C\cap H=\{e\}$. The product formula ([[grp.cosets.product-formula]]) gives $|CH| = |C|\,|H|/|C \cap H| = |C|\,|H|$, and $CH \subseteq G$, so $|C|\,|H| \le |G| = 2|H|$ and $|C| \le 2$. Hence $|\mathrm{cl}_G(a)| = |G|/|C| \ge |G|/2 = |G \setminus H|$. By [[grp.cosets.index-two-normal]], $H$ is normal, so conjugation preserves $G\setminus H$ and $\mathrm{cl}_G(a)\subseteq G\setminus H$. a subset at least as large as the finite set containing it is that set. So $\mathrm{cl}_G(a) = G \setminus H$. $\blacksquare$
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 298
@@ -19,7 +19,8 @@ cited_uses:
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step
     1 and Part 1 of Proof A.'
-legacy_target: grp.actions.complement-of-index-two-is-one-class
+proves: grp.actions.index-two-complement-class-from-centralisers
+scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
 - grp.cosets.product-formula
@@ -30,3 +31,19 @@ annotations:
     1 of Proof A.'
   packaging:
   - Direct; the end is an inclusion between finite sets, the smaller at least as large as the larger ([[tech.compare-sizes-to-force-equality]]).
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Use that a nonidentity member of H commuting with the outside element would contradict the hypothesis.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Keep the class of an outside element disjoint from the normal subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Bound the centraliser size by multiplying it with H and using the trivial intersection.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Use that the centraliser is the stabiliser of the conjugation orbit.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Convert a centraliser of size at most two into a class of size at least half the group.

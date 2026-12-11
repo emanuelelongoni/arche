@@ -9,7 +9,7 @@ body: |-
 
   Let $X$ be the set of left cosets of $H$ in $G$, so $|X| = [G : H]$. Let $H$ act on $X$ by $h \cdot gH = hgH$: this is the action of $G$ on its left cosets of $H$, restricted to the subgroup $H$. The axioms hold because $e g H = gH$ and $(h h') g H = h (h' g H)$.
 
-  *Which cosets are fixed.* Let $g \in G$. The coset $gH$ is fixed by every $h \in H$ exactly when $hgH = gH$ for all $h \in H$. By [[grp.cosets.coset-equality]], $aH = bH$ exactly when $a^{-1} b \in H$; with $a = g$ and $b = hg$ this says $g^{-1} h g \in H$. (Reading the equation the other way round, with $a = hg$ and $b = g$, gives $g^{-1} h^{-1} g \in H$ instead; for all $h \in H$ at once the two conditions agree, because $h \mapsto h^{-1}$ is a bijection of $H$.) So $gH$ is fixed exactly when $g^{-1} h g \in H$ for all $h \in H$, that is when $g^{-1} H g \subseteq H$. The map $x \mapsto g^{-1} x g$ is injective, so $g^{-1} H g$ has $|H|$ elements; a subset of the finite set $H$ with $|H|$ elements is $H$ itself. So $gH$ is fixed exactly when $g^{-1} H g = H$, which is equivalent to $H = g H g^{-1}$, that is to $g \in N_G(H)$ ([[grp.cosets.normaliser]]).
+  *Which cosets are fixed.* Let $g \in G$. The coset $gH$ is fixed by every $h \in H$ exactly when $hgH = gH$ for all $h \in H$. By [[grp.cosets.coset-equality]], $aH = bH$ exactly when $a^{-1} b \in H$; with $a = g$ and $b = hg$ this says $g^{-1} h g \in H$. (Reading the equation the other way round, with $a = hg$ and $b = g$, gives $g^{-1} h^{-1} g \in H$ instead; for all $h \in H$ at once the two conditions agree, because $h \mapsto h^{-1}$ is a bijection of $H$.) So $gH$ is fixed exactly when $g^{-1} h g \in H$ for all $h \in H$, that is when $g^{-1} H g \subseteq H$. The map $x \mapsto g^{-1} x g$ is injective, so $g^{-1} H g$ has $|H|$ elements; a subset of the finite set $H$ with $|H|$ elements is $H$ itself. So $gH$ is fixed exactly when $g^{-1} H g = H$, which is equivalent to $H = g H g^{-1}$, that is to $g \in N_G(H)$ ([[grp.actions.conjugation-on-subgroups]]).
 
   *How many.* The fixed cosets are therefore the cosets $gH$ with $g \in N_G(H)$. Since $H \le N_G(H)$, these are the left cosets of $H$ in the group $N_G(H)$, and there are $[N_G(H) : H] = |N_G(H)| / |H|$ of them ([[grp.cosets.lagrange]]).
 
@@ -34,16 +34,33 @@ cited_uses:
 - atom: grp.cosets.normaliser
   citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
     [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
-legacy_target: grp.actions.p-subgroup-normaliser-congruence
+proves: grp.actions.p-subgroup-normaliser-congruence
+scope_review: reconciled
 references:
-- grp.actions.fixed-point-congruence
-- grp.cosets.coset
+- grp.actions.left-coset-action-transitive
 - grp.cosets.coset-equality
-- grp.cosets.lagrange
-- grp.cosets.normaliser
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.index
+- grp.actions.fixed-point-congruence
 annotations:
   uses_note:
   - '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: interpret the fixed points, then count them modulo $p$.'
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: Restrict the left-coset action of G to the subgroup H.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turn each coset fixing condition into membership of the conjugate subgroup in H.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Identify equality of the finite conjugate subgroup with membership in the normaliser.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Count all cosets and the fixed cosets by the two subgroup indices.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Compare the total and fixed-point counts for the acting p-subgroup.

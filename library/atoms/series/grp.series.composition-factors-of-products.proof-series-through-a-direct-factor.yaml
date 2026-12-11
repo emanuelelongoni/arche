@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.series.length-additive]], [[grp.series.splicing-series]].'
 - atom: grp.series.splicing-series
   citation: '[[grp.series.length-additive]], [[grp.series.splicing-series]].'
-legacy_target: grp.series.composition-factors-of-products
+proves: grp.series.composition-factors-of-products
+scope_review: reconciled
 references:
 - grp.series.length-additive
 - grp.series.splicing-series
@@ -27,3 +28,14 @@ annotations:
   packaging:
   - Direct. Proof A writes down the spliced series that Proof B only asserts to exist; the two are one
     idea.
+requires:
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: Identify the quotient of a direct product by its first factor with the second factor.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Apply the normal-subgroup formula to the first direct factor to recover existence and sum multiplicities.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Obtain a composition series of the direct product by lifting a series of the second factor and appending
+    a series of the first.

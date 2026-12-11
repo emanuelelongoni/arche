@@ -23,7 +23,8 @@ source:
 cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.products.internal-direct-product]].'
-legacy_target: grp.pgroups.elementary-abelian-classification
+proves: grp.pgroups.elementary-abelian-classification
+scope_review: reconciled
 references:
 - grp.products.internal-direct-product
 annotations:
@@ -31,3 +32,14 @@ annotations:
   - '[[grp.products.internal-direct-product]].'
   packaging:
   - Strong induction on $|E|$; inside it, an extremal choice and a contradiction.
+requires:
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A nontrivial element of a group killed by p generates a cyclic factor of order p.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The extremal subgroup and cyclic subgroup have trivial intersection and cover the elementary
+    abelian group.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: In the canonical vector space structure, the p-power size determines dimension.

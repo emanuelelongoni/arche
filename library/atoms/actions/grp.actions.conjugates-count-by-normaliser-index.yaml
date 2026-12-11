@@ -1,0 +1,25 @@
+id: grp.actions.conjugates-count-by-normaliser-index
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  For any subgroup $H$ of $G$, the map $aN_G(H)\mapsto aHa^{-1}$ is a bijection from the left cosets of the normaliser to the conjugates of $H$. Thus the cardinality of the set of conjugates is $[G:N_G(H)]$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 156
+  last: 168
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.index
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The normaliser is the stabiliser of H under conjugation.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index is the cardinality of the set of left cosets.
+relations:
+- relation: specialises
+  target: grp.actions.number-of-conjugates
+  reason: This isolates the cardinal formula with its coset bijection from the finite divisibility and
+    equality cases.

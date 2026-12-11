@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
 - atom: grp.zoo.dn-order.proof-adjacent-vertices
   citation: '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
-legacy_target: grp.zoo.dn-vertex-labelling
+proves: grp.zoo.dn-vertex-labelling
+scope_review: reconciled
 references:
 - grp.zoo.dn
 - grp.zoo.dn-order.proof-adjacent-vertices
@@ -30,3 +31,7 @@ annotations:
   - '[[grp.zoo.dn-order.proof-adjacent-vertices]]; the definition [[grp.zoo.dn]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: A polygon symmetry is determined by the images of adjacent vertices.

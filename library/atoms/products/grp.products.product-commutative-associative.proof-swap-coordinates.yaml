@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.products.product-universal-property
   citation: '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.products.product-universal-property]]
     (the computation in the existence part of the proof of (a)).'
-legacy_target: grp.products.product-commutative-associative
+proves: grp.products.product-commutative-associative
+scope_review: reconciled
 references:
 - grp.products.direct-product
 - grp.products.factors-in-product
@@ -43,3 +44,16 @@ annotations:
     (the computation in the existence part of the proof of (a)).'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check each rearrangement of coordinates against coordinatewise multiplication.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Use the homomorphism inserting the factor into the product with an identity coordinate.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Assemble the two factor isomorphisms as one homomorphism into the target product.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: Use the inverse rearrangements to verify the maps are bijective.

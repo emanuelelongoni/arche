@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]].'
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]].'
-legacy_target: grp.zoo.s3-product-of-reflection-subgroups
+proves: grp.zoo.s3-product-of-reflection-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.cosets.product-is-subgroup]].'
   packaging:
   - Contradiction with Lagrange's theorem, in one line.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two order-two subgroups meet trivially, so their product has four elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Four cannot be a subgroup order in a group of order six.

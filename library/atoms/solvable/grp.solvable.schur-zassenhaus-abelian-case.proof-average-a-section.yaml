@@ -78,7 +78,8 @@ cited_uses:
 - atom: grp.products.complement
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.cosets.product-formula]],
     [[grp.products.complement]]; Bezout''s identity for coprime integers.'
-legacy_target: grp.solvable.schur-zassenhaus-abelian-case
+proves: grp.solvable.schur-zassenhaus-abelian-case
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.lagrange
@@ -92,3 +93,24 @@ annotations:
   packaging:
   - 'Direct and constructive: from any section it computes a complement, and from any two complements
     an element of $N$ conjugating one to the other.'
+requires:
+- atom: tech.bezout-on-exponents
+  capability: apply
+  reason: Invert the quotient-order power map on the kernel using coprimality.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Recognise the failure of multiplication of coset representatives as an element of the kernel.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Transport kernel elements past a representative using conjugation and preserve products under this
+    conjugation.
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Multiply the identities over the quotient and reindex by translation to construct the correcting
+    section and the conjugating element.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the section's image and kernel together fill the original group once they meet trivially.
+- atom: grp.products.complement
+  capability: interpret
+  reason: Use the properties of complements to identify their unique representative in each coset.

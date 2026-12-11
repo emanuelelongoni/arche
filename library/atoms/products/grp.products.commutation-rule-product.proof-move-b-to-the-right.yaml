@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.products.commutation-rule-powers
   citation: '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.products.commutation-rule-product
+proves: grp.products.commutation-rule-product
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.products.commutation-rule-powers
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.products.commutation-rule-powers]], [[grp.foundations.laws-of-exponents]].'
   packaging:
   - 'Direct: one rewriting step.'
+requires:
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: Move the middle power of b across the following power of a.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Merge the two powers of a and the two powers of b.

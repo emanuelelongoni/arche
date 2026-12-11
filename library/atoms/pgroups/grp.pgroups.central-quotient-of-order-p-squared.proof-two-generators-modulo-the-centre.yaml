@@ -49,7 +49,8 @@ cited_uses:
   citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.pgroups.order-p-squared-classification]],
     [[grp.solvable.abelian-quotient-criterion]], [[grp.pgroups.class-two-identities]], [[grp.homs.correspondence]],
     [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.pgroups.central-quotient-of-order-p-squared
+proves: grp.pgroups.central-quotient-of-order-p-squared
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.quotient-by-centre-cyclic
@@ -65,3 +66,19 @@ annotations:
     [[grp.actions.orbit-stabiliser-index]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The quotient of order p squared cannot be cyclic.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The noncyclic central quotient is elementary abelian of rank two.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: An abelian quotient by the centre places the derived subgroup inside the centre.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The commutators of coset representatives are powers of the commutator of two generators.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Every noncentral centraliser has index p because its image in the central quotient is a line.

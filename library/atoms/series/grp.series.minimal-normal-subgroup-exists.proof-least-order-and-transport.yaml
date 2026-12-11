@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.normal-closure]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.normal-closure]].'
-legacy_target: grp.series.minimal-normal-subgroup-exists
+proves: grp.series.minimal-normal-subgroup-exists
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.cosets.normal-subgroup
@@ -30,3 +31,18 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.cosets.normal-closure]].'
   packaging:
   - Direct; part 1 chooses an extremal object.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Test normality after transport by an automorphism and use it to identify candidates below a given
+    normal subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move conjugation through an automorphism when transporting the order of the normal subgroup candidates.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict ambient conjugation to the given normal subgroup when applying the transport argument there.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Recognise that the conjugates of a nonidentity element generate a nontrivial normal subgroup inside
+    the given minimal one.

@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
 - atom: grp.permutations.cycle-decomposition
   citation: '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
-legacy_target: grp.actions.colouring-count
+proves: grp.actions.colouring-count
+scope_review: reconciled
 references:
 - grp.actions.colouring-action
 - grp.actions.orbit-counting
@@ -35,3 +36,20 @@ annotations:
   - '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: a chain of equivalences, then a count.'
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: Rewrite fixing a colouring as invariance of its values when moving each point by the acting
+    element.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: Reindex the equality of colours by the acting permutation of the points.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Use a nonnegative representative of every integer power of the finite-order element.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Average the colourings fixed by each acting element to count symmetry classes.
+- atom: grp.actions.cycle-index
+  capability: apply
+  reason: Specialise each cycle-count variable to k and use the identity term to see the degree.

@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
 - atom: grp.series.schreier-refinement.proof-butterfly-grid
   citation: '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
-legacy_target: grp.series.refinement-of-normal-series
+proves: grp.series.refinement-of-normal-series
+scope_review: reconciled
 references:
 - grp.cosets.product-is-subgroup
 - grp.series.butterfly-grid
@@ -30,3 +31,15 @@ annotations:
   - '[[grp.series.butterfly-grid]], [[grp.series.schreier-refinement.proof-butterfly-grid]], [[grp.cosets.product-is-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Use closure of normal subgroups under intersections and products to obtain ambient normality of all
+    grid terms.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: Read perspectivity of both cell factors to the same body factor and obtain projectivity of the pair.
+- atom: grp.series.schreier-refinement.proof-butterfly-grid
+  capability: apply
+  reason: Use the matching of transposed cells and the simultaneous deletion of repeated terms in the grid
+    route.

@@ -1,0 +1,26 @@
+id: grp.cosets.conjugates-of-subgroup-count.proof-coset-bijection
+kind: proof
+cluster: cosets
+status: draft
+body: For a,b in G, aHa⁻¹ = bHb⁻¹ holds exactly when b⁻¹a normalises H, by conjugating both sides by b⁻¹.
+  This is equivalent to aN_G(H) = bN_G(H). The forward and reverse implications give injectivity and well-definedness
+  respectively. Every conjugate has the form aHa⁻¹, proving surjectivity. Counting the domain gives the
+  cardinal identity. The tower H ≤ N_G(H) ≤ G gives [G:H] = [G:N_G(H)] [N_G(H):H]. If the left side is
+  finite, both factors are positive integers.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 241
+  last: 256
+references: []
+requires:
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: Provides the intermediate subgroup H ≤ N_G(H) ≤ G.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Tests equality in the domain by membership of the quotient of representatives.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Gives finite divisibility through the intermediate normaliser.
+proves: grp.cosets.conjugates-of-subgroup-count
+scope_review: reconciled

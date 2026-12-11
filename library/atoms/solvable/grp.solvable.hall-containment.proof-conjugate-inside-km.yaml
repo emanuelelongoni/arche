@@ -13,7 +13,9 @@ body: |-
 
   *Case $p \in \pi$.* Then $|L| = (n/p^m)_\pi \, p^m = n_\pi$, so $L$ is a Hall $\pi$-subgroup of $G$ containing $K$.
 
-  *Case $p \notin \pi$.* Then $|L| = n_\pi p^m$. By Hall's theorem, the solvable group $L$ has a Hall $\pi$-subgroup $H$, of order $|L|_\pi = n_\pi$, which is therefore a Hall $\pi$-subgroup of $G$. As $H \cap M = 1$ (coprime orders), $|MH| = p^m n_\pi = |L|$, so $L = MH$. Put $J = KM$, so that $M \le J \le L$. By Dedekind's law ([[grp.cosets.dedekind-law]]), $J = J \cap MH = M(H \cap J)$. Since $(H \cap J) \cap M \le H \cap M = 1$, the product formula gives $|H \cap J| = |J|/|M|$. Likewise $K \cap M = 1$ and $|K| = |J|/|M|$. Now $|J|/|M| = |J|/p^m = |J|_\pi$, because $|J|$ divides $|L| = n_\pi p^m$ and is divisible by $p^m$. So $K$ and $H \cap J$ are both Hall $\pi$-subgroups of the solvable group $J$, and by Hall's theorem applied to $J$ there is $x \in J$ with $K = x(H \cap J)x^{-1} \le xHx^{-1}$. The subgroup $xHx^{-1}$ is a Hall $\pi$-subgroup of $G$ containing $K$. $\blacksquare$
+  *Case $p \notin \pi$.* Then $|L| = n_\pi p^m$. By Hall's theorem, the solvable group $L$ has a Hall $\pi$-subgroup $H$, of order $|L|_\pi = n_\pi$, which is therefore a Hall $\pi$-subgroup of $G$. As $H \cap M = 1$ (coprime orders), $|MH| = p^m n_\pi = |L|$, so $L = MH$. Put $J = KM$, so that $M \le J \le L$. By Dedekind's law ([[grp.cosets.dedekind-law]]), $J = J \cap MH = M(H \cap J)$. Since $(H \cap J) \cap M \le H \cap M = 1$, the product formula gives $|H \cap J| = |J|/|M|$. Likewise $K \cap M = 1$ and $|K| = |J|/|M|$. Now $|J|/|M| = |J|/p^m = |J|_\pi$, because $|J|$ divides $|L| = n_\pi p^m$ and is divisible by $p^m$. So $K$ and $H \cap J$ are both Hall $\pi$-subgroups of the solvable group $J$, and by Hall's theorem applied to $J$ there is $x \in J$ with $K = x(H \cap J)x^{-1} \le xHx^{-1}$. The subgroup $xHx^{-1}$ is a Hall $\pi$-subgroup of $G$ containing $K$.
+
+  By Hall conjugacy, a Hall subgroup containing $K$ is conjugate to any prescribed Hall $\pi$-subgroup. If $K$ is inclusion-maximal among $\pi$-subgroups, it equals the Hall subgroup containing it. Conversely every $\pi$-subgroup has order at most $|G|_\pi$, so a Hall $\pi$-subgroup is inclusion-maximal. $\blacksquare$
 
 
   *One induction for all three.* If Hall's theorem were not yet known, the same induction would still go through, provided the statement carried from one order to the next is strengthened: "$G$ has a Hall $\pi$-subgroup $H$, and every $\pi$-subgroup of $G$ lies in a conjugate of $H$". This contains existence, conjugacy (a Hall $\pi$-subgroup lying in a conjugate of $H$ equals it, by order) and containment, and the case $p \notin \pi$, $L = G$ is where the Schur–Zassenhaus theorem enters, as in Proof A. Exercise 17 sets out that single induction. Keeping the three statements apart, as here, shows which parts of the argument each one needs: existence needs only the induction and a complement, conjugacy needs conjugacy in a quotient and in a subgroup, and containment needs conjugacy inside the subgroup $KM$.
@@ -40,7 +42,8 @@ cited_uses:
 - atom: grp.solvable.minimal-normal-elementary-abelian
   citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
     [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
-legacy_target: grp.solvable.hall-containment
+proves: grp.solvable.hall-containment
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-formula
@@ -55,3 +58,28 @@ annotations:
   packaging:
   - Strong induction on $|G|$; Hall's theorem is applied to the subgroups $L$ and $J$, which may equal
     $G$, so it is used as a theorem already proved, not as part of the induction hypothesis.
+requires:
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Obtain a minimal normal subgroup of prime power order for the induction.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Retain solvability in the quotient and in the two subgroups used in the induction argument.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the Hall subgroup containing the image of the given subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compute the orders of the image and of the two Hall subgroups in the intermediate group.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Intersect the factorisation of the lifted group with the product of the original subgroup and the
+    minimal normal subgroup.
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: Recognise the candidate Hall subgroups by their orders and exclude a larger subgroup with the same
+    prime support.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Choose a Hall subgroup of the lifted group, then use conjugacy inside the smaller product to position
+    it over K.

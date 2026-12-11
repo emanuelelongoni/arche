@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.zoo.affine-group-of-fp
   citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
-legacy_target: grp.zoo.f20-data-sheet
+proves: grp.zoo.f20-data-sheet
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.cosets.lagrange
@@ -61,3 +62,7 @@ annotations:
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; the subgroups are sorted by order.
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: Fixed points and multipliers control the orders and conjugates of all nontranslations.

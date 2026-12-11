@@ -19,10 +19,16 @@ source:
   first: 287
   last: 302
 cited_uses: []
-legacy_target: grp.zoo.two-by-two-normal-form
+proves: grp.zoo.two-by-two-normal-form
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - The Cayley–Hamilton theorem for $2 \times 2$ matrices.
   packaging:
   - Direct.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Changing basis conjugates by an invertible matrix; the centraliser inside GL consists of the
+    invertible commuting matrices.

@@ -26,7 +26,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]];
     prime factorisation.'
-legacy_target: grp.foundations.element-of-lcm-order
+proves: grp.foundations.lcm-order-exists
+scope_review: reconciled
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.commuting-powers
@@ -40,3 +41,20 @@ annotations:
   packaging:
   - 'Extremal choice, then contradiction: [[tech.choose-an-extremal-object]]. This proof gives existence
     only, not the exponents $m/m''$ and $n/n''$.'
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Bound the number of permitted products by the number of pairs of residue exponents.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Show that the set of permitted products is closed and commutative and that its elements are
+    killed by the least common multiple.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Take powers that retain the prime part of one order and the coprime part of the other.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: Combine those powers to obtain an element of larger order in the same set.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Convert the common identity exponent into an upper divisibility bound for each element order.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The element $g k g^{-1}$ first moves $x$ to $g^{-1} \cdot x$, then lets $k$ act there, then moves back. Since $k$ fixes every point, it fixes $g^{-1} \cdot x$ in particular, and the round trip ends at $x$.
 
-  The equality $K = \bigcap_x G_x$ is the chain of equivalences of Proof A, which uses only definitions. Here normality is proved without homomorphisms.
+  An element lies in $K$ exactly when it fixes every point $x$, which says it lies in every $G_x$. This gives the intersection formula, including the empty intersection when $X=\varnothing$.
 
   *$K$ is a subgroup.* By (A1), $e \in K$. If $g, h \in K$ then for every $x$, $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$ by (A2), so $gh \in K$. If $g \in K$ then for every $x$, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, where the first step replaces $x$ by $g \cdot x$, which equals $x$; so $g^{-1} \in K$.
 
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.normal-subgroup
   citation: '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.actions.kernel-is-intersection-of-stabilisers
+proves: grp.actions.kernel-is-intersection-of-stabilisers
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.cosets.normal-subgroup
@@ -34,3 +35,20 @@ annotations:
   - '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use that the action kernel consists of elements fixing every point.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Recognise pointwise fixing for each point as membership in every stabiliser.
+- atom: grp.actions.action
+  capability: apply
+  reason: Use the action laws to check closure and show the conjugate of a kernel element fixes an arbitrary
+    point.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Identify the subgroup once the identity, products and inverses are shown to fix all points.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Use closure under conjugation by arbitrary elements to conclude normality.

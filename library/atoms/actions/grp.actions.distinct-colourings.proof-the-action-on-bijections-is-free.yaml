@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.actions.permutation-representation
   citation: '[[grp.actions.permutation-representation]], [[grp.actions.free-action]], [[grp.actions.orbit-stabiliser]],
     [[grp.actions.orbits-partition]].'
-legacy_target: grp.actions.distinct-colourings
+proves: grp.actions.distinct-colourings
+scope_review: reconciled
 references:
 - grp.actions.free-action
 - grp.actions.orbit-stabiliser-finite-count
@@ -39,3 +40,19 @@ annotations:
     [[grp.actions.orbits-partition]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.colouring-action
+  capability: apply
+  reason: Retain injectivity under precomposition by a permutation and identify the fixing equation.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Use faithfulness to rule out a nonidentity element that fixes all points of X.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Recognise freeness from all the colouring stabilisers being trivial.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count each orbit of a free action of G as having |G| elements.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Divide the total number of injective colourings by the common orbit size.

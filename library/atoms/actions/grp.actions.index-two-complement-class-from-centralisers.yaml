@@ -1,0 +1,28 @@
+id: grp.actions.index-two-complement-class-from-centralisers
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  Let $G$ be finite and $H\le G$ have index $2$. If $C_G(h)\subseteq H$ for every $h\in H\setminus\{e\}$, then the complement $G\setminus H$ is one conjugacy class.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 172
+  last: 180
+references:
+- grp.cosets.index
+- grp.cosets.centraliser
+- grp.actions.conjugacy-class-properties
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The proper subgroup has index two.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The hypothesis restricts commuting partners of nonidentity elements in H.
+- atom: grp.actions.conjugacy-class-properties
+  capability: read
+  reason: The assertion concerns conjugacy under the whole group.
+relations:
+- relation: specialises
+  target: grp.actions.complement-of-index-two-is-one-class
+  reason: This is the implication from the centraliser restriction to a single class outside H.

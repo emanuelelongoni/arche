@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.power-lands-in-finite-index
+proves: grp.cosets.power-lands-in-finite-index
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.foundations.subgroup
@@ -28,3 +29,7 @@ annotations:
   - '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct; the pigeonhole principle.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Converts the repeated coset among n+1 powers into a positive power in H.

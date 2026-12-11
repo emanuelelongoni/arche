@@ -1,0 +1,21 @@
+id: grp.cosets.centre-index-not-prime
+kind: statement
+cluster: cosets
+status: draft
+body: For any group G, the index [G:Z(G)] cannot be a prime number.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 162
+  last: 170
+references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Specifies the central subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion excludes finite prime index.
+relations:
+- relation: specialises
+  target: grp.cosets.central-quotient-not-prime
+  reason: Only the first conclusion is asserted here.

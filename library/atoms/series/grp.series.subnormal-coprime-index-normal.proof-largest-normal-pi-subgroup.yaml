@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
 - atom: grp.homs.characteristic-subgroup
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.series.subnormal-coprime-index-normal
+proves: grp.series.subnormal-coprime-index-normal
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -35,3 +36,23 @@ annotations:
   - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Induction on the defect for step 2, then a direct comparison of orders.
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Form the largest normal subgroup supported on the chosen primes as the product of all such normal
+    subgroups.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the product introduces no new prime divisor because its order divides the product of the factor
+    orders.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make the largest supported normal subgroup of the first term normal in the ambient group during the
+    induction.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Use the tail of a shortest normal chain to decrease the defect in the first smaller ambient group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Force the order of the largest supported normal subgroup to divide the Hall subgroup order using
+    coprimality with its index.

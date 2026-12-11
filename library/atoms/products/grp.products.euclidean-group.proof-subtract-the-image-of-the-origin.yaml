@@ -23,7 +23,7 @@ body: |-
 
   So $f(x) = Ax + b$ with $A \in O(n)$. The pair is unique: $b = f(0)$, and then $Ax = f(x) - b$ for every $x$ determines $A$.
 
-  *Part 2.* For $A \in O(n)$ the matrix $A$ is invertible with inverse $A^{\mathsf{T}}$, so $x \mapsto Ax + b$ is a bijection with inverse $x \mapsto A^{-1}x - A^{-1}b$; and $A^{-1} \in O(n)$ because $O(n)$ is a group. The composite $(Ax + b) \circ (Cx + d)$ is $x \mapsto ACx + (Ad + b)$, and $AC \in O(n)$. The identity map is $x \mapsto Ix + 0$. So by part 1 the isometries are closed under composition and inverses and contain the identity: they form a group $E(n)$ of bijections of $\mathbb{R}^n$.
+  *Part 2.* For $A\in O(n)$ the equation $A^{\mathsf T}A=I$ makes $A^{\mathsf T}$ the inverse of the square matrix $A$. Thus its inverse is orthogonal. Also $(AC)^{\mathsf T}AC=C^{\mathsf T}A^{\mathsf T}AC=C^{\mathsf T}C=I$ for $A,C\in O(n)$, so $O(n)$ is a subgroup of the invertible real matrices. Therefore $x \mapsto Ax + b$ is a bijection with inverse $x \mapsto A^{-1}x - A^{-1}b$; and $A^{-1} \in O(n)$ because $O(n)$ is a group. The composite $(Ax + b) \circ (Cx + d)$ is $x \mapsto ACx + (Ad + b)$, and $AC \in O(n)$. The identity map is $x \mapsto Ix + 0$. So by part 1 the isometries are closed under composition and inverses and contain the identity: they form a group $E(n)$ of bijections of $\mathbb{R}^n$.
 
   *Part 3.* By the composition rule, the map $\lambda : E(n) \to O(n)$ sending $x \mapsto Ax + b$ to $A$ is a homomorphism. It is surjective, since $x \mapsto Ax$ is an isometry. Its kernel is the set of maps $x \mapsto x + b$, which is $T$; so $T$ is normal, and $b \mapsto t_b$ is an isomorphism $(\mathbb{R}^n, +) \to T$ because $t_b \circ t_d = t_{b+d}$. An isometry $x \mapsto Ax + b$ fixes $0$ exactly when $b = 0$, so the isometries fixing $0$ are the maps $x \mapsto Ax$, a subgroup isomorphic to $O(n)$. A translation fixing $0$ is the identity, so the two subgroups meet only in the identity; and $x \mapsto Ax + b$ is $t_b$ after $x \mapsto Ax$. So $E(n) = T \rtimes O(n)$ by the definition ([[grp.products.semidirect-decomposition]]). The conjugation action is
 
@@ -50,10 +50,11 @@ cited_uses:
 - atom: grp.products.semidirect-relabel-factors
   citation: '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
     [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
-legacy_target: grp.products.euclidean-group
+proves: grp.products.euclidean-group
+scope_review: reconciled
 references:
+- grp.linear.general-linear-group-group-laws
 - grp.homs.kernel-normal
-- grp.linear.orthogonal-group
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-decomposition
 - grp.products.semidirect-relabel-factors
@@ -65,3 +66,22 @@ annotations:
   - Direct. One proof is given. Another route to step 3 shows first that an isometry carries the point
     dividing a segment in a given ratio to the point dividing the image segment in the same ratio; it
     reaches the same linear map and the rest of the proof is unchanged, so it is not written out.
+requires:
+- atom: grp.linear.general-linear-group-group-laws
+  capability: apply
+  reason: Use the group of invertible real matrices as the ambient matrix group for the orthogonal subgroup.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Recognise the closed isometry subset of bijections as a group under composition.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Recognise the translations as normal from the linear-part homomorphism.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Use the unique translation and origin-fixing pair to obtain the internal decomposition.
+- atom: grp.products.internal-semidirect-multiplication-isomorphism
+  capability: apply
+  reason: Recover the external semidirect product with its conjugation action on translations.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Relabel the translation subgroup by its vectors.

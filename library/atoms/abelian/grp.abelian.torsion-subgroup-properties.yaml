@@ -1,0 +1,20 @@
+id: grp.abelian.torsion-subgroup-properties
+kind: statement
+cluster: abelian
+status: draft
+body: For an abelian group $A$, the elements of finite order form a subgroup $T(A)$ and $A/T(A)$ is torsion-free.
+  Every homomorphism $A\to B$ of abelian groups sends $T(A)$ into $T(B)$. An isomorphism sends $T(A)$
+  onto $T(B)$ and induces an isomorphism $A/T(A)\cong B/T(B)$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 213
+  last: 222
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.torsion-subgroup
+  reason: These are the general torsion subgroup and quotient properties.
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: An element is torsion if some positive integer kills it.

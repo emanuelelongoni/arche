@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.products.product-commutative-associative
   citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
     [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
-legacy_target: grp.products.internal-product-of-many
+proves: grp.products.internal-product-of-many
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.products.factors-in-product
@@ -45,3 +46,22 @@ annotations:
     [[grp.products.factors-in-product]].'
   packaging:
   - A cycle of implications; the middle one by induction on the number $n$ of factors.
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Build normal partial products from the earlier factors.
+- atom: grp.products.independent-family
+  capability: apply
+  reason: Make each factor intersect the earlier partial product trivially.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: Use the two-factor multiplication theorem on the earlier partial product and the last factor.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Identify the regrouped product and apply the induction isomorphism to its first coordinate.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Identify the image of the subproduct with one coordinate trivial as the join of the other factors.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Identify coordinate subgroups as kernels of maps which erase their own coordinate.

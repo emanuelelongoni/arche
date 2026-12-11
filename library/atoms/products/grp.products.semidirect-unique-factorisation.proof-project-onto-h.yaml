@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Define $\pi(nh) = h$ using unique factorisation; the twisted rule shows it is a homomorphism, and the first isomorphism theorem turns it into $G/N \cong H$.
 
-  Part 1 is proved as in Proof A, and it makes $\pi(nh) = h$ a well-defined map $G \to H$. It is a homomorphism: by the computation of Proof A of the recognition theorem, $(nh)(mk) = (n\, h m h^{-1})(hk)$ with $n\, hmh^{-1} \in N$ and $hk \in H$, so $\pi\bigl((nh)(mk)\bigr) = hk = \pi(nh)\pi(mk)$. It is surjective, since $\pi(h) = h$. Its kernel consists of the $nh$ with $h = e$, which is $N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $nhN \mapsto h$ is an isomorphism $G/N \to H$. Its inverse sends $h$ to $hN$, so $h \mapsto hN$ is an isomorphism $H \to G/N$. Part 2 follows from part 3 as in Proof A. $\blacksquare$
+  The trivial intersection gives unique factorisation in $NH=G$, so $\pi(nh) = h$ is a well-defined map $G \to H$. It is a homomorphism: $(nh)(mk) = (n\, h m h^{-1})(hk)$ with $n\, hmh^{-1} \in N$ and $hk \in H$, so $\pi\bigl((nh)(mk)\bigr) = hk = \pi(nh)\pi(mk)$. It is surjective, since $\pi(h) = h$. Its kernel consists of the $nh$ with $h = e$, which is $N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $nhN \mapsto h$ is an isomorphism $G/N \to H$. Its inverse sends $h$ to $hN$, so $h \mapsto hN$ is an isomorphism $H \to G/N$. $\blacksquare$
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 335
@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.products.unique-representation-iff-trivial-intersection
   citation: '[[grp.products.unique-representation-iff-trivial-intersection]], [[grp.cosets.normal-subgroup]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.semidirect-unique-factorisation
+proves: grp.products.semidirect-projection-and-quotient
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.first-isomorphism
@@ -33,3 +34,13 @@ annotations:
     [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: apply
+  reason: Make the projection well defined from the trivial intersection and G=NH.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keep the conjugated factor in the normal subgroup when checking multiplicativity.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Read off the quotient isomorphism and identify its inverse with the restricted quotient map.

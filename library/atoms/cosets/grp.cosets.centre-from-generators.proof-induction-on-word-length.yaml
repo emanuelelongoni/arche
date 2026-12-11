@@ -12,6 +12,8 @@ body: |-
   $$z g = (z g') t_m = g' (z t_m) = g' (t_m z) = g z .$$
 
   So $z \in Z(G)$. Together with part 1, $C_G(S) = Z(G)$. $\blacksquare$
+
+  For any subset S, a central element commutes with each element of S. This gives the first inclusion even when S does not generate.
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 269
@@ -19,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]].'
-legacy_target: grp.cosets.centre-from-generators
+proves: grp.cosets.centre-from-generators
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 annotations:
@@ -27,3 +30,7 @@ annotations:
   - '[[grp.foundations.generated-subgroup]].'
   packaging:
   - Induction on the length $m$ of a word in $S$.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Every element has a finite word in the chosen generators and their inverses.

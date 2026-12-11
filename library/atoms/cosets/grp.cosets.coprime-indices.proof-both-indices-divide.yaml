@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
 - atom: grp.cosets.poincare
   citation: '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
-legacy_target: grp.cosets.coprime-indices
+proves: grp.cosets.coprime-indices
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
@@ -33,3 +34,13 @@ annotations:
   - '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
   packaging:
   - 'Direct: a number squeezed between a divisibility from below and a bound from above.'
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: Bounds the intersection index by the product.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Both coprime indices divide the intersection index.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: apply
+  reason: Equality implies that both subgroup products fill the group.

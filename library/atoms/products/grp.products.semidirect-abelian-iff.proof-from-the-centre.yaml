@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.products.semidirect-centre
   citation: '[[grp.products.semidirect-centre]].'
-legacy_target: grp.products.semidirect-abelian-iff
+proves: grp.products.semidirect-abelian-iff
+scope_review: reconciled
 references:
 - grp.products.semidirect-centre
 annotations:
@@ -25,3 +26,10 @@ annotations:
   - '[[grp.products.semidirect-centre]].'
   packaging:
   - Direct, both directions.
+requires:
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: Apply the three coordinate conditions for centrality to every pair.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Identify abelianness with equality to the centre in each group.

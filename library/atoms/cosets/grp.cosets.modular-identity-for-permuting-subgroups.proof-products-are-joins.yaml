@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.foundations.join-of-subgroups
   citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
     [[grp.foundations.join-of-subgroups]].'
-legacy_target: grp.cosets.modular-identity-for-permuting-subgroups
+proves: grp.cosets.modular-identity-for-permuting-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.product-is-subgroup
@@ -46,3 +47,10 @@ annotations:
     [[grp.foundations.join-of-subgroups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Gives the equality between the product sets.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Permutability turns each relevant product into a join.

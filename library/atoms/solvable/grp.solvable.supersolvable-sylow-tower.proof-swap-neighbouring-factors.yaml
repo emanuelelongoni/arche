@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
     [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
-legacy_target: grp.solvable.supersolvable-sylow-tower
+proves: grp.solvable.supersolvable-sylow-tower
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.actions.smallest-prime-index
@@ -51,3 +52,24 @@ annotations:
     [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
   packaging:
   - 'Extremal choice: a chief series with the fewest inversions, and a contradiction if it has any.'
+requires:
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: Ensure each chief-series factor has prime order and recognise the reordered prime-order series as
+    chief.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Count occurrences of each prime and compute the orders of the terms of the sorted series.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find the subgroup of the larger prime order in a section of order pq.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Make that subgroup normal because its index is the smaller prime.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Get uniqueness of the larger-prime Sylow subgroup within the section and of the normal largest-prime
+    Sylow subgroup in G.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift the subgroup fixed under conjugation in the section to a normal term of the original series.

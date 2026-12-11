@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
     [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
-legacy_target: grp.foundations.roots-of-identity-among-powers
+proves: grp.foundations.roots-of-identity-among-powers
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 - grp.foundations.order-of-element
@@ -39,3 +40,16 @@ annotations:
     [[grp.foundations.distinct-powers]].'
   packaging:
   - 'Direct, in two steps: a reduction, then the special case.'
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Turn the Bézout combination of m and n into a product of the corresponding powers of x.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Infer that n divides jd when gʲ solves the equation with exponent d.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Compute the order of the generating power g raised to n/d.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: List each of its d powers once.

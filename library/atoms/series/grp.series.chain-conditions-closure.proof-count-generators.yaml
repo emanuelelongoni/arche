@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.series.max-iff-subgroups-finitely-generated]], [[grp.homs.second-isomorphism]].'
 - atom: grp.series.max-iff-subgroups-finitely-generated
   citation: '[[grp.series.max-iff-subgroups-finitely-generated]], [[grp.homs.second-isomorphism]].'
-legacy_target: grp.series.chain-conditions-closure
+proves: grp.series.max-survives-extensions
+scope_review: reconciled
 references:
 - grp.homs.second-isomorphism
 - grp.series.max-iff-subgroups-finitely-generated
@@ -28,3 +29,15 @@ annotations:
   - '[[grp.series.max-iff-subgroups-finitely-generated]], [[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: Combine finite generation of each subgroup of N and of the quotient with the criterion for Max in
+    G.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient of an arbitrary subgroup by its intersection with N as a subgroup of G/N.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Combine lifts of the quotient generators with generators of the intersection by reducing an arbitrary
+    element modulo the intersection.

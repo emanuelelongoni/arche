@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.series.sum-of-endomorphisms
   citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
     [[grp.series.normal-endomorphism-properties]], part 1.'
-legacy_target: grp.series.sum-of-nilpotent-normal-endomorphisms
+proves: grp.series.sum-of-nilpotent-normal-endomorphisms
+scope_review: reconciled
 references:
 - grp.series.indecomposable-normal-endomorphisms
 - grp.series.normal-endomorphism
@@ -36,3 +37,19 @@ annotations:
     part 1.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Compose the summands with the inverse of the hypothetical automorphism so their pointwise product
+    is the identity.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Use normality of that inverse and of compositions to retain normalised summands in the dichotomy's
+    domain.
+- atom: grp.series.indecomposable-normal-endomorphisms
+  capability: apply
+  reason: Use noninjectivity to make the normalised summands nilpotent and conclude the surviving possibility
+    for the original sum.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: Iterate the fixed endomorphism on a kernel element until nilpotence forces it to be the identity.

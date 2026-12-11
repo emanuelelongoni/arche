@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.character
+proves: grp.abelian.character-group-properties
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.homomorphism
@@ -30,3 +31,13 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Since characters are homomorphisms, they preserve powers and inverses.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The finite-group case uses that every element order divides the group order.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: For abelian G, the n-th powers form the subgroup on which a character killed by n is trivial.

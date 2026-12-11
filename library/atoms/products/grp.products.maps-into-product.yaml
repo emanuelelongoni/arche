@@ -1,0 +1,24 @@
+id: grp.products.maps-into-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For any groups $K,G,H$, the projections on $G\times H$ are homomorphisms. For homomorphisms $\alpha:K\to G$ and $\beta:K\to H$ there is exactly one homomorphism to $G\times H$ with those projections, namely $x\mapsto(\alpha(x),\beta(x))$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 190
+  last: 198
+references:
+- grp.products.direct-product
+- grp.homs.homomorphism
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target is the external product with its two coordinate projections.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The component maps and the assembled map preserve group products.
+relations:
+- relation: specialises
+  target: grp.products.product-universal-property
+  reason: This isolates the existence and uniqueness of a map into a product.

@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.products.internal-direct-product
   citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
     [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
-legacy_target: grp.pgroups.order-p-squared-classification
+proves: grp.pgroups.order-p-squared-classification
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -52,3 +53,20 @@ annotations:
   packaging:
   - Existence, completeness by two cases, distinctness by an invariant. The completeness step has the
     same skeleton as Proof C of the theorem.
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The group of this order is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If the group is not cyclic every nonidentity element generates a subgroup of order p.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Two distinct subgroups of order p have a product of order p squared.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The covering product of the two order-p subgroups with trivial intersection is an internal direct
+    product.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A cyclic group of order p or p squared is the corresponding standard cyclic group.

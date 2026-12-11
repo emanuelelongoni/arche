@@ -3,15 +3,17 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of part 3: is the centre inside $M$ or not?**
+  **Proof B of the maximal subgroup theorem: split according to the position of the centre.**
 
   *Idea.* If the centre is not inside $M$, then $M Z(G)$ is larger than $M$, so it is $G$, and a subgroup that together with central elements makes up $G$ is normal. If the centre is inside $M$, pass to $G/Z(G)$.
 
   We use strong induction on $|G|$. Let $M$ be a maximal subgroup of $G$, and $Z = Z(G)$, a non-trivial normal subgroup ([[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]]).
 
-  *Case 1: $Z \not\subseteq M$.* Then $MZ$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) strictly containing $M$, so $MZ = G$ by maximality. For $g = mz$ with $m \in M$, $z \in Z$, we get $g M g^{-1} = m (z M z^{-1}) m^{-1} = m M m^{-1} = M$. So $M$ is normal. Then $G/M$ has exactly two subgroups, by maximality and the correspondence theorem, and the argument of Proof A gives $|G/M| = p$. (In this case $G/M = MZ/M$ is isomorphic to $Z/(M \cap Z)$ by [[grp.homs.second-isomorphism]], a quotient of an abelian group.)
+  *Case 1: $Z \not\subseteq M$.* Then $MZ$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) strictly containing $M$, so $MZ = G$ by maximality. For $g = mz$ with $m \in M$, $z \in Z$, we get $g M g^{-1} = m (z M z^{-1}) m^{-1} = m M m^{-1} = M$. So $M$ is normal. Then $G/M$ has exactly two subgroups, by maximality and the correspondence theorem, and it is a nontrivial $p$-group. Taking a suitable power of any nonidentity element gives a subgroup of order $p$, which must be the whole quotient. (In this case $G/M = MZ/M$ is isomorphic to $Z/(M \cap Z)$ by [[grp.homs.second-isomorphism]], a quotient of an abelian group.)
 
-  *Case 2: $Z \subseteq M$.* By the correspondence theorem, the subgroups of $G/Z$ containing $M/Z$ correspond to the subgroups of $G$ containing $M$, so $M/Z$ is a maximal subgroup of $G/Z$. The group $G/Z$ is a $p$-group of order less than $|G|$, and not trivial, since it has the proper subgroup $M/Z$. By the induction hypothesis $M/Z$ is normal of index $p$ in $G/Z$. By the correspondence theorem $M$ is normal in $G$ and $[G : M] = [G/Z : M/Z] = p$. $\blacksquare$
+  *Case 2: $Z \subseteq M$.* By the correspondence theorem, the subgroups of $G/Z$ containing $M/Z$ correspond to the subgroups of $G$ containing $M$, so $M/Z$ is a maximal subgroup of $G/Z$. The group $G/Z$ is a $p$-group of order less than $|G|$, and not trivial, since it has the proper subgroup $M/Z$. By the induction hypothesis $M/Z$ is normal of index $p$ in $G/Z$. By the correspondence theorem $M$ is normal in $G$ and $[G : M] = [G/Z : M/Z] = p$. In both cases the quotient of order $p$ is cyclic.
+
+  For the existence claim, every proper subgroup is contained in a proper subgroup maximal under inclusion because $G$ is finite. Conversely, if $[G:M]=p$, any intermediate subgroup $K$ gives $p=[G:K][K:M]$ by index multiplicativity. Since $p$ is prime, one of those factors is one, so $M$ is maximal. $\blacksquare$
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 278
@@ -32,7 +34,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
     [[grp.homs.correspondence]], [[grp.homs.second-isomorphism]].'
-legacy_target: grp.pgroups.maximal-subgroups
+proves: grp.pgroups.maximal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.subgroup-times-normal
@@ -45,3 +48,23 @@ annotations:
     [[grp.homs.second-isomorphism]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre has a nontrivial order, making the quotient strictly smaller in the induction case.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is normal and all of its elements commute with the maximal subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product of a maximal subgroup with a central subgroup is a subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Maximality and normality lift between the group and the quotient by the centre.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: When the quotient by the maximal subgroup has no proper nontrivial subgroup, a subgroup of order
+    p must be the whole quotient.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: A subgroup of index p cannot have any proper intermediate subgroup.

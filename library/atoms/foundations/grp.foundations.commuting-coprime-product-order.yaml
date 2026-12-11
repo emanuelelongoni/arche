@@ -1,0 +1,23 @@
+id: grp.foundations.commuting-coprime-product-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $a,b$ be commuting elements of finite orders $m,n$ in a group. If $\gcd(m,n)=1$, then $ab$ has order $mn$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 131
+  last: 139
+references:
+- grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypotheses require equality of the two product orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The coprimality comparison uses the finite orders of both factors.
+relations:
+- relation: specialises
+  target: grp.foundations.commuting-coprime-orders
+  reason: This is the product-order part, without the separate intersection or factor-recovery conclusions.

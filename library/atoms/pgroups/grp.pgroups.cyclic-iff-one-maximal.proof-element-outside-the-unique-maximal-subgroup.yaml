@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.pgroups.maximal-subgroups
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.pgroups.cyclic-iff-one-maximal
+proves: grp.pgroups.cyclic-p-group-by-maximal-subgroups
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.pgroups.maximal-subgroups
@@ -28,3 +29,11 @@ annotations:
   - '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct, both ways.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Every proper subgroup lies in a maximal subgroup, and the maximal subgroups in a p-group have
+    prime index.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic p-group has a unique subgroup of each possible order.

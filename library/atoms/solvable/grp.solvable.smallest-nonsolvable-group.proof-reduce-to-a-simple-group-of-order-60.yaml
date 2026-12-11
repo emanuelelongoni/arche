@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.sylow.simple-of-order-60
   citation: '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
     [[grp.solvable.sn-not-solvable]].'
-legacy_target: grp.solvable.smallest-nonsolvable-group
+proves: grp.solvable.smallest-nonsolvable-group
+scope_review: reconciled
 references:
 - grp.solvable.closure-properties
 - grp.solvable.order-below-60-solvable
@@ -38,3 +39,16 @@ annotations:
   packaging:
   - Contradiction for the simplicity; then a citation. Exercise 9 gives a second route through a composition
     series.
+requires:
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: Force the nonsolvable group to have order 60 and force any proper factor or quotient to be solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Exclude a proper nontrivial normal subgroup by combining it with its quotient.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: Identify the resulting nonabelian simple group as A_5.
+- atom: grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
+  capability: apply
+  reason: Verify A_5 actually is nonsolvable to prove uniqueness at the bound.

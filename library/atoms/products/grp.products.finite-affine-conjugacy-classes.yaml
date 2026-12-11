@@ -1,0 +1,25 @@
+id: grp.products.finite-affine-conjugacy-classes
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For $G=\operatorname{Aff}(\mathbb F_q)$ the conjugacy classes are the identity singleton, the $q-1$ nonidentity translations, and one class of size $q$ for each of the $q-2$ multipliers $a\notin\{0,1\}$. In particular $G$ has $q$ conjugacy classes and $q(q-1)=1+(q-1)+(q-2)q$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 287
+  last: 296
+references:
+- grp.products.affine-group
+- grp.actions.conjugacy-class-properties
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The multipliers and translations distinguish the specified subsets of the affine group.
+- atom: grp.actions.conjugacy-class-properties
+  capability: read
+  reason: A conjugacy class consists of all conjugates of a given element.
+relations:
+- relation: specialises
+  target: grp.products.affine-group-classes
+  reason: This isolates the finite-case class classification and sizes from the assertions about fixed
+    points and element orders in arbitrary fields.

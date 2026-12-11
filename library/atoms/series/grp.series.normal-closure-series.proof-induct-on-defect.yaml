@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
-legacy_target: grp.series.normal-closure-series
+proves: grp.series.normal-closure-series-reaches-subnormal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.series.subnormal-subgroup
@@ -38,3 +39,11 @@ annotations:
   - '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
   packaging:
   - Induction on the length $d$ of a chain, over all groups at once.
+requires:
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Compare generators when changing the ambient subgroup and place the first closure inside the first
+    normal step.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Remove the ambient group from the normal chain for the induction on its length.

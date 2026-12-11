@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.zoo.elementary-abelian
   citation: '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.pgroups.elementary-abelian
+proves: grp.pgroups.elementary-abelian
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.subgroup
@@ -51,3 +52,14 @@ annotations:
     [[grp.homs.homomorphism]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: In an abelian group integer multiples satisfy the distributive and associative laws required
+    for scalar multiplication.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Subgroups are closed under sums and integer multiples, which become the field scalars.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Homomorphisms preserve integer multiples, so they also preserve the induced field scalar multiplication.

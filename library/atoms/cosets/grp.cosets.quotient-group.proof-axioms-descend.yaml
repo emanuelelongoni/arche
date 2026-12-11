@@ -42,7 +42,8 @@ cited_uses:
 - atom: grp.foundations.group
   citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
     [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.quotient-group
+proves: grp.cosets.quotient-group
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.coset-multiplication-well-defined
@@ -55,3 +56,13 @@ annotations:
     [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: the axioms checked one by one; induction on $k$ for powers.'
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: Ensures the quotient multiplication is independent of representatives.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Determines equality and identity cosets.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converts the finite quotient order to the ratio of group orders.

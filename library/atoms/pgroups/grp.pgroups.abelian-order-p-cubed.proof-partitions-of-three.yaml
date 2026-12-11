@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.abelian.finite-structure
   citation: '[[grp.abelian.finite-structure]].'
-legacy_target: grp.pgroups.abelian-order-p-cubed
+proves: grp.pgroups.abelian-order-p-cubed
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 annotations:
@@ -23,3 +24,8 @@ annotations:
   - '[[grp.abelian.finite-structure]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The group's cyclic prime-power factors give a partition of three, and different partitions give
+    distinct cyclic-factor orders.

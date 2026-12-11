@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.foundations.transport-of-structure
   citation: '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.transport-of-structure]],
     [[grp.foundations.isomorphism-preserves-order]] (part 1, whose proof does not use this theorem).'
-legacy_target: grp.foundations.cyclic-group-on-symbols
+proves: grp.foundations.cyclic-group-on-symbols
+scope_review: reconciled
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.isomorphism-preserves-order
@@ -39,3 +40,13 @@ annotations:
     (part 1, whose proof does not use this theorem).'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use residue representatives and the additive group of residues to build the finite symbol group.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Carry the additive operation across each bijection from residues or integers to symbols.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Send integer multiples of the additive generator to the corresponding powers of its image.

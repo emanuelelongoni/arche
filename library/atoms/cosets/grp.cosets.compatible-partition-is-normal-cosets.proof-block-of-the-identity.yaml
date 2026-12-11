@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.coset-multiplication-well-defined]] (part 1), [[grp.cosets.quotient-group]]
     (part 1), [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.compatible-partition-is-normal-cosets
+proves: grp.cosets.compatible-partition-is-normal-cosets
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.coset-multiplication-well-defined
@@ -53,3 +54,13 @@ annotations:
     [[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+  capability: apply
+  reason: Proves the forward direction by an independent representative calculation.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies each block from the identity block.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Tests normality by conjugating the identity block.

@@ -22,7 +22,8 @@ cited_uses:
   citation: '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
 - atom: grp.cosets.lagrange
   citation: '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
-legacy_target: grp.actions.power-lands-in-subgroup
+proves: grp.actions.power-lands-in-subgroup
+scope_review: reconciled
 references:
 - grp.actions.n-factorial
 - grp.cosets.lagrange
@@ -31,3 +32,22 @@ annotations:
   - '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
   packaging:
   - Direct; the first part is a pigeonhole argument.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turn equality of two powers’ cosets into membership of their quotient in H.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Subtract the first exponent from the second in that quotient.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Bound the order of G modulo the core by divisibility into n factorial.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Show the order of the image of g divides the finite quotient order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Use the multiple n factorial of that order as an identity exponent in the quotient.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Read the identity coset as membership of the stated power in the core.

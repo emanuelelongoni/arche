@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
 - atom: grp.pgroups.subgroups-of-every-order
   citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.quotients-of-every-order
+proves: grp.pgroups.quotients-of-every-order
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.central-chain
@@ -31,3 +32,13 @@ annotations:
   - '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
   packaging:
   - Part 1 direct; part 2 by induction along the chain.
+requires:
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: A normal subgroup of the complementary order gives the desired quotient.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient order is the index of that normal subgroup.
+- atom: grp.pgroups.central-chain
+  capability: apply
+  reason: Choosing one lift from each cyclic prime-order factor gives a generating list.

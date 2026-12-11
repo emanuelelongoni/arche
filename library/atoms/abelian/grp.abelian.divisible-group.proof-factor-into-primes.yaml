@@ -17,10 +17,15 @@ source:
   first: 275
   last: 288
 cited_uses: []
-legacy_target: grp.abelian.divisible-group
+proves: grp.abelian.divisibility-prime-criterion
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - Factorisation of an integer into primes. Not Zorn's lemma, nor any form of choice.
   packaging:
   - Direct.
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Divisibility means that multiplication by each positive integer is surjective.

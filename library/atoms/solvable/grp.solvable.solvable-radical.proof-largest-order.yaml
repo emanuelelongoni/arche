@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.solvable.products-of-solvable-groups
   citation: '[[grp.solvable.products-of-solvable-groups]], [[grp.solvable.closure-properties]], [[grp.homs.correspondence]],
     [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.solvable.solvable-radical
+proves: grp.solvable.solvable-radical
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.homs.correspondence
@@ -44,3 +45,17 @@ annotations:
     [[grp.homs.characteristic-subgroup]].'
   packaging:
   - 'Direct: an extremal choice, then comparison of orders.'
+requires:
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: Enlarge the chosen subgroup by another solvable normal subgroup while preserving solvability and
+    normality.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Translate invariance under automorphisms into characteristicity of the radical.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift a candidate solvable normal subgroup in the quotient to a normal subgroup containing the radical.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Deduce that the lift is solvable and hence already contained in the radical.

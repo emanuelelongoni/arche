@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
 - atom: grp.products.internal-direct-product
   citation: '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.quotient-of-internal-product
+proves: grp.products.quotient-of-internal-product
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.internal-direct-product
@@ -26,3 +27,19 @@ annotations:
   - '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: Pass to the unique factor coordinates using the inverse of the multiplication map.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Apply the quotient map in each factor.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Combine the two factors’ quotient maps into one homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the computed kernel with the whole product of factor quotients.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Conclude that the product of the two normal subgroups is normal as the kernel.

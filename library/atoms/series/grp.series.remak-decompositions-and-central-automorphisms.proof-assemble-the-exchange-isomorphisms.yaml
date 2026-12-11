@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.series.sum-of-several-normal-endomorphisms
   citation: '[[grp.series.exchange-property]], [[grp.series.sum-of-several-normal-endomorphisms]], [[grp.series.central-automorphism]],
     [[grp.series.normal-endomorphism-properties]], [[grp.products.internal-product-of-many]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.series.remak-decompositions-and-central-automorphisms
+proves: grp.series.remak-decompositions-and-central-automorphisms
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.products.internal-product-of-many
@@ -55,3 +56,25 @@ annotations:
     [[grp.series.normal-endomorphism-properties]], [[grp.products.internal-product-of-many]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: Use normality of the factor projections and their action on each coordinate.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: Keep normality under composition of each pair of projections.
+- atom: grp.series.sum-of-several-normal-endomorphisms
+  capability: apply
+  reason: Sum the composites whose images lie in commuting direct factors.
+- atom: grp.series.exchange-property
+  capability: apply
+  reason: Use bijectivity of each projection from its matched factor to show the assembled map is bijective.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: Recognise that the normal automorphism is central and that the central automorphisms form a group.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Use uniqueness of components for injectivity and preserve a Remak decomposition under an automorphism.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count the single orbit of the finite central automorphism group via the stabiliser of a decomposition.

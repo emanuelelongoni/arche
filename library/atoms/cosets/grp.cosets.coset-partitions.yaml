@@ -1,0 +1,21 @@
+id: grp.cosets.coset-partitions
+kind: statement
+cluster: cosets
+status: draft
+body: For H ≤ G, the left cosets of H partition G. The right cosets also partition G.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 122
+  last: 126
+references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Defines both families of translates.
+relations:
+- relation: implies-in-context
+  target: grp.cosets.left-cosets-partition
+  reason: The first assertion is the partition by left cosets.
+- relation: implies-in-context
+  target: grp.cosets.right-cosets-partition
+  reason: The second assertion is the partition by right cosets.

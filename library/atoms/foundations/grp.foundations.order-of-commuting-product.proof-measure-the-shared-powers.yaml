@@ -7,11 +7,11 @@ body: |-
 
   *Idea.* If $(ab)^k = e$ then $a^k = b^{-k}$ lies in $C = \langle a \rangle \cap \langle b \rangle$, so its $c$-th power is $e$. That gives $a^{kc} = e = b^{kc}$, so $L$ divides $kc$.
 
-  *Part 1* is proved as in Proof A.
+  *Part 1.* Since $a$ and $b$ commute, $(ab)^j=a^j b^j$ for every integer $j$. At $j=L$, both powers equal $e$, so $|ab|$ is finite and divides $L$.
 
   *Part 3.* $\langle a \rangle$ and $\langle b \rangle$ are subgroups of $G$, so their intersection $C$ is a subgroup ([[grp.foundations.intersection-of-subgroups]]). It is a subgroup of $\langle a \rangle$, which is cyclic of order $m$ ([[grp.foundations.order-of-cyclic-group]]), so $C$ is finite and $c = |C|$ divides $m$ by part 2 of [[grp.foundations.subgroups-of-cyclic]]. In the same way $c$ divides $n$. So $c$ divides $d = \gcd(m, n)$, and in particular $c$ divides $L$.
 
-  Let $k$ be an integer with $(ab)^k = e$. By $(\ast)$, $a^k b^k = e$, so $z = a^k = b^{-k}$ lies in $C$. The group $C$ is finite of order $c$, so $z^c = e$ by [[grp.foundations.order-divides-group-order]]. Hence $a^{kc} = z^c = e$ and $b^{-kc} = z^c = e$, so $b^{kc} = e$. By the criterion of [[grp.foundations.order-of-element]], $m$ and $n$ both divide $kc$, so their least common multiple $L$ divides $kc$. Writing $L = c \cdot (L/c)$ and cancelling $c$: $L/c$ divides $k$. Taking $k = |ab|$ gives part 3.
+  Let $k$ be an integer with $(ab)^k = e$. By the commuting product law, $a^k b^k=e$, so $z = a^k = b^{-k}$ lies in $C$. The group $C$ is finite of order $c$, so $z^c = e$ by [[grp.foundations.order-divides-group-order]]. Hence $a^{kc} = z^c = e$ and $b^{-kc} = z^c = e$, so $b^{kc} = e$. By the criterion of [[grp.foundations.order-of-element]], $m$ and $n$ both divide $kc$, so their least common multiple $L$ divides $kc$. Writing $L = c \cdot (L/c)$ and cancelling $c$: $L/c$ divides $k$. Taking $k = |ab|$ gives part 3.
 
   *Part 2.* Since $c$ divides $d$, $L/c = (L/d) \cdot (d/c)$ with $d/c$ an integer (and $L/d$ is an integer because $d$ divides $m$, which divides $L$). So $L/d$ divides $L/c$, which divides $|ab|$ by part 3.
 
@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.order-of-element]], [[grp.foundations.intersection-of-subgroups]],
     [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-divides-group-order]];
     the fact that a common multiple is a multiple of the least common multiple.'
-legacy_target: grp.foundations.order-of-commuting-product
+proves: grp.foundations.order-of-commuting-product
+scope_review: reconciled
 references:
 - grp.foundations.commuting-powers
 - grp.foundations.intersection-of-subgroups
@@ -62,3 +63,23 @@ annotations:
   packaging:
   - Direct. The technique is [[tech.compute-order-as-lcm]], in the general form in which the two cyclic
     subgroups may overlap.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Separate commuting factor powers and turn an identity power of a shared element into identity
+    powers of both factors.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Translate those identity powers into divisibility by each factor order.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Show that the common powers form a subgroup of both cyclic groups.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify the sizes of those cyclic groups with the factor orders.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: Conclude that the size of the common subgroup divides both cyclic group orders.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Raise a shared power to the order of the common subgroup to get the identity.

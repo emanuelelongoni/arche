@@ -57,7 +57,8 @@ cited_uses:
   citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
     [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
     [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
-legacy_target: grp.series.chief-factor-structure
+proves: grp.series.chief-factor-structure
+scope_review: reconciled
 references:
 - grp.cosets.normal-intersection-and-product
 - grp.homs.second-isomorphism
@@ -83,3 +84,27 @@ annotations:
     packaging: a finite group has a composition series through any subnormal series without repeated terms
     ([[grp.series.composition-series-through-a-normal-subgroup]]), and the factors between $G_i$ and $G_{i+1}$
     are the composition factors of $S_i^{k_i}$, which are $k_i$ copies of $S_i$ by [[grp.series.composition-factors-of-products]].'
+requires:
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Recognise each finite chief factor as a minimal normal subgroup of the corresponding quotient.
+- atom: grp.series.abelian-or-centreless-minimal-normal
+  capability: apply
+  reason: Transfer both cases and their conjugation properties through the action of the quotient on the chief
+    factor.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Build a chain by adding one simple direct factor at a time with trivial intersection.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify each successive quotient of that product chain with the single simple factor that was added.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Lift each chain of a chief factor to intermediate subgroups inside the original interval.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Identify relative factors of the lifted chain with those of the product chain.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Read the composition multiplicities and length from the constructed composition series of the group
+    and of each chief factor.

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
 - atom: grp.products.holomorph-as-normaliser
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
-legacy_target: grp.products.holomorph-of-cyclic
+proves: grp.products.holomorph-of-cyclic
+scope_review: reconciled
 references:
 - grp.homs.aut-of-cyclic
 - grp.products.affine-group
@@ -33,3 +34,20 @@ annotations:
   - '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Identify the distinct cyclic-group automorphisms with multiplication by units.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Realise the holomorph as the group of multiplications and translations and as the normaliser
+    of the translation subgroup.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compute the affine map law from the twisted product.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify nonzero prime-field residues with the units.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Identify the n-cycle with translation by one after relabelling the n points.

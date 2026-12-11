@@ -59,7 +59,8 @@ cited_uses:
   citation: '[[grp.series.operator-isomorphism-theorems]] (parts 1, 4 and 6), [[grp.series.butterfly-grid]],
     [[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.jordan-holder]],
     [[grp.series.equivalence-ignores-trivial-factors]], [[grp.series.refinement]].'
-legacy_target: grp.series.operator-jordan-holder
+proves: grp.series.operator-jordan-holder
+scope_review: reconciled
 references:
 - grp.series.butterfly-grid
 - grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell
@@ -79,3 +80,22 @@ annotations:
     [[grp.series.refinement]].'
   packaging:
   - Direct, by rereading earlier proofs; no induction.
+requires:
+- atom: grp.series.operator-composition-series
+  capability: interpret
+  reason: Use the meanings of operator subgroup, simple factor, refinement and equivalence in the corresponding
+    operator chains.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Use equivariant correspondence in the unrefinability argument and the equivariant second isomorphism
+    in every cell.
+- atom: grp.series.butterfly-grid.proof-apply-the-butterfly-lemma-in-each-cell
+  capability: apply
+  reason: Use the underlying subnormal grid and product and intersection identities after checking its terms
+    are operator subgroups.
+- atom: grp.series.schreier-refinement.proof-butterfly-grid
+  capability: apply
+  reason: Use the transposed cell matching and simultaneous deletion of repetitions for the equivariant factors.
+- atom: grp.series.equivalence-ignores-trivial-factors
+  capability: apply
+  reason: Keep only matched nontrivial factors and bound how many can survive in the original chain.

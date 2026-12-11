@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
-legacy_target: grp.nilpotent.subgroups-subnormal
+proves: grp.nilpotent.subgroups-subnormal
+scope_review: reconciled
 references:
 - grp.nilpotent.nilpotent-group
 - grp.nilpotent.upper-central-series
@@ -35,3 +36,17 @@ annotations:
   - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
   packaging:
   - Direct for part 1; induction on $k$ for part 2.
+requires:
+- atom: grp.nilpotent.upper-central-series-properties
+  capability: apply
+  reason: Each step is central modulo the preceding term, so adjoining it gives a normal extension of
+    the previous product with H.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: At the class index the upper term is all of G.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Each product of H and an upper central term is a subgroup.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The normaliser criterion also bounds the terms of the iterated normaliser tower.

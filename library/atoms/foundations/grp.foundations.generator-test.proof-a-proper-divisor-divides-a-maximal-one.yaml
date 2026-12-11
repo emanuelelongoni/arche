@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
-legacy_target: grp.foundations.generator-test
+proves: grp.foundations.generator-test
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.elements-of-order-d-in-cyclic
@@ -46,3 +47,13 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-cyclic-group]].'
   packaging:
   - Both directions direct; the second is by contraposition.
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Use that the order divides each exponent giving the identity, and conversely.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Make the group order a valid identity exponent for the finite-group specialisation.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identify generators by having order equal to the group order.

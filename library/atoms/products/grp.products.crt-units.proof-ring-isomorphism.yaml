@@ -14,25 +14,39 @@ body: |-
   Counting the two sides gives $\varphi(mn) = \varphi(m)\varphi(n)$. Composing with $\operatorname{Aut}(C_k) \cong U(k)$ for $k = mn, m, n$ ([[grp.homs.aut-of-cyclic]]) gives the statement about automorphisms. $\blacksquare$
 
 
-  A residue $x$ is a unit modulo $k$ exactly when $\gcd(x, k) = 1$ ([[grp.foundations.units-mod-n]]); with that fact the equality $\theta(U(mn)) = U(m) \times U(n)$ can also be read off from "$\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$". That is the same proof with the ring structure hidden.
+  A residue $x$ is a unit modulo $k$ exactly when $\gcd(x, k) = 1$ ([[grp.foundations.units-mod-n-form-a-group]]); with that fact the equality $\theta(U(mn)) = U(m) \times U(n)$ can also be read off from "$\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$". That is the same proof with the ring structure hidden.
 source:
   path: lessons/groups/products/03-crt.md
   first: 417
   last: 432
 cited_uses:
-- atom: grp.foundations.units-mod-n
-  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.foundations.units-mod-n-form-a-group
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
 - atom: grp.homs.aut-of-cyclic
-  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
 - atom: grp.products.crt
-  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
-legacy_target: grp.products.crt-units
+  citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
 references:
-- grp.foundations.units-mod-n
+- grp.foundations.units-mod-n-form-a-group
 - grp.homs.aut-of-cyclic
 - grp.products.crt
 annotations:
   uses_note:
-  - '[[grp.products.crt]], [[grp.foundations.units-mod-n]], [[grp.homs.aut-of-cyclic]].'
+  - '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
   packaging:
   - Direct.
+proves: grp.products.crt-units
+scope_review: reconciled
+requires:
+- atom: grp.products.crt-two-moduli-isomorphism-criterion
+  capability: apply
+  reason: Obtain bijectivity of the reduction map for coprime moduli.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use multiplicativity of reduction and the preservation of the multiplicative identity.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Recognise the invertible elements as the unit groups and count their orders by the totient.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Transfer the isomorphism of unit groups to automorphism groups of cyclic groups.

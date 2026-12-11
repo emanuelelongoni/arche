@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
     The exponent theorem is not used: the hypothesis supplies $u$.'
-legacy_target: grp.abelian.lift-cosets-mod-exponent-element
+proves: grp.abelian.lift-cosets-mod-exponent-element
+scope_review: reconciled
 references:
 - grp.abelian.exponent-of-a-group
 - grp.cosets.quotient-group
@@ -43,3 +44,15 @@ annotations:
     The exponent theorem is not used: the hypothesis supplies $u$.'
   packaging:
   - 'Direct: the element is constructed.'
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: apply
+  reason: The exponent kills every element and therefore every coset.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Taking powers in the quotient determines whether a power of a representative lies in the cyclic
+    subgroup.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Divisibility of exponents makes the needed correction a power of the chosen generator and forces
+    the exact lift order.

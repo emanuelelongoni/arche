@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.foundations.order-of-element
   citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, and the definition of $|g|$ as a
     least positive exponent. Not the criterion of [[grp.foundations.order-of-element]].'
-legacy_target: grp.foundations.order-of-power
+proves: grp.foundations.order-of-power-finite
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
@@ -33,3 +34,11 @@ annotations:
     exponent. Not the criterion of [[grp.foundations.order-of-element]].'
   packaging:
   - Direct, in three steps.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Turn the Bézout linear combination into a product of powers and compare iterated powers.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Use the least positive exponent to establish the divisor case and compare the orders of mutual
+    powers.

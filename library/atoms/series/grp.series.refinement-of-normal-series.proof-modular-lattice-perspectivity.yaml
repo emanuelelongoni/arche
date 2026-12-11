@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.order.modular-lattice]], [[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]],
     [[grp.series.perspective-factors]], [[grp.series.refinement]], [[grp.series.schreier-refinement.proof-butterfly-grid]]
     (for the bookkeeping of positions only).'
-legacy_target: grp.series.refinement-of-normal-series
+proves: grp.series.refinement-of-normal-series
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.homs.second-isomorphism
@@ -69,3 +70,21 @@ annotations:
     of positions only).'
   packaging:
   - Direct; a computation in a lattice, then one translation.
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Compute the meet and join of normal subgroups by intersection and product inside the same normal
+    lattice.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: Use the modular identity to identify the common meet of the two opposite sides of each cell.
+- atom: grp.series.perspective-factors
+  capability: apply
+  reason: Use the two lattice identities to see that each wing quotient is perspective to the body quotient.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Turn each perspective pair of quotients into an isomorphic pair.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Read off inclusion of the original chains at the specified positions and compare factors via cell
+    transposition.

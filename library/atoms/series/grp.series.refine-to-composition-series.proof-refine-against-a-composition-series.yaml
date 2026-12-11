@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
     [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
-legacy_target: grp.series.refine-to-composition-series
+proves: grp.series.refine-to-composition-series
+scope_review: reconciled
 references:
 - grp.series.composition-iff-unrefinable
 - grp.series.composition-series
@@ -55,3 +56,20 @@ annotations:
     [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.series.schreier-refinement
+  capability: apply
+  reason: Get equivalent refinements of the given series and the comparison composition series.
+- atom: grp.series.composition-iff-unrefinable
+  capability: apply
+  reason: Use that the refinement of a composition series can only repeat its terms, leaving precisely its
+    old nontrivial factors.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Keep the terms of the originally repetition-free series while removing repeated terms of its refinement.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Extend a subnormal chain to a series having the designated subgroup as one term.
+- atom: grp.series.splicing-series
+  capability: apply
+  reason: Turn the part of a composition series above a normal subgroup into a composition series for the quotient.

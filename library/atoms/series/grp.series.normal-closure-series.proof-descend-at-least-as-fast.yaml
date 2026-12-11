@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
 - atom: grp.series.subnormal-subgroup
   citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
-legacy_target: grp.series.normal-closure-series
+proves: grp.series.normal-closure-series
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.series.subnormal-subgroup
@@ -32,3 +33,15 @@ annotations:
   - '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
   packaging:
   - Induction along the chain, on the index $i$.
+requires:
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Use minimality of each normal closure inside its current term to compare with the intersection of
+    the next arbitrary term.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Read off a witnessing chain and the least possible defect once the closure series reaches H.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Check that the intersection with the next term of a witnessing chain is normal in the corresponding
+    closure term.

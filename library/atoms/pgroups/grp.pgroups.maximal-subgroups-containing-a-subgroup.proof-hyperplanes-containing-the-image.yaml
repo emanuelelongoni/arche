@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.pgroups.maximal-subgroups]], [[grp.nilpotent.frattini-subgroup]], [[grp.pgroups.burnside-basis]],
     [[grp.homs.correspondence]], [[grp.pgroups.elementary-abelian-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.maximal-subgroups-containing-a-subgroup
+proves: grp.pgroups.maximal-subgroups-containing-a-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.correspondence
@@ -67,3 +68,17 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: two correspondences, then a count of hyperplanes.'
+requires:
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The maximal subgroups are preimages of hyperplanes in the Frattini quotient.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Since H is proper its image in the Frattini quotient cannot span the whole vector space.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Hyperplanes containing the image of H correspond to hyperplanes of the quotient by that image.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The count of hyperplanes in the quotient gives the required number of maximal subgroups containing
+    H.

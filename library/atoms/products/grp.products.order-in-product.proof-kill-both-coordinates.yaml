@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.products.direct-product]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]
     (for $g^{mn} = (g^m)^n$ and for negative powers).'
-legacy_target: grp.products.order-in-product
+proves: grp.products.order-in-product
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.order-of-element
@@ -41,3 +42,14 @@ annotations:
     (for $g^{mn} = (g^m)^n$ and for negative powers).'
   packaging:
   - Direct, with an induction on $k$ for the formula for powers.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute powers in a direct product coordinate by coordinate.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use the power recursion and coordinatewise inverses to establish the formula for integer powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Identify identity exponents in each coordinate as multiples of its finite order, or only zero
+    in the infinite-order case.

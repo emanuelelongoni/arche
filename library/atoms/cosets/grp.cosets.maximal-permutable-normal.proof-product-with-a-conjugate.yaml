@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.conjugation-preserves-structure]],
     [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.maximal-permutable-normal
+proves: grp.cosets.maximal-permutable-normal
+scope_review: reconciled
 references:
 - grp.cosets.conjugate-subgroup
 - grp.cosets.conjugation-preserves-structure
@@ -51,3 +52,13 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Case split on the two subgroups allowed by maximality; the second case is refuted by contradiction.
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: A permuting conjugate gives an intermediate subgroup.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: Forces the intermediate subgroup to be an endpoint.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation invariance supplies the conclusion.

@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
 - atom: grp.foundations.monoid
   citation: '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
-legacy_target: grp.foundations.inverse-in-a-monoid-unique
+proves: grp.foundations.inverse-in-a-monoid-unique
+scope_review: reconciled
 references:
 - grp.foundations.false-inverses-agree-without-associativity
 - grp.foundations.generalised-associativity
@@ -43,3 +44,10 @@ annotations:
   - '[[grp.foundations.monoid]], [[grp.foundations.invertible-element]], [[grp.foundations.generalised-associativity]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Read the one-sided inverse equations and check when the same candidate satisfies both.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Expose the inverse pair in each product of ab and its proposed inverse.

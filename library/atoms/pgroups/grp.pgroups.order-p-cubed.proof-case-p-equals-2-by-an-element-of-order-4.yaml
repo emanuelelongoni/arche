@@ -50,7 +50,8 @@ cited_uses:
 - atom: grp.zoo.q8
   citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
     [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
-legacy_target: grp.pgroups.order-p-cubed
+proves: grp.classification.order-8
+scope_review: reconciled
 references:
 - grp.classification.order-8
 - grp.cosets.index-two-normal
@@ -67,3 +68,17 @@ annotations:
   packaging:
   - Direct, with a two-way case split on $b^2$. The full data sheet of the groups of order $8$ belongs
     to [[grp.classification.order-8]].
+requires:
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: A nonabelian group of order eight with no element of order eight must have an element of order
+    four.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Its cyclic subgroup of order four has index two and is normal.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: apply
+  reason: The dihedral and quaternion models realise the two distinct possible multiplication rules.
+- atom: grp.pgroups.abelian-order-p-cubed
+  capability: apply
+  reason: The abelian groups of order eight are the three abelian cases in the prime-cubed classification.

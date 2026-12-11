@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.centre
+proves: grp.cosets.centre-subgroup-properties
+scope_review: reconciled
 references:
 - grp.cosets.abelian-all-normal
 - grp.cosets.centraliser
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The centre is the centraliser of the full group.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation fixes each element of every subgroup of the centre.

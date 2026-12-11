@@ -52,7 +52,8 @@ cited_uses:
 - atom: grp.products.semidirect-unique-factorisation
   citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
     [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.complements-and-crossed-homomorphisms
+proves: grp.products.complements-and-crossed-homomorphisms
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.products.complement
@@ -65,3 +66,22 @@ annotations:
     [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct, part by part.
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Read the complement as one representative in each coset and use uniqueness of its two coordinates.
+- atom: grp.products.crossed-homomorphism
+  capability: apply
+  reason: Test closure with the crossed law and use that law to identify the identity and inverse representatives.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Recognise closed sets of representatives containing the identity and inverses as subgroups.
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: Reduce conjugacy of complements under G to conjugacy by elements of N.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Rearrange pointwise products to compute cocycles and coboundaries when N is abelian.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Read the number of coboundaries from the kernel of the map from N.

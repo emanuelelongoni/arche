@@ -17,7 +17,7 @@ body: |-
 
   $$\varphi(fg) = \prod_{t=1}^{m} \varphi_{s_t}(f(s_t) g(s_t)) = x_1 y_1\, x_2 y_2 \cdots x_m y_m .$$
 
-  For $t \neq u$, $y_t$ commutes with $x_u$, since they lie in the images of $\varphi_{s_t}$ and $\varphi_{s_u}$ with $s_t \neq s_u$. Induction on $m$ gives $x_1 y_1 x_2 y_2 \cdots x_m y_m = x_1 \cdots x_m\, y_1 \cdots y_m$: for $m = 1$ there is nothing to do, and for $m > 1$ the induction hypothesis rewrites $x_2 y_2 \cdots x_m y_m$ as $x_2 \cdots x_m\, y_2 \cdots y_m$, after which $y_1$ moves to the right past $x_2, \dots, x_m$, each of which commutes with it. By the remark on $S$ above, $x_1 \cdots x_m = \varphi(f)$ and $y_1 \cdots y_m = \varphi(g)$. So $\varphi$ is a homomorphism. For $g \in G_i$, $\varphi(\iota_i(g))$ is $\varphi_i(g)$ if $g \neq e$ and $e = \varphi_i(e)$ if $g = e$, so $\varphi \circ \iota_i = \varphi_i$.
+  For $t \neq u$, $y_t$ commutes with $x_u$, since they lie in the images of $\varphi_{s_t}$ and $\varphi_{s_u}$ with $s_t \neq s_u$. Induction on $m$ gives $x_1 y_1 x_2 y_2 \cdots x_m y_m = x_1 \cdots x_m\, y_1 \cdots y_m$: for $m=0$ both sides are empty products, for $m=1$ the equality is immediate, and for $m>1$ the induction hypothesis rewrites $x_2 y_2 \cdots x_m y_m$ as $x_2 \cdots x_m\, y_2 \cdots y_m$, after which $y_1$ moves to the right past $x_2, \dots, x_m$, each of which commutes with it. By the remark on $S$ above, $x_1 \cdots x_m = \varphi(f)$ and $y_1 \cdots y_m = \varphi(g)$. So $\varphi$ is a homomorphism. For $g \in G_i$, $\varphi(\iota_i(g))$ is $\varphi_i(g)$ if $g \neq e$ and $e = \varphi_i(e)$ if $g = e$, so $\varphi \circ \iota_i = \varphi_i$.
 
   *Uniqueness.* Two homomorphisms that agree on every coordinate subgroup agree on the subgroup these generate, since the elements where two homomorphisms agree form a subgroup; by part 2 of [[grp.products.direct-sum]] that subgroup is the whole direct sum. $\blacksquare$
 source:
@@ -31,7 +31,8 @@ cited_uses:
   citation: '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
 - atom: grp.products.direct-sum
   citation: '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
-legacy_target: grp.products.homs-from-sum-commuting-images
+proves: grp.products.homs-from-sum-commuting-images
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.permutations.generators-of-sn
@@ -41,3 +42,17 @@ annotations:
   - '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-sum-properties
+  capability: apply
+  reason: Decompose a finitely supported family into finitely many coordinate insertions and recover the
+    map from its restrictions.
+- atom: grp.products.support
+  capability: apply
+  reason: Place the support of a product inside the union of the two finite supports.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Express each rearrangement of commuting factors as a sequence of adjacent swaps.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify two homomorphisms that agree on all coordinate subgroups.

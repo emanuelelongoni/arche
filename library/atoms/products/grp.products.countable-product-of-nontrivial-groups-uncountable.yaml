@@ -1,0 +1,20 @@
+id: grp.products.countable-product-of-nontrivial-groups-uncountable
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Assuming countable choice, the direct product of a countably infinite family of nontrivial groups is uncountable.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 231
+  last: 238
+references:
+- grp.products.infinite-direct-product
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The product allows arbitrary component functions.
+relations:
+- relation: specialises
+  target: grp.products.cardinality-of-products
+  reason: This is the unrestricted-product cardinality result, which only needs nontrivial factors.

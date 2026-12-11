@@ -35,7 +35,8 @@ cited_uses:
 - atom: tech.classify-actions-up-to-equivalence
   citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
     [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
-legacy_target: grp.products.count-semidirect-products
+proves: grp.products.count-semidirect-products
+scope_review: reconciled
 references:
 - grp.homs.homs-from-cyclic
 - grp.products.equivalent-actions
@@ -49,3 +50,19 @@ annotations:
     [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: Identify the orbits of the action on homomorphisms with their action-equivalence classes.
+- atom: grp.products.equivalent-actions-give-isomorphism
+  capability: apply
+  reason: Make the map from orbits to group isomorphism classes well defined.
+- atom: grp.products.semidirect-isomorphism-converse
+  capability: apply
+  reason: Ensure equal isomorphism classes come from the same orbit under the given hypotheses.
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Recognise equality of orbits of a finite cyclic action from conjugacy of its image.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Realise each proposed cyclic subgroup by choosing the image of a generator.

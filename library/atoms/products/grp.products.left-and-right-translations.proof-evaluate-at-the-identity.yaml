@@ -45,7 +45,8 @@ cited_uses:
   citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
     [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
     [[grp.homs.first-isomorphism]].'
-legacy_target: grp.products.left-and-right-translations
+proves: grp.products.left-and-right-translations
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.inner-automorphisms
@@ -61,3 +62,25 @@ annotations:
     [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct. The move is [[tech.left-and-right-translations-commute]].
+requires:
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: Commute a right translation past a left translation in the product formula.
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Use the coordinate formulas to compute the kernel of the translation-pair homomorphism.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: Use the product of matching translations as the inner automorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the image and the final holomorph quotient via the two kernel computations.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Obtain the two normal translation factors and the ambient holomorph decomposition.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Project each holomorph element onto its automorphism component.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Use normality of the inner automorphism subgroup to form the final quotient.

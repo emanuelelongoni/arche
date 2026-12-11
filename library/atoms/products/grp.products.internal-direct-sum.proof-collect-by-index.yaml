@@ -9,7 +9,7 @@ body: |-
 
   *(a).* For $i \neq j$, $H_i \cap H_j \subseteq H_i \cap \langle H_k : k \neq i \rangle = \lbrace e \rbrace$ by (I). Both are normal by (N), so for $h \in H_i$ and $k \in H_j$ the commutator $h k h^{-1} k^{-1} = (h k h^{-1}) k^{-1} = h (k h^{-1} k^{-1})$ lies in $H_j$ and in $H_i$, hence is $e$, and $hk = kh$. This is [[grp.products.normal-trivial-intersection-commute]].
 
-  *(b), existence.* By (a) the family commutes elementwise and by (G) it generates $G$, so by Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]) every element is a product of elements of distinct members; delete the identity factors.
+  *(b), existence.* By (a) the family commutes elementwise and by (G) it generates $G$, so every element is a finite word in members. Move the factors from each member together, multiply them in that subgroup and delete the identity factors.
 
   *(b), uniqueness.* Let $g$ have reduced expressions on $F_1$ and $F_2$ with elements $h_i$ and $k_i$, and extend both by $e$ to $F = F_1 \cup F_2 = \lbrace f_1, \dots, f_n \rbrace$ as in Proof A. By (a), $h_{f_1} \cdots h_{f_n} = g = k_{f_1} \cdots k_{f_n}$. Hence
 
@@ -35,7 +35,8 @@ cited_uses:
 - atom: x.grp.products.infinite-products-and-direct-sums.03
   citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.independent-products-nontrivial]],
     [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
-legacy_target: grp.products.internal-direct-sum
+proves: grp.products.internal-direct-sum-multiplication-isomorphism
+scope_review: reconciled
 references:
 - grp.products.homs-from-sum-commuting-images
 - grp.products.independent-products-nontrivial
@@ -47,3 +48,17 @@ annotations:
     [[grp.products.homs-from-sum-commuting-images]], Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Use the normality and trivial intersection of each pair of distinct members to commute their
+    elements.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Begin with a finite word in the members before collecting its factors by index.
+- atom: grp.products.independent-products-nontrivial
+  capability: apply
+  reason: Use independence to force every grouped factor in an identity product to be the identity.
+- atom: grp.products.homs-from-sum-commuting-images
+  capability: apply
+  reason: Construct the multiplication homomorphism out of the external direct sum.

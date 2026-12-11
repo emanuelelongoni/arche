@@ -11,7 +11,7 @@ body: |-
 
   $$(n, e)(e, h)(n^{-1}, e) = (n, h)(n^{-1}, e) = \bigl(n\, \varphi_h(n^{-1}),\ h\bigr) = \bigl(n\, \varphi_h(n)^{-1},\ h\bigr) .$$
 
-  This lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, when $\varphi_h(n) = n$. If $\widehat{H}$ is normal, this holds for every $n$ and $h$, which is (1). The other implications are as in Proof A. $\blacksquare$
+  This lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, when $\varphi_h(n) = n$. If $\widehat{H}$ is normal, this holds for every $n$ and $h$, which is (1). $\blacksquare$
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 408
@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-structure]].'
-legacy_target: grp.products.semidirect-direct-iff-trivial-action
+proves: grp.products.normal-standard-complement-trivial-action
+scope_review: reconciled
 references:
 - grp.products.semidirect-structure
 annotations:
@@ -27,3 +28,14 @@ annotations:
   - '[[grp.products.semidirect-structure]].'
   packaging:
   - Direct computation.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Compute conjugation of the standard complement by an element of the first factor.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Identify membership in the complement by its first coordinate and take inverses in the embedded
+    first factor.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Pass inverses through the twisting automorphism.

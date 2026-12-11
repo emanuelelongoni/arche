@@ -1,0 +1,24 @@
+id: grp.products.product-centre-coordinatewise
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For any groups $G,H$, the centre satisfies $Z(G\times H)=Z(G)\times Z(H)$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 207
+  last: 214
+references:
+- grp.products.direct-product
+- grp.cosets.centre
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product combines the two group operations coordinatewise.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion compares the elements commuting with each entire group.
+relations:
+- relation: specialises
+  target: grp.products.centre-of-product
+  reason: This isolates the centre formula from the centraliser, class and derived subgroup formulas.

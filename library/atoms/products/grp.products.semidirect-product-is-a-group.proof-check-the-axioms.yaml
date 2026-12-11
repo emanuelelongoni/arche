@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
 - atom: grp.products.semidirect-product
   citation: '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
-legacy_target: grp.products.semidirect-product-is-a-group
+proves: grp.products.semidirect-product-is-a-group
+scope_review: reconciled
 references:
 - grp.homs.automorphism-group
 - grp.homs.homomorphism
@@ -47,3 +48,13 @@ annotations:
   - '[[grp.products.semidirect-product]], [[grp.homs.homomorphism]], [[grp.homs.automorphism-group]].'
   packaging:
   - 'Direct: each axiom is checked.'
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Expand the twisted pair product in both orders of bracketing and solve the inverse equations.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Use composition of automorphisms to identify the action of a product in H.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use preservation of identity and inverses for the action map and its automorphisms.

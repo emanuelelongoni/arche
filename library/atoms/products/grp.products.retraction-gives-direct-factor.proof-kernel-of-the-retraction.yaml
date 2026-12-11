@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
 - atom: grp.products.direct-factor-quotient
   citation: '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
-legacy_target: grp.products.retraction-gives-direct-factor
+proves: grp.products.retraction-gives-direct-factor
+scope_review: reconciled
 references:
 - grp.homs.kernel-normal
 - grp.products.direct-factor
@@ -35,3 +36,17 @@ annotations:
   - '[[grp.products.direct-factor]], [[grp.products.direct-factor-quotient]], [[grp.homs.kernel-normal]].'
   packaging:
   - A cycle of implications.
+requires:
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Obtain the projection onto the given direct factor by using the quotient by the other factor.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Use the kernel of a retraction as a normal subgroup.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Recognise the internal direct product from normality of both factors, full product and trivial
+    intersection.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Move inverses through the retraction when showing that the other coordinate lands in its kernel.

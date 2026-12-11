@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
 - atom: grp.products.goursat
   citation: '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
-legacy_target: grp.products.subgroups-of-cp-squared
+proves: grp.products.subgroups-of-cp-squared
+scope_review: reconciled
 references:
 - grp.homs.aut-of-cyclic
 - grp.products.goursat
@@ -26,3 +27,14 @@ annotations:
   - '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
   packaging:
   - 'Direct: a classification by cases on the Goursat data.'
+requires:
+- atom: grp.products.goursat
+  capability: apply
+  reason: Use the subgroup size formula to distinguish the two axis cases from the graphs of automorphisms.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Give the two possible subgroup sizes in each prime-order factor and exclude other subgroup orders
+    in the product.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Count the distinct graphs by the number of automorphisms of a cyclic group of prime order.

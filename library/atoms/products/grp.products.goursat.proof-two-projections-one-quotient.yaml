@@ -17,8 +17,6 @@ body: |-
 
   *$L$ is the preimage of a graph.* The map $\pi : A \times B \to (A/A_0) \times (B/B_0)$, $\pi(a, b) = (aA_0, bB_0)$, is a surjective homomorphism with kernel $A_0 \times B_0 = K$. The graph $\Gamma = \lbrace (u, \theta_L(u)) : u \in A/A_0 \rbrace$ is a subgroup of the target because $\theta_L$ is a homomorphism, and by the display above $\pi(L) = \Gamma$ (each $u = aA_0$ is reached). $L$ is a subgroup of $A \times B$ containing $\ker \pi$, so by the correspondence theorem ([[grp.homs.correspondence]]) $L = \pi^{-1}(\pi(L)) = \pi^{-1}(\Gamma)$, which is the set of $(a, b) \in A \times B$ with $\theta_L(aA_0) = bB_0$. This proves part 1.
 
-  *Parts 2 and 3.* For a quintuple $Q$, $L_Q = \pi^{-1}(\Gamma_\theta)$ is the preimage of the subgroup $\Gamma_\theta = \lbrace (u, \theta(u)) \rbrace$ under a homomorphism, so it is a subgroup. That its projections, axis parts and map are $A$, $B$, $A_0$, $B_0$ and $\theta$ is the same five-line check as in Proof A, part 2, and part 3 follows as there; this proof borrows both.
-
   *Part 4.* $L/K \cong A/A_0$, so by Lagrange's theorem $|L| = |K| \cdot |A/A_0| = |A_0|\,|B_0| \cdot |A|/|A_0| = |A| \cdot |B_0|$, and likewise $|L| = |A_0| \cdot |B|$ from $L/K \cong B/B_0$. $\blacksquare$
 source:
   path: lessons/groups/products/05-goursat.md
@@ -40,7 +38,8 @@ cited_uses:
 - atom: grp.products.factors-in-product
   citation: '[[grp.products.factors-in-product]], [[grp.homs.image-of-normal-subgroup]], [[grp.homs.first-isomorphism]],
     [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
-legacy_target: grp.products.goursat
+proves: grp.products.goursat-common-quotient
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.correspondence
@@ -53,3 +52,20 @@ annotations:
     [[grp.homs.correspondence]], [[grp.cosets.lagrange]]; for parts 2 and 3, the check in Proof A.'
   packaging:
   - 'Direct: two applications of the first isomorphism theorem and one of the correspondence theorem.'
+requires:
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: Intersect each normal coordinate subgroup with L to obtain normality of its axis subgroup within
+    L.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Send each normal axis subgroup of L to a normal subgroup of its corresponding projection.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the two quotient groups with the quotient of L by the common kernel.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Recover L as the full inverse image of the isomorphism’s graph because L contains the kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Read the finite order of L from each quotient order and the size of the common kernel.

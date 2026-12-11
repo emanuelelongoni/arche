@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
 - atom: grp.products.product-commutative-associative
   citation: '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
-legacy_target: grp.products.cancellation-forms-equivalent
+proves: grp.products.cancellation-forms-equivalent
+scope_review: reconciled
 references:
 - grp.products.internal-direct-product
 - grp.products.product-commutative-associative
@@ -36,3 +37,13 @@ annotations:
   - '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
   packaging:
   - A cycle of three implications.
+requires:
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Move between external products and internal decompositions carried along an isomorphism.
+- atom: grp.products.product-isomorphism-swap-and-relabel
+  capability: apply
+  reason: Replace the cancellable factor by an isomorphic factor in an external product.
+- atom: grp.foundations.isomorphism-is-an-equivalence
+  capability: apply
+  reason: Compose and invert the identifications to cancel the same factor in the different forms.

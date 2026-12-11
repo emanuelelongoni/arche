@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
 - atom: grp.products.infinite-direct-product
   citation: '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
-legacy_target: grp.products.product-universal-property-family
+proves: grp.products.product-universal-property-family
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.products.infinite-direct-product
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
   packaging:
   - Direct; existence and uniqueness separately.
+requires:
+- atom: grp.products.family-product-group-laws
+  capability: apply
+  reason: Build a homomorphism by checking each coordinate of its proposed operation law.
+- atom: grp.products.support
+  capability: apply
+  reason: Identify the support of the image of each input with the indices where its prescribed homomorphism
+    takes a nonidentity value.

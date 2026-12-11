@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.products.order-in-product]], [[grp.foundations.order-of-element]].'
 - atom: grp.products.order-in-product
   citation: '[[grp.products.order-in-product]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.products.crt
+proves: grp.products.crt
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 - grp.products.order-in-product
@@ -34,3 +35,19 @@ annotations:
   - '[[grp.products.order-in-product]], [[grp.foundations.order-of-element]].'
   packaging:
   - A cycle of implications, (1) ⇒ (2) ⇒ (3) ⇒ (1); the last is direct.
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Check well-definedness and additivity of reducing a residue to each factor.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Compute the order of the element with both coordinates equal to one.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Use that a finite group is cyclic if and only if it contains an element of its full order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Bound every element order by divisibility into the least common multiple of the two moduli.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Upgrade surjectivity of the reduction map between sets of size mn to bijectivity.

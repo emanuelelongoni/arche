@@ -1,0 +1,30 @@
+id: grp.products.small-symmetric-point-stabiliser-normal-complement
+kind: statement
+cluster: products
+status: draft
+body: |-
+  For $1\le n\le4$ let $P_n$ be the stabiliser of $n$ in $S_n$. It has a unique normal complement of order $n$. For $n=1,2,3,4$ these complements are respectively $\{e\}$, $S_2$, $A_3$, and the normal Klein four subgroup $V$ of $S_4$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 323
+  last: 333
+references:
+- grp.permutations.symmetric-group
+- grp.permutations.klein-four-in-s4
+- grp.products.complement
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The stabiliser consists of the permutations fixing the chosen point.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: This specifies the degree-four normal complement.
+- atom: grp.products.complement
+  capability: read
+  reason: The complement must have trivial intersection with the stabiliser and together they must generate
+    the whole group.
+relations:
+- relation: specialises
+  target: grp.products.point-stabiliser-normal-complement
+  reason: The existence, uniqueness and order are proved directly for these four degrees. The larger-degree
+    argument uses the separate normal-subgroup classification.

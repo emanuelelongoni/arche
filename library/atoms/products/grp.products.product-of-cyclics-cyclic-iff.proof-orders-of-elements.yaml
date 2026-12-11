@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.products.order-in-product
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.products.order-in-product]], [[grp.foundations.order-divides-group-order]],
     [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.products.product-of-cyclics-cyclic-iff
+proves: grp.products.product-of-cyclics-cyclic-iff
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.foundations.order-divides-group-order
@@ -47,3 +48,22 @@ annotations:
     [[grp.products.lcm-equals-product]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - Direct, both directions.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Infer that each coordinate subgroup is cyclic when the whole product is cyclic.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Read the order of each element as the lcm of its coordinate orders.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Make each coordinate element order divide the corresponding factor order.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Test cyclicity using an element whose order equals the product order.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: Check when the lcm of the factor orders reaches their product.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Identify the cyclic result with the cyclic group of the product order.

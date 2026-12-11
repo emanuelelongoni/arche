@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
 - atom: grp.products.semidirect-structure
   citation: '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
-legacy_target: grp.products.semidirect-universal-property
+proves: grp.products.semidirect-universal-property
+scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.products.semidirect-structure
@@ -35,3 +36,14 @@ annotations:
   - '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: existence and uniqueness.'
+requires:
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Restrict to the two embedded factors and use their factorisation and conjugation formula.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Check the proposed extension against the twisted product of two general pairs.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Transport conjugation through the proposed homomorphism and use identity preservation to recover
+    its restrictions.

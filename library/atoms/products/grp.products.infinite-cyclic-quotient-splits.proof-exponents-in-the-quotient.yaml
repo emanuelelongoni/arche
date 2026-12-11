@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
 - atom: grp.products.complement
   citation: '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
-legacy_target: grp.products.infinite-cyclic-quotient-splits
+proves: grp.products.lift-of-infinite-cyclic-generator-complements
+scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.products.complement
@@ -30,3 +31,14 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test the full product and the trivial intersection by reducing powers modulo N.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Use infinite order of the quotient generator to exclude identity powers of the lift with nonzero
+    exponent.
+- atom: grp.products.complement
+  capability: apply
+  reason: Recognise the cyclic subgroup as a complement from full product and trivial intersection.

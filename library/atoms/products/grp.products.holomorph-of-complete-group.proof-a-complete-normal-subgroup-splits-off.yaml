@@ -47,7 +47,8 @@ cited_uses:
   citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
     [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
     whose argument is repeated here in full.'
-legacy_target: grp.products.holomorph-of-complete-group
+proves: grp.products.complete-holomorph-internal-direct-product
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphism
 - grp.homs.inner-automorphisms
@@ -63,3 +64,26 @@ annotations:
     whose argument is repeated here in full.'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Identify the standard normal copy of G and the projection onto its automorphism group.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Use the centraliser to build the second factor and its trivial intersection with the first.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation to the complete normal subgroup and remove the inner part.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Recognise an internal product by normality, trivial intersection and full product.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Identify the second factor with the quotient by the normal factor.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Identify the automorphism group with G because all automorphisms are inner and the centre is
+    trivial.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: Recognise the second factor as the right translations in the permutation representation.

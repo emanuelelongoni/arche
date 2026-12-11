@@ -1,0 +1,29 @@
+id: grp.products.internal-direct-product-multiplication-isomorphism
+kind: statement
+cluster: products
+status: draft
+body: |-
+  If $H,K\trianglelefteq G$, $G=HK$, and $H\cap K=\{e\}$, then the multiplication map $(h,k)\mapsto hk$ is an isomorphism $H\times K\to G$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 158
+  last: 170
+references:
+- grp.products.direct-product
+- grp.cosets.normal-subgroup
+- grp.foundations.isomorphic-groups
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The source of the multiplication map is the external product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both subgroups are required to be normal in G.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim is that the multiplication map is a group isomorphism.
+relations:
+- relation: specialises
+  target: grp.products.internal-direct-product
+  reason: This isolates the forward implication about the multiplication map from the converse on images
+    of coordinate factors.

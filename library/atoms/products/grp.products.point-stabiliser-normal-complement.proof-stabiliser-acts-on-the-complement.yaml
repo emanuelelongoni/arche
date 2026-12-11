@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A normal complement $K$ can be matched with the $n$ points, so that conjugation by $P_n$ on $K$ becomes the action of $P_n$ on the points. Then every permutation of the elements of $K$ other than $e$ would be an automorphism of $K$. But an automorphism that fixes $a$ and $b$ must fix $ab$.
 
-  Suppose $n \ge 5$ and $S_n = K \rtimes P_n$ with $K$ normal. As in Proof A, $|K| = n$.
+  Suppose $n \ge 5$ and $S_n = K \rtimes P_n$ with $K$ normal. The trivial intersection and full product give $|K|\,|P_n|=|S_n|$, so $|K|=n!/(n-1)!=n$.
 
   *Step 1: match $K$ with the points.* Define $\beta : K \to \lbrace 1, \dots, n \rbrace$ by $\beta(k) = k(n)$. If $\beta(k) = \beta(k')$ then $k'^{-1} k$ fixes $n$, so it lies in $K \cap P_n = \lbrace e \rbrace$, and $k = k'$. So $\beta$ is injective, and since $|K| = n$ it is a bijection. It sends $e$ to the point $n$.
 
@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
 - atom: grp.products.semidirect-finite-criterion
   citation: '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
-legacy_target: grp.products.point-stabiliser-normal-complement
+proves: grp.products.large-symmetric-point-stabiliser-no-normal-complement
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.inner-automorphism
@@ -39,3 +40,19 @@ annotations:
   - '[[grp.products.semidirect-finite-criterion]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphism]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.products.finite-product-set-two-of-three
+  capability: apply
+  reason: Compute the putative complement order from the group and point stabiliser orders.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Count the point stabiliser and symmetric group to obtain the complement order.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Make the map from the complement to the points bijective once injectivity is shown.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Restrict conjugation by the stabiliser to automorphisms of its normal complement.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Choose the permutation that exchanges two specified points and fixes the other points.

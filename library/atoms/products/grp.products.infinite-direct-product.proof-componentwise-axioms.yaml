@@ -19,10 +19,19 @@ source:
   first: 241
   last: 256
 cited_uses: []
-legacy_target: grp.products.infinite-direct-product
+proves: grp.products.family-product-group-laws
+scope_review: reconciled
 references: []
 annotations:
   uses_note:
   - The group axioms in each $G_i$.
   packaging:
   - Direct.
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Use the componentwise operation and the specific formulas for evaluation and insertion.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Use closure, associativity, identities and inverses in each component to verify the corresponding
+    laws for families.

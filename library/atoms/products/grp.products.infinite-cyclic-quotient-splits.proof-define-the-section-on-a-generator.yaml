@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
 - atom: grp.products.split-iff-section
   citation: '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
-legacy_target: grp.products.infinite-cyclic-quotient-splits
+proves: grp.products.infinite-cyclic-quotient-splits
+scope_review: reconciled
 references:
 - grp.homs.homs-from-cyclic
 - grp.products.internal-semidirect-product
@@ -31,3 +32,16 @@ annotations:
   - '[[grp.homs.homs-from-cyclic]], [[grp.products.split-iff-section]], [[grp.products.internal-semidirect-product]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Define a homomorphism out of an infinite cyclic quotient by prescribing the generator image.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify the composite with the identity because it fixes the generator.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: Use the image of a section as a complement and identify each complement with the quotient.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Read the image of the section as the subgroup of powers of the lifted generator.

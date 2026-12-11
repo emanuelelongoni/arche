@@ -26,7 +26,6 @@ cited_uses:
   citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
 - atom: grp.products.crt
   citation: '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
-legacy_target: grp.products.crt-units
 references:
 - grp.foundations.units-mod-n-form-a-group
 - grp.homs.aut-of-cyclic
@@ -36,3 +35,18 @@ annotations:
   - '[[grp.products.crt]], [[grp.foundations.units-mod-n-form-a-group]], [[grp.homs.aut-of-cyclic]].'
   packaging:
   - Direct.
+proves: grp.products.crt-units
+scope_review: reconciled
+requires:
+- atom: grp.products.crt-two-moduli-isomorphism-criterion
+  capability: apply
+  reason: Obtain bijectivity of the reduction map for coprime moduli.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use multiplicativity of reduction and the preservation of the multiplicative identity.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Recognise the invertible elements as the unit groups and count their orders by the totient.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Transfer the isomorphism of unit groups to automorphism groups of cyclic groups.

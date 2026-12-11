@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
 - atom: grp.products.aut-of-product-factorwise
   citation: '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
-legacy_target: grp.products.central-automorphisms-of-product
+proves: grp.products.central-automorphisms-of-product
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.products.aut-of-product-factorwise
@@ -36,3 +37,16 @@ annotations:
   - '[[grp.cosets.centre]], [[grp.products.aut-of-product-factorwise]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Check the corrected product and its inverse coordinatewise.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Commute each correction past arbitrary elements and define the pointwise product of corrections.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Use the identity and inverse equations for the given correction homomorphism.
+- atom: grp.products.aut-of-product-factorwise
+  capability: apply
+  reason: Use that an automorphism in the factorwise image preserves each coordinate subgroup.

@@ -1,0 +1,24 @@
+id: grp.products.normaliser-of-left-translations
+kind: statement
+cluster: products
+status: draft
+body: |-
+  Let $L=\lambda(G)$ be the group of left translations of $G$. Then $N_{\operatorname{Sym}(G)}(L)=L\rtimes\operatorname{Aut}(G)$, using the ordinary action of the automorphisms on the underlying set. The permutations in this normaliser fixing $e$ are exactly the automorphisms of $G$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 225
+  last: 247
+references:
+- grp.products.holomorph
+- grp.actions.conjugation-on-subgroups
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: Left translations and automorphisms act as permutations of G.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Membership means conjugation preserves the subgroup of left translations.
+relations:
+- relation: specialises
+  target: grp.products.holomorph-as-normaliser
+  reason: This isolates the normaliser of the left translations from the action and right normaliser.

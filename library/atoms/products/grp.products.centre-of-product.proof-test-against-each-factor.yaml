@@ -56,7 +56,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.cosets.centraliser]],
     [[grp.cosets.conjugate]], [[grp.cosets.centre]], [[grp.solvable.commutator]], [[grp.solvable.derived-subgroup]],
     [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.products.centre-of-product
+proves: grp.products.centre-of-product
+scope_review: reconciled
 references:
 - grp.cosets.centraliser
 - grp.cosets.centre
@@ -73,3 +74,22 @@ annotations:
     [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compute products, conjugates and commutators one coordinate at a time.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Test whether a pair commutes with the fixed element in both coordinates.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Describe every conjugate by independent choices of conjugators in the two coordinates.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Test whether each coordinate commutes with its entire factor.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Pass from the coordinatewise commutators to the subgroups they generate.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: Use that the coordinate subgroups generate the whole product.

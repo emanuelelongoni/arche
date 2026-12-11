@@ -13,7 +13,7 @@ body: |-
   - If (b) and (c) hold, $m$ is a surjective map between finite sets of the same size, so it is injective, which is (a).
   - If (a) and (b) hold, $m$ is a bijection, so $|N|\,|H| = |G|$, which is (c).
 
-  The coprime case is as in Proof A. $\blacksquare$
+  When $N$ is normal, full product and trivial intersection give $G=N\rtimes H$. $\blacksquare$
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 363
@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.products.unique-representation-iff-trivial-intersection
   citation: '[[grp.products.unique-representation-iff-trivial-intersection]], and for the coprime case
     [[grp.cosets.lagrange]].'
-legacy_target: grp.products.semidirect-finite-criterion
+proves: grp.products.finite-product-set-two-of-three
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.unique-representation-iff-trivial-intersection
@@ -34,3 +35,14 @@ annotations:
   - '[[grp.products.unique-representation-iff-trivial-intersection]], and for the coprime case [[grp.cosets.lagrange]].'
   packaging:
   - Direct; three cases.
+requires:
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: apply
+  reason: Identify injectivity of the multiplication map with trivial intersection.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Use equality of the two finite cardinalities to pass from injectivity or surjectivity to bijectivity.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Identify the internal semidirect product once the product is the whole group and the intersection
+    is trivial.

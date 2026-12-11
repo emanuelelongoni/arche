@@ -32,7 +32,8 @@ cited_uses:
 - atom: grp.series.krull-remak-schmidt
   citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
     [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
-legacy_target: grp.products.cancellation
+proves: grp.products.cancellation
+scope_review: reconciled
 references:
 - grp.products.internal-product-of-many
 - grp.products.product-commutative-associative
@@ -50,3 +51,21 @@ relations:
   target: grp.series.krull-remak-schmidt
   reason: The two lists of indecomposable factors of A x G and of B x H agree up to isomorphism and order
     by that theorem, and removing the factors of G leaves those of A and B.
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: Use the nontrivial factors that have no internal direct decomposition.
+- atom: grp.series.direct-decomposition-exists
+  capability: apply
+  reason: Choose finite indecomposable decompositions of all the named finite groups.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Combine the decompositions of two groups into a single indecomposable-factor decomposition of
+    their product.
+- atom: grp.series.krull-remak-schmidt
+  capability: apply
+  reason: Compare multiplicities of isomorphism types in two decompositions and cancel the matching factor
+    data.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Regroup and relabel the remaining matching factors to recover an isomorphism of the two groups.

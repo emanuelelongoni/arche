@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* The order of an element $x$ can be read off the kernel of the homomorphism $k \mapsto x^k$ from the integers. For $x = (g, h)$ this homomorphism is the pair of the homomorphisms for $g$ and for $h$, so its kernel is the intersection of their kernels.
 
-  For an element $x$ of any group $X$, the map $\varepsilon_x : \mathbb{Z} \to X$, $k \mapsto x^k$, is a homomorphism from the integers under addition, by the laws of exponents ([[grp.foundations.laws-of-exponents]]). Its kernel is a subgroup of $\mathbb{Z}$, so it equals $d\mathbb{Z}$ for exactly one integer $d \ge 0$ ([[grp.foundations.subgroups-of-infinite-cyclic]]). If $d \ge 1$ then $d$ is the least positive integer with $x^d = e$, so $|x| = d$; if $d = 0$ then no positive power of $x$ is $e$ and $x$ has infinite order. Write $o(x)$ for this $d$: it is $|x|$ when the order is finite and $0$ when it is infinite.
+  For an element $x$ of any group $X$, the map $\varepsilon_x : \mathbb{Z} \to X$, $k \mapsto x^k$, is a homomorphism from the integers under addition, by the laws of exponents ([[grp.foundations.laws-of-exponents]]). Its kernel is a subgroup of $\mathbb{Z}$, so it equals $d\mathbb{Z}$ for exactly one integer $d \ge 0$ ([[grp.foundations.subgroups-of-z-classification]]). If $d \ge 1$ then $d$ is the least positive integer with $x^d = e$, so $|x| = d$; if $d = 0$ then no positive power of $x$ is $e$ and $x$ has infinite order. Write $o(x)$ for this $d$: it is $|x|$ when the order is finite and $0$ when it is infinite.
 
-  Now let $x = (g, h)$. Then $p_1 \circ \varepsilon_x = \varepsilon_g$ and $p_2 \circ \varepsilon_x = \varepsilon_h$. Indeed the projection $p_1$ is a homomorphism (the first step of the proof of part (a) of [[grp.products.product-universal-property]]), so $p_1 \circ \varepsilon_x$ and $\varepsilon_g$ are two homomorphisms $\mathbb{Z} \to G$ that both send $1$ to $g$; a homomorphism from $\mathbb{Z}$ is determined by the image of $1$, since every integer is a sum of copies of $1$ or the negative of one; likewise for $p_2$. So $(g, h)^k = (g^k, h^k)$ for every $k$, without the induction of Proof A. An integer $k$ lies in the kernel of $\varepsilon_x$ exactly when $(g^k, h^k) = (e, e)$, that is, when $k$ lies in the kernels of both $\varepsilon_g$ and $\varepsilon_h$. So
+  Now let $x = (g, h)$. Then $p_1 \circ \varepsilon_x = \varepsilon_g$ and $p_2 \circ \varepsilon_x = \varepsilon_h$. The projections are homomorphisms by [[grp.products.maps-into-product]], so they preserve integer powers by [[grp.homs.hom-preserves-structure]]. So $(g, h)^k = (g^k, h^k)$ for every $k$, without the induction of Proof A. An integer $k$ lies in the kernel of $\varepsilon_x$ exactly when $(g^k, h^k) = (e, e)$, that is, when $k$ lies in the kernels of both $\varepsilon_g$ and $\varepsilon_h$. So
 
   $$o((g, h))\,\mathbb{Z} = o(g)\,\mathbb{Z} \cap o(h)\,\mathbb{Z} .$$
 
@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.products.direct-product]], [[grp.products.product-universal-property]] (that the projections
     are homomorphisms), [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroups-of-infinite-cyclic]],
     and the fact from arithmetic that common multiples are multiples of the least common multiple.'
-legacy_target: grp.products.order-in-product
+proves: grp.products.order-in-product
+scope_review: reconciled
 references:
 - grp.foundations.laws-of-exponents
 - grp.foundations.subgroups-of-infinite-cyclic
@@ -48,3 +49,22 @@ annotations:
     and the fact from arithmetic that common multiples are multiples of the least common multiple.'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Make the map from the additive integers to powers of an element a homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Treat each set of identity exponents as a subgroup of the integers.
+- atom: grp.foundations.subgroups-of-z-classification
+  capability: apply
+  reason: Identify each kernel with the multiples of its unique nonnegative generator.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Identify the projected power with the same power of its projection.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: Use that the coordinate projections are homomorphisms.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: Identify the intersection of the identity exponent subgroups by the least common multiple.

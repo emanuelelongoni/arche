@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
 - atom: grp.products.independent-family
   citation: '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
-legacy_target: grp.products.independence-is-finitary
+proves: grp.products.independence-is-finitary
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.products.independent-family
@@ -30,3 +31,11 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.products.independent-family]].'
   packaging:
   - Direct, both directions.
+requires:
+- atom: grp.products.independent-family
+  capability: apply
+  reason: Translate independence of the full family and each finite subfamily into the corresponding trivial
+    intersections.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Write each element of the join as a finite product and use monotonicity of the join.

@@ -19,7 +19,9 @@ body: |-
 
   *Part 4.* The order of $r^i$ is $n / \gcd(i, n)$ because $r$ has order $n$ ([[grp.foundations.order-of-power]]). By the product rule $(r^i s)(r^i s) = r^{i - i} s^2 = e$, and $r^i s \ne e$ because $r^i s \notin \langle r \rangle$; so $r^i s$ has order $2$.
 
-  *The infinite dihedral group.* The same steps apply. The map sending $x \mapsto \varepsilon x + k$ to $\varepsilon \in \lbrace 1, -1 \rbrace$ is a homomorphism, since composing two such maps multiplies the coefficients of $x$; its kernel is $\langle r \rangle$, the group of translations $x \mapsto x + k$, which is therefore normal, and it is infinite cyclic. The map $s$ has order $2$, is not a translation, and $s r s^{-1} : x \mapsto -(-x + 1) = x - 1$ is $r^{-1}$. Every element is $r^k$ or $r^k s : x \mapsto -x + k$. So $\langle r \rangle \langle s \rangle = D_\infty$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, which is the definition of $D_\infty = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.semidirect-decomposition]]); the product rule and the isomorphism with $\mathbb{Z} \rtimes_{-1} C_2$ follow as in parts 2 and 3. $\blacksquare$
+  *The small finite cases.* In $\mathbb Z/n$ with $n=1,2$ every element is its own additive inverse, so the action is trivial and the product is $C_n\times C_2$. These are the specified groups $D_1$ and $D_2$.
+
+  *The infinite dihedral group.* The same steps apply. The map sending $x \mapsto \varepsilon x + k$ to $\varepsilon \in \lbrace 1, -1 \rbrace$ is a homomorphism, since composing two such maps multiplies the coefficients of $x$; its kernel is $\langle r \rangle$, the group of translations $x \mapsto x + k$, which is therefore normal and has index two since the map is onto. It is infinite cyclic. The map $s$ has order $2$, is not a translation, and $s r s^{-1} : x \mapsto -(-x + 1) = x - 1$ is $r^{-1}$. Every element is $r^k$ or $r^k s : x \mapsto -x + k$. So $\langle r \rangle \langle s \rangle = D_\infty$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$, which is the definition of $D_\infty = \langle r \rangle \rtimes \langle s \rangle$ ([[grp.products.semidirect-decomposition]]); the product rule and the isomorphism with $\mathbb{Z} \rtimes_{-1} C_2$ follow as in parts 2 and 3. $\blacksquare$
 source:
   path: lessons/groups/products/10-semidirect-families.md
   first: 336
@@ -57,7 +59,8 @@ cited_uses:
   citation: '[[grp.zoo.dn-vertex-labelling]], [[grp.zoo.dn-order]], [[grp.cosets.index-two-normal]], [[grp.products.semidirect-finite-criterion]],
     [[grp.products.semidirect-unique-factorisation]], [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.products.dihedral-as-semidirect
+proves: grp.products.dihedral-as-semidirect
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.foundations.order-of-power
@@ -75,3 +78,31 @@ annotations:
     [[grp.foundations.order-of-power]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: Compute powers and conjugates using the two transformations of the vertex labels.
+- atom: grp.zoo.dn-order
+  capability: apply
+  reason: Compute the rotation subgroup index and match the factor orders with the group order.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Conclude normality of the rotation subgroup from its index.
+- atom: grp.products.finite-product-set-two-of-three
+  capability: apply
+  reason: Use the trivial intersection and the factor orders to prove the finite decomposition.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Identify the unique pair of rotation and reflection exponents.
+- atom: grp.products.internal-semidirect-multiplication-isomorphism
+  capability: apply
+  reason: Identify both the finite and infinite semidirect products using their conjugation actions.
+- atom: grp.products.semidirect-relabel-factors
+  capability: apply
+  reason: Carry the action to the cyclic models for the factors.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Calculate the orders of the individual rotations.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Recognise the infinite cyclic translations as the normal kernel of the sign map.

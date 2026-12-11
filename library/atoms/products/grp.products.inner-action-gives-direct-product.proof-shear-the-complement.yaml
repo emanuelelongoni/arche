@@ -54,7 +54,8 @@ cited_uses:
 - atom: tech.shear-the-complement
   citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
     [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
-legacy_target: grp.products.inner-action-gives-direct-product
+proves: grp.products.inner-action-gives-direct-product
+scope_review: reconciled
 references:
 - grp.homs.inner-automorphisms
 - grp.products.internal-direct-product
@@ -67,3 +68,17 @@ annotations:
     [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Check that the new complement is a subgroup and that its elements commute with the embedded
+    normal factor.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the embedded normal factor to form the new complement and its decomposition.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: apply
+  reason: Multiply the two normal commuting factors to construct the inverse isomorphism.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Identify the homomorphism to inner automorphisms and invert it when the centre is trivial.

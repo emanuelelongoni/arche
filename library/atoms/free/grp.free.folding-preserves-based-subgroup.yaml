@@ -1,0 +1,20 @@
+id: grp.free.folding-preserves-based-subgroup
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Folding either of two equally labelled edges with common start or common end preserves the subgroup of a based $X$-graph. The wedge obtained by drawing individual closed walks for $h_1,\dots,h_m$ through otherwise disjoint vertices has subgroup $\langle h_1,\dots,h_m\rangle$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 271
+  last: 284
+references:
+- grp.free.labelled-graph
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The subgroup is read from the labels of closed walks at the specified base vertex.
+relations:
+- relation: specialises
+  target: grp.free.folding
+  reason: This isolates preservation of the subgroup, both on the initial wedge and for an arbitrary fold.

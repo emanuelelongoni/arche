@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
 - atom: grp.free.rotations-of-a-word
   citation: '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
-legacy_target: grp.free.roots-in-free-groups
+proves: grp.free.roots-in-free-groups
+scope_review: reconciled
 references:
 - grp.free.cyclically-reduced-word
 - grp.free.free-groups-torsion-free
@@ -39,3 +40,16 @@ annotations:
   - '[[grp.free.free-groups-torsion-free]], [[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]].'
   packaging:
   - Existence by an extremal choice (the largest exponent); uniqueness direct.
+requires:
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Use the exact length and cyclic reduction of each power and rule out nonidentity torsion.
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Compare a cyclically reduced power with the conjugating part of its base word.
+- atom: grp.free.rotations-of-a-word
+  capability: apply
+  reason: Identify each word power from the unique primitive block and its repetition count.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine exponents in iterated powers and invert negative powers.

@@ -37,7 +37,8 @@ cited_uses:
   citation: '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
 - atom: grp.free.reduction-order
   citation: '[[grp.free.elementary-reduction]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
-legacy_target: grp.free.reduced-words
+proves: grp.free.reduced-words
+scope_review: reconciled
 references:
 - grp.free.elementary-reduction
 - grp.free.free-equivalence
@@ -48,3 +49,14 @@ annotations:
   packaging:
   - A stronger statement, proved by induction on the number of insertion steps in a list, with an inner
     induction that tracks the two marked letters; then uniqueness as a corollary.
+requires:
+- atom: grp.free.free-equivalence
+  capability: apply
+  reason: Work with a chain of insertions and removals and remove the last insertion together with the
+    first deletion of a marked letter.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Identify the three possibilities for the first deletion touching the marked letters.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Use existence of a reduced word below every word and minimality of each reduced word.

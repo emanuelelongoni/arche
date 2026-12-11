@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
     2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
-legacy_target: grp.free.finite-index-completion
+proves: grp.free.finite-index-completion
+scope_review: reconciled
 references:
 - grp.free.basis-from-spanning-tree
 - grp.free.core-graph
@@ -52,3 +53,23 @@ annotations:
   - Direct, by construction. The technique is [[tech.extend-a-partial-permutation]]. Only one proof is
     given; the finiteness of the core is what makes the extension possible, and the lesson found no route
     that avoids it.
+requires:
+- atom: grp.free.core-graph
+  capability: apply
+  reason: Start with a finite folded graph with subgroup $H$.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Read the word to be excluded in the coset graph and add its walk without changing the subgroup
+    of the starting graph.
+- atom: grp.free.folded-graph-embeds
+  capability: apply
+  reason: Identify the index of the completed graph subgroup as its vertex count.
+- atom: grp.free.spanning-tree
+  capability: apply
+  reason: Keep the original spanning tree when adding edges without adding vertices.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: Compare the old and new free bases through the common tree labels.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Use the unchanged endpoint of the added walk to exclude the specified word.

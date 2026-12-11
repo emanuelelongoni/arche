@@ -1,0 +1,36 @@
+id: grp.nilpotent.primes-of-frattini-quotient.proof-complement-a-sylow-subgroup-inside-phi
+kind: proof
+cluster: nilpotent
+status: draft
+body: Let $p$ divide $|G|$ and suppose $p$ does not divide $|G/\Phi(G)|$. Then a Sylow $p$-subgroup $P$
+  of $\Phi(G)$ has the full $p$-power order in $G$. It is characteristic in $\Phi(G)$, since the finite
+  group $\Phi(G)$ is nilpotent by [[grp.nilpotent.frattini-nilpotent]] and has a unique Sylow $p$-subgroup.
+  Thus $P$ is a normal Hall subgroup of $G$. By [[grp.solvable.schur-zassenhaus]], take a complement $H$
+  of $P$. Then $G=PH=\Phi(G)H$. By [[grp.nilpotent.frattini-supplement]], $H=G$, contradicting $P\ne1$
+  and $H\cap P=1$.
+source:
+  path: migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.frattini-nilpotent
+- grp.nilpotent.finite-characterisation
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.solvable.schur-zassenhaus
+- grp.nilpotent.frattini-supplement
+proves: grp.nilpotent.primes-of-frattini-quotient
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.frattini-nilpotent
+  capability: apply
+  reason: The Frattini subgroup is finite nilpotent, hence its Sylow subgroup is unique.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: A finite nilpotent group has one Sylow subgroup for each prime.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: The unique Sylow subgroup is characteristic and therefore normal in G.
+- atom: grp.solvable.schur-zassenhaus
+  capability: apply
+  reason: The normal Sylow subgroup is Hall, so a complement exists.
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: A complement contained in a proper subgroup cannot supplement the Frattini subgroup.

@@ -1,0 +1,25 @@
+id: grp.free.symmetric-presentation-descending-normal-forms
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $G_n=\langle s_1,\dots,s_{n-1}\mid s_i^2,(s_i s_{i+1})^3,(s_i s_j)^2\ (|i-j|\ge2)\rangle$, including only valid index pairs. Then $s_i\mapsto(i\,i+1)$ gives an isomorphism to $S_n$. Each element has exactly one word $\rho_{2,k_2}\cdots\rho_{n,k_n}$ with $1\le k_m\le m$, where $\rho_{m,k}=s_{m-1}\cdots s_k$ for $k<m$ and is empty for $k=m$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 228
+  last: 243
+references:
+- grp.free.presentation
+- grp.free.normal-form-set
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is given by the indicated power relators.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The descending words represent each element exactly once.
+relations:
+- relation: specialises
+  target: grp.free.symmetric-group-presentation
+  reason: This isolates the group identification together with the explicit normal forms from the separate
+    relator equivalences.

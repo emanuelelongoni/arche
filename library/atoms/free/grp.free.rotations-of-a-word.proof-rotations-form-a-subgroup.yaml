@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.zoo.z-subgroups
   citation: '[[grp.zoo.z-subgroups]].'
-legacy_target: grp.free.rotations-of-a-word
+proves: grp.free.rotations-of-a-word
+scope_review: reconciled
 references:
 - grp.zoo.z-subgroups
 annotations:
@@ -27,3 +28,14 @@ annotations:
   - '[[grp.zoo.z-subgroups]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Use the definition of a rotation as a cyclic shift of the entries.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Compare word lengths, prefixes and suffixes when counting copies of one block.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Take the least positive period of a word as the generator of the subgroup of periods in the
+    integers.

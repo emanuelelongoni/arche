@@ -1,0 +1,24 @@
+id: grp.free.free-group-from-free-equivalence-classes
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For every set $X$, the classes of words in $X$ under free equivalence form a group with $[u][v]=[uv]$. With the map $x\mapsto[x]$, this group is free on $X$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 148
+  last: 153
+references:
+- grp.free.free-equivalence
+- grp.free.free-group
+requires:
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: The equivalence classes are formed before choosing reduced representatives.
+- atom: grp.free.free-group
+  capability: read
+  reason: Freeness means every assignment of the symbols extends uniquely.
+relations:
+- relation: specialises
+  target: grp.free.free-group-exists-without-normal-forms
+  reason: This isolates the quotient construction by insertion and deletion of inverse pairs.

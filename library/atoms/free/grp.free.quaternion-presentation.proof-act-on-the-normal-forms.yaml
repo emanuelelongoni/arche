@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.von-dyck]], [[grp.free.presentation-recognition]], [[grp.free.eg-q8-from-a-template]].'
 - atom: grp.free.von-dyck
   citation: '[[grp.free.von-dyck]], [[grp.free.presentation-recognition]], [[grp.free.eg-q8-from-a-template]].'
-legacy_target: grp.free.quaternion-presentation
+proves: grp.free.quaternion-normal-form-presentation
+scope_review: reconciled
 references:
 - grp.free.eg-q8-from-a-template
 - grp.free.presentation-recognition
@@ -39,3 +40,22 @@ annotations:
   - '[[grp.free.von-dyck]], [[grp.free.presentation-recognition]], [[grp.free.eg-q8-from-a-template]].'
   packaging:
   - 'Direct: construction of a permutation model.'
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Check that the two maps on the eight symbols are permutations satisfying the standard generators
+    and relations.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Extend the assignments of a,b to the normal-form permutations.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Use the eight distinct evaluations at the identity form and the upper bound to identify the
+    resulting group.
+- atom: grp.free.eg-q8-from-a-template
+  capability: apply
+  reason: Use the forced multiplication of the eight forms to identify the group with the chosen quaternion
+    model.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: Identify the standard quaternion generators in the comparison.

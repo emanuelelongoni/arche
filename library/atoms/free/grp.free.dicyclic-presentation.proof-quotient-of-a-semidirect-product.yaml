@@ -7,11 +7,11 @@ body: |-
 
   *Idea.* Without the relator $a^n b^{-2}$ the relators $a^{2n}$, $b^4$, $b a b^{-1} a$ would give the semidirect product $C_{2n} \rtimes C_4$ of order $8n$, in which $a^n$ and $b^2$ are two different elements. The element $a^n b^2$ is central of order $2$ there; dividing by it makes $a^n$ and $b^2$ equal and halves the order.
 
-  The upper bound $\lvert G \rvert \le 4n$ is that of Proof A. For the model let $K = C_{2n} \rtimes C_4$ be the semidirect product in which a generator $y$ of $C_4$ acts on $C_{2n} = \langle x \rangle$ by inversion ([[grp.products.semidirect-product]]; inversion is an automorphism of the abelian group $C_{2n}$ whose square is the identity, so $y \mapsto$ inversion defines an action of $C_4$). Then $\lvert K \rvert = 8n$, every element of $K$ is $x^i y^j$ for exactly one pair with $0 \le i < 2n$, $0 \le j < 4$, and $y x y^{-1} = x^{-1}$ ([[grp.products.semidirect-structure]]).
+  The relations $a^{-1}=a^{2n-1}$, $b^{-1}=a^nb$ and $ba=a^{-1}b$ let us collect a word into powers of $a$ followed by powers of $b$. Replace $b^2$ by $a^n$ and use $a^{2n}=e$ to obtain at most $4n$ forms $a^ib^j$ with $0\le i<2n$ and $0\le j<2$. For the model let $K = C_{2n} \rtimes C_4$ be the semidirect product in which a generator $y$ of $C_4$ acts on $C_{2n} = \langle x \rangle$ by inversion ([[grp.products.semidirect-product]]; inversion is an automorphism of the abelian group $C_{2n}$ whose square is the identity, so $y \mapsto$ inversion defines an action of $C_4$). Then $\lvert K \rvert = 8n$, every element of $K$ is $x^i y^j$ for exactly one pair with $0 \le i < 2n$, $0 \le j < 4$, and $y x y^{-1} = x^{-1}$ ([[grp.products.semidirect-structure]]).
 
   Put $z = x^n y^2$. It is not $e$, by the uniqueness of the form $x^i y^j$. It commutes with $x$: conjugating $x$ by $y$ twice inverts it twice, so $y^2 x = x y^2$ and $z x = x z$. It commutes with $y$: $y x^n y^{-1} = x^{-n} = x^n$, as $x^{2n} = e$, so $y$ commutes with $x^n$ and with $y^2$. And $z^2 = x^{2n} y^4 = e$, since $x^n$ and $y^2$ commute. So $Z = \lbrace e, z \rbrace$ is a central subgroup of order $2$, hence normal, and $\bar K = K/Z$ has $4n$ elements. (This is part 2 of [[grp.zoo.dicn-existence]].)
 
-  In $\bar K$ put $\alpha = xZ$ and $\beta = yZ$. Then $\alpha^{2n} = e$; $\beta \alpha \beta^{-1} \alpha = e$, because $y x y^{-1} x = e$ already in $K$; and $\alpha^n \beta^{-2} = x^n y^{-2} Z = x^n y^2 Z = Z$, because $y^{-2} = y^2$ and $x^n y^2 = z \in Z$. The three relators hold, and $\alpha, \beta$ generate $\bar K$ because $x, y$ generate $K$. By [[grp.free.presentation-recognition]], statement 1, with $\lvert G \rvert \le 4n = \lvert \bar K \rvert$, the homomorphism $G \to \bar K$ with $a \mapsto \alpha$, $b \mapsto \beta$ is an isomorphism. So $\lvert G \rvert = 4n$; then the $4n$ normal forms $a^i b^j$ name all $4n$ elements, each exactly once, and the orders of $a$ and $b$ follow as in Proof A. $\blacksquare$
+  In $\bar K$ put $\alpha = xZ$ and $\beta = yZ$. Then $\alpha^{2n} = e$; $\beta \alpha \beta^{-1} \alpha = e$, because $y x y^{-1} x = e$ already in $K$; and $\alpha^n \beta^{-2} = x^n y^{-2} Z = x^n y^2 Z = Z$, because $y^{-2} = y^2$ and $x^n y^2 = z \in Z$. The three relators hold, and $\alpha, \beta$ generate $\bar K$ because $x, y$ generate $K$. By [[grp.free.presentation-recognition]], statement 1, with $\lvert G \rvert \le 4n = \lvert \bar K \rvert$, the homomorphism $G \to \bar K$ with $a \mapsto \alpha$, $b \mapsto \beta$ is an isomorphism. So $\lvert G \rvert = 4n$; then the $4n$ normal forms $a^i b^j$ name all $4n$ elements, each exactly once, so $a$ has order $2n$ by its distinct powers. Since $b^2=a^n\ne e$ and $b^4=e$, the order of $b$ is $4$. $\blacksquare$
 source:
   path: lessons/groups/free/09-presentations-of-standard-groups.md
   first: 527
@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.zoo.dicn-existence
   citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-structure]], [[grp.zoo.dicn-existence]],
     [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
-legacy_target: grp.free.dicyclic-presentation
+proves: grp.free.dicyclic-presentation-order-and-normal-forms
+scope_review: reconciled
 references:
 - grp.free.presentation-recognition
 - grp.products.semidirect-product
@@ -41,3 +42,22 @@ annotations:
     [[grp.free.presentation-recognition]]; the upper bound of Proof A.'
   packaging:
   - 'Direct: the same upper bound, and a model built as a quotient.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Put words in the required order using the defining dicyclic relations.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Bound the candidate group by the number of available normal forms.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the standard embeddings, conjugation formula and unique factorisation in the larger model.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Define the action of the cyclic complement by inversion of order dividing two.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Factor by the central subgroup of order two and verify the image generators satisfy the relators.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Compare the upper bound with the quotient model and transport the distinct normal forms.

@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.zoo.dicn
   citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.dicn]], [[grp.zoo.dic3]],
     [[grp.free.quaternion-presentation]].'
-legacy_target: grp.free.dicyclic-presentation
+proves: grp.free.dicyclic-presentation
+scope_review: reconciled
 references:
 - grp.free.normal-form-set
 - grp.free.presentation-recognition
@@ -54,3 +55,18 @@ annotations:
     [[grp.free.quaternion-presentation]].'
   packaging:
   - 'Direct: an upper bound by normal forms and a model in which the normal forms have different values.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Move each b past powers of a, replace b squared and reduce the powers of a.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Use the distinct diagonal and off-diagonal matrix values to recognise all normal forms and determine
+    the group.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: Identify the model by its standard generator orders and conjugation law and read off the special
+    cases.
+- atom: grp.free.quaternion-normal-form-presentation
+  capability: apply
+  reason: Identify the degree-two special case with the first quaternion presentation.

@@ -36,7 +36,8 @@ cited_uses:
   citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
 - atom: grp.free.presentation-recognition
   citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-two-reflections-of-the-line]].'
-legacy_target: grp.free.infinite-dihedral-presentation
+proves: grp.free.infinite-dihedral-presentation
+scope_review: reconciled
 references:
 - grp.free.dihedral-presentation
 - grp.free.eg-two-reflections-of-the-line
@@ -48,3 +49,17 @@ annotations:
   packaging:
   - 'Direct, twice: normal forms, and a model in which they have different values. No count is possible,
     so statement 2 of the recognition theorem is used, not statement 1.'
+requires:
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Reduce words to alternating reflections or one translation power and at most one reflection.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Use composition of bijections as the operation for the translations and reflections.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Verify through the two composition rules and their inverses that the maps form a subgroup.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Identify the group by testing distinct normal forms on the explicit translation and reflection
+    model.

@@ -52,7 +52,8 @@ cited_uses:
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.labelled-graph]]; [[grp.free.walks-in-folded-graphs]]; [[grp.free.coset-graph]];
     [[grp.free.schreier-transversal]] (the definition).'
-legacy_target: grp.free.spanning-tree
+proves: grp.free.spanning-tree
+scope_review: reconciled
 references:
 - grp.free.coset-graph
 - grp.free.labelled-graph
@@ -67,3 +68,17 @@ annotations:
     of the edges $e_v$ uses the axiom of choice when there are infinitely many vertices; when the edges
     can be listed (for instance when $X$ is countable and the graph is a coset graph) the first suitable
     edge in the list can be taken.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Use labelled steps and their inverses to build shortest walks and test possible backtracking
+    in the tree.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Use uniqueness of a walk with prescribed label, and reduction of the labels of reduced walks.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Identify a tree label as the right-coset representative of its endpoint.
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: Show the converse construction from a prefix-closed collection of unique coset representatives.

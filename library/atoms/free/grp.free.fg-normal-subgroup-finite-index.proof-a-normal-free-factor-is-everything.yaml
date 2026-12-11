@@ -9,7 +9,7 @@ body: |-
 
   By statement 1 of [[grp.free.finite-index-completion]] there are a subgroup $K$ of finite index in $F$, a free basis $B$ of $K$ and a subset $A \subseteq B$ that is a free basis of $N$. Since $N \ne \lbrace e \rbrace$, $A$ is not empty; choose $a \in A$. Suppose $B \ne A$ and choose $b \in B \setminus A$. Then $b\,a\,b^{-1} \in N$, because $N$ is normal in $F$ and $b \in K \le F$. So $b\,a\,b^{-1}$ is the value of a reduced word $v$ in the symbols of $A$. But $b\,a\,b^{-1}$ is itself a reduced word in the symbols of $B$ (as $a \ne b$), and so is $v$. An element of $K$ is the value of only one reduced word in the free basis $B$ ([[grp.free.basis-criterion]]: the evaluation map is an isomorphism). So $v$ is the word $b\,a\,b^{-1}$, which contains the symbol $b \notin A$: a contradiction. Hence $B = A$ and $N = K$ has finite index.
 
-  That $X$ is finite follows as in Proof A, or from the index formula: $N$ has finite rank and finite index, and by statement 2 of [[grp.free.schreier-index-formula]] a subgroup of finite index in a free group of infinite rank has infinite rank. $\blacksquare$
+  To see that $X$ is finite, apply the index formula: $N$ has finite rank and finite index, and by statement 2 of [[grp.free.schreier-index-formula]] a subgroup of finite index in a free group of infinite rank has infinite rank. $\blacksquare$
 source:
   path: lessons/groups/free/14-schreier-index-formula.md
   first: 631
@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.free.schreier-index-formula
   citation: '[[grp.free.finite-index-completion]], statement 1; [[grp.free.basis-criterion]]; [[grp.free.schreier-index-formula]],
     statement 2.'
-legacy_target: grp.free.fg-normal-subgroup-finite-index
+proves: grp.free.fg-normal-subgroup-finite-index
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.finite-index-completion
@@ -35,3 +36,21 @@ annotations:
     statement 2.'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.free.finite-index-completion
+  capability: apply
+  reason: Place the subgroup as a free factor inside a finite-index subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugate a basis member of the normal subgroup by a basis member outside it.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Use uniqueness of the reduced word in the larger basis to contradict normality of a proper nontrivial
+    free factor.
+- atom: grp.free.free-group-needs-rank-generators
+  capability: apply
+  reason: Use finite generation of the free subgroup to deduce finite rank.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: Exclude infinite rank of the ambient group because a finite-index subgroup would then have infinite
+    rank.

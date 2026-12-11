@@ -1,0 +1,21 @@
+id: grp.free.nielsen-moves-preserve-generation-and-basis
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Inverting one entry of a finite list in a free group, multiplying it on either side by an entry in another position, or deleting an identity entry preserves the generated subgroup. If the list is a free basis of that subgroup, the inversion and multiplication moves preserve its free-basis property.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 194
+  last: 198
+references:
+- grp.free.basis-criterion
+requires:
+- atom: grp.free.basis-criterion
+  capability: read
+  reason: The free-basis claim refers to the canonical map from formal words in the list.
+relations:
+- relation: illuminates
+  target: grp.free.nielsen-schreier
+  reason: The preservation results justify the allowed transformations in the finite-list approach to
+    Nielsen–Schreier.

@@ -46,7 +46,8 @@ cited_uses:
 - atom: tech.factor-through-the-quotient
   citation: '[[grp.free.universal-property]], [[grp.free.maps-between-free-groups]], [[grp.cosets.normal-closure]],
     [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
-legacy_target: grp.free.tietze-moves-preserve-the-group
+proves: grp.free.definitional-generator-substitution-kernel
+scope_review: reconciled
 references:
 - grp.cosets.normal-closure
 - grp.free.maps-between-free-groups
@@ -60,3 +61,18 @@ annotations:
     [[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]]. Technique: [[tech.factor-through-the-quotient]].'
   packaging:
   - Direct; two inclusions.
+requires:
+- atom: grp.free.maps-between-free-groups
+  capability: apply
+  reason: Embed the free group on the old generators in the larger free group.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Extend substitution of the defining word and compare its composite with the quotient map on
+    the enlarged free basis.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: Show both containments between the computed kernel and the normal closure of the enlarged relator
+    set.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the quotient by the computed kernel with the original presented group.

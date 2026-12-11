@@ -1,0 +1,33 @@
+id: grp.nilpotent.frattini-of-nilpotent.proof-split-over-the-sylow-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: By [[grp.nilpotent.direct-product-of-sylows]], $G$ is the direct product of its Sylow subgroups
+  $P_p$. Apply [[grp.nilpotent.frattini-of-product]] inductively to get $\Phi(G)=\prod_p\Phi(P_p)$. The
+  product of the quotient maps on the factors is onto with that kernel, so $G/\Phi(G)\cong\prod_p P_p/\Phi(P_p)$.
+  Each factor is elementary abelian by [[grp.pgroups.frattini-of-p-group]]. The Frattini subgroup is trivial
+  precisely when all the $P_p$ are elementary abelian. That is equivalent to $G$ being abelian and each
+  Sylow subgroup having exponent dividing $p$, which is the squarefree exponent condition. The empty product
+  covers the trivial group.
+source:
+  path: migration/source/blueprint/grp.nilpotent.yaml
+references:
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.frattini-of-product
+- grp.homs.first-isomorphism
+- grp.pgroups.frattini-of-p-group
+proves: grp.nilpotent.frattini-of-nilpotent
+scope_review: reconciled
+requires:
+- atom: grp.nilpotent.direct-product-of-sylows
+  capability: apply
+  reason: A finite nilpotent group splits as the direct product of its Sylow subgroups.
+- atom: grp.nilpotent.frattini-of-product
+  capability: apply
+  reason: The Frattini subgroup of a finite direct product is the direct product of those of the factors.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The product of factor quotients identifies the quotient by the combined Frattini subgroup.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The quotient of a finite p-group by its Frattini subgroup is elementary abelian.

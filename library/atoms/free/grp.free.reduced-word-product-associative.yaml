@@ -1,0 +1,25 @@
+id: grp.free.reduced-word-product-associative
+kind: statement
+cluster: free
+status: draft
+body: |-
+  For reduced words $u,v,w$ in $X$, $\rho(\rho(uv)w)=\rho(u\rho(vw))=\rho(uvw)$. Thus the product $u\ast v=\rho(uv)$ is associative.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 125
+  last: 131
+references:
+- grp.free.free-group
+- grp.free.reduced-words
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The product on reduced words reduces the concatenation.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The map rho associates a unique reduced form to a word.
+relations:
+- relation: specialises
+  target: grp.free.reduced-words-form-a-group
+  reason: This isolates associativity, which follows from reducing the same concatenation, from the identity,
+    inverses and generation.

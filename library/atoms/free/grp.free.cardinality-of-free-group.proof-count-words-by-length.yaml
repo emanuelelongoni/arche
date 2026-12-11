@@ -17,7 +17,8 @@ source:
 cited_uses:
 - atom: grp.free.free-group
   citation: '[[grp.free.free-group]] and the facts from set theory in the conventions.'
-legacy_target: grp.free.cardinality-of-free-group
+proves: grp.free.cardinality-of-free-group
+scope_review: reconciled
 references:
 - grp.free.free-group
 annotations:
@@ -25,3 +26,11 @@ annotations:
   - '[[grp.free.free-group]] and the facts from set theory in the conventions.'
   packaging:
   - Direct; two inequalities between cardinals.
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: Count the group through its underlying set of reduced words.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Count length-k words as k-tuples and use the distinct one-letter words or repeated positive
+    letters for lower bounds.

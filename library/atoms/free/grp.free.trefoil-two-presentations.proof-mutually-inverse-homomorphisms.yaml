@@ -35,7 +35,8 @@ cited_uses:
 - atom: tech.mutually-inverse-homs
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
     Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
-legacy_target: grp.free.trefoil-two-presentations
+proves: grp.free.trefoil-presentation-isomorphism
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.tietze
@@ -48,3 +49,13 @@ annotations:
     Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Extend each substitution to a homomorphism after verifying its relators.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Show the two composites are identities by checking the generators.
+- atom: grp.free.tietze
+  capability: apply
+  reason: Realise the resulting isomorphism of the finite presentations by Tietze moves.

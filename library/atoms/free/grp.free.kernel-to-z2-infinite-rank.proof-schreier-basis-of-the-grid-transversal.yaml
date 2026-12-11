@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.free.schreier-basis]]; [[grp.free.schreier-transversal]] (the definition); [[grp.free.homs-from-a-free-group]];
     [[grp.homs.homomorphism]] (cosets of a kernel).'
-legacy_target: grp.free.kernel-to-z2-infinite-rank
+proves: grp.free.kernel-to-z2-infinite-rank
+scope_review: reconciled
 references:
 - grp.free.fg-normal-subgroup-finite-index
 - grp.free.homs-from-a-free-group
@@ -51,3 +52,17 @@ annotations:
   - Direct. The technique is [[tech.rewrite-along-a-transversal]]. Statement 3 also follows from [[grp.free.fg-normal-subgroup-finite-index]],
     since $K$ is normal, non-trivial and of infinite index; that is a second proof of statement 3 by a
     different idea, and it gives no basis.
+requires:
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Identify kernel cosets as the sets of words with a common pair of exponent sums.
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: Check one representative per coset and verify prefix closure.
+- atom: grp.free.schreier-generators-form-a-basis
+  capability: apply
+  reason: Use the nonidentity generators of the transversal as the distinct free basis of the kernel.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: Separate a basis element outside any proposed finite generating subset by a homomorphism to
+    a two-element group.

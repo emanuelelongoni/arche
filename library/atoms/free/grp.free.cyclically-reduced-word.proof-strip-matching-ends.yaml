@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
 - atom: grp.free.word-monoid
   citation: '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
-legacy_target: grp.free.cyclically-reduced-word
+proves: grp.free.cyclic-reduction-properties
+scope_review: reconciled
 references:
 - grp.free.reduced-product-length
 - grp.free.reduced-words-form-a-group
@@ -37,3 +38,18 @@ annotations:
   - '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
   packaging:
   - Direct; existence by induction on length; uniqueness by contradiction.
+requires:
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Reverse formal inverses and use cancellation of concatenation to prove uniqueness of the conjugating
+    part.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Test if a rotation, concatenation or inverse is reduced and strip inverse end pairs.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Interpret the reduced decomposition as the indicated product and conjugacy in the free group.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Identify the block at the junction of two copies that is cancelled by comparing its length with
+    the maximal one.

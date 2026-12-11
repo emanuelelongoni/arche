@@ -7,7 +7,7 @@ body: |-
 
   (b) *Conjecture.* In a group of order $2m$ with $m$ odd, all involutions are conjugate, and their number is odd and divides $m$.
 
-  (c) *Proof.* $|G| = 2m$ with $m$ odd, so a Sylow $2$-subgroup has order $2$ and is $\lbrace e, b \rbrace$ for an involution $b$; different involutions give different Sylow $2$-subgroups. By [[grp.sylow.conjugacy]] any two Sylow $2$-subgroups are conjugate, so any two involutions are: if $g \lbrace e, b \rbrace g^{-1} = \lbrace e, b' \rbrace$ then $g b g^{-1} = b'$. So the involutions form one conjugacy class, the class of $b$, whose size is the index of the centraliser $C_G(b)$ ([[grp.actions.class-size]]). That index divides $|G| = 2m$, and it is odd because $b \in C_G(b)$ makes $|C_G(b)|$ even while $2m$ has only one factor $2$; so it divides $m$. $\blacksquare$ (Equally: the number of involutions is the number $n_2$ of Sylow $2$-subgroups, which divides $m$ and is odd by [[grp.sylow.counting]].)
+  (c) *Proof.* $|G| = 2m$ with $m$ odd, so a Sylow $2$-subgroup has order $2$ and is $\lbrace e, b \rbrace$ for an involution $b$; different involutions give different Sylow $2$-subgroups. By [[grp.sylow.conjugacy]] any two Sylow $2$-subgroups are conjugate, so any two involutions are: if $g \lbrace e, b \rbrace g^{-1} = \lbrace e, b' \rbrace$ then $g b g^{-1} = b'$. So the involutions form one conjugacy class, the class of $b$, whose size is the index of the centraliser $C_G(b)$ ([[grp.actions.class-size-is-centraliser-index]]). That index divides $|G| = 2m$, and it is odd because $b \in C_G(b)$ makes $|C_G(b)|$ even while $2m$ has only one factor $2$; so it divides $m$. $\blacksquare$ (Equally: the number of involutions is the number $n_2$ of Sylow $2$-subgroups, which divides $m$ and is odd by [[grp.sylow.counting]].)
 
   (d) No. In $V_4$, of order $4$, the three involutions are central and form three classes. In $D_6$, of order $12$, there are $7$ involutions in three classes: $r^3$, the reflections $s, r^2 s, r^4 s$, and the reflections $rs, r^3 s, r^5 s$. The proof breaks because a Sylow $2$-subgroup now has order $4$ and contains more than one involution.
 
@@ -24,7 +24,7 @@ techniques:
   citation: '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'
 references:
 - grp.actions.class-equation
-- grp.actions.class-size
+- grp.actions.class-size-is-centraliser-index
 - grp.classification.twice-odd-with-cyclic-half
 - grp.sylow.conjugacy
 - grp.sylow.counting

@@ -63,7 +63,8 @@ cited_uses:
 - atom: grp.free.schreier-lemma
   citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
     of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
-legacy_target: grp.free.schreier-basis
+proves: grp.free.schreier-basis
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.free.basis-criterion
@@ -77,3 +78,20 @@ annotations:
   packaging:
   - Direct; the product of $n$ generators is handled by looking at each pair of neighbouring factors,
     which is an induction on $n$ written out all at once.
+requires:
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: Use the prefix property to exclude each possible cancellation of the distinguished letters.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Identify when shifting two right cosets by a letter still gives the same coset.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Cancel the longest common prefix when multiplying a transversal word inverse by another transversal
+    word.
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: Obtain generation of the subgroup by the indicated coset generators.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Use survival of middle letters to make the generating set a free basis.

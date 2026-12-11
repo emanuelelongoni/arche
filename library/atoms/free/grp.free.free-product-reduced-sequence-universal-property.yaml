@@ -1,0 +1,25 @@
+id: grp.free.free-product-reduced-sequence-universal-property
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The reduced-sequence group of a family $(G_i)$ is its free product. Assigning homomorphisms $f_i:G_i\to K$ extends uniquely by evaluating the terms of each reduced sequence in order. Any free product of the family has unique reduced expressions in nonidentity terms from alternating factors. The induced map to $K$ is an isomorphism precisely when the images generate $K$ and every nonempty reduced sequence evaluates to a nonidentity element.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 144
+  last: 162
+references:
+- grp.free.free-product-reduced-sequences-form-group
+- grp.free.free-product
+requires:
+- atom: grp.free.free-product-reduced-sequences-form-group
+  capability: read
+  reason: The evaluation map is defined on a group of reduced sequences.
+- atom: grp.free.free-product
+  capability: read
+  reason: The universal property refers to simultaneous extension of the factor homomorphisms.
+relations:
+- relation: specialises
+  target: grp.free.free-product-normal-form
+  reason: This isolates the universal property, normal form for any model and recognition criterion from
+    the construction of the reduced-sequence group.

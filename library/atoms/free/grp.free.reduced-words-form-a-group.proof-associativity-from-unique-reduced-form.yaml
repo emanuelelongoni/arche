@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
 - atom: grp.free.reduced-words
   citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
-legacy_target: grp.free.reduced-words-form-a-group
+proves: grp.free.reduced-word-product-associative
+scope_review: reconciled
 references:
 - grp.free.free-equivalence-by-reduced-form
 - grp.free.reduced-words
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
   packaging:
   - 'Direct: a chain of equalities.'
+requires:
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: Identify both partial reductions with the unique reduced form of the same concatenation.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Use associativity of ordinary concatenation before reducing.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The listed cosets are closed under each generator. Right multiplication by a generator is injective on cosets, and an injective map of a finite set into itself is a bijection, so the list is closed under the inverses of the generators too. A list of cosets that contains $H$ and is closed under generators and their inverses contains $Hg$ for every $g$.
 
-  Let $\mathcal{C}$ be the set whose members are the cosets $K_1, \dots, K_k$; it has at most $k$ members. Fix $s \in S$. The map $K \mapsto Ks$ on right cosets of $H$ is injective by (I), and by hypothesis it maps $\mathcal{C}$ into $\mathcal{C}$. An injective map from a finite set into itself is onto. So for every $K \in \mathcal{C}$ there is $K' \in \mathcal{C}$ with $K's = K$, that is, $Ks^{-1} = K' \in \mathcal{C}$. Hence $\mathcal{C}$ is closed under right multiplication by $s$ and by $s^{-1}$, for every $s \in S$.
+  Let $\mathcal{C}$ be the set whose members are the cosets $K_1, \dots, K_k$; it has at most $k$ members. Fix $s \in S$. The map $K \mapsto Ks$ on right cosets of $H$ is injective because right multiplication by $s^{-1}$ reverses it, and by hypothesis it maps $\mathcal{C}$ into $\mathcal{C}$. An injective map from a finite set into itself is onto. So for every $K \in \mathcal{C}$ there is $K' \in \mathcal{C}$ with $K's = K$, that is, $Ks^{-1} = K' \in \mathcal{C}$. Hence $\mathcal{C}$ is closed under right multiplication by $s$ and by $s^{-1}$, for every $s \in S$.
 
   Let $g \in G$. Since $S$ generates $G$, $g = x_1 x_2 \cdots x_m$ with each $x_i$ in $S$ or the inverse of an element of $S$ ([[grp.foundations.generated-subgroup]]). By induction on $m$ the coset $H x_1 \cdots x_m$ lies in $\mathcal{C}$: for $m = 0$ it is $H = K_1$, and $H x_1 \cdots x_m = (H x_1 \cdots x_{m-1}) x_m$ is the image of a member of $\mathcal{C}$ under right multiplication by $x_m$. So $Hg \in \mathcal{C}$. Every right coset of $H$ is $Hg$ for some $g$, so there are at most $k$ of them: $[G : H] \le k$, the index being the same whether left or right cosets are counted ([[grp.cosets.index]]). If $H$ is finite, $G$ is the union of at most $k$ right cosets, each with $\lvert H \rvert$ elements ([[grp.cosets.coset]]), so $\lvert G \rvert \le k \lvert H \rvert$. $\blacksquare$
 source:
@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
-legacy_target: grp.free.coset-count-bound
+proves: grp.free.coset-count-bound
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -33,3 +34,17 @@ annotations:
   - Direct, with an induction on the length of a word. The finiteness of the list is used once, to pass
     from generators to their inverses; with a list closed under generators and inverses the argument needs
     no finiteness.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Use right multiplication by a generator as an injective map of right cosets with inverse right
+    multiplication by its inverse.
+- atom: tech.compare-sizes-to-force-equality
+  capability: apply
+  reason: Make an injective map of the given finite coset set onto itself.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Extend closure under individual letters and inverses to cosets of all group elements.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Translate the number of right cosets into an index and a bound on the group size.

@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.homs.correspondence]].'
 - atom: grp.homs.correspondence
   citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.homs.correspondence]].'
-legacy_target: grp.free.q-not-finitely-generated
+proves: grp.free.q-not-finitely-generated
+scope_review: reconciled
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.correspondence
@@ -30,3 +31,15 @@ annotations:
   - '[[grp.foundations.subgroups-of-cyclic]], [[grp.homs.correspondence]].'
   packaging:
   - Statement 1 direct; statements 2 and 3 by contradiction.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Make a finitely generated subgroup cyclic and restrict a cyclic group with only two subgroups
+    to prime order.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Turn a maximal subgroup into a quotient having only two subgroups.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Translate the identity power in the prime-order quotient into membership of every p-multiple
+    in the subgroup.

@@ -11,7 +11,7 @@ body: |-
 
   $$b^{n_1} a^{k_1} b^{-n_1} \cdot b^{n_2} a^{k_2} b^{-n_2} \cdots b^{n_r} a^{k_r} b^{-n_r} = b^{n_1}\, a^{k_1}\, b^{n_2 - n_1}\, a^{k_2}\, b^{n_3 - n_2} \cdots a^{k_r}\, b^{-n_r} .$$
 
-  On the right, the blocks in $a$ have the non-zero exponents $k_i$, the blocks in $b$ between them have the non-zero exponents $n_{i+1} - n_i$, and the two outer blocks $b^{n_1}$ and $b^{-n_r}$ may be empty. So the right-hand side is a word in block form, hence reduced, and it contains the block $a^{k_1}$, so it is not empty. By the uniqueness of the reduced form its value in $F$ is not $e$. So no non-empty reduced word in the $c_n$ has value $e$; as before the $c_n$ are pairwise different and are a free basis of $C$. $\blacksquare$
+  On the right, the blocks in $a$ have the non-zero exponents $k_i$, the blocks in $b$ between them have the non-zero exponents $n_{i+1} - n_i$, and the two outer blocks $b^{n_1}$ and $b^{-n_r}$ may be empty. So the right-hand side is a word in block form, hence reduced, and it contains the block $a^{k_1}$, so it is not empty. By the uniqueness of the reduced form its value in $F$ is not $e$. So no non-empty reduced word in the $c_n$ has value $e$; the length-two word $c_n c_m^{-1}$ for $n\ne m$ shows that the elements $c_n$ are pairwise distinct. The free basis criterion now shows that they freely generate $C$. $\blacksquare$
 source:
   path: lessons/groups/free/12-ping-pong.md
   first: 551
@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[x.grp.free.reduced-words.12]] (block form), [[grp.free.reduced-words]], [[grp.free.basis-criterion]].'
 - atom: x.grp.free.reduced-words.12
   citation: '[[x.grp.free.reduced-words.12]] (block form), [[grp.free.reduced-words]], [[grp.free.basis-criterion]].'
-legacy_target: grp.free.conjugates-free-of-infinite-rank
+proves: grp.free.conjugate-generators-free-basis
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.reduced-words
@@ -34,3 +35,13 @@ annotations:
   - '[[x.grp.free.reduced-words.12]] (block form), [[grp.free.reduced-words]], [[grp.free.basis-criterion]].'
   packaging:
   - 'Direct ([[tech.induct-on-word-length]] is not needed: the whole product is written down at once).'
+requires:
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Expand each power and read a nonempty reduced block expression in the ambient generators.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Show the conjugates are distinct and freely generate their subgroup by testing reduced words.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Expand a power of each conjugate into a conjugate of the corresponding power.

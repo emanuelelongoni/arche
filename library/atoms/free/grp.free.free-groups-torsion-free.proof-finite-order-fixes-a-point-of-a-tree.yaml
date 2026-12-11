@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* The elements of a finite subgroup $H$ permute the finite set $H$ of vertices of $T$, so they preserve the set of vertices from which that set looks smallest; that set is one vertex or one edge. But left multiplication by an element other than $e$ fixes no vertex and turns no edge round.
 
-  This proves that $g^n \ne e$ for $n \ne 0$; the length formula is Proof A's. Let $g \in F$ have finite order, and let $H = \langle g \rangle$, a finite subgroup of $F$. Let $F$ act on the vertices of $T$ by left multiplication (statement 1 of [[grp.free.paths-in-the-tree]]); every $h \in F$ preserves distances.
+  Let $g \in F$ have finite order, and let $H = \langle g \rangle$, a finite subgroup of $F$. Let $F$ act on the vertices of $T$ by left multiplication (statement 1 of [[grp.free.paths-in-the-tree]]); every $h \in F$ preserves distances.
 
   *Step 1: some vertex is fixed by every element of $H$, or some edge is carried to itself by every element of $H$.* The set $O = \lbrace he : h \in H \rbrace = H$ of vertices is finite, and $hO = O$ for $h \in H$. For a vertex $x$ let $E(x) = \max_{o \in O} \operatorname{dist}(x, o)$. For $h \in H$, $E(hx) = \max_{o \in O} \operatorname{dist}(x, h^{-1} o) = E(x)$, since $h^{-1} O = O$. Let $m$ be the least value of $E$ (a least value exists, as the values are non-negative integers) and $M$ the set of vertices where $E = m$; then $hM = M$ for every $h \in H$.
 
@@ -18,7 +18,7 @@ body: |-
 
   So $E(z) \le m - 1$, contradicting the choice of $m$. Hence the vertices of $M$ are pairwise joined by edges. Three such vertices $x_1, x_2, x_3$ are impossible: the walk $x_1, x_2, x_3$ would not backtrack, so $\operatorname{dist}(x_1, x_3) = 2$, not $1$. So $M$ is one vertex, fixed by every element of $H$, or the two ends of one edge, which every element of $H$ carries to itself.
 
-  *Step 2: $g = e$.* If $g x = x$ for a vertex $x$, then $g = e$ by cancelling $x$ in $F$. If $g$ carries an edge to itself without fixing its ends, the edge joins some $x$ and $xy$, $y$ a letter, with $gx = xy$ and $g\, xy = x$. The first gives $g = x y x^{-1}$, and then $g\, xy = x\, y\, y$; as $yy$ is reduced, $\operatorname{dist}(x, xyy) = 2$, so $g\, xy \ne x$. This is impossible. By Step 1 applied to $H$, either $g$ fixes a vertex or $g$ carries an edge to itself, fixing both its ends or swapping them; in every possible case $g = e$. $\blacksquare$
+  *Step 2: $g = e$.* If $g x = x$ for a vertex $x$, then $g = e$ by cancelling $x$ in $F$. If $g$ carries an edge to itself without fixing its ends, the edge joins some $x$ and $xy$, $y$ a letter, with $gx = xy$ and $g\, xy = x$. The first gives $g = x y x^{-1}$, and then $g\, xy = x\, y\, y$; as $yy$ is reduced, $\operatorname{dist}(x, xyy) = 2$, so $g\, xy \ne x$. This is impossible. By Step 1 applied to $H$, either $g$ fixes a vertex or $g$ carries an edge to itself, fixing both its ends or swapping them; in every possible case $g=e$. Every group free on a set is isomorphic to the group of reduced words on that set, so the same holds for any free group. $\blacksquare$
 source:
   path: lessons/groups/free/05-cyclic-reduction.md
   first: 402
@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
 - atom: grp.free.paths-in-the-tree
   citation: '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
-legacy_target: grp.free.free-groups-torsion-free
+proves: grp.free.free-group-elements-have-no-nontrivial-finite-order
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.free.paths-in-the-tree
@@ -37,3 +38,14 @@ annotations:
   - '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
   packaging:
   - Contradiction, from an extremal choice (the vertices of least eccentricity).
+requires:
+- atom: grp.free.paths-in-the-tree
+  capability: apply
+  reason: Use the left action on the reduced-word tree and the geodesic distance formula to analyse an
+    invariant finite orbit.
+- atom: grp.free.tree-of-reduced-words
+  capability: apply
+  reason: Identify an invariant pair as the endpoints of an edge and choose its label.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Carry the torsion result from the reduced-word free group to any free group.

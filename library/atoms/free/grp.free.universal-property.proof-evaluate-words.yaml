@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
-legacy_target: grp.free.universal-property
+proves: grp.free.universal-property
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.foundations.generated-subgroup
@@ -50,3 +51,19 @@ annotations:
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit formula, then uniqueness on generators.'
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: Evaluate formal inverse letters by inverses and use products for concatenated words.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Show evaluation is invariant under the single allowed deletion and under its repeated application.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Use reduction of concatenated words as the product and generation by the one-letter words.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Deduce uniqueness of the homomorphism extending the assignment.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Identify the image with the subgroup of values of words in the assigned symbols.

@@ -3,7 +3,7 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  Let $g \in G$ and put $B = \lbrace gb^{-1} : b \in A \rbrace$. The map $b \mapsto gb^{-1}$ from $A$ to $B$ is onto by the definition of $B$, and injective: if $gb^{-1} = gc^{-1}$ then $b^{-1} = c^{-1}$ by left cancellation ([[grp.foundations.cancellation]]), and taking inverses gives $b = c$ ([[grp.foundations.inverse-of-product]]). So $B$ has as many elements as $A$, more than $n/2$.
+  Let $g \in G$ and put $B = \lbrace gb^{-1} : b \in A \rbrace$. The map $b \mapsto gb^{-1}$ from $A$ to $B$ is onto by the definition of $B$, and injective: if $gb^{-1} = gc^{-1}$ then $b^{-1} = c^{-1}$ by left cancellation ([[grp.foundations.cancellation-left]]), and taking inverses gives $b = c$ ([[grp.foundations.inverse-of-product]]). So $B$ has as many elements as $A$, more than $n/2$.
 
   If $A$ and $B$ had no common element, $A \cup B$ would have more than $n/2 + n/2 = n$ elements, which is impossible inside $G$. So some $a$ lies in both: $a \in A$ and $a = gb^{-1}$ for some $b \in A$. Then $ab = g$.
 
@@ -18,7 +18,7 @@ references:
 - grp.cosets.coset
 - grp.cosets.index
 - grp.cosets.product-formula
-- grp.foundations.cancellation
+- grp.foundations.cancellation-left
 - grp.foundations.inverse-of-product
 annotations:
   technique_note:

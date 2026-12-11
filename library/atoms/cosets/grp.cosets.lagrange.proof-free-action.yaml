@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.cosets.left-right-bijection
   citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
     [[grp.cosets.left-right-bijection]].'
-legacy_target: grp.cosets.lagrange
+proves: grp.cosets.lagrange
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbit-stabiliser-finite-count
@@ -38,3 +39,13 @@ annotations:
     [[grp.cosets.left-right-bijection]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.orbit-stabiliser.proof-count-fibres
+  capability: apply
+  reason: Gives the finite orbit count independently of Lagrange.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Partitions the group into the multiplication orbits.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: Recovers the left coset count from right multiplication orbits.

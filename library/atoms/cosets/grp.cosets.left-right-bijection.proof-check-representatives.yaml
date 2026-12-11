@@ -12,6 +12,8 @@ body: |-
   $$aH = bH \iff a^{-1} b \in H \iff a^{-1} (b^{-1})^{-1} \in H \iff H a^{-1} = H b^{-1} .$$
 
   Read from left to right, this says that $\varphi$ is well defined: two names $a$, $b$ of one left coset give the same right coset. Read from right to left, it says that $\varphi$ is injective. Every right coset $Hc$ is $\varphi(c^{-1} H)$, so $\varphi$ is surjective. $\blacksquare$
+
+  The resulting map is set inversion because (ah)⁻¹ = h⁻¹a⁻¹ and h⁻¹ ranges over H with h.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 289
@@ -19,7 +21,8 @@ source:
 cited_uses:
 - atom: grp.cosets.coset-equality
   citation: '[[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.left-right-bijection
+proves: grp.cosets.left-right-bijection
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 annotations:
@@ -27,3 +30,7 @@ annotations:
   - '[[grp.cosets.coset-equality]].'
   packaging:
   - 'Direct: a well-defined map, then injective and surjective.'
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The left and right equality tests reduce to the same membership condition.

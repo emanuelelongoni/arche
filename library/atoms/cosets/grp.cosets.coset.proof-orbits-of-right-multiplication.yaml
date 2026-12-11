@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.foundations.inverse-of-product
   citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
     [[grp.foundations.inverse-of-product]].'
-legacy_target: grp.cosets.coset
+proves: grp.cosets.coset-partitions
+scope_review: reconciled
 references:
 - grp.actions.action
 - grp.actions.orbits-partition
@@ -40,3 +41,10 @@ annotations:
   - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
   packaging:
   - Direct; a reduction to a theorem about actions.
+requires:
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The two multiplication actions have the required cosets as orbits.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Makes right multiplication by inverses a left action.

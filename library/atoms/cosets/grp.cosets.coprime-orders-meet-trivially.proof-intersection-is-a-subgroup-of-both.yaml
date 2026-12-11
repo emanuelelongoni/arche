@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.intersection-of-subgroups
   citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.coprime-orders-meet-trivially
+proves: grp.cosets.coprime-orders-meet-trivially
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.intersection-of-subgroups
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applies in each finite subgroup to constrain the intersection order.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Makes the intersection a subgroup of both factors.

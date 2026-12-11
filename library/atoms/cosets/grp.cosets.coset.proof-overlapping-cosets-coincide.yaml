@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
-legacy_target: grp.cosets.coset
+proves: grp.cosets.coset-partitions
+scope_review: reconciled
 references:
 - grp.cosets.set-product-laws
 - grp.foundations.subgroup
@@ -32,3 +33,7 @@ annotations:
   - '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: An element of H absorbs into H when an intersection supplies two representatives.

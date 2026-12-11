@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.set-product-laws
   citation: '[[grp.cosets.set-product-laws]].'
-legacy_target: grp.cosets.left-right-bijection
+proves: grp.cosets.left-right-bijection
+scope_review: reconciled
 references:
 - grp.cosets.set-product-laws
 annotations:
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.cosets.set-product-laws]].'
   packaging:
   - 'Direct: a map that is its own inverse.'
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Set inversion reverses factors and is its own inverse.

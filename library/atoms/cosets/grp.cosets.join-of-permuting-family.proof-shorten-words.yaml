@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.cosets.join-of-permuting-family
+proves: grp.cosets.join-of-permuting-family
+scope_review: reconciled
 references:
 - grp.cosets.product-set
 - grp.foundations.generated-subgroup
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.cosets.product-set]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Induction on the length of a word.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Represents the join as finite words.
+- atom: grp.cosets.product-set-basic-identities
+  capability: apply
+  reason: Regroups factors to move matching subgroup indices together.

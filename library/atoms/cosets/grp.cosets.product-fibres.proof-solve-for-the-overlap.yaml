@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.foundations.intersection-of-subgroups
   citation: '[[grp.foundations.intersection-of-subgroups]].'
-legacy_target: grp.cosets.product-fibres
+proves: grp.cosets.product-fibres
+scope_review: reconciled
 references:
 - grp.foundations.intersection-of-subgroups
 annotations:
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.foundations.intersection-of-subgroups]].'
   packaging:
   - Direct; two inclusions, then a bijection with $H \cap K$.
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Uses closure in each subgroup to locate the unique correction factor in their intersection.
